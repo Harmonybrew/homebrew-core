@@ -1,8 +1,8 @@
 class Dispenso < Formula
   desc "High-performance C++ library for parallel programming"
   homepage "https://github.com/facebookincubator/dispenso"
-  url "https://github.com/facebookincubator/dispenso/archive/refs/tags/v1.5.1.tar.gz"
-  sha256 "e75b2a1bd428b2e9558ea99c03d266d2bf8881ba41689016e8c98052e1a0c17d"
+  url "https://github.com/facebookincubator/dispenso/archive/refs/tags/v1.6.2.tar.gz"
+  sha256 "9641511a6b14a77f68817f1a6e72fa9e55bc3ef2628a10011dcab07c6ba10539"
   license "MIT"
 
   bottle do
@@ -10,6 +10,14 @@ class Dispenso < Formula
   end
 
   depends_on "cmake" => [:build, :test]
+
+  deny_network_access!
+
+  # OpenHarmony's musl-based libc does not provide pthread_setaffinity_np,
+  # which dispenso 1.6.2 started using in the new cpu_set.cpp.
+  patch do
+    file "Patches/dispenso/0001-ohos-cpu-affinity.patch"
+  end
 
   def install
     system "cmake", "-S", ".", "-B", "build",

@@ -1,0 +1,16 @@
+diff --git a/dispenso/cpu_set.cpp b/dispenso/cpu_set.cpp
+index c3ba596..7d6e8aa 100644
+--- a/dispenso/cpu_set.cpp
++++ b/dispenso/cpu_set.cpp
+@@ -288,8 +288,9 @@ int32_t CpuSet::count() const {
+ }
+ 
+ bool CpuSet::bindCurrentThread() const {
+-#if defined(__ANDROID__)
+-  // Android NDK lacks pthread_setaffinity_np; sched_setaffinity with pid=0 binds the caller.
++#if defined(__ANDROID__) || defined(__OHOS__)
++  // Android NDK and OpenHarmony lack pthread_setaffinity_np; sched_setaffinity with
++  // pid=0 binds the calling thread.
+   return sched_setaffinity(0, sizeof(set_), &set_) == 0;
+ #else
+   return pthread_setaffinity_np(pthread_self(), sizeof(set_), &set_) == 0;
