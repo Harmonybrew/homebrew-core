@@ -1,8 +1,8 @@
 class Haraka < Formula
   desc "Fast, highly extensible, and event driven SMTP server"
   homepage "https://haraka.github.io/"
-  url "https://registry.npmjs.org/Haraka/-/Haraka-3.3.3.tgz"
-  sha256 "67a4cf7bbc4f603788c1d56677357442643be29d97bf32f8e99049136ea68a9a"
+  url "https://registry.npmjs.org/Haraka/-/Haraka-3.3.4.tgz"
+  sha256 "9be028d17681556491e98d3fd38aee10d255d394f2218f46335eb77484df7882"
   license "MIT"
 
   bottle do
@@ -14,6 +14,15 @@ class Haraka < Formula
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
+
+    # Haraka ships init-script directories whose names end in `.d`
+    # (`contrib/bsd-rc.d`, `contrib/debian-init.d`). Older Homebrew builds ran
+    # `Keg#delete_node_gyp_debris!` over every `*.d` path under `node_modules`
+    # and called `Pathname#delete` on them, which raised
+    # "Directory not empty @ dir_s_rmdir" and aborted `brew bottle`.
+    # These BSD/Debian init files are not used by the Homebrew package, so drop
+    # them to keep bottling working.
+    rm_r libexec.glob("lib/node_modules/Haraka/contrib/*.d")
   end
 
   test do
