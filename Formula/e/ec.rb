@@ -1,8 +1,8 @@
 class Ec < Formula
   desc "TUI 3-way git mergetool"
   homepage "https://github.com/chojs23/ec"
-  url "https://github.com/chojs23/ec/archive/refs/tags/v0.3.3.tar.gz"
-  sha256 "9598d57cd71c35c057ce92fda690380e3a138b44404ef14cbedf9f577772b71b"
+  url "https://github.com/chojs23/ec/archive/refs/tags/v0.4.2.tar.gz"
+  sha256 "bfd7017c09b395df73850b72d7b27f026fb6001b2ac165097f7c3d7cebf23534"
   license "MIT"
 
   bottle do
@@ -11,13 +11,20 @@ class Ec < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/ec"
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/ec"
   end
 
   test do
-    system "git", "config", "--global", "init.defaultBranch", "main"
-    system "git", "init"
+    assert_match version.to_s, shell_output("#{bin}/ec --version")
+
+    system "git", "init", "--initial-branch=main"
     system "git", "config", "merge.tool", "ec"
     # force "theirs" merge strategy for non-interactive testing
     system "git", "config", "mergetool.ec.cmd",
