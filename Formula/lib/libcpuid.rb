@@ -1,18 +1,21 @@
 class Libcpuid < Formula
   desc "Small C library for x86 CPU detection and feature extraction"
   homepage "https://github.com/anrieff/libcpuid"
-  url "https://github.com/anrieff/libcpuid/archive/refs/tags/v0.8.1.tar.gz"
-  sha256 "81f2f40da5d66b8220476e116cb40bca4e6a62c0d22bdeeb8e3856cf14607007"
+  url "https://github.com/anrieff/libcpuid/releases/download/v0.8.2/libcpuid-0.8.2.tar.gz"
+  sha256 "be05cbafa086850a15b7d6f6cee3e72ae73a2b2ac75c0b2c6fc77611dede73b8"
   license "BSD-2-Clause"
-  head "https://github.com/anrieff/libcpuid.git", branch: "master"
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "7d8fcb49d8178b08888ed4285d48816db36f21f3d5fffa7112817b97b7762b74"
   end
 
-  depends_on "autoconf" => :build
-  depends_on "automake" => :build
-  depends_on "libtool" => :build
+  head do
+    url "https://github.com/anrieff/libcpuid.git", branch: "master"
+
+    depends_on "autoconf" => :build
+    depends_on "automake" => :build
+    depends_on "libtool" => :build
+  end
 
   on_macos do
     depends_on arch: :x86_64
@@ -25,7 +28,7 @@ class Libcpuid < Formula
   end
 
   def install
-    system "autoreconf", "--force", "--install", "--verbose"
+    system "autoreconf", "--force", "--install", "--verbose" if build.head?
     system "./configure", "--disable-silent-rules", *std_configure_args
     system "make", "install"
   end
