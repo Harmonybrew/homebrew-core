@@ -1,10 +1,9 @@
 class HapiFhirCli < Formula
   desc "Command-line interface for the HAPI FHIR library"
   homepage "https://hapifhir.io/"
-  url "https://github.com/hapifhir/hapi-fhir/releases/download/v8.12.0/hapi-fhir-8.12.0-cli.zip"
-  sha256 "80cad32b7680a81303329f2c65c56eb3f5989379193b67054ac8fce49a7891b9"
+  url "https://github.com/hapifhir/hapi-fhir/releases/download/v8.12.1/hapi-fhir-8.12.1-cli.zip"
+  sha256 "a207ba02792d6acafd22f673470735d424ec41d5bc3f4709d5bfbe10bbe3a004"
   license "Apache-2.0"
-  revision 1
 
   # The "latest" release on GitHub is sometimes for an older major/minor, so we
   # can't rely on it being the newest version. However, the formula's `stable`
@@ -26,7 +25,7 @@ class HapiFhirCli < Formula
     inreplace "hapi-fhir-cli", /SCRIPTDIR=(.*)/, "SCRIPTDIR=#{libexec}"
     libexec.install "hapi-fhir-cli.jar"
     bin.install "hapi-fhir-cli"
-    bin.env_script_all_files libexec/"bin", JAVA_HOME: Formula["openjdk"].opt_prefix
+    bin.env_script_all_files libexec/"bin", JAVA_HOME: formula_opt_prefix("openjdk")
   end
 
   test do
