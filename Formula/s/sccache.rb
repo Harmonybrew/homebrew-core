@@ -1,10 +1,9 @@
 class Sccache < Formula
   desc "Used as a compiler wrapper and avoids compilation when possible"
   homepage "https://github.com/mozilla/sccache"
-  url "https://github.com/mozilla/sccache/archive/refs/tags/v0.17.0.tar.gz"
-  sha256 "49949ad1cf175c49da126dbb0c2e6a56bd9d1f626e8cc0be17b9668b914145c6"
+  url "https://github.com/mozilla/sccache/archive/refs/tags/v0.18.0.tar.gz"
+  sha256 "14e37fc2cb4f21c188789d518e170181b7cd1ba523152880cdf8009269d79732"
   license "Apache-2.0"
-  revision 1
   head "https://github.com/mozilla/sccache.git", branch: "main"
 
   livecheck do
@@ -16,6 +15,7 @@ class Sccache < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "41f2474e4d36b1de33f2bc8f8cea13814be19ce047f2a1a64538c5876f800111"
   end
 
+  depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
@@ -23,7 +23,17 @@ class Sccache < Formula
     depends_on "openssl@3" # Uses Secure Transport on macOS
   end
 
+  # `test do` block starts a local sccache server
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", "--locked", "--target", "host-tuple"
+  end
+
   def install
+    # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
+
     system "cargo", "install", *std_cargo_args(features: "all")
   end
 
