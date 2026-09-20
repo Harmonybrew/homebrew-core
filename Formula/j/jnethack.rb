@@ -3,8 +3,8 @@ class Jnethack < Formula
   homepage "https://github.com/jnethack/jnethack-release"
   # We use a git checkout to avoid patching the upstream NetHack tarball.
   url "https://github.com/jnethack/jnethack-release.git",
-      tag:      "v3.6.7-0.2",
-      revision: "3f3a1afbdf51473d9c7a55f78d351b435707b751"
+      tag:      "v5.0.0-0.1",
+      revision: "462be2b48f8b09a8ad466ff9f3d694c6507ca5a4"
   license "NGPL"
   head "https://github.com/jnethack/jnethack-release.git", branch: "master"
 
@@ -12,14 +12,29 @@ class Jnethack < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "0491898454d95ef3155adde219970ddb3697351af5bb8e45873f43415eb0c697"
   end
 
-  depends_on "nkf" => :build
-
   uses_from_macos "bison" => :build
   uses_from_macos "flex" => :build
   uses_from_macos "ncurses"
 
   # Don't remove save folder
   skip_clean "libexec/save"
+
+  # jNetHack 5.0 ships its Japanese sources but its Unix Makefiles no longer
+  # compile or link them (the Windows nmake files still do).
+  patch do
+    file "Patches/jnethack/0001-unix-japanese-sources.patch"
+  end
+
+  # jNetHack 5.0 dropped the POSIX iconv define and the version_string_j
+  # prototype/signature needed by the Japanese sources on Unix.
+  patch do
+    file "Patches/jnethack/0002-unix-japanese-defines.patch"
+  end
+
+  # HarmonyOS libc is not glibc but it does provide backtrace(3).
+  patch do
+    file "Patches/jnethack/0003-ohos-panictrace-libc.patch"
+  end
 
   def install
     # Build everything in-order; no multi builds.
@@ -29,12 +44,10 @@ class Jnethack < Formula
     # Enable wizard mode for all users
     inreplace "sys/unix/sysconf", /^WIZARDS=.*/, "WIZARDS=*"
 
-    platform = OS.mac? ? "macosx10.10" : OS.kernel_name.downcase
+    platform = OS.mac? ? "macOS.500" : "linux.500"
 
     # Only this file is touched by jNetHack, so don't switch on macOS versions
     inreplace "sys/unix/hints/#{platform}" do |s|
-      # macOS clang doesn't support code page 932
-      s.gsub! "-fexec-charset=cp932", "" if OS.mac?
       s.change_make_var! "HACKDIR", libexec
       s.change_make_var! "CHOWN", "true"
       s.change_make_var! "CHGRP", "true"
@@ -43,32 +56,27 @@ class Jnethack < Formula
       # and save files are much tricker. We could set those separately but
       # it's probably not worth the extra trouble. New curses backend is not
       # supported by jNetHack.
-      replace_string = OS.mac? ? "#WANT_WIN_CURSES=1" : "#CFLAGS+=-DEXTRA_SANITY_CHECKS"
-      s.gsub! replace_string, "CFLAGS+=-DVAR_PLAYGROUND='\"#{HOMEBREW_PREFIX}/share/jnethack\"'"
+      s.gsub! "#NHCFLAGS+=-DEXTRA_SANITY_CHECKS",
+              "NHCFLAGS+=-DVAR_PLAYGROUND='\"#{HOMEBREW_PREFIX}/share/jnethack\"'"
     end
 
-    # We use the Linux version due to code page 932 issues, but point the
-    # hints file to macOS
-    inreplace "japanese/set_lnx.sh", "linux", "macosx10.10" if OS.mac?
-    system "sh", "japanese/set_lnx.sh"
+    # NetHack 5.0 needs Lua. jNetHack records the supported Lua release in
+    # submodules/CHKSUMS; use the Makefile helper to fetch and verify it.
+    system "sh", "sys/unix/setup.sh", "sys/unix/hints/#{platform}"
+    system "make", "fetch-lua"
     system "make", "install"
-    bin.install_symlink libexec/"jnethack"
+    bin.install_symlink libexec/"nethack" => "jnethack"
   end
 
-  def post_install
-    # These need to exist (even if empty) otherwise NetHack won't start
-    savedir = HOMEBREW_PREFIX/"share/jnethack"
-    mkdir_p savedir
-    cd savedir do
-      %w[xlogfile logfile perm record].each do |f|
-        touch f
-      end
-      mkdir_p "save"
-      touch "save/.keepme" # preserve on `brew cleanup`
-    end
-    # Set group-writeable for multiuser installs
-    chmod "g+w", savedir
-    chmod "g+w", savedir/"save"
+  post_install_steps do
+    mkdir_p "{{HOMEBREW_PREFIX}}/share/jnethack/save"
+    touch "{{HOMEBREW_PREFIX}}/share/jnethack/xlogfile"
+    touch "{{HOMEBREW_PREFIX}}/share/jnethack/logfile"
+    touch "{{HOMEBREW_PREFIX}}/share/jnethack/perm"
+    touch "{{HOMEBREW_PREFIX}}/share/jnethack/record"
+    touch "{{HOMEBREW_PREFIX}}/share/jnethack/save/.keepme"
+    set_permissions ["{{HOMEBREW_PREFIX}}/share/jnethack", "{{HOMEBREW_PREFIX}}/share/jnethack/save"], "g+w",
+                    recursive: false
   end
 
   test do
