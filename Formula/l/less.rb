@@ -12,7 +12,7 @@ class Less < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6f09878463a1a2a5fdd5e4d11d92307229e96a1a5701714bdcfa2dca49d9223"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb3bc34dc39f4b72f1f1ab91c7fc551b1c02ab51dd1a8aba13e68a4fce404f78"
   end
 
   head do
