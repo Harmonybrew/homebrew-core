@@ -16,7 +16,7 @@ class Libsecret < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5043717c47bc05369b8091aa0e9a98e61f25c56e43399e5f7284edd40ed9ca3c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "afb5ed374a6c83fb1054aa9f48ec605efc095906409acf24824cd97d81a99c7e"
   end
 
   depends_on "docbook-xsl" => :build
