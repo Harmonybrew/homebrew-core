@@ -15,7 +15,6 @@ class Rollup < Formula
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
 
-    # Replace universal binaries with their native slices
     node_modules = libexec/"lib/node_modules/rollup/node_modules"
     deuniversalize_machos node_modules/"fsevents/fsevents.node"
   end
