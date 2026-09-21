@@ -6,7 +6,7 @@ class Nuspell < Formula
   license "LGPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea68116d48aa3e70f2b98295f3b33e807bba6463e085b23c3b4dc048a25536c4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "17aac5147421cc2330bc776bbc89e98fbe07f8fbb1d639c7e98fada772665e13"
   end
 
   depends_on "cmake" => :build
