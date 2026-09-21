@@ -1,0 +1,16 @@
+diff --git a/tests/gettext/gt_01.c b/tests/gettext/gt_01.c
+index f0864421f3ed55e4d29238dbe929a49e6439c436..da1556993a6efe196f654b7cc4a14df7f6543beb 100644
+--- a/tests/gettext/gt_01.c
++++ b/tests/gettext/gt_01.c
+@@ -23,9 +23,9 @@
+ 
+ #include "xo_config.h"
+ 
+-#ifdef HAVE_GCC
++#ifdef HAVE_BSD_STRING_H
+ #include <bsd/string.h>
+-#endif /* HAVE_GCC */
++#endif /* HAVE_BSD_STRING_H */
+ 
+ #include "xo.h"
+ #include "xo_encoder.h"
