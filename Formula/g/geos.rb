@@ -12,7 +12,7 @@ class Geos < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ab763f7ee48d3429ff4a29bda057146851c17255706d52486477bb51a050daf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "79b52800dd8f40577f616f51566f50fcf3e15f3f8902ee272f57ee58a907251c"
   end
 
   depends_on "cmake" => :build
