@@ -12,7 +12,7 @@ class Temporal < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "37e9244f99fd7f62d2bbe93a406b183ac5ff52612291335e0500124a7e73c2db"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "efdeb729d005fe8aa0770aa96cf5d2d09204d6f034399cd35b7b6a07bee3dabf"
   end
 
   depends_on "go" => :build
