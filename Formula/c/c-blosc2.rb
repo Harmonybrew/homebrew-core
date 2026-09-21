@@ -1,14 +1,14 @@
 class CBlosc2 < Formula
   desc "Fast, compressed, persistent binary data store library for C"
   homepage "https://www.blosc.org"
-  url "https://github.com/Blosc/c-blosc2/archive/refs/tags/v3.3.3.tar.gz"
-  sha256 "3ab395116eae3ce0b7488e994224f85cbc858a7a71663af1f938cc5997a7dddd"
+  url "https://github.com/Blosc/c-blosc2/archive/refs/tags/v3.3.4.tar.gz"
+  sha256 "db6ba3ee4f863a3c15794fbba99a4e5704d6a01017799628546152c8f4b06818"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/Blosc/c-blosc2.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "121ef5d45afb6805f6548f2464eed1e80a707e7f15320744add6e00e84087ca1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ff1c2ade7f213dd0280c2e651b1eae39df3b2ccf0fb7f32213d3278160a994d"
   end
 
   depends_on "cmake" => :build
@@ -17,14 +17,14 @@ class CBlosc2 < Formula
 
   on_macos do
     depends_on "llvm" => :build if DevelopmentTools.clang_build_version <= 1400
+
+    fails_with :clang do
+      build 1400
+    end
   end
 
   on_linux do
     depends_on "zlib-ng-compat"
-  end
-
-  fails_with :clang do
-    build 1400
   end
 
   def install
