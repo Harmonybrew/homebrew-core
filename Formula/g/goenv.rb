@@ -1,8 +1,8 @@
 class Goenv < Formula
   desc "Go version management"
   homepage "https://github.com/go-nv/goenv"
-  url "https://github.com/go-nv/goenv/archive/refs/tags/3.1.4.tar.gz"
-  sha256 "a13e7686438f30a7fd6f29205768d68eed6db28fc227346ebdc941582eb3699d"
+  url "https://github.com/go-nv/goenv/archive/refs/tags/3.2.0.tar.gz"
+  sha256 "329c9430bba95df90d360e9588d2ad4258d9918b62bba72480113cbae5875fee"
   license "MIT"
   version_scheme 1
   # TODO: Uncomment when default branch is changed from 'master' to 'main'
@@ -14,10 +14,16 @@ class Goenv < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a31972a9e5a0ccbce63379e462db0ada3b439d80372fe4e6056a812fec741bb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f47558bab8561b863c8fafc17300c9046f34ba894c99a50daa52efd5b263ced8"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[
