@@ -11,7 +11,7 @@ class Chadwick < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e6fedc54d295ea52056420113177f9e48348872a8aa2e6c63b31874f97d02f5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "90f8f25bc60d68ab52ee15cd3698cd44fe9d642fe4915ec9ab016af1c3a9ed90"
   end
 
   def install
