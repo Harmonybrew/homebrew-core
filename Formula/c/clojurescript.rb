@@ -1,8 +1,8 @@
 class Clojurescript < Formula
   desc "Clojure to JS compiler"
   homepage "https://github.com/clojure/clojurescript"
-  url "https://github.com/clojure/clojurescript/releases/download/r1.12.134/cljs.jar"
-  sha256 "89ba5a16fa3b0e74b1206f652c0d14eda5157fdcf8c42f51fc175a4d4c10c48a"
+  url "https://github.com/clojure/clojurescript/releases/download/r1.12.145/cljs.jar"
+  sha256 "fe33197a3e0e8ca9d2c52c3b4413f216ca309a0d67b4cdffe919c236c7f19f0a"
   license "EPL-1.0"
   head "https://github.com/clojure/clojurescript.git", branch: "master"
 
@@ -13,7 +13,7 @@ class Clojurescript < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "34ff3823f59dac5802341929830a0c86694c7022cb635ad1384f9d433826bd4f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "253bead4fee0103d67168783b2a7d837967c3d8dbc6791b35fcec78875b11f2f"
   end
 
   depends_on "node" => :test
@@ -21,7 +21,15 @@ class Clojurescript < Formula
 
   def install
     libexec.install "cljs.jar"
-    bin.write_jar_script libexec/"cljs.jar", "cljsc"
+
+    # 1.12.145 packages `cljs.jar` with `Main-Class: clojure.main`, so the
+    # generic `bin.write_jar_script` wrapper (`java -jar cljs.jar ...`) no
+    # longer reaches the ClojureScript CLI. Launch `cljs.main` explicitly.
+    (bin/"cljsc").write <<~EOS
+      #!/bin/sh
+      export JAVA_HOME="#{Language::Java.overridable_java_home_env[:JAVA_HOME]}"
+      exec "${JAVA_HOME}/bin/java" -cp "#{libexec}/cljs.jar" cljs.main "$@"
+    EOS
   end
 
   def caveats
