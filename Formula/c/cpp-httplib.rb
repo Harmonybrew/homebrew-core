@@ -1,12 +1,12 @@
 class CppHttplib < Formula
   desc "C++ header-only HTTP/HTTPS server and client library"
   homepage "https://github.com/yhirose/cpp-httplib"
-  url "https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.54.1.tar.gz"
-  sha256 "7310f5312e1423830d649b38ed028e9db86303a979ccbfdbd1c4b1574f422dfb"
+  url "https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.56.0.tar.gz"
+  sha256 "41f214d844e3b9117b734a8cc305b6141c5b47d63009681944e03bc31d92b9ca"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f7ea3b06d4b436ddce862ed5baa58fc524a3ee676d709705b23b7e9c7b218672"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b7c537f199c1bd0e202f1b3fae989d5470480b988686572a4c697f3d5850eab"
   end
 
   depends_on "cmake" => :build
@@ -16,14 +16,10 @@ class CppHttplib < Formula
     depends_on "zlib-ng-compat" => :build
   end
 
-  fails_with :clang do
-    build 1300
-    cause <<~EOS
-      include/httplib.h:5278:19: error: no viable overloaded '='
-      request.matches = {};
-      ~~~~~~~~~~~~~~~ ^ ~~
-    EOS
-  end
+  # NOTE(ohos): upstream marks this formula as failing with Apple clang <= 13
+  # (build 1300), but the referenced `request.matches = {}` error no longer
+  # exists in 0.56.0 and OpenHarmony only ships the OHOS clang toolchain. The
+  # upstream guard is therefore dropped; the source builds cleanly with clang 15.
 
   def install
     # Set args for consistent dependencies used in generated CMake config
