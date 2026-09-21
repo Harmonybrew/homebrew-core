@@ -7,7 +7,7 @@ class Libmaxminddb < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "157792636ec41bbef563cc8ac34972999185a870f68d1edaf3b288058e30686c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "206000eaa2900cec9ab70b6b33487d616c72546b0f4ba1736d0383ca4dd2886f"
   end
 
   head do
