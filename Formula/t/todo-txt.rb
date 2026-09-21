@@ -12,7 +12,7 @@ class TodoTxt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f75a4eb2402d63851a900bc14dff27120f612e1f2831cea4c4219655b91f4e37"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa3c96966d9dd5c47089215dd79e32bceea518ac97f74564c41b286c1a7af943"
   end
 
   def install
