@@ -11,10 +11,6 @@ class VulkanVolk < Formula
     regex(/^(?:vulkan[._-])?sdk[._-]v?(\d+(?:\.\d+)+)$/i)
   end
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e00d42bf77ee53a8a8d96a3721bf66e94d50f6578e6973f56d783cf6e270b7fc"
-  end
-
   depends_on "cmake" => :build
   depends_on "vulkan-headers" => [:build, :test]
   depends_on "vulkan-loader"
