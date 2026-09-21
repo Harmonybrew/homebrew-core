@@ -12,8 +12,7 @@ class Clair < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2847084c2344707094a96dfc3714ffe512991f1a80e96c4c24de2a0cb94ea340"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "17b4cd36bcf6ee29796dfa67d59993015229af9b04f0eb3595ab337ed4144318"
   end
 
   depends_on "go" => :build
