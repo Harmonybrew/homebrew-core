@@ -12,7 +12,7 @@ class RosaCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c6f1667a08db082e393b56703320724e0e86fdaa12d317c8b98d6bf913a9003"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "25652d140ca841a969a13c607d62c5b45c75102a506533109fccccb7901030df"
   end
 
   depends_on "go" => :build
