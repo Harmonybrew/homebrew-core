@@ -1,13 +1,25 @@
 class Direvent < Formula
   desc "Monitors events in the file system directories"
   homepage "https://www.gnu.org.ua/software/direvent/direvent.html"
-  url "https://ftpmirror.gnu.org/gnu/direvent/direvent-5.4.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/direvent/direvent-5.4.tar.gz"
-  sha256 "1dbbc6192aab67e345725148603d570c6a2828380c964215762af91524d795ba"
+  url "https://ftpmirror.gnu.org/direvent/direvent-5.5.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/direvent/direvent-5.5.tar.gz"
+  sha256 "0e16c0b4b3e6f7673e9b4f31d81ab01236ad22f83538512f3b2f58f9f96fdcb7"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a8ca1336e600d5758eec50d0edb21764fc975528eb234189349d76e9ad3eeb0f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7985c766170d1ebef13086f1c12a9ed7152cc9cd1c0860f2b913e48c96017135"
+  end
+
+  # Fix macOS build: clock_nanosleep/TIMER_ABSTIME are unavailable.
+  # Issue ref: https://puszcza.gnu.org.ua/bugs/index.php?678
+  patch :DATA
+
+  # OHOS: when brew runs without a TTY (e.g. in `brew test`) COLUMNS is 0.
+  # parseopt then left the right margin at 0, so the wordwrap buffer was never
+  # allocated and the first write dereferenced NULL.  Reject a zero/invalid
+  # COLUMNS and fall back to the default margin.
+  patch do
+    file "Patches/direvent/0001-fix-wordwrap-columns-zero.patch"
   end
 
   def install
@@ -25,3 +37,50 @@ class Direvent < Formula
     assert_match version.to_s, shell_output("#{bin}/direvent --version")
   end
 end
+
+__END__
+--- a/src/progman.c
++++ b/src/progman.c
+@@ -244,6 +244,32 @@
+ 	}
+ }
+
++/*
++ * Sleep until the absolute DEADLINE (CLOCK_MONOTONIC).  Returns non-zero if
++ * interrupted by a signal (so the caller loops again), zero once the deadline
++ * is reached.  clock_nanosleep with TIMER_ABSTIME is not available everywhere
++ * (e.g. macOS), so fall back to a relative nanosleep there.
++ */
++static int
++drain_wait(struct timespec *deadline)
++{
++#ifdef TIMER_ABSTIME
++	return clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, deadline, NULL);
++#else
++	struct timespec now, rel;
++	clock_gettime(CLOCK_MONOTONIC, &now);
++	rel.tv_sec = deadline->tv_sec - now.tv_sec;
++	rel.tv_nsec = deadline->tv_nsec - now.tv_nsec;
++	if (rel.tv_nsec < 0) {
++		rel.tv_nsec += NANOSEC;
++		--rel.tv_sec;
++	}
++	if (rel.tv_sec < 0)
++		return 0;
++	return nanosleep(&rel, NULL);
++#endif
++}
++
+ void
+ process_drain(void)
+ {
+@@ -263,8 +289,7 @@
+
+ 	do {
+ 		process_cleanup(1);
+-	} while (proc_list &&
+-		 clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &ts, NULL));
++	} while (proc_list && drain_wait(&ts));
+
+
+ 	if (proc_list) {
