@@ -6,7 +6,7 @@ class Libredwg < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "782f04f1f304b2096d9713130285aa0996a97a653fcc739d4d0f2ffc24383eeb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3651425521593e18f00d45540272064fae4fc503b3e06ee626f41b4e1bf50f9b"
   end
 
   depends_on "autoconf" => :build
