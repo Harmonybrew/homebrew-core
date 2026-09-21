@@ -1,16 +1,27 @@
 class Talosctl < Formula
   desc "CLI for out-of-band management of Kubernetes nodes created by Talos"
   homepage "https://www.talos.dev/"
-  url "https://github.com/siderolabs/talos/archive/refs/tags/v1.13.9.tar.gz"
-  sha256 "d8f328eb5963a7ee65eab01d1095ab14a127d03a2522c6050dcd0ca2b6447ed5"
+  url "https://github.com/siderolabs/talos/archive/refs/tags/v1.14.1.tar.gz"
+  sha256 "49710f8a98f9c98f88453cc2d5ebbfe5c128183785684a9defbc60ad5c76dd55"
   license "MPL-2.0"
   head "https://github.com/siderolabs/talos.git", branch: "main"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e80bbac632d14e5878a6b9f338a129e21a9967ef6933359abb727078c8a5767"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "82bc53422824bd7385d28cc129d386aade38723bd744c586f83c15cd48264085"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[
@@ -29,6 +40,6 @@ class Talosctl < Formula
     assert_match version.to_s, shell_output("#{bin}/talosctl version 2>&1", 1)
 
     output = shell_output("#{bin}/talosctl list 2>&1", 1)
-    assert_match "error constructing client: failed to determine endpoints", output
+    assert_match "failed to determine endpoints", output
   end
 end
