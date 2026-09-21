@@ -3,8 +3,8 @@ class HermesAgent < Formula
 
   desc "Self-improving AI agent that creates skills from experience"
   homepage "https://hermes-agent.nousresearch.com"
-  url "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v2026.9.14.tar.gz"
-  sha256 "47df72ebd3f9c96d806a94541163f7fe7d7ce5b84f85c1d3787e6dfeea1d7834"
+  url "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v2026.9.21.tar.gz"
+  sha256 "c38cd7639707fe695f94ecd948ee7a9ce7de0c57461e39fb022966d79a692a65"
   license "MIT"
   head "https://github.com/NousResearch/hermes-agent.git", branch: "main"
 
@@ -384,7 +384,10 @@ class HermesAgent < Formula
 
     assert_match "No sessions found", shell_output("#{bin}/hermes sessions list")
     system bin/"hermes", "status"
-    system bin/"hermes", "doctor"
+    # `hermes doctor` exits non-zero while reporting the advisories that are
+    # expected in a clean container (no .env / API keys, non-venv install
+    # layout), so assert on its output instead of its exit status.
+    assert_match "Hermes Doctor", pipe_output("#{bin}/hermes doctor")
 
     # Use --plain: the rich table output renders as an empty string when
     # COLUMNS=0 (set by zsh when brew runs without a TTY, e.g. in CI/containers).
