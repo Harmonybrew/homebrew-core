@@ -1,0 +1,39 @@
+diff --git a/include/extern.h b/include/extern.h
+index 20cc461..2ace200 100644
+--- a/include/extern.h
++++ b/include/extern.h
+@@ -3568,6 +3568,9 @@ extern void vault_gd_watching(unsigned int);
+ /* ### version.c ### */
+ 
+ extern char *version_string(char *, size_t bufsz) NONNULL NONNULLARG1;
++#if 1 /*JP*/
++extern char *version_string_j(char *, size_t bufsz) NONNULL NONNULLARG1;
++#endif
+ extern char *getversionstring(char *, size_t bufsz) NONNULL NONNULLARG1;
+ extern char *status_version(char *, size_t, boolean) NONNULL NONNULLARG1;
+ extern int doversion(void);
+diff --git a/include/unixconf.h b/include/unixconf.h
+index e7ee915..da8879b 100644
+--- a/include/unixconf.h
++++ b/include/unixconf.h
+@@ -64,6 +64,7 @@
+                      * For example, platforms using the GNU libraries,
+                      * Linux, Solaris 2.x
+                      */
++#define POSIX_ICONV /* use POSIX iconv functions */
+ 
+ /* #define RANDOM */ /* if neither random/srandom nor lrand48/srand48
+                         is available from your system */
+diff --git a/src/end.c b/src/end.c
+index 5117116..7999328 100644
+--- a/src/end.c
++++ b/src/end.c
+@@ -674,7 +674,7 @@ dump_everything(
+        but we only have access to the one it finished under */
+     putstr(0, 0, getversionstring(pbuf, sizeof pbuf));
+ #if 1 /*JP*/
+-    putstr(0, 0, version_string_j(pbuf));
++    putstr(0, 0, version_string_j(pbuf, sizeof pbuf));
+ #endif
+     putstr(0, 0, "");
+ 

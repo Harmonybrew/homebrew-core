@@ -1,0 +1,50 @@
+diff --git a/sys/unix/Makefile.src b/sys/unix/Makefile.src
+index 863fa09..6b870eb 100644
+--- a/sys/unix/Makefile.src
++++ b/sys/unix/Makefile.src
+@@ -533,6 +533,10 @@ HACKCSRC = allmain.c alloc.c apply.c artifact.c attrib.c ball.c bones.c \
+ 	   uhitm.c vault.c version.c vision.c weapon.c were.c wield.c \
+ 	   windows.c wizard.c wizcmds.c worm.c worn.c write.c zap.c
+ 
++# JNetHack Japanese-localization sources (not present in upstream NetHack)
++JSRC = ../japanese/jconj.c ../japanese/jlib.c
++JOBJ = $(TARGETPFX)jconj.o $(TARGETPFX)jlib.o
++
+ # all operating-system-dependent .c (for dependencies and such)
+ SYSCSRC = ../sys/share/pcmain.c ../sys/share/pcsys.c \
+ 	../sys/share/pctty.c ../sys/share/pcunix.c \
+@@ -557,10 +561,10 @@ CHAINOBJ = $(TARGETPFX)wc_chainin.o $(TARGETPFX)wc_chainout.o \
+ 	$(TARGETPFX)wc_trace.o
+ 
+ # .c files for this version (for date.h)
+-VERSOURCES = $(HACKCSRC) $(HACKLIBSRC) $(SYSSRC) $(WINSRC) $(CHAINSRC) $(GENCSRC)
++VERSOURCES = $(HACKCSRC) $(HACKLIBSRC) $(JSRC) $(SYSSRC) $(WINSRC) $(CHAINSRC) $(GENCSRC)
+ 
+ # .c files for all versions using this Makefile (for lint and tags)
+-CSOURCES = $(HACKCSRC) $(HACKLIBSRC) $(SYSCSRC) $(WINCSRC) $(CHAINSRC) $(GENCSRC)
++CSOURCES = $(HACKCSRC) $(HACKLIBSRC) $(JSRC) $(SYSCSRC) $(WINCSRC) $(CHAINSRC) $(GENCSRC)
+ 
+ 
+ # all .h files except date.h, which would
+@@ -632,7 +636,7 @@ HOBJ = $(TARGETPFX)allmain.o $(TARGETPFX)alloc.o \
+ 	$(TARGETPFX)wield.o $(TARGETPFX)windows.o $(TARGETPFX)wizard.o \
+ 	$(TARGETPFX)wizcmds.o $(TARGETPFX)worm.o $(TARGETPFX)worn.o \
+ 	$(TARGETPFX)write.o $(TARGETPFX)zap.o \
+-	$(REGEXOBJ) $(RANDOBJ) $(SYSOBJ) $(WINOBJ) \
++	$(JOBJ) $(REGEXOBJ) $(RANDOBJ) $(SYSOBJ) $(WINOBJ) \
+ 	$(HINTOBJ) $(SNDLIBOBJ) $(UUIDOBJ) \
+ 	$(TARGETPFX)version.o 
+ 
+@@ -735,6 +739,12 @@ objects.o:
+ 	$(CC) $(CFLAGS) $(CSTD) -c -o $@ objects.c
+ 	@rm -f $(MAKEDEFS)
+ 
++# JNetHack Japanese-localization objects
++$(TARGETPFX)jconj.o: ../japanese/jconj.c $(HACK_H)
++	$(CC) $(CFLAGS) $(CSTD) -c -o $@ ../japanese/jconj.c
++$(TARGETPFX)jlib.o: ../japanese/jlib.c $(HACK_H)
++	$(CC) $(CFLAGS) $(CSTD) -c -o $@ ../japanese/jlib.c
++
+ # outdated Qt 3 windowport meta-object-compiler output
+ qt3_kde0.moc: ../win/Qt3/qt3_kde0.h
+ 	$(QTDIR)/bin/moc -o qt3kde0.moc ../win/Qt3/qt3_kde0.h
