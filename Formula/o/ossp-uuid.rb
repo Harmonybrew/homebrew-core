@@ -11,7 +11,7 @@ class OsspUuid < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae9dd927aebcd8ac6b28cafa099c9e835d0a23b17869634ec25cbb32f9db774d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "63063e591d0a2de2b90d3039919ca52f21d9d26a1a4e4edfe2957e9794e13b0c"
   end
 
   depends_on "autoconf" => :build
