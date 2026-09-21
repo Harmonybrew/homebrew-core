@@ -13,7 +13,7 @@ class Clojurescript < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "34ff3823f59dac5802341929830a0c86694c7022cb635ad1384f9d433826bd4f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "253bead4fee0103d67168783b2a7d837967c3d8dbc6791b35fcec78875b11f2f"
   end
 
   depends_on "node" => :test
