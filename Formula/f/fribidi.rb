@@ -1,14 +1,18 @@
 class Fribidi < Formula
   desc "Implementation of the Unicode BiDi algorithm"
   homepage "https://github.com/fribidi/fribidi"
-  url "https://github.com/fribidi/fribidi/releases/download/v1.0.16/fribidi-1.0.16.tar.xz"
-  sha256 "1b1cde5b235d40479e91be2f0e88a309e3214c8ab470ec8a2744d82a5a9ea05c"
+  url "https://github.com/fribidi/fribidi/releases/download/v1.0.17/fribidi-1.0.17.tar.xz"
+  sha256 "6949dcde27d41cebad1fd741fcafc36d55a1020d2d872d4a6eb3914caabbada2"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
-  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "35c3e068c27ce5193a52e02d41ebd6150e286fffc7d1eeb3c5a3e99b486b66b1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c88a30f48766b95f9d5837ae5e3a5c48c0c57839b0b4346e7ecd155deddcafe"
   end
+
+  depends_on "help2man" => :build
+  depends_on "pkgconf" => :build
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-debug",
