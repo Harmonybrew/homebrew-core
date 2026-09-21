@@ -6,8 +6,8 @@ class Rollup < Formula
   license all_of: ["ISC", "MIT"]
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e7173a4fc51fa4934f5ce7072e1872e93c91c18c75e75062a5ca67f3b364af4"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa452d5a818d14ec7843610040d50be014badf6c3c349aec02582970f06c44ea"
   end
 
   depends_on "node"
@@ -16,6 +16,7 @@ class Rollup < Formula
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
 
+    # Replace universal binaries with their native slices
     node_modules = libexec/"lib/node_modules/rollup/node_modules"
     deuniversalize_machos node_modules/"fsevents/fsevents.node"
   end
