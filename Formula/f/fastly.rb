@@ -1,26 +1,28 @@
 class Fastly < Formula
   desc "Build, deploy and configure Fastly services"
   homepage "https://www.fastly.com/documentation/reference/cli/"
-  url "https://github.com/fastly/cli/archive/refs/tags/v16.0.0.tar.gz"
-  sha256 "537e2948843eeebfba80cec6f2018ca2bee96c61783ac4f2408fa9602f732f08"
+  url "https://github.com/fastly/cli/archive/refs/tags/v16.1.0.tar.gz"
+  sha256 "24a42847712dab326c77d4ac1942478658392be2059f37bc7af642157092912d"
   license "Apache-2.0"
   head "https://github.com/fastly/cli.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "823ede8029848d0dcc28b2d98d8478913b4f04cd7f1a987e5cdda8dd66eff916"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5791959c2aae083298b182f9aa97ae22e1fc370ab2c07fa6b6e309e805b2c96d"
   end
 
   depends_on "go" => :build
 
-  def install
-    mv ".fastly/config.toml", "pkg/config/config.toml"
+  allow_network_access! :test
 
+  def fetch
+    system "go", "mod", "download"
+  end
+
+  def install
     os = Utils.safe_popen_read("go", "env", "GOOS").strip
     arch = Utils.safe_popen_read("go", "env", "GOARCH").strip
 
     ldflags = %W[
-      -s -w
       -X github.com/fastly/cli/pkg/revision.AppVersion=v#{version}
       -X github.com/fastly/cli/pkg/revision.GitCommit=#{tap.user}
       -X github.com/fastly/cli/pkg/revision.GoHostOS=#{os}
