@@ -6,7 +6,7 @@ class Libcpuid < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d8fcb49d8178b08888ed4285d48816db36f21f3d5fffa7112817b97b7762b74"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "75bc578e94560f9ce7d9b33a0ad18490035e890804056245d5f1d9387df203bd"
   end
 
   head do
