@@ -9,7 +9,7 @@ class CloudformationCli < Formula
   head "https://github.com/aws-cloudformation/cloudformation-cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7df81d5c2dc593452fa0a20a8bd6017807d3175fefdfb7a530e370e519913a1c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9d23b4001317756d06b18ea5288f94f22dee58d42f8fe78ec2be85f00c95958"
   end
 
   depends_on "rust" => :build # for hypothesis
