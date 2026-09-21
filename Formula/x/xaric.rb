@@ -11,7 +11,7 @@ class Xaric < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "624e9ce17eb08e9104de9dfbd3e1d87e769e4173acb555d17c72392bf54bde58"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f74064d1939a6a99a101e158991fdd0a4a6cd9f0fb8de5dfe6189bc7ea5bdf71"
   end
 
   depends_on "openssl@4"
