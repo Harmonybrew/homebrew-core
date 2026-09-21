@@ -1,8 +1,8 @@
 class Libsecret < Formula
   desc "Library for storing/retrieving passwords and other secrets"
   homepage "https://wiki.gnome.org/Projects/Libsecret"
-  url "https://download.gnome.org/sources/libsecret/0.21/libsecret-0.21.7.tar.xz"
-  sha256 "6b452e4750590a2b5617adc40026f28d2f4903de15f1250e1d1c40bfd68ed55e"
+  url "https://download.gnome.org/sources/libsecret/0.21/libsecret-0.21.8.2.tar.xz"
+  sha256 "142948339c5b971d8f6a8c7099521f6fd319b6fe73d2694b4e6d3310ed28b6e6"
   # Excluding GPL-2.0-or-later and Apache-2.0 which are for tests
   license "LGPL-2.1-or-later"
   compatibility_version 1
@@ -16,7 +16,7 @@ class Libsecret < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5043717c47bc05369b8091aa0e9a98e61f25c56e43399e5f7284edd40ed9ca3c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "afb5ed374a6c83fb1054aa9f48ec605efc095906409acf24824cd97d81a99c7e"
   end
 
   depends_on "docbook-xsl" => :build
@@ -38,6 +38,12 @@ class Libsecret < Formula
   # in tool/secret-tool.c.
   patch do
     file "Patches/libsecret/getpass_fix.patch"
+  end
+
+  # OHOS musl's <sys/file.h> doesn't pull in <fcntl.h>, so the O_CREAT/O_RDWR
+  # flags used by the new keyring lock file code are undeclared.
+  patch do
+    file "Patches/libsecret/fcntl_include_fix.patch"
   end
 
   def install

@@ -1,0 +1,10 @@
+--- a/libsecret/secret-file-collection.c	2026-09-20 15:55:18.058703578 +0000
++++ b/libsecret/secret-file-collection.c	2026-09-20 15:55:18.059703583 +0000
+@@ -21,6 +21,7 @@
+ 
+ #include <glib/gstdio.h>
+ 
++#include <fcntl.h>
+ #include <sys/file.h>
+ #include <errno.h>
+ 
