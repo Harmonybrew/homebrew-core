@@ -1,13 +1,13 @@
 class Frps < Formula
   desc "Server app of fast reverse proxy to expose a local server to the internet"
   homepage "https://github.com/fatedier/frp"
-  url "https://github.com/fatedier/frp/archive/refs/tags/v0.70.1.tar.gz"
-  sha256 "67246606f504cb15df72193f1a83911259e92b6a87838cff8850031efd406dc8"
+  url "https://github.com/fatedier/frp/archive/refs/tags/v0.71.0.tar.gz"
+  sha256 "1dd367d6d822a7fce1d3012fce0a6e778bc90c454e2c7baa0eb1e6de6054c61b"
   license "Apache-2.0"
   head "https://github.com/fatedier/frp.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "15dbdc440fc5dc23e947b2eb0a24070bdf213d9d5c8c2cfdf1108528e39d6bfa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "30f423e6b6b500a2d66c6463b1918274202ab1be5ed194b5b7d7373ef46dc593"
   end
 
   depends_on "go" => :build
@@ -16,7 +16,7 @@ class Frps < Formula
   def install
     cd "web/frps" do
       system "npm", "install", *std_npm_args(prefix: false)
-      system "npm", "run", "build"
+      system "npm", "run", "build-only"
     end
 
     ENV["CGO_ENABLED"] = "0"
