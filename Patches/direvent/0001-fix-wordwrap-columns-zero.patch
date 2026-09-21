@@ -1,0 +1,15 @@
+diff --git a/parseopt/wordwrap.c b/parseopt/wordwrap.c
+index 8dc22ca..d02776b 100644
+--- a/parseopt/wordwrap.c
++++ b/parseopt/wordwrap.c
+@@ -133,6 +133,10 @@ detect_right_margin (WORDWRAP_FILE wf)
+     }
+   else
+     r = ws.ws_col;
++
++  if (r == 0)
++    r = DEFAULT_RIGHT_MARGIN;
++
+   return r;
+ }
+ 
