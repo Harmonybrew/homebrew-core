@@ -9,7 +9,7 @@ class Xml2rfc < Formula
   head "https://github.com/ietf-tools/xml2rfc.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dff307e29cbd79514ed4bfd912660292d081979bdcf0c59fb3c7d8e8a9b33167"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c6ae26a7148a6a18dfac25323e09f8cb635f32e4d64a82c6e93edcdae8fd967"
   end
 
   depends_on "certifi" => :no_linkage
