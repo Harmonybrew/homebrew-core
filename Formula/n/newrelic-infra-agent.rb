@@ -2,10 +2,9 @@ class NewrelicInfraAgent < Formula
   desc "New Relic infrastructure agent"
   homepage "https://github.com/newrelic/infrastructure-agent"
   url "https://github.com/newrelic/infrastructure-agent.git",
-      tag:      "1.80.3",
-      revision: "cba5a9988b484da06e150e8369c014bb21f2fc56"
+      tag:      "1.80.4",
+      revision: "5afd0ad46b0257caa5aac1cf1e9c32c9c6e2a5c0"
   license "Apache-2.0"
-  revision 1
   head "https://github.com/newrelic/infrastructure-agent.git", branch: "master"
 
   # Upstream sometimes creates a tag with a stable version format but marks it
