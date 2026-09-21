@@ -14,7 +14,7 @@ class Koka < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a584b35ce405dc8335f4e57cdb7421dac1c0c0b0c0bfb9cd13afec16b3e1ff7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9029ba8e3b57b06159c6f6f837d6922b6d605110708cb1fdbeaae1a6d2ae0a1c"
   end
 
   depends_on "cabal-install" => :build
