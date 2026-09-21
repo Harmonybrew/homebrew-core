@@ -1,19 +1,27 @@
 class Goresym < Formula
   desc "Go symbol recovery tool"
   homepage "https://github.com/mandiant/GoReSym"
-  url "https://github.com/mandiant/GoReSym/archive/refs/tags/v3.4.tar.gz"
-  sha256 "1c6b703ca1e5db08b93a6d602c826ea6dc7eee8502a0b2f4ad358113d8f513fc"
+  url "https://github.com/mandiant/GoReSym/archive/refs/tags/v3.4.1.tar.gz"
+  sha256 "c8600ad8634aae2166f09af224ac7c257c8ee403acd42d72f6f1276e786a70e8"
   license "MIT"
   head "https://github.com/mandiant/GoReSym.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a417d7629ec4ec9adb70484d9b9320d2f9d9f140c7b8235321b9d70e13a7c9bb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d084b9340e6b52c1e0b06d2e608bc1ede2fb823cce3024a58b449eb6ad4a9ca8"
   end
 
-  depends_on "go" => :build
+  # TODO: unpin go@1.26 when goresym supports go 1.27
+  # ref: https://github.com/mandiant/GoReSym/issues/90
+  depends_on "go@1.26" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
