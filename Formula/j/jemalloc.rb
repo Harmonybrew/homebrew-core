@@ -6,7 +6,7 @@ class Jemalloc < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e91e83f78b2bcb9794b709ce1eccfc6fa30b138c1ec40a53c4ebd22358a982bb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9551462e16b29fb13830ce38f9270cf52e6c099dfa50e267db8ce86b239ff5d1"
   end
 
   head do
