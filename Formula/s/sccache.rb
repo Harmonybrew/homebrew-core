@@ -12,7 +12,7 @@ class Sccache < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "41f2474e4d36b1de33f2bc8f8cea13814be19ce047f2a1a64538c5876f800111"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f29f610364c63aa7e91be948a207ca507b518cb3dda7b2f4fd3d258ba51a99c0"
   end
 
   depends_on "cmake" => :build
