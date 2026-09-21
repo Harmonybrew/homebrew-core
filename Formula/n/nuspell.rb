@@ -1,12 +1,12 @@
 class Nuspell < Formula
   desc "Fast and safe spellchecking C++ library"
   homepage "https://nuspell.github.io/"
-  url "https://github.com/nuspell/nuspell/archive/refs/tags/v5.1.8.tar.gz"
-  sha256 "4221df51003a4406717440f617044e03f916dfcb900e2d1f13902c533b0969f8"
+  url "https://github.com/nuspell/nuspell/archive/refs/tags/v5.1.9.tar.gz"
+  sha256 "658a28d2c622b6da5271544043a5b7b3e09881be8516a23efc11c43971b4b046"
   license "LGPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea68116d48aa3e70f2b98295f3b33e807bba6463e085b23c3b4dc048a25536c4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "17aac5147421cc2330bc776bbc89e98fbe07f8fbb1d639c7e98fada772665e13"
   end
 
   depends_on "cmake" => :build
@@ -14,6 +14,8 @@ class Nuspell < Formula
   depends_on "pandoc" => :build
   depends_on "pkgconf" => :test
   depends_on "icu4c@78"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DCMAKE_INSTALL_RPATH=#{rpath}", *std_cmake_args
@@ -28,7 +30,7 @@ class Nuspell < Formula
 
     (testpath/"test.txt").write("helloo\nworlld")
     assert_match <<~EOS, shell_output("#{bin}/nuspell test.txt 2>&1", 1)
-      INFO: Locale LC_CTYPE=en_US.UTF-8, Input encoding=UTF-8, Output encoding=UTF-8
+      INFO: Input encoding=UTF-8, Output encoding=UTF-8
       ERROR: Dictionary en_US not found
     EOS
 
