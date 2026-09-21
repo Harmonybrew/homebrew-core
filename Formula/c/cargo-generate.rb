@@ -7,7 +7,7 @@ class CargoGenerate < Formula
   head "https://github.com/cargo-generate/cargo-generate.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a1850d075b09acb079ab260fd2bc901faf755e59b1554d16894e32211abc176"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "790a4d6551bab4258087baeaf6f08dccf0a6e21f9a4ab4dfba3969316ab861f7"
   end
 
   depends_on "cmake" => :build
