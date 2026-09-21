@@ -1,8 +1,8 @@
 class TodoTxt < Formula
   desc "Minimal, todo.txt-focused editor"
   homepage "http://todotxt.org/"
-  url "https://github.com/todotxt/todo.txt-cli/releases/download/v2.13.0/todo.txt_cli-2.13.0.tar.gz"
-  sha256 "d3b925434029aac212213c103fb6573a4f960c74dd467a3efac9bd9afe89d15f"
+  url "https://github.com/todotxt/todo.txt-cli/releases/download/v2.14.0/todo.txt_cli-2.14.0.tar.gz"
+  sha256 "71a703ecbf79a163f1aa9b831e7ea0e6036cdbb06fdfc6b5c3502b627efb873d"
   license "GPL-3.0-only"
   head "https://github.com/todotxt/todo.txt-cli.git", branch: "master"
 
@@ -12,7 +12,7 @@ class TodoTxt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f75a4eb2402d63851a900bc14dff27120f612e1f2831cea4c4219655b91f4e37"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa3c96966d9dd5c47089215dd79e32bceea518ac97f74564c41b286c1a7af943"
   end
 
   def install
@@ -24,13 +24,13 @@ class TodoTxt < Formula
   def caveats
     <<~EOS
       To configure, copy the default config to your HOME and edit it:
-        cp #{prefix}/todo.cfg ~/.todo.cfg
+        cp -n "#{opt_prefix}/todo.cfg" ~/.todo.cfg
     EOS
   end
 
   test do
     cp prefix/"todo.cfg", testpath/".todo.cfg"
-    inreplace testpath/".todo.cfg", "export TODO_DIR=${HOME:-$USERPROFILE}", "export TODO_DIR=#{testpath}"
+    inreplace testpath/".todo.cfg", ': ${TODO_DIR:="${HOME:-$USERPROFILE}"}', ": ${TODO_DIR:=\"#{testpath}\"}"
     system bin/"todo.sh", "add", "Hello World!"
     system bin/"todo.sh", "list"
   end
