@@ -16,7 +16,7 @@ class HapiFhirCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "66ac184aa14bebd2090880e55391cbae1778eb26b3672ab4ec08e536ec349194"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c27b3f4f9cd68aeee3d41cdb79fa7a7403021f6ee0bdb325be58b752df5f1d5"
   end
 
   depends_on "openjdk"
