@@ -5,10 +5,6 @@ class QwenCode < Formula
   sha256 "3c683a90a35d2d6e382ec2b964558d2c15310442703e5d57eb5013ae37569d1f"
   license "Apache-2.0"
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "92c88f3c828a15f05317da5a4641deb1849570e23102c776c2a4b5ab63768e1b"
-  end
-
   depends_on "node"
   depends_on "ripgrep"
 
