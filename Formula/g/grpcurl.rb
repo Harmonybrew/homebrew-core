@@ -7,7 +7,7 @@ class Grpcurl < Formula
   head "https://github.com/fullstorydev/grpcurl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "580a98bc606f49670df2eba5c8241fd2ff962d2e842c5d216f210f0b9e296dfd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7bf0eaac2c2c8c64974d951a0c2948fe09e61860808c3a7ceab4c68f712ac8c8"
   end
 
   # TODO: unpin go@1.26 when grpcurl supports go 1.27
