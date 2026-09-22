@@ -6,7 +6,7 @@ class OhosSelfsign < Formula
   license "0BSD"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e92fefef6a5d9fdf9833614c33a677e2c0ec8acf58485cb0c5838e8541fd1fd8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "acc4e5c519f5846153b2b7ae81ececfcb784a2756730fa9a9c843d82c9742401"
   end
 
   def install
