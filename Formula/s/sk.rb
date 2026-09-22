@@ -1,8 +1,8 @@
 class Sk < Formula
   desc "Fuzzy Finder in rust!"
   homepage "https://github.com/skim-rs/skim"
-  url "https://github.com/skim-rs/skim/archive/refs/tags/v5.7.0.tar.gz"
-  sha256 "3a239d8ee284206e5a3891b2fd4e9dfe9150d120a63912b4b764bec2e6ef3966"
+  url "https://github.com/skim-rs/skim/archive/refs/tags/v5.7.1.tar.gz"
+  sha256 "dca8c3e56066415b8ba629726de02cbc132a24d7af9ada46d2baecc75e0270a8"
   license "MIT"
   head "https://github.com/skim-rs/skim.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Sk < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf57d2b99b552344bff3b6b96161f7b85d7a1ba0b4474c216d34b7bfc3b380d0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e0b781fde28e37561be9db48265e30ed3996f1f4d31dbccf58660534cdf7863"
   end
 
   depends_on "rust" => :build
