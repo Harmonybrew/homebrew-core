@@ -1,11 +1,10 @@
 class Nvm < Formula
   desc "Manage multiple Node.js versions"
   homepage "https://github.com/nvm-sh/nvm"
-  url "https://github.com/nvm-sh/nvm/archive/refs/tags/v0.40.7.tar.gz"
-  sha256 "d2fb84dba9914b02cd69b97df35dfca8695b8f22df6128667034d85b69b52d57"
+  url "https://github.com/nvm-sh/nvm/archive/refs/tags/v0.40.8.tar.gz"
+  sha256 "7c5b2c4c78e6447b518860ead1f365056e9a03b3562903439bb401607b05a2ef"
   license "MIT"
   head "https://github.com/nvm-sh/nvm.git", branch: "master"
-  revision 3
 
   # Hardcode the platform identifier to ensure this nvm can run
   # on any minimalist system environment (e.g., DockerHarmony).
@@ -14,7 +13,7 @@ class Nvm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "043a8cecca0e5a45d1feb00afc5a8d4460a327dcba2ce9bb415a91a23e798c3d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "831f189815bfe18a7356a583a790eb155cf8adcc42ae288f6e7ddd90facde640"
   end
 
   def install
