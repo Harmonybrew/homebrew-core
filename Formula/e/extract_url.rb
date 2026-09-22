@@ -4,10 +4,10 @@ class ExtractUrl < Formula
   url "https://github.com/m3m0ryh0l3/extracturl/archive/refs/tags/v1.6.2.tar.gz"
   sha256 "5f0b568d5c9449f477527b4077d8269f1f5e6d6531dfa5eb6ca72dbacab6f336"
   license "BSD-2-Clause"
-  revision 4
+  revision 5
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "74823747f54c8bfe3f89eb59779682f27acde5735ca02eb9ee949793b8a0da3d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "068b65417aa202883aa1425b6f255836e0890ba81cb535cb300bada2f500d3c7"
   end
 
   uses_from_macos "ncurses"
