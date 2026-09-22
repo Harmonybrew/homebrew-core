@@ -1,12 +1,12 @@
 class Pegtl < Formula
   desc "Parsing Expression Grammar Template Library"
   homepage "https://github.com/taocpp/PEGTL"
-  url "https://github.com/taocpp/PEGTL/archive/refs/tags/4.0.1.tar.gz"
-  sha256 "ebc930bd9e3c37fd40771304cd3f318623ed87fe2880d17f514c080d16a12965"
+  url "https://github.com/taocpp/PEGTL/archive/refs/tags/4.0.2.tar.gz"
+  sha256 "0fe55b672cbeaa4dc047b7658f0a5d6aae0d94a5ee25727d25df43f148fc8709"
   license "BSL-1.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c2394f9274c217a6dcf093b34214fb04b62563b4c659412b72ee64d77a173b4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2873faddb140143c839c1284eee88ae59c830d15896dd29fdd36564a5a2a913"
   end
 
   depends_on "cmake" => :build
