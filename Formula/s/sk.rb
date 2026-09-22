@@ -12,7 +12,7 @@ class Sk < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf57d2b99b552344bff3b6b96161f7b85d7a1ba0b4474c216d34b7bfc3b380d0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e0b781fde28e37561be9db48265e30ed3996f1f4d31dbccf58660534cdf7863"
   end
 
   depends_on "rust" => :build
