@@ -1,12 +1,12 @@
 class OhosSelfsign < Formula
   desc "Lightweight OpenHarmony binary self-signing tool"
   homepage "https://github.com/hqzing/ohos-selfsign"
-  url "https://github.com/hqzing/ohos-selfsign/archive/refs/tags/v3.0.0.tar.gz"
-  sha256 "d66c9ed4442aa876643a477db1fc77bb48f088b221f2bc3aee21861b937166c4"
+  url "https://github.com/hqzing/ohos-selfsign/archive/refs/tags/v3.1.0.tar.gz"
+  sha256 "ad2ab276874e1165b8d9685866890608ce0e9c4c3a23ba96669e9be202e4f530"
   license "0BSD"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e92fefef6a5d9fdf9833614c33a677e2c0ec8acf58485cb0c5838e8541fd1fd8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "acc4e5c519f5846153b2b7ae81ececfcb784a2756730fa9a9c843d82c9742401"
   end
 
   def install
