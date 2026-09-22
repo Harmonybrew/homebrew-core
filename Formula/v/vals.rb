@@ -1,13 +1,13 @@
 class Vals < Formula
   desc "Helm-like configuration values loader with support for various sources"
   homepage "https://github.com/helmfile/vals"
-  url "https://github.com/helmfile/vals/archive/refs/tags/v0.46.1.tar.gz"
-  sha256 "a97c8e9701713c49ee30e0459948d90f59bd8bb37bea829dfa6bd01a1e4ebbf4"
+  url "https://github.com/helmfile/vals/archive/refs/tags/v0.47.0.tar.gz"
+  sha256 "578a04479e871ce8bad7983a9c8d7a703eb8082a869a23aa00814a24cf54ddd6"
   license "Apache-2.0"
   head "https://github.com/helmfile/vals.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5e0d02b3e8fd8d87b1050088699f73fbb9b9c359ba32dba8f1c62edb28aa15d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "48266e10db5a7c3f83e1020936361b1a1b6453928629949954c249ed402dbeb9"
   end
 
   depends_on "go" => :build
