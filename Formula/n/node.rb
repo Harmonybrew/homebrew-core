@@ -1,8 +1,8 @@
 class Node < Formula
   desc "Open-source, cross-platform JavaScript runtime environment"
   homepage "https://nodejs.org/"
-  url "https://nodejs.org/dist/v26.9.0/node-v26.9.0.tar.xz"
-  sha256 "47b970d88511b429e587b740fa733176909d2a2005a29662f01b05205f58468b"
+  url "https://nodejs.org/dist/v26.10.0/node-v26.10.0.tar.xz"
+  sha256 "7b3a546d33cb7e15a43bdd7a57e0be5d5fd5ffc553e6e4c120033e66f0ba20c5"
   license "MIT"
   head "https://github.com/nodejs/node.git", branch: "main"
 
