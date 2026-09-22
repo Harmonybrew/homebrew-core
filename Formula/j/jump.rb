@@ -7,7 +7,7 @@ class Jump < Formula
   head "https://github.com/gsamokovarov/jump.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b3e037487dceca85c6b953e6f10f045dcf4009ad3f25c23f16530b6797e362f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2657318147baa737e81ea6615439d7fee6f78a59fb273fb193cba1fae03e3e31"
   end
 
   depends_on "go" => :build
