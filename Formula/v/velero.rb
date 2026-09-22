@@ -11,7 +11,7 @@ class Velero < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "07e2171402b68c337ed02a6b65c25fd44d2913c652d8c8fbc0efba9b3181f385"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fc00f030d7e6a787ee6d25f535890e50a0b1e2d865eb988bfecd68696f21ce9f"
   end
 
   depends_on "go" => :build
