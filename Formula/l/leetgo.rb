@@ -7,7 +7,7 @@ class Leetgo < Formula
   head "https://github.com/j178/leetgo.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "48ea0d02b3bdf3784df5f8ebb679f481774daf12194508c6265712039a4d6fce"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9d346b69cbb5c18b96c8ed3f46c6ed293400860da68ceac39073179a1b8fd83"
   end
 
   depends_on "go" => :build
