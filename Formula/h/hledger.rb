@@ -15,7 +15,7 @@ class Hledger < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3468a1a3a1dc02333172bf37ba141176c56e4e51d7a812f0cf41eb9c93a3cc76"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5917eda8f4514586ce601ac358c40d3fc75d63f78f6df13a461c2618911803f"
   end
 
   depends_on "ghc" => :build
