@@ -6,6 +6,10 @@ class ExtractUrl < Formula
   license "BSD-2-Clause"
   revision 5
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "068b65417aa202883aa1425b6f255836e0890ba81cb535cb300bada2f500d3c7"
+  end
+
   uses_from_macos "ncurses"
   uses_from_macos "perl"
 
