@@ -1,14 +1,13 @@
 class Libheif < Formula
   desc "ISO/IEC 23008-12:2017 HEIF file format decoder and encoder"
   homepage "https://www.libde265.org/"
-  url "https://github.com/strukturag/libheif/releases/download/v1.23.4/libheif-1.23.4.tar.gz"
-  sha256 "d0c02b4b0e978f34a1974b6f3eea7975a537bf7a9195ffeea38e7242ff316fdd"
+  url "https://github.com/strukturag/libheif/releases/download/v1.23.5/libheif-1.23.5.tar.gz"
+  sha256 "fd9036064c4432f0550d15072ddf34956a248279ee9aeaff0fba3fa0f77d8f1a"
   license "LGPL-3.0-or-later"
-  revision 1
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f9af2364885635795401556792cbe7e1b5ff44bbe678a2ac61ce2bdef3dbef59"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "caa64b012ff6a42198c550fc9e36b158c0eba59e396f9e6d25e92c26907c66d6"
   end
 
   depends_on "cmake" => :build
