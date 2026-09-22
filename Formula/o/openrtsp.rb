@@ -14,7 +14,7 @@ class Openrtsp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7500688924c69955924761fbd0121b9dec8ef470d01f1f3b4f80af16f111cd7f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "22273f8e154b40f400a7a639002edbfd5a78e4c722b05752c2187db3e459ecdd"
   end
 
   depends_on "openssl@3"
