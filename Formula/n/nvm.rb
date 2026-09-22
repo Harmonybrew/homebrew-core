@@ -13,7 +13,7 @@ class Nvm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "043a8cecca0e5a45d1feb00afc5a8d4460a327dcba2ce9bb415a91a23e798c3d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "831f189815bfe18a7356a583a790eb155cf8adcc42ae288f6e7ddd90facde640"
   end
 
   def install
