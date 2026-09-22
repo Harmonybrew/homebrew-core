@@ -25,7 +25,7 @@ class UtilLinux < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c9d757d1909441e237aa60b27f04c3335e4999cadf375f8a747deaca66b32a80"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1100d9a4b23d1bd5ae894a1e654399ec5c420e8639673bc79c9f489f4867fe4"
   end
 
   keg_only :shadowed_by_macos, "macOS provides the uuid.h header"
