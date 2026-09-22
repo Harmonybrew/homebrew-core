@@ -1,13 +1,13 @@
 class Jump < Formula
   desc "Helps you navigate your file system faster by learning your habits"
   homepage "https://github.com/gsamokovarov/jump"
-  url "https://github.com/gsamokovarov/jump/archive/refs/tags/v0.67.0.tar.gz"
-  sha256 "b54bc4d1173be7ad5e4866f3b76f02c59506cc66b05fafe4aa3854cad1d2d531"
+  url "https://github.com/gsamokovarov/jump/archive/refs/tags/v0.69.0.tar.gz"
+  sha256 "17567f7acd305e2e8093f49e591aa03d74bc5c94204b0461550b0bd8055490af"
   license "MIT"
   head "https://github.com/gsamokovarov/jump.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b3e037487dceca85c6b953e6f10f045dcf4009ad3f25c23f16530b6797e362f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2657318147baa737e81ea6615439d7fee6f78a59fb273fb193cba1fae03e3e31"
   end
 
   depends_on "go" => :build
