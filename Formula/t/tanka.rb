@@ -12,7 +12,7 @@ class Tanka < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "800614eee4fcc48de66324400974d17fad6804ccaaddaab3c1fe019721de6977"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2e2344419af747176809e31da73dc2c99bcff1750ca73800ff7e2dbb261865c"
   end
 
   depends_on "go" => :build
