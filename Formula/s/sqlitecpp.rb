@@ -6,7 +6,7 @@ class Sqlitecpp < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ce5badc5aac30317be2f10d3c62b15a8d16a69858b8511f5951423dbe1863b1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d86fb4ccfcbb253566c1b649e835808ec484edd5f0f906b2ee36e3385f8c786f"
   end
 
   depends_on "cmake" => :build
