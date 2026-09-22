@@ -1,8 +1,8 @@
 class Superseedr < Formula
   desc "BitTorrent Client in your Terminal"
   homepage "https://github.com/Jagalite/superseedr"
-  url "https://github.com/Jagalite/superseedr/archive/refs/tags/v1.0.14.tar.gz"
-  sha256 "cd6f3d31eb5064465f2bcf49260772800048f77d2ee6f54b98b23e1d6642ef14"
+  url "https://github.com/Jagalite/superseedr/archive/refs/tags/v1.0.15.tar.gz"
+  sha256 "ca658aefa9d39656cffc8af2a0005bf27f9d61bc8d97afdb059dbd970cc89bfa"
   license "GPL-3.0-or-later"
   head "https://github.com/Jagalite/superseedr.git", branch: "main"
 
@@ -14,14 +14,36 @@ class Superseedr < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
-  on_linux do
-    depends_on "openssl@3"
-  end
-
   def install
     # jitterentropy (vendored in aws-lc-sys) requires -O0, which the compiler
     # shim overrides; opt out instead of compiling AWS-LC at -O0.
     ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
+
+    # Since 1.0.15 the default `webtorrent` feature pulls in webrtc-util,
+    # which pins nix = "0.26". nix 0.26.4 has no OHOS support: libc treats
+    # target_env = "ohos" like musl, but nix only checks target_env = "musl"
+    # and therefore references symbols/constants that libc does not provide
+    # on the OHOS target (aarch64-unknown-linux-ohos). Vendor the dependency
+    # tree, patch nix to treat OHOS like musl, and mount the patched copy via
+    # [patch.crates-io]. A path source also skips .cargo-checksum.json
+    # verification of the patched crate.
+    system "cargo", "vendor", "--locked", "--versioned-dirs", "vendor"
+    (buildpath/".cargo").mkpath
+    File.write(buildpath/".cargo/config.toml", <<~EOS)
+      [source.crates-io]
+      replace-with = "vendored-sources"
+
+      [source.vendored-sources]
+      directory = "vendor"
+    EOS
+    system "patch", "-p1", "-d", "vendor/nix-0.26.4",
+           "-i", tap.path/"Patches/superseedr/0001-nix-0.26.4-ohos.patch"
+    File.write(buildpath/"Cargo.toml", <<~EOS, mode: "a")
+      [patch.crates-io]
+      nix = { path = "vendor/nix-0.26.4" }
+    EOS
+    system "cargo", "update", "-p", "nix@0.26.4"
+
     system "cargo", "install", *std_cargo_args
   end
 
