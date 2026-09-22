@@ -1,48 +1,53 @@
 class Pnpm < Formula
   desc "Fast, disk space efficient package manager"
   homepage "https://pnpm.io/"
-  url "https://registry.npmjs.org/pnpm/-/pnpm-11.27.1.tgz"
-  sha256 "d50f8841e67ef0b1d82e7c90b240656c7ca04d5f1aa33f06108007c81fd76766"
+  url "https://github.com/pnpm/pnpm/archive/refs/tags/v12.4.2.tar.gz"
+  sha256 "2fca2c303b978c8177c13550b2d0f8e442cf32b833bea7878421f90c18a7c612"
   license "MIT"
-  compatibility_version 1
 
   livecheck do
-    url "https://registry.npmjs.org/pnpm/latest-11"
+    url "https://registry.npmjs.org/pnpm/latest"
     strategy :json do |json|
       json["version"]
     end
   end
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b39acc1e12997a0a12bb4cc3c32c6fcb67f9ae4476291b8b443ec7639f85b9b5"
-  end
-
-  depends_on "node" => [:build, :test]
+  depends_on "cmake" => :build
+  depends_on "pkgconf" => :build
+  depends_on "rust" => :build
 
   conflicts_with "corepack", because: "both install `pnpm` and `pnpx` binaries"
 
-  def install
-    system "npm", "install", *std_npm_args
-    bin.install_symlink libexec.glob("bin/*")
-
-    generate_completions_from_executable(bin/"pnpm", "completion")
-
-    # remove non-native architecture pre-built binaries
-    (libexec/"lib/node_modules/pnpm/dist").glob("**/reflink.*.node").each do |f|
-      next if f.arch == Hardware::CPU.arch
-
-      rm f
-    end
+  patch do
+    file "Patches/pnpm/0001-host-platform-openharmony.patch"
   end
 
-  def caveats
-    <<~EOS
-      pnpm requires a Node installation to function. You can install one with:
-        brew install node
-    EOS
+  deny_network_access!
+
+  def install
+    rm ".cargo/config.toml"
+
+    # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
+
+    system "cargo", "install", *std_cargo_args(path: "pnpm/crates/cli")
+
+    # Upstream ships these beside the binary as shell scripts rather than
+    # symlinks: the `dlx` injection for `pnpx`/`pnx` matches on the name of
+    # the resolved `current_exe`, which a symlink would report as `pnpm`.
+    { "pn" => [], "pnpx" => ["dlx"], "pnx" => ["dlx"] }.each do |name, args|
+      (bin/name).write_env_script opt_bin/"pnpm", *args, {}
+    end
+
+    generate_completions_from_executable(bin/"pnpm", "completion")
   end
 
   test do
+    # `pnpm init` writes a `packageManager` pin naming this exact pnpm, and
+    # every later invocation resolves that pin against the registry, so
+    # anything that must run without network has to come first.
+    assert_match version.to_s, shell_output("#{bin}/pn --version")
+
     system bin/"pnpm", "init"
     assert_path_exists testpath/"package.json", "package.json must exist"
   end
