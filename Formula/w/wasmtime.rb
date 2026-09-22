@@ -16,7 +16,7 @@ class Wasmtime < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ff823730410e32cfd92bc0ecaf467cc73e5adda3e21be70e398bce8518b3583"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "99dbc654a5f71df180e668ae97ab3a49c09b4f6db285f65eba069b687106a86d"
   end
 
   depends_on "cmake" => :build
