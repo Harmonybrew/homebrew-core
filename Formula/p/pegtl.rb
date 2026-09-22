@@ -6,7 +6,7 @@ class Pegtl < Formula
   license "BSL-1.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c2394f9274c217a6dcf093b34214fb04b62563b4c659412b72ee64d77a173b4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2873faddb140143c839c1284eee88ae59c830d15896dd29fdd36564a5a2a913"
   end
 
   depends_on "cmake" => :build
