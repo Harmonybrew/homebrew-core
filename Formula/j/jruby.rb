@@ -11,7 +11,7 @@ class Jruby < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "50be1b26ac5df458f3d9f4295e00ea2147c58ccbede6702800c07f9983101691"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b7e747c58355893099a99b8f3d379cdae6fa936501df9f832903da415b40609"
   end
 
   depends_on "ant" => :build # for jffi
