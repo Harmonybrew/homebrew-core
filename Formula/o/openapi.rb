@@ -7,7 +7,7 @@ class Openapi < Formula
   head "https://github.com/speakeasy-api/openapi.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2953409a201fe8c2359a69a3b22268b66e7ea805bb5d560773764022d0f80ec3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a94c1209d712d7aedb2b95002e035eda5066d3b7c49a8783efc8d506ca9a2349"
   end
 
   depends_on "go" => :build
