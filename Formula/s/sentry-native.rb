@@ -1,8 +1,8 @@
 class SentryNative < Formula
   desc "Sentry SDK for C, C++ and native applications"
   homepage "https://docs.sentry.io/platforms/native/"
-  url "https://github.com/getsentry/sentry-native/archive/refs/tags/0.16.8.tar.gz"
-  sha256 "52cfd10b118985f6f840bac47d4e7ea1c9095b3222513d45317d52000920f69f"
+  url "https://github.com/getsentry/sentry-native/archive/refs/tags/0.17.0.tar.gz"
+  sha256 "e1a3959e6d17346acd2a08e639ad922780e4ee93bc1bfea0ecd36cf18bd40951"
   license "MIT"
 
   bottle do
