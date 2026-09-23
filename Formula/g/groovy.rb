@@ -1,10 +1,9 @@
 class Groovy < Formula
   desc "Java-based scripting language"
   homepage "https://www.groovy-lang.org/"
-  url "https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-5.1.2.zip"
-  sha256 "19cd28c23c34f8b52f1bb602da9186792b7464e35dd8300d84f6735b8ad3965f"
+  url "https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-6.0.0.zip"
+  sha256 "54ab1a877f01da2ed16ed43c1ed7a8d6c36b122714c6959712700e89e6efde7c"
   license "Apache-2.0"
-  revision 1
 
   livecheck do
     url "https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/"
@@ -12,7 +11,7 @@ class Groovy < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b523160e743f4409f5839b6e610c5e3855c0c4ae5127c6caef6db37f1b087e6b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf71569f9d44af4e4e1f5d1ac3348eb2b29f2c4844921920001870c073b4ca84"
   end
 
   depends_on "openjdk"
@@ -39,7 +38,7 @@ class Groovy < Formula
   end
 
   test do
-    output = shell_output("#{bin}/grape install org.activiti activiti-engine 5.16.4")
+    output = shell_output("#{bin}/grape install org.activiti activiti-engine 5.16.4 2>&1")
     assert_match "found org.activiti#activiti-engine;5.16.4", output
     assert_match "65536", pipe_output("#{bin}/groovysh", "println 64*1024\n:exit\n")
   end
