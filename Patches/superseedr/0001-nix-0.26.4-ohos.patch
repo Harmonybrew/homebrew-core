@@ -1,0 +1,470 @@
+diff -ruN nix-0.26.4/src/fcntl.rs nix-0.26.4-ohos-fixed/src/fcntl.rs
+--- nix-0.26.4/src/fcntl.rs	2026-09-23 04:59:36.316181441 +0000
++++ nix-0.26.4-ohos-fixed/src/fcntl.rs	2026-09-23 04:59:36.328181505 +0000
+@@ -104,7 +104,7 @@
+         #[cfg(any(target_os = "dragonfly",
+                   target_os = "freebsd",
+                   target_os = "ios",
+-                  all(target_os = "linux", not(target_env = "musl")),
++                  all(target_os = "linux", not(any(target_env = "musl", target_env = "ohos"))),
+                   target_os = "macos",
+                   target_os = "netbsd",
+                   target_os = "openbsd",
+diff -ruN nix-0.26.4/src/lib.rs nix-0.26.4-ohos-fixed/src/lib.rs
+--- nix-0.26.4/src/lib.rs	2026-09-23 04:59:36.317181446 +0000
++++ nix-0.26.4-ohos-fixed/src/lib.rs	2026-09-23 04:59:36.323181478 +0000
+@@ -114,7 +114,7 @@
+ #[cfg(any(
+     target_os = "dragonfly",
+     target_os = "freebsd",
+-    target_os = "linux",
++    all(target_os = "linux", not(target_env = "ohos")),
+     target_os = "netbsd"
+ ))]
+ feature! {
+diff -ruN nix-0.26.4/src/sys/ioctl/linux.rs nix-0.26.4-ohos-fixed/src/sys/ioctl/linux.rs
+--- nix-0.26.4/src/sys/ioctl/linux.rs	2026-09-23 04:59:36.318181452 +0000
++++ nix-0.26.4-ohos-fixed/src/sys/ioctl/linux.rs	2026-09-23 04:59:36.325181489 +0000
+@@ -1,8 +1,8 @@
+ /// The datatype used for the ioctl number
+-#[cfg(any(target_os = "android", target_env = "musl"))]
++#[cfg(any(target_os = "android", any(target_env = "musl", target_env = "ohos")))]
+ #[doc(hidden)]
+ pub type ioctl_num_type = ::libc::c_int;
+-#[cfg(not(any(target_os = "android", target_env = "musl")))]
++#[cfg(not(any(target_os = "android", any(target_env = "musl", target_env = "ohos"))))]
+ #[doc(hidden)]
+ pub type ioctl_num_type = ::libc::c_ulong;
+ /// The datatype used for the 3rd argument
+diff -ruN nix-0.26.4/src/sys/memfd.rs nix-0.26.4-ohos-fixed/src/sys/memfd.rs
+--- nix-0.26.4/src/sys/memfd.rs	2026-09-23 04:59:36.318181452 +0000
++++ nix-0.26.4-ohos-fixed/src/sys/memfd.rs	2026-09-23 04:59:36.328181505 +0000
+@@ -50,7 +50,7 @@
+                     target_os = "freebsd",
+                     // If the OS is Linux, gnu and musl expose a memfd_create symbol but not uclibc
+                     target_env = "gnu",
+-                    target_env = "musl",
++                    any(target_env = "musl", target_env = "ohos"),
+                 )))]
+             {
+                 libc::memfd_create(name.as_ptr(), flags.bits())
+diff -ruN nix-0.26.4/src/sys/mman.rs nix-0.26.4-ohos-fixed/src/sys/mman.rs
+--- nix-0.26.4/src/sys/mman.rs	2026-09-23 04:59:36.318181452 +0000
++++ nix-0.26.4-ohos-fixed/src/sys/mman.rs	2026-09-23 04:59:36.326181494 +0000
+@@ -59,7 +59,7 @@
+         /// Put the mapping into the first 2GB of the process address space.
+         #[cfg(any(all(any(target_os = "android", target_os = "linux"),
+                       any(target_arch = "x86", target_arch = "x86_64")),
+-                  all(target_os = "linux", target_env = "musl", any(target_arch = "x86", target_arch = "x86_64")),
++                  all(target_os = "linux", any(target_env = "musl", target_env = "ohos"), any(target_arch = "x86", target_arch = "x86_64")),
+                   all(target_os = "freebsd", target_pointer_width = "64")))]
+         #[cfg_attr(docsrs, doc(cfg(all())))]
+         MAP_32BIT;
+diff -ruN nix-0.26.4/src/sys/mod.rs nix-0.26.4-ohos-fixed/src/sys/mod.rs
+--- nix-0.26.4/src/sys/mod.rs	2026-09-23 04:59:36.318181452 +0000
++++ nix-0.26.4-ohos-fixed/src/sys/mod.rs	2026-09-23 04:59:36.326181494 +0000
+@@ -3,7 +3,7 @@
+     target_os = "dragonfly",
+     target_os = "freebsd",
+     target_os = "ios",
+-    all(target_os = "linux", not(target_env = "uclibc")),
++    all(target_os = "linux", not(any(target_env = "uclibc", target_env = "ohos"))),
+     target_os = "macos",
+     target_os = "netbsd"
+ ))]
+diff -ruN nix-0.26.4/src/sys/personality.rs nix-0.26.4-ohos-fixed/src/sys/personality.rs
+--- nix-0.26.4/src/sys/personality.rs	2026-09-23 04:59:36.318181452 +0000
++++ nix-0.26.4-ohos-fixed/src/sys/personality.rs	2026-09-23 04:59:36.328181505 +0000
+@@ -20,7 +20,7 @@
+         /// [`mmap(2)`]: https://man7.org/linux/man-pages/man2/mmap.2.html
+         ADDR_LIMIT_3GB;
+         /// User-space function pointers to signal handlers point to descriptors.
+-        #[cfg(not(any(target_env = "musl", target_env = "uclibc")))]
++        #[cfg(not(any(any(target_env = "musl", target_env = "ohos"), target_env = "uclibc")))]
+         #[cfg_attr(docsrs, doc(cfg(all())))]
+         FDPIC_FUNCPTRS;
+         /// Map page 0 as read-only.
+@@ -42,7 +42,7 @@
+         /// version number.
+         ///
+         /// [`uname(2)`]: https://man7.org/linux/man-pages/man2/uname.2.html
+-        #[cfg(not(any(target_env = "musl", target_env = "uclibc")))]
++        #[cfg(not(any(any(target_env = "musl", target_env = "ohos"), target_env = "uclibc")))]
+         #[cfg_attr(docsrs, doc(cfg(all())))]
+         UNAME26;
+         /// No effects.
+diff -ruN nix-0.26.4/src/sys/ptrace/linux.rs nix-0.26.4-ohos-fixed/src/sys/ptrace/linux.rs
+--- nix-0.26.4/src/sys/ptrace/linux.rs	2026-09-23 04:59:36.319181457 +0000
++++ nix-0.26.4-ohos-fixed/src/sys/ptrace/linux.rs	2026-09-23 04:59:36.326181494 +0000
+@@ -15,7 +15,7 @@
+     any(
+         all(
+             target_arch = "x86_64",
+-            any(target_env = "gnu", target_env = "musl")
++            any(target_env = "gnu", any(target_env = "musl", target_env = "ohos"))
+         ),
+         all(target_arch = "x86", target_env = "gnu")
+     )
+@@ -35,8 +35,8 @@
+ }
+ 
+ libc_enum! {
+-    #[cfg_attr(not(any(target_env = "musl", target_env = "uclibc", target_os = "android")), repr(u32))]
+-    #[cfg_attr(any(target_env = "musl", target_env = "uclibc", target_os = "android"), repr(i32))]
++    #[cfg_attr(not(any(any(target_env = "musl", target_env = "ohos"), target_env = "uclibc", target_os = "android")), repr(u32))]
++    #[cfg_attr(any(any(target_env = "musl", target_env = "ohos"), target_env = "uclibc", target_os = "android"), repr(i32))]
+     /// Ptrace Request enum defining the action to be taken.
+     #[non_exhaustive]
+     pub enum Request {
+@@ -51,28 +51,28 @@
+         PTRACE_KILL,
+         PTRACE_SINGLESTEP,
+         #[cfg(any(all(target_os = "android", target_pointer_width = "32"),
+-                  all(target_os = "linux", any(target_env = "musl",
++                  all(target_os = "linux", any(any(target_env = "musl", target_env = "ohos"),
+                                                target_arch = "mips",
+                                                target_arch = "mips64",
+                                                target_arch = "x86_64",
+                                                target_pointer_width = "32"))))]
+         PTRACE_GETREGS,
+         #[cfg(any(all(target_os = "android", target_pointer_width = "32"),
+-                  all(target_os = "linux", any(target_env = "musl",
++                  all(target_os = "linux", any(any(target_env = "musl", target_env = "ohos"),
+                                                target_arch = "mips",
+                                                target_arch = "mips64",
+                                                target_arch = "x86_64",
+                                                target_pointer_width = "32"))))]
+         PTRACE_SETREGS,
+         #[cfg(any(all(target_os = "android", target_pointer_width = "32"),
+-                  all(target_os = "linux", any(target_env = "musl",
++                  all(target_os = "linux", any(any(target_env = "musl", target_env = "ohos"),
+                                                target_arch = "mips",
+                                                target_arch = "mips64",
+                                                target_arch = "x86_64",
+                                                target_pointer_width = "32"))))]
+         PTRACE_GETFPREGS,
+         #[cfg(any(all(target_os = "android", target_pointer_width = "32"),
+-                  all(target_os = "linux", any(target_env = "musl",
++                  all(target_os = "linux", any(any(target_env = "musl", target_env = "ohos"),
+                                                target_arch = "mips",
+                                                target_arch = "mips64",
+                                                target_arch = "x86_64",
+@@ -80,13 +80,13 @@
+         PTRACE_SETFPREGS,
+         PTRACE_ATTACH,
+         PTRACE_DETACH,
+-        #[cfg(all(target_os = "linux", any(target_env = "musl",
++        #[cfg(all(target_os = "linux", any(any(target_env = "musl", target_env = "ohos"),
+                                            target_arch = "mips",
+                                            target_arch = "mips64",
+                                            target_arch = "x86",
+                                            target_arch = "x86_64")))]
+         PTRACE_GETFPXREGS,
+-        #[cfg(all(target_os = "linux", any(target_env = "musl",
++        #[cfg(all(target_os = "linux", any(any(target_env = "musl", target_env = "ohos"),
+                                            target_arch = "mips",
+                                            target_arch = "mips64",
+                                            target_arch = "x86",
+@@ -204,7 +204,7 @@
+     any(
+         all(
+             target_arch = "x86_64",
+-            any(target_env = "gnu", target_env = "musl")
++            any(target_env = "gnu", any(target_env = "musl", target_env = "ohos"))
+         ),
+         all(target_arch = "x86", target_env = "gnu")
+     )
+@@ -219,7 +219,7 @@
+     any(
+         all(
+             target_arch = "x86_64",
+-            any(target_env = "gnu", target_env = "musl")
++            any(target_env = "gnu", any(target_env = "musl", target_env = "ohos"))
+         ),
+         all(target_arch = "x86", target_env = "gnu")
+     )
+diff -ruN nix-0.26.4/src/sys/signal.rs nix-0.26.4-ohos-fixed/src/sys/signal.rs
+--- nix-0.26.4/src/sys/signal.rs	2026-09-23 04:59:36.319181457 +0000
++++ nix-0.26.4-ohos-fixed/src/sys/signal.rs	2026-09-23 04:59:36.327181499 +0000
+@@ -1069,7 +1069,7 @@
+                 SigevNotify::SigevThreadId{..} => libc::SIGEV_THREAD_ID,
+                 #[cfg(all(target_os = "linux", target_env = "uclibc"))]
+                 SigevNotify::SigevThreadId{..} => libc::SIGEV_THREAD_ID,
+-                #[cfg(any(all(target_os = "linux", target_env = "musl"), target_arch = "mips"))]
++                #[cfg(any(all(target_os = "linux", any(target_env = "musl", target_env = "ohos")), target_arch = "mips"))]
+                 SigevNotify::SigevThreadId{..} => 4  // No SIGEV_THREAD_ID defined
+             };
+             sev.sigev_signo = match sigev_notify {
+diff -ruN nix-0.26.4/src/sys/socket/mod.rs nix-0.26.4-ohos-fixed/src/sys/socket/mod.rs
+--- nix-0.26.4/src/sys/socket/mod.rs	2026-09-23 04:59:36.321181468 +0000
++++ nix-0.26.4-ohos-fixed/src/sys/socket/mod.rs	2026-09-23 04:59:36.327181499 +0000
+@@ -1184,13 +1184,13 @@
+     /// The value of CMSG_LEN on this message.
+     /// Safe because CMSG_LEN is always safe
+     #[cfg(any(target_os = "android",
+-              all(target_os = "linux", not(target_env = "musl"))))]
++              all(target_os = "linux", not(any(target_env = "musl", target_env = "ohos")))))]
+     fn cmsg_len(&self) -> usize {
+         unsafe{CMSG_LEN(self.len() as libc::c_uint) as usize}
+     }
+ 
+     #[cfg(not(any(target_os = "android",
+-                  all(target_os = "linux", not(target_env = "musl")))))]
++                  all(target_os = "linux", not(any(target_env = "musl", target_env = "ohos"))))))]
+     fn cmsg_len(&self) -> libc::c_uint {
+         unsafe{CMSG_LEN(self.len() as libc::c_uint)}
+     }
+diff -ruN nix-0.26.4/src/sys/statfs.rs nix-0.26.4-ohos-fixed/src/sys/statfs.rs
+--- nix-0.26.4/src/sys/statfs.rs	2026-09-23 04:59:36.320181462 +0000
++++ nix-0.26.4-ohos-fixed/src/sys/statfs.rs	2026-09-23 04:59:36.326181494 +0000
+@@ -64,7 +64,7 @@
+ type fs_type_t = libc::c_ulong;
+ #[cfg(all(target_os = "linux", target_arch = "s390x"))]
+ type fs_type_t = libc::c_uint;
+-#[cfg(all(target_os = "linux", target_env = "musl"))]
++#[cfg(all(target_os = "linux", any(target_env = "musl", target_env = "ohos")))]
+ type fs_type_t = libc::c_ulong;
+ #[cfg(all(target_os = "linux", target_env = "uclibc"))]
+ type fs_type_t = libc::c_int;
+@@ -72,7 +72,7 @@
+     target_os = "linux",
+     not(any(
+         target_arch = "s390x",
+-        target_env = "musl",
++        any(target_env = "musl", target_env = "ohos"),
+         target_env = "uclibc"
+     ))
+ ))]
+@@ -83,10 +83,10 @@
+     target_os = "freebsd",
+     target_os = "android",
+     all(target_os = "linux", target_arch = "s390x"),
+-    all(target_os = "linux", target_env = "musl"),
++    all(target_os = "linux", any(target_env = "musl", target_env = "ohos")),
+     all(
+         target_os = "linux",
+-        not(any(target_arch = "s390x", target_env = "musl"))
++        not(any(target_arch = "s390x", any(target_env = "musl", target_env = "ohos")))
+     ),
+ ))]
+ #[derive(Eq, Copy, Clone, PartialEq, Debug)]
+@@ -292,7 +292,7 @@
+ pub const NSFS_MAGIC: FsType = FsType(libc::NSFS_MAGIC as fs_type_t);
+ #[cfg(all(
+     any(target_os = "linux", target_os = "android"),
+-    not(target_env = "musl")
++    not(any(target_env = "musl", target_env = "ohos"))
+ ))]
+ #[allow(missing_docs)]
+ pub const XFS_SUPER_MAGIC: FsType = FsType(libc::XFS_SUPER_MAGIC as fs_type_t);
+@@ -342,7 +342,7 @@
+     /// Optimal transfer block size
+     #[cfg(any(
+         target_os = "android",
+-        all(target_os = "linux", target_env = "musl")
++        all(target_os = "linux", any(target_env = "musl", target_env = "ohos"))
+     ))]
+     #[cfg_attr(docsrs, doc(cfg(all())))]
+     pub fn optimal_transfer_size(&self) -> libc::c_ulong {
+@@ -354,7 +354,7 @@
+         target_os = "linux",
+         not(any(
+             target_arch = "s390x",
+-            target_env = "musl",
++            any(target_env = "musl", target_env = "ohos"),
+             target_env = "uclibc"
+         ))
+     ))]
+@@ -401,7 +401,7 @@
+ 
+     /// Size of a block
+     // f_bsize on linux: https://github.com/torvalds/linux/blob/master/fs/nfs/super.c#L471
+-    #[cfg(all(target_os = "linux", target_env = "musl"))]
++    #[cfg(all(target_os = "linux", any(target_env = "musl", target_env = "ohos")))]
+     #[cfg_attr(docsrs, doc(cfg(all())))]
+     pub fn block_size(&self) -> libc::c_ulong {
+         self.0.f_bsize
+@@ -421,7 +421,7 @@
+         target_os = "linux",
+         not(any(
+             target_arch = "s390x",
+-            target_env = "musl",
++            any(target_env = "musl", target_env = "ohos"),
+             target_env = "uclibc"
+         ))
+     ))]
+@@ -492,7 +492,7 @@
+     }
+ 
+     /// Maximum length of filenames
+-    #[cfg(all(target_os = "linux", target_env = "musl"))]
++    #[cfg(all(target_os = "linux", any(target_env = "musl", target_env = "ohos")))]
+     #[cfg_attr(docsrs, doc(cfg(all())))]
+     pub fn maximum_name_length(&self) -> libc::c_ulong {
+         self.0.f_namelen
+@@ -510,7 +510,7 @@
+         target_os = "linux",
+         not(any(
+             target_arch = "s390x",
+-            target_env = "musl",
++            any(target_env = "musl", target_env = "ohos"),
+             target_env = "uclibc"
+         ))
+     ))]
+diff -ruN nix-0.26.4/src/sys/statvfs.rs nix-0.26.4-ohos-fixed/src/sys/statvfs.rs
+--- nix-0.26.4/src/sys/statvfs.rs	2026-09-23 04:59:36.320181462 +0000
++++ nix-0.26.4-ohos-fixed/src/sys/statvfs.rs	2026-09-23 04:59:36.328181505 +0000
+@@ -58,7 +58,7 @@
+         #[cfg_attr(docsrs, doc(cfg(all())))]
+         ST_NODIRATIME;
+         /// Update access time relative to modify/change time
+-        #[cfg(any(target_os = "android", all(target_os = "linux", not(target_env = "musl"))))]
++        #[cfg(any(target_os = "android", all(target_os = "linux", not(any(target_env = "musl", target_env = "ohos")))))]
+         #[cfg_attr(docsrs, doc(cfg(all())))]
+         ST_RELATIME;
+     }
+diff -ruN nix-0.26.4/src/sys/time.rs nix-0.26.4-ohos-fixed/src/sys/time.rs
+--- nix-0.26.4/src/sys/time.rs	2026-09-23 04:59:36.320181462 +0000
++++ nix-0.26.4-ohos-fixed/src/sys/time.rs	2026-09-23 04:59:36.325181489 +0000
+@@ -1,4 +1,4 @@
+-#[cfg_attr(target_env = "musl", allow(deprecated))]
++#[cfg_attr(any(target_env = "musl", target_env = "ohos"), allow(deprecated))]
+ // https://github.com/rust-lang/libc/issues/1848
+ pub use libc::{suseconds_t, time_t};
+ use libc::{timespec, timeval};
+@@ -256,7 +256,7 @@
+ 
+ impl TimeValLike for TimeSpec {
+     #[inline]
+-    #[cfg_attr(target_env = "musl", allow(deprecated))]
++    #[cfg_attr(any(target_env = "musl", target_env = "ohos"), allow(deprecated))]
+     // https://github.com/rust-lang/libc/issues/1848
+     fn seconds(seconds: i64) -> TimeSpec {
+         assert!(
+@@ -290,7 +290,7 @@
+ 
+     /// Makes a new `TimeSpec` with given number of nanoseconds.
+     #[inline]
+-    #[cfg_attr(target_env = "musl", allow(deprecated))]
++    #[cfg_attr(any(target_env = "musl", target_env = "ohos"), allow(deprecated))]
+     // https://github.com/rust-lang/libc/issues/1848
+     fn nanoseconds(nanoseconds: i64) -> TimeSpec {
+         let (secs, nanos) = div_mod_floor_64(nanoseconds, NANOS_PER_SEC);
+@@ -333,7 +333,7 @@
+ 
+ impl TimeSpec {
+     /// Construct a new `TimeSpec` from its components
+-    #[cfg_attr(target_env = "musl", allow(deprecated))] // https://github.com/rust-lang/libc/issues/1848
++    #[cfg_attr(any(target_env = "musl", target_env = "ohos"), allow(deprecated))] // https://github.com/rust-lang/libc/issues/1848
+     pub const fn new(seconds: time_t, nanoseconds: timespec_tv_nsec_t) -> Self {
+         let mut ts = zero_init_timespec();
+         ts.tv_sec = seconds;
+@@ -349,7 +349,7 @@
+         }
+     }
+ 
+-    #[cfg_attr(target_env = "musl", allow(deprecated))] // https://github.com/rust-lang/libc/issues/1848
++    #[cfg_attr(any(target_env = "musl", target_env = "ohos"), allow(deprecated))] // https://github.com/rust-lang/libc/issues/1848
+     pub const fn tv_sec(&self) -> time_t {
+         self.0.tv_sec
+     }
+@@ -358,7 +358,7 @@
+         self.0.tv_nsec
+     }
+ 
+-    #[cfg_attr(target_env = "musl", allow(deprecated))]
++    #[cfg_attr(any(target_env = "musl", target_env = "ohos"), allow(deprecated))]
+     // https://github.com/rust-lang/libc/issues/1848
+     pub const fn from_duration(duration: Duration) -> Self {
+         let mut ts = zero_init_timespec();
+@@ -500,7 +500,7 @@
+             "TimeVal out of bounds; seconds={}",
+             seconds
+         );
+-        #[cfg_attr(target_env = "musl", allow(deprecated))]
++        #[cfg_attr(any(target_env = "musl", target_env = "ohos"), allow(deprecated))]
+         // https://github.com/rust-lang/libc/issues/1848
+         TimeVal(timeval {
+             tv_sec: seconds as time_t,
+@@ -525,7 +525,7 @@
+             (TV_MIN_SECONDS..=TV_MAX_SECONDS).contains(&secs),
+             "TimeVal out of bounds"
+         );
+-        #[cfg_attr(target_env = "musl", allow(deprecated))]
++        #[cfg_attr(any(target_env = "musl", target_env = "ohos"), allow(deprecated))]
+         // https://github.com/rust-lang/libc/issues/1848
+         TimeVal(timeval {
+             tv_sec: secs as time_t,
+@@ -543,7 +543,7 @@
+             (TV_MIN_SECONDS..=TV_MAX_SECONDS).contains(&secs),
+             "TimeVal out of bounds"
+         );
+-        #[cfg_attr(target_env = "musl", allow(deprecated))]
++        #[cfg_attr(any(target_env = "musl", target_env = "ohos"), allow(deprecated))]
+         // https://github.com/rust-lang/libc/issues/1848
+         TimeVal(timeval {
+             tv_sec: secs as time_t,
+@@ -580,7 +580,7 @@
+ 
+ impl TimeVal {
+     /// Construct a new `TimeVal` from its components
+-    #[cfg_attr(target_env = "musl", allow(deprecated))] // https://github.com/rust-lang/libc/issues/1848
++    #[cfg_attr(any(target_env = "musl", target_env = "ohos"), allow(deprecated))] // https://github.com/rust-lang/libc/issues/1848
+     pub const fn new(seconds: time_t, microseconds: suseconds_t) -> Self {
+         Self(timeval {
+             tv_sec: seconds,
+@@ -596,7 +596,7 @@
+         }
+     }
+ 
+-    #[cfg_attr(target_env = "musl", allow(deprecated))] // https://github.com/rust-lang/libc/issues/1848
++    #[cfg_attr(any(target_env = "musl", target_env = "ohos"), allow(deprecated))] // https://github.com/rust-lang/libc/issues/1848
+     pub const fn tv_sec(&self) -> time_t {
+         self.0.tv_sec
+     }
+diff -ruN nix-0.26.4/src/time.rs nix-0.26.4-ohos-fixed/src/time.rs
+--- nix-0.26.4/src/time.rs	2026-09-23 04:59:36.321181468 +0000
++++ nix-0.26.4-ohos-fixed/src/time.rs	2026-09-23 04:59:36.328181505 +0000
+@@ -162,7 +162,7 @@
+     #[cfg(any(
+         target_os = "emscripten",
+         target_os = "fuchsia",
+-        all(target_os = "linux", target_env = "musl")
++        all(target_os = "linux", any(target_env = "musl", target_env = "ohos"))
+     ))]
+     #[cfg_attr(docsrs, doc(cfg(all())))]
+     pub const CLOCK_SGI_CYCLE: ClockId = ClockId(libc::CLOCK_SGI_CYCLE);
+diff -ruN nix-0.26.4/src/ucontext.rs nix-0.26.4-ohos-fixed/src/ucontext.rs
+--- nix-0.26.4/src/ucontext.rs	2026-09-23 04:59:36.321181468 +0000
++++ nix-0.26.4-ohos-fixed/src/ucontext.rs	2026-09-23 04:59:36.323181478 +0000
+@@ -1,9 +1,9 @@
+-#[cfg(not(target_env = "musl"))]
++#[cfg(not(any(target_env = "musl", target_env = "ohos")))]
+ use crate::errno::Errno;
+ use crate::sys::signal::SigSet;
+-#[cfg(not(target_env = "musl"))]
++#[cfg(not(any(target_env = "musl", target_env = "ohos")))]
+ use crate::Result;
+-#[cfg(not(target_env = "musl"))]
++#[cfg(not(any(target_env = "musl", target_env = "ohos")))]
+ use std::mem;
+ 
+ #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
+@@ -12,7 +12,7 @@
+ }
+ 
+ impl UContext {
+-    #[cfg(not(target_env = "musl"))]
++    #[cfg(not(any(target_env = "musl", target_env = "ohos")))]
+     pub fn get() -> Result<UContext> {
+         let mut context = mem::MaybeUninit::<libc::ucontext_t>::uninit();
+         let res = unsafe { libc::getcontext(context.as_mut_ptr()) };
+@@ -23,7 +23,7 @@
+         })
+     }
+ 
+-    #[cfg(not(target_env = "musl"))]
++    #[cfg(not(any(target_env = "musl", target_env = "ohos")))]
+     pub fn set(&self) -> Result<()> {
+         let res = unsafe {
+             libc::setcontext(&self.context as *const libc::ucontext_t)
