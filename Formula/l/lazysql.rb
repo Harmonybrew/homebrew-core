@@ -12,7 +12,7 @@ class Lazysql < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "487fa1384a8a8a74b61f76a216df3dd96155a3e3ad12ba5e451fa450168d3e40"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "20d30f435e22a23be409ee0dabec7ac322f310502740e51841a1d2eab9a708dd"
   end
 
   depends_on "go" => :build
