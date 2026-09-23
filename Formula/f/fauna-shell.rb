@@ -6,6 +6,10 @@ class FaunaShell < Formula
   license "MPL-2.0"
   revision 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "23cd8c53443936ba90a4355fc30d22a0e8ab6ad540a6b4b931b25ad3d5bdef07"
+  end
+
   # Fauna Service Winding Down, https://news.ycombinator.com/item?id=43414742
   deprecate! date: "2025-06-22", because: :unmaintained
   disable! date: "2026-06-22", because: :unmaintained
