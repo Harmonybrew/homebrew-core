@@ -11,7 +11,7 @@ class TektoncdCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a09e7a9835d3e87ef0906f49c0b9cc9141ae1a24c8d7d44aa3ef4a81e89d345"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9fed0eaea601584b4708cf0aa6e8d50ef9f2a13b9560bea8a15a0b29c377eff"
   end
 
   depends_on "go" => :build
