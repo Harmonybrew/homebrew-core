@@ -9,7 +9,7 @@ class Pycodestyle < Formula
   head "https://github.com/PyCQA/pycodestyle.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "88b4ebed9a4ddf8e5ca9c2f834f92b46b6eefa1b2c1d7000db689814a7abf375"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ceab973f3e8e526d13396f559c2a4145134484503d2d43489e268b2465d2cc7"
   end
 
   depends_on "python@3.14"
