@@ -8,7 +8,7 @@ class SourceToImage < Formula
   head "https://github.com/openshift/source-to-image.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9668052adba374148d00411fe01be8e80ac7e0c44ad75c34685d8b27d19d64d7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad0e49ccf080e407f0238586a57625b82116036d77bc2a38c263a8454c13457a"
   end
 
   depends_on "go" => :build
