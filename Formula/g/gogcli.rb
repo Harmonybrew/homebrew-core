@@ -1,13 +1,13 @@
 class Gogcli < Formula
   desc "Google Suite CLI"
   homepage "https://gogcli.sh"
-  url "https://github.com/steipete/gogcli/archive/refs/tags/v0.40.0.tar.gz"
-  sha256 "d7accd30469f127908466d3970647883e69991d22f4b9613d0e393d324abe5bc"
+  url "https://github.com/steipete/gogcli/archive/refs/tags/v0.41.0.tar.gz"
+  sha256 "13cc07fe249f9ca2affe9320a96ef8fdee98b64f15a14bc1792ceec59d37774b"
   license "MIT"
   head "https://github.com/steipete/gogcli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5993e8c863f718f1c8a7e5285be1f3f108661431871252096698cd979ca3a68a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a07ea9488fcdf5d8b82d2ddd702016a098e20f92e57b9b18b99e1b93b59b173"
   end
 
   depends_on "go" => :build
