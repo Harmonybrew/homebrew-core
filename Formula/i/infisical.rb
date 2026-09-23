@@ -7,7 +7,7 @@ class Infisical < Formula
   head "https://github.com/Infisical/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5a50868f2772abfd3a9356aa9b551a948a61e96f29d350e59cb6a23bdfb151e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a04a40bdcf35a6253e2601e0ca45023f32763157598fac311595d90dad8cbf0"
   end
 
   depends_on "go" => :build
