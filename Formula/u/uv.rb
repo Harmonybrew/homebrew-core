@@ -1,14 +1,14 @@
 class Uv < Formula
   desc "Extremely fast Python package installer and resolver, written in Rust"
   homepage "https://docs.astral.sh/uv/"
-  url "https://github.com/astral-sh/uv/archive/refs/tags/0.12.17.tar.gz"
-  sha256 "04bb7ac3d2fca11dd0e23eea26758e8f19987f764a1135f08a51d528c5e29afc"
+  url "https://github.com/astral-sh/uv/archive/refs/tags/0.12.18.tar.gz"
+  sha256 "19ddf8a5a173d24f3a56e9a625f3fafcc5771eb4b549d629bccfca5fc62cfb34"
   license any_of: ["Apache-2.0", "MIT"]
   compatibility_version 1
   head "https://github.com/astral-sh/uv.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "156fe3f8f56b4eee5e033efb4e1f292875abb5d50842d2ec01df8e9ba5bf40a3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "091df5403cdd7af7e55dcd33610b5dc4020f961657d97ca4265cbd366b6d4afb"
   end
 
   depends_on "cmake" => :build
