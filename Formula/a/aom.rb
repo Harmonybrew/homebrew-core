@@ -2,10 +2,9 @@ class Aom < Formula
   desc "Codec library for encoding and decoding AV1 video streams"
   homepage "https://aomedia.googlesource.com/aom"
   url "https://aomedia.googlesource.com/aom.git",
-      tag:      "v3.15.0",
-      revision: "de4c1d1edc49723a78954d30a83690aa1937422f"
+      tag:      "v3.15.1",
+      revision: "44d0a57786f432d933ff64b653347c66f4d0fa1d"
   license "BSD-2-Clause"
-  revision 1
   head "https://aomedia.googlesource.com/aom.git", branch: "main"
 
   bottle do
