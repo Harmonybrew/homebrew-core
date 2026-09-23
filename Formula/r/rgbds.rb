@@ -1,8 +1,8 @@
 class Rgbds < Formula
   desc "Rednex GameBoy Development System"
   homepage "https://rgbds.gbdev.io"
-  url "https://github.com/gbdev/rgbds/archive/refs/tags/v1.0.3.tar.gz"
-  sha256 "e79e51bdc0e53d8b52b5b9b58a5cbe15d6a380092da67dd625aeca29f6679660"
+  url "https://github.com/gbdev/rgbds/archive/refs/tags/v1.0.4.tar.gz"
+  sha256 "8608aa597bed638f37af6d1cc0752d5e1e02c549f28e3c887fb3e7326cc06351"
   license "MIT"
   head "https://github.com/gbdev/rgbds.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Rgbds < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "22baeff435a80ff2ae749d936b4b50f987b753f97a40b4be55a5ae2d0c3b7386"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c32dd12bece767ab88ab7dbeaaa8f3a49de8c98a1f7cc9b650c6cbbf60ad84b"
   end
 
   depends_on "bison" => :build
