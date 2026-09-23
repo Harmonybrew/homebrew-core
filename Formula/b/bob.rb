@@ -6,7 +6,7 @@ class Bob < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "02d74cb4410597300d2a90ca3d98723884169a1a3316dfaef29a514a0af264d4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f084676d1a586f482bd137a861b50852901a2179e0a881c62bde570c7ba16529"
   end
 
   depends_on "rust" => :build
