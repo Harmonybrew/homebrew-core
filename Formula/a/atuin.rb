@@ -1,13 +1,13 @@
 class Atuin < Formula
   desc "Improved shell history for zsh, bash, fish and nushell"
   homepage "https://atuin.sh/"
-  url "https://github.com/atuinsh/atuin/releases/download/v18.22.0/source.tar.gz"
-  sha256 "46f9d940105791b09d870ca87e8952190dc69f968ea0036502a43840f83a56a0"
+  url "https://github.com/atuinsh/atuin/releases/download/v18.23.0/source.tar.gz"
+  sha256 "64b4b9b0f84ef34bcfa88e992d38cc0b95d3cf1f6d470bb695d3ef0231445b26"
   license "MIT"
   head "https://github.com/atuinsh/atuin.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "61dcd6385ebb8858a2b6e20596cace4c5f756094b20ce89a10b429ffae089149"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2c7e9db44f0a51d2f2f0b7e9f4e154ff9ed1fb9ec563833e1d306961b48f846"
   end
 
   depends_on "pkgconf" => :build
