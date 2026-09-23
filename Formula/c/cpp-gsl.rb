@@ -7,7 +7,7 @@ class CppGsl < Formula
   head "https://github.com/Microsoft/GSL.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "996a3a85fed450ca638d705bffd878c0b4ff4f9f7d696d851a494bc3e86e2326"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "80f72ae4900fabd8b5205e0803ceddd1dc490810ec523a2d0571e3eaf377ae52"
   end
 
   depends_on "cmake" => :build
