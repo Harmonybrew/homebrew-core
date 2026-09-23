@@ -3,8 +3,8 @@ class Jnethack < Formula
   homepage "https://github.com/jnethack/jnethack-release"
   # We use a git checkout to avoid patching the upstream NetHack tarball.
   url "https://github.com/jnethack/jnethack-release.git",
-      tag:      "v5.0.0-0.1",
-      revision: "462be2b48f8b09a8ad466ff9f3d694c6507ca5a4"
+      tag:      "v5.0.0-0.2",
+      revision: "25adee135c4bbd43ac8567664f600b565332435c"
   license "NGPL"
   head "https://github.com/jnethack/jnethack-release.git", branch: "master"
 
