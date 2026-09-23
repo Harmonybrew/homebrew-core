@@ -1,17 +1,24 @@
 class Etcd < Formula
   desc "Key value store for shared configuration and service discovery"
-  homepage "https://github.com/etcd-io/etcd"
+  homepage "https://etcd.io"
   url "https://github.com/etcd-io/etcd.git",
-      tag:      "v3.7.1",
-      revision: "5e7fd0de9a57db03ecc11794dc40403a734c07bb"
+      tag:      "v3.7.2",
+      revision: "68c065e562994b89e333e77b039ad066f933c586"
   license "Apache-2.0"
   head "https://github.com/etcd-io/etcd.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "be391d601578a3e207574cbb8e28afaba11f18a99268425c59458382a6f1da86"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c12612dc9cb49b475684024d2154afce6516a05497c465f23a4bcfa3815390e"
   end
 
   depends_on "go" => :build
+
+  # `test do` block runs a local etcd server
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "make", "build"
@@ -31,8 +38,8 @@ class Etcd < Formula
     etcd_pid = spawn bin/"etcd", "--force-new-cluster", "--logger=zap", "--data-dir=#{testpath}"
     sleep 10
 
-    key_base64 = Base64.strict_encode64("brew_test")
-    value_base64 = Base64.strict_encode64(test_string)
+    key_base64 = ["brew_test"].pack("m0")
+    value_base64 = [test_string].pack("m0")
 
     # PUT the key using the v3 API
     put_payload = { key: key_base64, value: value_base64 }.to_json
@@ -44,7 +51,7 @@ class Etcd < Formula
     response_hash = JSON.parse(curl_output)
 
     retrieved_value_base64 = response_hash.dig("kvs", 0, "value")
-    retrieved_value = Base64.decode64(retrieved_value_base64)
+    retrieved_value = retrieved_value_base64.unpack1("m")
 
     assert_equal test_string, retrieved_value
 
