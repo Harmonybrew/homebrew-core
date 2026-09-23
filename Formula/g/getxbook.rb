@@ -1,10 +1,9 @@
 class Getxbook < Formula
   desc "Tools to download ebooks from various sources"
   homepage "https://njw.name/getxbook/"
-  url "https://njw.name/getxbook/getxbook-1.2.tar.xz"
-  sha256 "7a4b1636ecb6dace814b818d9ff6a68167799b81ac6fc4dca1485efd48cf1c46"
+  url "https://njw.name/getxbook/getxbook-1.3.tar.xz"
+  sha256 "a1b8252a50ba61e7c66a82161af35e08f4e6187e8c2cea1e2a040d167932de18"
   license "ISC"
-  revision 1
 
   livecheck do
     url :homepage
@@ -12,7 +11,7 @@ class Getxbook < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9dfc4a1c1622f97b98f324f14d5f90d4e753612f799ff7aa36c6233f8ca6b559"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ca390bf0ced105eb6e30f5522ca0a67ad51350162e60c27e69e860675ca7ec9"
   end
 
   depends_on "openssl@3"
