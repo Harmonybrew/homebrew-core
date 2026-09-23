@@ -2,13 +2,13 @@ class Ghr < Formula
   desc "Upload multiple artifacts to GitHub Release in parallel"
   # homepage bug report, https://github.com/tcnksm/ghr/issues/168
   homepage "https://github.com/tcnksm/ghr"
-  url "https://github.com/tcnksm/ghr/archive/refs/tags/v0.18.4.tar.gz"
-  sha256 "d95ef0cb78ec9f137c40cadaf2e8ba8858fb495399122abd44ff0b9a82ffd48f"
+  url "https://github.com/tcnksm/ghr/archive/refs/tags/v0.18.5.tar.gz"
+  sha256 "b176fb747a3316999883cdbbc3f48a7512ef4b31b622ca378b64f015dc95a439"
   license "MIT"
   head "https://github.com/tcnksm/ghr.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e9c78f9bc1be0293b206bb6673aab73c2bac0144e4bfc35cf1e6848cfe31319"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d0fde364039f7be6142a8a3679089b9d98c72033a881ddabea6d421c5788c52"
   end
 
   depends_on "go" => :build
