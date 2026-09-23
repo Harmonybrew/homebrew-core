@@ -1,10 +1,9 @@
 class Libomp < Formula
   desc "LLVM's OpenMP runtime library"
   homepage "https://openmp.llvm.org/"
-  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.1/llvm-project-23.1.1.src.tar.xz"
-  sha256 "ebe9be46fe8756d58c5b198ffad0fa2a766257add81a4dc52179bfacc7888ee6"
+  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.2/llvm-project-23.1.2.src.tar.xz"
+  sha256 "c98bbef08a2b4c2613cd50e9aa9ae7b69b1fe6c16b2c40373bc0ab6116fdf78a"
   license "MIT"
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -13,7 +12,7 @@ class Libomp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5783f71943daef630df79b0a8985fbef6ad47deaf55616c447ddabe5c76d994c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e77d172539bde3b7cb4825a1ca30a3e20902f4d3d361dcd16ea7c155efed4f8"
   end
 
   # Ref: https://github.com/Homebrew/homebrew-core/issues/112107
