@@ -6,6 +6,11 @@ class Gzip < Formula
   sha256 "545886cf57fa88a65e967fbf705903d7fcb2567c82c7342493e82e8d7b1a210b"
   license "GPL-3.0-or-later"
 
+  bottle do
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "50fae41538910fcee03732c34881dc7161cec3ec88ae9dacaa4b6fae75a3e91e"
+  end
+
   # gzip 1.15 moved <signal.h> after "gzip.h", whose `head` macro then
   # collides with `struct _aarch64_ctx head` in the aarch64 signal headers.
   # Include <signal.h> first; matches upstream homebrew-core.
