@@ -1,8 +1,8 @@
 class Fetchmail < Formula
   desc "Client for fetching mail from POP, IMAP, ETRN or ODMR-capable servers"
   homepage "https://www.fetchmail.info/"
-  url "https://downloads.sourceforge.net/project/fetchmail/branch_6.6/fetchmail-6.6.7.tar.xz"
-  sha256 "bece8aaaa68e029eed9fd55fffd2adc7dd6cd5e9574d5bf92e2d9208bd97a881"
+  url "https://downloads.sourceforge.net/project/fetchmail/branch_6.6/fetchmail-6.6.8.tar.xz"
+  sha256 "fff279d7ffbf4d9449110f715c0deb5ff5a2b13b317914b6f2c810ea12a0b7e1"
   license all_of: [
     "LGPL-2.1-or-later",
     "ISC",
@@ -10,7 +10,6 @@ class Fetchmail < Formula
     :public_domain,
     "GPL-2.0-or-later" => { with: "openvpn-openssl-exception" },
   ]
-  revision 1
 
   livecheck do
     url :stable
@@ -18,7 +17,7 @@ class Fetchmail < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc0cbff75fbdb93a6ff3ed80c293269b00a60a0e878b03a5da50d2e2b010aaf7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6df12a1216a648a3f1f24e2a1a7aae311707daa2df5e0a847a2ed895e4b60fb1"
   end
 
   depends_on "pkgconf" => :build
