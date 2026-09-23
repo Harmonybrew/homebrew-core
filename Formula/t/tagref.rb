@@ -6,7 +6,7 @@ class Tagref < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8ec2608e6d034344f051a507e772370ffb560d5af2086f1b5668f0e803572c6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "61a064170d9e602fab410992654c6bdec5f44207b1e099854386f25df84137bb"
   end
 
   depends_on "rust" => :build
