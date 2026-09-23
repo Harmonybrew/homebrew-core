@@ -1,13 +1,13 @@
 class Bom < Formula
   desc "Utility to generate SPDX-compliant Bill of Materials manifests"
   homepage "https://kubernetes-sigs.github.io/bom/"
-  url "https://github.com/kubernetes-sigs/bom/archive/refs/tags/v0.7.1.tar.gz"
-  sha256 "3893c25e7ea3b625c7c7c7d2f89cdd53fe6d8d43fac8c587a8f81c920498cca2"
+  url "https://github.com/kubernetes-sigs/bom/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "1d411d8467c7fb9d3ed60d00a99614fb260a96aa533b727d50135b1ac46e9006"
   license "Apache-2.0"
   head "https://github.com/kubernetes-sigs/bom.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "328ac43155f1eac728ae3e5b64ae02f83f723cfe65aaa80f8858a48cbdb573cf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "25fb0c8a30c053a0aef53e1f53b403ec0685aa8d6d3b11dca5bdb14e0652c2dd"
   end
 
   depends_on "go" => :build
