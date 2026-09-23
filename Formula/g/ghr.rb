@@ -8,7 +8,7 @@ class Ghr < Formula
   head "https://github.com/tcnksm/ghr.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e9c78f9bc1be0293b206bb6673aab73c2bac0144e4bfc35cf1e6848cfe31319"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d0fde364039f7be6142a8a3679089b9d98c72033a881ddabea6d421c5788c52"
   end
 
   depends_on "go" => :build
