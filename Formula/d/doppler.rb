@@ -7,7 +7,7 @@ class Doppler < Formula
   head "https://github.com/DopplerHQ/cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e16dc2ddb1c2d865da7107c0171cdef4da7f48055d90e866e222ea23a876ec8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a362c30561e609a370f23a7c0ce04600dcfab866c808a70288a40bed12c8b570"
   end
 
   depends_on "go" => :build
