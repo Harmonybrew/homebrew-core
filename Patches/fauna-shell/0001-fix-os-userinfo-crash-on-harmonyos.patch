@@ -1,0 +1,13 @@
+--- a/dist/cli.cjs
++++ b/dist/cli.cjs
+@@ -103360,8 +103360,8 @@
+ var DEFAULT_FILE_MODE = 438;
+ var DEFAULT_FOLDER_MODE = 511;
+ var DEFAULT_WRITE_OPTIONS = {};
+-var DEFAULT_USER_UID = import_node_os3.default.userInfo().uid;
+-var DEFAULT_USER_GID = import_node_os3.default.userInfo().gid;
++var DEFAULT_USER_UID = (() => { try { return import_node_os3.default.userInfo().uid; } catch(e) { return import_node_process9.default.getuid ? import_node_process9.default.getuid() : 0; } })();
++var DEFAULT_USER_GID = (() => { try { return import_node_os3.default.userInfo().gid; } catch(e) { return import_node_process9.default.getgid ? import_node_process9.default.getgid() : 0; } })();
+ var DEFAULT_TIMEOUT_SYNC = 1e3;
+ var IS_POSIX = !!import_node_process9.default.getuid;
+ var IS_USER_ROOT2 = import_node_process9.default.getuid ? !import_node_process9.default.getuid() : false;
