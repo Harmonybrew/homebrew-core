@@ -1,10 +1,9 @@
 class Groonga < Formula
   desc "Fulltext search engine and column store"
   homepage "https://groonga.org/"
-  url "https://github.com/groonga/groonga/releases/download/v16.1.0/groonga-16.1.0.tar.gz"
-  sha256 "e10370308607bc7b499f0ab880c4f97dd2ad89f85edcf1d2b534e301ae3fb7b3"
+  url "https://github.com/groonga/groonga/releases/download/v16.1.1/groonga-16.1.1.tar.gz"
+  sha256 "f78bb9acbc5a5b4c6e79dd96fbec50d98bd807ff9ba95dc931f0f8df30e1cc8f"
   license "LGPL-2.1-or-later"
-  revision 1
   compatibility_version 1
   head "https://github.com/groonga/groonga.git", branch: "main"
 
