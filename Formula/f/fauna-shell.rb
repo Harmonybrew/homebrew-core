@@ -4,10 +4,10 @@ class FaunaShell < Formula
   url "https://registry.npmjs.org/fauna-shell/-/fauna-shell-4.0.0.tgz"
   sha256 "6dd5c853c1a62e72d6101741a498b3b9fe4db21e68ec2e024541b488b858c77f"
   license "MPL-2.0"
-  revision 1
+  revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a9453bc6c77d4205a2bb1d0da62cc65c94cf12431ee7aa474848b8f4d4e9b67"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "23cd8c53443936ba90a4355fc30d22a0e8ab6ad540a6b4b931b25ad3d5bdef07"
   end
 
   # Fauna Service Winding Down, https://news.ycombinator.com/item?id=43414742
@@ -23,6 +23,14 @@ class FaunaShell < Formula
     # Remove incompatible pre-built binaries
     libexec.glob("lib/node_modules/fauna-shell/dist/{*.node,fauna}")
            .each { |f| rm(f) }
+
+    # Fix os.userInfo() crash on HarmonyOS where getpwuid() returns NULL
+    # (HarmonyOS does not register users in /etc/passwd)
+    patch_dir = File.expand_path("../../Patches/fauna-shell", __dir__)
+    pkg_dir = libexec/"lib/node_modules/fauna-shell"
+    Dir[File.join(patch_dir, "*.patch")].sort.each do |patch_file|
+      system "patch", "-p1", "-d", pkg_dir, "-i", patch_file
+    end
   end
 
   test do
