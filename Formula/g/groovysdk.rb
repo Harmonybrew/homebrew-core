@@ -11,7 +11,7 @@ class Groovysdk < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d7f741a1cdb469c22e6bb2c2e1c2b83db7c86f9ffc2e71cf57bab751bfb43bd3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "058f1339f9354fa7d08e4c7dc15f79100519bca43eae8db610fb89aa497affd4"
   end
 
   depends_on "openjdk"
