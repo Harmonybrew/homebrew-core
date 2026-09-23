@@ -1,13 +1,13 @@
 class Doppler < Formula
   desc "CLI for interacting with Doppler secrets and configuration"
   homepage "https://docs.doppler.com/docs"
-  url "https://github.com/DopplerHQ/cli/archive/refs/tags/3.76.5.tar.gz"
-  sha256 "e354474b8377c4deb91e70e2d8526fa245278e008d0ccd08b9df7c2ba625cdfb"
+  url "https://github.com/DopplerHQ/cli/archive/refs/tags/3.76.6.tar.gz"
+  sha256 "a3c9a4aef2311d220e47e517916d08d7be245f59fcf99288357018aca71bc9a2"
   license "Apache-2.0"
   head "https://github.com/DopplerHQ/cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e16dc2ddb1c2d865da7107c0171cdef4da7f48055d90e866e222ea23a876ec8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a362c30561e609a370f23a7c0ce04600dcfab866c808a70288a40bed12c8b570"
   end
 
   depends_on "go" => :build
