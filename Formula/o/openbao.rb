@@ -2,8 +2,8 @@ class Openbao < Formula
   desc "Provides a software solution to manage, store, and distribute sensitive data"
   homepage "https://openbao.org/"
   url "https://github.com/openbao/openbao.git",
-      tag:      "v2.6.2",
-      revision: "dd9c19c37a878cf4a81b18efb8d6f0599c7da923"
+      tag:      "v2.7.0",
+      revision: "ca305a02daa68b203325daa1b25c18d7a252d4b3"
   license "MPL-2.0"
   head "https://github.com/openbao/openbao.git", branch: "main"
 
