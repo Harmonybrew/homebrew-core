@@ -1,14 +1,13 @@
 class CppGsl < Formula
   desc "Microsoft's C++ Guidelines Support Library"
   homepage "https://github.com/Microsoft/GSL"
-  url "https://github.com/Microsoft/GSL/archive/refs/tags/v5.0.0.tar.gz"
-  sha256 "e646da6ac00a885cfae33dc935e52bb42bd1d05e41b8437cbc25ca3d74930f35"
+  url "https://github.com/Microsoft/GSL/archive/refs/tags/v5.0.1.tar.gz"
+  sha256 "733a87a7eea56db075ee060735ba7616a27c1c55955f264d5473bf9e83294ad0"
   license "MIT"
-  revision 1
   head "https://github.com/Microsoft/GSL.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "996a3a85fed450ca638d705bffd878c0b4ff4f9f7d696d851a494bc3e86e2326"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "80f72ae4900fabd8b5205e0803ceddd1dc490810ec523a2d0571e3eaf377ae52"
   end
 
   depends_on "cmake" => :build
