@@ -2,22 +2,12 @@ class Llvm < Formula
   desc "Next-gen compiler infrastructure"
   homepage "https://llvm.org/"
   license "Apache-2.0" => { with: "LLVM-exception" }
-  revision 3
   compatibility_version 2
   head "https://github.com/llvm/llvm-project.git", branch: "main"
 
   stable do
-    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.1/llvm-project-23.1.1.src.tar.xz"
-    sha256 "ebe9be46fe8756d58c5b198ffad0fa2a766257add81a4dc52179bfacc7888ee6"
-
-    # Fix triple config loading for clang-cl. Scoped to `stable`: main already
-    # contains the fix (a `--HEAD` build must not apply it again).
-    patch do
-      url "https://github.com/llvm/llvm-project/compare/1381ad497b9a6d3da630cbef53cbfa9ddf117bb6...40a8c7c0ff3f688b690e4c74db734de67f0f89e9.diff"
-      sha256 "f6dafd762737eb79761ab7ef814a9fc802ec4bb8d20f46691f07178053b0eb36"
-      type :unofficial
-      resolves "https://github.com/llvm/llvm-project/pull/111397"
-    end
+    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.2/llvm-project-23.1.2.src.tar.xz"
+    sha256 "c98bbef08a2b4c2613cd50e9aa9ae7b69b1fe6c16b2c40373bc0ab6116fdf78a"
   end
 
   livecheck do
@@ -26,7 +16,7 @@ class Llvm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2efc5c12588fc4adf5ba924ad3ec6d71005373e40007f7b2d7359a79014d6b29"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a34b248e305a3b34ae293d0bdcd16966a7fb3aa5c2f7c77fbac30b509d8b100f"
   end
 
   # https://llvm.org/docs/GettingStarted.html#requirement
