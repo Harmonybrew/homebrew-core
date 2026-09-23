@@ -1,12 +1,12 @@
 class VercelCli < Formula
   desc "Command-line interface for Vercel"
   homepage "https://vercel.com/home"
-  url "https://registry.npmjs.org/vercel/-/vercel-59.23.2.tgz"
-  sha256 "050213ead68f8ca8ff643e134407d52850a452098b3d95ac140e05141bcdabd4"
+  url "https://registry.npmjs.org/vercel/-/vercel-59.24.0.tgz"
+  sha256 "43f3e82128854df8c6f2909f82ca51da3620409d1200bedf64c113ec8574e001"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1457fef2a48d53a5193da31758034fedfbdff2339c6df49bd36750ec7c67eb23"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "720fe502b059a549c063cdeadf497eac3ad27ef6ddc3589991feca7ee7143be8"
   end
 
   depends_on "node"
