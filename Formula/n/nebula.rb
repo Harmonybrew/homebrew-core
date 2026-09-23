@@ -1,13 +1,13 @@
 class Nebula < Formula
   desc "Scalable overlay networking tool for connecting computers anywhere"
   homepage "https://github.com/slackhq/nebula"
-  url "https://github.com/slackhq/nebula/archive/refs/tags/v1.11.1.tar.gz"
-  sha256 "bcd5f144aa7bbf06dc62bc64b1734b0f33759b2eb13798ce2d93f16d4afc0ac3"
+  url "https://github.com/slackhq/nebula/archive/refs/tags/v1.11.2.tar.gz"
+  sha256 "0031d1ddd616f5e25dc29f4b67d6a0c58864251be17095a68d15e4d0edb54843"
   license "MIT"
   head "https://github.com/slackhq/nebula.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f7e724c01fba64b2ee78ec13d8181fdca34243c303368720c8a343667ccba01f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2db6ddfb6bde57390b60862b9c6b89eb13b51b9bde47f625b1f1eb06ae84a41"
   end
 
   depends_on "go" => :build
