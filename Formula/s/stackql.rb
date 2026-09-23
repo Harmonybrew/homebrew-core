@@ -1,8 +1,8 @@
 class Stackql < Formula
   desc "SQL interface for arbitrary resources with full CRUD support"
   homepage "https://stackql.io/"
-  url "https://github.com/stackql/stackql/archive/refs/tags/v0.11.669.tar.gz"
-  sha256 "c2d514e25fa0c7813f6905a0cac3d412a28bcc6823db834dbfeb24ad1f845d45"
+  url "https://github.com/stackql/stackql/archive/refs/tags/v0.12.718.tar.gz"
+  sha256 "bad9811684ee9164323c612581774d9163af811f251c6b8367c1b6a442e30ba9"
   license "MIT"
   head "https://github.com/stackql/stackql.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Stackql < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "180887bf7f6490dd47054409f55434054053ac6183c545b2dbd08573219ead7f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "280d00fae7e63a764e923e9641f8afe2aa0c53a4710ae6b4387724e307f72a38"
   end
 
   depends_on "go" => :build
