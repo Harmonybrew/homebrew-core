@@ -6,7 +6,7 @@ class Codeburn < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff9157a8e0b8910c14e18d9a0345d707b83e4e898ab894123286cb231a3a207a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5f880f1a7d2e7bd79b1552818ab8aadbe54b7b6306d8578af13b9807dfeca94"
   end
 
   depends_on "node"
