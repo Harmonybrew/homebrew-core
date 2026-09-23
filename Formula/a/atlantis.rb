@@ -1,8 +1,8 @@
 class Atlantis < Formula
   desc "Terraform Pull Request Automation tool"
   homepage "https://www.runatlantis.io/"
-  url "https://github.com/runatlantis/atlantis/archive/refs/tags/v0.47.1.tar.gz"
-  sha256 "6bcf0bd15d333f52ccadb59c699af19e5cb6980485284aec55bbac093b7097b9"
+  url "https://github.com/runatlantis/atlantis/archive/refs/tags/v0.48.0.tar.gz"
+  sha256 "688d8972dfdfda45e13fbea33257f4b2ba8da1be6cf0b21d9f06ba96b1f5aedf"
   license "Apache-2.0"
   head "https://github.com/runatlantis/atlantis.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Atlantis < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc4b4ab620b159ebe14f1228e816b46d06f5584b3143a171bbc00ff8fe6c5a65"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2142169a81d6d2c0a345d9b020e27828bc6215be879f493d75d8e099dbc5890"
   end
 
   depends_on "go" => :build
