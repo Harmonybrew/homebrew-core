@@ -1,8 +1,8 @@
 class Cog < Formula
   desc "Containers for machine learning"
   homepage "https://cog.run/"
-  url "https://github.com/replicate/cog/archive/refs/tags/v0.22.0.tar.gz"
-  sha256 "1fff8e5d7c62ae14fcbc3e7fea9262e301a6adabd4c75e0f7fa28490e09db78e"
+  url "https://github.com/replicate/cog/archive/refs/tags/v0.23.0.tar.gz"
+  sha256 "1f9ea0139c74c403bc0a63515396247800be1a67682f4e476ced60de2adcbab7"
   license "Apache-2.0"
   head "https://github.com/replicate/cog.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Cog < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dab14bd700fcbc21f9a23ef2e0c93e2bd0dcdab08b935d3af6ca2fd30826598f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e40f9d5e1f61d12b4fc418263da00510eb75ebac2ebdc50e95b8daafefc7d05a"
   end
 
   depends_on "go" => :build
