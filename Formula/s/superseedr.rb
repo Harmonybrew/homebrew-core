@@ -7,7 +7,7 @@ class Superseedr < Formula
   head "https://github.com/Jagalite/superseedr.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc86560bc4f8380145c06dd204bfcaabe0c3d12b04c169094f0a8835df160710"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d097b1d4bf0be5261dcd90fdb350268c7f5e2c507d3012530855ca1a562b1303"
   end
 
   depends_on "cmake" => :build
