@@ -7,7 +7,8 @@ class Gzip < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "33cf059d5ee476e7fff81fd079b1e946f30f28c697e9f1136f87617dd0be7e50"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "50fae41538910fcee03732c34881dc7161cec3ec88ae9dacaa4b6fae75a3e91e"
   end
 
   # gzip 1.15 moved <signal.h> after "gzip.h", whose `head` macro then
