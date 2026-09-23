@@ -1,8 +1,8 @@
 class Codewhale < Formula
   desc "Local-first agent harness for DeepSeek V4 and open models"
   homepage "https://github.com/Hmbown/CodeWhale"
-  url "https://github.com/Hmbown/CodeWhale/archive/refs/tags/v0.9.13.tar.gz"
-  sha256 "53df4f8ffe8d21272fde4e7378b2a5b1c2ffb8496c38bc6341138e3c3a717d71"
+  url "https://github.com/Hmbown/CodeWhale/archive/refs/tags/v0.10.0.tar.gz"
+  sha256 "768bbe90810917d4a989844ff26133412a5c67c6a6b76b334d378de44a936965"
   license "MIT"
   head "https://github.com/Hmbown/CodeWhale.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Codewhale < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ed0754ec96ae5714b5e9feb38078bacb1386246ec4d6442d043fce13226c8a3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "29c43bcbab211fb8d726a696245eb46bc807030c27c5c6dc2860a498eb79e5e6"
   end
 
   depends_on "rust" => :build
