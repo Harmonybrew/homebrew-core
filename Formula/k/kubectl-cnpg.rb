@@ -8,7 +8,7 @@ class KubectlCnpg < Formula
   head "https://github.com/cloudnative-pg/cloudnative-pg.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec60e03c96aa90b51511e810ae1bb931faac71534e7521c83c5a7da27427ba7c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fb8eb03e1953618005a789c4ea2ebc29fdab9ddca6a3aa0de86a9c70af69752"
   end
 
   depends_on "go" => :build
