@@ -21,7 +21,7 @@ class Tor < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9349b55bc2d03ce0521c37886ff02c9ce15ba9beb5b7da1861a43eef90591ac"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "711000bab4a22a28383c8ed9ff85ad6c0e9eaf1e1fef5bea14e87bee094dee9e"
   end
 
   depends_on "pkgconf" => :build
