@@ -1,10 +1,9 @@
 class Herdr < Formula
   desc "Agent multiplexer that lives in your terminal"
   homepage "https://herdr.dev"
-  url "https://github.com/herdrdev/herdr/archive/refs/tags/v0.9.0.tar.gz"
-  sha256 "1e83bff4b05834ed8281e16f1680e8f3e58375a94b2e3f2b3d021e28e293ef9a"
+  url "https://github.com/herdrdev/herdr/archive/refs/tags/v0.9.1.tar.gz"
+  sha256 "03403d3ef80dcf2b954dd5d27eb636e6c4f5279d240b48de272b7f53e4b73093"
   license "Apache-2.0"
-  revision 2
   head "https://github.com/herdrdev/herdr.git", branch: "master"
 
   livecheck do
@@ -18,11 +17,12 @@ class Herdr < Formula
 
   depends_on "rust" => :build
 
-  # zig 0.15.2 needs LLVM 20.x; this tap only has llvm@21. Stage the official
+  # herdr 0.9.1's vendored libghostty-vt requires Zig 0.16.0 (build.zig.zon
+  # minimum_zig_version). This tap has no zig formula, so stage the official
   # prebuilt static release as a build-only tool instead (not distributed).
   resource "zig" do
-    url "https://ziglang.org/download/0.15.2/zig-aarch64-linux-0.15.2.tar.xz"
-    sha256 "958ed7d1e00d0ea76590d27666efbf7a932281b3d7ba0c6b01b0ff26498f667f"
+    url "https://ziglang.org/download/0.16.0/zig-aarch64-linux-0.16.0.tar.xz"
+    sha256 "ea4b09bfb22ec6f6c6ceac57ab63efb6b46e17ab08d21f69f3a48b38e1534f17"
   end
 
   # build.rs's Rust-TARGET→zig-target table doesn't know OHOS; route onto musl.
