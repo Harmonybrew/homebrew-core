@@ -16,19 +16,15 @@
  	landlock: [{
  		allowedExitCodes: [LAUNCHER_FAILURE_EXIT],
  		fatalSignatures: [`${LAUNCHER_BIN}: `],
-@@ -311,12 +313,10 @@
- 			runnerFailureRules: [{ fatalSignatures: this.configuredRunnerFailureSignatures }]
- 		};
- 		const selected = this.selectRunner(policy.mode);
-+		const runnerArgs = this.runnerArgv(selected.runner, policy);
- 		return {
+@@ -320,9 +320,6 @@
+ 		return Promise.resolve({
 -			argv: [
--				...this.runnerArgv(selected.runner, policy),
+-				...runnerArgv,
 -				"--",
 -				...argv
 -			],
 +			// An empty runner argv (unconfined) has no "--" separator.
-+			argv: runnerArgs.length === 0 ? [...argv] : [...runnerArgs, "--", ...argv],
++			argv: runnerArgv.length === 0 ? [...argv] : [...runnerArgv, "--", ...argv],
  			enforcement: selected.enforcement,
  			denialSignatures: DENIAL_SIGNATURES[selected.runner],
  			runnerFailureRules: RUNNER_FAILURE_RULES[selected.runner]

@@ -1,8 +1,8 @@
 class DeepseekHarness < Formula
   desc "Open-source agent harness developed by DeepSeek AI"
   homepage "https://github.com/deepseek-ai/deepseek-harness"
-  url "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.5-rc.3.tgz"
-  sha256 "4977d29233a5928a4ef1c16e44bdc19d77bbf38f16823d54ec87c5b0198830bf"
+  url "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.7-rc.1.tgz"
+  sha256 "efc7f91923ae5e7bc35a654fd80a8eee9d36ed05a141ce61083973182d78cd42"
   license "MIT"
 
   # The npm `next` dist-tag carries the rc line while `latest` lags behind it
@@ -17,7 +17,7 @@ class DeepseekHarness < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9950512de433864e6dbfaad3a2d619b5c22f76481297bcde7789a3c744dd072c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "655557d26d26df313dede4417e9c3fa67cc08e58765137b2fb6692852f9223cd"
   end
 
   depends_on "cmake" => :build

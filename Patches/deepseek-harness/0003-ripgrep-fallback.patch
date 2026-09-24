@@ -1,11 +1,15 @@
 --- a/dsh-tool-fs-search/lib/index.js
 +++ b/dsh-tool-fs-search/lib/index.js
-@@ -122,7 +122,7 @@
- 		const executable = parse(process.execPath);
- 		const executableSidecar = process.platform === "win32" ? join(executable.dir, `${executable.name}-rg.exe`) : `${process.execPath}-rg`;
+@@ -124,5 +124,10 @@
  		if ("pkg" in process && existsSync(executableSidecar)) return executableSidecar;
--		return (await import("@vscode/ripgrep")).rgPath;
-+		try { return (await import("@vscode/ripgrep")).rgPath; } catch { return "rg"; }  /* openharmony: no @vscode/ripgrep platform package */
+-		const dependency = (await import("@vscode/ripgrep")).rgPath;
+-		return process.versions.electron === void 0 ? dependency : dependency.replace(/\.asar(?=[\\/])/u, ".asar.unpacked");
++		try {
++			const dependency = (await import("@vscode/ripgrep")).rgPath;
++			return process.versions.electron === void 0 ? dependency : dependency.replace(/\.asar(?=[\\/])/u, ".asar.unpacked");
++		} catch {
++			// openharmony: @vscode/ripgrep ships no platform package here, so use `rg` from PATH.
++			return "rg";
++		}
  	});
  	return rgPathPromise;
- }

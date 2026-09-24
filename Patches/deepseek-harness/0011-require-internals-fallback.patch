@@ -1,0 +1,54 @@
+--- a/dsh-app-boot/lib/index.js
++++ b/dsh-app-boot/lib/index.js
+@@ -1565,9 +1565,18 @@
+ function internalModules() {
+-	const addon = createRequire(import.meta.url)("node-addon-require-builtin");
+-	const esmModule = addon.requireBuiltin("internal/modules/esm/loader");
+-	const cjsModule = addon.requireBuiltin("internal/modules/cjs/loader");
+-	const cjsHelpers = addon.requireBuiltin("internal/modules/helpers");
+-	const esmUtils = addon.requireBuiltin("internal/modules/esm/utils");
+-	const esmResolve = addon.requireBuiltin("internal/modules/esm/resolve");
++	const require = createRequire(import.meta.url);
++	// OpenHarmony: the native require-builtin binding ships no build for this
++	// platform, so take the internal require that `--expose-internals` enables
++	// (the plugin loader takes the same route) and keep the addon as the fallback.
++	const requireInternal = (id) => {
++		if (process.execArgv.includes("--expose-internals")) try {
++			return require(id);
++		} catch {}
++		return require("node-addon-require-builtin").requireBuiltin(id);
++	};
++	const esmModule = requireInternal("internal/modules/esm/loader");
++	const cjsModule = requireInternal("internal/modules/cjs/loader");
++	const cjsHelpers = requireInternal("internal/modules/helpers");
++	const esmUtils = requireInternal("internal/modules/esm/utils");
++	const esmResolve = requireInternal("internal/modules/esm/resolve");
+ 	const esm = esmModule.getOrInitializeCascadedLoader();
+ 	const modern = "getOrCreateModuleJob" in esm;
+--- a/dsh-app-boot/lib/worker/profile-resolution-bootstrap.js
++++ b/dsh-app-boot/lib/worker/profile-resolution-bootstrap.js
+@@ -461,9 +461,18 @@
+ function internalModules() {
+-	const addon = createRequire(import.meta.url)("node-addon-require-builtin");
+-	const esmModule = addon.requireBuiltin("internal/modules/esm/loader");
+-	const cjsModule = addon.requireBuiltin("internal/modules/cjs/loader");
+-	const cjsHelpers = addon.requireBuiltin("internal/modules/helpers");
+-	const esmUtils = addon.requireBuiltin("internal/modules/esm/utils");
+-	const esmResolve = addon.requireBuiltin("internal/modules/esm/resolve");
++	const require = createRequire(import.meta.url);
++	// OpenHarmony: the native require-builtin binding ships no build for this
++	// platform, so take the internal require that `--expose-internals` enables
++	// (the plugin loader takes the same route) and keep the addon as the fallback.
++	const requireInternal = (id) => {
++		if (process.execArgv.includes("--expose-internals")) try {
++			return require(id);
++		} catch {}
++		return require("node-addon-require-builtin").requireBuiltin(id);
++	};
++	const esmModule = requireInternal("internal/modules/esm/loader");
++	const cjsModule = requireInternal("internal/modules/cjs/loader");
++	const cjsHelpers = requireInternal("internal/modules/helpers");
++	const esmUtils = requireInternal("internal/modules/esm/utils");
++	const esmResolve = requireInternal("internal/modules/esm/resolve");
+ 	const esm = esmModule.getOrInitializeCascadedLoader();
+ 	const modern = "getOrCreateModuleJob" in esm;

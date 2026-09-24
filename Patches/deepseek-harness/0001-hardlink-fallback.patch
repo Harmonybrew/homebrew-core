@@ -2,7 +2,7 @@
 +++ b/dsh-session-persistence-jsonl/lib/index.js
 @@ -1,7 +1,7 @@
  import z from "@deepseek-ai/schemastery";
- import { SessionFormatUnsupportedMigrationError, sessionFormatCatalog } from "@deepseek-ai/dsh-session-format-catalog";
+ import { SessionFormatUnsupportedMigrationError, createSessionFormatCatalogWithChildren, historicalSessionFormatCatalog, sessionFormatCatalog } from "@deepseek-ai/dsh-session-format-catalog";
  import { readdirSync } from "node:fs";
 -import { link, lstat, mkdir, mkdtemp, open, readFile, readdir, realpath, rm, stat, truncate } from "node:fs/promises";
 +import { link, lstat, mkdir, mkdtemp, open, readFile, readdir, realpath, rename, rm, stat, truncate } from "node:fs/promises";
@@ -27,17 +27,13 @@
  			/* v8 ignore next -- link failure is the TOCTOU/IO race guarded above; not reachable in test */
 --- a/dsh-fs-local/lib/index.js
 +++ b/dsh-fs-local/lib/index.js
-@@ -4,8 +4,8 @@
- import z from "@deepseek-ai/schemastery";
- import { FileSystem, FsError, FsTargetKey, FsVersion } from "@deepseek-ai/dsh-fs";
+@@ -8,4 +8,4 @@
  import { randomUUID } from "node:crypto";
--import { createReadStream } from "node:fs";
--import { chmod, link, lstat, mkdir, open, readFile, readdir, realpath, rename, rm, stat } from "node:fs/promises";
-+import { createReadStream, constants as fsConstants } from "node:fs";
-+import { chmod, copyFile, link, lstat, mkdir, open, readFile, readdir, realpath, rename, rm, stat } from "node:fs/promises";
- import { TextDecoder } from "node:util";
- //#region lib/types/win32.js
- /**
+-import { createReadStream, realpath } from "node:fs";
+-import { chmod, link, lstat, mkdir, open, readFile, readdir, rename, rm, stat } from "node:fs/promises";
++import { constants as fsConstants, createReadStream, realpath } from "node:fs";
++import { chmod, copyFile, link, lstat, mkdir, open, readFile, readdir, rename, rm, stat } from "node:fs/promises";
+ import { TextDecoder, promisify } from "node:util";
 @@ -532,7 +532,14 @@
  		if (createIfAbsent !== void 0) try {
  			await linkFile(tempPath, absolutePath);
@@ -57,12 +53,12 @@
 --- a/dsh-attachment-local/lib/index.js
 +++ b/dsh-attachment-local/lib/index.js
 @@ -4,7 +4,7 @@
- import { resolveDshHome } from "@deepseek-ai/dsh-home-paths";
+ import { dshCachePath, resolveDshHome } from "@deepseek-ai/dsh-home-paths";
  import { createHash, randomUUID } from "node:crypto";
  import { constants, createReadStream } from "node:fs";
 -import { chmod, link, mkdir, open, readFile, rename, rm, unlink, writeFile } from "node:fs/promises";
 +import { chmod, copyFile, link, mkdir, open, readFile, rename, rm, unlink, writeFile } from "node:fs/promises";
- import sharp from "sharp";
+ import { createLazyRequire } from "@deepseek-ai/dsh-lazy-require";
  //#region lib/types/compression-limiter.js
  /** Instance-owned concurrency bound for native image transformations. */
 @@ -469,7 +469,15 @@
