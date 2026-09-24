@@ -14,7 +14,8 @@ class LlvmAT21 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ef3b8b49866aaf33a7ace2caa84b003af707cd3462a94fb87c3ed2a4f881658"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91f1dbf1b49194bcb7aaf38f229796c931b3aa2cc76312f831730fb52ef9418a"
   end
 
   keg_only :versioned_formula
@@ -47,7 +48,7 @@ class LlvmAT21 < Formula
   # cmake 4.x's if() parser rejects the extra parens this file wraps its
   # conditions in (CMake bug unrelated to platform, not OHOS-specific).
   patch do
-    file "Patches/llvm@21/0002-cmake4-if-parser-compat.patch"
+    file "Patches/llvm@21/0001-cmake4-if-parser-compat.patch"
   end
 
   # TARGET_TRIPLE is what downstream projects pass as `--target=` when
