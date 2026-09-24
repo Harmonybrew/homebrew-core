@@ -2,8 +2,8 @@ class Flyctl < Formula
   desc "Command-line tools for fly.io services"
   homepage "https://fly.io"
   url "https://github.com/superfly/flyctl.git",
-      tag:      "v0.4.106",
-      revision: "d93903e1728838f55688b4ff91e6f4b70461ff6a"
+      tag:      "v0.4.107",
+      revision: "f523823219e260f757df100064d67ab767306389"
   license "Apache-2.0"
   head "https://github.com/superfly/flyctl.git", branch: "master"
 
@@ -18,7 +18,7 @@ class Flyctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d90b00dfcec3a2afc68d4ded4d30353cf4dbda20be428b9b9d0bce7b232b4c01"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "206dbc5923a92224d92597f266f36fbffdd3fcf9002b25e3160b821e5fe594e3"
   end
 
   depends_on "go" => :build
