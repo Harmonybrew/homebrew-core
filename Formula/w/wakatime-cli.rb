@@ -8,7 +8,7 @@ class WakatimeCli < Formula
   version_scheme 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e16a62b8a4a5535700038586db4e54b405d6411a9a9307609b77cdb9c675921"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a345e4899068f1fe15e68d6ed684dd396c63528aced97e120ab949ba2e954631"
   end
 
   depends_on "go" => :build
