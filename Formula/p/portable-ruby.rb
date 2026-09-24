@@ -16,7 +16,7 @@ class PortableRuby < PortableFormula
   no_autobump! because: "this is a critical package so an auto bump might break Homebrew usability."
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0bf6fedea8a656b10df6d118b9088af07d7f687fa3d0faa54838c67258afe515"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f55c9bb6a41f90c8a318831e3c34864acd65bf2f8f7b2aa08fafbbddeb1f678"
   end
 
   depends_on "autoconf" => :build
