@@ -2,8 +2,8 @@ class Openbao < Formula
   desc "Provides a software solution to manage, store, and distribute sensitive data"
   homepage "https://openbao.org/"
   url "https://github.com/openbao/openbao.git",
-      tag:      "v2.6.2",
-      revision: "dd9c19c37a878cf4a81b18efb8d6f0599c7da923"
+      tag:      "v2.7.0",
+      revision: "ca305a02daa68b203325daa1b25c18d7a252d4b3"
   license "MPL-2.0"
   head "https://github.com/openbao/openbao.git", branch: "main"
 
@@ -13,7 +13,7 @@ class Openbao < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8868b3974fdebf84cf65b128bf2d7ba69cef71840b278367048d8ce57499d410"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8feec072bc4f6120997f9b3f26a03aa9591e0ee023f569b3d17ea11a771df91d"
   end
 
   depends_on "go" => :build
