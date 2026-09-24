@@ -1,8 +1,8 @@
 class RancherCli < Formula
   desc "Unified tool to manage your Rancher server"
   homepage "https://github.com/rancher/cli"
-  url "https://github.com/rancher/cli/archive/refs/tags/v2.15.1.tar.gz"
-  sha256 "99a9a459c2e366944d0fbc238b63077582b807b1cc5cb568653dacf13236b934"
+  url "https://github.com/rancher/cli/archive/refs/tags/v2.15.2.tar.gz"
+  sha256 "77ed5b7cc5ba86962c241ec6e96efc48871c115ee04ec180e43f3b8a44c59973"
   license "Apache-2.0"
   head "https://github.com/rancher/cli.git", branch: "main"
 
@@ -15,7 +15,7 @@ class RancherCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "973b302b902132a396ca0f0d2d2ca57aee9a29d40fb949c0d20cb8e229833197"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c77c8e0d958bfee5063dca91635622319f0bd1549ec76c2bfa162ee80434219c"
   end
 
   depends_on "go" => :build
