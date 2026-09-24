@@ -12,7 +12,7 @@ class Cairo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ad81e9a4af39c87dcefa1bcd7d82cc01c5cbf3c0294ef2365df6070a4e21a5f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2828e32e216758abe0befd676635ecc8ec5cbbe95c2f95ada5669f59be79ee66"
   end
 
   depends_on "meson" => :build
