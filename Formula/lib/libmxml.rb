@@ -7,7 +7,7 @@ class Libmxml < Formula
   head "https://github.com/michaelrsweet/mxml.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "819b2694790dd9402ec3409796ee2f38c3dc04b0841dc661613fe8e4bb187ebf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "05912ab5f8f442e7ce86ab6a98cd5187da6ac7f48800a0a5cf81ac5ac8d5db84"
   end
 
   depends_on "pkgconf" => :test
