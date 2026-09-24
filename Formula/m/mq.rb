@@ -7,7 +7,7 @@ class Mq < Formula
   head "https://github.com/harehare/mq.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "95945272cbaa6e0afdffd9bf65ce7f50f3ecef9010a2d53db2d29b2818f246a6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "85831d2f0ea700eba898232da94a89a8eaeeb8999f108d8eba2b86f0e974db3f"
   end
 
   depends_on "rust" => :build
