@@ -1,13 +1,13 @@
 class Libmxml < Formula
   desc "Mini-XML library"
   homepage "https://michaelrsweet.github.io/mxml/"
-  url "https://github.com/michaelrsweet/mxml/releases/download/v4.0.5/mxml-4.0.5.tar.gz"
-  sha256 "28ecade70e3481e726907e79f8816b9e77d03cb810bccc8535a7a32bb08740c0"
+  url "https://github.com/michaelrsweet/mxml/releases/download/v4.0.6/mxml-4.0.6.tar.gz"
+  sha256 "ec1af6f7a752f63649ad00cf7355cf36366ccf729658a1a4696270de8bd74854"
   license "Apache-2.0"
   head "https://github.com/michaelrsweet/mxml.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "819b2694790dd9402ec3409796ee2f38c3dc04b0841dc661613fe8e4bb187ebf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "05912ab5f8f442e7ce86ab6a98cd5187da6ac7f48800a0a5cf81ac5ac8d5db84"
   end
 
   depends_on "pkgconf" => :test
