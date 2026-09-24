@@ -46,7 +46,7 @@ class LlvmAT22 < Formula
   # cmake 4.x's if() parser rejects the extra parens this file wraps its
   # conditions in (CMake bug unrelated to platform, not OHOS-specific).
   patch do
-    file "Patches/llvm@22/0002-cmake4-if-parser-compat.patch"
+    file "Patches/llvm@22/0001-cmake4-if-parser-compat.patch"
   end
 
   # TARGET_TRIPLE is what downstream projects pass as `--target=` when
