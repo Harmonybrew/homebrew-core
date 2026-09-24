@@ -11,7 +11,7 @@ class FetchCrl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d60ef6f204fe7b57ff25a8757439515f47fd2816fc5df26516ce735c714f4fb4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce1b8b2d7cf08d27f2ae40beec439b6fed6fbe1c32e6a4e7b75597c62c3fc34d"
   end
 
   uses_from_macos "perl"
