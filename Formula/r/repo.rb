@@ -4,13 +4,13 @@ class Repo < Formula
   desc "Repository tool for Android development"
   homepage "https://source.android.com/source/developing.html"
   url "https://gerrit.googlesource.com/git-repo.git",
-      tag:      "v2.68",
-      revision: "8c7e0a683e88cf23f2c4765b26cfa1c917b660f4"
+      tag:      "v2.68.1",
+      revision: "e1e215a14ea5373419acb8753b6865de19d1f122"
   license "Apache-2.0"
   version_scheme 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca4972273ef47b7f65d5894f87cea10630729d8a63a919a381dda85bd22480cc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b7df079ad14b94e8116e698dae4496a3a7b7d2db7d1f6eea95dca4513ceea399"
   end
 
   uses_from_macos "python"
