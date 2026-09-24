@@ -1,0 +1,24 @@
+diff --git a/internal/cmd/install.go b/internal/cmd/install.go
+--- a/internal/cmd/install.go
++++ b/internal/cmd/install.go
+@@ -692,6 +692,20 @@
+ 		return fmt.Errorf("Dolt server is not ready after 10s: %w", lastErr)
+ 	}
+ 
++	// The embedded beads SDK that gt links against seeds the town schema when
++	// EnsureRigIssuePrefix runs during install, but leaves the tables it added
++	// in Dolt's working set. Newer bd releases refuse to run schema migrations
++	// over dirty tables (gastownhall/beads#4566), which aborts `bd init`.
++	// Reconcile the working set first: bd's own recovery path commits at the
++	// current schema and is harmless when there is nothing to commit.
++	reconcileCmd := exec.Command("bd", "dolt", "commit")
++	reconcileCmd.Dir = townPath
++	reconcileCmd.Env = withBeadsDirEnv(filepath.Join(townPath, ".beads"))
++	if reconcileOut, reconcileErr := reconcileCmd.CombinedOutput(); reconcileErr != nil &&
++		!strings.Contains(string(reconcileOut), "nothing to commit") {
++		return fmt.Errorf("reconciling Dolt working set before bd init failed: %s", strings.TrimSpace(string(reconcileOut)))
++	}
++
+ 	// Run: bd init --prefix hq --server
+ 	// Dolt is the only backend since bd v0.51.0; no --backend flag needed.
+ 	// Filter inherited BEADS_DIR so bd init targets this town, not a parent .beads.
