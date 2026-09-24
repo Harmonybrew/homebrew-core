@@ -1,10 +1,9 @@
 class Gradle < Formula
   desc "Open-source build automation tool based on the Groovy and Kotlin DSL"
   homepage "https://www.gradle.org/"
-  url "https://services.gradle.org/distributions/gradle-9.7.1-all.zip"
-  sha256 "92c1a136d76b5017732a66d2e0a648ebff00dd3687d8bff0d0047a1bd904fdf2"
+  url "https://services.gradle.org/distributions/gradle-9.8.0-all.zip"
+  sha256 "46ac66d47f30f3dacfdf306e0b714a91a34fb94a22ba0a744b280933f47bc0cf"
   license "Apache-2.0"
-  revision 1
 
   livecheck do
     url "https://gradle.org/releases/"
