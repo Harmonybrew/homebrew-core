@@ -1,13 +1,13 @@
 class MinioWarp < Formula
   desc "S3 benchmarking tool"
   homepage "https://github.com/minio/warp"
-  url "https://github.com/minio/warp/archive/refs/tags/v1.8.0.tar.gz"
-  sha256 "5f0f8cbffccb4685cb5d1b191337369becf8fdd65277b68b189eb1e9eba6647b"
+  url "https://github.com/minio/warp/archive/refs/tags/v1.8.1.tar.gz"
+  sha256 "b76116e34897c98a4cf8903d5b8cfde14bc0a2a39208027c2690c2b6f5e4f088"
   license "AGPL-3.0-or-later"
   head "https://github.com/minio/warp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ca54cda0282ca90a5db8c1dba46901586e74117e59b66160660ffb1ba3665f2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a19a817162dd0b0c0e7fb846ade676c4f378d4f4ee5fbbca8943850b0a9e0869"
   end
 
   depends_on "go" => :build
