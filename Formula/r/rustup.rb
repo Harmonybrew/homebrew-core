@@ -4,13 +4,12 @@ class Rustup < Formula
   url "https://github.com/rust-lang/rustup/archive/refs/tags/1.29.1.tar.gz"
   sha256 "00f79a02275fd0252be6928d7a44f96bfba706a0cc47a0c85557aa4a875d1181"
   license any_of: ["Apache-2.0", "MIT"]
-  revision 1
+  revision 2
   compatibility_version 1
   head "https://github.com/rust-lang/rustup.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "018be5c3001e585e447ae1ce2c80cfe1368c39009f94ecdc3d1f875567631984"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "496b103354b030b6385d4e0d3fb68da80fe39432f8394257110f9fe7d67ad9de"
   end
 
   keg_only "it conflicts with rust"
@@ -71,7 +70,6 @@ class Rustup < Formula
     #   SSL_CERT_FILE                          -> use the openssl@3 cert.pem
     #   RUSTUP_OVERRIDE_UNIX_FALLBACK_SETTINGS -> default toolchain = stable
     #   RUSTUP_OHOS_RPATH                      -> rpath dirs for post-processing
-    #   RUSTUP_DIST_SERVER / RUSTUP_UPDATE_ROOT -> Alibaba Cloud mirror
     libexec_bin = libexec/"bin"
     libexec_bin.install bin/"rustup"
 
@@ -83,9 +81,6 @@ class Rustup < Formula
       export SSL_CERT_FILE="${SSL_CERT_FILE:-#{HOMEBREW_PREFIX}/etc/openssl@3/cert.pem}"
       export RUSTUP_OVERRIDE_UNIX_FALLBACK_SETTINGS="${RUSTUP_OVERRIDE_UNIX_FALLBACK_SETTINGS:-#{pkgetc}/settings.toml}"
       export RUSTUP_OHOS_RPATH="#{rpath}"
-      # Use Chinese mirror by default (Alibaba Cloud).
-      export RUSTUP_DIST_SERVER="${RUSTUP_DIST_SERVER:-https://mirrors.aliyun.com/rustup}"
-      export RUSTUP_UPDATE_ROOT="${RUSTUP_UPDATE_ROOT:-https://mirrors.aliyun.com/rustup/rustup}"
       # Preserve argv[0]: bin/cargo, bin/rustc ... symlink to this wrapper, and
       # rustup dispatches as a proxy based on the invoked name.
       exec -a "$0" "#{libexec_bin}/rustup" "$@"
@@ -154,7 +149,7 @@ class Rustup < Formula
 
     # Check for stale symlinks.
     # Symlink the wrapper (not the real binary) so the OHOS environment
-    # (host triple, rpath, mirror) is injected; otherwise rustup-init would
+    # (host triple, rpath) is injected; otherwise rustup-init would
     # detect the GNU host triple and pull the wrong toolchain.
     testpath.install_symlink bin/"rustup" => "rustup-init"
     system testpath/"rustup-init", "-y"
