@@ -7,7 +7,7 @@ class Bubblewrap < Formula
   head "https://github.com/containers/bubblewrap.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c591b1e13d5a50b26c2122b1541b26731ef25fcf11bcde6233b73f6b8d82b82"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "874d6a6a6972b71504b4d638f1e220e04681eadef079c7a1fdf94ba8b56df974"
   end
 
   depends_on "docbook-xsl" => :build
