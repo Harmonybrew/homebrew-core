@@ -8,6 +8,10 @@ class Rustup < Formula
   compatibility_version 1
   head "https://github.com/rust-lang/rustup.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "496b103354b030b6385d4e0d3fb68da80fe39432f8394257110f9fe7d67ad9de"
+  end
+
   keg_only "it conflicts with rust"
 
   depends_on "rust" => :build
