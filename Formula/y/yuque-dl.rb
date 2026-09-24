@@ -6,7 +6,7 @@ class YuqueDl < Formula
   license "ISC"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7f9b1c72da4609adf8d43ffa94b91765ae2ef62727cf5abd3abeae8647062ed"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "43f50c6e2b5128e7ee387aa52ac074985ffa2c1ddb0b3bc58b0114c80f374d31"
   end
 
   depends_on "node"
