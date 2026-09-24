@@ -1,10 +1,9 @@
 class Maxwell < Formula
   desc "Reads MySQL binlogs and writes row updates as JSON to Kafka"
   homepage "https://maxwells-daemon.io/"
-  url "https://github.com/zendesk/maxwell/releases/download/v1.45.0/maxwell-1.45.0.tar.gz"
-  sha256 "772d8b75d4904d71999d7e3d1b2febcff2b5ab736bdedca0ec63c54d1c1e2e57"
+  url "https://github.com/zendesk/maxwell/releases/download/v1.46.0/maxwell-1.46.0.tar.gz"
+  sha256 "917192b55817c5d961f274ce7551a1534f1d7e9a24d20acbb26b6627adc635eb"
   license "Apache-2.0"
-  revision 1
 
   livecheck do
     url :stable
@@ -12,7 +11,7 @@ class Maxwell < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "78357445a9af63f48ce6160929dae8ff851e56036b7fa522274efb0de3199d5e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e7693cd44ffb4881b2430520e4f0177a4b2035ca7de5055185e900f260b6b15"
   end
 
   depends_on "openjdk"
