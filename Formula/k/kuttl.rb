@@ -1,13 +1,13 @@
 class Kuttl < Formula
   desc "KUbernetes Test TooL"
   homepage "https://github.com/kudobuilder/kuttl"
-  url "https://github.com/kudobuilder/kuttl/archive/refs/tags/v0.26.0.tar.gz"
-  sha256 "03832766b9cbc6df5ee89668f34773074c91b67806ada70c18f13b2cacbf6ce1"
+  url "https://github.com/kudobuilder/kuttl/archive/refs/tags/v0.27.0.tar.gz"
+  sha256 "bbac2d01871d6b411d30b8a391cb0b23a9a99e2b4495d1ebc0db1da44cef38eb"
   license "Apache-2.0"
   head "https://github.com/kudobuilder/kuttl.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8089982b2fbaf6e4e8f4c86eeef67d012aeaacd55f2a845f03f59aec966f7f66"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e72b11f78cf80c7f73dcc7f14c91516a1b121db2bb3421715e72ad0730c25e4f"
   end
 
   depends_on "go" => :build
