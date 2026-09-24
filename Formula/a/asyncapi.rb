@@ -1,13 +1,13 @@
 class Asyncapi < Formula
   desc "All in one CLI for all AsyncAPI tools"
   homepage "https://github.com/asyncapi/cli"
-  url "https://registry.npmjs.org/@asyncapi/cli/-/cli-6.1.0.tgz"
-  sha256 "ce731fd5c800548b0fbde4997e77008b4f379a5ba3790f398e1373d7eb9e60c8"
+  url "https://registry.npmjs.org/@asyncapi/cli/-/cli-6.2.0.tgz"
+  sha256 "6597de4e7f47006696fa158685a7c2c0d73422e59d267db024fdacad8771b316"
   license "Apache-2.0"
   version_scheme 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a50fc0611c153d7bc92dc525c57c7e9233306a27b3bedcbc904019122a4f1bc6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f13486340875c6da9773ac1389e147f5da8784011fb6d00a9bf31bcffe379bd"
   end
 
   depends_on "node"
