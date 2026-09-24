@@ -7,7 +7,7 @@ class FfcH < Formula
   head "https://github.com/kolemannix/ffc.h.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "74e6dfcd929d9fb689de6b9d57ae39623695fac7e9aa40dcc112688ddc286c1c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe90fee98f22a464747a090fef9e25138ac59a3959796e84fc8b8dd9c37f97a9"
   end
 
   depends_on "cmake" => [:build, :test]
