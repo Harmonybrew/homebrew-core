@@ -1,10 +1,9 @@
 class Cairo < Formula
   desc "Vector graphics library with cross-device output support"
   homepage "https://cairographics.org/"
-  url "https://cairographics.org/releases/cairo-1.18.4.tar.xz"
-  sha256 "445ed8208a6e4823de1226a74ca319d3600e83f6369f99b14265006599c32ccb"
+  url "https://cairographics.org/releases/cairo-1.18.6.tar.xz"
+  sha256 "1c767308174337a74694da0f3ec069c271452163a1ef4540964c50c301f157d4"
   license any_of: ["LGPL-2.1-only", "MPL-1.1"]
-  revision 1
   head "https://gitlab.freedesktop.org/cairo/cairo.git", branch: "master"
 
   livecheck do
@@ -13,7 +12,7 @@ class Cairo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ad81e9a4af39c87dcefa1bcd7d82cc01c5cbf3c0294ef2365df6070a4e21a5f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2828e32e216758abe0befd676635ecc8ec5cbbe95c2f95ada5669f59be79ee66"
   end
 
   depends_on "meson" => :build
