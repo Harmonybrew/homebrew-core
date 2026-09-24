@@ -7,7 +7,7 @@ class MinioWarp < Formula
   head "https://github.com/minio/warp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ca54cda0282ca90a5db8c1dba46901586e74117e59b66160660ffb1ba3665f2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a19a817162dd0b0c0e7fb846ade676c4f378d4f4ee5fbbca8943850b0a9e0869"
   end
 
   depends_on "go" => :build
