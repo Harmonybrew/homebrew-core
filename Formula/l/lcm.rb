@@ -1,10 +1,9 @@
 class Lcm < Formula
   desc "Libraries and tools for message passing and data marshalling"
   homepage "https://lcm-proj.github.io/"
-  url "https://github.com/lcm-proj/lcm/archive/refs/tags/v1.5.2.tar.gz"
-  sha256 "d443261619080f1c0693237b2019436988e1b2b2ba5fc09a49bf23769e1796de"
+  url "https://github.com/lcm-proj/lcm/archive/refs/tags/v1.5.3.tar.gz"
+  sha256 "f7e693d50e229e37de00387ac8ab9228e16559dd57bddd155c4b5ca1c233834e"
   license "LGPL-2.1-or-later"
-  revision 2
   head "https://github.com/lcm-proj/lcm.git", branch: "master"
 
   livecheck do
