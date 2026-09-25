@@ -14,7 +14,7 @@ class Pnpm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "313c79f3041db6487c3a2922b1def722b04d2d0b8d12512ccce8e154f37208b2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a0c0c31b647f5479ff92fcc3ac784aec511a0544067aea8af61bc9426505eb0"
   end
 
   depends_on "cmake" => :build
