@@ -7,7 +7,7 @@ class Resterm < Formula
   head "https://github.com/unkn0wn-root/resterm.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2f2d42f4f3fa2357d9bc74347fb9bf2c88977da3cf294aa513dcd0d8a1d5433"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9aa7d3671c3ddb457fbeb122a100f19a5d2e57983aa8b07f466935e0722d20ea"
   end
 
   depends_on "go" => :build
