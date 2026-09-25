@@ -7,7 +7,7 @@ class Csvtk < Formula
   head "https://github.com/shenwei356/csvtk.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "43626463ce6dfa5dafa24227cbf18e906b11470d52546fb4ae3d9354166bfad3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4105330760c127e009ea9c8e5128807ba7afef92f302f5516017be92776b449e"
   end
 
   depends_on "go" => :build
