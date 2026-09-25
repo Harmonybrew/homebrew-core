@@ -1,14 +1,13 @@
 class LinuxPam < Formula
   desc "Pluggable Authentication Modules for Linux"
   homepage "https://github.com/linux-pam/linux-pam"
-  url "https://github.com/linux-pam/linux-pam/releases/download/v1.7.2/Linux-PAM-1.7.2.tar.xz"
-  sha256 "3d86b6383fb5fd9eb9578d2cd47d92801191f4bf3f9bc61419bfefc8aa1e531a"
+  url "https://github.com/linux-pam/linux-pam/releases/download/v1.7.3/Linux-PAM-1.7.3.tar.xz"
+  sha256 "2ce4765fd49df6693771ef2941f81e33d8ee14b94a81a5c7b369aa3b137b85a5"
   license any_of: ["BSD-3-Clause", "GPL-1.0-only"]
-  revision 1
   head "https://github.com/linux-pam/linux-pam.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "04a80df655d98f48fb6947dfb51cce8e8142caf7c79887c99ab6c52ecd920df8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ad159e22248c9054e73ce33e9881f657337c6362b09fbea47ed722e92021e63"
   end
 
   depends_on "meson" => :build
