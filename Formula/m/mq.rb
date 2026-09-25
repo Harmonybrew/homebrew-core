@@ -1,13 +1,13 @@
 class Mq < Formula
   desc "Jq-like command-line tool for markdown processing"
   homepage "https://mqlang.org/"
-  url "https://github.com/harehare/mq/archive/refs/tags/v0.9.0.tar.gz"
-  sha256 "434a79cab530bab19cfbd27bf348fe81ba7bd84fd06188ea8d466710b207edd1"
+  url "https://github.com/harehare/mq/archive/refs/tags/v0.9.1.tar.gz"
+  sha256 "b95445ceb09821d34014d5fc7d90d25f1169d8ad2bec89c9e519bf416a71fa54"
   license "MIT"
   head "https://github.com/harehare/mq.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85831d2f0ea700eba898232da94a89a8eaeeb8999f108d8eba2b86f0e974db3f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "373e794648b13dcd156134cc04eabb80189e0fd19c55e151ccfa8efbea4b2bb1"
   end
 
   depends_on "rust" => :build
