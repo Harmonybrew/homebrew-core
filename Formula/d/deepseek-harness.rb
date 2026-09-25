@@ -1,14 +1,14 @@
 class DeepseekHarness < Formula
   desc "Open-source agent harness developed by DeepSeek AI"
   homepage "https://github.com/deepseek-ai/deepseek-harness"
-  url "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.7-rc.1.tgz"
-  sha256 "efc7f91923ae5e7bc35a654fd80a8eee9d36ed05a141ce61083973182d78cd42"
+  url "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.7-rc.2.tgz"
+  sha256 "5f2da7272d9485abc223e681075809a8d929697c5232ee445718e1b7e066bff8"
   license "MIT"
 
-  # The npm `next` dist-tag carries the rc line while `latest` lags behind it
-  # (it still points at 0.1.5-rc.1). Read the published version list instead
-  # and let livecheck pick the newest; alpha/beta builds are filtered out
-  # because this formula tracks rc releases.
+  # npm `next` carries the rc line while `latest` may lag behind it, so read the
+  # published version list and take the newest entry instead of trusting a
+  # dist-tag. alpha/beta builds are filtered out because this formula tracks the
+  # rc line.
   livecheck do
     url "https://registry.npmjs.org/@deepseek-ai/dsh"
     strategy :json do |json|
@@ -17,7 +17,7 @@ class DeepseekHarness < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "655557d26d26df313dede4417e9c3fa67cc08e58765137b2fb6692852f9223cd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7e9fd79584c950d4cc1396fd3314330af86293b82877ef340e5cb672079bc9d"
   end
 
   depends_on "cmake" => :build
@@ -40,11 +40,10 @@ class DeepseekHarness < Formula
       # (npm install would re-unpack and discard the inreplace below).
       #
       # This cwd is the dsh package root, so `npm install <pkg>` re-resolves
-      # the whole project. dsh 0.1.2-rc.1's devDependencies reference
-      # @deepseek-ai/dsh-experimental-* workspace packages that were never
-      # published to the npm registry (E404); npm fetches devDependency
-      # manifests even under --omit=dev, so drop the block outright: an
-      # installed CLI never needs the source repo's dev tooling.
+      # the whole project. Drop the devDependency block outright: an installed
+      # CLI never needs the source repo's dev tooling, and because npm reads
+      # devDependency manifests even under --omit=dev, a single workspace-only
+      # entry fails the whole install with E404 — as dsh 0.1.2-rc.1 once did.
       manifest = JSON.parse(File.read("package.json"))
       manifest.delete("devDependencies")
       File.write("package.json", JSON.pretty_generate(manifest) + "\n")
@@ -59,6 +58,18 @@ class DeepseekHarness < Formula
     # node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai. They cannot use the
     # declarative `patch do; file; end` form: that runs against the freshly-unpacked
     # source tree, before `npm install` creates these sub-package directories.
+    # 0001 has to cover every hardlink call site reachable from `dsh`, because
+    # hmdfs rejects `link` with EPERM: the exclusive-publication sites in
+    # dsh-session-persistence-jsonl (lib/index.js and the lib/worker.cjs thread
+    # bundle), dsh-fs-local and dsh-attachment-local retry with COPYFILE_EXCL so
+    # EEXIST still reports a competing publisher, and the durable session-log
+    # publish in materializePosix retries with rename. The only hardlink call
+    # left is the unscoped `node-addon-native-custom-loader` package, which sits
+    # beside the scoped ones and thus outside this patch root; it already
+    # retries with rename plus a digest check when `linkSync` fails.
+    # 0012 backfills the `Map.prototype` upsert pair that ArkWeb's engine lacks
+    # and the bundled pdf.js calls in both the viewer and its worker realm, so
+    # the sidebar can display PDFs (and converted Office documents).
     patch_dir = File.expand_path("../../Patches/deepseek-harness", __dir__)
     dsh_modules = libexec/"lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai"
     Dir[File.join(patch_dir, "*.patch")].sort.each do |patch_file|
