@@ -1,8 +1,8 @@
 class Ryelang < Formula
   desc "Rye is a homoiconic programming language focused on fluid expressions"
   homepage "https://ryelang.org/"
-  url "https://github.com/refaktor/rye/archive/refs/tags/v0.2.61.tar.gz"
-  sha256 "af8926fd894a45c4b2f2b38eb93034b0bb5553da70848fee1a76f92f5c2696a7"
+  url "https://github.com/refaktor/rye/archive/refs/tags/v0.2.62.tar.gz"
+  sha256 "98986aeaf670f5f1ab8359fd34a800792328e1e71cb25284766ff93798260525"
   license "BSD-3-Clause"
   head "https://github.com/refaktor/rye.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Ryelang < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b69628a5720150c16a4b7995155f50d6a69dfbd9520a6c5c6b870b1c5bff363a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd840eb8132effacb2680c5cb61a4aadfd552d8e9770ae6fcf882ed918d88531"
   end
 
   depends_on "go" => :build
