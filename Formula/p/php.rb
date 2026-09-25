@@ -2,9 +2,9 @@ class Php < Formula
   desc "General-purpose scripting language"
   homepage "https://www.php.net/"
   # Should only be updated if the new version is announced on the homepage, https://www.php.net/
-  url "https://www.php.net/distributions/php-8.5.10.tar.xz"
-  mirror "https://fossies.org/linux/www/php-8.5.10.tar.xz"
-  sha256 "6a8bebaa4d5a979a38db29a9373e9851f60c6b11f72172c585947e78f3081957"
+  url "https://www.php.net/distributions/php-8.5.11.tar.xz"
+  mirror "https://fossies.org/linux/www/php-8.5.11.tar.xz"
+  sha256 "d9be75c08e8c316f4c8f4194d8fbe1750a15f6a6d9d4e3fe72082abeeb800360"
   license all_of: [
     "PHP-3.01",
 
@@ -29,7 +29,6 @@ class Php < Formula
     "TCL",                   # 7
     "Zlib",                  # 8
   ]
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -38,7 +37,7 @@ class Php < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f8cf51546aa78cf18d7d0306dd461b8376c161a7b06e3c24edc3467542a6d69"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a7b0d59ad7754fce89edf7494d4d2fb49b0e620c0287f7a9dfbd1dcd83bf50a2"
   end
 
   head do
