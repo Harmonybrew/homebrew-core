@@ -1,8 +1,8 @@
 class CiliumCli < Formula
   desc "CLI to install, manage & troubleshoot Kubernetes clusters running Cilium"
   homepage "https://cilium.io"
-  url "https://github.com/cilium/cilium-cli/archive/refs/tags/v0.20.0.tar.gz"
-  sha256 "afdc484e06858349b69c3deac2f25326fee06cada31749195b22461b85d35c7e"
+  url "https://github.com/cilium/cilium-cli/archive/refs/tags/v0.20.1.tar.gz"
+  sha256 "3c9c6a261baa52ee3365c41e6501eef956d046133360685ab2b5fc00bad7b683"
   license "Apache-2.0"
   head "https://github.com/cilium/cilium-cli.git", branch: "main"
 
@@ -15,7 +15,7 @@ class CiliumCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a1ddfda7a4e5b8d7b8f99a4c20681335187f8d0d9743f52f09d1da32c382c2fb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0cfaaf13571179fe46874f61093d74ff3a2ec9f222cfaa77c03836aa3ae240f0"
   end
 
   depends_on "go" => :build
