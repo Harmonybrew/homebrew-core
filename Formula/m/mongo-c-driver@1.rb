@@ -1,8 +1,8 @@
 class MongoCDriverAT1 < Formula
   desc "C driver for MongoDB"
   homepage "https://github.com/mongodb/mongo-c-driver"
-  url "https://github.com/mongodb/mongo-c-driver/archive/refs/tags/1.30.11.tar.gz"
-  sha256 "de539207f026108cdda053f774c647ef81f3cb65268c0380553a657368febe97"
+  url "https://github.com/mongodb/mongo-c-driver/archive/refs/tags/1.30.12.tar.gz"
+  sha256 "adae21ca3457b1b280b2e844d6aa85d6a781e645b8f85e8e05f1b2c23d6c0280"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class MongoCDriverAT1 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd7c764221b438f33444f2589db705cbd97f4c861d2f54a77904057aa47de774"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "38d0076cebdda94476a3cf0b20a7bb04616822b03c2dc1798e70227e495aa7f4"
   end
 
   keg_only :versioned_formula
