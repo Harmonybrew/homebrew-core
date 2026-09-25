@@ -7,7 +7,7 @@ class Prettier < Formula
   head "https://github.com/prettier/prettier.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ff086230ea0dcd3e96331050d2aedb3d275afebc521e0d9dbada0941a9cfc1e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0001c5e0501945927224f80f0cd6bfea0a74bf5105bd98a69bd9f23d3d9a3231"
   end
 
   depends_on "node"
