@@ -3,14 +3,14 @@ class Awscli < Formula
 
   desc "Official Amazon AWS command-line interface"
   homepage "https://aws.amazon.com/cli/"
-  url "https://github.com/aws/aws-cli/archive/refs/tags/2.37.1.tar.gz"
-  sha256 "0d21e108c5bb502ec9572f512ddd865396fd1cb039ca515abba8c9d4a8573550"
+  url "https://github.com/aws/aws-cli/archive/refs/tags/2.37.2.tar.gz"
+  sha256 "21cb259742854c7e4df0da0ab06c51d3e2402272cd3121511573aa55d12a28e0"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/aws/aws-cli.git", branch: "v2"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8876096e2909964170acbad1bcee89741c5ad4bebd0123979da64a455b8a62f7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a71347ba32146acbe1c090e8cc4c73a031d9ebda117addf35360a406062f9692"
   end
 
   depends_on "cmake" => :build
