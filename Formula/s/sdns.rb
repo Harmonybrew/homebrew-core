@@ -1,13 +1,13 @@
 class Sdns < Formula
   desc "Privacy important, fast, recursive dns resolver server with dnssec support"
   homepage "https://sdns.dev/"
-  url "https://github.com/semihalev/sdns/archive/refs/tags/v1.8.2.tar.gz"
-  sha256 "26885f54c6fc725bbf55a34f9f1b68f105d536029b0d9cb50c997a3758067248"
+  url "https://github.com/semihalev/sdns/archive/refs/tags/v1.8.3.tar.gz"
+  sha256 "d7381dfb91a9931ced01dedab6e75ee70e674cc9cd8c353f86c5ab34a98bb417"
   license "MIT"
   head "https://github.com/semihalev/sdns.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "50ad2b002dbfa260ec9a83f3470684bc83f7ba967f2bcf806a0dc29dc07a20e1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d873a4f4e42db463f4bbf353a7a8ae37e2731cf652a16268e4dddc054727d2f3"
   end
 
   depends_on "go" => :build
