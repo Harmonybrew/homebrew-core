@@ -1,13 +1,13 @@
 class Libcotp < Formula
   desc "C library that generates TOTP and HOTP"
   homepage "https://github.com/paolostivanin/libcotp"
-  url "https://github.com/paolostivanin/libcotp/archive/refs/tags/v4.2.1.tar.gz"
-  sha256 "5f0cc41049e9fa296c1edf09c6fb0bb6dae588b149d5049adbc41d21aefc1bb1"
+  url "https://github.com/paolostivanin/libcotp/archive/refs/tags/v4.2.2.tar.gz"
+  sha256 "52baa968de23be3d54465f214ba2733f848702b211711ba625db2535e14433b7"
   license "Apache-2.0"
   head "https://github.com/paolostivanin/libcotp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8dd7d995da590a24d4d471d28685a6821eab51177b70ba4bad652e420b72beb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6de127b78cb8690f50b9e2b566d5a52117d7ad828fc4bc9737b464fe04760eb"
   end
 
   depends_on "cmake" => :build
