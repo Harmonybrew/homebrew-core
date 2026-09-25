@@ -1,13 +1,13 @@
 class Osdctl < Formula
   desc "CLI tool for managed OpenShift clusters"
   homepage "https://github.com/openshift/osdctl"
-  url "https://github.com/openshift/osdctl/archive/refs/tags/v0.64.0.tar.gz"
-  sha256 "da817547c5f2992d52abe7c13be6d6d7c56535184392aa76739a46ad5978b2c6"
+  url "https://github.com/openshift/osdctl/archive/refs/tags/v0.65.0.tar.gz"
+  sha256 "2e16cab11da13200abb799675fb96efa54f82efc4cea32482d7e6a526bc5472c"
   license "Apache-2.0"
   head "https://github.com/openshift/osdctl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2bc44f90f8cf5f9a48a10505217d1afa0095839a0394533d4dba613d19c2d7a3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "31e31093c71c9fb6850be4c9d6c334ec514466f98087b0bdf0d460d6f99d04c9"
   end
 
   depends_on "go" => :build
