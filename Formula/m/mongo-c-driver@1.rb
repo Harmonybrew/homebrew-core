@@ -11,7 +11,7 @@ class MongoCDriverAT1 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd7c764221b438f33444f2589db705cbd97f4c861d2f54a77904057aa47de774"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "38d0076cebdda94476a3cf0b20a7bb04616822b03c2dc1798e70227e495aa7f4"
   end
 
   keg_only :versioned_formula
