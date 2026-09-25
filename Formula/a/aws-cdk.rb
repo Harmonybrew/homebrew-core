@@ -6,7 +6,7 @@ class AwsCdk < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cd1a1d70d76c2c41615b95fd0601cac77cd43408a2c6e4e77474e11838c7ad8e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "79504a383a51306a53f0b388eb722db08eec74ac6348346d031154b280ddd288"
   end
 
   depends_on "node"
