@@ -6,7 +6,7 @@ class GiteaRunner < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dfccd50c5ade839d2e6b78c30a7b513edc35a02824f10bb650ebbc12c069a8bb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a5b749d2d56db2c126acd505b3dd851e7bdbb923e2986ce54288d4a1f1c935a"
   end
 
   depends_on "go" => :build
