@@ -1,6 +1,8 @@
 --- a/dsh-app-boot/lib/index.js
 +++ b/dsh-app-boot/lib/index.js
-@@ -1565,9 +1565,18 @@
+@@ -1571,12 +1571,21 @@
+ 	}
+ };
  function internalModules() {
 -	const addon = createRequire(import.meta.url)("node-addon-require-builtin");
 -	const esmModule = addon.requireBuiltin("internal/modules/esm/loader");
@@ -25,9 +27,12 @@
 +	const esmResolve = requireInternal("internal/modules/esm/resolve");
  	const esm = esmModule.getOrInitializeCascadedLoader();
  	const modern = "getOrCreateModuleJob" in esm;
+ 	/* v8 ignore start -- the supported Node 22/24/26 matrix validates each available Internal interface */
 --- a/dsh-app-boot/lib/worker/profile-resolution-bootstrap.js
 +++ b/dsh-app-boot/lib/worker/profile-resolution-bootstrap.js
-@@ -461,9 +461,18 @@
+@@ -459,12 +459,21 @@
+ 	}
+ };
  function internalModules() {
 -	const addon = createRequire(import.meta.url)("node-addon-require-builtin");
 -	const esmModule = addon.requireBuiltin("internal/modules/esm/loader");
@@ -52,3 +57,4 @@
 +	const esmResolve = requireInternal("internal/modules/esm/resolve");
  	const esm = esmModule.getOrInitializeCascadedLoader();
  	const modern = "getOrCreateModuleJob" in esm;
+ 	/* v8 ignore start -- the supported Node 22/24/26 matrix validates each available Internal interface */
