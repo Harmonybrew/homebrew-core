@@ -4,6 +4,7 @@ class Pnpm < Formula
   url "https://github.com/pnpm/pnpm/archive/refs/tags/v12.6.0.tar.gz"
   sha256 "6c347d76658e36de554848799e0725547781a5b5b040477d6e2d62a09c5efbaa"
   license "MIT"
+  revision 1
 
   livecheck do
     url "https://registry.npmjs.org/pnpm/latest"
@@ -24,6 +25,10 @@ class Pnpm < Formula
 
   patch do
     file "Patches/pnpm/0001-host-platform-openharmony.patch"
+  end
+
+  patch do
+    file "Patches/pnpm/0002-use-ohos-tempdir.patch"
   end
 
   deny_network_access!
