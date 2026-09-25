@@ -2,9 +2,9 @@ class PhpAT82 < Formula
   desc "General-purpose scripting language"
   homepage "https://www.php.net/"
   # Should only be updated if the new version is announced on the homepage, https://www.php.net/
-  url "https://www.php.net/distributions/php-8.2.33.tar.xz"
-  mirror "https://ftp.osuosl.org/pub/php/php-8.2.33.tar.xz"
-  sha256 "fbdeace9b38220436a4c8fd79b900df92878151db145e641750743a283b514c1"
+  url "https://www.php.net/distributions/php-8.2.34.tar.xz"
+  mirror "https://ftp.osuosl.org/pub/php/php-8.2.34.tar.xz"
+  sha256 "5351330c54de240f54f7527c26ef292e239749e6fe11db0330acb5317e02bb39"
   license all_of: [
     "PHP-3.01",
 
@@ -35,8 +35,7 @@ class PhpAT82 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "22ddd2608d51b587d7cf09665019ce103e4607a051fb173f4138b3308b81f30b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "be1d2f183c191e58ef7ab27d063466175540424dc7c4e0155493ee87a137d64c"
   end
 
   keg_only :versioned_formula
