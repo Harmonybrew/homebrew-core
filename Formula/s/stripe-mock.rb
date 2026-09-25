@@ -6,7 +6,7 @@ class StripeMock < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "254727abbeda92cd1d394c63f7864903a56b5c215843068e28593faefe64db3f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "19c07febd91d7412c0fee727e39f04724898d43da7e68fe9c3a3cde72858bf40"
   end
 
   depends_on "go" => :build
