@@ -7,7 +7,7 @@ class BackplaneCli < Formula
   head "https://github.com/openshift/backplane-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bea8e6c45aed930530d05d878d9687f312c14918d247e82c4fac0299a66ea8b7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c114cb5857be885a8477507c6bae9c8000667f1e618a961e669435d717d39807"
   end
 
   depends_on "go" => :build
