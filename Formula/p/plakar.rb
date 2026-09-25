@@ -1,8 +1,8 @@
 class Plakar < Formula
   desc "Create backups with compression, encryption and deduplication"
   homepage "https://plakar.io"
-  url "https://github.com/PlakarKorp/plakar/archive/refs/tags/v1.1.6.tar.gz"
-  sha256 "a250bca000cda3d1e6df36f09b3606745413748b61dc48cdf1d752a255dfbabc"
+  url "https://github.com/PlakarKorp/plakar/archive/refs/tags/v1.1.7.tar.gz"
+  sha256 "a6595524ad86f2fa4bb44f1ee724323d0d70b21ce2dc0417ce73d8a55ff1f647"
   license "ISC"
 
   livecheck do
@@ -11,7 +11,7 @@ class Plakar < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "166140a8bdba62933be3d2ea1c5551842161899657cb48d0460b1327735aaa19"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cba5f96500ff3b4f43067db4015317b58ed6b60b2bd2ab5614ef09ea5327f83a"
   end
 
   depends_on "go" => :build
