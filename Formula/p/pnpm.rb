@@ -4,6 +4,7 @@ class Pnpm < Formula
   url "https://github.com/pnpm/pnpm/archive/refs/tags/v12.6.0.tar.gz"
   sha256 "6c347d76658e36de554848799e0725547781a5b5b040477d6e2d62a09c5efbaa"
   license "MIT"
+  revision 1
 
   livecheck do
     url "https://registry.npmjs.org/pnpm/latest"
@@ -13,7 +14,7 @@ class Pnpm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "313c79f3041db6487c3a2922b1def722b04d2d0b8d12512ccce8e154f37208b2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a0c0c31b647f5479ff92fcc3ac784aec511a0544067aea8af61bc9426505eb0"
   end
 
   depends_on "cmake" => :build
@@ -24,6 +25,10 @@ class Pnpm < Formula
 
   patch do
     file "Patches/pnpm/0001-host-platform-openharmony.patch"
+  end
+
+  patch do
+    file "Patches/pnpm/0002-use-ohos-tempdir.patch"
   end
 
   deny_network_access!
