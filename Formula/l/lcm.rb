@@ -12,7 +12,7 @@ class Lcm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d66e880a7b1a9dcc23bacd8746984c198eee67d1b4f25dee5b5feb21d1f76ad"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86b1e194efa759d2afd0c7af8d554de203faceabfaa7719e65a0831ba16568f9"
   end
 
   depends_on "cmake" => :build
