@@ -1,14 +1,14 @@
 class Gum < Formula
   desc "Tool for glamorous shell scripts"
   homepage "https://github.com/charmbracelet/gum"
-  url "https://github.com/charmbracelet/gum/archive/refs/tags/v2.0.1.tar.gz"
-  sha256 "2cbc41662ff6c8df30ff3f6c133d4276db72a6f9b3df7eb942f1a798bcbf3d80"
+  url "https://github.com/charmbracelet/gum/archive/refs/tags/v2.0.2.tar.gz"
+  sha256 "06403707671e9b2af386640d8b9f6079efc0aadf77e8f6b091bd191fe16c1264"
   license "MIT"
   compatibility_version 1
   head "https://github.com/charmbracelet/gum.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1a553a06ecae1af23a55b6ec6aa9969338f055a5b21e6c29ae91bf71d530e5a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "da81b0ce00c1b2a901d5718de4976a5a0a13cb7bb48cbbcdbf9eac5f03d04d1d"
   end
 
   depends_on "go" => :build
