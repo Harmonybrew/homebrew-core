@@ -18,7 +18,7 @@ class Flagd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2410a99bbf1ea5c9400b875b3236b469b6df314bc6e3b17701f99153ec8a9439"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8aa05ccc57683e311a29a855d2f3def4661649410afde2a5444080d3eadc1949"
   end
 
   depends_on "go" => :build
