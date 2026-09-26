@@ -1,8 +1,8 @@
 class Flarectl < Formula
   desc "CLI application for interacting with a Cloudflare account"
   homepage "https://github.com/cloudflare/cloudflare-go/tree/v0/cmd/flarectl"
-  url "https://github.com/cloudflare/cloudflare-go/archive/refs/tags/v0.118.0.tar.gz"
-  sha256 "6aa2194c7c6efcbac373e42e9130a03db4a515fe55e3c24406f748f93808e8d9"
+  url "https://github.com/cloudflare/cloudflare-go/archive/refs/tags/v0.119.0.tar.gz"
+  sha256 "96592a5ea285ec198a6557618131bf502d938c3a3105b7dbbd9e01677fcb8abd"
   license "BSD-3-Clause"
   head "https://github.com/cloudflare/cloudflare-go.git", branch: "v0"
 
@@ -13,7 +13,7 @@ class Flarectl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "41a2504694be16a51180801439994ec1c4544c3b4522b22f66046b60fec7119d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f61be90fe155951f74b1a3b1e2538875e321fe129bf97a574c7f798e42d93f05"
   end
 
   depends_on "go" => :build
