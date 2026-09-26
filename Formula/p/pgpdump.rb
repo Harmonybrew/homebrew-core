@@ -1,13 +1,13 @@
 class Pgpdump < Formula
   desc "PGP packet visualizer"
   homepage "https://www.mew.org/~kazu/proj/pgpdump/en/"
-  url "https://github.com/kazu-yamamoto/pgpdump/archive/refs/tags/v0.37.tar.gz"
-  sha256 "bc3b6b85f3c95c68010883675283c1c905e6c4070ac5609ced1a87c53b3ee814"
+  url "https://github.com/kazu-yamamoto/pgpdump/archive/refs/tags/v0.38.tar.gz"
+  sha256 "6e994c2ee7479ea4f4492d5d94d7177ac493fdb1b1bcf698aa90ae26495fd95b"
   license "BSD-3-Clause"
   head "https://github.com/kazu-yamamoto/pgpdump.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f1c8d1df98ffb9366dfbea1d872b66dbfc325568695293c93295830d6a4e4d6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c60e996a8f553da935067446722c43f5d95fd0ee7f2eafa04984f66d11f38cf"
   end
 
   depends_on "autoconf" => :build
