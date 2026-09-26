@@ -14,7 +14,7 @@ class Libewf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c819e7ccbbfe4e584d0285aae268de5c85945466f38c09389e9fbe47ed6d7257"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ee5ef1e115cc0b713037ecdb30f0db709070edc572dedd982bcbfb526015f35"
   end
 
   head do
