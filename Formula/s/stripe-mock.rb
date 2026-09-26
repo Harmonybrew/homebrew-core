@@ -1,12 +1,12 @@
 class StripeMock < Formula
   desc "Mock HTTP server that responds like the real Stripe API"
   homepage "https://github.com/stripe/stripe-mock"
-  url "https://github.com/stripe/stripe-mock/archive/refs/tags/v0.204.0.tar.gz"
-  sha256 "367b9178babebf70448ee4c92ac0fa5bc32c3c4dda973da3cbc34e8eb20c9583"
+  url "https://github.com/stripe/stripe-mock/archive/refs/tags/v0.205.0.tar.gz"
+  sha256 "80ff75ef0e238b454ba37502ca886f23b26b331dfabd67be2136d9ce9dd7f3c0"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "19c07febd91d7412c0fee727e39f04724898d43da7e68fe9c3a3cde72858bf40"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c444b12062a662432b51d8b94b7fc1f338194d7c61fe3c51c60224f7940130a0"
   end
 
   depends_on "go" => :build
