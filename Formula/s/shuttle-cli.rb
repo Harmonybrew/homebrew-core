@@ -7,7 +7,7 @@ class ShuttleCli < Formula
   head "https://github.com/lunarway/shuttle.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ed0a05b7aa5c6e2bff5b02bd7e39a30a90e728013bbb48b9c3477dbb60f74cb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dec35b3a817df8ee5e751cbce213defc64188f3c949dd491efcee2c38a07539e"
   end
 
   depends_on "go" => :build
