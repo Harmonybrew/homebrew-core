@@ -7,7 +7,7 @@ class Gotestwaf < Formula
   head "https://github.com/wallarm/gotestwaf.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5633db486d79cd2998431262dd78ec8a66efe359a1f7ea17913c1a29af715e3e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "67e68614f3e81a885ff539826294eb7a75ab066d86823c07ca2bc9a3864ad925"
   end
 
   depends_on "go" => :build
