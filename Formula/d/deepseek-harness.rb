@@ -4,6 +4,7 @@ class DeepseekHarness < Formula
   url "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.7-rc.2.tgz"
   sha256 "5f2da7272d9485abc223e681075809a8d929697c5232ee445718e1b7e066bff8"
   license "MIT"
+  revision 1
 
   # npm `next` carries the rc line while `latest` may lag behind it, so read the
   # published version list and take the newest entry instead of trusting a
@@ -17,7 +18,7 @@ class DeepseekHarness < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7e9fd79584c950d4cc1396fd3314330af86293b82877ef340e5cb672079bc9d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b9e17d51720e081562572907fad839cd31a8cfdb4e47dd49f597de21f49514d"
   end
 
   depends_on "cmake" => :build
@@ -48,6 +49,13 @@ class DeepseekHarness < Formula
       manifest.delete("devDependencies")
       File.write("package.json", JSON.pretty_generate(manifest) + "\n")
       system "npm", "install", "--ignore-scripts"
+      # libreoffice-kit resolves its conversion engine from optionalDependencies.
+      # The WASM engine package declares os:["linux"], so npm silently skips it
+      # on OpenHarmony and resolveEngine() then has nothing to fall back to
+      # (see patch 0013). --force overrides the platform gate. The version must
+      # match libreoffice-kit's ENGINE_VERSION (0.1.1): resolveEngine rejects
+      # engine packages whose manifest version differs from the Node API's.
+      system "npm", "install", "--ignore-scripts", "--force", "@deepseek-ai/libreoffice-kit-wasm@0.1.1"
       koffi_cmake = "node_modules/koffi/src/koffi/CMakeLists.txt"
       inreplace koffi_cmake, "set(CMAKE_CXX_STANDARD 20)",
                 "set(CMAKE_CXX_STANDARD 20)\nset(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} -std=c++20\")"
@@ -58,18 +66,6 @@ class DeepseekHarness < Formula
     # node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai. They cannot use the
     # declarative `patch do; file; end` form: that runs against the freshly-unpacked
     # source tree, before `npm install` creates these sub-package directories.
-    # 0001 has to cover every hardlink call site reachable from `dsh`, because
-    # hmdfs rejects `link` with EPERM: the exclusive-publication sites in
-    # dsh-session-persistence-jsonl (lib/index.js and the lib/worker.cjs thread
-    # bundle), dsh-fs-local and dsh-attachment-local retry with COPYFILE_EXCL so
-    # EEXIST still reports a competing publisher, and the durable session-log
-    # publish in materializePosix retries with rename. The only hardlink call
-    # left is the unscoped `node-addon-native-custom-loader` package, which sits
-    # beside the scoped ones and thus outside this patch root; it already
-    # retries with rename plus a digest check when `linkSync` fails.
-    # 0012 backfills the `Map.prototype` upsert pair that ArkWeb's engine lacks
-    # and the bundled pdf.js calls in both the viewer and its worker realm, so
-    # the sidebar can display PDFs (and converted Office documents).
     patch_dir = File.expand_path("../../Patches/deepseek-harness", __dir__)
     dsh_modules = libexec/"lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai"
     Dir[File.join(patch_dir, "*.patch")].sort.each do |patch_file|

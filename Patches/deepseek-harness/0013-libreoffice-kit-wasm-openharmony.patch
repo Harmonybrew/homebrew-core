@@ -1,0 +1,22 @@
+--- a/libreoffice-kit/lib/index.js
++++ b/libreoffice-kit/lib/index.js
+@@ -1278,7 +1278,7 @@
+ 			if (!(minimum && host && minimum.some((part, index) => part > (host[index] ?? 0) && minimum.slice(0, index).every((prior, priorIndex) => prior === host[priorIndex])))) return engine;
+ 		}
+ 	}
+-	if (platform !== "linux") throw new Error(`Unsupported LibreOfficeKit host: ${platform}-${arch}`);
++	if (platform !== "linux" && platform !== "openharmony") throw new Error(`Unsupported LibreOfficeKit host: ${platform}-${arch}`);
+ 	return readEngine(resolvePackage(`${ENGINE_PREFIX}-wasm`), "wasm", "wasm");
+ }
+ async function engineAsset(root, value, name, kind) {
+--- a/libreoffice-kit/lib/cli.js
++++ b/libreoffice-kit/lib/cli.js
+@@ -1280,7 +1280,7 @@
+ 			if (!(minimum && host && minimum.some((part, index) => part > (host[index] ?? 0) && minimum.slice(0, index).every((prior, priorIndex) => prior === host[priorIndex])))) return engine;
+ 		}
+ 	}
+-	if (platform !== "linux") throw new Error(`Unsupported LibreOfficeKit host: ${platform}-${arch}`);
++	if (platform !== "linux" && platform !== "openharmony") throw new Error(`Unsupported LibreOfficeKit host: ${platform}-${arch}`);
+ 	return readEngine(resolvePackage(`${ENGINE_PREFIX}-wasm`), "wasm", "wasm");
+ }
+ async function engineAsset(root, value, name, kind) {
