@@ -6,7 +6,7 @@ class KimiCode < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1aa38f61ff68e30a3a76c1cfb79eda225a9979669588e069f3c84f250074367e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "581edef3dd7f54aad52056297bc01ad158dfca86862ad7095835128151b4461f"
   end
 
   depends_on "node"
