@@ -8,7 +8,7 @@ class Caf < Formula
   head "https://github.com/actor-framework/actor-framework.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fc5381ac703aa4d2c54dea3511701ef4d4cf2fa36a66589f8cedd77a2cccba85"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb981f7c972a58cdafacfb1a5be9da2863196db237ea6c0f3283e268bfc711e9"
   end
 
   depends_on "cmake" => :build
