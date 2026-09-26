@@ -1,15 +1,14 @@
 class GradleCompletion < Formula
   desc "Bash and Zsh completion for Gradle"
   homepage "https://gradle.org/"
-  url "https://github.com/gradle/gradle-completion/archive/refs/tags/v9.7.1.tar.gz"
-  sha256 "426036712f162960d5d63fced1d45c190a2fd46dafcc08aa508b5262ce04dcf5"
+  url "https://github.com/gradle/gradle-completion/archive/refs/tags/v9.8.0.tar.gz"
+  sha256 "15672384608402919caf0d7c51e3b6675c006724b099045d21a269e8cb0b006d"
   license "MIT"
-  revision 1
   compatibility_version 1
   head "https://github.com/gradle/gradle-completion.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b42c33b2186c2e3069fef0cb0c2fb9640ed4f934dfe9109fbbc2725be897ed5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd4e5a2742267c73f604b0b72c166eb8fb3869333db9f72bf7032e52ceed3b56"
   end
 
   def install
