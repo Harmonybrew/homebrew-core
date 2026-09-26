@@ -2,13 +2,13 @@ class WakatimeCli < Formula
   desc "Command-line interface to the WakaTime api"
   homepage "https://wakatime.com/"
   url "https://github.com/wakatime/wakatime-cli.git",
-      tag:      "v2.26.7",
-      revision: "9acca448dead5a6ad1876052e940000ce0ed39be"
+      tag:      "v2.26.11",
+      revision: "20da082e5681dc5fd7b174396a7237bac5f5555e"
   license "BSD-3-Clause"
   version_scheme 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2ac33b2940eb1a6371354f72ecefd89dc37f6e967a0af568975c43e7ca0fc48"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0bb7af09cd4a98db8f1b7cc5f775075b42b64be3a041092ce5be35b98170f9e"
   end
 
   depends_on "go" => :build
