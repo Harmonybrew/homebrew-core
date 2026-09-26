@@ -8,7 +8,7 @@ class Utf8proc < Formula
   head "https://github.com/JuliaStrings/utf8proc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3eec9f85e229b2b9b5a73960f9ba53cf44ec5a4ec1299f771b9f76ada06090b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e5fe8d75bd3dd8b81dca0014b9660543d5533a31aba6ca6fbf7182f11b12113"
   end
 
   depends_on "cmake" => :build
