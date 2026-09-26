@@ -1,12 +1,12 @@
 class Step < Formula
   desc "Crypto and x509 Swiss-Army-Knife"
   homepage "https://smallstep.com"
-  url "https://github.com/smallstep/cli/releases/download/v0.30.6/step_0.30.6.tar.gz"
-  sha256 "cea2360b959320cbc81a21b0497bc40811ceb4e822ea77cb21f69507d5e5df08"
+  url "https://github.com/smallstep/cli/releases/download/v0.31.0/step_0.31.0.tar.gz"
+  sha256 "28b8f239e4813566c68e92a7c00547dec0f3706da0c434e22a8048d012cb9246"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "679ae5f11022f5213e12db1311b02497ae68f38f2181d8f8c6f0b02f7d5f812f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e94012776b05847b2b35afe671a17f43d2d3774df00475204d1bae3a5efef66"
   end
 
   depends_on "go" => :build
