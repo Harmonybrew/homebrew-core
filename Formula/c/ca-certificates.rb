@@ -12,7 +12,7 @@ class CaCertificates < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "18f92236b0a9ff908958345b93ac31dfac7ec8e6870525d319d90b3fb96efee3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f8b5e2a47287c10f5d569de00762dbfaba153159fae6482d7b2f09fc3be62ec"
   end
 
   def install
