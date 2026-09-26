@@ -6,7 +6,7 @@ class Step < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "679ae5f11022f5213e12db1311b02497ae68f38f2181d8f8c6f0b02f7d5f812f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e94012776b05847b2b35afe671a17f43d2d3774df00475204d1bae3a5efef66"
   end
 
   depends_on "go" => :build
