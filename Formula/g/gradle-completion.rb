@@ -8,7 +8,7 @@ class GradleCompletion < Formula
   head "https://github.com/gradle/gradle-completion.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b42c33b2186c2e3069fef0cb0c2fb9640ed4f934dfe9109fbbc2725be897ed5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd4e5a2742267c73f604b0b72c166eb8fb3869333db9f72bf7032e52ceed3b56"
   end
 
   def install
