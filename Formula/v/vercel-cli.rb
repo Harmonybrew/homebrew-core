@@ -6,7 +6,7 @@ class VercelCli < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c7951828207e7035c43633959ccb390ab079996d289394910c57e1af2032d25"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e122e9db0f33306e43cfb3d41c8e6695d2f63938d3b9d3207fe5e5fb549ed429"
   end
 
   depends_on "node"
