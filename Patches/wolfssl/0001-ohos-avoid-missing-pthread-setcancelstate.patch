@@ -1,0 +1,20 @@
+--- a/wolfcrypt/src/wc_port.c
++++ b/wolfcrypt/src/wc_port.c
+@@ -436,7 +436,7 @@
+  */
+ WOLFSSL_LOCAL int wc_CancelDisable(void)
+ {
+-#ifdef PTHREAD_CANCEL_DISABLE
++#if defined(PTHREAD_CANCEL_DISABLE) && !defined(__OHOS__)
+     int old = PTHREAD_CANCEL_ENABLE;   /* what a failed call leaves behind */
+     (void)pthread_setcancelstate(PTHREAD_CANCEL_DISABLE, &old);
+ #else
+@@ -447,7 +447,7 @@
+ 
+ WOLFSSL_LOCAL void wc_CancelRestore(int state)
+ {
+-#ifdef PTHREAD_CANCEL_DISABLE
++#if defined(PTHREAD_CANCEL_DISABLE) && !defined(__OHOS__)
+     (void)pthread_setcancelstate(state, NULL);
+ #else
+     (void)state;
