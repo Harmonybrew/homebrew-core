@@ -1,13 +1,13 @@
 class Openexr < Formula
   desc "High dynamic-range image file format"
   homepage "https://www.openexr.com/"
-  url "https://github.com/AcademySoftwareFoundation/openexr/archive/refs/tags/v3.5.0.tar.gz"
-  sha256 "0dc41a9dd84c868ad89c892382f75f6835a73decbefab9366d6f168bf9322954"
+  url "https://github.com/AcademySoftwareFoundation/openexr/archive/refs/tags/v3.5.1.tar.gz"
+  sha256 "61559d6d0657f228f8dd5e3165ed6b74437b95e81849ad41c6d3493c0c144c1d"
   license "BSD-3-Clause"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "12e4d657d330827b3146cde5c775e821380236181a6046d3c8c92d3af5887895"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1db84e21cfe174f73c66011e48ebaf79e7281bf6f971a81397ed97d3a745d553"
   end
 
   depends_on "cmake" => :build
