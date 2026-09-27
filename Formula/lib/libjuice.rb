@@ -6,7 +6,7 @@ class Libjuice < Formula
   license "MPL-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5b9988f68500a111d4dae3771a7899d25ff5081b5bdc86ad833093a6eef09da"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "36a62b8b72e55ca854d65921b80612158a95958165baf2cf20874db7eaaebceb"
   end
 
   depends_on "cmake" => :build
