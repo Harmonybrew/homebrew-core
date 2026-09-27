@@ -7,7 +7,7 @@ class Aiken < Formula
   head "https://github.com/aiken-lang/aiken.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e71ab7d73adc38921715e567d677ab92645006eebde401568029537d097fe870"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a18627d2929ec69a9ea32fba99a03c59ce4948a5966d72f5ed1a9681bbe5954"
   end
 
   depends_on "pkgconf" => :build
