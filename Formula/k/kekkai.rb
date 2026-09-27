@@ -1,13 +1,13 @@
 class Kekkai < Formula
   desc "File integrity monitoring tool"
   homepage "https://github.com/catatsuy/kekkai"
-  url "https://github.com/catatsuy/kekkai/archive/refs/tags/v0.2.11.tar.gz"
-  sha256 "7b5a4fb71131880cc0ba37b2c8d40e7250b7228771e78c6b8a4b15e3d09aa84c"
+  url "https://github.com/catatsuy/kekkai/archive/refs/tags/v0.2.12.tar.gz"
+  sha256 "fc9c6e5845b198b465483014ef8b089f6f434ca570e7b72b3fb82e75972c68c7"
   license "MIT"
   head "https://github.com/catatsuy/kekkai.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d498b97dada1e58fe2ef7a1b4a3099199359e42864e619c787e1cc76b5a2f47"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9647f89fa0a439fb8d5a4c8b112f4d70b9ee572ca11f0274bfa0917e57acd8e4"
   end
 
   depends_on "go" => :build
