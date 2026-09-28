@@ -6,6 +6,7 @@ class GoAT126 < Formula
   sha256 "4e39b98e42f946fa05ac8bc5b71877df97dbdb7cbb1a777b541667ad7117fd2e"
   license "BSD-3-Clause"
   compatibility_version 1
+  revision 1
 
   livecheck do
     url "https://go.dev/dl/?mode=json"
