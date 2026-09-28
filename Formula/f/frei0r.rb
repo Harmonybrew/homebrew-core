@@ -7,7 +7,7 @@ class Frei0r < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "09edcceec213fc7b53c232adfb55981183e43fc62535efd340beb920af69cb26"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a3eda6d0ca5755cc96cbb1fc37ff85d19ab54a305f076c6643c3feacb5cfe923"
   end
 
   depends_on "cmake" => :build
