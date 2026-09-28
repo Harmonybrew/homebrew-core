@@ -9,7 +9,7 @@ class Uv < Formula
   head "https://github.com/astral-sh/uv.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4b7a098b24b87c94d0c3756985dc8b4061f23305f9c203f20cdb51c74f7fd6c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "09c404b57b07b0efce0d3e1b3a99aeeb82ef895149da2cd3e99bc09e2f932d67"
   end
 
   depends_on "cmake" => :build
