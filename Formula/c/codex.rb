@@ -4,6 +4,7 @@ class Codex < Formula
   url "https://github.com/openai/codex/archive/refs/tags/rust-v0.157.1.tar.gz"
   sha256 "e3df5f38129e566723a9b762ef021019aedc830b06a57624d78a03a59b6a9d55"
   license "Apache-2.0"
+  revision 1
 
   livecheck do
     url :stable
@@ -80,6 +81,25 @@ class Codex < Formula
         inreplace crate_root, /\A/, "#![recursion_limit = \"256\"]\n"
       end
 
+      # The default home directory /storage/Users/currentUser is backed by
+      # hmdfs, which does not support unix domain socket files, so the shared
+      # app-server daemon cannot create its control socket under CODEX_HOME.
+      # Default daemon_auto_start back to false (upstream flipped it to true
+      # in 0.157.0), restoring pre-0.157 behavior where each CLI run hosts
+      # its own in-process app-server.
+      inreplace "features/src/lib.rs",
+        "key: \"daemon_auto_start\",\n        stage: Stage::Stable,\n        default_enabled: true,",
+        "key: \"daemon_auto_start\",\n        stage: Stage::Stable,\n        default_enabled: false,"
+
+      # HarmonyOS PC's HongMeng kernel syscall-filters unshare() and the
+      # landlock_* syscalls with a SIGSYS kill, so neither the bubblewrap nor
+      # the Landlock sandbox backend can run. Select no platform sandbox:
+      # SandboxManager then falls back to SandboxType::None, which is
+      # upstream's own unsandboxed path for platforms without a backend.
+      inreplace "sandboxing/src/manager.rs",
+        "} else if cfg!(target_os = \"linux\") {\n        Some(SandboxType::LinuxSeccomp)",
+        "} else if cfg!(target_os = \"linux\") && !cfg!(target_env = \"ohos\") {\n        Some(SandboxType::LinuxSeccomp)"
+
       ENV["RUSTY_V8_ARCHIVE"] = resource("v8-archive").cached_download
       ENV["RUSTY_V8_SRC_BINDING_PATH"] = resource("v8-binding").cached_download
 
@@ -106,6 +126,23 @@ class Codex < Formula
       system "cargo", "install", *cargo_args, "--path=cli", "--bin", "codex"
       system "cargo", "install", *cargo_args, "--path=code-mode-host", "--bin", "codex-code-mode-host"
     end
+  end
+
+  def caveats
+    <<~EOS
+      This build disables two upstream features that HarmonyOS cannot support:
+
+      App-server daemon
+        The default home directory /storage/Users/currentUser is backed by
+        hmdfs, which does not support unix domain socket files, so CODEX_HOME
+        cannot host the daemon's control socket.
+        Unavailable: `codex agents`, `codex queue`, remote control.
+
+      Command sandboxing
+        The HongMeng kernel syscall-filters unshare() and landlock_* with
+        SIGSYS kills. Commands run unsandboxed. Approval prompts are the
+        only execution guard. Review permissions carefully.
+    EOS
   end
 
   test do
