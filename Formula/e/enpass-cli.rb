@@ -1,8 +1,8 @@
 class EnpassCli < Formula
   desc "Enpass command-line client"
   homepage "https://github.com/hazcod/enpass-cli"
-  url "https://github.com/hazcod/enpass-cli/archive/refs/tags/v1.12.0.tar.gz"
-  sha256 "c53922b4a4d6df280a13605b720a52ee6a465aa831f5c666564e1912b1690c7d"
+  url "https://github.com/hazcod/enpass-cli/archive/refs/tags/v1.14.0.tar.gz"
+  sha256 "e54fee6a4af2fb0acb003b7ac8de13a9a8cedb2cfd55bfea7b18484d87a1de5f"
   license "MIT"
   head "https://github.com/hazcod/enpass-cli.git", branch: "master"
 
