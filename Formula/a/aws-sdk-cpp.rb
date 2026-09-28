@@ -12,7 +12,7 @@ class AwsSdkCpp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fbcd8ba4f094d76031d1aa4649b0caf961f580d26f38df43e24c6068c4307e73"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8ae913613a6f6a4f0139a6e87984b3816075d8e30e60a51c5f7143e319d2b75"
   end
 
   depends_on "cmake" => :build
