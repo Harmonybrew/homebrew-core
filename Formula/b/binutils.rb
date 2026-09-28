@@ -5,12 +5,11 @@ class Binutils < Formula
   mirror "https://ftp.gnu.org/gnu/binutils/binutils-2.47.tar.bz2"
   sha256 "3068128c75cda9f898ccb4211d360246e8e195ffcc9dfb655b23ae23a54800e8"
   license all_of: ["GPL-2.0-or-later", "GPL-3.0-or-later", "LGPL-2.0-or-later", "LGPL-3.0-only"]
-  revision 2
+  revision 3
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0710135e4722ddd9672c7ccc0f37cb9f736a6bb9a5ca871c3e6497d3aa006f66"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6c2590456d870f24a7c6e9bda06a53a7141fa0aec282be6679f6813f9fe0e0f"
   end
 
   keg_only :shadowed_by_macos, "Apple's CLT provides the same tools"

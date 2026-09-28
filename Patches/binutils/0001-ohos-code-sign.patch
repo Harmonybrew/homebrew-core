@@ -122,7 +122,7 @@ diff -Naur a/ld/lexsup.c b/ld/lexsup.c
 diff -Naur a/ld/ohos-selfsign.c b/ld/ohos-selfsign.c
 --- a/ld/ohos-selfsign.c	1970-01-01 00:00:00.000000000 +0000
 +++ b/ld/ohos-selfsign.c	2026-09-16 07:48:21.039624727 +0000
-@@ -0,0 +1,768 @@
+@@ -0,0 +1,926 @@
 +/*
 + * Copyright (C) 2026 hqzing
 + * SPDX-License-Identifier: 0BSD
@@ -136,10 +136,11 @@ diff -Naur a/ld/ohos-selfsign.c b/ld/ohos-selfsign.c
 + *
 + * 用法:
 + *     cc selfsign.c -o selfsign
-+ *     ./selfsign <input_elf> [output_elf] [--force] [--strip]
++ *     ./selfsign <input_elf> [output_elf] [--force] [--strip] [--check]
 + *         缺省 output 时, inplace 改写 input.
 + *         --force : 若已含 .codesign 段, 先剥离再重签
 + *         --strip : 仅剥离 .codesign 段, 不做签名
++ *         --check : 只读校验已有自签名的有效性, 不写任何文件
 + *
 + * ─────────────────────────────────────────────────────────────
 + * 函数划分说明:
@@ -156,6 +157,7 @@ diff -Naur a/ld/ohos-selfsign.c b/ld/ohos-selfsign.c
 + *     has_codesign_section — 检测是否已含 .codesign 段 (预检, 只读)
 + *     strip_codesign       — 剥离已有 .codesign 段并重建 SHT/shstrtab
 + *                            (标准化; 纯加签模式下不执行)
++ *     check_selfsign       — 只读校验已有自签名的有效性 (--check)
 + *
 + * 三、文件 I/O 层 (与签名算法无关的健壮性):
 + *     sign_file_atomic     — 临时文件 + rename 原子落盘, 保留原权限位
@@ -310,39 +312,57 @@ diff -Naur a/ld/ohos-selfsign.c b/ld/ohos-selfsign.c
 +/* ─────────────────── ELF 预清洗/标准化 (非签名必需) ─────────────────── */
 +
 +/*
-+ * parse_elf_header — 校验并解析 ELF64 header (只读预检).
++ * parse_elf_header_check — 静默核心: 校验并解析 ELF64 header (只读预检).
 + *
-+ * 这不是签名算法的一部分, 而是签名/剥离共用的"先决条件检查":
++ * 检查项:
 + *  - 校验魔数 \x7fELF + ELFCLASS64
-+ *  - 校验 e_shentsize == 64 (必须为 64; 旧版 C 实现漏掉此项, 非 64 字节
-+ *    的 SHT 条目会直接导致后续计算错误)
++ *  - 校验 e_shentsize >= 64 (ELF64 允许段表条目大于 64 字节以携带扩展
++ *    字段, 故只拒绝小于 64 的; 实际条目大小经 e_shentsize 传出, 后续
++ *    所有 SHT 遍历/越界校验均按它步进)
 + *  - 校验 SHT 不越界 (checked_add 语义), e_shstrndx < e_shnum
-+ * 返回 0 表示通过, 输出 e_shoff/e_shnum/e_shstrndx; 返回 -1 表示不是
-+ * 可处理的 ELF64.
++ * 返回 NULL 表示通过, 输出 e_shoff/e_shentsize/e_shnum/e_shstrndx;
++ * 否则返回错误串 (不打印), 供调用方自行决定如何呈现.
 + */
-+int parse_elf_header(const uint8_t *elf, size_t elf_len,
-+                            uint64_t *e_shoff, uint16_t *e_shnum,
-+                            uint16_t *e_shstrndx) {
++static const char *parse_elf_header_check(const uint8_t *elf, size_t elf_len,
++                                          uint64_t *e_shoff, uint16_t *e_shentsize,
++                                          uint16_t *e_shnum, uint16_t *e_shstrndx) {
 +    if (elf_len < 64 || memcmp(elf, "\x7f""ELF", 4) != 0 || elf[4] != 2) {
-+        fprintf(stderr, "error: not ELF64\n");
-+        return -1;
++        return "not ELF64";
 +    }
 +    uint64_t shoff = read_u64(elf, elf_len, E_SHOFF);
 +    uint16_t shentsize = read_u16(elf, elf_len, E_SHENTSIZE);
 +    uint16_t shnum = read_u16(elf, elf_len, E_SHNUM);
 +    uint16_t shstrndx = read_u16(elf, elf_len, E_SHSTRNDX);
-+    if (shentsize != 64 || shoff == 0 || shnum == 0 || (uint64_t)shstrndx >= (uint64_t)shnum) {
-+        fprintf(stderr, "error: ELF has no usable section header table\n");
-+        return -1;
++    if (shentsize < 64 || shoff == 0 || shnum == 0 || (uint64_t)shstrndx >= (uint64_t)shnum) {
++        return "ELF has no usable section header table";
 +    }
-+    /* SHT 越界检查: e_shoff + e_shnum*64 必须落在文件内 (对应 checked_add + 比较) */
-+    if (shoff > elf_len || shnum > (elf_len - shoff) / 64) {
-+        fprintf(stderr, "error: section header table out of bounds\n");
-+        return -1;
++    /* SHT 越界检查: e_shoff + e_shnum*e_shentsize 必须落在文件内 (对应 checked_add + 比较) */
++    if (shoff > elf_len || shnum > (elf_len - shoff) / shentsize) {
++        return "section header table out of bounds";
 +    }
 +    *e_shoff = shoff;
++    *e_shentsize = shentsize;
 +    *e_shnum = shnum;
 +    *e_shstrndx = shstrndx;
++    return NULL;
++}
++
++/*
++ * parse_elf_header — 校验并解析 ELF64 header (只读预检).
++ *
++ * 这不是签名算法的一部分, 而是签名/剥离共用的"先决条件检查":
++ * parse_elf_header_check 的打印包装, 失败时向 stderr 输出
++ * "error: <错误串>". 返回 0 表示通过; 返回 -1 表示不是可处理的 ELF64.
++ */
++int parse_elf_header(const uint8_t *elf, size_t elf_len,
++                            uint64_t *e_shoff, uint16_t *e_shentsize,
++                            uint16_t *e_shnum, uint16_t *e_shstrndx) {
++    const char *err = parse_elf_header_check(elf, elf_len, e_shoff, e_shentsize,
++                                             e_shnum, e_shstrndx);
++    if (err) {
++        fprintf(stderr, "error: %s\n", err);
++        return -1;
++    }
 +    return 0;
 +}
 +
@@ -350,20 +370,21 @@ diff -Naur a/ld/ohos-selfsign.c b/ld/ohos-selfsign.c
 + * find_section_by_name — 在 SHT 中按名字找段 (只读预检).
 + *
 + * 先经 shstrtab entry 解析出字符串表位置并做越界检查, 再遍历所有段条目
-+ * 比较 sh_name 指向的名字.
-+ * 返回段条目在文件中的偏移 (即 e_shoff + idx*64), 未找到返回 -1.
++ * 比较 sh_name 指向的名字. 段条目按实际 e_shentsize 步进.
++ * 返回段条目在文件中的偏移 (即 e_shoff + idx*e_shentsize), 未找到返回 -1.
 + */
 +int64_t find_section_by_name(const uint8_t *elf, size_t elf_len,
-+                                    uint64_t e_shoff, uint16_t e_shnum,
-+                                    uint16_t e_shstrndx, const char *name) {
++                                    uint64_t e_shoff, uint16_t e_shentsize,
++                                    uint16_t e_shnum, uint16_t e_shstrndx,
++                                    const char *name) {
 +    size_t name_len = strlen(name) + 1; /* 含 NUL */
-+    size_t shstr_e = (size_t)e_shoff + (size_t)e_shstrndx * 64;
++    size_t shstr_e = (size_t)e_shoff + (size_t)e_shstrndx * e_shentsize;
 +    uint64_t shstr_off = read_u64(elf, elf_len, shstr_e + 24);
 +    uint64_t shstr_sz = read_u64(elf, elf_len, shstr_e + 32);
 +    /* 用减法形式避免 shstr_off + shstr_sz 回绕 */
 +    if (shstr_off > elf_len || shstr_sz > elf_len - shstr_off) return -1;
 +    for (uint16_t i = 0; i < e_shnum; i++) {
-+        size_t e = (size_t)e_shoff + (size_t)i * 64;
++        size_t e = (size_t)e_shoff + (size_t)i * e_shentsize;
 +        uint32_t name_off = read_u32(elf, elf_len, e);
 +        if ((uint64_t)name_off + name_len <= shstr_sz) {
 +            if (memcmp(elf + shstr_off + name_off, name, name_len) == 0) {
@@ -382,10 +403,10 @@ diff -Naur a/ld/ohos-selfsign.c b/ld/ohos-selfsign.c
 + *   - --force 模式: 已含则先走 strip_codesign 再签
 + */
 +int has_codesign_section(const uint8_t *elf, size_t elf_len) {
-+    uint64_t e_shoff; uint16_t e_shnum, e_shstrndx;
-+    if (parse_elf_header(elf, elf_len, &e_shoff, &e_shnum, &e_shstrndx) < 0) return 0;
-+    return find_section_by_name(elf, elf_len, e_shoff, e_shnum, e_shstrndx,
-+                                CODESIGN_NAME) >= 0 ? 1 : 0;
++    uint64_t e_shoff; uint16_t e_shentsize, e_shnum, e_shstrndx;
++    if (parse_elf_header(elf, elf_len, &e_shoff, &e_shentsize, &e_shnum, &e_shstrndx) < 0) return 0;
++    return find_section_by_name(elf, elf_len, e_shoff, e_shentsize, e_shnum,
++                                e_shstrndx, CODESIGN_NAME) >= 0 ? 1 : 0;
 +}
 +
 +/* strip 时 shstrtab 在新 SHT 中的索引: 若 .codesign 在 shstrtab 之前被删,
@@ -404,7 +425,7 @@ diff -Naur a/ld/ohos-selfsign.c b/ld/ohos-selfsign.c
 + * 剥离步骤:
 + *   1. 定位 .codesign 段条目 → cs_idx
 + *   2. 从 shstrtab 中 drain 掉 ".codesign\0" (cs_name_off .. +10)
-+ *   3. 新 SHT = 旧 SHT 去掉 cs_idx 条目
++ *   3. 新 SHT = 旧 SHT 去掉 cs_idx 条目 (条目不压缩, 按原 e_shentsize 保留)
 + *   4. 文件截断到 cs_sec_off (段在文件中的偏移), 其后依次放新 shstrtab、
 + *      8B 对齐的新 SHT
 + *   5. 重写 shstrtab 条目偏移/大小 (注意 cs_idx 在 shstrtab 前后时索引调整)
@@ -417,16 +438,16 @@ diff -Naur a/ld/ohos-selfsign.c b/ld/ohos-selfsign.c
 +int strip_codesign(uint8_t **buf, size_t *buf_len) {
 +    uint8_t *elf = *buf;
 +    size_t elf_len = *buf_len;
-+    uint64_t e_shoff; uint16_t e_shnum, e_shstrndx;
-+    if (parse_elf_header(elf, elf_len, &e_shoff, &e_shnum, &e_shstrndx) < 0) return -1;
++    uint64_t e_shoff; uint16_t e_shentsize, e_shnum, e_shstrndx;
++    if (parse_elf_header(elf, elf_len, &e_shoff, &e_shentsize, &e_shnum, &e_shstrndx) < 0) return -1;
 +
-+    int64_t cs_entry_off = find_section_by_name(elf, elf_len, e_shoff, e_shnum,
-+                                                e_shstrndx, CODESIGN_NAME);
++    int64_t cs_entry_off = find_section_by_name(elf, elf_len, e_shoff, e_shentsize,
++                                                e_shnum, e_shstrndx, CODESIGN_NAME);
 +    if (cs_entry_off < 0) return 0; /* 无 .codesign, 无需清洗 */
-+    size_t cs_idx = ((size_t)cs_entry_off - (size_t)e_shoff) / 64;
++    size_t cs_idx = ((size_t)cs_entry_off - (size_t)e_shoff) / e_shentsize;
 +
 +    /* 读 shstrtab 位置并做越界检查 */
-+    size_t shstr_e = (size_t)e_shoff + (size_t)e_shstrndx * 64;
++    size_t shstr_e = (size_t)e_shoff + (size_t)e_shstrndx * e_shentsize;
 +    size_t shstr_off = (size_t)read_u64(elf, elf_len, shstr_e + 24);
 +    size_t shstr_sz = (size_t)read_u64(elf, elf_len, shstr_e + 32);
 +    if (shstr_off > elf_len || shstr_sz > elf_len - shstr_off) {
@@ -447,16 +468,16 @@ diff -Naur a/ld/ohos-selfsign.c b/ld/ohos-selfsign.c
 +        new_shstr_sz -= cs_name_len;
 +    }
 +
-+    /* 3. 新 SHT = 旧 SHT 去掉 cs_idx 条目 */
++    /* 3. 新 SHT = 旧 SHT 去掉 cs_idx 条目 (每条目按 e_shentsize 字节原样拷贝) */
 +    uint16_t new_shnum = e_shnum - 1;
-+    size_t new_sht_bytes = (size_t)new_shnum * 64;
++    size_t new_sht_bytes = (size_t)new_shnum * e_shentsize;
 +    uint8_t *new_sht = malloc(new_sht_bytes);
 +    if (!new_sht) { free(new_shstr); fprintf(stderr, "error: out of memory\n"); return -1; }
 +    size_t dst = 0;
 +    for (uint16_t i = 0; i < e_shnum; i++) {
 +        if (i == cs_idx) continue;
-+        memcpy(new_sht + dst, elf + (size_t)e_shoff + (size_t)i * 64, 64);
-+        dst += 64;
++        memcpy(new_sht + dst, elf + (size_t)e_shoff + (size_t)i * e_shentsize, e_shentsize);
++        dst += e_shentsize;
 +    }
 +
 +    /* 4. 截断到 .codesign 段文件偏移, 依次追加 新shstrtab / 8B对齐 新SHT */
@@ -475,13 +496,13 @@ diff -Naur a/ld/ohos-selfsign.c b/ld/ohos-selfsign.c
 +    free(new_sht);
 +
 +    /* 5. 重写 shstrtab 条目: 新 shstr 位置/大小 (cs_idx 在 shstrtab 前后时索引不同) */
-+    size_t shstr_entry_off_in_new = (size_t)new_shstrndx(e_shstrndx, cs_idx) * 64;
++    size_t shstr_entry_off_in_new = (size_t)new_shstrndx(e_shstrndx, cs_idx) * e_shentsize;
 +    write_u64(out, new_sht_off + shstr_entry_off_in_new + 24, new_shstr_off);
 +    write_u64(out, new_sht_off + shstr_entry_off_in_new + 32, new_shstr_sz);
 +
 +    /* 6. 所有 sh_name > cs_name_off 的段名偏移整体前移 cs_name_len */
 +    for (uint16_t i = 0; i < new_shnum; i++) {
-+        size_t e = new_sht_off + (size_t)i * 64;
++        size_t e = new_sht_off + (size_t)i * e_shentsize;
 +        uint32_t noff = read_u32(out, new_total, e);
 +        if (noff > cs_name_off) write_u32(out, e, noff - (uint32_t)cs_name_len);
 +    }
@@ -503,27 +524,30 @@ diff -Naur a/ld/ohos-selfsign.c b/ld/ohos-selfsign.c
 + * inject_codesign_section — 注入 4KB 占位 .codesign 段 (签名第一步).
 + *
 + * 这是签名算法的必要组成部分, 流程如下:
-+ *   1. 计算所有段末尾的最大值 cur_end = max(e_shoff+e_shnum*64, 各段 off+sz
-+ *      [SHT_NOBITS 不计]), 段文件偏移 cs_off = align_up(cur_end, 4096)
++ *   1. 计算所有段末尾的最大值 cur_end = max(e_shoff+e_shnum*e_shentsize,
++ *      各段 off+sz [SHT_NOBITS 不计], 文件实际长度), 段文件偏移
++ *      cs_off = align_up(cur_end, 4096)
 + *   2. 新 shstrtab = 旧 + ".codesign\0"; 落位 cs_off+4096
-+ *   3. 新 SHT 落位新 shstrtab 之后 (8B 对齐), 复制旧 SHT, 追加 .codesign 条目
-+ *      (sh_type=SHT_PROGBITS, sh_offset=cs_off, sh_size=4096, sh_addralign=4096)
++ *   3. 新 SHT 落位新 shstrtab 之后 (8B 对齐), 按原 e_shentsize 复制旧 SHT,
++ *      追加 .codesign 条目 (条目前 64B 是标准字段: sh_type=SHT_PROGBITS,
++ *      sh_offset=cs_off, sh_size=4096, sh_addralign=4096; 超出 64B 的
++ *      扩展部分保持 0)
 + *   4. 更新 shstrtab 条目偏移/大小, 更新 header e_shoff/e_shnum (e_shstrndx 不变)
 + *
 + * 关键差异: 只拷贝 [0, min(elf_len, cs_off)) 的原始内容, cs_off 之后到
-+ * 新布局之间的区域全部保持 0 — 若输入文件在段末尾之外还拖着额外字节,
-+ * 那些字节不进产物.
++ * 新布局之间的区域全部保持 0 — cur_end 已计入文件实际长度, 故段表之后
++ * 拖着的额外字节 (如 Bun/.NET SingleFile 附加数据) 同样进入产物.
 + *
 + * 返回 0 成功, *out_len 为产物长度, *cs_off_out 为段文件偏移; -1 失败.
 + */
 +int inject_codesign_section(const uint8_t *elf, size_t elf_len,
 +                                   uint8_t **out, size_t *out_len,
 +                                   uint64_t *cs_off_out) {
-+    uint64_t e_shoff; uint16_t e_shnum, e_shstrndx;
-+    if (parse_elf_header(elf, elf_len, &e_shoff, &e_shnum, &e_shstrndx) < 0) return -1;
++    uint64_t e_shoff; uint16_t e_shentsize, e_shnum, e_shstrndx;
++    if (parse_elf_header(elf, elf_len, &e_shoff, &e_shentsize, &e_shnum, &e_shstrndx) < 0) return -1;
 +
 +    /* shstrtab entry (用于取旧 shstr 内容) */
-+    size_t shstr_e = (size_t)e_shoff + (size_t)e_shstrndx * 64;
++    size_t shstr_e = (size_t)e_shoff + (size_t)e_shstrndx * e_shentsize;
 +    uint64_t shstr_off = read_u64(elf, elf_len, shstr_e + 24);
 +    uint64_t shstr_sz = read_u64(elf, elf_len, shstr_e + 32);
 +    if (shstr_off > elf_len || shstr_sz > elf_len - shstr_off) {
@@ -531,15 +555,17 @@ diff -Naur a/ld/ohos-selfsign.c b/ld/ohos-selfsign.c
 +        return -1;
 +    }
 +
-+    /* 1. cur_end: SHT 末尾与各段 off+sz 的最大值 (SHT_NOBITS=8 不占文件) */
-+    uint64_t cur_end = e_shoff + (uint64_t)e_shnum * 64;
++    /* 1. cur_end: SHT 末尾与各段 off+sz 的最大值 (SHT_NOBITS=8 不占文件),
++       且不小于文件实际长度 (段表之后可能拖着附加数据) */
++    uint64_t cur_end = e_shoff + (uint64_t)e_shnum * e_shentsize;
 +    for (uint16_t i = 0; i < e_shnum; i++) {
-+        size_t e = (size_t)e_shoff + (size_t)i * 64;
++        size_t e = (size_t)e_shoff + (size_t)i * e_shentsize;
 +        uint32_t sh_type = read_u32(elf, elf_len, e + 4);
 +        uint64_t off = read_u64(elf, elf_len, e + 24);
 +        uint64_t sz = sh_type == 8 ? 0 : read_u64(elf, elf_len, e + 32);
 +        if (off + sz > cur_end) cur_end = off + sz;
 +    }
++    if (elf_len > cur_end) cur_end = elf_len;
 +    uint64_t cs_off = align_up(cur_end, PAGE_SIZE);
 +
 +    /* 2. 新 shstrtab = 旧 + ".codesign\0" */
@@ -555,7 +581,7 @@ diff -Naur a/ld/ohos-selfsign.c b/ld/ohos-selfsign.c
 +    uint64_t new_shstr_off = cs_off + PAGE_SIZE;
 +    uint64_t new_sht_off = align_up(new_shstr_off + new_shstr_sz, 8);
 +    uint16_t new_shnum = e_shnum + 1;
-+    size_t new_total = (size_t)new_sht_off + (size_t)new_shnum * 64;
++    size_t new_total = (size_t)new_sht_off + (size_t)new_shnum * e_shentsize;
 +
 +    uint8_t *buf = calloc(1, new_total);
 +    if (!buf) { free(new_shstr); fprintf(stderr, "error: out of memory\n"); return -1; }
@@ -567,11 +593,11 @@ diff -Naur a/ld/ohos-selfsign.c b/ld/ohos-selfsign.c
 +    /* cs_off..cs_off+4096 为段占位 (calloc 全 0), 稍后写入 payload */
 +
 +    memcpy(buf + new_shstr_off, new_shstr, new_shstr_sz);
-+    memcpy(buf + new_sht_off, elf + (size_t)e_shoff, (size_t)e_shnum * 64);
++    memcpy(buf + new_sht_off, elf + (size_t)e_shoff, (size_t)e_shnum * e_shentsize);
 +    free(new_shstr);
 +
-+    /* .codesign 段条目 (64B) */
-+    size_t cs_e = (size_t)new_sht_off + (size_t)e_shnum * 64;
++    /* .codesign 段条目 (前 64B 为标准字段, 超出 64B 的扩展部分保持 0) */
++    size_t cs_e = (size_t)new_sht_off + (size_t)e_shnum * e_shentsize;
 +    write_u32(buf, cs_e + 0, cs_shname);            /* sh_name */
 +    write_u32(buf, cs_e + 4, 1);                    /* sh_type = SHT_PROGBITS */
 +    /* sh_flags/sh_addr 保持 0 */
@@ -582,7 +608,7 @@ diff -Naur a/ld/ohos-selfsign.c b/ld/ohos-selfsign.c
 +    /* sh_entsize 保持 0 */
 +
 +    /* 更新 shstrtab 条目偏移/大小 (在新 SHT 中的索引仍为 e_shstrndx) */
-+    size_t shstr_e_new = (size_t)new_sht_off + (size_t)e_shstrndx * 64;
++    size_t shstr_e_new = (size_t)new_sht_off + (size_t)e_shstrndx * e_shentsize;
 +    write_u64(buf, shstr_e_new + 24, new_shstr_off);
 +    write_u64(buf, shstr_e_new + 32, new_shstr_sz);
 +
@@ -597,19 +623,29 @@ diff -Naur a/ld/ohos-selfsign.c b/ld/ohos-selfsign.c
 +}
 +
 +/*
-+ * merkle_root_hash — fs-verity Merkle 树根哈希 (签名必需).
++ * merkle_root_hash — fs-verity Merkle 树根哈希 + 中间层哈希 (签名必需).
 + *
 + * 与上游 merkle_tree_builder.cpp::RunHashTask 等价:
 + *   - 叶层: 每 4096B 一页 SHA-256, 末页零填充; 段所在页
 + *     [cs_off/PAGE, ceil((cs_off+cs_len)/PAGE)) 的叶哈希全置 0
 + *   - 上推: 每页打包 128 个 32B 哈希再 SHA-256, 末页零填充, 直到
 + *     整层 packed <= 4096, 补零后哈希即根
++ *
++ * 根哈希写入 root[32]; 中间层 (叶层与根所在层之间的所有层, 从低往高
++ * 逐层把 32B 哈希按顺序拼接, 叶层 <= 4096B 时不存在) 经 *mid_out /
++ * *mid_len_out 传出, 由调用方 free, 签名时写入 .codesign 段内
++ * payload 之后.
 + */
 +void merkle_root_hash(const uint8_t *data, size_t len,
 +                             uint64_t cs_off, uint64_t cs_len,
-+                             uint8_t root[32]) {
++                             uint8_t root[32],
++                             uint8_t **mid_out, size_t *mid_len_out) {
 +    const size_t PAGE = 4096, H = 32;
 +    uint8_t page[PAGE];
++    uint8_t *mid = NULL;
++    size_t mid_len = 0;
++    *mid_out = NULL;
++    *mid_len_out = 0;
 +    if (len == 0) {
 +        memset(page, 0, PAGE); sha256(page, PAGE, root); return;
 +    }
@@ -629,16 +665,9 @@ diff -Naur a/ld/ohos-selfsign.c b/ld/ohos-selfsign.c
 +        sha256(page, PAGE, cur + i * H);
 +    }
 +    if (npages == 1) { memcpy(root, cur, H); free(cur); return; }
-+    size_t ncur = npages; int owns = 1;
-+    for (;;) {
++    size_t ncur = npages;
++    while (ncur * H > PAGE) {
 +        size_t packed = ncur * H;
-+        if (packed <= PAGE) {
-+            memset(page, 0, PAGE);
-+            memcpy(page, cur, packed);
-+            sha256(page, PAGE, root);
-+            if (owns) free(cur);
-+            return;
-+        }
 +        size_t next_pages = (packed + PAGE - 1) / PAGE;
 +        uint8_t *next = malloc(next_pages * H);
 +        for (size_t i = 0; i < next_pages; i++) {
@@ -648,9 +677,25 @@ diff -Naur a/ld/ohos-selfsign.c b/ld/ohos-selfsign.c
 +            memcpy(page, cur + off, n);
 +            sha256(page, PAGE, next + i * H);
 +        }
-+        if (owns) free(cur);
-+        cur = next; ncur = next_pages; owns = 1;
++        if (next_pages * H > PAGE) {
++            /* 中间层暂存: 低于根所在层的各层, 从低往高拼接
++               (根所在层 packed <= 4096 不属于中间层) */
++            uint8_t *grown = realloc(mid, mid_len + next_pages * H);
++            if (grown) {
++                mid = grown;
++                memcpy(mid + mid_len, next, next_pages * H);
++                mid_len += next_pages * H;
++            }
++        }
++        free(cur);
++        cur = next; ncur = next_pages;
 +    }
++    memset(page, 0, PAGE);
++    memcpy(page, cur, ncur * H);
++    sha256(page, PAGE, root);
++    free(cur);
++    *mid_out = mid;
++    *mid_len_out = mid_len;
 +}
 +
 +/*
@@ -726,9 +771,10 @@ diff -Naur a/ld/ohos-selfsign.c b/ld/ohos-selfsign.c
 +    }
 +    free(buf);
 +
-+    /* 2. merkle 根哈希: 跳过 [cs_off, cs_off+4096) */
++    /* 2. merkle 根哈希: 跳过 [cs_off, cs_off+4096); mid 为中间层哈希 */
 +    uint8_t root[32];
-+    merkle_root_hash(tmp, tmp_len, cs_off, PAGE_SIZE, root);
++    uint8_t *mid = NULL; size_t mid_len = 0;
++    merkle_root_hash(tmp, tmp_len, cs_off, PAGE_SIZE, root, &mid, &mid_len);
 +
 +    /* 3/4. descriptor(signSize=0) 用于摘要, fileSize = 产物长度 */
 +    uint8_t desc_for_digest[256];
@@ -749,14 +795,101 @@ diff -Naur a/ld/ohos-selfsign.c b/ld/ohos-selfsign.c
 +    memcpy(payload + 8, desc_on_disk, DESC_SIZE);
 +    memcpy(payload + 8 + DESC_SIZE, signature, 32);
 +
-+    /* 8. 原地写入段内 */
-+    if (cs_off + sizeof(payload) > tmp_len) { free(tmp); return -1; }
++    /* 8. 原地写入段内: payload 之后紧跟中间层哈希, 可用容量
++       4096-296=3800B, 中间层更长时保留靠叶层一侧的前 3800B */
++    if (cs_off + sizeof(payload) > tmp_len) { free(mid); free(tmp); return -1; }
 +    memcpy(tmp + cs_off, payload, sizeof(payload));
++    size_t tail = mid_len;
++    if (tail > PAGE_SIZE - sizeof(payload)) tail = PAGE_SIZE - sizeof(payload);
++    if (tail) memcpy(tmp + cs_off + sizeof(payload), mid, tail);
++    free(mid);
 +
 +    *out = tmp;
 +    *out_len = tmp_len;
 +    (void)cleaned;
 +    return 0;
++}
++
++/* ─────────────────── 只读校验 (--check) ─────────────────── */
++
++/*
++ * check_selfsign — 只读校验已有自签名的有效性 (--check 的实现, 只读预检).
++ *
++ * 校验项 (全部通过才算有效; 多项不符时按此顺序报告第一个):
++ *   1. 可解析的 ELF64 (与 parse_elf_header 共享静默核心
++ *      parse_elf_header_check, 不向 stderr 打印), 存在 .codesign 段,
++ *      且段内 ElfSignInfo 头 type=1 / length=288
++ *   2. descriptor 固定字段完好: version=1, hashAlgorithm=1,
++ *      log2BlockSize=12, csVersion=3
++ *   3. signSize=32 且 fileSize=文件实际大小
++ *   4. 存储的 merkle 根哈希 == 对整个文件重算的根
++ *   5. 存储的 signature == SHA256(signSize 置 0 后的 descriptor)
++ *
++ * 明确不校验 merkle 中间层 (payload 296B 之后的区域): 自签名场景内核
++ * 只验根哈希, 且 .codesign 段覆盖的页在 merkle 叶层本来就置 0, 篡改
++ * 中间层不影响根, 此类篡改下本校验仍通过 (预期行为).
++ *
++ * 返回 1 = 有效; 返回 0 = 无效且 *reason 指向静态原因串
++ * (文案五个实现统一).
++ */
++int check_selfsign(const uint8_t *elf, size_t elf_len, const char **reason) {
++    *reason = NULL;
++
++    /* 1a. ELF64 预检 (与 parse_elf_header 共享静默核心;
++     * --check 把所有解析失败统一报 not ELF64) */
++    uint64_t e_shoff; uint16_t e_shentsize, e_shnum, e_shstrndx;
++    if (parse_elf_header_check(elf, elf_len, &e_shoff, &e_shentsize,
++                               &e_shnum, &e_shstrndx) != NULL) {
++        *reason = "not ELF64"; return 0;
++    }
++
++    /* 1b. 定位 .codesign 段, 段内至少要容得下 296B payload */
++    int64_t cs_entry_off = find_section_by_name(elf, elf_len, e_shoff, e_shentsize,
++                                                e_shnum, e_shstrndx, CODESIGN_NAME);
++    if (cs_entry_off < 0) { *reason = "no .codesign section"; return 0; }
++    uint64_t cs_off = read_u64(elf, elf_len, (size_t)cs_entry_off + 24);
++    uint64_t cs_size = read_u64(elf, elf_len, (size_t)cs_entry_off + 32);
++    const size_t payload_len = 8 + DESC_SIZE + 32;
++    if (cs_size < payload_len || cs_off > elf_len || payload_len > elf_len - cs_off) {
++        *reason = "bad ElfSignInfo header"; return 0;
++    }
++
++    /* 1c. ElfSignInfo 头: type=1, length=288 */
++    if (read_u32(elf, elf_len, (size_t)cs_off) != FS_VERITY_DESCRIPTOR_TYPE ||
++        read_u32(elf, elf_len, (size_t)cs_off + 4) != (uint32_t)(DESC_SIZE + 32)) {
++        *reason = "bad ElfSignInfo header"; return 0;
++    }
++
++    const uint8_t *desc = elf + cs_off + 8;
++    const uint8_t *sig = elf + cs_off + 8 + DESC_SIZE;
++
++    /* 2. descriptor 固定字段: version/hashAlgorithm/log2BlockSize/csVersion */
++    if (desc[0] != 1 || desc[1] != 1 || desc[2] != 12 || desc[255] != 3) {
++        *reason = "unsupported descriptor fields"; return 0;
++    }
++
++    /* 3. signSize=32 且 fileSize=文件实际大小 */
++    if (read_u32(desc, DESC_SIZE, 4) != 32) { *reason = "signSize mismatch"; return 0; }
++    if (read_u64(desc, DESC_SIZE, 8) != (uint64_t)elf_len) {
++        *reason = "fileSize mismatch"; return 0;
++    }
++
++    /* 4. merkle 根哈希: 重算整个文件的根 (中间层忽略, mid 算出即弃) */
++    uint8_t root[32];
++    uint8_t *mid = NULL; size_t mid_len = 0;
++    merkle_root_hash(elf, elf_len, cs_off, PAGE_SIZE, root, &mid, &mid_len);
++    free(mid);
++    if (memcmp(desc + 16, root, 32) != 0) { *reason = "merkle root mismatch"; return 0; }
++
++    /* 5. signature == SHA256(signSize 置 0 后的 descriptor) */
++    uint8_t desc0[DESC_SIZE];
++    memcpy(desc0, desc, DESC_SIZE);
++    memset(desc0 + 4, 0, 4);
++    uint8_t expect[32];
++    sha256(desc0, DESC_SIZE, expect);
++    if (memcmp(sig, expect, 32) != 0) { *reason = "signature mismatch"; return 0; }
++
++    return 1;
 +}
 +
 +/* ─────────────────────────── 文件 I/O 层 ─────────────────────────── */
@@ -820,20 +953,45 @@ diff -Naur a/ld/ohos-selfsign.c b/ld/ohos-selfsign.c
 + */
 +#ifndef SELFSIGN_AS_LIBRARY
 +int main(int argc, char **argv) {
-+    int force = 0, strip_only = 0;
++    int force = 0, strip_only = 0, check_only = 0;
 +    const char *in_path = NULL, *out_path = NULL;
 +    for (int i = 1; i < argc; i++) {
 +        if (strcmp(argv[i], "--force") == 0 || strcmp(argv[i], "-f") == 0) force = 1;
 +        else if (strcmp(argv[i], "--strip") == 0) strip_only = 1;
++        else if (strcmp(argv[i], "--check") == 0) check_only = 1;
 +        else if (!in_path) in_path = argv[i];
 +        else if (!out_path) out_path = argv[i];
-+        else { fprintf(stderr, "usage: %s <input_elf> [output_elf] [--force] [--strip]\n", argv[0]); return 1; }
++        else { fprintf(stderr, "usage: %s <input_elf> [output_elf] [--force] [--strip] [--check]\n", argv[0]); return 1; }
 +    }
 +    if (!in_path) {
-+        fprintf(stderr, "usage: %s <input_elf> [output_elf] [--force] [--strip]\n"
++        fprintf(stderr, "usage: %s <input_elf> [output_elf] [--force] [--strip] [--check]\n"
 +                "  (output defaults to input, in-place)\n", argv[0]);
 +        return 1;
 +    }
++
++    if (check_only) {
++        /* --check: 只读校验, 与输出路径/--force/--strip 组合属用法错误 */
++        if (force || strip_only || out_path) {
++            fprintf(stderr, "usage: %s <input_elf> [output_elf] [--force] [--strip] [--check]\n"
++                    "  (output defaults to input, in-place)\n", argv[0]);
++            return 1;
++        }
++        FILE *f = fopen(in_path, "rb");
++        if (!f) { perror(in_path); return 2; }
++        fseek(f, 0, SEEK_END); long sz = ftell(f); fseek(f, 0, SEEK_SET);
++        if (sz < 0) { fclose(f); return 2; }
++        uint8_t *raw = malloc(sz > 0 ? (size_t)sz : 1);
++        if (!raw) { fclose(f); return 2; }
++        if (sz > 0 && fread(raw, 1, (size_t)sz, f) != (size_t)sz) { free(raw); fclose(f); return 2; }
++        fclose(f);
++        const char *reason = NULL;
++        int ok = check_selfsign(raw, (size_t)sz, &reason);
++        free(raw);
++        if (ok) { printf("check ok: %s\n", in_path); return 0; }
++        fprintf(stderr, "check failed: %s (%s)\n", in_path, reason);
++        return 1;
++    }
++
 +    if (!out_path) out_path = in_path;
 +
 +    if (strip_only) {
