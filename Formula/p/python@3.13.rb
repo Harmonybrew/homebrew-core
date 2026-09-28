@@ -13,7 +13,7 @@ class PythonAT313 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5108607439f9b30554d3742941074719e6e4f56ce2b2c9b795f08e271f9d5508"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8876880abb87c4c0a9cd06ac6eff5af532e2570dc05ccc88be989ca3331b5780"
   end
 
   depends_on "pkgconf" => :build
