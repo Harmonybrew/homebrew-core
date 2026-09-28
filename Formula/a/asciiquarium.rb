@@ -4,7 +4,7 @@ class Asciiquarium < Formula
   url "https://robobunny.com/projects/asciiquarium/asciiquarium_1.1.tar.gz"
   sha256 "1b08c6613525e75e87546f4e8984ab3b33f1e922080268c749f1777d56c9d361"
   license "GPL-2.0-or-later"
-  revision 6
+  revision 7
 
   livecheck do
     url "https://robobunny.com/projects/asciiquarium/"
@@ -12,7 +12,7 @@ class Asciiquarium < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b77c6dae782caebcd77e4f7af28beae025dd69b1aa4d8adb7d7c99686398a1c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "17c6bb940fb9501a1c0ddbb85d3873c412f8fd5d7e96fb6e107ded9322934b5b"
   end
 
   depends_on "ncurses"
