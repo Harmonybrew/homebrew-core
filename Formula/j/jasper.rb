@@ -4,6 +4,7 @@ class Jasper < Formula
   url "https://github.com/jasper-software/jasper/releases/download/version-4.2.9/jasper-4.2.9.tar.gz"
   sha256 "f71cf643937a5fcaedcfeb30a22ba406912948ad4413148214df280afc425454"
   license "JasPer-2.0"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -12,7 +13,7 @@ class Jasper < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d182dc436e8d602410fef1f01ec96e410346ecca015e57c79b334847ae3503f7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa17472b1fef73ec18d903520d534cb8b4eb38baf2517adb36c804a99a60b7fd"
   end
 
   depends_on "cmake" => :build
