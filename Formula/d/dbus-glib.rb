@@ -14,7 +14,7 @@ class DbusGlib < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7cb2b0c7c28294e02c6e43129bf7928bd7aa0307794f0b953c30a654c755fac"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1115cbe42d7bccf5a381f8c422a7e0d781c9f9a22d2beb629a4bef8c51eae425"
   end
 
   depends_on "pkgconf" => :build
