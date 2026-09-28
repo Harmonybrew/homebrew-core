@@ -7,7 +7,7 @@ class Gastown < Formula
   head "https://github.com/gastownhall/gastown.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a06416bcc8aa4bd12aa58db0fdf893000259f94a71eaf6098df87c9f435d136"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "05643c1dc7d1a47fb43384be4939bb050b95cd4a3431e594c0ef57a3aed0437c"
   end
 
   depends_on "go" => :build
