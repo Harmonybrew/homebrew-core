@@ -1,7 +1,7 @@
 --- a/crates/ohos-sign/src/selfsign.rs
 +++ b/crates/ohos-sign/src/selfsign.rs
-@@ -15,9 +15,7 @@
-  *         --strip : 仅剥离 .codesign 段, 不做签名
+@@ -16,9 +16,7 @@
+  *         --check : 只读校验已有自签名的有效性, 不写任何文件
   */
  
 -use std::env;
@@ -10,25 +10,25 @@
  
  const DESC_SIZE: usize = 256;
  const PAGE_SIZE: usize = 4096;
-@@ -256,7 +254,7 @@
+@@ -262,7 +260,7 @@
      -1
  }
  
 -fn has_codesign_section(elf: &[u8]) -> bool {
 +pub fn has_codesign_section(elf: &[u8]) -> bool {
      match parse_elf_header(elf) {
-         Ok((e_shoff, e_shnum, e_shstrndx)) => {
-             find_section_by_name(elf, e_shoff, e_shnum, e_shstrndx, CODESIGN_NAME) >= 0
-@@ -273,7 +271,7 @@
+         Ok((e_shoff, e_shentsize, e_shnum, e_shstrndx)) => {
+             find_section_by_name(elf, e_shoff, e_shentsize, e_shnum, e_shstrndx, CODESIGN_NAME) >= 0
+@@ -279,7 +277,7 @@
      }
  }
  
 -fn strip_codesign(buf: &[u8]) -> Result<(bool, Vec<u8>), String> {
 +pub fn strip_codesign(buf: &[u8]) -> Result<(bool, Vec<u8>), String> {
      let elf = buf.to_vec();
-     let (e_shoff, e_shnum, e_shstrndx) = parse_elf_header(&elf)?;
+     let (e_shoff, e_shentsize, e_shnum, e_shstrndx) = parse_elf_header(&elf)?;
  
-@@ -503,7 +501,7 @@
+@@ -522,7 +520,7 @@
      d
  }
  
@@ -37,7 +37,7 @@
      if elf.len() < 64 || &elf[0..4] != b"\x7fELF" || elf[4] != 2 {
          return Err("not ELF64".to_string());
      }
-@@ -544,7 +542,7 @@
+@@ -648,7 +646,7 @@
  }
  
  /* ─────────────────── 文件 I/O 层 ─────────────────── */
@@ -46,7 +46,7 @@
      let raw = fs::read(path).map_err(|e| e.to_string())?;
      let signed = sign_elf(&raw, force)?;
  
-@@ -574,74 +572,3 @@
+@@ -678,96 +676,3 @@
      fs::rename(&tmp_path, path).map_err(|e| e.to_string())?;
      Ok(())
  }
@@ -55,19 +55,26 @@
 -    let args: Vec<String> = env::args().skip(1).collect();
 -    let mut force = false;
 -    let mut strip_only = false;
+-    let mut check_only = false;
 -    let mut positional: Vec<&str> = Vec::new();
 -    for a in &args {
 -        if a == "--force" || a == "-f" {
 -            force = true;
 -        } else if a == "--strip" {
 -            strip_only = true;
+-        } else if a == "--check" {
+-            check_only = true;
 -        } else {
 -            positional.push(a);
 -        }
 -    }
--    if positional.is_empty() || positional.len() > 2 {
+-    // --check 与输出路径/--force/--strip 组合属用法错误
+-    if positional.is_empty()
+-        || positional.len() > 2
+-        || (check_only && (force || strip_only || positional.len() == 2))
+-    {
 -        eprintln!(
--            "usage: {} <input_elf> [output_elf] [--force] [--strip]\n  (output defaults to input, in-place)",
+-            "usage: {} <input_elf> [output_elf] [--force] [--strip] [--check]\n  (output defaults to input, in-place)",
 -            env::args().next().unwrap_or_else(|| "selfsign".to_string())
 -        );
 -        process::exit(1);
@@ -80,6 +87,21 @@
 -    };
 -
 -    let result: Result<i32, String> = (|| {
+-        if check_only {
+-            // --check: 只读校验, 不写任何文件
+-            let raw = fs::read(in_path).map_err(|e| e.to_string())?;
+-            match check_selfsign(&raw) {
+-                Ok(()) => {
+-                    println!("check ok: {}", in_path);
+-                    return Ok(0);
+-                }
+-                Err(reason) => {
+-                    eprintln!("check failed: {} ({})", in_path, reason);
+-                    return Ok(1);
+-                }
+-            }
+-        }
+-
 -        if strip_only {
 -            let raw = fs::read(in_path).map_err(|e| e.to_string())?;
 -            let (removed, out) = strip_codesign(&raw)?;
