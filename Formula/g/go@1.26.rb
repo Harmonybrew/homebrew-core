@@ -6,6 +6,7 @@ class GoAT126 < Formula
   sha256 "4e39b98e42f946fa05ac8bc5b71877df97dbdb7cbb1a777b541667ad7117fd2e"
   license "BSD-3-Clause"
   compatibility_version 1
+  revision 1
 
   livecheck do
     url "https://go.dev/dl/?mode=json"
@@ -21,8 +22,7 @@ class GoAT126 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fab7d8b6a740dc4413457f8391fc9307329bdfdda8ac444474a9ed9d76624fe4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a10994fbbe5cd434ae8b648f8a0edac670ed1850f00631d3518daafa1ffc5fd"
   end
 
   keg_only :versioned_formula

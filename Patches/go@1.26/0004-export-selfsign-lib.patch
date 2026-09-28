@@ -1,15 +1,15 @@
 --- go/src/cmd/go/internal/selfsign/selfsign.go
 +++ go/src/cmd/go/internal/selfsign/selfsign.go
-@@ -14,7 +14,7 @@
-  *         --force : 若已含 .codesign 段, 先剥离再重签
+@@ -15,7 +15,7 @@
   *         --strip : 仅剥离 .codesign 段, 不做签名
+  *         --check : 只读校验已有自签名的有效性, 不写任何文件
   */
 -package main
 +package selfsign
  
  import (
- 	"crypto/sha256"
-@@ -116,7 +116,7 @@
+ 	"bytes"
+@@ -120,7 +120,7 @@
  	return -1
  }
  
@@ -18,7 +18,7 @@
  	h, err := parseElfHeader(elf)
  	if err != nil {
  		return false
-@@ -131,7 +131,7 @@
+@@ -135,7 +135,7 @@
  	return oldShstrndx
  }
  
@@ -27,7 +27,7 @@
  	elf := make([]byte, len(buf))
  	copy(elf, buf)
  	h, err := parseElfHeader(elf)
-@@ -364,7 +364,7 @@
+@@ -380,7 +380,7 @@
  	return d
  }
  
@@ -36,7 +36,7 @@
  	if len(elf) < 64 || elf[0] != 0x7f || elf[1] != 0x45 ||
  		elf[2] != 0x4c || elf[3] != 0x46 || elf[4] != 2 {
  		return nil, errors.New("not ELF64")
-@@ -372,11 +372,11 @@
+@@ -388,11 +388,11 @@
  
  	buf := make([]byte, len(elf))
  	copy(buf, elf)
@@ -50,7 +50,7 @@
  		if err != nil {
  			return nil, err
  		}
-@@ -414,12 +414,12 @@
+@@ -515,12 +515,12 @@
  }
  
  // ─────────────────── 文件 I/O 层 ───────────────────
@@ -65,7 +65,7 @@
  	if err != nil {
  		return err
  	}
-@@ -443,79 +443,3 @@
+@@ -544,100 +544,3 @@
  	}
  	return nil
  }
@@ -74,24 +74,45 @@
 -	args := os.Args[1:]
 -	force := false
 -	stripOnly := false
+-	checkOnly := false
 -	var positional []string
 -	for _, a := range args {
 -		if a == "--force" || a == "-f" {
 -			force = true
 -		} else if a == "--strip" {
 -			stripOnly = true
+-		} else if a == "--check" {
+-			checkOnly = true
 -		} else {
 -			positional = append(positional, a)
 -		}
 -	}
--	if len(positional) < 1 || len(positional) > 2 {
--		fmt.Fprintf(os.Stderr, "usage: %s <input_elf> [output_elf] [--force] [--strip]\n  (output defaults to input, in-place)\n", os.Args[0])
+-	// --check 与输出路径/--force/--strip 组合属用法错误
+-	if len(positional) < 1 || len(positional) > 2 ||
+-		(checkOnly && (force || stripOnly || len(positional) == 2)) {
+-		fmt.Fprintf(os.Stderr, "usage: %s <input_elf> [output_elf] [--force] [--strip] [--check]\n  (output defaults to input, in-place)\n", os.Args[0])
 -		os.Exit(1)
 -	}
 -	inPath := positional[0]
 -	outPath := inPath
 -	if len(positional) == 2 {
 -		outPath = positional[1]
+-	}
+-
+-	if checkOnly {
+-		// --check: 只读校验, 不写任何文件
+-		raw, err := os.ReadFile(inPath)
+-		if err != nil {
+-			fmt.Fprintf(os.Stderr, "error: %v\n", err)
+-			os.Exit(2)
+-		}
+-		ok, reason := checkSelfsign(raw)
+-		if ok {
+-			fmt.Printf("check ok: %s\n", inPath)
+-			return
+-		}
+-		fmt.Fprintf(os.Stderr, "check failed: %s (%s)\n", inPath, reason)
+-		os.Exit(1)
 -	}
 -
 -	if stripOnly {
