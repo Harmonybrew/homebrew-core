@@ -4,7 +4,7 @@ class Clipsafe < Formula
   url "https://waxandwane.org/download/clipsafe-1.1.tar.gz"
   sha256 "7a70b4f467094693a58814a42d272e98387916588c6337963fa7258bda7a3e48"
   license "GPL-2.0-or-later"
-  revision 5
+  revision 6
 
   livecheck do
     url :homepage
@@ -12,7 +12,7 @@ class Clipsafe < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "40b56b05e64553f605e2b648bd32dee3eb2cc578e4574cef5538a54a78ddb322"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9beeb8f61a22d68c681a08f5656faaa464fbd82d481344e7d89227df72c2b598"
   end
 
   uses_from_macos "perl"
