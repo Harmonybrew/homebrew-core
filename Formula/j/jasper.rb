@@ -12,6 +12,10 @@ class Jasper < Formula
     regex(/^version[._-]v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa17472b1fef73ec18d903520d534cb8b4eb38baf2517adb36c804a99a60b7fd"
+  end
+
   depends_on "cmake" => :build
   depends_on "jpeg-turbo"
 
