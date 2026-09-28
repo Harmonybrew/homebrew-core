@@ -7,7 +7,7 @@ class Alp < Formula
   head "https://github.com/tkuchiki/alp.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "971f0d1c0423dfa2837ccfa32e357f5eb31363c7f6f403130fa6d3160518b7fd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6efccff47a8b61c24bc2e49ffeae8089c2291caaa84d966e5a4c249213a1d47e"
   end
 
   depends_on "go" => :build
