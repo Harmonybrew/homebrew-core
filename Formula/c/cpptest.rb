@@ -7,7 +7,7 @@ class Cpptest < Formula
   license "LGPL-2.1-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1fa7f3360d9bf537622037a227d855848997782080e82edbf356ee70981b9978"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "10f541bb2768f5a3e6e3d1bee91df4f5be642b7e3b2911255811e2e9457dc3e8"
   end
 
   def install
