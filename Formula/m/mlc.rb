@@ -1,8 +1,8 @@
 class Mlc < Formula
   desc "Check for broken links in markup files"
   homepage "https://github.com/becheran/mlc"
-  url "https://github.com/becheran/mlc/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "635c05b2dacc3769089f3a8854bebac2b06605280648d07d0136996b1d1de596"
+  url "https://github.com/becheran/mlc/archive/refs/tags/v1.2.2.tar.gz"
+  sha256 "6584889f81406f905d38bf624815861948abe62a13259a7a6805a00109f89648"
   license "MIT"
   head "https://github.com/becheran/mlc.git", branch: "master"
 
@@ -10,6 +10,7 @@ class Mlc < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "457bf1dcefbb2ac0fb89c6f3646a44db2a31f845d3c98154d802e9c631456c24"
   end
 
+  depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
@@ -22,7 +23,12 @@ class Mlc < Formula
     # incorrect or outdated linker (e.g. x86_64-apple-darwin14-clang)
     ENV.append_to_rustflags "-C linker=#{ENV.cc}"
 
-    ENV["OPENSSL_DIR"] = Formula["openssl@3"].opt_prefix
+    # reqwest 0.13 pulls in rustls, whose default crypto provider is aws-lc-rs.
+    # aws-lc-sys builds only through CMake, and its vendored jitterentropy
+    # requires -O0, which the compiler shim overrides; opt out instead.
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
+
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
 
     system "cargo", "install", *std_cargo_args
   end
