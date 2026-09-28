@@ -2,19 +2,16 @@ class Ejdb < Formula
   desc "Embeddable JSON Database engine C11 library"
   homepage "https://ejdb.org"
   url "https://github.com/Softmotions/ejdb.git",
-      tag:      "v2.73",
-      revision: "bc370d1aab86d5e2b8b15cbd7f804d3bbc6db185"
+      tag:      "v2.91",
+      revision: "abe62bfdb02c489e88f867ca1bcb8e076a00391e"
   license "MIT"
   head "https://github.com/Softmotions/ejdb.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "66f5dafa3c65983f9cb5ebe8181de964641ac00a6b023ae1e46d94d455efc73a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "831694e3ec62fb2b862acfca37a265e97b97d65b54a69b883816d1318eff41cc"
   end
 
-  depends_on "cmake" => :build
-
-  uses_from_macos "curl" => :build
+  depends_on "pkgconf" => :build
 
   fails_with :gcc do
     version "7"
@@ -24,11 +21,47 @@ class Ejdb < Formula
     EOS
   end
 
+  resource "iwnet" do
+    url "https://github.com/Softmotions/iwnet/archive/refs/tags/v1.3.1.tar.gz"
+    sha256 "2f6bee87943dd383f4d86f18f907fe078bbb09fdb1cb828c9abe297d18435478"
+
+    # Fix macOS builds, upstream PR ref, https://github.com/Softmotions/iwnet/pull/11
+    patch do
+      url "https://github.com/Softmotions/iwnet/commit/f11675b71373f561d9c0690e2f4cc4044f666a15.patch?full_index=1"
+      sha256 "446667fcc1cded631c39071786499680a54c7d38a70e4537802da4006cacff3f"
+      type :unofficial
+    end
+  end
+
+  resource "iowow" do
+    url "https://github.com/Softmotions/iowow/archive/refs/tags/v1.5.2.tar.gz"
+    sha256 "24b91edcc69a48a752b2a1892a0b935e980afb8a04eb659c699e77d29253ab61"
+  end
+
+  # Fix Autark shared builds, upstream PR ref, https://github.com/Softmotions/ejdb/pull/395
+  patch do
+    url "https://github.com/Softmotions/ejdb/commit/cfe8dbcf2650333372d9b943315aeee90e5a5d9d.patch?full_index=1"
+    sha256 "2df85c7d810f91a434e505868aa33f8e86ba7cf8b975fce457636c290f941234"
+    type :unofficial
+  end
+
+  deny_network_access! :test
+
   def install
-    system "cmake", "-S", ".", "-B", "build", *std_cmake_args
-    ENV.deparallelize # CMake Error: WSLAY Not Found
-    system "cmake", "--build", "build"
-    system "cmake", "--install", "build"
+    resources.each do |r|
+      r.stage buildpath/r.name
+    end
+
+    # Keep dependency libraries in Homebrew's lib directory on Linux too.
+    inreplace ["Autark", "iwnet/iowow.autark"], "--prefix", "--libdir=lib --prefix"
+
+    # Use the staged resource instead of downloading the development branch.
+    inreplace "iwnet/iowow.autark",
+              "https://github.com/Softmotions/iowow/archive/refs/heads/master.zip",
+              "dir://#{buildpath}/iowow"
+
+    system "./build.sh", "--prefix=#{prefix}", "--libdir=lib", "--jobs=#{ENV.make_jobs}",
+                         "-DIWNET_URL=dir://#{buildpath}/iwnet", "-DEJDB_BUILD_SHARED_LIBS=1"
   end
 
   test do
@@ -106,7 +139,7 @@ class Ejdb < Formula
       }
     C
 
-    system ENV.cc, "-I#{include}/ejdb2", "test.c", "-L#{lib}", "-lejdb2", "-o", testpath/"test"
+    system ENV.cc, "-I#{include}/ejdb2", "test.c", "-L#{lib}", "-Wl,-rpath,#{lib}", "-lejdb2", "-o", testpath/"test"
     system "./test"
   end
 end
