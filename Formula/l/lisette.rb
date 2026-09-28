@@ -1,8 +1,8 @@
 class Lisette < Formula
   desc "Language inspired by Rust that compiles to Go"
   homepage "https://lisette.run"
-  url "https://github.com/ivov/lisette/archive/refs/tags/lisette-v0.12.2.tar.gz"
-  sha256 "c01bd15f8fdd34032ad519ae4ad50959d11373a7a0316a2726161cf2f2c211e4"
+  url "https://github.com/ivov/lisette/archive/refs/tags/lisette-v0.12.3.tar.gz"
+  sha256 "e200cffc0ba554a98ceaf8bfa0377afec1298f0fb814079b51537863c6e73252"
   license "MIT"
   head "https://github.com/ivov/lisette.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Lisette < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "82109098d89671ec5a472ea811e1ebdd025930d402020ee52572bb0cab3d8bb3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "141dbd9a112264b4e19ccb25de44c7445cb4735a6ebbfec4831dbc31c074e694"
   end
 
   depends_on "rust" => :build
