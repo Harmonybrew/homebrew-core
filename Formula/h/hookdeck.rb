@@ -7,7 +7,7 @@ class Hookdeck < Formula
   head "https://github.com/hookdeck/hookdeck-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "02c0fe8d8eb32a9a81bc8c308de2e0f1fd69096f2eca56886cc44e0e93fb3c74"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fbc72a53ac35155ad2540a217b56fe1ac1b0e68e10283ed115af04138e0dea5"
   end
 
   depends_on "go" => :build
