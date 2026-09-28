@@ -1,13 +1,13 @@
 class Tinyice < Formula
   desc "Modern, all-in-one Icecast-compatible audio/video streaming server"
   homepage "https://github.com/DatanoiseTV/tinyice"
-  url "https://github.com/DatanoiseTV/tinyice/archive/refs/tags/v2.11.0.tar.gz"
-  sha256 "cc303f853911962325f14bd09dbdbfb1edcffe76f890bfb150b13517ab15f1d4"
+  url "https://github.com/DatanoiseTV/tinyice/archive/refs/tags/v2.12.1.tar.gz"
+  sha256 "895b38b9c7083413b492cb32bb9311c3b305ad29e2f80087b6c881ee874ff294"
   license "Apache-2.0"
   head "https://github.com/DatanoiseTV/tinyice.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdde0ae9ea38780e6543a51e908b9462e05f206a2672572b1f8c13bb385f4814"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b45765711f1e77d195cea3b79a689635335c07dd164662c5bb62fe5c06ce4fc"
   end
 
   depends_on "go" => :build
