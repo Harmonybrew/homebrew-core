@@ -6,7 +6,7 @@ class Dispenso < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c03b0d512b5a4083ddc778effb9444cc17135ff155190898663c9f67a7049d2e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a02d7cbbcb7703703e90b1e3a6cf98975a48c119a4ed559578b0651636212c16"
   end
 
   depends_on "cmake" => [:build, :test]
