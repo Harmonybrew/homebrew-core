@@ -1,8 +1,8 @@
 class Micronaut < Formula
   desc "Modern JVM-based framework for building modular microservices"
   homepage "https://micronaut.io/"
-  url "https://github.com/micronaut-projects/micronaut-starter/archive/refs/tags/v5.1.5.tar.gz"
-  sha256 "d6fd459e43f41bad94188357fc21c84f20b7a2e92d290a203ae77c6f62507d8c"
+  url "https://github.com/micronaut-projects/micronaut-starter/archive/refs/tags/v5.2.0.tar.gz"
+  sha256 "9c104e5dee2495f5317385bae0189126e08f9e469edebad85aed1d8e6b6b183f"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class Micronaut < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e43ee29e05672918c1c15a58f9c9d4071f6b3c128940bd93685a46da09901948"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d0894bb89df25e44d222cae7e5708a49970f9ac114f5115b49228a49968cf9b"
   end
 
   depends_on "gradle" => :build
