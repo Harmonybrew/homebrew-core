@@ -5,7 +5,7 @@ class PythonAT313 < Formula
   sha256 "c28d9d213c09b5b5ab2c29812950e12f746999e099b82894231be954b26baed9"
   license "Python-2.0"
   compatibility_version 1
-  revision 7
+  revision 8
 
   livecheck do
     url "https://www.python.org/downloads/source/"
@@ -13,7 +13,7 @@ class PythonAT313 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5108607439f9b30554d3742941074719e6e4f56ce2b2c9b795f08e271f9d5508"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8876880abb87c4c0a9cd06ac6eff5af532e2570dc05ccc88be989ca3331b5780"
   end
 
   depends_on "pkgconf" => :build
