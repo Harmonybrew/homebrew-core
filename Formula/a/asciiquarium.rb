@@ -11,6 +11,10 @@ class Asciiquarium < Formula
     regex(/href=.*?asciiquarium[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "17c6bb940fb9501a1c0ddbb85d3873c412f8fd5d7e96fb6e107ded9322934b5b"
+  end
+
   depends_on "ncurses"
   uses_from_macos "perl"
 
