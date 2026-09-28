@@ -11,6 +11,10 @@ class Clipsafe < Formula
     regex(/href=.*?clipsafe[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9beeb8f61a22d68c681a08f5656faaa464fbd82d481344e7d89227df72c2b598"
+  end
+
   uses_from_macos "perl"
 
   on_linux do
