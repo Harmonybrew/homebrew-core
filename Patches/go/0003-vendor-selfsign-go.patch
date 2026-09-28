@@ -1,6 +1,6 @@
 --- /dev/null	2026-08-26 01:24:18.610369105 +0000
 +++ go/src/cmd/go/internal/selfsign/selfsign.go	2026-08-26 02:01:39.950364154 +0000
-@@ -0,0 +1,521 @@
+@@ -0,0 +1,643 @@
 +// Copyright (C) 2026 hqzing
 +// SPDX-License-Identifier: 0BSD
 +// Repository: https://github.com/hqzing/ohos-selfsign
@@ -12,14 +12,16 @@
 + *
 + * 用法:
 + *     go build -o selfsign selfsign.go
-+ *     ./selfsign <input_elf> [output_elf] [--force] [--strip]
++ *     ./selfsign <input_elf> [output_elf] [--force] [--strip] [--check]
 + *         缺省 output 时, inplace 改写 input.
 + *         --force : 若已含 .codesign 段, 先剥离再重签
 + *         --strip : 仅剥离 .codesign 段, 不做签名
++ *         --check : 只读校验已有自签名的有效性, 不写任何文件
 + */
 +package main
 +
 +import (
++	"bytes"
 +	"crypto/sha256"
 +	"encoding/binary"
 +	"errors"
@@ -75,9 +77,10 @@
 +
 +// ─────────────────── ELF 预清洗/标准化 (非签名必需) ───────────────────
 +type elfHeader struct {
-+	eShOff    uint64
-+	eShNum    uint16
-+	eShStrndx uint16
++	eShOff     uint64
++	eShEntsize uint16 // 实际段表条目大小 (>= 64)
++	eShNum     uint16
++	eShStrndx  uint16
 +}
 +
 +func parseElfHeader(elf []byte) (*elfHeader, error) {
@@ -86,28 +89,29 @@
 +		return nil, errors.New("not ELF64")
 +	}
 +	eShOff := readU64(elf, eShOff)
-+	eShEntsize := readU16(elf, eShEntsize)
++	shentsize := readU16(elf, eShEntsize)
 +	eShNum := readU16(elf, eShNum)
 +	eShStrndx := readU16(elf, eShStrndx)
-+	if eShEntsize != 64 || eShOff == 0 || eShNum == 0 || eShStrndx >= eShNum {
++	// ELF64 允许段表条目大于 64 字节 (携带扩展字段), 故只拒绝小于 64 的
++	if shentsize < 64 || eShOff == 0 || eShNum == 0 || eShStrndx >= eShNum {
 +		return nil, errors.New("ELF has no usable section header table")
 +	}
-+	if eShOff > uint64(len(elf)) || uint64(eShNum) > (uint64(len(elf))-eShOff)/64 {
++	if eShOff > uint64(len(elf)) || uint64(eShNum) > (uint64(len(elf))-eShOff)/uint64(shentsize) {
 +		return nil, errors.New("section header table out of bounds")
 +	}
-+	return &elfHeader{eShOff: eShOff, eShNum: eShNum, eShStrndx: eShStrndx}, nil
++	return &elfHeader{eShOff: eShOff, eShEntsize: shentsize, eShNum: eShNum, eShStrndx: eShStrndx}, nil
 +}
 +
-+func findSectionByName(elf []byte, eShOff uint64, eShNum, eShStrndx uint16, name []byte) int64 {
++func findSectionByName(elf []byte, h *elfHeader, name []byte) int64 {
 +	nameLen := len(name)
-+	shstrE := eShOff + uint64(eShStrndx)*64
++	shstrE := h.eShOff + uint64(h.eShStrndx)*uint64(h.eShEntsize)
 +	shstrOff := readU64(elf, int(shstrE)+24)
 +	shstrSz := readU64(elf, int(shstrE)+32)
 +	if shstrOff > uint64(len(elf)) || shstrSz > uint64(len(elf))-shstrOff {
 +		return -1
 +	}
-+	for i := uint16(0); i < eShNum; i++ {
-+		e := eShOff + uint64(i)*64
++	for i := uint16(0); i < h.eShNum; i++ {
++		e := h.eShOff + uint64(i)*uint64(h.eShEntsize)
 +		nameOff := readU32(elf, int(e))
 +		if uint64(nameOff)+uint64(nameLen) <= shstrSz {
 +			start := int(shstrOff + uint64(nameOff))
@@ -124,7 +128,7 @@
 +	if err != nil {
 +		return false
 +	}
-+	return findSectionByName(elf, h.eShOff, h.eShNum, h.eShStrndx, codesignName) >= 0
++	return findSectionByName(elf, h, codesignName) >= 0
 +}
 +
 +func newShstrndx(oldShstrndx uint16, csIdx int) uint16 {
@@ -142,13 +146,14 @@
 +		return false, nil, err
 +	}
 +
-+	csEntryOff := findSectionByName(elf, h.eShOff, h.eShNum, h.eShStrndx, codesignName)
++	csEntryOff := findSectionByName(elf, h, codesignName)
 +	if csEntryOff < 0 {
 +		return false, elf, nil
 +	}
-+	csIdx := int((uint64(csEntryOff) - h.eShOff) / 64)
++	shentsize := int(h.eShEntsize)
++	csIdx := int((uint64(csEntryOff) - h.eShOff) / uint64(shentsize))
 +
-+	shstrE := h.eShOff + uint64(h.eShStrndx)*64
++	shstrE := h.eShOff + uint64(h.eShStrndx)*uint64(shentsize)
 +	shstrOff := readU64(elf, int(shstrE)+24)
 +	shstrSz := readU64(elf, int(shstrE)+32)
 +	if shstrOff > uint64(len(elf)) || shstrSz > uint64(len(elf))-shstrOff {
@@ -167,15 +172,15 @@
 +		newShstrSz = len(newShstr)
 +	}
 +
-+	// 3. 新 SHT = 旧 SHT 去掉 csIdx 条目
++	// 3. 新 SHT = 旧 SHT 去掉 csIdx 条目 (条目不压缩, 按原 e_shentsize 保留)
 +	newShNum := h.eShNum - 1
-+	newSht := make([]byte, 0, int(newShNum)*64)
++	newSht := make([]byte, 0, int(newShNum)*shentsize)
 +	for i := uint16(0); i < h.eShNum; i++ {
 +		if int(i) == csIdx {
 +			continue
 +		}
-+		e := int(h.eShOff) + int(i)*64
-+		newSht = append(newSht, elf[e:e+64]...)
++		e := int(h.eShOff) + int(i)*shentsize
++		newSht = append(newSht, elf[e:e+shentsize]...)
 +	}
 +
 +	// 4. 截断到 .codesign 段文件偏移, 依次追加 新shstrtab / 8B对齐 新SHT
@@ -186,7 +191,7 @@
 +	}
 +	newShstrOff := keepLen
 +	newShtOff := int(alignUp(uint64(newShstrOff+newShstrSz), 8))
-+	newTotal := newShtOff + int(newShNum)*64
++	newTotal := newShtOff + int(newShNum)*shentsize
 +
 +	out := make([]byte, newTotal)
 +	copy(out, elf[:keepLen])
@@ -194,13 +199,13 @@
 +	copy(out[newShtOff:], newSht)
 +
 +	// 5. 重写 shstrtab 条目
-+	shstrEntryOffInNew := int(newShstrndx(h.eShStrndx, csIdx)) * 64
++	shstrEntryOffInNew := int(newShstrndx(h.eShStrndx, csIdx)) * shentsize
 +	writeU64(out, newShtOff+shstrEntryOffInNew+24, uint64(newShstrOff))
 +	writeU64(out, newShtOff+shstrEntryOffInNew+32, uint64(newShstrSz))
 +
 +	// 6. 所有 sh_name > cs_name_off 的段名偏移整体前移 cs_name_len
 +	for i := 0; i < int(newShNum); i++ {
-+		e := newShtOff + i*64
++		e := newShtOff + i*shentsize
 +		noff := readU32(out, e)
 +		if noff > csNameOff {
 +			writeU32(out, e, noff-uint32(csNameLen))
@@ -224,17 +229,19 @@
 +		return nil, 0, err
 +	}
 +
-+	shstrE := h.eShOff + uint64(h.eShStrndx)*64
++	shstrE := h.eShOff + uint64(h.eShStrndx)*uint64(h.eShEntsize)
 +	shstrOff := readU64(elf, int(shstrE)+24)
 +	shstrSz := readU64(elf, int(shstrE)+32)
 +	if shstrOff > uint64(len(elf)) || shstrSz > uint64(len(elf))-shstrOff {
 +		return nil, 0, errors.New("shstrtab out of bounds")
 +	}
++	shentsize := int(h.eShEntsize)
 +
-+	// 1. cur_end: SHT 末尾与各段 off+sz 的最大值 (SHT_NOBITS=8 不占文件)
-+	curEnd := h.eShOff + uint64(h.eShNum)*64
++	// 1. cur_end: SHT 末尾与各段 off+sz 的最大值 (SHT_NOBITS=8 不占文件),
++	// 且不小于文件实际长度 (段表之后可能拖着附加数据)
++	curEnd := h.eShOff + uint64(h.eShNum)*uint64(shentsize)
 +	for i := uint16(0); i < h.eShNum; i++ {
-+		e := h.eShOff + uint64(i)*64
++		e := h.eShOff + uint64(i)*uint64(shentsize)
 +		shType := readU32(elf, int(e)+4)
 +		off := readU64(elf, int(e)+24)
 +		var sz uint64
@@ -244,6 +251,9 @@
 +		if off+sz > curEnd {
 +			curEnd = off + sz
 +		}
++	}
++	if uint64(len(elf)) > curEnd {
++		curEnd = uint64(len(elf))
 +	}
 +	csOff := int(alignUp(curEnd, pageSize))
 +
@@ -259,7 +269,7 @@
 +	newShstrOff := csOff + pageSize
 +	newShtOff := int(alignUp(uint64(newShstrOff+newShstrSz), 8))
 +	newShNum := h.eShNum + 1
-+	newTotal := newShtOff + int(newShNum)*64
++	newTotal := newShtOff + int(newShNum)*shentsize
 +
 +	buf := make([]byte, newTotal)
 +	// 4. 拷贝原内容: 只拷到 cs_off
@@ -274,10 +284,10 @@
 +
 +	copy(buf[newShstrOff:], newShstr)
 +	shtStart := int(h.eShOff)
-+	copy(buf[newShtOff:newShtOff+int(h.eShNum)*64], elf[shtStart:shtStart+int(h.eShNum)*64])
++	copy(buf[newShtOff:newShtOff+int(h.eShNum)*shentsize], elf[shtStart:shtStart+int(h.eShNum)*shentsize])
 +
-+	// .codesign 段条目 (64B)
-+	csE := newShtOff + int(h.eShNum)*64
++	// .codesign 段条目 (前 64B 为标准字段, 超出 64B 的扩展部分保持 0)
++	csE := newShtOff + int(h.eShNum)*shentsize
 +	writeU32(buf, csE, csShname)         // sh_name
 +	writeU32(buf, csE+4, 1)              // sh_type = SHT_PROGBITS
 +	writeU64(buf, csE+24, uint64(csOff)) // sh_offset
@@ -285,7 +295,7 @@
 +	writeU64(buf, csE+48, pageSize)      // sh_addralign
 +
 +	// 更新 shstrtab 条目偏移/大小
-+	shstrENew := newShtOff + int(h.eShStrndx)*64
++	shstrENew := newShtOff + int(h.eShStrndx)*shentsize
 +	writeU64(buf, shstrENew+24, uint64(newShstrOff))
 +	writeU64(buf, shstrENew+32, uint64(newShstrSz))
 +
@@ -296,9 +306,13 @@
 +	return buf, csOff, nil
 +}
 +
-+func merkleRootHash(data []byte, csOff, csLen int) [32]byte {
++// merkleRootHash 计算 fs-verity Merkle 树根哈希, 并顺带暂存中间层哈希.
++// 中间层 = 叶层与根所在层之间的所有层, 从低往高逐层把 32B 哈希按顺序
++// 拼接 (叶层 <= 4096B 时不存在中间层), 签名时写入 .codesign 段内
++// payload 之后.
++func merkleRootHash(data []byte, csOff, csLen int) ([32]byte, []byte) {
 +	if len(data) == 0 {
-+		return doSha256(make([]byte, pageSize))
++		return doSha256(make([]byte, pageSize)), nil
 +	}
 +
 +	npages := (len(data) + pageSize - 1) / pageSize
@@ -325,17 +339,13 @@
 +	if npages == 1 {
 +		var root [32]byte
 +		copy(root[:], hashes[:hashOut])
-+		return root
++		return root, nil
 +	}
 +
 +	cur := hashes
-+	for {
++	var mid []byte // 中间层暂存: 低于根所在层的各层, 从低往高拼接
++	for len(cur) > pageSize {
 +		packed := len(cur)
-+		if packed <= pageSize {
-+			page := make([]byte, pageSize)
-+			copy(page, cur)
-+			return doSha256(page)
-+		}
 +		nextPages := (packed + pageSize - 1) / pageSize
 +		next := make([]byte, 0, nextPages*hashOut)
 +		for i := 0; i < nextPages; i++ {
@@ -349,8 +359,14 @@
 +			sum := doSha256(page)
 +			next = append(next, sum[:]...)
 +		}
++		if len(next) > pageSize {
++			mid = append(mid, next...) // 根所在层 (packed <= 4096) 不属于中间层
++		}
 +		cur = next
 +	}
++	page := make([]byte, pageSize)
++	copy(page, cur)
++	return doSha256(page), mid
 +}
 +
 +func buildDescriptor(signSize uint32, fileSize uint64, root [32]byte, flags uint32) [descSize]byte {
@@ -393,8 +409,8 @@
 +	}
 +	fileSize := uint64(len(tmp0))
 +
-+	// 2. merkle 根哈希
-+	root := merkleRootHash(tmp0, csOff, pageSize)
++	// 2. merkle 根哈希; mid 为中间层哈希
++	root, mid := merkleRootHash(tmp0, csOff, pageSize)
 +
 +	// 3/4. descriptor(signSize=0) 用于摘要
 +	descForDigest := buildDescriptor(0, fileSize, root, flagSelfSign)
@@ -410,10 +426,95 @@
 +	copy(payload[8:], descOnDisk[:])
 +	copy(payload[8+descSize:], signature[:])
 +
-+	// 8. 原地写入段内
++	// 8. 原地写入段内: payload 之后紧跟中间层哈希, 可用容量
++	// 4096-296=3800B, 中间层更长时保留靠叶层一侧的前 3800B
 +	tmp := tmp0
 +	copy(tmp[csOff:], payload)
++	tail := mid
++	if len(tail) > pageSize-len(payload) {
++		tail = tail[:pageSize-len(payload)]
++	}
++	copy(tmp[csOff+len(payload):], tail)
 +	return tmp, nil
++}
++
++// ─────────────────── 只读校验 (--check) ───────────────────
++
++// checkSelfsign 只读校验已有自签名的有效性 (--check 的实现).
++//
++// 校验项 (全部通过才算有效; 多项不符时按序报告第一个):
++//  1. 可解析的 ELF64 (走 parseElfHeader 的全部检查), 存在 .codesign 段,
++//     且段内 ElfSignInfo 头 type=1 / length=288
++//  2. descriptor 固定字段: version=1, hashAlgorithm=1, log2BlockSize=12,
++//     csVersion=3
++//  3. signSize=32 且 fileSize=文件实际大小
++//  4. 存储的 merkle 根哈希 == 对整个文件重算的根
++//  5. 存储的 signature == SHA256(signSize 置 0 后的 descriptor)
++//
++// 明确不校验 merkle 中间层 (payload 296B 之后的区域): .codesign 段覆盖
++// 的页在 merkle 叶层本来就置 0, 篡改中间层不影响根, 此类篡改下本校验
++// 仍通过 (预期行为).
++//
++// 返回 (ok, reason); ok 为 false 时 reason 为原因串 (文案五个实现统一).
++func checkSelfsign(elf []byte) (bool, string) {
++	// 1a. ELF64 预检 (parse 失败含段表不可用)
++	h, err := parseElfHeader(elf)
++	if err != nil {
++		return false, "not ELF64"
++	}
++
++	// 1b. 定位 .codesign 段, 段内至少要容得下 296B payload
++	csEntryOff := findSectionByName(elf, h, codesignName)
++	if csEntryOff < 0 {
++		return false, "no .codesign section"
++	}
++	csOff := readU64(elf, int(csEntryOff)+24)
++	csSize := readU64(elf, int(csEntryOff)+32)
++	const payloadLen = 8 + descSize + hashOut
++	if csSize < payloadLen || csOff > uint64(len(elf)) || payloadLen > uint64(len(elf))-csOff {
++		return false, "bad ElfSignInfo header"
++	}
++
++	// 1c. ElfSignInfo 头: type=1, length=288
++	if readU32(elf, int(csOff)) != fsVerityDescriptorType ||
++		readU32(elf, int(csOff)+4) != uint32(descSize+hashOut) {
++		return false, "bad ElfSignInfo header"
++	}
++
++	desc := elf[int(csOff)+8 : int(csOff)+8+descSize]
++	sig := elf[int(csOff)+8+descSize : int(csOff)+payloadLen]
++
++	// 2. descriptor 固定字段: version/hashAlgorithm/log2BlockSize/csVersion
++	if desc[0] != 1 || desc[1] != 1 || desc[2] != 12 || desc[255] != 3 {
++		return false, "unsupported descriptor fields"
++	}
++
++	// 3. signSize=32 且 fileSize=文件实际大小
++	if readU32(desc, 4) != hashOut {
++		return false, "signSize mismatch"
++	}
++	if readU64(desc, 8) != uint64(len(elf)) {
++		return false, "fileSize mismatch"
++	}
++
++	// 4. merkle 根哈希: 重算整个文件的根 (中间层忽略)
++	root, _ := merkleRootHash(elf, int(csOff), pageSize)
++	if !bytes.Equal(desc[16:16+hashOut], root[:]) {
++		return false, "merkle root mismatch"
++	}
++
++	// 5. signature == SHA256(signSize 置 0 后的 descriptor)
++	desc0 := make([]byte, descSize)
++	copy(desc0, desc)
++	for i := 4; i < 8; i++ {
++		desc0[i] = 0
++	}
++	expect := doSha256(desc0)
++	if !bytes.Equal(sig, expect[:]) {
++		return false, "signature mismatch"
++	}
++
++	return true, ""
 +}
 +
 +// ─────────────────── 文件 I/O 层 ───────────────────
@@ -451,24 +552,45 @@
 +	args := os.Args[1:]
 +	force := false
 +	stripOnly := false
++	checkOnly := false
 +	var positional []string
 +	for _, a := range args {
 +		if a == "--force" || a == "-f" {
 +			force = true
 +		} else if a == "--strip" {
 +			stripOnly = true
++		} else if a == "--check" {
++			checkOnly = true
 +		} else {
 +			positional = append(positional, a)
 +		}
 +	}
-+	if len(positional) < 1 || len(positional) > 2 {
-+		fmt.Fprintf(os.Stderr, "usage: %s <input_elf> [output_elf] [--force] [--strip]\n  (output defaults to input, in-place)\n", os.Args[0])
++	// --check 与输出路径/--force/--strip 组合属用法错误
++	if len(positional) < 1 || len(positional) > 2 ||
++		(checkOnly && (force || stripOnly || len(positional) == 2)) {
++		fmt.Fprintf(os.Stderr, "usage: %s <input_elf> [output_elf] [--force] [--strip] [--check]\n  (output defaults to input, in-place)\n", os.Args[0])
 +		os.Exit(1)
 +	}
 +	inPath := positional[0]
 +	outPath := inPath
 +	if len(positional) == 2 {
 +		outPath = positional[1]
++	}
++
++	if checkOnly {
++		// --check: 只读校验, 不写任何文件
++		raw, err := os.ReadFile(inPath)
++		if err != nil {
++			fmt.Fprintf(os.Stderr, "error: %v\n", err)
++			os.Exit(2)
++		}
++		ok, reason := checkSelfsign(raw)
++		if ok {
++			fmt.Printf("check ok: %s\n", inPath)
++			return
++		}
++		fmt.Fprintf(os.Stderr, "check failed: %s (%s)\n", inPath, reason)
++		os.Exit(1)
 +	}
 +
 +	if stripOnly {
