@@ -1,8 +1,8 @@
 class Mq < Formula
   desc "Jq-like command-line tool for markdown processing"
   homepage "https://mqlang.org/"
-  url "https://github.com/harehare/mq/archive/refs/tags/v0.9.1.tar.gz"
-  sha256 "b95445ceb09821d34014d5fc7d90d25f1169d8ad2bec89c9e519bf416a71fa54"
+  url "https://github.com/harehare/mq/archive/refs/tags/v0.9.2.tar.gz"
+  sha256 "528b02ed18f35f556722218c536a10acbc484f64e843a426e8f34dd50b7fa531"
   license "MIT"
   head "https://github.com/harehare/mq.git", branch: "main"
 
