@@ -14,7 +14,7 @@ class Imagemagick < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d5411be7d6d5ce3a90bfbe0de48e7fd4bb66cf7e0c79fc9de793dd284d6ade9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "be8aa7b4a0e96242c16f1fb7dc8282e78c289d2cb6ef79240065209423dfde1e"
   end
 
   depends_on "pkgconf" => :build
