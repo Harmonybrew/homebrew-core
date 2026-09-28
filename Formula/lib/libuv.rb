@@ -15,7 +15,7 @@ class Libuv < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "93d1bab6c3f1bd6367779957bfb521857292a6f2161ad90c9279c33f0edac6b9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "47fa68ed31f68b2703f544ebe299b6be3627eeaf6b4bbbdf749cd37d90ffeaef"
   end
 
   depends_on "cmake" => :build
