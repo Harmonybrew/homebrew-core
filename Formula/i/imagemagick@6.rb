@@ -1,8 +1,8 @@
 class ImagemagickAT6 < Formula
   desc "Tools and libraries to manipulate images in many formats"
   homepage "https://legacy.imagemagick.org/"
-  url "https://github.com/ImageMagick/ImageMagick6/releases/download/6.9.13-56/ImageMagick-6.9.13-56.7z"
-  sha256 "bb879c2b4173ccac9db1e4e5d0965ba9eed12a9a2e149a2949d12319e979282c"
+  url "https://github.com/ImageMagick/ImageMagick6/releases/download/6.9.13-57/ImageMagick-6.9.13-57.7z"
+  sha256 "c630a776be1956b8941e27d2f536957158c98845a10b5e7f60ed434844764a55"
   license "ImageMagick"
   head "https://github.com/imagemagick/imagemagick6.git", branch: "main"
 
@@ -13,7 +13,7 @@ class ImagemagickAT6 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2de58c8f8a515a6b609c6e9b20847c7e0bc0f439e0acfbac21e2a00cda9c9184"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fda55aca77591318cd95f0b396826fb705b6f0da744244dc9f7f12339cbd600"
   end
 
   keg_only :versioned_formula
