@@ -1,13 +1,13 @@
 class Dysk < Formula
   desc "Linux utility to get information on filesystems, like df but better"
   homepage "https://dystroy.org/dysk/"
-  url "https://github.com/Canop/dysk/archive/refs/tags/v3.7.0.tar.gz"
-  sha256 "6c53a413f9c79855824116483ebcad7b6cd3cd6d37bbf39698d37e5013b27454"
+  url "https://github.com/Canop/dysk/archive/refs/tags/v3.7.1.tar.gz"
+  sha256 "7ac25f80eb4e35fccf60d7c783692595b75c82026e37321ebe749c5a080e740a"
   license "MIT"
   head "https://github.com/Canop/dysk.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "289de5b59ef32851bdc22b105a1e60c7f31a03676233ba69902828bfdc4cf50b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5fe3f44c33113707d3540682fcdf0787acb47985953ae4aae907812289986102"
   end
 
   depends_on "rust" => :build
