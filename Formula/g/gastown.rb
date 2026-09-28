@@ -1,13 +1,13 @@
 class Gastown < Formula
   desc "Multi-agent workspace manager"
-  homepage "https://github.com/steveyegge/gastown"
-  url "https://github.com/steveyegge/gastown/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "ddfaf8e774e9f3a281239c04592d04aee10afe621cbfa5df3e29310c9838d753"
+  homepage "https://github.com/gastownhall/gastown"
+  url "https://github.com/steveyegge/gastown/archive/refs/tags/v1.2.1.tar.gz"
+  sha256 "f5c5efcdc1ecc40f2b8efb95a5826f88ba6196137bc2e919d60a39b42cf446ba"
   license "MIT"
-  head "https://github.com/steveyegge/gastown.git", branch: "main"
+  head "https://github.com/gastownhall/gastown.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a06416bcc8aa4bd12aa58db0fdf893000259f94a71eaf6098df87c9f435d136"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "05643c1dc7d1a47fb43384be4939bb050b95cd4a3431e594c0ef57a3aed0437c"
   end
 
   depends_on "go" => :build
@@ -15,6 +15,10 @@ class Gastown < Formula
   depends_on "icu4c@78"
 
   conflicts_with "genometools", "libslax", because: "both install `gt` binaries"
+
+  patch do
+    file "Patches/gastown/0001-reconcile-dolt-working-set-before-bd-init.patch"
+  end
 
   def install
     ldflags = %W[
@@ -36,7 +40,7 @@ class Gastown < Formula
     system "dolt", "config", "--global", "--add", "user.name", "BrewTestBot"
     system "dolt", "config", "--global", "--add", "user.email", "BrewTestBot@test.com"
 
-    system bin/"gt", "install"
+    system bin/"gt", "install", "--dolt-port", free_port.to_s
     assert_path_exists testpath/"mayor"
   end
 end
