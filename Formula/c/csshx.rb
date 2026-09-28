@@ -9,6 +9,10 @@ class Csshx < Formula
   revision 1
   head "https://github.com/brockgr/csshx.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c443c9d8b28256f8f217afbefd0dd30d675ae8b3a05f93b035327b0fcc9b96f"
+  end
+
   def install
     bin.install "csshX"
     inreplace bin/"csshX", "#!/usr/bin/perl", "#!/usr/bin/env perl"
