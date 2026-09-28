@@ -2,10 +2,9 @@ class Duckdb < Formula
   desc "Embeddable SQL OLAP Database Management System"
   homepage "https://www.duckdb.org"
   url "https://github.com/duckdb/duckdb.git",
-      tag:      "v1.5.5",
-      revision: "d8cdaa33fda8df955cc76ef58a280f68f4cd43fa"
+      tag:      "v1.5.6",
+      revision: "069cc9f9b5be802405797faecc284961b07c70ef"
   license "MIT"
-  revision 1
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "f8d261ad46d30303f1bb5648e0c80226789647e730a0d71d317448bf78b9654a"
