@@ -7,6 +7,10 @@ class Ejdb < Formula
   license "MIT"
   head "https://github.com/Softmotions/ejdb.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "831694e3ec62fb2b862acfca37a265e97b97d65b54a69b883816d1318eff41cc"
+  end
+
   depends_on "pkgconf" => :build
 
   fails_with :gcc do
