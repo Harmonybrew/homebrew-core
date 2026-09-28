@@ -5,9 +5,10 @@ class AwsCrtCpp < Formula
   sha256 "25c3d10b86627540d1aa0c24f45d730cf4b46414f24d60b6877795b2980be80d"
   license "Apache-2.0"
   compatibility_version 1
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "61d79d4361d20cb8690050e23f819241098ea6cab72e8f30cd3b6e3dfa98aae7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a53d32f3ced6551caef1bdfa2b58f347f63b9c51a6a8ee2d7696ea5af7db9d89"
   end
 
   depends_on "cmake" => :build
