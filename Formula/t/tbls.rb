@@ -1,13 +1,13 @@
 class Tbls < Formula
   desc "CI-Friendly tool to document a database"
   homepage "https://github.com/k1LoW/tbls"
-  url "https://github.com/k1LoW/tbls/archive/refs/tags/v1.96.0.tar.gz"
-  sha256 "a51c9b1e714ce47389d6a78447a432298b38af8487ffea247cbb92e3ec83c942"
+  url "https://github.com/k1LoW/tbls/archive/refs/tags/v1.96.1.tar.gz"
+  sha256 "84dd9ec88c6803be57df27f92a27a91d03e4e79437242caa4b7b52eef48e9979"
   license "MIT"
   head "https://github.com/k1LoW/tbls.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d18f766ef01a495d24a65e71ca114a60c96c1c708ba2a45dc5c6b6603f1afad"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5359253a6a64f463988aba4a03677bacb1ee56adb66361affc2b0fc2fd8fc79a"
   end
 
   depends_on "go" => :build
