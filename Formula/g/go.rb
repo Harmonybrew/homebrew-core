@@ -64,7 +64,7 @@ class Go < Formula
   end
 
   # ═══════════════════════════════════════════════════════════════════
-  # HarmonyOS patches
+  # OpenHarmony patches
   #
   # Problem: On HarmonyOS PC, hmdfs does not support mmap(PROT_WRITE)
   # causing linker failures. Also, compiled ELF binaries require code
