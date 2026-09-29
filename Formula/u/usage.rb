@@ -8,7 +8,7 @@ class Usage < Formula
   head "https://github.com/jdx/usage.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "df0042b30d43cd99dfcb3b5ca512175332e2a3844ade86864ef7c735b90b182e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7928b291b90ebb68d8602cfed9bd499c1514cb9b6714f5fa21fe7a5e92a9598c"
   end
 
   depends_on "rust" => :build
