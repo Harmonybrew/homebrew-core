@@ -1,13 +1,13 @@
 class Gollama < Formula
   desc "Go manage your Ollama models"
   homepage "https://smcleod.net"
-  url "https://github.com/sammcj/gollama/archive/refs/tags/v2.0.5.tar.gz"
-  sha256 "4f746092830783f3bdf66560044e89773418403903ff786a01777b98ebd7cb0e"
+  url "https://github.com/sammcj/gollama/archive/refs/tags/v2.0.6.tar.gz"
+  sha256 "dd999558960f63daf36be8fe9fc04c32a15f53216115420c554b81cec6becb69"
   license "MIT"
   head "https://github.com/sammcj/gollama.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b8f8d98bb504cf1eccf9213887b44d042ad285da51efc921afde777b5934f7a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e81e8d57dbd1934bd314e9d3beeed978623fd21364122b66c6d0b7f576e118f"
   end
 
   depends_on "go" => :build
