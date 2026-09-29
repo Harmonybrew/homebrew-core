@@ -35,7 +35,7 @@ class Codex < Formula
   end
 
   # ═══════════════════════════════════════════════════════════════════
-  # HarmonyOS patches
+  # OpenHarmony patches
   #
   #   0001: Default daemon_auto_start back to false. The default home
   #         directory /storage/Users/currentUser is backed by hmdfs, which
