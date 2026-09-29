@@ -30,7 +30,7 @@ class Binutils < Formula
   link_overwrite "bin/dwp"
 
   # ═══════════════════════════════════════════════════════════════════
-  # HarmonyOS patches
+  # OpenHarmony patches
   #
   #   0001: Give the linked output the `.codesign` section that OpenHarmony
   #         requires before it will execute or dlopen an ELF.  The signer is
