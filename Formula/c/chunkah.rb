@@ -6,7 +6,7 @@ class Chunkah < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b67957f7afdff353fbe08d0da41ed4c41773cb371270ff7b2599524f57c9f38"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "06ecfe0cee33f2e2a15d92ef4937ce94bd341f5e93ff764ab41e2f2504fd284d"
   end
 
   depends_on "pkgconf" => :build
