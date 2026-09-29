@@ -9,7 +9,8 @@ class Rustup < Formula
   head "https://github.com/rust-lang/rustup.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "28df167ae3a832e58e1312e105820a33783a1a5f7c3d4640f145c0391ee254ed"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ac9b1918fe573d024f53cbb2f54e1b672596e81ef27e546e136fbcc3a6568bf"
   end
 
   keg_only "it conflicts with rust"
@@ -28,7 +29,7 @@ class Rustup < Formula
   end
 
   # ═══════════════════════════════════════════════════════════════════
-  # HarmonyOS patches
+  # OpenHarmony patches
   #
   # Problem: On HarmonyOS PC, the kernel refuses to exec/dlopen an ELF
   # without a .codesign section, so downloaded Rust toolchain binaries
