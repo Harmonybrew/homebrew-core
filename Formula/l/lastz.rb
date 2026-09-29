@@ -1,13 +1,13 @@
 class Lastz < Formula
   desc "Pairwise aligner for DNA sequences"
   homepage "https://lastz.github.io/lastz/"
-  url "https://github.com/lastz/lastz/archive/refs/tags/1.04.52.tar.gz"
-  sha256 "274bf0d774e3f4da87c23ca0b5cc4269f3dcaecf71a1c6289d426e24fbccf4c8"
+  url "https://github.com/lastz/lastz/archive/refs/tags/1.04.60.tar.gz"
+  sha256 "e66bb419a6599861b1d48c3b209d3746e8008c3ddde33f0dfeaa76e634bccebf"
   license "MIT"
   head "https://github.com/lastz/lastz.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "84ec01131a70926efded8ae820017d48d763716ccdd304725bad2d97f559f38b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "36c306dee961ae5b495cda33fa40675a5afc6dbb4ae839c6562be5d76e159ab9"
   end
 
   def install
