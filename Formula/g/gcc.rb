@@ -14,8 +14,8 @@ class Gcc < Formula
   end
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d01be33349a239848a0bbc934ee8e045eed50698f3df589897787497aff6cd34"
+    rebuild 3
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f3cf8d1afb6132bbfd495eba1892fec099c9081279a7eab92f2ddaa26f94796"
   end
 
   # The bottles are built on systems with the CLT installed, and do not work
@@ -45,7 +45,7 @@ class Gcc < Formula
   conflicts_with "llvm-gcc-compat", because: "both install `gcc` binaries"
 
   # ═══════════════════════════════════════════════════════════════════
-  # HarmonyOS patches
+  # OpenHarmony patches
   #
   # Upstream GCC has no *-*-linux-ohos target, so the patches here add the
   # smallest target support that works on the platform:
