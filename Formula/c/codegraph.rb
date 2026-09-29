@@ -1,10 +1,9 @@
 class Codegraph < Formula
   desc "Pre-indexed code knowledge graph for AI coding agents — 100% local"
   homepage "https://github.com/colbymchenry/codegraph"
-  url "https://github.com/colbymchenry/codegraph/archive/refs/tags/v1.6.0.tar.gz"
-  sha256 "9b264c584395e69595d0b8c602a7f5c65a19d16a26673953721829f32cfda119"
+  url "https://github.com/colbymchenry/codegraph/archive/refs/tags/v1.6.1.tar.gz"
+  sha256 "822c5a6f438af1e9551332ef19380b47f40f012e2fe3bcffbab0df607590b550"
   license "MIT"
-  revision 1
 
   livecheck do
     url :stable
