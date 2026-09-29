@@ -1,5 +1,5 @@
---- a/dsh-terminal-bash/lib/index.js
-+++ b/dsh-terminal-bash/lib/index.js
+--- a/@deepseek-ai/dsh-terminal-bash/lib/index.js
++++ b/@deepseek-ai/dsh-terminal-bash/lib/index.js
 @@ -7,6 +7,6 @@
  /** Validated configuration for the local PTY backend. */
  /** Bash dialect default executable. */

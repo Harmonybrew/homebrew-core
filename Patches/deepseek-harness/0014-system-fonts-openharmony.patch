@@ -1,5 +1,5 @@
---- a/libreoffice-kit/lib/index.js
-+++ b/libreoffice-kit/lib/index.js
+--- a/@deepseek-ai/libreoffice-kit/lib/index.js
++++ b/@deepseek-ai/libreoffice-kit/lib/index.js
 @@ -991,6 +991,7 @@
  	];
  	const shared = (env.XDG_DATA_DIRS ?? "/usr/local/share:/usr/share").split(":").filter(Boolean);
@@ -8,8 +8,8 @@
  		...shared.map((path) => posix.join(path, "fonts")),
  		posix.join(home, ".fonts"),
  		posix.join(env.XDG_DATA_HOME ?? posix.join(home, ".local/share"), "fonts")
---- a/libreoffice-kit/lib/cli.js
-+++ b/libreoffice-kit/lib/cli.js
+--- a/@deepseek-ai/libreoffice-kit/lib/cli.js
++++ b/@deepseek-ai/libreoffice-kit/lib/cli.js
 @@ -993,6 +993,7 @@
  	];
  	const shared = (env.XDG_DATA_DIRS ?? "/usr/local/share:/usr/share").split(":").filter(Boolean);

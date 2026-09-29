@@ -1,0 +1,21 @@
+--- a/koffi/src/koffi/CMakeLists.txt
++++ b/koffi/src/koffi/CMakeLists.txt
+@@ -14,6 +14,7 @@
+ include(CheckCXXCompilerFlag)
+ 
+ set(CMAKE_CXX_STANDARD 20)
++set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++20")
+ if(MSVC)
+     set(CMAKE_MSVC_RUNTIME_LIBRARY MultiThreaded)
+     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /Zc:__cplusplus /Zc:preprocessor /Zc:twoPhase- /W4 /wd4200 /wd4201 /wd4127 /wd4458 /wd4706 /wd4702 /wd4324")
+--- a/koffi/lib/native/base/base.cc
++++ b/koffi/lib/native/base/base.cc
+@@ -2949,7 +2949,7 @@
+ 
+ static StatResult StatAt(int fd, bool fd_is_directory, const char *filename, unsigned int flags, FileInfo *out_info)
+ {
+-#if defined(__linux__)
++#if defined(__linux__) && defined(STATX_TYPE)
+     const char *pathname = filename;
+     int stat_flags = (flags & (int)StatFlag::FollowSymlink) ? 0 : AT_SYMLINK_NOFOLLOW;
+     int stat_mask = STATX_TYPE | STATX_MODE | STATX_MTIME | STATX_BTIME | STATX_SIZE;

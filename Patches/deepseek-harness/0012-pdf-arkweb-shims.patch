@@ -1,5 +1,5 @@
---- a/dsh-client-ui-sidebar-documentpreview/lib/client.pdf.js
-+++ b/dsh-client-ui-sidebar-documentpreview/lib/client.pdf.js
+--- a/@deepseek-ai/dsh-client-ui-sidebar-documentpreview/lib/client.pdf.js
++++ b/@deepseek-ai/dsh-client-ui-sidebar-documentpreview/lib/client.pdf.js
 @@ -947,6 +947,95 @@
  	factory: (require) => {
  		var module = { exports: {} };
