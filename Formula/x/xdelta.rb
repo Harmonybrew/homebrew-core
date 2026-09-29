@@ -1,12 +1,12 @@
 class Xdelta < Formula
   desc "Binary diff, differential compression tools"
   homepage "https://github.com/jmacd/xdelta"
-  url "https://github.com/jmacd/xdelta/archive/refs/tags/v3.2.0.tar.gz"
-  sha256 "ba2c9676b325f1958e504a60a20340145b8073d5f8664092de17389e15a93199"
+  url "https://github.com/jmacd/xdelta/archive/refs/tags/v3.2.1.tar.gz"
+  sha256 "dc75f6a9615ac278fe00375d94241f47af4e893f11e4a9f46b4ca4e2e1f99e66"
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "896ac3a4e92012534fa732cf0a1cd7350b138a3353860e0fd9389571bfe3237e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a7103cd3b041d0a31079a7789e24066270fb38a7d53da621a3fe81b19d039441"
   end
 
   depends_on "cmake" => :build
