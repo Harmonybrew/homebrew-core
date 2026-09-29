@@ -1,5 +1,5 @@
---- a/dsh-tool-fs-search/lib/index.js
-+++ b/dsh-tool-fs-search/lib/index.js
+--- a/@deepseek-ai/dsh-tool-fs-search/lib/index.js
++++ b/@deepseek-ai/dsh-tool-fs-search/lib/index.js
 @@ -124,5 +124,10 @@
  		if ("pkg" in process && existsSync(executableSidecar)) return executableSidecar;
 -		const dependency = (await import("@vscode/ripgrep")).rgPath;

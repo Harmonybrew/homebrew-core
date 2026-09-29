@@ -1,5 +1,5 @@
---- a/dsh-subprocess-local/lib/runner-launch-B2zsQ1Dz.js
-+++ b/dsh-subprocess-local/lib/runner-launch-B2zsQ1Dz.js
+--- a/@deepseek-ai/dsh-subprocess-local/lib/runner-launch-B2zsQ1Dz.js
++++ b/@deepseek-ai/dsh-subprocess-local/lib/runner-launch-B2zsQ1Dz.js
 @@ -667,7 +667,7 @@
  * @returns Platform process inspector.
  */

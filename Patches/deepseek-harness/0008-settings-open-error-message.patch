@@ -1,5 +1,5 @@
---- a/dsh-client-ui-settings-general/lib/client.js
-+++ b/dsh-client-ui-settings-general/lib/client.js
+--- a/@deepseek-ai/dsh-client-ui-settings-general/lib/client.js
++++ b/@deepseek-ai/dsh-client-ui-settings-general/lib/client.js
 @@ -819,7 +819,7 @@
  					if (!result.ok) {
  						const { message } = result.error;

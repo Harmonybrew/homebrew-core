@@ -1,5 +1,5 @@
---- a/node-addon-system/lib/flock.js
-+++ b/node-addon-system/lib/flock.js
+--- a/@deepseek-ai/node-addon-system/lib/flock.js
++++ b/@deepseek-ai/node-addon-system/lib/flock.js
 @@ -7,6 +7,17 @@
      if (binding)
          return binding;

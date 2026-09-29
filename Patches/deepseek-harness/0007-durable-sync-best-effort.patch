@@ -1,5 +1,5 @@
---- a/dsh-attachment-local/lib/index.js
-+++ b/dsh-attachment-local/lib/index.js
+--- a/@deepseek-ai/dsh-attachment-local/lib/index.js
++++ b/@deepseek-ai/dsh-attachment-local/lib/index.js
 @@ -358,11 +358,23 @@
  	/* v8 ignore next -- Windows cannot open directory handles; NTFS metadata journaling owns entry durability there. */
  	if (process.platform === "win32") return;

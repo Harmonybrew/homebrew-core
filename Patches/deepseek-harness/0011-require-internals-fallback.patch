@@ -1,5 +1,5 @@
---- a/dsh-app-boot/lib/index.js
-+++ b/dsh-app-boot/lib/index.js
+--- a/@deepseek-ai/dsh-app-boot/lib/index.js
++++ b/@deepseek-ai/dsh-app-boot/lib/index.js
 @@ -1571,12 +1571,21 @@
  	}
  };
@@ -28,8 +28,8 @@
  	const esm = esmModule.getOrInitializeCascadedLoader();
  	const modern = "getOrCreateModuleJob" in esm;
  	/* v8 ignore start -- the supported Node 22/24/26 matrix validates each available Internal interface */
---- a/dsh-app-boot/lib/worker/profile-resolution-bootstrap.js
-+++ b/dsh-app-boot/lib/worker/profile-resolution-bootstrap.js
+--- a/@deepseek-ai/dsh-app-boot/lib/worker/profile-resolution-bootstrap.js
++++ b/@deepseek-ai/dsh-app-boot/lib/worker/profile-resolution-bootstrap.js
 @@ -459,12 +459,21 @@
  	}
  };

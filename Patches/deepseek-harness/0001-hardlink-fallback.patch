@@ -1,5 +1,5 @@
---- a/dsh-session-persistence-jsonl/lib/index.js
-+++ b/dsh-session-persistence-jsonl/lib/index.js
+--- a/@deepseek-ai/dsh-session-persistence-jsonl/lib/index.js
++++ b/@deepseek-ai/dsh-session-persistence-jsonl/lib/index.js
 @@ -1,7 +1,7 @@
  import z from "@deepseek-ai/schemastery";
  import { SessionFormatUnsupportedMigrationError, createSessionFormatCatalogWithChildren, historicalSessionFormatCatalog, sessionFormatCatalog } from "@deepseek-ai/dsh-session-format-catalog";
@@ -42,8 +42,8 @@
  			linked = true;
  		} finally {
  			/* v8 ignore next -- link failure is the TOCTOU/IO race guarded above; not reachable in test */
---- a/dsh-session-persistence-jsonl/lib/worker.cjs
-+++ b/dsh-session-persistence-jsonl/lib/worker.cjs
+--- a/@deepseek-ai/dsh-session-persistence-jsonl/lib/worker.cjs
++++ b/@deepseek-ai/dsh-session-persistence-jsonl/lib/worker.cjs
 @@ -1,6 +1,7 @@
  let node_worker_threads = require("node:worker_threads");
  let node_crypto = require("node:crypto");
@@ -68,8 +68,8 @@
  	} catch (error) {
  		/* v8 ignore else -- a non-collision filesystem error propagates unchanged. */
  		if (isEEXIST(error)) return false;
---- a/dsh-fs-local/lib/index.js
-+++ b/dsh-fs-local/lib/index.js
+--- a/@deepseek-ai/dsh-fs-local/lib/index.js
++++ b/@deepseek-ai/dsh-fs-local/lib/index.js
 @@ -6,8 +6,8 @@
  import z from "@deepseek-ai/schemastery";
  import { FileSystem, FsError, FsTargetKey, FsVersion } from "@deepseek-ai/dsh-fs";
@@ -97,8 +97,8 @@
  		}
  		else if (platform === "win32" && mode !== void 0) try {
  			await replaceFile(absolutePath, tempPath);
---- a/dsh-attachment-local/lib/index.js
-+++ b/dsh-attachment-local/lib/index.js
+--- a/@deepseek-ai/dsh-attachment-local/lib/index.js
++++ b/@deepseek-ai/dsh-attachment-local/lib/index.js
 @@ -4,7 +4,7 @@
  import { dshCachePath, resolveDshHome } from "@deepseek-ai/dsh-home-paths";
  import { createHash, randomUUID } from "node:crypto";
