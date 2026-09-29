@@ -7,7 +7,7 @@ class Duckdb < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8d261ad46d30303f1bb5648e0c80226789647e730a0d71d317448bf78b9654a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8026a621b770f1d53f26468e15484400349a205667b0ebb57c4a505f4d01916f"
   end
 
   depends_on "cmake" => [:build, :test]
