@@ -1,10 +1,9 @@
 class Gh < Formula
   desc "GitHub command-line tool"
   homepage "https://cli.github.com/"
-  url "https://github.com/cli/cli/archive/refs/tags/v2.92.0.tar.gz"
-  sha256 "ad18928ce4e2695d7fc1adefa0f5e0496e570a430016cee4c22d7bf87e5d9c1d"
+  url "https://github.com/cli/cli/archive/refs/tags/v2.101.0.tar.gz"
+  sha256 "a266fe8575c0e061b987920c1831a15f71bf0036a8729a5ebb93c2fb0164899c"
   license "MIT"
-  revision 1
   compatibility_version 1
   head "https://github.com/cli/cli.git", branch: "trunk"
 
@@ -13,10 +12,8 @@ class Gh < Formula
     strategy :github_latest
   end
 
-  no_autobump! because: :bumped_by_upstream
-
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "88892b44f2b9053bed5808543e165bbf2780419f5c5217be740e37a9b6d48c4a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "37f2c5b45224143001a6444bdb0a313039772a5042155d5cf3d98750265e53fc"
   end
 
   depends_on "go" => :build
@@ -31,12 +28,15 @@ class Gh < Formula
     end
 
     ldflags = %w[-s -w]
+    ENV.prepend_path "PATH", buildpath/"bin"
 
     with_env(
       "GH_VERSION"   => gh_version,
+      "GOBIN"        => buildpath/"bin",
       "GO_LDFLAGS"   => ldflags.join(" "),
       "GO_BUILDTAGS" => "updateable",
     ) do
+      system "make", "licenses"
       system "make", "bin/gh", "manpages"
     end
     bin.install "bin/gh"
@@ -48,5 +48,6 @@ class Gh < Formula
     assert_match "gh version #{version}", shell_output("#{bin}/gh --version")
     assert_match "Work with GitHub issues", shell_output("#{bin}/gh issue 2>&1")
     assert_match "Work with GitHub pull requests", shell_output("#{bin}/gh pr 2>&1")
+    assert_match "GitHub CLI third-party dependencies", shell_output("#{bin}/gh licenses")
   end
 end
