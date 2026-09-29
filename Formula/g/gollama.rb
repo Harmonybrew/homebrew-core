@@ -7,7 +7,7 @@ class Gollama < Formula
   head "https://github.com/sammcj/gollama.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b8f8d98bb504cf1eccf9213887b44d042ad285da51efc921afde777b5934f7a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e81e8d57dbd1934bd314e9d3beeed978623fd21364122b66c6d0b7f576e118f"
   end
 
   depends_on "go" => :build
