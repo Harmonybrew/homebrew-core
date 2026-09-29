@@ -1,8 +1,8 @@
 class Velero < Formula
   desc "Disaster recovery for Kubernetes resources and persistent volumes"
   homepage "https://velero.io/"
-  url "https://github.com/vmware-tanzu/velero/archive/refs/tags/v1.18.3.tar.gz"
-  sha256 "63ce48e63ae9104e241d323d098e49953ec1659ef243518de292bc479846d74b"
+  url "https://github.com/vmware-tanzu/velero/archive/refs/tags/v1.18.4.tar.gz"
+  sha256 "f551c797c90bc9e76f4de31e07011888666aeb63cd277991b909e4509baf9142"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class Velero < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fc00f030d7e6a787ee6d25f535890e50a0b1e2d865eb988bfecd68696f21ce9f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91d454b33e39ca382d78dcfba433620087ba291e583b6d4d4b81624a6f676e8a"
   end
 
   depends_on "go" => :build
