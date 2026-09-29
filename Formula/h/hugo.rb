@@ -1,8 +1,8 @@
 class Hugo < Formula
   desc "Configurable static site generator"
   homepage "https://gohugo.io/"
-  url "https://github.com/gohugoio/hugo/archive/refs/tags/v0.166.0.tar.gz"
-  sha256 "599566b8270a0872061f43564d81961a5f1a02857022078d1fcb3a601189f573"
+  url "https://github.com/gohugoio/hugo/archive/refs/tags/v0.167.0.tar.gz"
+  sha256 "10a31991b4bbfbc458282e9ad3752b186ee5d118b3ca82dcf067d5a8cbf9363e"
   license "Apache-2.0"
   head "https://github.com/gohugoio/hugo.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Hugo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "027921c8068dfd7b7e3be56930223dbe918c787567664352083f6db651a67e54"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa25a7ff15479f0707fcf0a30b0de3bb12258387e36297d0532fb06c9b325f4a"
   end
 
   depends_on "go" => :build
