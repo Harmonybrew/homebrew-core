@@ -1,15 +1,15 @@
 class DockerMachine < Formula
   desc "Create Docker hosts locally and on cloud providers"
   homepage "https://docs.gitlab.com/runner/executors/docker_machine.html"
-  url "https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/archive/v0.16.2-gitlab.56/docker-machine-v0.16.2-gitlab.56.tar.bz2"
-  version "0.16.2-gitlab.56"
-  sha256 "a90a2471fc8eab5c2e4d1239c9edd7e25d569f1b58cbfb346e1dd82a984609ec"
+  url "https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/archive/v0.16.2-gitlab.57/docker-machine-v0.16.2-gitlab.57.tar.bz2"
+  version "0.16.2-gitlab.57"
+  sha256 "46451964dfe6eabb4f83f11cca05d053eab83797fb3eae9711419bcb1bfcb241"
   license "Apache-2.0"
   compatibility_version 1
   head "https://gitlab.com/gitlab-org/ci-cd/docker-machine.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8ab52d767f98ca26990ee5bbfc2656e787d05fe160bfc08ecbb0cb8e853dfc4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d717e6e31df4e2c28877f3d1fb69da69f71e86327f2a20837726c0ad56aa6392"
   end
 
   depends_on "go" => :build
