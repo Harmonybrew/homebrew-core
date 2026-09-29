@@ -1,8 +1,8 @@
 class FernApi < Formula
   desc "Stripe-level SDKs and Docs for your API"
   homepage "https://buildwithfern.com/"
-  url "https://registry.npmjs.org/fern-api/-/fern-api-5.139.0.tgz"
-  sha256 "590521361e837321ec87aef6595d1f594a1f5249437b94c1082c4fedad3c7de6"
+  url "https://registry.npmjs.org/fern-api/-/fern-api-5.140.0.tgz"
+  sha256 "1330455b811fa164cae21ed8d1401921d27f4f11ddf5c7d491806ac18a12e318"
   license "Apache-2.0"
 
   livecheck do
@@ -10,7 +10,7 @@ class FernApi < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "57254d75197f9aa5728dc921895646b7937359e3d80bbc38ed492d48bd0af92a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a249a3851645a4a61da12a7853196ba80891cd05f5ae7503e3545c99a7250e2a"
   end
 
   depends_on "node"
