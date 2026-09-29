@@ -7,7 +7,7 @@ class Gmailctl < Formula
   head "https://github.com/mbrt/gmailctl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5edc4a8d30018095dee487346baf64f7fe10d11b6bd0b116c5f1ff3d8effe473"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "adf1d041d549ea90ad9d1660741e8b0b8fd511ed6377e14cf9c6c2de3b4c1deb"
   end
 
   depends_on "go" => :build
