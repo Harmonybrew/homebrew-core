@@ -7,7 +7,7 @@ class Lastz < Formula
   head "https://github.com/lastz/lastz.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "84ec01131a70926efded8ae820017d48d763716ccdd304725bad2d97f559f38b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "36c306dee961ae5b495cda33fa40675a5afc6dbb4ae839c6562be5d76e159ab9"
   end
 
   def install
