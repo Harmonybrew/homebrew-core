@@ -13,7 +13,7 @@ class VulkanLoader < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce58ed3245580fbe5d3bafe2784a84baa9465c10e2809c0806136b4473d22e6e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ea033d397c4685ca2adca43ff39a4ab7d4810acd626771b91d0b292d21bef3c"
   end
 
   depends_on "cmake" => :build
