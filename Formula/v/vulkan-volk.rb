@@ -12,8 +12,7 @@ class VulkanVolk < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ede55d10e2f17e92d6c892a5ad1fbb65fea688d4c6756b09dfc36747d313ed82"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d2afd98bb475e9da5675e5b398174f4af502e6bf408c3a619a9dff9653485b17"
   end
 
   depends_on "cmake" => :build
