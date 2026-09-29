@@ -13,7 +13,7 @@ class PortablePcre2 < PortableFormula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "90405ed2a31be18788422486c5261479f5d17b6c5ff36ffda450b2193b879e20"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "75d0b53c112a2545a7922a13fe545b06f1713e3d55a08a573ce23c17613f2264"
   end
 
   head do
