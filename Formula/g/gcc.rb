@@ -45,7 +45,7 @@ class Gcc < Formula
   conflicts_with "llvm-gcc-compat", because: "both install `gcc` binaries"
 
   # ═══════════════════════════════════════════════════════════════════
-  # HarmonyOS patches
+  # OpenHarmony patches
   #
   # Upstream GCC has no *-*-linux-ohos target, so the patches here add the
   # smallest target support that works on the platform:
