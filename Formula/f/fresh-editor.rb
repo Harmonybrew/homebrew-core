@@ -1,12 +1,12 @@
 class FreshEditor < Formula
   desc "Text editor for your terminal: easy, powerful and fast"
   homepage "https://sinelaw.github.io/fresh/"
-  url "https://github.com/sinelaw/fresh/archive/refs/tags/v0.5.1.tar.gz"
-  sha256 "3472273fcf77b019922b32ddffad061cc068bfb260344865c239c8eb056d92bf"
+  url "https://github.com/sinelaw/fresh/archive/refs/tags/v0.5.2.tar.gz"
+  sha256 "f2a5af8438f50e37b9ce5b33eb17d2fc69f5b58a20a1a03971eca61ed5251cc1"
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b6e070aa3e0062ecdde24c918a02d144de7381842e9181c4ada213236fff9bd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "139ceecba35176f249a96b213017349c8894a0c32b7a0c5f8d20f1d6d7230ada"
   end
 
   depends_on "ohos-sdk" => :build
