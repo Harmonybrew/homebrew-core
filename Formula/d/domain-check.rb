@@ -1,13 +1,13 @@
 class DomainCheck < Formula
   desc "CLI tool for checking domain availability using RDAP and WHOIS protocols"
   homepage "https://github.com/saidutt46/domain-check"
-  url "https://github.com/saidutt46/domain-check/archive/refs/tags/v1.0.2.tar.gz"
-  sha256 "8ce92177fb4739b9c8d8c262c85d370173769e46411af4418d02acf70876ad54"
+  url "https://github.com/saidutt46/domain-check/archive/refs/tags/v1.0.3.tar.gz"
+  sha256 "762e1a4239e3257a106e31248cefe94bccd8b1ba6e0b9ef504d0493a4488e334"
   license "Apache-2.0"
   head "https://github.com/saidutt46/domain-check.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c926b300c6c328a3630af1c971e8a6717ef7ab73c53f9a13e08c421639094e0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b66c889ae4ce430dd6f25e222aa70b307d22832fa378f9d5b1f1c5f356b2692d"
   end
 
   depends_on "rust" => :build
