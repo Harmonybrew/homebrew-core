@@ -23,7 +23,7 @@ class Uv < Formula
   uses_from_macos "xz"
 
   # ═══════════════════════════════════════════════════════════════════
-  # HarmonyOS patches
+  # OpenHarmony patches
   #
   # Problem: On HarmonyOS PC, the kernel refuses to dlopen an ELF without a
   # .codesign section, so downloaded Python interpreters and installed wheel
