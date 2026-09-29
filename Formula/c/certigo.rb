@@ -1,8 +1,8 @@
 class Certigo < Formula
   desc "Utility to examine and validate certificates in a variety of formats"
   homepage "https://github.com/square/certigo"
-  url "https://github.com/square/certigo/archive/refs/tags/v1.18.0.tar.gz"
-  sha256 "f532bc215b8f57af6bd823d16b6ef2d57499a24f949722d06a2d1c8ea64df225"
+  url "https://github.com/square/certigo/archive/refs/tags/v1.18.1.tar.gz"
+  sha256 "a9f3014ce5f25b6be6cc88b5ca6e08d0ead9263f246d147f85f3f89ac289dba8"
   license "Apache-2.0"
   head "https://github.com/square/certigo.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Certigo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a13e269cf09159c23f7716b57ca63aaf38a155f17ed094aa3125636389cc303"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "02022a1bd4cc714286dce9edecd28bd7583e7e7ba5d71d120b84109ef8b5e85a"
   end
 
   depends_on "go" => :build
