@@ -1,10 +1,9 @@
 class Codex < Formula
   desc "OpenAI's coding agent that runs in your terminal"
   homepage "https://github.com/openai/codex"
-  url "https://github.com/openai/codex/archive/refs/tags/rust-v0.157.1.tar.gz"
-  sha256 "e3df5f38129e566723a9b762ef021019aedc830b06a57624d78a03a59b6a9d55"
+  url "https://github.com/openai/codex/archive/refs/tags/rust-v0.158.0.tar.gz"
+  sha256 "e0c6f2492a1afad6ace9101b01a85deb58f81c52ee25af351d3b7478425a3558"
   license "Apache-2.0"
-  revision 1
 
   livecheck do
     url :stable
@@ -35,6 +34,46 @@ class Codex < Formula
     sha256 "7727826ae479bdb645e807239fb12d1f8e2e23de7a6cf16f5ee592690d1d8506"
   end
 
+  # ═══════════════════════════════════════════════════════════════════
+  # HarmonyOS patches
+  #
+  #   0001: Default daemon_auto_start back to false. The default home
+  #         directory /storage/Users/currentUser is backed by hmdfs, which
+  #         does not support unix domain socket files, so the shared
+  #         app-server daemon cannot create its control socket under
+  #         CODEX_HOME (upstream flipped it to true in 0.157.0).
+  #   0002: Select no platform sandbox. The HongMeng kernel syscall-filters
+  #         unshare() and landlock_* with SIGSYS kills, so neither the
+  #         bubblewrap nor the Landlock sandbox backend can run;
+  #         SandboxManager then falls back to SandboxType::None, upstream's
+  #         own unsandboxed path for platforms without a backend.
+  #   0003: codex-utils-pty (new in 0.158.0) binds
+  #         posix_spawn_file_actions_addchdir_np directly on musl and looks
+  #         it up with dlsym on glibc; the ohos env matches neither cfg, so
+  #         `addchdir` is undefined (E0425). OHOS libc does not export the
+  #         symbol at all, so use the dlsym lookup here too: dlsym returns
+  #         null and the crate falls back to its compatible spawn helper.
+  #   0004: Disable upstream's thin LTO. Codex is a CLI tool, not a
+  #         high-performance application; thin LTO adds 60+ minutes to
+  #         link time.
+  # ═══════════════════════════════════════════════════════════════════
+
+  patch do
+    file "Patches/codex/0001-disable-daemon-auto-start.patch"
+  end
+
+  patch do
+    file "Patches/codex/0002-disable-sandbox-on-ohos.patch"
+  end
+
+  patch do
+    file "Patches/codex/0003-pty-addchdir-dlsym-on-ohos.patch"
+  end
+
+  patch do
+    file "Patches/codex/0004-disable-thin-lto.patch"
+  end
+
   def install
     cd "codex-rs" do
       ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
@@ -51,6 +90,11 @@ class Codex < Formula
 
       system "cargo", "fetch"
 
+      # The inreplace calls below cannot be patch files under Patches/:
+      # nix/rustyline patch dependency crates in the cargo cache (only
+      # present after cargo fetch), and the recursion_limit injection
+      # covers a set of workspace crate roots that changes every release.
+      #
       # Patch nix crate: its cfg condition excludes target_env="musl" but not "ohos",
       # causing cmsg_len() to return usize while the struct field is socklen_t (u32).
       nix_mod = Pathname.glob("#{HOMEBREW_CACHE}/cargo_cache/registry/src/**/nix-0.29.0/src/sys/socket/mod.rs").first
@@ -81,37 +125,12 @@ class Codex < Formula
         inreplace crate_root, /\A/, "#![recursion_limit = \"256\"]\n"
       end
 
-      # The default home directory /storage/Users/currentUser is backed by
-      # hmdfs, which does not support unix domain socket files, so the shared
-      # app-server daemon cannot create its control socket under CODEX_HOME.
-      # Default daemon_auto_start back to false (upstream flipped it to true
-      # in 0.157.0), restoring pre-0.157 behavior where each CLI run hosts
-      # its own in-process app-server.
-      inreplace "features/src/lib.rs",
-        "key: \"daemon_auto_start\",\n        stage: Stage::Stable,\n        default_enabled: true,",
-        "key: \"daemon_auto_start\",\n        stage: Stage::Stable,\n        default_enabled: false,"
-
-      # HarmonyOS PC's HongMeng kernel syscall-filters unshare() and the
-      # landlock_* syscalls with a SIGSYS kill, so neither the bubblewrap nor
-      # the Landlock sandbox backend can run. Select no platform sandbox:
-      # SandboxManager then falls back to SandboxType::None, which is
-      # upstream's own unsandboxed path for platforms without a backend.
-      inreplace "sandboxing/src/manager.rs",
-        "} else if cfg!(target_os = \"linux\") {\n        Some(SandboxType::LinuxSeccomp)",
-        "} else if cfg!(target_os = \"linux\") && !cfg!(target_env = \"ohos\") {\n        Some(SandboxType::LinuxSeccomp)"
-
       ENV["RUSTY_V8_ARCHIVE"] = resource("v8-archive").cached_download
       ENV["RUSTY_V8_SRC_BINDING_PATH"] = resource("v8-binding").cached_download
 
       # Link clang's builtins library (provides __clear_cache needed by V8)
       builtins = Utils.safe_popen_read("clang", "--print-libgcc-file-name").strip
       ENV.append "RUSTFLAGS", "-L #{File.dirname(builtins)} -C link-arg=-l:libclang_rt.builtins.a"
-
-      # Codex is a CLI tool, not a high-performance application.
-      # Disable the upstream project's thin LTO which adds 60+ minutes to link time.
-      inreplace "Cargo.toml" do |s|
-        s.gsub! 'lto = "thin"', "lto = false"
-      end
 
       # Limit build parallelism to half of available CPU cores to prevent OOM errors
       jobs = [(ENV.make_jobs.to_i / 2), 1].max
@@ -146,7 +165,58 @@ class Codex < Formula
   end
 
   test do
-    system bin/"codex", "--help"
+    require "json"
+
+    # Boot-time health check: exercises config loading, auth state probing
+    # and environment detection rather than just argument parsing. Pin
+    # CODEX_HOME so the auth check deterministically reports no credentials
+    # (exit 1) instead of depending on the test host's login state.
+    doctor = shell_output("CODEX_HOME=#{testpath} #{bin}/codex doctor", 1)
+    assert_match "no Codex credentials were found", doctor
+
+    # The model catalog must render; codex is useless if this regresses.
+    models = JSON.parse(shell_output("#{bin}/codex debug models"))
+    refute_empty models.fetch("models")
+
+    # Patch 0001 disables the app-server daemon; verify the flag actually
+    # evaluates to false at runtime.
+    assert_match(/^daemon_auto_start\s+stable\s+false$/, shell_output("#{bin}/codex features list"))
+
+    # Boot the main TUI process in a pty: without credentials it must reach
+    # the login prompt. Catches runtime breakage (bad linking, missing
+    # resources, panics) that --help never touches. The TUI waits for
+    # terminal query responses before rendering, so answer them.
+    require "pty"
+    require "io/console"
+    require "timeout"
+
+    output = +""
+    PTY.spawn({ "TERM" => "xterm-256color", "CODEX_HOME" => testpath }, bin/"codex") do |r, w, pid|
+      r.winsize = [24, 80]
+      begin
+        Timeout.timeout(15) do
+          loop do
+            chunk = r.readpartial(4096)
+            output << chunk
+            w.write "\e[?0u" if chunk.include?("\e[?u")
+            w.write "\e]10;rgb:ffff/ffff/ffff\e\\" if chunk.include?("]10;?")
+            w.write "\e]11;rgb:0000/0000/0000\e\\" if chunk.include?("]11;?")
+            w.write "\e[?1;2c" if chunk.include?("\e[c")
+          end
+        end
+      rescue Timeout::Error, Errno::EIO, EOFError
+      ensure
+        begin
+          Process.kill "TERM", pid
+          Process.wait pid
+        rescue Errno::ESRCH, Errno::ECHILD
+        end
+      end
+    end
+    assert_match "Sign in with ChatGPT", output
+
+    # No better offline check exists for the code-mode host (its stdio
+    # protocol is private and versioned), so a plain boot check stays.
     system bin/"codex-code-mode-host", "--help"
   end
 end
