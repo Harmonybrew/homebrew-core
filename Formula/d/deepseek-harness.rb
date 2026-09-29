@@ -4,7 +4,7 @@ class DeepseekHarness < Formula
   url "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.7-rc.2.tgz"
   sha256 "5f2da7272d9485abc223e681075809a8d929697c5232ee445718e1b7e066bff8"
   license "MIT"
-  revision 1
+  revision 2
 
   # npm `next` carries the rc line while `latest` may lag behind it, so read the
   # published version list and take the newest entry instead of trusting a
@@ -66,6 +66,11 @@ class DeepseekHarness < Formula
     # node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai. They cannot use the
     # declarative `patch do; file; end` form: that runs against the freshly-unpacked
     # source tree, before `npm install` creates these sub-package directories.
+    # 0012 installs both ArkWeb shims inside installMapUpsert() — a function
+    # serialized into the pdf.js worker, so each shim covers both realms:
+    # the Map upsert pair the bundled pdf.js calls, and Math.sumPrecise, whose
+    # absence makes pdf.js's embedded-font compiler throw; the error is
+    # swallowed and converted Office documents render garbled.
     patch_dir = File.expand_path("../../Patches/deepseek-harness", __dir__)
     dsh_modules = libexec/"lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai"
     Dir[File.join(patch_dir, "*.patch")].sort.each do |patch_file|

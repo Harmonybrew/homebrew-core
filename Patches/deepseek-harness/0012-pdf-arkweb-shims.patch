@@ -1,0 +1,107 @@
+--- a/dsh-client-ui-sidebar-documentpreview/lib/client.pdf.js
++++ b/dsh-client-ui-sidebar-documentpreview/lib/client.pdf.js
+@@ -947,6 +947,95 @@
+ 	factory: (require) => {
+ 		var module = { exports: {} };
+ 		var exports = module.exports;
++		/**
++		* ArkWeb's JavaScript engine predates the `Map.prototype` upsert proposal, while
++		* the bundled pdf.js calls `getOrInsert`/`getOrInsertComputed` on plain Maps - in
++		* this realm and, through the worker source below, in the worker realm as well.
++		* Define whichever of the two the engine lacks; the worker receives the same
++		* installer as source text.
++		*/
++		function installMapUpsert() {
++			function getOrInsert(key, value) {
++				if (this.has(key)) return this.get(key);
++				this.set(key, value);
++				return value;
++			}
++			function getOrInsertComputed(key, callback) {
++				if (typeof callback !== "function") throw new TypeError("getOrInsertComputed requires a callback function");
++				if (this.has(key)) return this.get(key);
++				const value = callback(key);
++				this.set(key, value);
++				return value;
++			}
++			if (typeof Map.prototype.getOrInsert !== "function") Object.defineProperty(Map.prototype, "getOrInsert", {
++				value: getOrInsert,
++				writable: true,
++				configurable: true
++			});
++			if (typeof Map.prototype.getOrInsertComputed !== "function") Object.defineProperty(Map.prototype, "getOrInsertComputed", {
++				value: getOrInsertComputed,
++				writable: true,
++				configurable: true
++			});
++			/**
++			* ArkWeb's JavaScript engine also predates the `Math.sumPrecise` proposal
++			* (Chrome 147 / Firefox 137 / Safari 26.2 are the first engines shipping
++			* it), while the bundled pdf.js calls it unconditionally when compiling
++			* every embedded font program; the TypeError is swallowed and pdf.js
++			* silently degrades to its system-font fallback, rendering
++			* Office-converted PDFs as blank pages or ASCII glyph dumps on ArkWeb.
++			* Same realm trick as above: the worker receives this installer as
++			* source text.
++			*/
++			// Math.sumPrecise polyfill: Neumaier compensated summation, one final rounding.
++			if (typeof Math.sumPrecise !== "function") Object.defineProperty(Math, "sumPrecise", {
++			  value: function sumPrecise(iterable) {
++			    if (iterable == null || typeof iterable[Symbol.iterator] !== "function")
++			      throw new TypeError("Math.sumPrecise: argument is not iterable");
++			    var seenNaN = false, plusInf = false, minusInf = false;
++			    var negZero = true; // stays true only while every finite item is -0
++			    var vals = [];      // finite values, buffered for overflow retry
++			    var it = iterable[Symbol.iterator]();
++			    while (true) {
++			      var step = it.next();
++			      if (step.done) break;
++			      var x = step.value;
++			      if (typeof x !== "number")
++			        throw new TypeError("Math.sumPrecise: value is not a Number");
++			      if (x !== x) { seenNaN = true; continue; }
++			      if (x === Infinity) { plusInf = true; continue; }
++			      if (x === -Infinity) { minusInf = true; continue; }
++			      if (x !== 0 || 1 / x === Infinity) negZero = false;
++			      vals.push(x);
++			    }
++			    if (seenNaN || (plusInf && minusInf)) return NaN;
++			    if (plusInf) return Infinity;
++			    if (minusInf) return -Infinity;
++			    var scale = 1;
++			    for (var attempt = 0; attempt < 2; attempt++) {
++			      var sum = 0, err = 0;
++			      for (var i = 0; i < vals.length; i++) {
++			        var v = vals[i] * scale;
++			        var t = sum + v; // Neumaier compensation
++			        if (Math.abs(sum) >= Math.abs(v)) err += (sum - t) + v;
++			        else err += (v - t) + sum;
++			        sum = t;
++			      }
++			      var r = (sum + err) / scale;
++			      // On intermediate overflow (no infinite inputs), retry scaled by 2^-2.
++			      if ((r === r && r !== Infinity && r !== -Infinity) || scale !== 1 || vals.length === 0) {
++			        if (r === 0) return negZero ? -0 : 0;
++			        return r;
++			      }
++			      scale = 0.25;
++			    }
++			    return r;
++			  },
++			  writable: true,
++			  configurable: true
++			});
++		}
++		installMapUpsert();
+ 		let react_jsx_runtime = require("react/jsx-runtime");
+ 		let react = require("react");
+ 		let _deepseek_ai_dsh_client_ui_primitives = require("@deepseek-ai/dsh-client-ui-primitives");
+@@ -24704,7 +24793,7 @@
+ 				stopped.throwIfAborted();
+ 				const BinaryDataFactory = createPdfBinaryDataFactory();
+ 				const bytes = data.slice();
+-				url = URL.createObjectURL(new Blob([_dsh_pdf_worker_default, `\nself.postMessage({type:${JSON.stringify(WORKER_READY)}});\n`], { type: "text/javascript" }));
++				url = URL.createObjectURL(new Blob([`(${installMapUpsert})();\n`, _dsh_pdf_worker_default, `\nself.postMessage({type:${JSON.stringify(WORKER_READY)}});\n`], { type: "text/javascript" }));
+ 				worker = new Worker(url, {
+ 					type: "module",
+ 					name: "dsh-pdf"
