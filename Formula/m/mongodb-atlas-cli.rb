@@ -12,7 +12,7 @@ class MongodbAtlasCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f31203948cc80e30ecd69f075f7ceae0db74ff066748450883a0c3ba6d165666"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3c23f22770e4763bff4ff955b52852aeeb4c40354c082f6816936961500125a"
   end
 
   depends_on "go" => :build
