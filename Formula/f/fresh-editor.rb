@@ -6,7 +6,7 @@ class FreshEditor < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b6e070aa3e0062ecdde24c918a02d144de7381842e9181c4ada213236fff9bd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "139ceecba35176f249a96b213017349c8894a0c32b7a0c5f8d20f1d6d7230ada"
   end
 
   depends_on "ohos-sdk" => :build
