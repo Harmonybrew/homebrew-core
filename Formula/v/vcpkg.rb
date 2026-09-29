@@ -20,7 +20,7 @@ class Vcpkg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6557019efb8edcc32db1aea7647c9b211e39c36e018ac7800ad9c9f2639c4e2e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c530b663072ead221ca51090d233aa58b4c893ba038fdbf17c1293f440b92413"
   end
 
   depends_on "cmake" => :build
