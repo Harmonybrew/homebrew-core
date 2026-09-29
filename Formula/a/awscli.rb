@@ -10,7 +10,7 @@ class Awscli < Formula
   head "https://github.com/aws/aws-cli.git", branch: "v2"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "32d54f66b3b0b9a7762ffb86aa0c2396aeed7699b3c20a1a842f82eccb4168fb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca3b469aa203d74904a11f7e8d4279eeb2a82569438740f3e40844a29a263212"
   end
 
   depends_on "cmake" => :build
