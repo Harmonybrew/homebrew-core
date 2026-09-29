@@ -28,7 +28,7 @@ class Rustup < Formula
   end
 
   # ═══════════════════════════════════════════════════════════════════
-  # HarmonyOS patches
+  # OpenHarmony patches
   #
   # Problem: On HarmonyOS PC, the kernel refuses to exec/dlopen an ELF
   # without a .codesign section, so downloaded Rust toolchain binaries
