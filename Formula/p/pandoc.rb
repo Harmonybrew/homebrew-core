@@ -1,10 +1,9 @@
 class Pandoc < Formula
   desc "Swiss-army knife of markup format conversion"
   homepage "https://pandoc.org/"
-  url "https://github.com/jgm/pandoc/archive/refs/tags/3.11.tar.gz"
-  sha256 "61d05e7fc57e995a61367bee1bb73a8bb278cda3c787b7e4e27b30037e17aeed"
+  url "https://github.com/jgm/pandoc/archive/refs/tags/3.12.tar.gz"
+  sha256 "b19c416525f00e2c35a75dc377c767a57084ac22a9f1f4f9c5f6448dabe9819e"
   license "GPL-2.0-or-later"
-  revision 1
   compatibility_version 3
   head "https://github.com/jgm/pandoc.git", branch: "main"
 
@@ -22,6 +21,14 @@ class Pandoc < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  # OpenHarmony: clang 15 does not accept the ARMv8 crypto target attributes
+  # crypton relies on, so make it use the global -march flags instead.
+  patch do
+    file "Patches/pandoc/0001-crypton-armv8-target-flag.patch"
+  end
+
+  allow_network_access! :build
 
   def install
     # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155

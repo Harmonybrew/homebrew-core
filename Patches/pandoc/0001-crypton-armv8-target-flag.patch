@@ -1,0 +1,11 @@
+--- a/cabal.project
++++ b/cabal.project
+@@ -100,3 +100,8 @@
+     tag: lua-2.3.4
+     subdir: lua
+     post-checkout-command: sh -c "patch -N -p1 < ../../../wasm/patches/lua.patch"
++
++-- OpenHarmony: clang 15 rejects the ARMv8 target attributes crypton uses
++-- for its crypto intrinsics, so force the global -march path instead.
++package crypton
++  flags: -use_target_attributes
