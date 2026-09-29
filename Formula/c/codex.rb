@@ -11,7 +11,8 @@ class Codex < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "04adf73c1e8b916432a928969fba1c8e78a607b9557c75da13ed725eaf281028"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b584fc81fb0b1ccc677c77079dda71a8703acb85b99186767ac0aed5a97cfe78"
   end
 
   depends_on "cmake" => :build
@@ -35,7 +36,7 @@ class Codex < Formula
   end
 
   # ═══════════════════════════════════════════════════════════════════
-  # HarmonyOS patches
+  # OpenHarmony patches
   #
   #   0001: Default daemon_auto_start back to false. The default home
   #         directory /storage/Users/currentUser is backed by hmdfs, which
