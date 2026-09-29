@@ -12,7 +12,7 @@ class Hugo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "027921c8068dfd7b7e3be56930223dbe918c787567664352083f6db651a67e54"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa25a7ff15479f0707fcf0a30b0de3bb12258387e36297d0532fb06c9b325f4a"
   end
 
   depends_on "go" => :build
