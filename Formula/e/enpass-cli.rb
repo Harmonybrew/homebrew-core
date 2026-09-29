@@ -1,13 +1,13 @@
 class EnpassCli < Formula
   desc "Enpass command-line client"
   homepage "https://github.com/hazcod/enpass-cli"
-  url "https://github.com/hazcod/enpass-cli/archive/refs/tags/v1.12.0.tar.gz"
-  sha256 "c53922b4a4d6df280a13605b720a52ee6a465aa831f5c666564e1912b1690c7d"
+  url "https://github.com/hazcod/enpass-cli/archive/refs/tags/v1.14.0.tar.gz"
+  sha256 "e54fee6a4af2fb0acb003b7ac8de13a9a8cedb2cfd55bfea7b18484d87a1de5f"
   license "MIT"
   head "https://github.com/hazcod/enpass-cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec10b2cc1993eb11004cc54ebb2832d638ee8f5bd992b934fce01fcd5b5c79e0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7fe49ffcd1431f32841fbd493b1ebd3f2c36dc46a9adc7936841b5b642cfbc58"
   end
 
   depends_on "go" => :build
