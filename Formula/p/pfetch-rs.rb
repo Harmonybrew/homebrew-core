@@ -7,7 +7,7 @@ class PfetchRs < Formula
   head "https://github.com/Gobidev/pfetch-rs.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ee28b015404854a16eb4802fd23c541ecefb9b8b0cfa99b6ec637ffae10fc01"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "95d8620021a06d68ca9e96e846c55425df0061b187ad0839ed26cde9a4a6efbe"
   end
 
   depends_on "rust" => :build
