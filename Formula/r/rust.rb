@@ -88,7 +88,7 @@ class Rust < Formula
   end
 
     # ═══════════════════════════════════════════════════════════════════
-    # HarmonyOS patches
+    # OpenHarmony patches
     #
     # Problem: cargo reaches crates.io/GitHub through the `curl` and `git2`
     # crates, both of which call openssl-probe to export SSL_CERT_FILE /
@@ -111,7 +111,8 @@ class Rust < Formula
     end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc3a9c90e89f82c52ad3f7f281bf2180bae036c68edc7832c3e52c89e024e8c0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4d5ee6ffcf1f315e46769adc52f5000fd9dda684974dbf3d16ab81129161410"
   end
 
   depends_on "libgit2"
