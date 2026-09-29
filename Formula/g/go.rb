@@ -23,7 +23,8 @@ class Go < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "05fc21ff2d05390aa72d80a1b14379bb3ed4c1348d09e1bfbafd2211b5957cd1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab754c89f972e13ee79dec644db2b3eea7ddabfc84ea01b01a9f8c0c4098fc16"
   end
 
   on_macos do
@@ -64,7 +65,7 @@ class Go < Formula
   end
 
   # ═══════════════════════════════════════════════════════════════════
-  # HarmonyOS patches
+  # OpenHarmony patches
   #
   # Problem: On HarmonyOS PC, hmdfs does not support mmap(PROT_WRITE)
   # causing linker failures. Also, compiled ELF binaries require code
