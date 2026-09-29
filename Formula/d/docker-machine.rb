@@ -9,7 +9,7 @@ class DockerMachine < Formula
   head "https://gitlab.com/gitlab-org/ci-cd/docker-machine.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8ab52d767f98ca26990ee5bbfc2656e787d05fe160bfc08ecbb0cb8e853dfc4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d717e6e31df4e2c28877f3d1fb69da69f71e86327f2a20837726c0ad56aa6392"
   end
 
   depends_on "go" => :build
