@@ -88,7 +88,7 @@ class Rust < Formula
   end
 
     # ═══════════════════════════════════════════════════════════════════
-    # HarmonyOS patches
+    # OpenHarmony patches
     #
     # Problem: cargo reaches crates.io/GitHub through the `curl` and `git2`
     # crates, both of which call openssl-probe to export SSL_CERT_FILE /
