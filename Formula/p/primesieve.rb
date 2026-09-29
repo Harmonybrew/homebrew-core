@@ -6,7 +6,7 @@ class Primesieve < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fdeef2f0831d6ee3949a7feada40c2cf5792c359a0468c6cc396396fd329e287"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d70588b629651f6fae3b73f6b93b759fd360cb64334efa9cc7f7ecdc4010637e"
   end
 
   depends_on "cmake" => :build
