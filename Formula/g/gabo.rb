@@ -7,7 +7,7 @@ class Gabo < Formula
   head "https://github.com/ashishb/gabo.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6c640a0a56423936613abdc09ed586cb179f00e95693916a545398a584ee89f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e8404ca0847471a9f209644d4caaa940106a585d7322cf14cf0e9db13a60c4c"
   end
 
   depends_on "go" => :build
