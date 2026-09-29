@@ -1,8 +1,8 @@
 class SpirvCross < Formula
   desc "Performing reflection and disassembling SPIR-V"
   homepage "https://github.com/KhronosGroup/SPIRV-Cross"
-  url "https://github.com/KhronosGroup/SPIRV-Cross/archive/refs/tags/vulkan-sdk-1.4.357.0.tar.gz"
-  sha256 "97c910326afdd44d794ce8561326fa675fd1958b27142f03295403044d639639"
+  url "https://github.com/KhronosGroup/SPIRV-Cross/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz"
+  sha256 "f708982e88b763ef5b0394ed468fc2c3628f68cdab89f2e7a946cd628c04e721"
   license all_of: [
     "Apache-2.0",
     "MIT",
@@ -18,7 +18,7 @@ class SpirvCross < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "275e92269c5fdc921d0e95659f8406fd5bbcc6db4b9f4e23d97880caccdc33fe"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2712214ede49e30183f905e330c06d4ef3c01b21b2adf30272c291908c95b60"
   end
 
   depends_on "cmake" => :build
