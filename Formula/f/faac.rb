@@ -1,8 +1,8 @@
 class Faac < Formula
   desc "ISO AAC audio encoder"
   homepage "https://sourceforge.net/projects/faac/"
-  url "https://github.com/knik0/faac/archive/refs/tags/faac-2.1.tar.gz"
-  sha256 "1d4b890c7d767361987d80afdacdd654d23a748b4a273d743c174c2d57e9bce5"
+  url "https://github.com/knik0/faac/archive/refs/tags/faac-2.2.tar.gz"
+  sha256 "a93963573907c83e26e8cfabbf80d3a9c360f06ea4ecf1ea6cb74a202494d8d9"
   license "LGPL-2.1-or-later"
   compatibility_version 1
   head "https://github.com/knik0/faac.git", branch: "master"
