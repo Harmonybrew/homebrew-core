@@ -12,7 +12,7 @@ class Pcre2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fdfb3a712eb94b3827920852d9f5457d44765ce3c5763ea18b3d31e2fd4b3db"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e43ae70b14b3c0e8d5551813b40aeabf6820c26be28c5f965065e3901c454e8"
   end
 
   head do
