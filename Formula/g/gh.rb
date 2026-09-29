@@ -12,6 +12,10 @@ class Gh < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "37f2c5b45224143001a6444bdb0a313039772a5042155d5cf3d98750265e53fc"
+  end
+
   depends_on "go" => :build
 
   deny_network_access! [:postinstall, :test]
