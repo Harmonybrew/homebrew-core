@@ -1,13 +1,13 @@
 class Gmailctl < Formula
   desc "Declarative configuration for Gmail filters"
   homepage "https://github.com/mbrt/gmailctl"
-  url "https://github.com/mbrt/gmailctl/archive/refs/tags/v0.12.0.tar.gz"
-  sha256 "30cd3e21e8f150081c79a2f656d43b46550a795ccc9cb7775bb7e68da686ee95"
+  url "https://github.com/mbrt/gmailctl/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "49df3a2fe7929114ec406096d577004a27ad75bbb4c836ca603dff88c1a830bd"
   license "MIT"
   head "https://github.com/mbrt/gmailctl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5edc4a8d30018095dee487346baf64f7fe10d11b6bd0b116c5f1ff3d8effe473"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "adf1d041d549ea90ad9d1660741e8b0b8fd511ed6377e14cf9c6c2de3b4c1deb"
   end
 
   depends_on "go" => :build
