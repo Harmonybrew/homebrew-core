@@ -9,7 +9,8 @@ class Binutils < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6c2590456d870f24a7c6e9bda06a53a7141fa0aec282be6679f6813f9fe0e0f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e01e3f81b0ef4e589b1e1b7a900722d57572b17dfb5fde6c7a4dcce15c8dca5d"
   end
 
   keg_only :shadowed_by_macos, "Apple's CLT provides the same tools"
@@ -30,7 +31,7 @@ class Binutils < Formula
   link_overwrite "bin/dwp"
 
   # ═══════════════════════════════════════════════════════════════════
-  # HarmonyOS patches
+  # OpenHarmony patches
   #
   #   0001: Give the linked output the `.codesign` section that OpenHarmony
   #         requires before it will execute or dlopen an ELF.  The signer is
