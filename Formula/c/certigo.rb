@@ -12,7 +12,7 @@ class Certigo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a13e269cf09159c23f7716b57ca63aaf38a155f17ed094aa3125636389cc303"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "02022a1bd4cc714286dce9edecd28bd7583e7e7ba5d71d120b84109ef8b5e85a"
   end
 
   depends_on "go" => :build
