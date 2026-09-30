@@ -1,13 +1,13 @@
 class AwsCS3 < Formula
   desc "C99 library implementation for communicating with the S3 service"
   homepage "https://github.com/awslabs/aws-c-s3"
-  url "https://github.com/awslabs/aws-c-s3/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "e15d905f084cb35acab1c1a7a60d761090ff49ae9be24f32821ae87c5b6a52df"
+  url "https://github.com/awslabs/aws-c-s3/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "c0a782dacd9d6ee3d6ca838dbdfdc335383282656fa3576251dc06b00bfbcbd1"
   license "Apache-2.0"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2ce637de5aecd0e519c37188c2927bca4463915a4173eb0e5a2c2086ef2ed18"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "03db7c59834b5e453f800b24258a5941ee0657df348d21d1b56bd2cf15f6b057"
   end
 
   depends_on "cmake" => :build
