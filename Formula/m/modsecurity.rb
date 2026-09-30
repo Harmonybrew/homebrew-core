@@ -6,7 +6,7 @@ class Modsecurity < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3a886135417b840628fe744a7e8b7841ae075761f4275af63ac4ccbe8441e2c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dc117784f1252850f1f83c3df3dbdc70a36115104476d981496a3eeb2de5014d"
   end
 
   depends_on "autoconf" => :build
