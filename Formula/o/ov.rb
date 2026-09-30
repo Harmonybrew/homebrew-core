@@ -1,8 +1,8 @@
 class Ov < Formula
   desc "Feature-rich terminal-based text viewer"
   homepage "https://noborus.github.io/ov/"
-  url "https://github.com/noborus/ov/archive/refs/tags/v0.54.0.tar.gz"
-  sha256 "78248f48adb5deb6ca2e560b57583f0ae66ac5e71704b7dc0b35d2378e0df5ac"
+  url "https://github.com/noborus/ov/archive/refs/tags/v0.55.0.tar.gz"
+  sha256 "a715b1ef3e8a4d4525155a4d30458d44b2aab2c9741fe89dea8bfd3640691bb5"
   license "MIT"
   head "https://github.com/noborus/ov.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Ov < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "73e20845dca7759e6fd12178bb9c1cc747a89382a45a8c9ddc085e8722ab500c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad2663412c45c2666720bad666e2715428b133a8efec9bf81d924b205f51342c"
   end
 
   depends_on "go" => :build
