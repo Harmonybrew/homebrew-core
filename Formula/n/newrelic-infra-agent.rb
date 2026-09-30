@@ -2,8 +2,8 @@ class NewrelicInfraAgent < Formula
   desc "New Relic infrastructure agent"
   homepage "https://github.com/newrelic/infrastructure-agent"
   url "https://github.com/newrelic/infrastructure-agent.git",
-      tag:      "1.80.4",
-      revision: "5afd0ad46b0257caa5aac1cf1e9c32c9c6e2a5c0"
+      tag:      "1.80.5",
+      revision: "2022083bacc239b5748feee44265b0e341a9de91"
   license "Apache-2.0"
   head "https://github.com/newrelic/infrastructure-agent.git", branch: "master"
 
@@ -15,7 +15,7 @@ class NewrelicInfraAgent < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1c91ec3cd2a26aa6c9e1dfe408fbcc2ebba71df3be048092559d36efca9241b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e585259640714a2530af22f5b1ec80d668dd603ff22e5544f45c2405d12667e9"
   end
 
   depends_on "go" => :build
