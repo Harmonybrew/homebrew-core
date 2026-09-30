@@ -6,7 +6,7 @@ class Elm < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec961be4599ccfa525066a85c5fa8c0a5c1f8eef2a237866afca410fa3cba350"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "909b9c43467f3302fb674bfc967dd4cb2abe7bb59fdda78c84719eca661ab909"
   end
 
   depends_on "cabal-install" => :build
