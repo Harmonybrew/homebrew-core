@@ -13,6 +13,9 @@ class Coursier < Formula
     strategy :github_latest
   end
 
+  # ref: https://github.com/Homebrew/homebrew-core/pull/311841
+  no_autobump! because: "upstream issue"
+
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "0607c2bb4e32cd9124f7d31b6a762f6160a805f3c9a677e65718e9e1bc9d1182"
   end
