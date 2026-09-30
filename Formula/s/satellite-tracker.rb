@@ -6,7 +6,7 @@ class SatelliteTracker < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "67fb91c371ccbe24cbc7ab40fc28e84e670021a13dc38116985bfeed99ca3189"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c0e22b1eb8ae4cbc4ebefe88a48520456f5ba84b16ec31640288dc6e99e74e5"
   end
 
   depends_on "pkgconf" => :build
