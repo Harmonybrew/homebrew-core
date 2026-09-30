@@ -7,7 +7,7 @@ class Pscale < Formula
   head "https://github.com/planetscale/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "576f17c44160940b76557a6ca2ee825314dc8b5669db9199419c4bfede4ae52e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa9a9ded3324b96b5b78eb699a650e25cd37baa3766f37c66c38f233bbd5f483"
   end
 
   depends_on "go" => :build
