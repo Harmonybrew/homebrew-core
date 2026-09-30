@@ -1,10 +1,9 @@
 class Yq < Formula
   desc "Process YAML, JSON, XML, CSV and properties documents from the CLI"
   homepage "https://github.com/mikefarah/yq"
-  url "https://github.com/mikefarah/yq/archive/refs/tags/v4.53.6.tar.gz"
-  sha256 "132a28a669526f99dba52486ac80de3bdafdf9a1a52a0c6bd6045301aca0cd25"
+  url "https://github.com/mikefarah/yq/archive/refs/tags/v4.54.1.tar.gz"
+  sha256 "0cec36e7035dd56c508bda56245cbd71e4495d2317bc2528165c4162bce79335"
   license "MIT"
-  revision 1
   compatibility_version 1
   head "https://github.com/mikefarah/yq.git", branch: "master"
 
@@ -14,7 +13,7 @@ class Yq < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a919b5433658f4acffaf1c1968d36db25b2a9adfdaefa3e7a9d75f3cae930aa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "23d60e6895e943326ac63339c30510741c464b7dffa6d2b506832db14cb5cf35"
   end
 
   depends_on "go" => :build
