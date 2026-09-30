@@ -1,8 +1,8 @@
 class DeepseekHarness < Formula
   desc "Open-source agent harness developed by DeepSeek AI"
   homepage "https://github.com/deepseek-ai/deepseek-harness"
-  url "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.0-rc.1.tgz"
-  sha256 "ceb66bebe8117044e05f6932deaca15daea6a1ae1d0cffad079e33895f10d216"
+  url "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.0-rc.2.tgz"
+  sha256 "bd27847c445cd68a565ac1f91c06bbbcc7639ef93071f678bb59c5ebaff38859"
   license "MIT"
 
   # npm `next` carries the rc line while `latest` may lag behind it, so read the
@@ -17,7 +17,7 @@ class DeepseekHarness < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f18501e390e148200d3e63e5d23c598e9a7e652e021b641cdbdb9aadd3c571b9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0e1e4d103a3f60e19fbc4b2e56e9c9ade5f905257b3baaa68800e2185aca06a"
   end
 
   depends_on "cmake" => :build
@@ -49,10 +49,15 @@ class DeepseekHarness < Formula
       # The WASM engine package declares os:["linux"], so npm silently skips it
       # on OpenHarmony and resolveEngine() then has nothing to fall back to
       # (see patch 0013). --force overrides the platform gate. The version must
-      # match the wasm entry in libreoffice-kit's ENGINE_VERSIONS map (0.1.1 in
-      # libreoffice-kit 0.1.2): resolveEngine rejects engine packages whose
-      # manifest version differs from the mapped value.
-      system "npm", "install", "--ignore-scripts", "--force", "@deepseek-ai/libreoffice-kit-wasm@0.1.1"
+      # match the wasm entry in libreoffice-kit's ENGINE_VERSIONS map:
+      # resolveEngine rejects engine packages whose manifest version differs
+      # from the mapped value, so read the entry from the installed kit instead
+      # of pinning it here — it drifts whenever libreoffice-kit releases.
+      kit_index = File.read("node_modules/@deepseek-ai/libreoffice-kit/lib/index.js")
+      engine_versions = kit_index[/ENGINE_VERSIONS\s*=\s*Object\.freeze\(\{(.*?)\}\)/m, 1]
+      wasm_version = engine_versions && engine_versions[/\bwasm:\s*"([^"]+)"/, 1]
+      odie "cannot find the wasm entry in libreoffice-kit's ENGINE_VERSIONS map" if wasm_version.nil?
+      system "npm", "install", "--ignore-scripts", "--force", "@deepseek-ai/libreoffice-kit-wasm@#{wasm_version}"
       # All patches apply from the dsh node_modules root, so scoped and
       # unscoped (koffi) packages share one mechanism. They cannot use the
       # declarative `patch do; file; end` form: that runs against the
