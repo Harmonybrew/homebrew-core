@@ -11,7 +11,7 @@ index c4981d5..6917527 100644
  pub static DEFAULT_DIST_SERVER: &str = "https://static.rust-lang.org";
  
  /// Returns a error message indicating that certain [`Component`]s are missing in a toolchain distribution.
-@@ -1106,10 +1108,128 @@ impl<'cfg, 'a> DistOptions<'cfg, 'a> {
+@@ -1106,10 +1108,130 @@ impl<'cfg, 'a> DistOptions<'cfg, 'a> {
              let _ = utils::remove_dir("toolchain", prefix.path());
          }
  
@@ -52,7 +52,9 @@ index c4981d5..6917527 100644
 +    // script (patchelf would reject it). Then 2) wrap it with the
 +    // SSL_CERT_FILE script.
 +    if cargo.exists() && is_elf_signed_target(&cargo) {
-+        match std::process::Command::new("patchelf")
++        match std::process::Command::new(
++            "/storage/Users/currentUser/.harmonybrew/opt/patchelf/bin/patchelf",
++        )
 +            .args(["--add-rpath", &rpath])
 +            .arg(&cargo)
 +            .status()
