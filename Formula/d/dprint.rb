@@ -7,7 +7,7 @@ class Dprint < Formula
   head "https://github.com/dprint/dprint.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b5509ed39f5da9aed99fc57673ead9c14519485167f8ee98608814791f411a9c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c17d66e7b7a10d2ab78bf40584dea770130453002fb9412e64f5cda36236491"
   end
 
   depends_on "pkgconf" => :build
