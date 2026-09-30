@@ -26,7 +26,7 @@ class Vim < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a276926b47ff0bc13772cc73e5c670705462be84e267981c14aedfa36a0bb680"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e424084ecfb97d36ce2bf69418f4d5c5c6aff9d303be69033ba3d4c254b18e9"
   end
 
   depends_on "gettext"
