@@ -1,12 +1,12 @@
 class Elm < Formula
   desc "Functional programming language for building browser-based GUIs"
   homepage "https://elm-lang.org"
-  url "https://github.com/elm/compiler/archive/refs/tags/0.19.2.tar.gz"
-  sha256 "745b1edfea2f8e3b36cf6f77ae3b59fd86e8e397d427971f6d903f9fce6163a5"
+  url "https://github.com/elm/compiler/archive/refs/tags/0.19.3.tar.gz"
+  sha256 "ef7799dcb633f89a86b4d5ad5af1ed247a2bf3a9ca7a1c71ed2620fbc069b5d8"
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec961be4599ccfa525066a85c5fa8c0a5c1f8eef2a237866afca410fa3cba350"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "909b9c43467f3302fb674bfc967dd4cb2abe7bb59fdda78c84719eca661ab909"
   end
 
   depends_on "cabal-install" => :build
