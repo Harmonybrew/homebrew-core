@@ -12,7 +12,7 @@ class Mongocli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f9642ab8e8fce83c33c583e27ff790ecc08d95ed14f7d95332dbfad288e9a2ea"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "30e25fd0633b76a239d9d650d1822654cd20abea4362bbdddc5ddd355841f980"
   end
 
   depends_on "go" => :build
