@@ -7,7 +7,7 @@ class Wtfutil < Formula
   head "https://github.com/wtfutil/wtf.git", branch: "trunk"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a39a7a1c10218eb14459877b16da5b4a5969b0e38f7bc339ce57253fb9b5b9d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c48a2fc095477d217a0c235f079011270d5ecddd56276554a6da6501aad3979"
   end
 
   depends_on "go" => :build
