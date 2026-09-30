@@ -11,7 +11,7 @@ class OpensslAT4 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3142c6c48a2e312e8fce396ca6f75b3788075579e1ea9d4e04e68e21e25e2b90"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a30a6634aeed121e12693ff37efbbe822ec5a3e9bfefbff4cba816c9efdfbc8"
   end
 
   patch do
