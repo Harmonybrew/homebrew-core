@@ -15,7 +15,7 @@ class PortableOpenssl < PortableFormula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a93a162e913d55781f53565c38b1f58f29a811514abb506c7dcd7b2495762854"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "25ebfadc3f473d157fb3745e15aa17c18cf312482c09664c6eb9f44384577fec"
   end
 
   resource "cacert" do
