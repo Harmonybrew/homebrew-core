@@ -12,7 +12,7 @@ class Regal < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0e6840dc9058191524a74dac574f9c50812edd6e1badd8adb07f1560c92f40b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bab05be4dd08103acb760079e24cd4899dfd094e736f06812490fcb8b5ffa9d2"
   end
 
   depends_on "go" => :build
