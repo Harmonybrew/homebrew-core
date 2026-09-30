@@ -4,14 +4,13 @@ class Tartufo < Formula
   desc "Searches through git repositories for high entropy strings and secrets"
   homepage "https://tartufo.readthedocs.io/en/stable/"
   # TODO: Switch to PyPI when upstream fixes workflow for 2FA
-  url "https://github.com/godaddy/tartufo/archive/refs/tags/v6.0.0.tar.gz"
-  sha256 "ba84bb6192a3647a0dd2f8b4c08c7aff46e8d5bc742e13ee1714477ae8ad7787"
+  url "https://github.com/godaddy/tartufo/archive/refs/tags/v6.0.1.tar.gz"
+  sha256 "d718aae7de80dcf933d0088329e55dc0751d5e14ecfc954880f4de15494bcb28"
   license "GPL-2.0-only"
-  revision 3
   head "https://github.com/godaddy/tartufo.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a3fc6f14acf3ba38809746069c843f117c06908cb72774b7f8f7c3235618474"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "25f011497e8eca34404c6b8858dc06ed1a155c16f6c91c2d929b919190fd9865"
   end
 
   depends_on "pygit2" => :no_linkage
