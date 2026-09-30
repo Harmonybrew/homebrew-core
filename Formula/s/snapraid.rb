@@ -6,7 +6,7 @@ class Snapraid < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c55d6eccc3208c3b3d4dbb32b563b507d6e75685067fa82ca54642d16f72a29a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d58176036d154e9e2e917c945727174699bd09cc9e18f56fd08bf2684454afec"
   end
 
   head do
