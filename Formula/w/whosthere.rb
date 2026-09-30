@@ -11,7 +11,7 @@ class Whosthere < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6bf3a4f2e569c437dea123d49336b2e5b7503ee33dca75cd3562041ea0b500cb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "18bdd44a3536f51efda79551de1aa1b7e575000b192124fbbe80918511d8329e"
   end
 
   depends_on "go" => :build
