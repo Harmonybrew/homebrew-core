@@ -1,13 +1,13 @@
 class Betterleaks < Formula
   desc "Secrets scanner built for configurability and speed"
   homepage "https://github.com/betterleaks/betterleaks"
-  url "https://github.com/betterleaks/betterleaks/archive/refs/tags/v1.8.1.tar.gz"
-  sha256 "eaaee7fca6342d68fc23d2bc8ebdd5446b4c3d94674bfdbae53110327d1d8591"
+  url "https://github.com/betterleaks/betterleaks/archive/refs/tags/v1.9.0.tar.gz"
+  sha256 "d59617a0ee7f7763e71b91e333665d35541e51189e2b265fea538ae5f19f6715"
   license "MIT"
   head "https://github.com/betterleaks/betterleaks.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "95aaa9b49fc95c6dfe238a3a20ee7c25f23ff48361e7eed62407fea79028899f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6e777ad7ec6814bac9e6aae6a6f7872b595e2f9d76132a2029c6c1e18a5d8e1"
   end
 
   depends_on "go" => :build
