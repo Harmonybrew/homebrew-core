@@ -7,7 +7,7 @@ class Skate < Formula
   head "https://github.com/charmbracelet/skate.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5301c7927e91621aa1c4dea06c74e028b454b03d2ae201371acd36571992d17f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a15e6dcd6f8cfa4fad568bc16fec5fe81bfb4e9f19c453355cf2d0b4a969b45"
   end
 
   depends_on "go" => :build
