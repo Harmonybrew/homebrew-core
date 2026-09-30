@@ -2,8 +2,8 @@ class Vim < Formula
   desc "Vi 'workalike' with many additional features"
   homepage "https://www.vim.org/"
   # vim should only be updated every 50 releases on multiples of 50
-  url "https://github.com/vim/vim/archive/refs/tags/v9.2.1100.tar.gz"
-  sha256 "01f855db1f2f61a626eae09e684ee1e585b7d954431d49b29eb0a06632436d72"
+  url "https://github.com/vim/vim/archive/refs/tags/v9.2.1150.tar.gz"
+  sha256 "07a1e2d0e4a5c07cd2ee5d484306f53ded69407fa4beb886d71bd93674692c08"
   license "Vim"
   compatibility_version 1
   head "https://github.com/vim/vim.git", branch: "master"
@@ -26,7 +26,7 @@ class Vim < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a276926b47ff0bc13772cc73e5c670705462be84e267981c14aedfa36a0bb680"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e424084ecfb97d36ce2bf69418f4d5c5c6aff9d303be69033ba3d4c254b18e9"
   end
 
   depends_on "gettext"
