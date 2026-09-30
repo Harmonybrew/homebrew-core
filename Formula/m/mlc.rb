@@ -7,7 +7,7 @@ class Mlc < Formula
   head "https://github.com/becheran/mlc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "457bf1dcefbb2ac0fb89c6f3646a44db2a31f845d3c98154d802e9c631456c24"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "74bf44f1e60721461e52733e18e985b69902359d3a81695553ea0f233f73189f"
   end
 
   depends_on "cmake" => :build
