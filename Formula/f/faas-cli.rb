@@ -1,8 +1,8 @@
 class FaasCli < Formula
   desc "CLI for templating and/or deploying FaaS functions"
   homepage "https://www.openfaas.com/"
-  url "https://github.com/openfaas/faas-cli/archive/refs/tags/0.18.13.tar.gz"
-  sha256 "ebb4958f5232ea3db870efcf953048bcd7be7e0231e3d1cdef38330e00e27d4c"
+  url "https://github.com/openfaas/faas-cli/archive/refs/tags/0.18.14.tar.gz"
+  sha256 "b16538f8b7bd613b1d28af543a03b5e66efc39fec0633aa4f27e311f60dc8949"
   license "MIT"
   head "https://github.com/openfaas/faas-cli.git", branch: "master"
 
@@ -12,7 +12,7 @@ class FaasCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf78e53ed58125d061fa21cbcec80b78412e4ffc43d95aab7047f343b3f5aade"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "af2ef720bc2d862db4a052a1693024cfcde0689fb1e6c14a12eecb28eab120db"
   end
 
   depends_on "go" => :build
