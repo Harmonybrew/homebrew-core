@@ -4,15 +4,17 @@ class Roundup < Formula
   url "https://github.com/bmizerany/roundup/archive/refs/tags/v0.0.6.tar.gz"
   sha256 "20741043ed5be7cbc54b1e9a7c7de122a0dacced77052e90e4ff08e41736f01c"
   license "MIT"
+  revision 1
+
   head "https://github.com/bmizerany/roundup.git", branch: "master"
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a1124b51468f19924943506b1abe0a5be5f1095da85a7922447ad21620746a7"
-  end
+  depends_on "bash"
 
   def install
     system "./configure", "--prefix=#{prefix}", "--sysconfdir=#{etc}"
-    system "make", "SHELL=/bin/bash"
+    # Use the brew bash: the Makefile bakes $(SHELL) into the script's
+    # shebang, and OpenHarmony has no /bin/bash (same approach as direnv).
+    system "make", "SHELL=#{Formula["bash"].opt_bin}/bash"
     system "make", "install"
   end
 
