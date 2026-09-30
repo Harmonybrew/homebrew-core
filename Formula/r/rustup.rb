@@ -9,8 +9,7 @@ class Rustup < Formula
   head "https://github.com/rust-lang/rustup.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ac9b1918fe573d024f53cbb2f54e1b672596e81ef27e546e136fbcc3a6568bf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6af8694946370bf7a433df7a19dbf88a29801b0d1bfebb9cb885e14c49715c87"
   end
 
   keg_only "it conflicts with rust"
