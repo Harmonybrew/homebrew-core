@@ -6,6 +6,10 @@ class RonnNg < Formula
   license "MIT"
   revision 3
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2be5f438a35c9a965af44001dda1b9489f67558e0ea3fd1c11cf54494f4305b9"
+  end
+
   depends_on "ruby"
   depends_on "xz"
 
