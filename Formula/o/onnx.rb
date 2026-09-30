@@ -1,13 +1,13 @@
 class Onnx < Formula
   desc "Open standard for machine learning interoperability"
   homepage "https://onnx.ai/"
-  url "https://github.com/onnx/onnx/archive/refs/tags/v1.23.0.tar.gz"
-  sha256 "b0ff8a948f6f2b8200493857e7549109f51a31ecbeb8a12c7e8c60c2c4fc93a4"
+  url "https://github.com/onnx/onnx/archive/refs/tags/v1.23.1.tar.gz"
+  sha256 "c8732e2711faba94caf208b75d0c28c2ea473ab0bf57a01b1176e5f0d51a6c06"
   license "Apache-2.0"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1d7a057a1f874c850f337a36c86dcef2445314003018e7cdef44b1c0b75d44f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c73539bce3fd682471f771549853e0d00095bfd7a106bf42aeee99deea606dc7"
   end
 
   depends_on "cmake" => [:build, :test]
