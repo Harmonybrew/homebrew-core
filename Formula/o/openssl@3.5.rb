@@ -12,7 +12,7 @@ class OpensslAT35 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "003bb1b819cecb6de1fa9eb45cc71bdc358475e6db32db460aeb557cc8bf4154"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2bfd5adae1b9e115c2704f18d5ce0ba05860615161d9ffe64359d0f00e36f83"
   end
 
   patch do
