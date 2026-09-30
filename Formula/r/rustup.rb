@@ -4,13 +4,12 @@ class Rustup < Formula
   url "https://github.com/rust-lang/rustup/archive/refs/tags/1.29.1.tar.gz"
   sha256 "00f79a02275fd0252be6928d7a44f96bfba706a0cc47a0c85557aa4a875d1181"
   license any_of: ["Apache-2.0", "MIT"]
-  revision 3
+  revision 4
   compatibility_version 1
   head "https://github.com/rust-lang/rustup.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ac9b1918fe573d024f53cbb2f54e1b672596e81ef27e546e136fbcc3a6568bf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6af8694946370bf7a433df7a19dbf88a29801b0d1bfebb9cb885e14c49715c87"
   end
 
   keg_only "it conflicts with rust"
