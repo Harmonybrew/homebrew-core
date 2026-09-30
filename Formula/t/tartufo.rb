@@ -10,7 +10,7 @@ class Tartufo < Formula
   head "https://github.com/godaddy/tartufo.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a3fc6f14acf3ba38809746069c843f117c06908cb72774b7f8f7c3235618474"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "25f011497e8eca34404c6b8858dc06ed1a155c16f6c91c2d929b919190fd9865"
   end
 
   depends_on "pygit2" => :no_linkage
