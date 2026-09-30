@@ -1,13 +1,13 @@
 class Wtfutil < Formula
   desc "Personal information dashboard for your terminal"
   homepage "https://wtfutil.com"
-  url "https://github.com/wtfutil/wtf/archive/refs/tags/v0.50.0.tar.gz"
-  sha256 "cec9b0a4d01dd6d2a81a8cd429e992786a2a3a212d4e2c090ab4d10172ca9794"
+  url "https://github.com/wtfutil/wtf/archive/refs/tags/v0.51.0.tar.gz"
+  sha256 "f34f37f01e44db4b60ae0ec56524ffb8420b037d3f7ca6515b177a0b9b7789c2"
   license "MPL-2.0"
   head "https://github.com/wtfutil/wtf.git", branch: "trunk"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a39a7a1c10218eb14459877b16da5b4a5969b0e38f7bc339ce57253fb9b5b9d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c48a2fc095477d217a0c235f079011270d5ecddd56276554a6da6501aad3979"
   end
 
   depends_on "go" => :build
