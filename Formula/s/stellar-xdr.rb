@@ -7,7 +7,7 @@ class StellarXdr < Formula
   head "https://github.com/stellar/rs-stellar-xdr.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fea2145023b7e922f5509a53ea21bf51abbd6c5715ffff54b8ebff5cec38e63a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc69573df2af885ee2cfd64f8bcbf6de319dc12fc5b986d8327c18bde8ac1ca6"
   end
 
   depends_on "rust" => :build
