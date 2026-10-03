@@ -1,0 +1,67 @@
+--- a/@deepseek-ai/libreoffice-kit/lib/font-snapshot-worker.js
++++ b/@deepseek-ai/libreoffice-kit/lib/font-snapshot-worker.js
+@@ -101,6 +101,16 @@
+ 		fixed: Boolean(font.post?.isFixedPitch)
+ 	};
+ }
++/**
++* Whether one parsed face carries vector outline tables (`glyf`, `CFF `, or
++* `CFF2`). Bitmap-only color fonts (CBDT/CBLC emoji sets) ship none, and the
++* WASM engine fatally rejects them at font registration, failing the whole
++* conversion.
++*/
++function hasOutlineTables(font) {
++	const tables = font.directory?.tables ?? {};
++	return "glyf" in tables || "CFF " in tables || "CFF2" in tables;
++}
+ function inspect(path, maxBytes, observed) {
+ 	let status;
+ 	let bytes;
+@@ -129,6 +139,7 @@
+ 	try {
+ 		const parsed = create(bytes);
+ 		faces = ("fonts" in parsed ? parsed.fonts : [parsed]).map((font, faceIndex) => {
++			if (!hasOutlineTables(font)) return null;
+ 			const names = [
+ 				"fontFamily",
+ 				"preferredFamily",
+@@ -152,7 +163,7 @@
+ 				italic: font.italicAngle !== 0,
+ 				postscriptName: font.postscriptName
+ 			};
+-		});
++		}).filter((face) => face !== null);
+ 	} catch {
+ 		faces = [];
+ 	}
+@@ -281,7 +292,7 @@
+ /** Optional, bounded disk storage for derived font metadata; source reads remain authoritative. */
+ const VERSION = {
+ 	format: 1,
+-	extractor: 2,
++	extractor: 3,
+ 	fontkit: "2.0.4"
+ };
+ const digest = (records) => createHash("sha256").update(JSON.stringify(records)).digest("hex");
+--- a/@deepseek-ai/libreoffice-kit/lib/worker.js
++++ b/@deepseek-ai/libreoffice-kit/lib/worker.js
+@@ -134,8 +134,19 @@
+ * @param font - The parsed physical face.
+ * @returns the inclusive ranges the face renders, or none when its glyph tables reject decoding.
+ */
++/**
++* Whether one parsed face carries vector outline tables (`glyf`, `CFF `, or
++* `CFF2`). Bitmap-only color fonts (CBDT/CBLC emoji sets) ship none, and the
++* WASM engine fatally rejects them at font registration, failing the whole
++* conversion.
++*/
++function hasOutlineTables(font) {
++	const tables = font.directory?.tables ?? {};
++	return "glyf" in tables || "CFF " in tables || "CFF2" in tables;
++}
+ function faceCoverage(font) {
+ 	try {
++		if (!hasOutlineTables(font)) return [];
+ 		return ranges(font);
+ 	} catch {
+ 		return [];
