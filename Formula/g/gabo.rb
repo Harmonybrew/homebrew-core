@@ -1,20 +1,27 @@
 class Gabo < Formula
   desc "Generates GitHub Actions boilerplate"
-  homepage "https://github.com/ashishb/gabo"
+  homepage "https://ashishb.net/tech/common-pitfalls-of-github-actions/"
   url "https://github.com/ashishb/gabo/archive/refs/tags/v1.22.0.tar.gz"
   sha256 "d0e3b4bc4011aa8cb4b3371bbb6b887ca652edbbfc04ed7f4837809c3339e652"
   license "Apache-2.0"
   head "https://github.com/ashishb/gabo.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e8404ca0847471a9f209644d4caaa940106a585d7322cf14cf0e9db13a60c4c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f4f13bf8c82c961026a54243a511e694522742ed2edb9af1109b3a23cbda9b2"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download", "-C", "src/gabo"
+  end
+
   def install
     cd "src/gabo" do
-      system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/gabo"
+      system "go", "build", *std_go_args, "./cmd/gabo"
     end
   end
 
