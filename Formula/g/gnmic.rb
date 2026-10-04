@@ -7,14 +7,20 @@ class Gnmic < Formula
   head "https://github.com/openconfig/gnmic.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4598b74dcf7f2f04fa6aac2b0cfbaafdcfeb8f495cb62f54086022e8c143a673"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "207b64f468d0764b07e4c03725fdf4b24dfcceae2785363dab04d7c70f7206cb"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/openconfig/gnmic/pkg/version.Version=#{version}
       -X github.com/openconfig/gnmic/pkg/version.Commit=#{tap.user}
       -X github.com/openconfig/gnmic/pkg/version.Date=#{time.iso8601}
