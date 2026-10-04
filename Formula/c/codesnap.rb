@@ -1,13 +1,14 @@
 class Codesnap < Formula
   desc "Generates code snapshots in various formats"
-  homepage "https://github.com/codesnap-rs/codesnap"
+  homepage "https://codesnap-docs.netlify.app/"
   url "https://github.com/codesnap-rs/codesnap/archive/refs/tags/v0.13.4.tar.gz"
   sha256 "47a249efd507c0e1dcd8122da1d263b2bf00dcedfa27eed976a02909cefe0725"
   license "MIT"
   head "https://github.com/codesnap-rs/codesnap.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "228d1d05d3a16175e430336647ecfa9a99643383554af4810d6cafeb1bf11e1c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d6789652e383583057d06b5caf2665fc029c0a8dd27fd27e66e2c5ff1ca7b3f"
   end
 
   depends_on "pkgconf" => :build
@@ -15,6 +16,12 @@ class Codesnap < Formula
 
   on_linux do
     depends_on "openssl@3"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
