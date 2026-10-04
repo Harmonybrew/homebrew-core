@@ -6,17 +6,27 @@ class GithubMarkdownToc < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba6550c1835a7f84a96b6c6a58f1798f62e18db229af2d31b6a99070434ebffa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6882211656a8e1d328383991c48978801d08a35cd4f53750c7cc3b3183852c2d"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w", output: bin/"gh-md-toc"), "./cmd/gh-md-toc"
+    system "go", "build", *std_go_args(output: bin/"gh-md-toc"), "./cmd/gh-md-toc"
   end
 
   test do
-    (testpath/"README.md").write("# Header")
+    (testpath/"README.md").write <<~MARKDOWN
+      # Header
+    MARKDOWN
+    assert_path_exists testpath/"README.md"
     assert_match version.to_s, shell_output("#{bin}/gh-md-toc --version 2>&1")
     assert_match "* [Header](#header)", shell_output("#{bin}/gh-md-toc ./README.md")
   end
