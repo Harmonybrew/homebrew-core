@@ -12,7 +12,8 @@ class Gdcm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d5edeb28596fe4475955fa290f96ed589c7009ee8b79a51d9e5923f19a356a1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce22a9816efec9de60517a02f1e54fee4bd34122ec3d8bd461e0a6f6ed47097c"
   end
 
   depends_on "cmake" => :build
