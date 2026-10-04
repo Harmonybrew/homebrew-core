@@ -7,13 +7,20 @@ class ConsulBackinator < Formula
   head "https://github.com/myENA/consul-backinator.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6420e6217329baf1097fbf52c9f09c837dfd58ab665a85b724d29f37001d723c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c279e9aca9ae1e34c56909197b69ea43e9d7438880a6d2a314872bda56d2c452"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.appVersion=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.appVersion=#{version}")
   end
 
   test do
