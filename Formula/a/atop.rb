@@ -8,7 +8,8 @@ class Atop < Formula
   head "https://github.com/Atoptool/atop.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d9ceb0018b5afb310476b630918ee5e537b8f7ebb3f1cd0d2623b059764c6cf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c00012816e18f913675a515d7923d48884c67f892ed2fc236d928c7faefade6a"
   end
 
   depends_on "pkgconf" => :build
@@ -17,9 +18,11 @@ class Atop < Formula
   depends_on "ncurses"
   depends_on "zlib-ng-compat"
 
-  # musl libc (OHOS) lacks glibc's qsort_r; ship a shim reimplemented on qsort.
-  patch do
-    file "Patches/atop/0001-add-qsort_r-shim-for-musl-libc.patch"
+  if OS.ohos?
+    # musl libc (OHOS) lacks glibc's qsort_r; ship a shim reimplemented on qsort.
+    patch do
+      file "Patches/atop/0001-add-qsort_r-shim-for-musl-libc.patch"
+    end
   end
 
   def install
