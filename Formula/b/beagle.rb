@@ -18,6 +18,8 @@ class Beagle < Formula
   depends_on "cmake" => :build
   depends_on "openjdk" => [:build, :test]
 
+  deny_network_access!
+
   def install
     # Avoid building Linux bottle with `-march=native`. Need to enable SSE4.1 for _mm_dp_pd
     # Issue ref: https://github.com/beagle-dev/beagle-lib/issues/189
@@ -54,7 +56,7 @@ class Beagle < Formula
         public static void main(String[] args) {}
       }
     JAVA
-    system Formula["openjdk"].bin/"javac", "T.java"
-    system Formula["openjdk"].bin/"java", "-Djava.library.path=#{lib}", "T"
+    system formula_opt_bin("openjdk")/"javac", "T.java"
+    system formula_opt_bin("openjdk")/"java", "-Djava.library.path=#{lib}", "T"
   end
 end
