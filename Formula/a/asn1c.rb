@@ -6,7 +6,8 @@ class Asn1c < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "50f5ef1073de295483ff3facc08deff52c238d543542d0857fc90c6cb75f5d85"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fca7799e0f28cc512c41d85b4b1366cbe956699d7c445eb2880c14f98ee25e08"
   end
 
   head do
