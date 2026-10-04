@@ -31,7 +31,8 @@ class Distcc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2533b67abca77506b4bdd81a9c132104e6996cbb369ca348aa96b107c4695d8e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "10b80fa3c9e6d26eaf1fc7abf4e5d49cb035fea619d2137308fedce2ff54559b"
   end
 
   head do
