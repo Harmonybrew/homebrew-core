@@ -13,7 +13,8 @@ class Agedu < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "580ebb648a7838e51705b56900b956f8d678bf1f49de77c32072a7f1baa6a7bb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8bb33bfc21c2e70d4c57443d2c8330244632b63ba485c78021d6108d343c1290"
   end
 
   depends_on "cmake" => :build
