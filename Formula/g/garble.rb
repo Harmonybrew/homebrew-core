@@ -7,13 +7,20 @@ class Garble < Formula
   head "https://github.com/burrowers/garble.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f263c3f86c0f6142ad3f710629a7ba99fa75d4670003006bb250e79fa4e1243d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "81c87fd8972099c1ed0c73f2a0faceb571516b53dd33a3bd2b43815e6cb599d1"
   end
 
   depends_on "go" => [:build, :test]
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
