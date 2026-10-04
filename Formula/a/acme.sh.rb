@@ -9,6 +9,8 @@ class AcmeSh < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "9364292d75bf394212654ee1e5830d5534509c8d36b7e793191df9254c06968b"
   end
 
+  deny_network_access!
+
   def install
     libexec.install [
       "acme.sh",
@@ -18,6 +20,7 @@ class AcmeSh < Formula
     ]
 
     bin.install_symlink libexec/"acme.sh"
+    bash_completion.install "acme.sh.completion" => "acme.sh"
   end
 
   test do
