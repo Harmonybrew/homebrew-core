@@ -1,6 +1,6 @@
 class Jjui < Formula
   desc "TUI for interacting with the Jujutsu version control system"
-  homepage "https://github.com/idursun/jjui"
+  homepage "https://idursun.github.io/jjui/"
   url "https://github.com/idursun/jjui/archive/refs/tags/v0.10.11.tar.gz"
   sha256 "f626daab6524a14955614b34c69fa3b35978821627d7a759e80d185dc0f5ff4f"
   license "MIT"
@@ -12,9 +12,15 @@ class Jjui < Formula
   depends_on "go" => :build
   depends_on "jj"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.Version=#{version}"), "./cmd/jjui"
+    system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}"), "./cmd/jjui"
   end
 
   test do
