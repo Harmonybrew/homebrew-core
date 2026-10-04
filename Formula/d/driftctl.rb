@@ -21,9 +21,14 @@ class Driftctl < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/snyk/driftctl/build.env=release
       -X github.com/snyk/driftctl/pkg/version.version=v#{version}
     ]
