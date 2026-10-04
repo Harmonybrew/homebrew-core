@@ -6,7 +6,8 @@ class AtomicQueue < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "264c380691055aad21e04a9fb442885949d5036343d8eeda2af6b4b1bf32db01"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a7902a695718558640ff50d3951bc38a7a3ac53aecae93013bd07e518f070625"
   end
 
   depends_on "meson" => :build
