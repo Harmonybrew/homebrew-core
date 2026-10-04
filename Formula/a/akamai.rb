@@ -12,12 +12,19 @@ class Akamai < Formula
 
   depends_on "go" => [:build, :test]
 
+  # `test do` block installs a CLI package from GitHub
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     tags = %w[
       noautoupgrade
       nofirstrun
     ]
-    system "go", "build", *std_go_args(ldflags: "-s -w", tags:), "./cli"
+    system "go", "build", *std_go_args(tags:), "./cli"
   end
 
   test do
