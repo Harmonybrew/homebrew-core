@@ -7,7 +7,8 @@ class Ccat < Formula
   head "https://github.com/owenthereal/ccat.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "112aa78df30b720cb58cc33b15952daac90ec42afc6981f754fa3bfabb01b820"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "60ccf30a195d5f69904fd61f4607e04af69be3e836bf097a449438a038d0a4b2"
   end
 
   depends_on "go" => :build
