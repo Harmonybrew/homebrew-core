@@ -15,7 +15,8 @@ class Govc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec78091c1d26e584afa9b90c4302a99f4601ed14c420f8953182b23b514de719"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa733cbc46279ceb117e46629eb69b21a81979e517a8520b664fa299d7557854"
   end
 
   depends_on "go" => :build
