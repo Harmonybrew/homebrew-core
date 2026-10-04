@@ -12,7 +12,8 @@ class Asciidoctorj < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ecb52ecd8a3dc082f0ccfb06fbe6d77d626876b7dfbf5bf7a2636bea1b3ba363"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b21b25a319f21ec4dffb0fb851c99cef495e9d93e14a548d85011cfe6efd0b2"
   end
 
   depends_on "openjdk"
@@ -20,11 +21,11 @@ class Asciidoctorj < Formula
   def install
     rm_r(Dir["bin/*.bat"]) # Remove Windows files.
     libexec.install Dir["*"]
-    (bin/"asciidoctorj").write_env_script libexec/"bin/asciidoctorj", JAVA_HOME: Formula["openjdk"].opt_prefix
+    (bin/"asciidoctorj").write_env_script libexec/"bin/asciidoctorj", JAVA_HOME: formula_opt_prefix("openjdk")
   end
 
   test do
-    (testpath/"test.adoc").write <<~EOS
+    (testpath/"test.adoc").write <<~ASCIIDOC
       = AsciiDoc is Writing Zen
       Random J. Author <rjauthor@example.com>
       :icons: font
@@ -45,7 +46,7 @@ class Asciidoctorj < Formula
       - one
       - two
       - three
-    EOS
+    ASCIIDOC
     system bin/"asciidoctorj", "-b", "html5", "-o", "test.html", "test.adoc"
     assert_match "<h1>AsciiDoc is Writing Zen</h1>", File.read("test.html")
     system bin/"asciidoctorj", "-r", "asciidoctor-pdf", "-b", "pdf", "-o", "test.pdf", "test.adoc"
