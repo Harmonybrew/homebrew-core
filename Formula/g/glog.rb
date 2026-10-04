@@ -8,7 +8,8 @@ class Glog < Formula
   head "https://github.com/google/glog.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "503b87b74cb5dde359f057bd4de2c65260ffe17914e858825e63f2b2afd9befb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "13be48909701b80823e8bdb908fc7a05ddf0d892abba65d25c88916afabe7f6e"
   end
 
   # deprecate! date: "2025-12-10", because: :repo_archived, replacement_formula: "abseil"
