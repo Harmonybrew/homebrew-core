@@ -15,6 +15,9 @@ class Copilot < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "e2e804bcff76711cd3c893741ea52f0bd20e042e5d667738e5d36e181809e282"
   end
 
+  deprecate! date: "2026-07-06", because: :repo_archived
+  disable! date: "2027-07-06", because: :repo_archived
+
   depends_on "go" => :build
   depends_on "node" => :build
 
