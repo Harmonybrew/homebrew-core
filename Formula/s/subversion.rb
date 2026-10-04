@@ -14,11 +14,13 @@ class Subversion < Formula
     patch do
       url "https://raw.githubusercontent.com/Homebrew/homebrew-core/1cf441a0/Patches/libtool/configure-big_sur.diff"
       sha256 "35acd6aebc19843f1a2b3a63e880baceb0f5278ab1ace661e57a502d9d78c93c"
+      type :unofficial
     end
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4526c2667f3aceef14af3f3f0736bfc3a9e8c05172fc0646d588c6e4556ca695"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6533d0201c42bf6c574760bdd9194adce9b9abeebca8af79e4f476900752f813"
   end
 
   head do
@@ -50,16 +52,15 @@ class Subversion < Formula
   end
 
   on_linux do
+    # Upstream pulls in cyrus-sasl on Linux; our OHOS build has never needed it,
+    # so keep it off the OHOS dependency set.
+    depends_on "cyrus-sasl" unless OS.ohos?
     depends_on "zlib-ng-compat"
   end
 
   resource "py3c" do
     url "https://github.com/encukou/py3c/archive/refs/tags/v1.4.tar.gz"
     sha256 "abc745079ef906148817f4472c3fb4bc41d62a9ea51a746b53e09819494ac006"
-  end
-
-  def python3
-    "python3.14"
   end
 
   def install
@@ -70,8 +71,8 @@ class Subversion < Formula
     if OS.mac?
       zlib = sqlite = MacOS.sdk_for_formula(self).path/"usr"
     else
-      zlib = Formula["zlib"].opt_prefix
-      sqlite = Formula["sqlite"].opt_prefix
+      zlib = formula_opt_prefix("zlib")
+      sqlite = formula_opt_prefix("sqlite")
     end
 
     perl = DevelopmentTools.locate("perl")
@@ -81,15 +82,15 @@ class Subversion < Formula
       --enable-optimize
       --disable-mod-activation
       --disable-plaintext-password-storage
-      --with-apr-util=#{Formula["apr-util"].opt_prefix}
-      --with-apr=#{Formula["apr"].opt_prefix}
+      --with-apr-util=#{formula_opt_prefix("apr-util")}
+      --with-apr=#{formula_opt_prefix("apr")}
       --with-apxs=no
       --with-ruby-sitedir=#{lib}/ruby
       --with-py3c=#{py3c_prefix}
-      --with-serf=#{Formula["apache-serf"].opt_prefix}
+      --with-serf=#{formula_opt_prefix("apache-serf")}
       --with-sqlite=#{sqlite}
       --with-swig-perl=#{perl}
-      --with-swig-python=#{which(python3)}
+      --with-swig-python=#{python3}
       --with-swig-ruby=#{ruby}
       --with-zlib=#{zlib}
       --without-apache-libexecdir
