@@ -7,7 +7,8 @@ class BoshCli < Formula
   head "https://github.com/cloudfoundry/bosh-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c1c35ba289b53b1857f1132ed9f0cb0e0f76ec4352ac3eeca209a276d61f88e5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "74ba434bb8e893933c7e9eb18b6d5067c774524854d25fed574b2a950afcc642"
   end
 
   depends_on "go" => :build
