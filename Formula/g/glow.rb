@@ -7,7 +7,8 @@ class Glow < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ffdf326f03c13d8caeebc20173bf85c11630f769850501d9680c53b2ebb40f2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "511f68dc8ea5aee3135bb6d85658af9514e3cb1b8ea0b1f163991357ecfec1ae"
   end
 
   depends_on "go" => :build
