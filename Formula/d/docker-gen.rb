@@ -8,14 +8,20 @@ class DockerGen < Formula
   head "https://github.com/nginx-proxy/docker-gen.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ee8bb68e53dabf72f3a94300d0f693ef1222649a550ba2b57a184a218481569"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b8cb7100421b2a210ab5c7bb04184c6a264d6321f3d8cf4b114bfd1149bef165"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.buildVersion=#{version}"
-    system "go", "build", *std_go_args(ldflags:), "./cmd/docker-gen"
+    system "go", "build", *std_go_args(ldflags: "-X main.buildVersion=#{version}"), "./cmd/docker-gen"
   end
 
   test do
