@@ -43,14 +43,10 @@ class Itstool < Formula
     end
   end
 
-  def python3
-    "python3.14"
-  end
-
   def install
     resource("libxml2").stage do
       # We need to insert our include dir first
-      includes = [Formula["libxml2"].opt_include]
+      includes = [formula_opt_include("libxml2")]
       includes << (OS.mac? ? "#{MacOS.sdk_for_formula(self).path}/usr/include" : HOMEBREW_PREFIX/"include")
       inreplace "python/setup.py.in", "includes_dir = [",
                                       "includes_dir = [#{includes.map { |inc| "'#{inc}'," }.join(" ")}"
@@ -72,7 +68,7 @@ class Itstool < Formula
     end
 
     configure = build.head? ? "./autogen.sh" : "./configure"
-    system configure, "--prefix=#{libexec}", "PYTHON=#{which(python3)}"
+    system configure, "--prefix=#{libexec}", "PYTHON=#{python3}"
     system "make", "install"
 
     bin.install Dir[libexec/"bin/*"]
