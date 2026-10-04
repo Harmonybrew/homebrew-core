@@ -6,14 +6,20 @@ class Gotun < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "305a5256bf421afc0615f3b0532c3262aacea7dde3a20edd37cce1e331a50c0d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7db23e4cea87a0aef113f0d749bff40066cc74f6b8b63d2929067164d755be5"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.Version=#{version}"
-    system "go", "build", *std_go_args(ldflags:), "./cmd/gotun"
+    system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}"), "./cmd/gotun"
     generate_completions_from_executable(bin/"gotun", shell_parameter_format: :cobra)
   end
 
