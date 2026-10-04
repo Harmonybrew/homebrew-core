@@ -12,12 +12,18 @@ class Goyacc < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
-    (testpath/"test.y").write <<~EOS
+    (testpath/"test.y").write <<~YACC
       %{
       package main
       %}
@@ -37,7 +43,7 @@ class Goyacc < Formula
             | NUM           { $$ = $1; }
             ;
       %%
-    EOS
+    YACC
 
     system bin/"goyacc", "-o", "test.go", "test.y"
     assert_match "package main", (testpath/"test.go").read
