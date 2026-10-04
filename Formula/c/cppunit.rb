@@ -14,8 +14,10 @@ class Cppunit < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "15123e824259b54d9c67acbe432c108ee3dcc1154e20b2bdf9fe6837bcbf1465"
   end
 
+  deny_network_access!
+
   def install
-    system "./configure", "--disable-dependency-tracking", "--prefix=#{prefix}"
+    system "./configure", *std_configure_args
     system "make", "install"
   end
 
