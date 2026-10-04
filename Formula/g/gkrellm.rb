@@ -12,8 +12,14 @@ class Gkrellm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c30c65f9fc979756d68364e058571306b54cc95e1f35aad3a21c3042b5f513c6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ed5789820071bcb43df26d9dd4334e07f01b0ecc08948356ae9c1b25f142597"
   end
+
+  # Can be undeprecated if upstream moves to GTK 3 / cairo:
+  # https://git.srcbox.net/gkrellm/gkrellm/issues/1
+  deprecate! date: "2026-08-28", because: "needs EOL `gtk+`"
+  disable! date: "2027-08-28", because: "needs EOL `gtk+`"
 
   depends_on "gettext" => :build
   depends_on "meson" => :build
@@ -34,6 +40,8 @@ class Gkrellm < Formula
     depends_on "libsm"
     depends_on "libx11"
   end
+
+  allow_network_access! :test
 
   def install
     args = []
