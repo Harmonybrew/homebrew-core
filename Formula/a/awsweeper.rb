@@ -12,9 +12,14 @@ class Awsweeper < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/jckuester/awsweeper/internal.version=#{version}
       -X github.com/jckuester/awsweeper/internal.date=#{time.strftime("%F")}
     ]
