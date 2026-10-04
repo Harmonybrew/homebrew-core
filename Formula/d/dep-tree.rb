@@ -7,13 +7,20 @@ class DepTree < Formula
   head "https://github.com/gabotechs/dep-tree.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c0a71555f06321bd54d4a9095cdc5245315640c19b03218a7339d20000eeb0a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c99410470b2638bdfaa3e4015c7da1322584a16d47f8034232e24cf57861ba07"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
