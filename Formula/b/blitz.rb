@@ -7,12 +7,15 @@ class Blitz < Formula
   head "https://github.com/blitzpp/blitz.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c67778743c090142cc6ee66e2f586230e8e8f0dd4acec0157744cf7d2da2dcbd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f8f2d6b7b513dc149a3422b65de01099291f09f2cbaa36fcb4666492c756b33"
   end
 
   depends_on "cmake" => :build
 
   uses_from_macos "python" => :build
+
+  deny_network_access!
 
   def install
     # Workaround to build with CMake 4
