@@ -12,8 +12,15 @@ class Doggo < Formula
 
   depends_on "go" => :build
 
+  # `test do` block performs DNS lookups
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.buildVersion=#{version} -X main.buildDate=#{time.iso8601}"
+    ldflags = "-X main.buildVersion=#{version} -X main.buildDate=#{time.iso8601}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/doggo"
 
     generate_completions_from_executable(bin/"doggo", "completions")
