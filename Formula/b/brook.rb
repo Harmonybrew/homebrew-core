@@ -7,13 +7,20 @@ class Brook < Formula
   head "https://github.com/txthinking/brook.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d7f56a876900acc6c235d59e3807f64ea2858a217ceb3481f77c052f8e453160"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "422d33911bf3e78d9780a46fa8ea8fd3fb6c3f1c56f32eed25c535f29bc9b53c"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cli/brook"
+    system "go", "build", *std_go_args, "./cli/brook"
   end
 
   test do
