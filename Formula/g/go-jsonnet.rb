@@ -12,7 +12,8 @@ class GoJsonnet < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "99ca01b8c31209024290789aa255019173f69fc4ea81f77464f576b987dc3c82"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d5d14ff44bf4d432ccb498a3dfaf90647c90c210a8e8e320c14d697ecdb0a76"
   end
 
   depends_on "go" => :build
