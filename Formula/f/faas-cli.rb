@@ -12,7 +12,8 @@ class FaasCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "af2ef720bc2d862db4a052a1693024cfcde0689fb1e6c14a12eecb28eab120db"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b301e6a4b971d507fbf0846286a1e8af4f7c625a6aa6df667e322fde347130b"
   end
 
   depends_on "go" => :build
