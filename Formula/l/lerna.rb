@@ -8,7 +8,8 @@ class Lerna < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ed6b14490f3bf4defcdc9991ddccd0d3b10680708c6a7e0a79ef15dee72dadd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "61bbf61ce733f67be9efa533c1621dd8b8b4924d641f9eea20c0e1e3007a5611"
   end
 
   depends_on "node"
