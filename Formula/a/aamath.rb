@@ -7,8 +7,8 @@ class Aamath < Formula
   license "GPL-2.0-only"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4cd7a0174f0bb3d9f04faaf4010f123c499f7ac8470919142b201e8fe5a5dba"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3fdf8171364676fef1a018b097607b8988b9ad536104ccaccde316644e4c8713"
   end
 
   # Last release on 2005-06-22 and requires non-upstreamed patch to build.
