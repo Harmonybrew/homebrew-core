@@ -7,11 +7,18 @@ class Gemgen < Formula
   head "https://git.sr.ht/~kota/gemgen", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c5d149f39ae4f13c76fdac2b167f029024611bd80bc9643104ec28ef94a5ba6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a305e7af43f35f339807a7f2938deed134236293f7442f4e2cd9db69bc7ad1af"
   end
 
   depends_on "go" => :build
   depends_on "scdoc" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "make", "install", "PREFIX=#{prefix}"
