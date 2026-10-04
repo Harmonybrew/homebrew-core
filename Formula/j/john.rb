@@ -25,6 +25,8 @@ class John < Formula
     sha256 "3137169c7f3c25bf58a4f4db46ddf250e49737fc2816a72264dfe87a7f89b6a1"
   end
 
+  deny_network_access!
+
   def install
     inreplace "src/params.h" do |s|
       s.gsub!(/#define JOHN_SYSTEMWIDE[[:space:]]*0/, "#define JOHN_SYSTEMWIDE 1")
