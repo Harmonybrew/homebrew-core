@@ -12,15 +12,22 @@ class Cortex < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c9c318140a21dbb9e1a6ece8a59ae89f9d6c05a3c84ec367c207ed4053993ff"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "de9af180783b91400352b1f7a5c17847bc54bb068a29f54669aad54592409f86"
   end
 
   depends_on "go" => :build
 
   conflicts_with "cortexso", because: "both install `cortex` binaries"
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/cortex"
+    system "go", "build", *std_go_args, "./cmd/cortex"
     inreplace "docs/configuration/single-process-config-blocks.yaml", "/tmp", var
     etc.install "docs/configuration/single-process-config-blocks.yaml" => "cortex.yaml"
   end
