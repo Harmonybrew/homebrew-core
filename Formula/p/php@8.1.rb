@@ -3,12 +3,13 @@ class PhpAT81 < Formula
   homepage "https://www.php.net/"
   # Should only be updated if the new version is announced on the homepage, https://www.php.net/
   url "https://www.php.net/distributions/php-8.1.34.tar.xz"
+  mirror "https://fossies.org/linux/www/php-8.1.34.tar.xz"
   sha256 "ffa9e0982e82eeaea848f57687b425ed173aa278fe563001310ae2638db5c251"
   license "PHP-3.01"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "71a207f9d12c6d6a872c73e926da06da2763fb2a7143642195d670ea871c6555"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f11ec0eb56ea8cc93e009120aca8312822498db27000a5ab7c59bf108fb45c1"
   end
 
   keg_only :versioned_formula
@@ -60,6 +61,8 @@ class PhpAT81 < Formula
     depends_on "zlib-ng-compat"
   end
 
+  allow_network_access! :test
+
   def install
     # Backport fix for libxml2 >= 2.13
     # Ref: https://github.com/php/php-src/commit/67259e451d5d58b4842776c5696a66d74e157609
@@ -70,6 +73,9 @@ class PhpAT81 < Formula
     # Work around to support `icu4c` 75, which needs C++17.
     # Can remove if upstream backports support into PHP 8.1
     ENV["ICU_CXXFLAGS"] = "-std=c++17"
+
+    # Avoid C23 due to K&R declarations
+    ENV["ac_cv_prog_cc_c23"] = "no"
 
     # buildconf required due to system library linking bug patch
     system "./buildconf", "--force" if OS.mac?
@@ -208,27 +214,29 @@ class PhpAT81 < Formula
 
     system "./configure", *args
 
-    # Shared PHP extensions (and the Apache SAPI module `libphp.so`) are
-    # linked without the external libraries and resolve their symbols against
-    # the main `php` binary / `httpd` process at runtime. This works on glibc
-    # (dlopen global scope) but fails on the musl-based OHOS loader ("Error
-    # relocating opcache.so: pcre2_code_free_8: symbol not found"). Record
-    # NEEDED dependencies on the external libraries for every shared object by
-    # adding them to `EXTRA_LDFLAGS` (used by the shared link rule in
-    # build/php.m4) with `--as-needed`, so each object only keeps the
-    # libraries it actually references. APR/APR-util are needed by `libphp.so`
-    # (like the Darwin bundle case in sapi/apache2handler/config.m4).
-    php_shared_ldflags = [
-      "-Wl,--as-needed",
-      "-L#{formula_opt_lib("apr")} -lapr-1 -L#{formula_opt_lib("apr-util")} -laprutil-1",
-      "-lpcre2-8 -lxml2 -lxslt -lexslt -lsqlite3 -lssl -lcrypto -lonig",
-      "-lcurl -lgd -lgmp -licui18n -licuuc -licuio -lsodium -lzip -lpq",
-      "-lsybdb -lodbc -lldap -llber -largon2 -laspell -lpspell -ltidy",
-      "-lbz2 -ledit -lffi -lz -lgssapi_krb5 -lkrb5 -lk5crypto -lcom_err",
-      "-lintl -lc++_shared",
-    ].join(" ")
-    inreplace "Makefile" do |s|
-      s.gsub!(/^(EXTRA_LDFLAGS ?= ?)(.*)$/, "\\1#{php_shared_ldflags} \\2")
+    if OS.ohos?
+      # Shared PHP extensions (and the Apache SAPI module `libphp.so`) are
+      # linked without the external libraries and resolve their symbols against
+      # the main `php` binary / `httpd` process at runtime. This works on glibc
+      # (dlopen global scope) but fails on the musl-based OHOS loader ("Error
+      # relocating opcache.so: pcre2_code_free_8: symbol not found"). Record
+      # NEEDED dependencies on the external libraries for every shared object by
+      # adding them to `EXTRA_LDFLAGS` (used by the shared link rule in
+      # build/php.m4) with `--as-needed`, so each object only keeps the
+      # libraries it actually references. APR/APR-util are needed by `libphp.so`
+      # (like the Darwin bundle case in sapi/apache2handler/config.m4).
+      php_shared_ldflags = [
+        "-Wl,--as-needed",
+        "-L#{formula_opt_lib("apr")} -lapr-1 -L#{formula_opt_lib("apr-util")} -laprutil-1",
+        "-lpcre2-8 -lxml2 -lxslt -lexslt -lsqlite3 -lssl -lcrypto -lonig",
+        "-lcurl -lgd -lgmp -licui18n -licuuc -licuio -lsodium -lzip -lpq",
+        "-lsybdb -lodbc -lldap -llber -largon2 -laspell -lpspell -ltidy",
+        "-lbz2 -ledit -lffi -lz -lgssapi_krb5 -lkrb5 -lk5crypto -lcom_err",
+        "-lintl -lc++_shared",
+      ].join(" ")
+      inreplace "Makefile" do |s|
+        s.gsub!(/^(EXTRA_LDFLAGS ?= ?)(.*)$/, "\\1#{php_shared_ldflags} \\2")
+      end
     end
 
     system "make"
@@ -330,10 +338,10 @@ class PhpAT81 < Formula
       ErrorLog "#{testpath}/httpd-error.log"
       ServerRoot "#{formula_opt_prefix("httpd")}"
       PidFile "#{testpath}/httpd.pid"
-      # When running as root (e.g. CI) with no valid non-root user, httpd's
-      # default user is `#-1` and the proxy mutex permissions step fails with
-      # EINVAL; a `fcntl` mutex skips that step.
-      Mutex fcntl:#{testpath}
+      # On OHOS CI running as root with no valid non-root user, httpd's default
+      # user is `#-1` and the proxy mutex permissions step fails with EINVAL;
+      # a `fcntl` mutex skips that step.
+      #{OS.ohos? ? "Mutex fcntl:#{testpath}" : "Mutex file:#{testpath} default"}
       LoadModule authz_core_module lib/httpd/modules/mod_authz_core.so
       LoadModule unixd_module lib/httpd/modules/mod_unixd.so
       LoadModule dir_module lib/httpd/modules/mod_dir.so
@@ -379,9 +387,13 @@ class PhpAT81 < Formula
       Process.kill("TERM", pid)
       Process.wait(pid)
 
-      # php-fpm refuses to run as root without an explicit pool `user`, so
-      # allow it when tests run as root (e.g. CI); harmless for non-root users.
-      fpm_pid = spawn sbin/"php-fpm", "-y", "fpm.conf", "--allow-to-run-as-root"
+      # php-fpm refuses to run as root without an explicit pool `user`; OHOS CI
+      # runs the tests as root, so pass `--allow-to-run-as-root` there.
+      if OS.ohos?
+        fpm_pid = spawn sbin/"php-fpm", "-y", "fpm.conf", "--allow-to-run-as-root"
+      else
+        fpm_pid = spawn sbin/"php-fpm", "-y", "fpm.conf"
+      end
       pid = spawn formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd-fpm.conf"
       sleep 10
       assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
