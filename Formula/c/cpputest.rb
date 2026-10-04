@@ -7,7 +7,8 @@ class Cpputest < Formula
   head "https://github.com/cpputest/cpputest.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dfd85b9345f7c16b82c3538b1b14faff6b4917a2c424aa4370ba792a4cc79255"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6795c49950ad4c453658c30db25187ea4c7132ca6a6e60c8bb1213c436df15b0"
   end
 
   depends_on "cmake" => :build
