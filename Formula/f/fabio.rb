@@ -1,6 +1,6 @@
 class Fabio < Formula
   desc "Zero-conf load balancing HTTP(S) router"
-  homepage "https://github.com/fabiolb/fabio"
+  homepage "https://fabiolb.net"
   url "https://github.com/fabiolb/fabio/archive/refs/tags/v1.8.0.tar.gz"
   sha256 "2de8fc98a9b67f6a6832e25dfc739d0f6b83e7d5e5cd47464e35d431c59c5f66"
   license "MIT"
@@ -13,8 +13,14 @@ class Fabio < Formula
   depends_on "go" => :build
   depends_on "etcd" => :test
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   def port_open?(ip_address, port, seconds = 1)
