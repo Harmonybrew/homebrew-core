@@ -10,7 +10,8 @@ class Cython < Formula
   head "https://github.com/cython/cython.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ddae0123ffd20b708f0279c056a481d74ee602b5000d4559d8bc1108174802d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "430fe7bb92fcd5666fe476dc150fd67c896eab7caeef86a9252d6a25ae34aa9c"
   end
 
   depends_on "python@3.14"
