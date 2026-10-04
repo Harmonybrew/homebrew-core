@@ -14,7 +14,8 @@ class Aften < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "486656d0964ebb944a069459f4b991edad83095af62ecbc03460392cac83142f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a30f775345baab8c80694c0b4eec9bce3b5cb67d07a398c1f18a3c004894de4"
   end
 
   depends_on "cmake" => :build
@@ -26,7 +27,10 @@ class Aften < Formula
 
   # The ToT actually compiles fine, but there's no official release made from that changeset.
   # So fix the Apple Silicon compile issues.
+  # https://sourceforge.net/p/aften/code/ci/dca9c03930d669233258c114e914a01f7c0aeb05/
   patch :DATA
+
+  deny_network_access!
 
   def install
     # Fix build with CMake 4.0+.
