@@ -1,6 +1,6 @@
 class Flagd < Formula
   desc "Feature flag daemon with a Unix philosophy"
-  homepage "https://github.com/open-feature/flagd"
+  homepage "https://flagd.dev"
   url "https://github.com/open-feature/flagd.git",
       tag:      "flagd/v0.17.0",
       revision: "b3e07c9c40489a7060ebc5c7aaf42b3cbd1deb4c"
@@ -26,7 +26,6 @@ class Flagd < Formula
   def install
     ENV["GOPRIVATE"] = "buf.build/gen/go"
     ldflags = %W[
-      -s -w
       -X main.version=#{version}
       -X main.commit=#{Utils.git_head}
       -X main.date=#{time.iso8601}
@@ -51,7 +50,6 @@ class Flagd < Formula
     pid = spawn bin/"flagd", "start", "-f", json_url, "-p", port.to_s
     begin
       sleep 3
-      sleep 5 if OS.mac? && Hardware::CPU.intel?
       assert_match(/true/, shell_output(resolve_boolean_command))
     ensure
       Process.kill("TERM", pid)
