@@ -5,6 +5,11 @@ class Libigloo < Formula
   sha256 "ea22e9119f7a2188810f99100c5155c6762d4595ae213b9ac29e69b4f0b87289"
   license "LGPL-2.0-or-later"
 
+  livecheck do
+    url "https://icecast.org/download/"
+    regex(/href=.*?libigloo[._-]v?(\d+(?:\.\d+)+)\.t/i)
+  end
+
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "03e47c206f9e0416c51161093f1323f2cfd750de9c64986c0927d9db6df6441e"
   end
