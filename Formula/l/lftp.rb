@@ -29,15 +29,20 @@ class Lftp < Formula
     ENV.append_to_cflags "-Wno-implicit-function-declaration" if DevelopmentTools.clang_build_version >= 1200
 
     system "./configure", "--disable-silent-rules",
-                          "--with-openssl=#{Formula["openssl@3"].opt_prefix}",
-                          "--with-readline=#{Formula["readline"].opt_prefix}",
-                          "--with-libidn2=#{Formula["libidn2"].opt_prefix}",
+                          "--with-openssl=#{formula_opt_prefix("openssl@3")}",
+                          "--with-readline=#{formula_opt_prefix("readline")}",
+                          "--with-libidn2=#{formula_opt_prefix("libidn2")}",
                           *std_configure_args
 
     system "make", "install"
   end
 
   test do
-    system bin/"lftp", "-c", "open https://ftpmirror.gnu.org/; ls"
+    (testpath/"src/hello.txt").write "hello from lftp"
+
+    assert_match "hello.txt", shell_output("#{bin}/lftp -c 'open file:#{testpath}/src; ls'")
+
+    system bin/"lftp", "-c", "open file:#{testpath}/src; mirror . #{testpath}/dst"
+    assert_equal "hello from lftp", (testpath/"dst/hello.txt").read
   end
 end
