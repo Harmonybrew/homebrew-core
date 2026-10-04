@@ -6,16 +6,23 @@ class Cloudmonkey < Formula
   license "Apache-2.0"
   head "https://github.com/apache/cloudstack-cloudmonkey.git", branch: "main"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b93da6cd6981da942c4388fbeb75eba2de279ff378eb659e79d9dfd1000a6a7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8427e6daea6476c76fbbbf66bf6ab4e4364b311da714fb77f819bab7370f7a28"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   def install
-    ldflags = "-s -w -X main.GitSHA=homebrew -X main.BuildDate=#{time.iso8601}"
-    system "go", "build", *std_go_args(ldflags:, tags: "release", output: bin/"cmk"),
-           "cmk.go"
+    ldflags = "-X main.GitSHA=homebrew -X main.BuildDate=#{time.iso8601}"
+    system "go", "build", *std_go_args(ldflags:, tags: "release", output: bin/"cmk"), "cmk.go"
   end
 
   test do
