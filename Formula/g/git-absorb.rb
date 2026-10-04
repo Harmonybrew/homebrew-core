@@ -28,11 +28,14 @@ class GitAbsorb < Formula
   end
 
   test do
-    (testpath/".gitconfig").write <<~EOS
-      [user]
-        name = Real Person
-        email = notacat@hotmail.cat
-    EOS
+    # The OHOS sandbox has no global git identity, so commits would fail here.
+    if OS.ohos?
+      ENV["GIT_AUTHOR_NAME"] = "test user"
+      ENV["GIT_AUTHOR_EMAIL"] = "test@example.com"
+      ENV["GIT_COMMITTER_NAME"] = "test user"
+      ENV["GIT_COMMITTER_EMAIL"] = "test@example.com"
+    end
+
     system "git", "init"
     (testpath/"test").write "foo"
     system "git", "add", "test"
@@ -44,7 +47,7 @@ class GitAbsorb < Formula
     system "git", "absorb"
 
     require "utils/linkage"
-    library = Formula["libgit2"].opt_lib/shared_library("libgit2")
+    library = formula_opt_lib("libgit2")/shared_library("libgit2")
     assert Utils.binary_linked_to_library?(bin/"git-absorb", library),
            "No linkage with #{library.basename}! Cargo is likely using a vendored version."
   end
