@@ -7,13 +7,20 @@ class Goproxy < Formula
   head "https://github.com/goproxyio/goproxy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee0fddf1d2bc0c23ce0d0f3f683d302bf18fa61ba4f53bf8471b126f1aa7096b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8584e79d677570fd46852fcdbe1e57d9ce901db99b9530412c539530b7f8590"
   end
 
   depends_on "go" => [:build, :test]
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
@@ -22,7 +29,6 @@ class Goproxy < Formula
     begin
       server = IO.popen("#{bin}/goproxy -proxy=https://goproxy.io -listen=#{bind_address}", err: [:child, :out])
       sleep 1
-      sleep 2 if OS.mac? && Hardware::CPU.intel?
       ENV["GOPROXY"] = "http://#{bind_address}"
       system "go", "install", "golang.org/x/tools/cmd/goimports@latest"
     ensure
