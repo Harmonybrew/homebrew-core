@@ -1,6 +1,6 @@
 class Cariddi < Formula
   desc "Scan for endpoints, secrets, API keys, file extensions, tokens and more"
-  homepage "https://github.com/edoardottt/cariddi"
+  homepage "https://edoardottt.com/"
   url "https://github.com/edoardottt/cariddi/archive/refs/tags/v1.4.6.tar.gz"
   sha256 "9a33ebf9324c3f7f28c72161c80c994eaa3ca495c487eefed39a2e6861d65674"
   license "GPL-3.0-or-later"
@@ -12,8 +12,14 @@ class Cariddi < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/cariddi"
+    system "go", "build", *std_go_args, "./cmd/cariddi"
   end
 
   test do
