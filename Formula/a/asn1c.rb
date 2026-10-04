@@ -6,11 +6,13 @@ class Asn1c < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "50f5ef1073de295483ff3facc08deff52c238d543542d0857fc90c6cb75f5d85"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fca7799e0f28cc512c41d85b4b1366cbe956699d7c445eb2880c14f98ee25e08"
   end
 
   head do
     url "https://github.com/vlm/asn1c.git", branch: "master"
+
     depends_on "autoconf" => :build
     depends_on "automake" => :build
     depends_on "libtool" => :build
@@ -28,7 +30,7 @@ class Asn1c < Formula
   end
 
   test do
-    (testpath/"test.asn1").write <<~EOS
+    (testpath/"test.asn1").write <<~ASN1
       MyModule DEFINITIONS ::=
       BEGIN
 
@@ -44,7 +46,7 @@ class Asn1c < Formula
       MyInt ::= INTEGER (0..65535)
 
       END
-    EOS
+    ASN1
 
     system bin/"asn1c", "test.asn1"
   end
