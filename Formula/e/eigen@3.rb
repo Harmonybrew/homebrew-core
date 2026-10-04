@@ -20,7 +20,8 @@ class EigenAT3 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6195ccff9e9ac1885ba1cc95a58546c453a1e821c2aad13c777fc06af502cb06"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff3209bedcf776e7428644c0c5cb1c22f6ef938bdb032c8f8cde618530718da0"
   end
 
   keg_only :versioned_formula
