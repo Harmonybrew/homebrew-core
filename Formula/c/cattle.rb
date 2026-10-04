@@ -20,7 +20,8 @@ class Cattle < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "966e3cc1b911c160f6d07fb3c9f0d5a19da6bc55c467d771780ffe33f77930fc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c5b740f019f98377a2784137e19ab06f047ea21add70095f4f1fef618d74091"
   end
 
   head do
