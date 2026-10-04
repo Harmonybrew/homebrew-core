@@ -7,7 +7,8 @@ class CqlProxy < Formula
   head "https://github.com/datastax/cql-proxy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f32cd18129a87e504602b6a5928ea67298c33601ed047138b1800b0ae0b6a0e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "15eb8c16c3b9b4fce654c25193c0b3c7bab0235b5629390b0b95ecdb53c04280"
   end
 
   depends_on "go" => :build
