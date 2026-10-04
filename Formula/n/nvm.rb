@@ -6,15 +6,20 @@ class Nvm < Formula
   license "MIT"
   head "https://github.com/nvm-sh/nvm.git", branch: "master"
 
-  # Hardcode the platform identifier to ensure this nvm can run
-  # on any minimalist system environment (e.g., DockerHarmony).
-  patch do
-    file "Patches/nvm/0001-hardcode-platform.patch"
+  if OS.ohos?
+    # Hardcode the platform identifier to ensure this nvm can run
+    # on any minimalist system environment (e.g., DockerHarmony).
+    patch do
+      file "Patches/nvm/0001-hardcode-platform.patch"
+    end
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "831f189815bfe18a7356a583a790eb155cf8adcc42ae288f6e7ddd90facde640"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "db46fa7a88a2cc1eb06bb2bfe56a3717fe7a765822db9997e063c34a75f4883f"
   end
+
+  deny_network_access!
 
   def install
     (prefix/"nvm.sh").write <<~SH
@@ -32,23 +37,33 @@ class Nvm < Formula
   end
 
   def caveats
-    <<~EOS
+    caveats = <<~EOS
       Please note that upstream has asked us to make explicit managing
       nvm via Homebrew is unsupported by them and you should check any
       problems against the standard nvm install method prior to reporting.
+    EOS
 
-      On OpenHarmony, the support tier of Node.js is currently marked
-      as "Experimental", so the official distribution source
-      nodejs.org/dist does not publish OpenHarmony binaries. You must
-      specify a third-party distribution source to install OpenHarmony
-      builds via nvm:
+    if OS.ohos?
+      # nodejs.org/dist publishes no OpenHarmony builds; point users at a
+      # third-party Node.js distribution source.
+      caveats += <<~EOS
 
-        export NVM_NODEJS_ORG_MIRROR="https://ohos-node.com/dist"
+        On OpenHarmony, the support tier of Node.js is currently marked
+        as "Experimental", so the official distribution source
+        nodejs.org/dist does not publish OpenHarmony binaries. You must
+        specify a third-party distribution source to install OpenHarmony
+        builds via nvm:
 
-      This distribution source is maintained by a third-party
-      developer. It is maintained neither by the official Node.js
-      project nor by the official Harmonybrew project, and Harmonybrew
-      makes no security guarantees about it. Please use it with caution.
+          export NVM_NODEJS_ORG_MIRROR="https://ohos-node.com/dist"
+
+        This distribution source is maintained by a third-party
+        developer. It is maintained neither by the official Node.js
+        project nor by the official Harmonybrew project, and Harmonybrew
+        makes no security guarantees about it. Please use it with caution.
+      EOS
+    end
+
+    caveats + <<~EOS
 
       You should create NVM's working directory if it doesn't exist:
         mkdir ~/.nvm
