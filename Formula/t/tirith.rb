@@ -17,8 +17,12 @@ class Tirith < Formula
 
   depends_on "rust" => :build
 
-  patch do
-    file "Patches/tirith/0001-ohos-statx-cfg.patch"
+  if OS.ohos?
+    # OHOS is built with target_env=ohos, where libc also hides its statx bindings;
+    # enable the private statx layout for that target env as well.
+    patch do
+      file "Patches/tirith/0001-ohos-statx-cfg.patch"
+    end
   end
 
   def install
