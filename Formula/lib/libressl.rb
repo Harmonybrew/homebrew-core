@@ -13,7 +13,8 @@ class Libressl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6f5d6abda899e420a6207598fba921a59d92cd204358d7ce19df5ee189fed5b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b6b4d595d243fd9e1039fa868c76c6747266f99c0fecb22ebe0e8d30b386ea4"
   end
 
   head do
@@ -39,18 +40,21 @@ class Libressl < Formula
 
     system "./autogen.sh" if build.head?
 
-    inreplace "crypto/compat/getprogname_linux.c",
-              "#if defined(__ANDROID_API__) && __ANDROID_API__ < 21",
-              "#if (defined(__ANDROID_API__) && __ANDROID_API__ < 21) || defined(__OHOS__)"
+    if OS.ohos?
+      # OHOS's libc exposes `__progname` rather than glibc's
+      # `program_invocation_short_name`, so use the pre-21 Android fallback branch.
+      inreplace "crypto/compat/getprogname_linux.c",
+                "#if defined(__ANDROID_API__) && __ANDROID_API__ < 21",
+                "#if (defined(__ANDROID_API__) && __ANDROID_API__ < 21) || defined(__OHOS__)"
+    end
 
     system "./configure", *args
     system "make"
     system "make", "install"
   end
 
-  def post_install
-    rm(pkgetc/"cert.pem") if (pkgetc/"cert.pem").exist?
-    pkgetc.install_symlink Formula["ca-certificates"].pkgetc/"cert.pem"
+  post_install_steps do
+    symlink "{{etc}}/ca-certificates/cert.pem", "{{pkgetc}}/cert.pem", overwrite: true
   end
 
   def caveats
