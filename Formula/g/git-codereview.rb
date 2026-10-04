@@ -7,13 +7,16 @@ class GitCodereview < Formula
   head "https://github.com/golang/review.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "061bf569c668a1f9d41834f55300def6052102d147030a29562e8e4069fb6671"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e98af73847b9bd3b6214cbb8f9f7268cdc5a43415201bc649efda50bcbc199df"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./git-codereview"
+    system "go", "build", *std_go_args, "./git-codereview"
   end
 
   test do
