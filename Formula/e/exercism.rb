@@ -17,8 +17,14 @@ class Exercism < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "exercism/main.go"
+    system "go", "build", *std_go_args, "exercism/main.go"
 
     bash_completion.install "shell/exercism_completion.bash" => "exercism"
     zsh_completion.install "shell/exercism_completion.zsh" => "_exercism"
