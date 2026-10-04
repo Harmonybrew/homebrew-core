@@ -1,6 +1,6 @@
 class AnycableGo < Formula
   desc "WebSocket server with action cable protocol"
-  homepage "https://github.com/anycable/anycable"
+  homepage "https://anycable.io"
   url "https://github.com/anycable/anycable/archive/refs/tags/v1.6.17.tar.gz"
   sha256 "40475c64496b4fcbf4dced51c563d1827fd3904c4993ace33a926ba8910b8594"
   license "MIT"
@@ -17,11 +17,14 @@ class AnycableGo < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %w[
-      -s -w
-    ]
-    ldflags << if build.head?
+    ldflags = if build.head?
       "-X github.com/anycable/anycable/utils.sha=#{version.commit}"
     else
       "-X github.com/anycable/anycable/utils.version=#{version}"
@@ -34,7 +37,6 @@ class AnycableGo < Formula
     port = free_port
     pid = spawn bin/"anycable-go", "--port=#{port}"
     sleep 1
-    sleep 2 if OS.mac? && Hardware::CPU.intel?
     output = shell_output("curl -sI http://localhost:#{port}/health")
     assert_match(/200 OK/m, output)
   ensure
