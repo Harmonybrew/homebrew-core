@@ -7,7 +7,8 @@ class Libmaxminddb < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "206000eaa2900cec9ab70b6b33487d616c72546b0f4ba1736d0383ca4dd2886f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f371f585bee9f391a741e06cf7943c8cc6dd671c24ad3a18eefeb0632dbc663a"
   end
 
   head do
@@ -25,11 +26,13 @@ class Libmaxminddb < Formula
   def install
     system "./bootstrap" if build.head?
 
-    # OHOS musl open_memstream bug: fclose fails to flush, leaving buf/sz
-    # unset. Explicit fflush before fclose works around this.
-    inreplace "t/dump_t.c",
-              "fclose(stream);",
-              "fflush(stream);\n    fclose(stream);"
+    if OS.ohos?
+      # OHOS musl open_memstream bug: fclose fails to flush, leaving buf/sz
+      # unset. Explicit fflush before fclose works around this.
+      inreplace "t/dump_t.c",
+                "fclose(stream);",
+                "fflush(stream);\n    fclose(stream);"
+    end
 
     system "./configure", "--disable-debug",
                           "--disable-dependency-tracking",
