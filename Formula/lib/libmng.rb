@@ -8,7 +8,8 @@ class Libmng < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e887232c2f0e89a8b4187689d8498d5192554408a0c3ad0993faa5f2a49f2ca3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d415cc72815e3d670cb7124ef6faadf20e36036648bb99ee70f07b409538c05b"
   end
 
   depends_on "jpeg-turbo"
@@ -40,7 +41,7 @@ class Libmng < Formula
 
   test do
     system ENV.cc, pkgshare/"mngtree.c", "-DMNG_USE_SO",
-           "-I#{Formula["jpeg-turbo"].opt_include}",
+           "-I#{formula_opt_include("jpeg-turbo")}",
            "-I#{include}", "-L#{lib}", "-lmng", "-o", "mngtree"
 
     resource("sample").stage do
