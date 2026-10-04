@@ -7,7 +7,8 @@ class Box2d < Formula
   head "https://github.com/erincatto/Box2D.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "503eeb747e7f8bec4ae5ede302c42136c619b7da19da2de1fe6f9a09ca8be910"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff283db33681e0079aa06739c3545b04954adf6b9563d0f83d2116b5b2b3f14b"
   end
 
   depends_on "cmake" => :build
