@@ -8,7 +8,8 @@ class Gofumpt < Formula
   head "https://github.com/mvdan/gofumpt.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f1683223c09d4cbb78fbaf2339f254de5d081a6a5385b8891fd34752cafcf52"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3bf04a3e3d81a6041e234ad9576717239c71bfe165ea1df64b84ce67de68034d"
   end
 
   depends_on "go"
