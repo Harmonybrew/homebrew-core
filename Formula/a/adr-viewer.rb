@@ -9,7 +9,8 @@ class AdrViewer < Formula
   revision 5
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a1f3f618c247202ae3d6a97b5d578344066d999faf99e2ca72d76f8fd464744c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a1033e76245f3d78e0e7e94168988aa4e2d888c934b7df44e5833877601a23b"
   end
 
   depends_on "python@3.14"
