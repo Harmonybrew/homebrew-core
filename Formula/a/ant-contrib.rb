@@ -11,7 +11,8 @@ class AntContrib < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f0060a27d47c1d0f1be1a5154f14ed3364715f2326768dacced2614483a54df"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe0235a371e7cf8a858e34a8922919286ad525431c0448570220a6b46daa832c"
   end
 
   depends_on "ant"
@@ -35,6 +36,6 @@ class AntContrib < Formula
         </target>
       </project>
     XML
-    system Formula["ant"].opt_bin/"ant"
+    system formula_opt_bin("ant")/"ant"
   end
 end
