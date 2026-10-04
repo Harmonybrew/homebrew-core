@@ -6,7 +6,8 @@ class Fann < Formula
   license "LGPL-2.1-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b8e195b48986d81ab19d481991e7259b5b64329963c9d43992afcc2297e301a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "737891cb4da36b18fc387554133cd9412f2993a41121220b693ec36d51c29a2c"
   end
 
   depends_on "cmake" => :build
