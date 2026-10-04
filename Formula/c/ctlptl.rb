@@ -7,7 +7,8 @@ class Ctlptl < Formula
   head "https://github.com/tilt-dev/ctlptl.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "188b04126df25ae75eeecd29e86ffb6da16927ad3c47839ade183cfea62ae94a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3bac5b7317dd6cded53af4348f4eac20b4fbb14be834d9d98dd8b883ee6502d4"
   end
 
   depends_on "go" => :build
