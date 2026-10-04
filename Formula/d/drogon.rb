@@ -9,7 +9,8 @@ class Drogon < Formula
   head "https://github.com/drogonframework/drogon.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "337db4165d4684ac7f8d1e98fcb64aba493b79899d27c154c029c4e1655f0071"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4257806f599337e9d2f12258adf97c4aff4293bb40716595d9586902f8401b39"
   end
 
   depends_on "cmake" => [:build, :test]
