@@ -32,6 +32,10 @@ class Awscurl < Formula
 
   uses_from_macos "libffi"
 
+  on_macos do
+    depends_on "s2n"
+  end
+
   pypi_packages exclude_packages: ["certifi", "cryptography"]
 
   resource "awscrt" do
