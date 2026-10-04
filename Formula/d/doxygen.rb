@@ -15,32 +15,60 @@ class Doxygen < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce04199b68a2edef2c63a091523f30fb15f23e4820d3978c9847995a6a705204"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "52c3a0c3f5101b39b908f10e8672f3f54a3e0539aedec5c506b6f608db6e42d4"
   end
 
   depends_on "bison" => :build
   depends_on "cmake" => :build
+  depends_on "fmt" unless OS.ohos?
+  depends_on "spdlog" unless OS.ohos?
 
   uses_from_macos "flex" => :build, since: :big_sur
   uses_from_macos "python" => :build
+  uses_from_macos "sqlite" unless OS.ohos?
 
-  patch do
-    file "Patches/doxygen/structured_binding.patch"
-  end
+  if OS.ohos?
+    # OHOS's toolchain cannot compile this C++17 structured binding in dotrunner.cpp.
+    patch do
+      file "Patches/doxygen/structured_binding.patch"
+    end
 
-  patch do
-    file "Patches/doxygen/disable_lto.patch"
+    # The OHOS toolchain cannot link doxygen with LTO, so turn interprocedural optimization off.
+    patch do
+      file "Patches/doxygen/disable_lto.patch"
+    end
   end
 
   def install
-    system "cmake", "-S", ".", "-B", "build",
-                    "-DPython_EXECUTABLE=#{which("python3")}",
-                    *std_cmake_args
-    system "cmake", "--build", "build"
-    system "cmake", "--install", "build"
+    if OS.ohos?
+      system "cmake", "-S", ".", "-B", "build",
+                      "-DPython_EXECUTABLE=#{which("python3")}",
+                      *std_cmake_args
+      system "cmake", "--build", "build"
+      system "cmake", "--install", "build"
 
-    system "cmake", "-S", ".", "-B", "build", "-Dbuild_doc=1", *std_cmake_args
-    man1.install buildpath.glob("build/man/*.1")
+      system "cmake", "-S", ".", "-B", "build", "-Dbuild_doc=1", *std_cmake_args
+      man1.install buildpath.glob("build/man/*.1")
+    else
+      # Remove bundled dependencies
+      rm_r(%w[
+        deps/fmt
+        deps/spdlog
+        deps/sqlite3
+      ])
+
+      args = %W[
+        -DPython_EXECUTABLE=#{which("python3")}
+        -Duse_sys_fmt=ON
+        -Duse_sys_spdlog=ON
+        -Duse_sys_sqlite3=ON
+      ]
+
+      system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
+      system "cmake", "--build", "build"
+      system "cmake", "--install", "build"
+    end
   end
 
   test do
