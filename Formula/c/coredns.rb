@@ -12,7 +12,8 @@ class Coredns < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe84c65b7991a1766e6b2e8cb340b42c0e3927bd4df8ff9c953171cd37c020ba"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4c3e3998c3ece5b07309da40449d206afe62abc3130cb525422eb461306b76c"
   end
 
   depends_on "go" => :build
@@ -21,8 +22,14 @@ class Coredns < Formula
     depends_on "bind" => :test # for `dig`
   end
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "make"
+    system "make", "GOTOOLCHAIN=local"
     bin.install "coredns"
   end
 
