@@ -9,7 +9,8 @@ class CustomInstall < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "89f11466c42d6674de20979c7969dee5fd8797ad1e3b2ae3ac203f55de2794ae"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4dc294fabbc3cb6c606d3a2965de99effb2067c1a282296b2fdf9ae801664461"
   end
 
   depends_on "python@3.14"
@@ -31,12 +32,12 @@ class CustomInstall < Formula
   end
 
   def install
-    venv = virtualenv_create(libexec, "python3.14")
+    venv = virtualenv_create(libexec, python3)
     venv.pip_install resources
 
     inreplace "custominstall.py",
               "save3ds_fuse_path = join(script_dir, 'bin', platform, 'save3ds_fuse')",
-              "save3ds_fuse_path = '#{Formula["save3ds_fuse"].opt_bin}/save3ds_fuse'"
+              "save3ds_fuse_path = '#{formula_opt_bin("save3ds_fuse")}/save3ds_fuse'"
     libexec.install "custominstall.py"
     (bin/"custom-install").write <<~BASH
       #!/bin/bash
