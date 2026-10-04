@@ -7,7 +7,8 @@ class Age < Formula
   head "https://github.com/FiloSottile/age.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "80ba22fc32099a8a2fcf286c88ef42483cb9e066dbef2d680cbb29306fc64c81"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3dfce96dcbe3eb64e775facbc864ed7a3c6315dc148150fd0d4d487f4074d5d"
   end
 
   depends_on "go" => :build
