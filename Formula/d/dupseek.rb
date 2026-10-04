@@ -6,10 +6,12 @@ class Dupseek < Formula
   license "GPL-2.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1fe5577bb2552ddad6d14ea00e8584e6e332b047db02fe027dd630536ac36a0b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "829f6a4b01889939355c68851c30f6cf08f13455f8e182bdb12385019c1eeb65"
   end
 
   deprecate! date: "2026-01-05", because: "is not available via HTTPS"
+  disable! date: "2027-01-05", because: "is not available via HTTPS"
 
   def install
     bin.install "dupseek"
