@@ -22,7 +22,8 @@ class Eigen < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ffc4a72a5b231a194ffb4ae64a313270872e88f158228c3f85182ea5cd0042f6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4d9eb40e9adc2a0d7e15184461c0feab5f4d4cfad65a23376fd3330eb472415"
   end
 
   depends_on "cmake" => :build
