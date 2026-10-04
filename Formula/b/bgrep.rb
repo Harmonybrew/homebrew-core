@@ -7,7 +7,8 @@ class Bgrep < Formula
   head "https://github.com/tmbinc/bgrep.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f921bbcfcaaab18e9ed9252f175b0011efa44a576407f05143d32c64bcb9e8a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "952dedda82f115490e6adc05a5c11aaf6f5ab95857d157399a619024c0295f3f"
   end
 
   def install
