@@ -7,7 +7,7 @@ class Ffmpeg < Formula
   # to configure to activate them. In this case, FFmpeg's license changes to GPL v2+.
   # Passing `--enable-version3` changes the license to GPL v3+.
   license "GPL-3.0-or-later"
-  compatibility_version 2
+  compatibility_version 3
   head "https://github.com/FFmpeg/FFmpeg.git", branch: "master"
 
   livecheck do
@@ -32,25 +32,22 @@ class Ffmpeg < Formula
   depends_on "libvpx"
   depends_on "openssl@3"
   depends_on "opus"
+  # sdl2 has not yet been ported to OHOS, so only enable on non-OHOS platforms
+  depends_on "sdl2-compat" unless OS.ohos?
   depends_on "svt-av1"
   depends_on "x264"
   depends_on "x265"
+  depends_on "xz"
 
   uses_from_macos "bzip2"
   uses_from_macos "libxml2"
 
-  # sdl2 has not yet been ported to OHOS, so only enable on macOS
-  on_macos do
-    depends_on "sdl2"
-  end
-
   on_linux do
     # fix fatal error 'vulkan_beta.h' file not found on OHOS
-    depends_on "vulkan-headers" => :build
+    depends_on "vulkan-headers" => :build if OS.ohos?
 
     depends_on "alsa-lib"
     depends_on "libxcb"
-    depends_on "xz"
     depends_on "zlib-ng-compat"
   end
 
