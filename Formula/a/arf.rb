@@ -6,7 +6,8 @@ class Arf < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7147030b07d08968b873d3a3674b4cefd51b159a391b0c960b3cf2bd7d0ce824"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91ea465175c7c2b85e4e10b180012ceb28baa7a31e77270905eccf285858a366"
   end
 
   depends_on "rust" => :build
