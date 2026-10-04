@@ -6,13 +6,20 @@ class Brename < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "46e71582b17b9f9e9207e5f53cf02b2292f04e69a1c79ccc0994d7920fea4b70"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6cbb362c211eef50bfd6c8b04a54201011359f60a81a3dca1ff9bd08474e696"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(tags: "netgo", ldflags: "-s -w")
+    system "go", "build", *std_go_args(tags: "netgo")
   end
 
   test do
