@@ -13,7 +13,8 @@ class Socat < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "31e0b57aa2bedd2387f78cebfa3eba95187ac125bef8882611a702d148a802c7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4d6eeae93863a91db86ab688338e46a46df8c083e8d379f4769d7d812ceb946"
   end
 
   depends_on "openssl@3"
