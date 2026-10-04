@@ -7,7 +7,8 @@ class Gama < Formula
   head "https://github.com/termkit/gama.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d8cebb403889dfd5dea928552fe4524d7eb143dd3fa0174bf0a6eeedb836917"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c4f03c849bdc1e8d11d172b1dd6f701d66eae317abeff9af3602859e836e43c"
   end
 
   depends_on "go" => :build
