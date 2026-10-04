@@ -7,7 +7,8 @@ class Autobench < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c46f8011151e0b4c0f64b5fc9a07034479129f339a8c1d25e96b05a8be30f094"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ea02cc94a274382e4628433aa93acdd4c6c12001685d458c937f0fc362ba718"
   end
 
   # Last activity in 2012. Homepage is no longer available.
