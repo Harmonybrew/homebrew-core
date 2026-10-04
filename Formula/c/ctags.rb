@@ -32,7 +32,8 @@ class Ctags < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b06c0e136ed0562fff3cc7090346836b4a365e33e0510d1f4a5ed02f3a595bf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "51463dcb422cb7b4360d1d027cbbaef743bc640899f74c7784f3aac9ffa8409b"
   end
 
   head do
