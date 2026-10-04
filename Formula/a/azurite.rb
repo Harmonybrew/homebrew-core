@@ -29,10 +29,15 @@ class Azurite < Formula
                                "--queuePort", queue_port,
                                "--tablePort", table_port
 
-    # Azurite can take several seconds to start up and create its debug log,
-    # so poll for the log file instead of relying on a fixed sleep.
-    deadline = Time.now + 30
-    sleep 2 until Time.now > deadline || (testpath/"log.txt").exist?
+    if OS.ohos?
+      # Azurite can take several seconds to start up and create its debug log,
+      # so poll for the log file instead of relying on a fixed sleep.
+      # HarmonyOS startup is slower, hence the polling instead of upstream's sleep 2.
+      deadline = Time.now + 30
+      sleep 2 until Time.now > deadline || (testpath/"log.txt").exist?
+    else
+      sleep 2
+    end
 
     assert_match "Azurite Blob service is starting", (testpath/"log.txt").read
     assert_path_exists testpath/"log.txt"
