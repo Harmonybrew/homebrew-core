@@ -10,6 +10,8 @@ class Dylibbundler < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "52b2905320d82c86babb71d7c34dd47ccb8cedc185f94552c020f4cc60a20a1d"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "dylibbundler"
