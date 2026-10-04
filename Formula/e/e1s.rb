@@ -8,7 +8,8 @@ class E1s < Formula
 
   livecheck do
     url :stable
-    strategy :github_latest
+    strategy :github_releases
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
   bottle do
@@ -17,8 +18,14 @@ class E1s < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/e1s"
+    system "go", "build", *std_go_args, "./cmd/e1s"
   end
 
   test do
