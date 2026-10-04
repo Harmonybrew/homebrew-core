@@ -11,7 +11,8 @@ class LttngUst < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "60891e129c2f055b8d588a193dd1a37bd21f342a89b6dc2916a7df2fc7589bca"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "333adaa3bdbcd848251808c1b177c804e7726844a165f3034e738dfeef31d231"
   end
 
   depends_on "pkgconf" => :build
@@ -19,16 +20,20 @@ class LttngUst < Formula
   depends_on "numactl"
   depends_on "userspace-rcu"
 
-  # OpenHarmony: the dynamic linker may not support dlclose at destructor time.
-  # Skip abort() and let the OS reclaim resources at process exit.
-  patch do
-    file "Patches/lttng-ust/0001-ohos-skip-dlclose-abort-on-OHOS.patch"
+  if OS.ohos?
+    # OpenHarmony: the dynamic linker may not support dlclose at destructor time.
+    # Skip abort() and let the OS reclaim resources at process exit.
+    patch do
+      file "Patches/lttng-ust/0001-ohos-skip-dlclose-abort-on-OHOS.patch"
+    end
   end
 
   def install
-    # lld on OHOS defaults to --no-allow-shlib-undefined which is stricter than GNU ld.
-    # Shared libraries may reference pthread symbols resolved at runtime.
-    ENV.append "LDFLAGS", "-Wl,--allow-shlib-undefined"
+    if OS.ohos?
+      # lld on OHOS defaults to --no-allow-shlib-undefined which is stricter than GNU ld.
+      # Shared libraries may reference pthread symbols resolved at runtime.
+      ENV.append "LDFLAGS", "-Wl,--allow-shlib-undefined"
+    end
     system "./configure", "--disable-silent-rules", *std_configure_args
     system "make", "install"
   end
