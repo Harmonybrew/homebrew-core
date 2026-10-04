@@ -7,16 +7,22 @@ class Ggc < Formula
   head "https://github.com/bmf-san/ggc.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "707123a475afbf8b5c94a2080f21eb86b9ec3446789009f99924df8758c4708b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f7dd45e2262114b3dc2d61f4ead49d10229c5a95f7ada873693707753cdc502"
   end
 
   depends_on "go" => :build
 
   uses_from_macos "vim"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version} -X main.commit=#{tap.user}"
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags: :goreleaser)
   end
 
   test do
