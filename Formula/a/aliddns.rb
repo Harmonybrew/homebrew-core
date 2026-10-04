@@ -8,14 +8,16 @@ class Aliddns < Formula
   head "https://github.com/OpenIoTHub/aliddns.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "41a6ecb5d889a4d2bd43829cf60ed641ae46d1078dc522817bab8a5fc3e7e279"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d515cbf6fdeda0d3ad29e6da6f15ba22a3fb50925db838f614562371dd06099"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   def install
-    ldflags = "-s -w -X main.version=#{version} -X main.commit=#{Utils.git_head} -X main.builtBy=#{tap.user}"
-    system "go", "build", "-mod=vendor", *std_go_args(ldflags:)
+    system "go", "build", "-mod=vendor", *std_go_args(ldflags: :goreleaser)
     pkgetc.install "aliddns.yaml"
   end
 
