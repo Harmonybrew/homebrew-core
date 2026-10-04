@@ -8,7 +8,8 @@ class AwsCAuth < Formula
   compatibility_version 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9e86bd31dd8bb988babdc27eef07a0e1a4b0738360cb27a10176c4bdfb18efd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe0da14e3a5676f4ba96afe6d33de7d64e581f1d9e5f87e5c3999687ec5cb4e7"
   end
 
   depends_on "cmake" => :build
@@ -17,6 +18,8 @@ class AwsCAuth < Formula
   depends_on "aws-c-http"
   depends_on "aws-c-io"
   depends_on "aws-c-sdkutils"
+
+  deny_network_access!
 
   def install
     args = ["-DBUILD_SHARED_LIBS=ON"]
