@@ -6,29 +6,22 @@ class CcConnect < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7defc306807e712893a8d60656f39c3328c8c3208892327767125dfdb509c4cf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b124993b1529814f3fe5c4de1b9533b34613c5107a1fab35b7180fff366e208d"
   end
 
   depends_on "go" => :build
   depends_on "node" => :build
 
   def install
-    ldflags = %W[
-      -s -w
-      -X main.version=#{version}
-      -X main.commit=#{tap.user}
-      -X main.buildTime=#{time.iso8601}
-    ]
-
     cd "web" do
       system "npm", "install", *std_npm_args(prefix: false)
       system "npm", "run", "build"
     end
 
-    system "go", "build", *std_go_args(ldflags:), "./cmd/cc-connect"
+    system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/cc-connect"
 
     pkgetc.install "config.example.toml" => "config.toml"
-    (var/"cc-connect").mkpath
   end
 
   service do
@@ -41,7 +34,7 @@ class CcConnect < Formula
   test do
     assert_match "cc-connect #{version}", shell_output("#{bin}/cc-connect --version")
 
-    (testpath/"config.toml").write <<~EOS
+    (testpath/"config.toml").write <<~TOML
       [[projects]]
       name = "brew-project"
 
@@ -57,7 +50,7 @@ class CcConnect < Formula
 
       [projects.platforms.options]
       token = "MTk4NjIyNDgzNDcOTY3NDUxMg.G8vKqh.xxx..."
-    EOS
+    TOML
 
     output = testpath/"output.txt"
 
