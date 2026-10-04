@@ -1,6 +1,6 @@
 class FleetCli < Formula
   desc "Manage large fleets of Kubernetes clusters"
-  homepage "https://github.com/rancher/fleet"
+  homepage "https://fleet.rancher.io/"
   url "https://github.com/rancher/fleet/archive/refs/tags/v0.16.2.tar.gz"
   sha256 "0bcb0378fb336d6c38af3f13fb28104a3c2e340e1efa92db953a5bbbe25d575b"
   license "Apache-2.0"
@@ -17,9 +17,14 @@ class FleetCli < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/rancher/fleet/pkg/version.Version=#{version}
       -X github.com/rancher/fleet/pkg/version.GitCommit=#{tap.user}
     ]
