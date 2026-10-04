@@ -4,7 +4,7 @@ class Flint < Formula
   url "https://github.com/flintlib/flint/releases/download/v3.6.0/flint-3.6.0.tar.gz"
   sha256 "b95e2c7792f5eea4a1c8d2d42c4098434756832e57a094b295eb5dfdc9b4c36b"
   license "LGPL-3.0-or-later"
-  compatibility_version 2
+  compatibility_version 3
 
   livecheck do
     url :stable
@@ -13,7 +13,8 @@ class Flint < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "693b5f8919eb9cce89dff51ef992bfcff88eae6ca5f3f430cc2e322b4dd27acc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "889abcbc0600dd9fc855c2e3a5cc844c071250262844bedc304d42b9700734ec"
   end
 
   head do
@@ -30,12 +31,9 @@ class Flint < Formula
   uses_from_macos "m4" => :build
 
   def install
-    # to build against NTL
-    ENV.cxx11
-
     args = %W[
-      --with-gmp=#{Formula["gmp"].prefix}
-      --with-mpfr=#{Formula["mpfr"].prefix}
+      --with-gmp=#{formula_opt_prefix("gmp")}
+      --with-mpfr=#{formula_opt_prefix("mpfr")}
     ]
 
     if Hardware::CPU.intel?
@@ -44,11 +42,7 @@ class Flint < Formula
       # we cannot rely on -march options
       if build.bottle?
         # prevent avx{2,512} in case we are building on a machine that supports it
-        args << if OS.mac?
-          "--host=#{ENV.effective_arch}-apple-darwin#{OS.kernel_version}"
-        else
-          "--host=#{ENV.effective_arch}-unknown-linux-gnu"
-        end
+        args << "--host=#{ENV.effective_arch}-unknown-linux-gnu"
       elsif Hardware::CPU.avx2?
         # TODO: enable avx512 support
         args << "--enable-avx2"
@@ -112,7 +106,7 @@ class Flint < Formula
           return EXIT_SUCCESS;
       }
     C
-    system ENV.cc, "test.c", "-I#{include}/flint", "-L#{lib}", "-L#{Formula["gmp"].lib}",
+    system ENV.cc, "test.c", "-I#{include}/flint", "-L#{lib}", "-L#{formula_opt_lib("gmp")}",
            "-lflint", "-lgmp", "-o", "test"
     system "./test", "2"
   end
