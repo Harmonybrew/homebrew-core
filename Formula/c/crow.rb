@@ -12,11 +12,14 @@ class Crow < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "54c497ab8266fd8edc3285d0974741a988952945a1e5c5b44535fc3079fc699d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "61ef740d79f6c937ece4f513e3f077738a37df9d311736a73518c39b85cd4e8a"
   end
 
   depends_on "cmake" => :build
   depends_on "asio"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build",
