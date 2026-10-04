@@ -6,7 +6,8 @@ class Pgbackrest < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4a82a43c605bd717f255676cb726d348e41f6e706e9d1583df02ec0703ac6d5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9a5e4f728dcbf5667a6a147f86b71b12030715e8d69d5c96a18737cef0a0179"
   end
 
   depends_on "cmake" => :build
@@ -27,7 +28,7 @@ class Pgbackrest < Formula
   end
 
   def install
-    ENV.append "LDFLAGS", "-Wl,-rpath,#{rpath(target: Formula["libpq"].opt_lib)}" if OS.linux?
+    ENV.append "LDFLAGS", "-Wl,-rpath,#{rpath(target: formula_opt_lib("libpq"))}" if OS.linux?
 
     system "meson", "setup", "build", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
@@ -35,10 +36,14 @@ class Pgbackrest < Formula
   end
 
   test do
-    # pgbackrest 2.59+ refuses to run the info command as root, which is the
-    # case in the OHOS build environment (only the root user exists).
-    args = Process.uid.zero? ? ["--allow-root"] : []
-    output = shell_output("#{bin}/pgbackrest info #{args.join(" ")}")
+    if OS.ohos?
+      # pgbackrest 2.59+ refuses to run the info command as root, which is the
+      # case in the OHOS build environment (only the root user exists).
+      args = Process.uid.zero? ? ["--allow-root"] : []
+      output = shell_output("#{bin}/pgbackrest info #{args.join(" ")}")
+    else
+      output = shell_output("#{bin}/pgbackrest info")
+    end
     assert_match "No stanzas exist in the repository.", output
   end
 end
