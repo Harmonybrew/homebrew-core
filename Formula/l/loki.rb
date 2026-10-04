@@ -1,6 +1,6 @@
 class Loki < Formula
   desc "Horizontally-scalable, highly-available log aggregation system"
-  homepage "https://grafana.com/loki"
+  homepage "https://grafana.com/oss/loki"
   url "https://github.com/grafana/loki/archive/refs/tags/v3.7.8.tar.gz"
   sha256 "313a9c2de71ca7ffca1189f6ac2916073df36f498f2d6f77130d07bcd6fc5724"
   license "AGPL-3.0-only"
@@ -17,9 +17,15 @@ class Loki < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     cd "cmd/loki" do
-      system "go", "build", *std_go_args(ldflags: "-s -w")
+      system "go", "build", *std_go_args
       inreplace "loki-local-config.yaml", "/tmp", var
       etc.install "loki-local-config.yaml"
     end
