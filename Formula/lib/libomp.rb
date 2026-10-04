@@ -20,9 +20,15 @@ class Libomp < Formula
 
   depends_on "cmake" => :build
 
+  # Upstream pulls the macOS-provided LLVM for the build. Our OHOS build has
+  # never needed it, so keep it off the OHOS dependency set.
+  uses_from_macos "llvm" => :build unless OS.ohos?
+
   on_linux do
     depends_on "python@3.14"
   end
+
+  deny_network_access!
 
   def install
     # Disable LIBOMP_INSTALL_ALIASES, otherwise the library is installed as
