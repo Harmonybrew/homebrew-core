@@ -15,8 +15,10 @@ class Zimg < Formula
   depends_on "automake" => :build
   depends_on "libtool" => :build
 
+  deny_network_access!
+
   def install
-    if OS.linux?
+    if OS.ohos?
       # Fix libzimg.so.2: __eqtf2: symbol not found error on OHOS.
       # 128-bit float software routines (__eqtf2 etc.) from compiler-rt
       # are not pulled in by the linker automatically on OHOS; force them.
