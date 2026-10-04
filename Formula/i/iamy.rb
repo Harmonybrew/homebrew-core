@@ -14,8 +14,14 @@ class Iamy < Formula
   depends_on "go" => :build
   depends_on "awscli"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.Version=v#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.Version=v#{version}")
   end
 
   test do
