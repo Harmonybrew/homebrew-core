@@ -12,9 +12,19 @@ class AwsSsoCli < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
+    # Homebrew forces CGO_ENABLED=0 on arm64 Linux (patchelf workaround); upstream
+    # re-enables cgo there. HarmonyOS is also arm64 Linux but keeps the previous
+    # CGO_ENABLED=0 behaviour, so only apply the upstream override off OHOS.
+    ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm? && !OS.ohos?
+
     ldflags = %W[
-      -s -w
       -X main.Version=#{version}
       -X main.Buildinfos=#{time.iso8601}
       -X main.Tag=#{version}
