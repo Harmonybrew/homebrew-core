@@ -7,10 +7,13 @@ class Base16384 < Formula
   head "https://github.com/fumiama/base16384.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a92c622d9a78c7f22c57a5c37cfe6d0a123e0c7bab8a672f3e23c8d51fd1358b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3633db01b33a9341702befca82e54328153630fb55b2c3de4cbe9908a212fbe"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
