@@ -7,7 +7,8 @@ class GitlabCiLinter < Formula
   head "https://gitlab.com/orobardet/gitlab-ci-linter.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "46529ca4cef7048569e5c634331ea76dd0650e8300dbb27a62e2e4977ed3bb45"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "398d9bba7d1a339be99454e0619c88688e841b77255da5dd7b46adc14cadac3c"
   end
 
   depends_on "go" => :build
