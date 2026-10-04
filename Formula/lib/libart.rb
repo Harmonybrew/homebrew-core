@@ -1,6 +1,6 @@
 class Libart < Formula
   desc "Library for high-performance 2D graphics"
-  homepage "https://github.com/armon/libart"
+  homepage "https://gitlab.gnome.org/Archive/libart_lgpl"
   url "https://download.gnome.org/sources/libart_lgpl/2.3/libart_lgpl-2.3.21.tar.bz2"
   sha256 "fdc11e74c10fc9ffe4188537e2b370c0abacca7d89021d4d303afdf7fd7476fa"
   license "LGPL-2.0-or-later"
@@ -13,8 +13,12 @@ class Libart < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3da39f09e436f3573a89c562171b5f654c67d9ee0b74c55bc7588d157480d21d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d0ad095f2a34402fa6434c5f09c57e62b96bd11bf2a355e7db2f2a3e068fa93"
   end
+
+  deprecate! date: "2026-07-17", because: :repo_archived
+  disable! date: "2027-01-17", because: :repo_archived
 
   # Fix -flat_namespace being used on Big Sur and later.
   patch do
@@ -34,12 +38,12 @@ class Libart < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/libart2-config --version")
 
-    (testpath/"test.c").write <<~EOS
+    (testpath/"test.c").write <<~C
       #include <libart_lgpl/art_svp.h>
       int main(void) {
         return 0;
       }
-    EOS
+    C
 
     system ENV.cc, "-o", "test", "test.c", "-I#{include}/libart-2.0", "-L#{lib}", "-lart_lgpl_2"
     system "./test"
