@@ -27,7 +27,7 @@ class Anubis < Formula
 
   def install
     system "make", "assets"
-    ldflags = "-s -w -X github.com/TecharoHQ/anubis.Version=#{version}"
+    ldflags = "-X github.com/TecharoHQ/anubis.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/anubis"
   end
 
@@ -35,7 +35,7 @@ class Anubis < Formula
     webify_port = free_port
     anubis_port = free_port
 
-    webify_pid = spawn Formula["webify"].opt_bin/"webify", "-addr", ":#{webify_port}", "echo", "Homebrew"
+    webify_pid = spawn formula_opt_bin("webify")/"webify", "-addr", ":#{webify_port}", "echo", "Homebrew"
     anubis_pid = spawn bin/"anubis", "-bind", ":#{anubis_port}", "-target", "http://localhost:#{webify_port}",
       "-serve-robots-txt", "-use-remote-address", "127.0.0.1"
 
