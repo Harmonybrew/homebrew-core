@@ -12,7 +12,8 @@ class Cloudmonkey < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b93da6cd6981da942c4388fbeb75eba2de279ff378eb659e79d9dfd1000a6a7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8427e6daea6476c76fbbbf66bf6ab4e4364b311da714fb77f819bab7370f7a28"
   end
 
   depends_on "go" => :build
