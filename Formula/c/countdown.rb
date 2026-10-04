@@ -7,7 +7,8 @@ class Countdown < Formula
   head "https://github.com/antonmedv/countdown.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "22e38d5cebce386c971f119eef1dff97ee7473be0ec2a64d9844bff460429e4a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d6beb96186c39a6ea5b70c7fb1657b76ad5f2435df1e4a03d41bcf3248e0c67"
   end
 
   depends_on "go" => :build
