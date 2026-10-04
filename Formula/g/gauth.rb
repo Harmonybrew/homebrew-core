@@ -7,13 +7,16 @@ class Gauth < Formula
   head "https://github.com/pcarrier/gauth.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c865fbb3350939927e7d022dfd4b414e21948e31437e60d61e244f0345c796b0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "168b08e6a6469ce796973db7f942405dbe1b65a3faa0a29aeb3b4cd22c89a196"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
