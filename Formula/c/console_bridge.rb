@@ -6,7 +6,8 @@ class ConsoleBridge < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e16ee63e1351631bd76bb2ef0970e6feda4abdc2291a9895c2047b0ba498470b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "201b0b3a5ccea4151cbf1a87b9f487b030fabc474fc6cb72c5dd4dd3844361d0"
   end
 
   depends_on "cmake" => :build
