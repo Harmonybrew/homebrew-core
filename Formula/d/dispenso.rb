@@ -6,17 +6,20 @@ class Dispenso < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a02d7cbbcb7703703e90b1e3a6cf98975a48c119a4ed559578b0651636212c16"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b3519189a608f85021816afe43e752489abfe34f04f8445cff7bcf106089583"
   end
 
   depends_on "cmake" => [:build, :test]
 
   deny_network_access!
 
-  # OpenHarmony's musl-based libc does not provide pthread_setaffinity_np,
-  # which dispenso 1.6.2 started using in the new cpu_set.cpp.
-  patch do
-    file "Patches/dispenso/0001-ohos-cpu-affinity.patch"
+  if OS.ohos?
+    # OpenHarmony's musl-based libc does not provide pthread_setaffinity_np,
+    # which dispenso 1.6.2 started using in the new cpu_set.cpp.
+    patch do
+      file "Patches/dispenso/0001-ohos-cpu-affinity.patch"
+    end
   end
 
   def install
