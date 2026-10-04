@@ -12,13 +12,20 @@ class Goreman < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a65d1bc62d3d27877b50f11505516f5d550470c69d6456cb6d7c7b2fbbde416e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f6defc2dd8c5610e09c2923e40db7bb48f73357942b0cff0da65dad9149081b"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
