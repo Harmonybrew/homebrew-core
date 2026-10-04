@@ -6,6 +6,11 @@ class Abpoa < Formula
   license "MIT"
   head "https://github.com/yangao07/abPOA.git", branch: "main"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "4e3f61cf651b8f084694b4c5cc31b6cb603cc1870fff3fe3ceb011b34849e8c6"
   end
@@ -13,6 +18,8 @@ class Abpoa < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "make"
