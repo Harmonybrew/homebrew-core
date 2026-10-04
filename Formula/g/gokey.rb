@@ -7,7 +7,8 @@ class Gokey < Formula
   head "https://github.com/cloudflare/gokey.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f3e61855cbe4b7471f7577961edc6d57d8f60c4bfc72433dc5ddcc414954a88"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d154c21cc7d43f2056a6af334bf51d238a60f8e3a4bfb57e58d1d807f9b982a"
   end
 
   depends_on "go" => :build
