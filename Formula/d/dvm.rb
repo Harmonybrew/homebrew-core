@@ -1,13 +1,14 @@
 class Dvm < Formula
   desc "Docker Version Manager"
-  homepage "https://github.com/howtowhale/dvm"
+  homepage "https://howtowhale.github.io/dvm/"
   url "https://github.com/howtowhale/dvm/archive/refs/tags/1.0.3.tar.gz"
   sha256 "148c2c48a17435ebcfff17476528522ec39c3f7a5be5866e723c245e0eb21098"
   license "Apache-2.0"
   head "https://github.com/howtowhale/dvm.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "59449e11fac9b7c3313f23e30d6f9081bdd81aea824d77b1d09fa975617715b1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d2e70ce84a4f2085fb894fba24c24f697fcaed6a0fddcd54c8240912c022aac"
   end
 
   depends_on "go" => :build
