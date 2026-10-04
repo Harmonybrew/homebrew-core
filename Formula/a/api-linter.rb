@@ -7,13 +7,20 @@ class ApiLinter < Formula
   head "https://github.com/googleapis/api-linter.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff1e8d57b54a9641d43956ad7a684bfdab8fd3a88311173f086945609587ede9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f76087c727267f419d5c6f7ee47139ce30a376a60263405e9bd51936aedfb1af"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/api-linter"
+    system "go", "build", *std_go_args, "./cmd/api-linter"
   end
 
   test do
