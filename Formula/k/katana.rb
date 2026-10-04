@@ -12,6 +12,12 @@ class Katana < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "0"
 
@@ -23,10 +29,7 @@ class Katana < Formula
               'gologger.Info().Msgf("Run `brew upgrade katana` to update.")'
     end
 
-    ldflags = %W[
-      -s -w
-      -X github.com/projectdiscovery/katana/internal/runner.version=v#{version}
-    ]
+    ldflags = %W[-X github.com/projectdiscovery/katana/internal/runner.version=v#{version}]
     system "go", "build", *std_go_args(ldflags: ldflags), "./cmd/katana"
   end
 
