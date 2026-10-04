@@ -7,14 +7,21 @@ class Clive < Formula
   head "https://github.com/koki-develop/clive.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "286afd81d79ea20afaf558856c90f7c36c0edb9db1bb639a0462eeba6b38154d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "668953a029deda3d59db74dfa5fc4ee8757ed89f51ce7d195b98cd40f620536a"
   end
 
   depends_on "go" => :build
   depends_on "ttyd"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/koki-develop/clive/cmd.version=v#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X github.com/koki-develop/clive/cmd.version=v#{version}")
     generate_completions_from_executable(bin/"clive", shell_parameter_format: :cobra)
   end
 
