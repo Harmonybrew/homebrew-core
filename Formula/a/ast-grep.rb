@@ -1,6 +1,6 @@
 class AstGrep < Formula
   desc "Code searching, linting, rewriting"
-  homepage "https://github.com/ast-grep/ast-grep"
+  homepage "https://ast-grep.github.io/"
   url "https://github.com/ast-grep/ast-grep/archive/refs/tags/0.45.3.tar.gz"
   sha256 "0ad252ce2535493e105bd4b2dd6db2829439732d15599825aecb0b02fc9e606f"
   license "MIT"
@@ -12,6 +12,12 @@ class AstGrep < Formula
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/cli")
