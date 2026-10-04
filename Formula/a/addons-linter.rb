@@ -6,10 +6,13 @@ class AddonsLinter < Formula
   license "MPL-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "56356e2231a2222c615d0b99f12036abb472a4131150c9d4380c18510063242c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6bc9e879e79fca0eb82280722e0d1af39323b019b81a6f80525abb3e226b68df"
   end
 
   depends_on "node"
+
+  deny_network_access! [:postinstall, :test]
 
   def install
     system "npm", "install", *std_npm_args
