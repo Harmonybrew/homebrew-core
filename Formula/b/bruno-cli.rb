@@ -6,7 +6,8 @@ class BrunoCli < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6efb19dbda53535db350550e2cf5ebb0d732949a54bbcb9ad829576c2193341a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7c8180b1a71b5ba62c03cfbd5a44b07be3eebfeb5c8c43fce07b8a6280acf59"
   end
 
   depends_on "node"
@@ -18,7 +19,7 @@ class BrunoCli < Formula
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/bru --version")
-    assert_match "You can run only at the root of a collection", shell_output("#{bin}/bru run 2>&1", 4)
+    assert_match version.to_s, pipe_output("#{bin}/bru --version", nil, 0)
+    assert_match "You can run only at the root of a collection", pipe_output("#{bin}/bru run 2>&1", nil, 4)
   end
 end
