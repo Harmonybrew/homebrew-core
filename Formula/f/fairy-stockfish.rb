@@ -16,7 +16,8 @@ class FairyStockfish < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "19b667a2a6fe430934351b3ee2a4bc4fce512b957420065114a448e49d4a7824"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "905bb1f222ed745896c90b63d07eca36904bd6933ef419a3674088b35091f318"
   end
 
   def install
@@ -27,14 +28,10 @@ class FairyStockfish < Formula
         "armv8"
       end
     elsif build.bottle?
-      if OS.mac? && MacOS.version.requires_sse41?
-        "x86-64-sse41-popcnt"
-      else
-        "x86-64-ssse3"
-      end
+      "x86-64-ssse3"
     elsif Hardware::CPU.avx2?
       "x86-64-avx2"
-    elsif Hardware::CPU.sse4_1?
+    elsif Hardware::CPU.sse4?
       "x86-64-sse41-popcnt"
     elsif Hardware::CPU.ssse3?
       "x86-64-ssse3"
