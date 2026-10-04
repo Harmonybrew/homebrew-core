@@ -6,10 +6,13 @@ class Gaffitter < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d63118e4072de01666e1bfadb3de7d010d2db24fa51b29bf402a4f18916f33f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "20f17d9d94b310f09a0bffeee266b4df936338a5efba09f507a8688235054871"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     # Workaround to build with CMake 4
