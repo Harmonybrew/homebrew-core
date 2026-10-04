@@ -7,7 +7,8 @@ class Apktool < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f2022318771dc84d471627680b0c30bd81abe7d0b2699a7ba23b091921358064"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e2cd18b2518da05708807996b6c0914c9663f7b568083e5a93e1cdbb13936d0"
   end
 
   depends_on "openjdk"
