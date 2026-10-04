@@ -7,21 +7,27 @@ class Falcoctl < Formula
   head "https://github.com/falcosecurity/falcoctl.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e112c2d40edef3f52858b20d61c295eb0cddea8c367d40b13fe5aa9c319dde87"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d07e4563214bb5caf6584d2dc4628184a3e4c969f5d16acb485bd76525a3ebbc"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     pkg = "github.com/falcosecurity/falcoctl/cmd/version"
     ldflags = %W[
-      -s -w
       -X #{pkg}.buildDate=#{time.iso8601}
       -X #{pkg}.gitCommit=#{tap.user}
       -X #{pkg}.semVersion=#{version}
     ]
 
-    system "go", "build", *std_go_args(ldflags:), "."
+    system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"falcoctl", shell_parameter_format: :cobra)
   end
