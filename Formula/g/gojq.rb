@@ -8,17 +8,21 @@ class Gojq < Formula
   head "https://github.com/itchyny/gojq.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e5afcf520ca961d65f9886a2bdd03eedf99c8a119148ad10ca75f9a825741c7e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fbd135b4d7ec2620d4d592a43f58f2c9211ee1d01609238ed7c2601901aec6fd"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     revision = Utils.git_short_head
-    ldflags = %W[
-      -s -w
-      -X github.com/itchyny/gojq/cli.revision=#{revision}
-    ]
+    ldflags = %W[-X github.com/itchyny/gojq/cli.revision=#{revision}]
     system "go", "build", *std_go_args(ldflags:), "./cmd/gojq"
     zsh_completion.install "_gojq"
   end
