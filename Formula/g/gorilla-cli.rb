@@ -9,7 +9,8 @@ class GorillaCli < Formula
   revision 5
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a957a7b011f1aa5c325eaf52fac52dcd6ec79dc827f135b703493eed50da518"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "797dcf10e6556a3157b47a1de512c83325f64e3ba7737a7e6573cec3ebef4ef2"
   end
 
   # service is down: https://github.com/gorilla-llm/gorilla-cli/issues/64
@@ -86,6 +87,8 @@ class GorillaCli < Formula
   end
 
   test do
+    ENV["GIT_CONFIG_GLOBAL"] = "#{testpath}/.gitconfig"
+
     system "git", "config", "--global", "user.email", "BrewTestBot@example.com"
     (testpath/".gorilla-cli-userid").write "BrewTestBot"
     # FIXME: Upstream's API https://cli.gorilla-llm.com has expired SSL cert.
