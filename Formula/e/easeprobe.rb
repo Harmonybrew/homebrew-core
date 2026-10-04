@@ -12,9 +12,14 @@ class Easeprobe < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/megaease/easeprobe/pkg/version.RELEASE=#{version}
       -X github.com/megaease/easeprobe/pkg/version.COMMIT=#{tap.user}
       -X github.com/megaease/easeprobe/pkg/version.REPO=megaease/easeprobe
