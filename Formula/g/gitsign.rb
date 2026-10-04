@@ -7,16 +7,14 @@ class Gitsign < Formula
   head "https://github.com/sigstore/gitsign.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c52888705826dd24b62c6541493551d24ecb37f4f92da1293bd955733b4b5fca"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab8fa052a91adef8d5f21735660d4e37790523af4e285a6fd0888b567e35bf36"
   end
 
   depends_on "go" => :build
 
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/sigstore/gitsign/pkg/version.gitVersion=#{version}
-    ]
+    ldflags = %W[-X github.com/sigstore/gitsign/pkg/version.gitVersion=#{version}]
     system "go", "build", *std_go_args(ldflags:)
     system "go", "build", *std_go_args(ldflags:, output: bin/"gitsign-credential-cache"),
       "./cmd/gitsign-credential-cache"
