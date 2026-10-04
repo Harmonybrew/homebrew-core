@@ -7,7 +7,8 @@ class Bunster < Formula
   head "https://github.com/yassinebenaid/bunster.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f545f14067e1f3842b8609386eb3bd47e0c86ec37c4f64cc48c9f3da1d83787c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e515882880e7c16f10c66471dcc98c433120c1d94b60b11153530472923dd331"
   end
 
   depends_on "go"
