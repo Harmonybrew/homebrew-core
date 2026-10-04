@@ -26,7 +26,8 @@ class Getdns < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c136e3e2a6fa4946401f286ddf9e83d1dfbafea679df8da782f1cab9952b80ae"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c92c5563af81e911a0643667aa17f14355a7ff46ef03f8a7fd98e63e0809d862"
   end
 
   depends_on "cmake" => :build
