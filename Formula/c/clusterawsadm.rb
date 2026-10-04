@@ -13,7 +13,8 @@ class Clusterawsadm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "11bde427720b2719946b8fead0ec6190f0af351b3ce87f2d16de409d2292a8ed"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b85c94337f682a0e8e751187f9278bdb6c697e4c3e92fdf20f431ee676ec0e30"
   end
 
   depends_on "go" => :build
