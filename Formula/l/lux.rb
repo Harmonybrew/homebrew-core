@@ -12,11 +12,14 @@ class Lux < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/iawia002/lux/app.version=#{version}
-    ]
+    ldflags = %W[-X github.com/iawia002/lux/app.version=#{version}]
     system "go", "build", *std_go_args(ldflags:)
   end
 
