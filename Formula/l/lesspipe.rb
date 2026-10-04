@@ -1,6 +1,6 @@
 class Lesspipe < Formula
   desc "Input filter for the pager less"
-  homepage "https://www-zeuthen.desy.de/~friebel/unix/lesspipe.html"
+  homepage "https://lesspipe.org"
   url "https://github.com/wofr06/lesspipe/archive/refs/tags/v2.28.tar.gz"
   sha256 "b4f65d054afdc5964bada9a91d0c65f0b9896024fdfbade4089e92e674d91142"
   license all_of: [
