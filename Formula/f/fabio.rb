@@ -7,7 +7,8 @@ class Fabio < Formula
   head "https://github.com/fabiolb/fabio.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f3e82ffabf5385b83b2f4a4213a900650e32b3d95984219829f1d21d9630489"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "54d502bd4dda2055d5c289258e1ae76df84a6ec7a241427a11c0bd2af9109806"
   end
 
   depends_on "go" => :build
