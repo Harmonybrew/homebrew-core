@@ -13,16 +13,12 @@ class Fail2ban < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a35baac03b86e2e4d05e99e623989cc448ad74bf604feff84ca3af73c3eb10f8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb06507904c012ad7851120a628d4b6f403da1db4c18d42b0938a999323eeceb"
   end
 
   depends_on "sphinx-doc" => :build
   depends_on "python@3.14"
-
-  def python3
-    deps.map(&:to_formula)
-        .find { |f| f.name.start_with?("python@") }
-  end
 
   def install
     Pathname.glob("config/paths-*.conf").reject do |pn|
@@ -54,9 +50,9 @@ class Fail2ban < Formula
       s.gsub! "platform_system in ('linux',", "platform_system in ('linux', 'darwin',"
     end
 
-    system python3.opt_libexec/"bin/python", "-m", "pip", "install", *std_pip_args(build_isolation: true), "."
+    system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."
     # Fix symlink broken by python upgrades
-    ln_sf python3.opt_libexec/"bin/python", bin/"fail2ban-python"
+    ln_sf python3, bin/"fail2ban-python"
     etc.install (prefix/"etc").children
 
     # Install docs
