@@ -10,6 +10,8 @@ class Abduco < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "ded4c2b2dd875b9f5258ed2455ec626dcf8329676fe9c40cf5f2a13e4604ce58"
   end
 
+  deny_network_access!
+
   def install
     ENV.append_to_cflags "-D_DARWIN_C_SOURCE"
     system "make", "PREFIX=#{prefix}", "install"
