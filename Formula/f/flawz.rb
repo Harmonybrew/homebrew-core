@@ -7,7 +7,8 @@ class Flawz < Formula
   head "https://github.com/orhun/flawz.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "36f4c067e6f656d44ce0bae5f237e74d549a095ad0bed81fb43e93f3f76021ee"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d09ce45da76ac5bb3fb6902169c0ff75207fa7a0eeb01a395afa22a03b0653a"
   end
 
   depends_on "pkgconf" => :build
@@ -16,7 +17,15 @@ class Flawz < Formula
   uses_from_macos "sqlite"
 
   on_linux do
-    depends_on "openssl@3"
+    # HarmonyOS: keep the OpenSSL dependency the OHOS build has always declared;
+    # upstream dropped it, but the OHOS dependency set must not change.
+    depends_on "openssl@3" if OS.ohos?
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
@@ -41,10 +50,12 @@ class Flawz < Formula
     assert_match version.to_s, shell_output("#{bin}/flawz --version")
 
     require "pty"
-    PTY.spawn(bin/"flawz", "--url", "https://nvd.nist.gov/feeds/json/cve/1.1") do |r, _w, _pid|
-      assert_match "Syncing CVE Data", r.read
-    rescue Errno::EIO
-      # GNU/Linux raises EIO when read is done on closed pty
-    end
+    output_log = testpath/"output.log"
+    pid = PTY.spawn(bin/"flawz", [:out, :err] => output_log.to_s).last
+    sleep 2
+    assert_match "Syncing CVE Data", output_log.read
+  ensure
+    Process.kill "TERM", pid
+    Process.wait pid
   end
 end
