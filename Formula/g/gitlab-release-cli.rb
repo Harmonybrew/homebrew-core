@@ -7,7 +7,8 @@ class GitlabReleaseCli < Formula
   head "https://gitlab.com/gitlab-org/release-cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac7c4b2411eeebece173efb041d901ff8bcacc1f13c899790bb4c987273fb435"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "54ab1500957410ca52701f7af55073f081e7c1439a49e884e6c3d61229a1dd8a"
   end
 
   deprecate! date: "2026-07-17", because: :deprecated_upstream, replacement_formula: "glab"
