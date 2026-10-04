@@ -19,10 +19,13 @@ class Glooctl < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "c671f2d1fd9499cd13427bbbe0962859244657059b1b679ff225f13e890797e3"
   end
 
+  deprecate! date: "2026-12-31", because: :deprecated_upstream
+  disable! date: "2027-12-31", because: :deprecated_upstream
+
   depends_on "go" => :build
 
   def install
-    ldflags = "-s -w -X github.com/solo-io/gloo/pkg/version.Version=#{version}"
+    ldflags = "--X github.com/solo-io/gloo/pkg/version.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./projects/gloo/cli/cmd"
 
     generate_completions_from_executable(bin/"glooctl", "completion", shells: [:bash, :zsh])
