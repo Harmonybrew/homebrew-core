@@ -7,13 +7,20 @@ class Frizbee < Formula
   head "https://github.com/stacklok/frizbee.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0911854722a13868d49a560a1939fcd3f2185186c2607d856231c9e7fea55745"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ee92bffbce7f16969063c5509af8c7a3bfbad5fd297409231f99aaf748a8678"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/stacklok/frizbee/internal/cli.CLIVersion=#{version}"
+    ldflags = "-X github.com/stacklok/frizbee/internal/cli.CLIVersion=#{version}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"frizbee", shell_parameter_format: :cobra)
