@@ -7,7 +7,8 @@ class Goclone < Formula
   head "https://github.com/goclone-dev/goclone.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5108c9409a6546bd678b92e5af457ea95d1673f76f3cd3c31966e17ed499b890"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f24795d056858a36ccdaad0dbb80f915983ed49547d58ba4003d5ba67282136"
   end
 
   depends_on "go" => :build
