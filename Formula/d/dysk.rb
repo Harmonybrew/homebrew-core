@@ -7,10 +7,17 @@ class Dysk < Formula
   head "https://github.com/Canop/dysk.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5fe3f44c33113707d3540682fcdf0787acb47985953ae4aae907812289986102"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8533967dd597a29eed4fb86dbe255bf8f520d542af30303526391428c09404d1"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
