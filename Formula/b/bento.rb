@@ -6,13 +6,20 @@ class Bento < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a31af371d6fd9ba16511d829292abaef50ab4f41bf19ea3d626eee4adf1baca"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "22d83ba76ede57c7881abbf90a3598ec7d562fdee667efeeb63c83f7b98519c9"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w  -X github.com/warpstreamlabs/bento/internal/cli.Version=#{version} -X main.Version=#{version}"
+    ldflags = "-X github.com/warpstreamlabs/bento/internal/cli.Version=#{version} -X main.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/bento"
   end
 
@@ -31,7 +38,6 @@ class Bento < Formula
         stdout: {}
     YAML
 
-    output = shell_output("echo foobar | bento -c #{testpath}/config.yaml")
-    assert_match "FOOBAR", output
+    assert_match "FOOBAR", pipe_output("#{bin}/bento -c #{testpath}/config.yaml", "foobar", 0)
   end
 end
