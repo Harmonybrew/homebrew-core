@@ -8,7 +8,8 @@ class Derby < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3891bbec23135dbf86c523ec12172a6c402774042795ca9bec5cb3db2bdb605"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "040346329a6a135bab0c05e665c13b1a05d40719a651178671b1e021f2e93c14"
   end
 
   # Project is retired and will have no further releases
@@ -25,7 +26,6 @@ class Derby < Formula
                        KEYS docs javadoc demo]
     bin.install Dir["bin/*"]
     bin.env_script_all_files libexec/"bin", env
-    (var/"derby").mkpath
   end
 
   service do
