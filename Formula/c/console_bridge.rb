@@ -6,7 +6,8 @@ class ConsoleBridge < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e16ee63e1351631bd76bb2ef0970e6feda4abdc2291a9895c2047b0ba498470b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "201b0b3a5ccea4151cbf1a87b9f487b030fabc474fc6cb72c5dd4dd3844361d0"
   end
 
   depends_on "cmake" => :build
@@ -16,7 +17,11 @@ class ConsoleBridge < Formula
   patch do
     url "https://github.com/ros/console_bridge/commit/81ec67f6daf3cd19ef506e00f02efb1645597b9c.patch?full_index=1"
     sha256 "b2746b536b72e391c1a37363a1d8e2203d50229057bf0767f3ceae8e57784a16"
+    type :backport
+    resolves "https://github.com/ros/console_bridge/issues/100"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
