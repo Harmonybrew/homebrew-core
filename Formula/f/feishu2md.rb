@@ -15,7 +15,8 @@ class Feishu2md < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fab06b76ed5a05fa93012f4ed168e54b26ac795cf117d122e44256826b286e3c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cec1b889bb59d12cd584c3dabbd206dac70126fda28919c0225d4780eded9f79"
   end
 
   depends_on "go" => :build
