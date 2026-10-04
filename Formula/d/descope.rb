@@ -7,14 +7,20 @@ class Descope < Formula
   head "https://github.com/descope/descopecli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "01bf81f820d0fd04a81241e9bbbb554a637c2a7427f1ff5da651752abe49c2cd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7938002b2c53b39d24405375eb9ab9dfb79dd82571c3d3d4a267649b5ab98a71"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version}"
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
     generate_completions_from_executable(bin/"descope", shell_parameter_format: :cobra)
   end
 
