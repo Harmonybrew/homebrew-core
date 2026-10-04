@@ -8,14 +8,20 @@ class GolangciLint < Formula
   head "https://github.com/golangci/golangci-lint.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5317f370b40b2eb38b074b52c943fb401901a4fa6beb881f9759b06f5a0544d2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4de9aeaa1c33d4971ad55b55a183ecd23a5fca4f324f84643175c45ece7e8fdd"
   end
 
   depends_on "go"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X main.version=#{version}
       -X main.commit=#{Utils.git_short_head(length: 7)}
       -X main.date=#{time.iso8601}
