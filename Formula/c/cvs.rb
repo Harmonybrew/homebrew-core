@@ -17,7 +17,8 @@ class Cvs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9013ea7a317bd12c6f412aedb827ff27c9fbcdc86cd42b23fcc49f9803926a9c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b5278a71b4f3f098ec5a9cdf7677c4283916f2b6931257e953dc304fc7103ac9"
   end
 
   depends_on "autoconf" => :build
