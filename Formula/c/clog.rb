@@ -18,13 +18,20 @@ class Clog < Formula
 
   depends_on "cmake" => :build
 
-  patch do
-    file "Patches/clog/0001-add-getenv-home-fallback.patch"
+  if OS.ohos?
+    # When getpwuid returns NULL (user not in /etc/passwd on HarmonyOS),
+    # fall back to getenv("HOME") to determine the home directory.
+    patch do
+      file "Patches/clog/0001-add-getenv-home-fallback.patch"
+    end
   end
 
   def install
     # Workaround for CMake 4 compatibility
-    args = %w[-DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON]
+    args = %w[-DCMAKE_POLICY_VERSION_MINIMUM=3.5]
+    # Work around CMake relink failure on HarmonyOS (Homebrew shim adds RPATH,
+    # CMake tries to relink during install, OHOS lld doesn't produce relink output)
+    args << "-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON" if OS.ohos?
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
