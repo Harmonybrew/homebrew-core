@@ -14,11 +14,14 @@ class Helmsman < Formula
   depends_on "helm"
   depends_on "kubernetes-cli"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/mkubaczyk/helmsman/internal/app.appVersion=#{version}
-    ]
+    ldflags = %W[-X github.com/mkubaczyk/helmsman/internal/app.appVersion=#{version}]
     system "go", "build", *std_go_args(ldflags:), "./cmd/helmsman"
     pkgshare.install "examples/example.yaml", "examples/job.yaml"
   end
