@@ -12,7 +12,8 @@ class Dwm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "92367e534b83b6e3c711d987357f656754787c2200c9c55273289cfdcedf2eda"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f8acce32c24583a9634a85ff7c91432d664f3ac586048eefa375a50c8056981"
   end
 
   depends_on "dmenu"
