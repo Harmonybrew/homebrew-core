@@ -6,7 +6,8 @@ class Cmuclmtk < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d370245ac29e65dc90e51a0ca9691078f8dd24b82c27a3a34ea3e1fc01c747c2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "98116e78b323aa44171c891dc8351c932f7c24c5965e4fd04856f0c92c7966c9"
   end
 
   deprecate! date: "2026-07-18", because: :unmaintained
