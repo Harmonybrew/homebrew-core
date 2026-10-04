@@ -7,13 +7,16 @@ class Goawk < Formula
   head "https://github.com/benhoyt/goawk.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d11f45c691945fa76ab74c6a9e87c591df96ec636d626763ffcdf8ad9ba93c3e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f25dc69919ed32b2b72067f2fb4ec96095f7eb74733cdf5953f667a413a361ff"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
