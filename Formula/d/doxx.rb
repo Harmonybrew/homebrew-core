@@ -1,13 +1,14 @@
 class Doxx < Formula
   desc "Terminal document viewer for .docx files"
-  homepage "https://github.com/bgreenwell/doxx"
+  homepage "https://bgreenwell.github.io/doxx/"
   url "https://github.com/bgreenwell/doxx/archive/refs/tags/v0.1.4.tar.gz"
   sha256 "72af676ca30b27adc7a13b17a48aac88589c940accba28453f3d94a861bed961"
   license "MIT"
   head "https://github.com/bgreenwell/doxx.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "555f47cb54596cf8513fc27820a8d10e3a91f70f19e4d7c1868578d1406b4a30"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "58b4df458117d83eb700df21608b073bc583604885bda316fc13ffcf6988cdbd"
   end
 
   depends_on "rust" => :build
