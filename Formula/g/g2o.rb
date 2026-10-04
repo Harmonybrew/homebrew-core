@@ -13,7 +13,8 @@ class G2o < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c947c798d31eff8b1bb139d14ce91be5f8af95ed3e5605f9ddbacce080a2518"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6a7805aff6d90e684b967d2b0d72344ab082f6c23c072ca92cf8b8ce4484d1b"
   end
 
   depends_on "cmake" => :build
@@ -23,11 +24,17 @@ class G2o < Formula
   patch do
     url "https://github.com/RainerKuemmerle/g2o/commit/5ad2b3d8b550bad67242d90115f28c5b725da2a1.patch?full_index=1"
     sha256 "f2c0139a045b0ef7380d56d368d1ee0cbd11feeff2dede9858d6a8532a7103bb"
+    type :backport
+    resolves "https://github.com/RainerKuemmerle/g2o/pull/903"
   end
   patch do
     url "https://github.com/RainerKuemmerle/g2o/commit/ef80e643adeb700536dd282dd4316c90cfc05fe8.patch?full_index=1"
     sha256 "ac9abf38a4425fd95ceb4a295160bec5a2f2bbd2bb2f8695951ba9e0c101edc4"
+    type :backport
+    resolves "https://github.com/RainerKuemmerle/g2o/pull/922"
   end
+
+  allow_network_access! :test
 
   def install
     cmake_args = std_cmake_args + %w[-DG2O_BUILD_EXAMPLES=OFF]
@@ -66,7 +73,7 @@ class G2o < Formula
     libs = %w[-lg2o_core -lg2o_solver_eigen -lg2o_stuff -lg2o_types_slam2d -lg2o_types_slam3d]
     cd "src" do
       system ENV.cxx, "simple_optimize.cpp",
-             "-I#{opt_include}", "-I#{Formula["eigen"].opt_include}/eigen3",
+             "-I#{opt_include}", "-I#{formula_opt_include("eigen")}/eigen3",
              "-L#{opt_lib}", *libs, "-std=c++17", "-o", testpath/"simple_optimize"
     end
 
