@@ -9,8 +9,12 @@ class CfnFlip < Formula
   revision 3
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b1e86f49a263f0d3217d5cc6f4f4da33baf1d71145cc2ac8b3cc39a7d44cedc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dac745ce000ae229f0edbdfa9e329e9e44c10e30ff9ac6c63f362e23c726b784"
   end
+
+  deprecate! date: "2026-07-17", because: :deprecated_upstream, replacement_formula: "rain"
+  disable! date: "2027-01-17", because: :deprecated_upstream, replacement_formula: "rain"
 
   depends_on "libyaml"
   depends_on "python@3.14"
