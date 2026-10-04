@@ -7,13 +7,20 @@ class Goread < Formula
   head "https://github.com/TypicalAM/goread.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f82c4024912e17724445ad8bfadd9e7d8a286e8ee7af38e81e45ba232e9a737"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1db1ef882d9befaece67aff9d3a6d7795e5e479c90d60865ee347d7565481cf7"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
     generate_completions_from_executable(bin/"goread", shell_parameter_format: :cobra)
   end
 
