@@ -12,7 +12,8 @@ class Binwalk < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85adb75777da77db6d90a305c3c0c37608529051d854b1f2d4e0fe430f9ce31f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1bb6769c7f8ac452f981337059dc458c5d9e5b9719a1b2e8babb39a865cf899f"
   end
 
   depends_on "pkgconf" => :build
