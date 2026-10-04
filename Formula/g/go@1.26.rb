@@ -22,13 +22,15 @@ class GoAT126 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "553e956f88c9976a6c108f45cac05057e685909fc845486a1e3909ea5a3581bc"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3af5bb052cafcd8ad110c09f30a9d93c033139112b219d509842319ef45e5d8d"
   end
 
   keg_only :versioned_formula
 
   depends_on "go" => :build
+
+  deny_network_access!
 
   # ═══════════════════════════════════════════════════════════════════
   # OpenHarmony patches
@@ -47,24 +49,27 @@ class GoAT126 < Formula
   #         treats selfsign.go as a library (import + call)
   # ═══════════════════════════════════════════════════════════════════
 
-  patch do
-    file "Patches/go@1.26/0001-gocache-default.patch"
-  end
+  # These patches are HarmonyOS-specific; they must not be applied on other platforms.
+  if OS.ohos?
+    patch do
+      file "Patches/go@1.26/0001-gocache-default.patch"
+    end
 
-  patch do
-    file "Patches/go@1.26/0002-gotmpdir-default.patch"
-  end
+    patch do
+      file "Patches/go@1.26/0002-gotmpdir-default.patch"
+    end
 
-  patch do
-    file "Patches/go@1.26/0003-vendor-selfsign-go.patch"
-  end
+    patch do
+      file "Patches/go@1.26/0003-vendor-selfsign-go.patch"
+    end
 
-  patch do
-    file "Patches/go@1.26/0004-export-selfsign-lib.patch"
-  end
+    patch do
+      file "Patches/go@1.26/0004-export-selfsign-lib.patch"
+    end
 
-  patch do
-    file "Patches/go@1.26/0005-auto-sign-elf.patch"
+    patch do
+      file "Patches/go@1.26/0005-auto-sign-elf.patch"
+    end
   end
 
   def install
