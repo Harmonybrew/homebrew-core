@@ -25,8 +25,12 @@ class Tmux < Formula
     depends_on "libtool" => :build
   end
 
-  patch do
-    file "Patches/tmux/0001-use-ohos-tempdir.patch"
+  # HarmonyOS: /tmp is read-only, so point tmux's default _PATH_TMP at the
+  # app cache dir (/data/storage/el2/base/cache) used by the other OHOS patches.
+  if OS.ohos?
+    patch do
+      file "Patches/tmux/0001-use-ohos-tempdir.patch"
+    end
   end
 
   depends_on "pkgconf" => :build
@@ -35,6 +39,15 @@ class Tmux < Formula
   depends_on "utf8proc"
 
   uses_from_macos "bison" => :build # for yacc
+
+  on_macos do
+    # https://github.com/tmux/tmux/blob/62044f02dff22d304da78ac81b69afcf84872ac7/CHANGES#L169-L170
+    # https://github.com/tmux/tmux/issues/5385
+    depends_on "jemalloc"
+  end
+
+  # runs a server as a test
+  allow_network_access! :test
 
   def install
     system "sh", "autogen.sh" if build.head?
