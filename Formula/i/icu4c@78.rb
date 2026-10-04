@@ -3,7 +3,7 @@ class Icu4cAT78 < Formula
   homepage "https://icu.unicode.org/home"
   url "https://github.com/unicode-org/icu/releases/download/release-78.3/icu4c-78.3-sources.tgz"
   sha256 "3a2e7a47604ba702f345878308e6fefeca612ee895cf4a5f222e7955fabfe0c0"
-  license "ICU"
+  license "Unicode-3.0"
   revision 2
   compatibility_version 1
 
@@ -23,6 +23,8 @@ class Icu4cAT78 < Formula
   end
 
   keg_only :shadowed_by_macos, "macOS provides libicucore.dylib (but nothing else)"
+
+  deny_network_access!
 
   def install
     odie "Major version bumps need a new formula!" if version.major.to_s != name[/@(\d+)$/, 1]
@@ -48,7 +50,7 @@ class Icu4cAT78 < Formula
     # the objects from libicudata.a into a proper shared library so
     # that the system recognises it and the pipeline signing step
     # can process it successfully.
-    if (lib/"libicudata.a").exist?
+    if OS.ohos? && (lib/"libicudata.a").exist?
       ohai "Re-linking libicudata.so as a real shared library"
       ver = version.major
       so_name = "libicudata.so.#{ver}"
