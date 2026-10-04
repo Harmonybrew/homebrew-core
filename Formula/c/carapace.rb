@@ -12,12 +12,15 @@ class Carapace < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     system "go", "generate", "./..."
-    ldflags = %W[
-      -s -w
-      -X main.version=#{version}
-    ]
+    ldflags = %W[-X main.version=#{version}]
     system "go", "build", *std_go_args(ldflags:, tags: "release"), "./cmd/carapace"
 
     generate_completions_from_executable(bin/"carapace", "carapace")
