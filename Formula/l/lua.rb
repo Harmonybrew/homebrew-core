@@ -23,6 +23,8 @@ class Lua < Formula
     sha256 "7774de7be06126805f189d321bcee595a676858c52d26f6777c79f5c1d789975"
   end
 
+  deny_network_access!
+
   def install
     # Fix: /usr/bin/ld: lapi.o: relocation R_X86_64_32 against `luaO_nilobject_' can not be used
     # when making a shared object; recompile with -fPIC
@@ -52,7 +54,7 @@ class Lua < Formula
     # We ship our own pkg-config file as Lua no longer provide them upstream.
     libs = %w[-llua -lm]
     libs << "-ldl" if OS.linux?
-    (lib/"pkgconfig/lua.pc").write <<~EOS
+    (lib/"pkgconfig/lua.pc").write <<~PC
       V=#{version.major_minor}
       R=#{version}
 
@@ -73,7 +75,7 @@ class Lua < Formula
       Requires:
       Libs: -L${libdir} #{libs.join(" ")}
       Cflags: -I${includedir}
-    EOS
+    PC
 
     # Fix some software potentially hunting for different pc names.
     bin.install_symlink "lua" => "lua#{version.major_minor}"
