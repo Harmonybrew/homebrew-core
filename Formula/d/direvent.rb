@@ -7,7 +7,8 @@ class Direvent < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7985c766170d1ebef13086f1c12a9ed7152cc9cd1c0860f2b913e48c96017135"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e27cb076ba37339cb51d256dc0f71078f32882ad37b462a8d75b782c03682f84"
   end
 
   # Fix macOS build: clock_nanosleep/TIMER_ABSTIME are unavailable.
