@@ -7,7 +7,8 @@ class DroneCli < Formula
   head "https://github.com/harness/drone-cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "35e218fc1b0fd287edbf30c8d0fe077090faea703b102a6052d1eb185aedeb0c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "51e160a4aa2c586894bef382c2e080625e728c307571f3ef953e999d7cd61b47"
   end
 
   depends_on "go" => :build
