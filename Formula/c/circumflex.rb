@@ -7,7 +7,8 @@ class Circumflex < Formula
   head "https://github.com/bensadeh/circumflex.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c5172fcf6aedec52524d879c68f6d19ae15c2fde0734f5d0293f668301368bd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1aac21619b3190a6bb16106ade4155ad9a4c00409e0d41160635d243eecf6350"
   end
 
   depends_on "go" => :build
