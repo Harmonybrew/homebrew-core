@@ -7,7 +7,8 @@ class Bkt < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3d2d3bb17948c88f83ebd8b016ba35d0a25faedf21aed5f1a51a73e3f1b48b4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eaa3050034363ec80cdd96efc9e12f2b9fc4a1a6f688e3526927535ef6208d12"
   end
 
   depends_on "rust" => :build
