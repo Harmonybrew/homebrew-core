@@ -7,7 +7,8 @@ class Aliyunpan < Formula
   head "https://github.com/tickstep/aliyunpan.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bdc3bec5f4b3b5df8416e60c84eea2e69dc25eb15ece6130fce4a6ba360fccdf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "06be770106e01b7a9d47dceba9643377497e4384a2d3a6e5590be3bd05517f69"
   end
 
   depends_on "go" => :build
