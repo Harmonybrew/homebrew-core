@@ -6,7 +6,8 @@ class ClaudeCodeRouter < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d7acefb0ada43f407d9f44b5d897fac9e02111dbdef441935de792b325c39da0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b262fe8b69568ae6864cf394a5a0fe30c29d87405885d5cf8a2e0e53bc9fad3"
   end
 
   depends_on "node"
