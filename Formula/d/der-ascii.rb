@@ -7,7 +7,8 @@ class DerAscii < Formula
   head "https://github.com/google/der-ascii.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "053a43d65f2fdc2be3f029b24a504f5ff9829c64c6e94172063d73ab73e48eb6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce82dd1c1b8343ba3c5f38a3129ce729f950bfd3e78b1bf10ac21e0a3326189e"
   end
 
   depends_on "go" => :build
