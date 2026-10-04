@@ -8,7 +8,8 @@ class AvroC < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "910e281163af977cd0caced2454f67de8c631f496505be65980b155bd4007860"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4313e7b623f5b2a9a176ffa308f0487ef10bd5f17c7c97f2cc9506e63a6f9524"
   end
 
   depends_on "cmake" => :build
