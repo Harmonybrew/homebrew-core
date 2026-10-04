@@ -6,10 +6,13 @@ class Aicommit2 < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac2ea472e12590115cc50f6d78980ba73764c9e9f8a894ea17951d845e74811f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "af504e1b35f7eaaed8be1c8b0591e8a39bd22aee9a153d445639b7787c379ee9"
   end
 
   depends_on "node"
+
+  deny_network_access! [:postinstall, :test]
 
   def install
     # Optional dependencies include `@github/copilot-sdk`
