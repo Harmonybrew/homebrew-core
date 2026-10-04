@@ -1,18 +1,18 @@
 class Detekt < Formula
   desc "Static code analysis for Kotlin"
-  homepage "https://github.com/detekt/detekt"
+  homepage "https://detekt.dev"
   url "https://github.com/detekt/detekt/releases/download/v1.23.8/detekt-cli-1.23.8-all.jar"
   sha256 "2ce2ff952e150baf28a29cda70a363b0340b3e81a55f43e51ec5edffc3d066c1"
   license "Apache-2.0"
 
   livecheck do
-    url :homepage
+    url :stable
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "40e977d0bce57f12593a03675c9efd9bcede77ae04998b152043e5edf1361f25"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e5b501a8d119cfde80bebebe6f8eb08be83d32c00cbe37ce9e58c1e9619d200a"
   end
 
   depends_on "openjdk@21"
