@@ -12,8 +12,14 @@ class ConsulBackinator < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.appVersion=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.appVersion=#{version}")
   end
 
   test do
