@@ -17,14 +17,15 @@ class Aspectj < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "77858e2f0758a6b300a0241dea2f59d9dec483b817fa2e6579e18aabfb6ee69a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbee515283ffb1c886bac0198968485f3db84263c1fa23bbe29e5f3cdd753fca"
   end
 
   depends_on "openjdk"
 
   def install
     mkdir_p "#{libexec}/#{name}"
-    system "#{Formula["openjdk"].bin}/java", "-jar", "#{name}-#{version}.jar", "-to", "#{libexec}/#{name}"
+    system formula_opt_bin("openjdk")/"java", "-jar", "#{name}-#{version}.jar", "-to", "#{libexec}/#{name}"
     bin.install Dir["#{libexec}/#{name}/bin/*"]
     bin.env_script_all_files libexec/"#{name}/bin", Language::Java.overridable_java_home_env
     chmod 0555, Dir["#{libexec}/#{name}/bin/*"] # avoid 0777
