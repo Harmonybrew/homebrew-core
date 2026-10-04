@@ -166,6 +166,12 @@ class Animdl < Formula
 
   test do
     assert_match "animdl, version #{version}", shell_output("#{bin}/animdl --version")
+
+    # `animdl schedule` fetches the airing schedule over the network, but the
+    # OHOS test environment has no network access, so only run it elsewhere.
+    unless OS.ohos?
+      assert_match "Aired @", shell_output("#{bin}/animdl schedule")
+    end
   end
 end
 
