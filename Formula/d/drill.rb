@@ -7,7 +7,8 @@ class Drill < Formula
   head "https://github.com/fcsonline/drill.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "77eb16016220444cd818e12e39ea19992b8772268eb0bd3460ba258059c74117"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1275259a660aa2fe290a509ba6ebc128bea10c72762973d2f201114f82dec2b"
   end
 
   # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
