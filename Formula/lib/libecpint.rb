@@ -16,6 +16,8 @@ class Libecpint < Formula
 
   uses_from_macos "python" => :build
 
+  deny_network_access!
+
   def install
     # Fix the error: found '_dawson' in libcerf.3.0.dylib, declaration possibly missing 'extern "C"'
     # Issue ref: https://github.com/robashaw/libecpint/issues/65
