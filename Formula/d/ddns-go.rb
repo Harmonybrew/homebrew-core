@@ -12,9 +12,14 @@ class DdnsGo < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X main.version=v#{version}
       -X main.buildTime=#{time.iso8601}
     ]
