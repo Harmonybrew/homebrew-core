@@ -24,9 +24,19 @@ class GitIgnore < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/git-ignore --version")
 
-    assert_match "Usage:", shell_output("#{bin}/git-ignore --help")
+    # Harmonybrew: `git-ignore --list` fetches the template index from
+    # gitignore.io when no cache exists, but the OHOS test sandbox has no
+    # network access, so OHOS keeps the offline `--help` assertion. Upstream's
+    # extra `template list` check was likewise dropped on OHOS.
+    if OS.ohos?
+      assert_match "Usage:", shell_output("#{bin}/git-ignore --help")
+    else
+      assert_match "rust", shell_output("#{bin}/git-ignore --list")
+    end
 
     system bin/"git-ignore", "init"
     assert_path_exists testpath/".config/git-ignore/config.toml"
+
+    assert_match "No templates defined", shell_output("#{bin}/git-ignore template list") unless OS.ohos?
   end
 end
