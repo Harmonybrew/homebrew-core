@@ -7,13 +7,20 @@ class Cli53 < Formula
   head "https://github.com/barnybug/cli53.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8223b8a876fbb0391d4d213aeea52ff94983169019b2e4018e89de08baf37d61"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "924c519acbd2e8fd550ac14a2e837e75cea7b0efcbb374392b0469e7783a320e"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/cli53"
+    system "go", "build", *std_go_args, "./cmd/cli53"
   end
 
   test do
