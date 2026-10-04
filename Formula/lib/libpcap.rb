@@ -22,7 +22,8 @@ class Libpcap < Formula
   uses_from_macos "flex" => :build
 
   # flex bottle links to libintl but doesn't declare gettext dependency
-  depends_on "gettext" => :build
+  # OHOS' musl libc provides no libintl, so make gettext explicit here.
+  depends_on "gettext" => :build if OS.ohos?
 
   def install
     # Exclude unrecognized options
