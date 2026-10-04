@@ -7,13 +7,20 @@ class Fjira < Formula
   head "https://github.com/mk-5/fjira.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "831dc7cf8d24f1d7352080ebcfae8f6ff828845259be9e25f75eae6feccac079"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c06f034b44b9811145e0d824517f48891020738cc43edec803bba628703451fa"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}"), "./cmd/fjira-cli"
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/fjira-cli"
 
     generate_completions_from_executable(bin/"fjira", shell_parameter_format: :cobra)
   end
