@@ -6,16 +6,21 @@ class Gitmux < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "06910cd93b9607855a9fd0c33f94ad732fe60ffce55842d424d7f840ccd1c548"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "53c4c80c3e30f51655cc2c757aee4e8a32b1af4849131e022851a9330d11e518"
   end
 
   depends_on "go" => :build
   depends_on "tmux"
 
-  def install
-    ldflags = "-s -w -X main.version=#{version}"
+  deny_network_access!
 
-    system "go", "build", *std_go_args(ldflags:)
+  def fetch
+    system "go", "mod", "download"
+  end
+
+  def install
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
   end
 
   test do
