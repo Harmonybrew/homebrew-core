@@ -9,7 +9,8 @@ class Cpanminus < Formula
   head "https://github.com/miyagawa/cpanminus.git", branch: "devel"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5bf353da3c9cec6c1cb57faef675df21e212706e59c082f85f7f2d42eac5aef0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b8dffdb672a5bb914186c4170235b5a9e37ef5d432ec611c175f19e3fac2f7d6"
   end
 
   depends_on "perl" => :build
