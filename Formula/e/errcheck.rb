@@ -6,7 +6,8 @@ class Errcheck < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d8a695b1b9471441dbe0b341dc6f1e3304eef0a81d3fae52408b0942eeb68a0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d24abd84e0f266f5bcd4d766cd1159366622c766c77f6d426906c939860cb70b"
   end
 
   depends_on "go" => [:build, :test]
