@@ -9,7 +9,8 @@ class Jnethack < Formula
   head "https://github.com/jnethack/jnethack-release.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ab547586bfe03ce1d8f401630c14a0624bce22521a717576f0621b50b830311"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "889c595c165355826163c0f2a63a5a25e9d04caeee7558fe2fedbaf9c4e2d5f0"
   end
 
   uses_from_macos "bison" => :build
