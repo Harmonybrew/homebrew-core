@@ -6,7 +6,8 @@ class Fisher < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6ffce94118fb3f5f8b284944606c934148bb367950bfd6f4bdd040cba8a9728"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "58168b8bdaabbd0e16a3f87b5e30f2a205c6f580813c86acc3601598d86b3f49"
   end
 
   depends_on "fish"
@@ -17,7 +18,7 @@ class Fisher < Formula
   end
 
   test do
-    system "#{Formula["fish"].bin}/fish", "-c", "fisher install jethrokuan/z"
+    system formula_opt_bin("fish")/"fish", "-c", "fisher install jethrokuan/z"
     assert_equal File.read(testpath/".config/fish/fish_plugins"), "jethrokuan/z\n"
   end
 end
