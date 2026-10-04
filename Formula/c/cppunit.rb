@@ -11,7 +11,8 @@ class Cppunit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "15123e824259b54d9c67acbe432c108ee3dcc1154e20b2bdf9fe6837bcbf1465"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "452c0c636c47529f117179b59e6f2bb8647041b70499b4041a634abbba139dcf"
   end
 
   deny_network_access!
