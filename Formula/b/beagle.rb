@@ -12,7 +12,8 @@ class Beagle < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f06f87eabb06e87e0e2b127539f27e1bfecc0e772faadcaa5d6d911ec1a9a118"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c7999934e303810478c7c16c1e54576f66c7969d335dfc7f542c56901ebc13c"
   end
 
   depends_on "cmake" => :build
