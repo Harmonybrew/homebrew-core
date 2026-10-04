@@ -22,7 +22,8 @@ class Libgeotiff < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a8beb4c9cd6846c3164933684a703e28adfbf202b2d70c16b1f941aa6f29e4a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0c2399b6e5e2453c97dbbe2803343cf2ba7256481a44accaa632003c26b0136"
   end
 
   head do
@@ -74,7 +75,7 @@ class Libgeotiff < Formula
     C
 
     system ENV.cc, "test.c", "-I#{include}", "-L#{lib}", "-lgeotiff",
-                   "-L#{Formula["libtiff"].opt_lib}", "-ltiff", "-o", "test"
+                   "-L#{formula_opt_lib("libtiff")}", "-ltiff", "-o", "test"
     system "./test", "test.tif"
     output = shell_output("#{bin}/listgeo test.tif")
     assert_match(/GeogInvFlatteningGeoKey.*123\.456/, output)
