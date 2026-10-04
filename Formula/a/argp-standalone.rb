@@ -10,11 +10,16 @@ class ArgpStandalone < Formula
   ]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f33353a122ef2b7335708a79a0475fb4ef03d0451fa96f516a06225d373b8960"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "92b0e2655db081d882b9e746196d575014bd41111e1fef21e1a6f134ca04b6bc"
   end
 
   depends_on "meson" => :build
   depends_on "ninja" => :build
+  # Upstream requires macOS because argp is provided by glibc on Linux; OHOS has no
+  # glibc, so it must build this standalone copy. Keep the upstream requirement for
+  # every other OS and skip it on OHOS.
+  depends_on :macos unless OS.ohos? # argp is provided by glibc on Linux
 
   def install
     system "meson", "setup", "build", *std_meson_args
@@ -32,7 +37,12 @@ class ArgpStandalone < Formula
         return argp_parse(0, argc, argv, 0, 0, 0);
       }
     C
-    system ENV.cc, "test.c", "-L#{lib}", "-largp", "-lintl", "-o", "test"
+    if OS.ohos?
+      # OHOS's libc does not provide the gettext symbols argp references, so link libintl.
+      system ENV.cc, "test.c", "-L#{lib}", "-largp", "-lintl", "-o", "test"
+    else
+      system ENV.cc, "test.c", "-L#{lib}", "-largp", "-o", "test"
+    end
     system "./test"
   end
 end
