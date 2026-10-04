@@ -7,20 +7,26 @@ class Bagel < Formula
   head "https://github.com/boostsecurityio/bagel.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c7e18aed81426367372e7ddacf02e9b1c4d3880631cc2dc16fbb53f102658c7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6631f64f989d81120f8679a65d221f10d146692384b9211ed2a7253d5e39f82c"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X main.Version=#{version}
       -X main.Commit=#{tap.user}
       -X main.Date=#{time.iso8601}
     ]
 
-    system "go", "build", *std_go_args(ldflags: ldflags), "./cmd/bagel"
+    system "go", "build", *std_go_args(ldflags:), "./cmd/bagel"
 
     generate_completions_from_executable(bin/"bagel", "completion")
   end
