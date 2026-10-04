@@ -7,18 +7,19 @@ class Galen < Formula
   revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2718ec7780f00d28ce041a1a40b520eebc23db2308e9cc9f13a83910a397a4fb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "37e308329b118b233137b3b6ca8cbf01be1e9a334ee445280d3385a24c98af7c"
   end
 
   depends_on "openjdk"
 
   def install
     libexec.install "galen.jar"
-    (bin/"galen").write <<~EOS
+    (bin/"galen").write <<~SH
       #!/bin/sh
       set -e
-      exec "#{Formula["openjdk"].opt_bin}/java" -cp "#{libexec}/galen.jar:lib/*:libs/*" com.galenframework.GalenMain "$@"
-    EOS
+      exec "#{formula_opt_bin("openjdk")}/java" -cp "#{libexec}/galen.jar:lib/*:libs/*" com.galenframework.GalenMain "$@"
+    SH
   end
 
   test do
