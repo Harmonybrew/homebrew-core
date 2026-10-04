@@ -6,7 +6,8 @@ class Flock < Formula
   license "ISC"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa33dc1c116eda4da28950ef971b606a7f2781f361b41c96f1afaec6a97d8d5b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "524d2bd019d6729393e61e85b98c2c7c0a7d2761c664170d355a83ee0a18cf70"
   end
 
   on_linux do
