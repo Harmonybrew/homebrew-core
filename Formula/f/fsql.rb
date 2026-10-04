@@ -7,7 +7,8 @@ class Fsql < Formula
   head "https://github.com/kashav/fsql.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c79975bc1496b1fbe6d3613be35eb5b1ed1e15d7426d917b6db92625dd012f8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d2511ee7cf80d253cd06a356632ff6eabac0681287b414bfcec591c9ac9cfc2"
   end
 
   depends_on "go" => :build
