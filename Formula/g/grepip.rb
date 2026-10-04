@@ -12,13 +12,16 @@ class Grepip < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c7f2719c536a5e8231c6a9ca2ba04d382f5a4fbf80e19fc2d20288986ff86de"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8e4bdbfd8981df8d1afccd2c53e9cf5a98bde6c075dad8ece0d100abc7e9f72"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./grepip"
+    system "go", "build", *std_go_args, "./grepip"
 
     generate_completions_from_executable(bin/"grepip", shell_parameter_format: "--completions-")
   end
