@@ -9,7 +9,8 @@ class AdrViewer < Formula
   revision 5
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a1f3f618c247202ae3d6a97b5d578344066d999faf99e2ca72d76f8fd464744c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a1033e76245f3d78e0e7e94168988aa4e2d888c934b7df44e5833877601a23b"
   end
 
   depends_on "python@3.14"
@@ -58,6 +59,10 @@ class AdrViewer < Formula
     url "https://files.pythonhosted.org/packages/72/94/1a15dd82efb362ac84269196e94cf00f187f7ed21c242792a923cdb1c61f/typing_extensions-4.15.0.tar.gz"
     sha256 "0cea48d173cc12fa28ecabc3b837ea3cf6f38c6d1136f85cbaaf598984861466"
   end
+
+  # Although the virtualenv_install_with_resources uses the package resources listed above,
+  # pip still needs to fetch the project's chosen build system via the network.
+  deny_network_access! [:postinstall, :test]
 
   def install
     virtualenv_install_with_resources
