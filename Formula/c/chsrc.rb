@@ -8,7 +8,8 @@ class Chsrc < Formula
   head "https://github.com/RubyMetric/chsrc.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "13f36a29c65879d66097ca8b419d6f0efe763de86938531bfb24b9cba98d814a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbd325a98ab5e9e9bd9585b8671292f20fcb69252efaf1d7fcc85ea670d08222"
   end
 
   if OS.ohos?
