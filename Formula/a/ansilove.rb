@@ -6,11 +6,14 @@ class Ansilove < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b32f93dc03af3688b83ea6dbdf9286e0b85899a697d6119629ccb8b9dd5e75bc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "394b235be12473ebc6aee67c83b80f66d2e8abfe999c0b586496694a0403bc9f"
   end
 
   depends_on "cmake" => :build
   depends_on "libansilove"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args, "-DCMAKE_INSTALL_RPATH=#{rpath}"
