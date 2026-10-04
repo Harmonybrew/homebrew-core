@@ -7,7 +7,8 @@ class Authz0 < Formula
   head "https://github.com/hahwul/authz0.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "451ab4ba4a97527edc408be72cd6e9cad8ab5cde431613f47e9045d2b27101b0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0b07f8ce785d3d97772f848f7dbb18ba2babae31f0de900348660eb67df4053"
   end
 
   depends_on "go" => :build
