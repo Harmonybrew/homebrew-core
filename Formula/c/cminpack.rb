@@ -12,11 +12,14 @@ class Cminpack < Formula
 
   depends_on "cmake" => :build
 
+  deny_network_access!
+
   def install
     args = %w[
       -DBUILD_SHARED_LIBS=ON
       -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON
       -DCMINPACK_LIB_INSTALL_DIR=lib
+      -DBUILD_EXAMPLES=OFF
     ]
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
