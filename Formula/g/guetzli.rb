@@ -10,6 +10,9 @@ class Guetzli < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "d8ce0f8465ace9da5117ed6c983ed9e208714696a2bf0a67b04dc91f13579edb"
   end
 
+  deprecate! date: "2026-07-14", because: :repo_archived
+  disable! date: "2027-01-14", because: :repo_archived
+
   depends_on "pkgconf" => :build
   depends_on "libpng"
 
