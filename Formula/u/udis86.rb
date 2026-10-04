@@ -12,7 +12,8 @@ class Udis86 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b14e64c5ecd25de1c4b84a4ae1f658ace0f78753ba154af8fc4075b58b064e6e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "29224f55904bc9fa878ea867f0f1ca6625b28f8cf3557166b9f9ea93a8faa275"
   end
 
   depends_on "python@3.14" => :build
@@ -21,12 +22,13 @@ class Udis86 < Formula
   patch do
     url "https://raw.githubusercontent.com/Homebrew/homebrew-core/1cf441a0/Patches/libtool/configure-pre-0.4.2.418-big_sur.diff"
     sha256 "83af02f2aa2b746bb7225872cab29a253264be49db0ecebb12f841562d9a2923"
+    type :unofficial
   end
 
   def install
     system "./configure", "--prefix=#{prefix}",
                           "--enable-shared",
-                          "--with-python=#{which("python3.14")}"
+                          "--with-python=#{python3}"
     system "make"
     system "make", "install"
   end
