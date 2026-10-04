@@ -1,26 +1,35 @@
 class Ecoji < Formula
   desc "Encodes (and decodes) data as emojis"
-  homepage "https://github.com/keith-turner/ecoji"
+  homepage "https://ecoji.io"
   url "https://github.com/keith-turner/ecoji/archive/refs/tags/v2.0.2.tar.gz"
   sha256 "2f5de343c4e1032b328efe6a3a61d9ba6aae5ef668f99f0d06a16a9dda22e52e"
   license "Apache-2.0"
   head "https://github.com/keith-turner/ecoji.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cba18d81a73037e1af8584336ff61ccbed0fb292deedffc12cb6a84338c0cadf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c343e21c0b358727b99bf1696a4318e4abdad8633d51c27efd301b8b11fbf94"
   end
 
   depends_on "go" => :build
 
-  # Add missing go.sum file needed for module verification, upstream PR, https://github.com/keith-turner/ecoji/pull/39
+  # Add missing go.sum file needed for module verification
   patch do
     url "https://github.com/keith-turner/ecoji/commit/ecc62c2cea558c776400b1da8161cef97848316c.patch?full_index=1"
     sha256 "b66530592062f64a03858633d85029271cc83a2b41bb84d31ce31667abcca71e"
+    type :backport
+    resolves "https://github.com/keith-turner/ecoji/pull/39"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download", "-C", "cmd/ecoji"
   end
 
   def install
     cd "cmd/ecoji" do
-      system "go", "build", *std_go_args(ldflags: "-s -w")
+      system "go", "build", *std_go_args
     end
   end
 
