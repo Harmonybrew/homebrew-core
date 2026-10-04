@@ -11,7 +11,8 @@ class GhzWeb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "db2ad5198eac3a65519b45fbf7ec71cf88414915bbc120eeece7c6c05dafc44a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "64ec84b1d6b84b1283dc2882964855007513fb7b68ffa17a374489451ede2588"
   end
 
   depends_on "go" => :build
