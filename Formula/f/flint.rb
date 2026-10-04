@@ -13,7 +13,8 @@ class Flint < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "693b5f8919eb9cce89dff51ef992bfcff88eae6ca5f3f430cc2e322b4dd27acc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "889abcbc0600dd9fc855c2e3a5cc844c071250262844bedc304d42b9700734ec"
   end
 
   head do
