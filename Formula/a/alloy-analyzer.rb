@@ -12,12 +12,15 @@ class AlloyAnalyzer < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5b17e55cd4dd8b046d4f05a45e2d83141fe2010639ce044b03db4153c23ecf4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "448946aabd7d96f9d77a2b5c410d5aa53865cea90d87fa7d3e75de0164da4ba0"
   end
 
   depends_on "openjdk"
 
   conflicts_with "grafana-alloy", because: "both install `alloy` binaries"
+
+  deny_network_access!
 
   def install
     libexec.install "org.alloytools.alloy.dist-#{version}.jar"
@@ -27,7 +30,6 @@ class AlloyAnalyzer < Formula
   test do
     output = shell_output("#{bin}/alloy version 2>&1")
     filtered_output = output.lines.reject { |line| line.start_with?("Picked up") }.join
-    ohai "Expected version: #{version}"
     assert_match version.to_s, filtered_output
   end
 end
