@@ -19,17 +19,53 @@ class Gost < Formula
 
   conflicts_with "vulsio-gost", because: "both install `gost` binaries"
 
+  # `test do` block runs a local proxy server
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/gost"
+    system "go", "build", *std_go_args, "./cmd/gost"
     prefix.install "README_en.md"
+
+    etc.install "gost.yml"
+  end
+
+  def caveats
+    <<~EOS
+      The config is installed to #{etc}/gost.yml.
+    EOS
+  end
+
+  service do
+    run [opt_bin/"gost", "-C", etc/"gost.yml"]
+    keep_alive true
   end
 
   test do
     bind_address = "127.0.0.1:#{free_port}"
-    spawn bin/"gost", "-L", bind_address
+    (testpath/"gost.yml").write <<~YAML
+      services:
+        - name: test
+          addr: "#{bind_address}"
+          handler:
+            type: auto
+          listener:
+            type: tcp
+    YAML
+    pid = spawn bin/"gost", "-C", testpath/"gost.yml"
     sleep 2
-    output = shell_output("curl -I -x #{bind_address} https://github.com")
+    output = shell_output("curl --max-time 10 -I -x #{bind_address} https://github.com")
     assert_match %r{HTTP/\d+(?:\.\d+)? 200}, output
     assert_match(/Server: GitHub.com/i, output)
+
+    output = shell_output("curl --max-time 10 -I --socks5-hostname #{bind_address} https://github.com")
+    assert_match %r{HTTP/\d+(?:\.\d+)? 200}, output
+    assert_match(/Server: GitHub.com/i, output)
+  ensure
+    Process.kill("TERM", pid)
+    Process.wait(pid)
   end
 end
