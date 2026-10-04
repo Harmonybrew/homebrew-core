@@ -12,7 +12,8 @@ class GitInteractiveRebaseTool < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa3786cb6107800322a62038053d0efa482cc22d470143ee3d617fc413e1f56d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b476ce11cd8d51ba8b808a7dede683e148c37d3be32c8d29761b31f1f9b39bd"
   end
 
   depends_on "pkgconf" => :build
