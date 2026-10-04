@@ -15,13 +15,20 @@ class ChainBench < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "33aff1c0faaed5f8b85f0c44a30055e9b833cf9d0c7af624a9f0ead6f53b987a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9821477d744d7200f3e89cbd9da1e254260a145b0475571c428b38bec0ad0f80"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X=main.version=#{version}"), "./cmd/chain-bench"
+    system "go", "build", *std_go_args(ldflags: "-X=main.version=#{version}"), "./cmd/chain-bench"
 
     generate_completions_from_executable(bin/"chain-bench", shell_parameter_format: :cobra)
   end
