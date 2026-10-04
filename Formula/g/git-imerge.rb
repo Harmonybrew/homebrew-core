@@ -17,7 +17,8 @@ class GitImerge < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d315e4c799f9c31b1b38c4076ce657fbc2bab0f7f79e5017ad8112914f50229a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "76e69978275a991343b5283defccd498d0ca5809805fae8c2accd0532651f106"
   end
 
   depends_on "python@3.14"
