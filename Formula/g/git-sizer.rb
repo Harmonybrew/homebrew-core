@@ -7,10 +7,17 @@ class GitSizer < Formula
   head "https://github.com/github/git-sizer.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "95bce570c1300f1185988ac7f35918b49282d28f19af72f45efbaa50cd3b6f8f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "422817c07067fca25d06d4552d20becb189d821f1d4660545bb1bbf70cd9138b"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.ReleaseVersion=#{version}")
