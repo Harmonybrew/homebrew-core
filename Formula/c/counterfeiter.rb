@@ -12,7 +12,8 @@ class Counterfeiter < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "06aac671bc57f04eb7caec84e162cdefcb556ce8ca6c8be7c90d65436854daed"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "575bfde294d7b0600ed00c659acc61f6b0e88c9159e38a2b92f287bc62ab9f1d"
   end
 
   depends_on "go"
