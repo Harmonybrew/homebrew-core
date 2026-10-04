@@ -17,7 +17,8 @@ class Forego < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "00613f9ce60c500b719d585aa51c6d22b4f39de76421f15a192fd19279afa61f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d41047240ce3d415f671ac76879b28b506df23eb76fce2568f03460ada649f34"
   end
 
   depends_on "go" => :build
