@@ -12,7 +12,8 @@ class Gmssl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c77de6532d91925b26efa460530e34141582ba6e487e7b9caf9fe1fae8ccffcf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c1743e3357060a2d1ca5e5d502d8c2284b949f9f37060504cbb8c2ada97b3e64"
   end
 
   depends_on "cmake" => :build
