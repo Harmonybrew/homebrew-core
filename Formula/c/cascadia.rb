@@ -7,7 +7,8 @@ class Cascadia < Formula
   head "https://github.com/suntong/cascadia.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "868d159f215623734e0f222253a8120d0482b43e5198166981ab340c9efab273"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "77faedf8ead12baffa3c513a829005cd6284f3d42c41fc9eeeff0bc3ffb1548b"
   end
 
   depends_on "go" => :build
