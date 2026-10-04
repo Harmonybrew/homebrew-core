@@ -6,7 +6,8 @@ class Yconalyzer < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "86b7257e21a6f2454080d34d426331034a2825b5d9dec7a2b0e2962d1a35747b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "409c04e695a5aad96e07b3fa2876f92b71a57b44e50447dba11f7305b39c9f3e"
   end
 
   # Last release on 2010-06-29. Also zero installs in last 90 days:
