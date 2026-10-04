@@ -7,13 +7,20 @@ class Bombardier < Formula
   head "https://github.com/codesenberg/bombardier.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a987a20b1b21ff926a285793d5dc6ec837a980d6f3e5970796ea08a657ea5eff"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4f3533f2af3d48e881e01cafd361bcaa5a6a12e2734e15b121919b7f247e31c"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
   end
 
   test do
