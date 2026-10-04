@@ -1,6 +1,6 @@
 class BibtexTidy < Formula
   desc "Cleaner and Formatter for BibTeX files"
-  homepage "https://github.com/FlamingTempura/bibtex-tidy"
+  homepage "https://flamingtempura.github.io/bibtex-tidy/"
   url "https://registry.npmjs.org/bibtex-tidy/-/bibtex-tidy-1.15.1.tgz"
   sha256 "f911be78ea301c6079f9a90c3c1a42b7c85d130dbbf73fd80a462532fc8b20b8"
   license "MIT"
