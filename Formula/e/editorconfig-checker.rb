@@ -12,7 +12,8 @@ class EditorconfigChecker < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "963b542e7e8ee680812bccbf5fcf56ec832c0d6e9eef32a475e84c47564375ce"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8c928bb38e2f2705fffe79609b2866efa6726a856f3f96f283c372541e5806a"
   end
 
   depends_on "go" => :build
