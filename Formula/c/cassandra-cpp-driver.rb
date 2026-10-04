@@ -12,7 +12,8 @@ class CassandraCppDriver < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9492fb087307ba6f32af6dd3eb2521d46fb749faed21e2d246036f6111a5ba7b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab6b4bcbc6fcf169f6ca1edce3af3729a19fff8c6ea7cf3f5eaf490ff6775d20"
   end
 
   depends_on "cmake" => :build
