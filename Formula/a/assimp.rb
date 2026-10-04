@@ -16,7 +16,8 @@ class Assimp < Formula
   head "https://github.com/assimp/assimp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a57143ee1780d665ad47db425118dca8dd71d0bbdb524f0e048bd15b85b55033"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "85949c174ddc987a885420c4872c095d0a88e4bb72942d8bac4492366e1f1ff2"
   end
 
   depends_on "cmake" => :build
