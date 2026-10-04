@@ -22,8 +22,8 @@ class GoAT126 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "553e956f88c9976a6c108f45cac05057e685909fc845486a1e3909ea5a3581bc"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3af5bb052cafcd8ad110c09f30a9d93c033139112b219d509842319ef45e5d8d"
   end
 
   keg_only :versioned_formula
