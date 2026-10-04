@@ -7,7 +7,8 @@ class Blake3 < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2602c1cb9b171071e2ffc362fcd05687e8b22d4ad5b5221deb9a92e797b2a0f2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7006a1a3806a38655d944dd85b4465b8dd4343e9d5f5425c86c1339c3ea3d506"
   end
 
   depends_on "cmake" => :build
