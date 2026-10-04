@@ -7,7 +7,8 @@ class Cntb < Formula
   head "https://github.com/contabo/cntb.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c09e76a7890f60ad8572a206bac7fd012766a626012d71afd14997a396cd540"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b749c95b23064fc3bba68f4cdec1950d04ca68065f6dfcba1a53475782df5ec6"
   end
 
   depends_on "go" => :build
