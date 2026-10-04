@@ -12,7 +12,8 @@ class Dialog < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5094c5a0bbcd2ecdac9fe63f26c1d81cb614411508b16f13607d0946e0829ea"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c1aea1dde0ea77ea3d0b35f84010ede2ff0b3fafdf3ee7fdf2d94baf2f599e38"
   end
 
   uses_from_macos "ncurses"
