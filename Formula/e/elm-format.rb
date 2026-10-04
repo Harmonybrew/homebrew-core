@@ -8,7 +8,8 @@ class ElmFormat < Formula
   head "https://github.com/avh4/elm-format.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "51dd91e5480004afb28c310d8e292eeea9ffdcd6f2efa67c1cac5013ad5aa5bd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1702f02081c5e28a0e212f8c2c5faea93424ceb2dc3a776d177e0830af9260ab"
   end
 
   depends_on "cabal-install" => :build
