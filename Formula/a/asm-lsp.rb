@@ -7,7 +7,8 @@ class AsmLsp < Formula
   head "https://github.com/bergercookie/asm-lsp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9bb5587185af74d54fcd6c24693fb6fe2cf042ae742197789aac04401df6b5e2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8a64927d2011f47b5bfcc701f3e6880d6c0b82189a8391ba874a7f2bae52ce7"
   end
 
   depends_on "pkgconf" => :build
@@ -15,6 +16,12 @@ class AsmLsp < Formula
 
   on_linux do
     depends_on "openssl@3"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
