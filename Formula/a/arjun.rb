@@ -9,7 +9,8 @@ class Arjun < Formula
   revision 7
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e13e030b877456c5dff96ce9f39180105259b06723b8c0e31ee943e04057dc31"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "89d88cb7bc52d9a61b152515fdb0a84974bd84ece1a4df3b573c733d162a90bd"
   end
 
   depends_on "certifi"
