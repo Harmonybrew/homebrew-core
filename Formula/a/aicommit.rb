@@ -7,7 +7,8 @@ class Aicommit < Formula
   head "https://github.com/coder/aicommit.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "65e0cd862aafb3d730ca0cac854779800d46da35a8775b3bac2548a9971be616"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "33bf1a52b0894f1145cd341a291554a20a5705516ac9524a810fa7385fed9b59"
   end
 
   depends_on "go" => :build
