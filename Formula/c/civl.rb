@@ -16,7 +16,8 @@ class Civl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c57079145764e063b59fdab450ebdb07d13184389a16fcdd17f0e6aba40ee3a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "381e7ac39c87e5c92b374d51a71dee9c97010cd6232378d67b3ed738ec6b265f"
   end
 
   depends_on "openjdk"
@@ -36,7 +37,7 @@ class Civl < Formula
         aliases = z3;
         kind = Z3;
         version = "#{Formula["z3"].version} - 64 bit";
-        path = "#{Formula["z3"].opt_bin}/z3";
+        path = "#{formula_opt_bin("z3")}/z3";
         timeout = 10.0;
         showQueries = false;
         showInconclusives = false;
