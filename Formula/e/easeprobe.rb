@@ -7,7 +7,8 @@ class Easeprobe < Formula
   head "https://github.com/megaease/easeprobe.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "76b2bd3836d566409fc7deeac69600b00cb4b2d95029216d721077aa26764ef2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c4b1ad75b4b716ec0b93033de5ad4bc8d8801f8d0461198b698bf95cde75519"
   end
 
   depends_on "go" => :build
