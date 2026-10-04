@@ -7,13 +7,20 @@ class Cpuid < Formula
   head "https://github.com/klauspost/cpuid.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e001bd9fd9811d63a2e5efdbc6de3483115eaca362bafbbdb61cfec70970ed3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "02ecaacce14ee1eb8a8efea6e811ab9337a339b4f44f73f4ec439a8916d9458e"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/cpuid"
+    system "go", "build", *std_go_args, "./cmd/cpuid"
   end
 
   test do
