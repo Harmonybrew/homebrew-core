@@ -6,18 +6,18 @@ class AwsConsole < Formula
   license "Apache-2.0"
   head "https://github.com/aws-cloudformation/rain.git", branch: "main"
 
-  livecheck do
-    formula "rain"
+  bottle do
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ed0e4d625e4608d06e53ffec31ec4bf34b67d6678ea658b09a5a3bc5d62500b"
   end
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae643f25fa08469c111590c8179196c2505e02e8b667520a9ebf8c61fc706170"
-  end
+  deprecate! date: "2026-08-08", because: :repo_archived
+  disable! date: "2027-02-08", because: :repo_archived
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/aws-console"
+    system "go", "build", *std_go_args, "./cmd/aws-console"
 
     generate_completions_from_executable(bin/"aws-console", shell_parameter_format: :cobra)
   end
