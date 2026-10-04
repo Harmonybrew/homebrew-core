@@ -7,7 +7,8 @@ class Gopeed < Formula
   head "https://github.com/GopeedLab/gopeed.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2da246bff193862c4359ef28d253ec4c7db2da969bb7e2bf6884868842f70596"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "79afe5f71c89c55c37e67f0adbf4042e05245aeb18b72953119fbb0f75ed6ce7"
   end
 
   depends_on "go" => :build
