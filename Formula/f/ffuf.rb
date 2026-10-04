@@ -13,8 +13,15 @@ class Ffuf < Formula
 
   depends_on "go" => :build
 
+  # `test do` block issues HTTP requests against example.org
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
@@ -26,7 +33,7 @@ class Ffuf < Formula
       ape
     EOS
 
-    output = shell_output("#{bin}/ffuf -u https://example.org/FUZZ -w words.txt 2>&1")
+    output = shell_output("#{bin}/ffuf -noninteractive -u https://example.org/FUZZ -w words.txt 2>&1")
     assert_match %r{:: Progress: \[5/5\].*Errors: 0 ::$}, output
   end
 end
