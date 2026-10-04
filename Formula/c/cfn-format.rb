@@ -7,7 +7,8 @@ class CfnFormat < Formula
   head "https://github.com/aws-cloudformation/rain.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "801dbca896a49da72abafc4637cc648f10de6d6386b4c04d64a1f02a1fca43f5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c66bc2895c4b5c178af190ebc5c35ce6afe2c28e19511b096abed2a652c33cf9"
   end
 
   deprecate! date: "2026-08-08", because: :repo_archived
