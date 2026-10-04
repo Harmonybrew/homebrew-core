@@ -6,14 +6,17 @@ class CtagsLsp < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "240e855e7ec6fc43aaf8aa9179b48b3bd1d4c13c54870ba8352646438faafe13"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "549d9dcf1896e168f6ae450d4b6f410a3319e55581bbbe4bfa225accf068e397"
   end
 
   depends_on "go" => :build
   depends_on "universal-ctags"
 
+  deny_network_access!
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
   end
 
   test do
