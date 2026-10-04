@@ -8,14 +8,17 @@ class EmmyluaLs < Formula
   head "https://github.com/EmmyLuaLs/emmylua-analyzer-rust.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "65206051a8b149ac48f36c61e8592f5e75fd34d7bfdba295a7d965b414d68242"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bcf9cdf579b17ab04838a1ec2423b3a92b86fc02781bc4b71bfa42df0c9adfe3"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    # HarmonyOS: the OHOS build has always declared OpenSSL on Linux; upstream
+    # has since dropped it, but the OHOS dependency set must not change.
+    depends_on "openssl@3" if OS.ohos?
   end
 
   def install
