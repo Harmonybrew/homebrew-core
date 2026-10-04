@@ -12,7 +12,8 @@ class Brush < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c71776221dab527fa908dd2bf65f413d52845288d05fa2af4bcf7d8aed93792"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "37ad64922685ff768605724792330965e23e0f007a49e37beb7a6cbeebcfbe22"
   end
 
   depends_on "rust" => :build
