@@ -7,7 +7,8 @@ class Curlpp < Formula
   revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c008fe500aca96849b36625641532fc679a568a6299dcf9193f8aa62fdfbdebb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1827bc814160d439f580529edb23cd54e71eda8ed28c500d7c4f937d086b85a8"
   end
 
   depends_on "cmake" => :build
