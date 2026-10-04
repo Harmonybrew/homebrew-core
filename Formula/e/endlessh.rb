@@ -7,10 +7,13 @@ class Endlessh < Formula
   head "https://github.com/skeeto/endlessh.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "16461c759318322d0cbe55f577fe276b009dabe647fe170741943d9e94e58076"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "25ffd700fbc84a97ce2f8cce6d80c079d7a46da821bfde4a99a33b53461f1e1b"
   end
 
   uses_from_macos "netcat" => :test
+
+  allow_network_access! :test
 
   def install
     inreplace "endlessh.c", "/etc/endlessh/", "#{pkgetc}/"
