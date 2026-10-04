@@ -9,6 +9,8 @@ class AdrTools < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "82a65890bd6368b13eaed5b70a154670d0a7a9876699c6aabb3eed341e57bc5a"
   end
 
+  deny_network_access!
+
   def install
     config = buildpath/"src/adr-config"
 
