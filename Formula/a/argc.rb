@@ -6,10 +6,17 @@ class Argc < Formula
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f75e6b62c8797a9f2202d268b37d6805c9682a30d315c1ef5eebe0a994936f6a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9cac39422ce73f3136bb685d72df37b2f105079b9ccc32c5a620820f6feca338"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
