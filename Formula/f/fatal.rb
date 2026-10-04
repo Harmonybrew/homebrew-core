@@ -10,6 +10,9 @@ class Fatal < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "1c3922cd4737a77bc5d46594d5dbdd31356b3ee21f523ed4174ef273386b2457"
   end
 
+  deprecate! date: "2026-09-27", because: :repo_archived
+  disable! date: "2027-03-27", because: :repo_archived
+
   def install
     rm "fatal/.clang-tidy"
     include.install "fatal"
