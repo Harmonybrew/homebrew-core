@@ -7,15 +7,21 @@ class ChartReleaser < Formula
   head "https://github.com/helm/chart-releaser.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "72aab46984153891cbccab1722c1950b1be172b20b8cf97bc7c7fe433de5e394"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "31ccf55ef8efab72543d6f3a826e19d6d704e0799358f423f13b6e91dce399b9"
   end
 
   depends_on "go" => :build
   depends_on "helm" => :test
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/helm/chart-releaser/cr/cmd.Version=#{version}
       -X github.com/helm/chart-releaser/cr/cmd.GitCommit=#{tap.user}
       -X github.com/helm/chart-releaser/cr/cmd.BuildDate=#{time.iso8601}
