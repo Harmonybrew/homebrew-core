@@ -7,7 +7,8 @@ class Gocheat < Formula
   head "https://github.com/Achno/gocheat.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e969f2cb3cfa01af0af38dbba7f7aa2b12881749e2899eea3b8cc3df377a9ab"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f98c3b5f35455c617f824794ad245a793b412e04bd47d8022fc835e5851ec18"
   end
 
   depends_on "go" => :build
