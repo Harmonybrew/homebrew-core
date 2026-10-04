@@ -7,7 +7,8 @@ class Dasel < Formula
   head "https://github.com/TomWright/dasel.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a632de0f1acdb4f9b7f44815421ad2d977d0636721387ed47f85383c212eadca"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed6b76b20f9587f57514b34d1bc12418b41ce8c2a090975fca373b5ec74abbae"
   end
 
   depends_on "go" => :build
