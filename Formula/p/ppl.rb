@@ -32,12 +32,13 @@ class Ppl < Formula
   patch do
     url "https://raw.githubusercontent.com/Homebrew/homebrew-core/1cf441a0/Patches/libtool/configure-pre-0.4.2.418-big_sur.diff"
     sha256 "83af02f2aa2b746bb7225872cab29a253264be49db0ecebb12f841562d9a2923"
+    type :unofficial
   end
 
   def install
     system "./configure", "--disable-dependency-tracking",
                           "--disable-silent-rules",
-                          "--with-gmp=#{Formula["gmp"].opt_prefix}",
+                          "--with-gmp=#{formula_opt_prefix("gmp")}",
                           "--prefix=#{prefix}"
     system "make", "install"
   end
