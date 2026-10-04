@@ -12,9 +12,14 @@ class Kconf < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/particledecay/kconf/build.Version=#{version}
       -X github.com/particledecay/kconf/build.Commit=#{tap.user}
       -X github.com/particledecay/kconf/build.Date=#{time.iso8601}"
