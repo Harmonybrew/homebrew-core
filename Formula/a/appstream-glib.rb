@@ -15,7 +15,8 @@ class AppstreamGlib < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8964f0a212325e3decb3f7ad7a01e5f56ecec7b2d227b23f7fb52fbb0d3d843c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8cda381dc1b1222e3fec05690108a0a43715e0674dd2cd41bcb1661b84cd547c"
   end
 
   depends_on "docbook" => :build
