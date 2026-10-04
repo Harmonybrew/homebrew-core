@@ -5,7 +5,7 @@ class Capnp < Formula
   sha256 "d5ebdf858e9885c33d4b3f765006d68bd66e9b002bf4d607ff4317ef9c1aac6a"
   license "MIT"
   revision 1
-  compatibility_version 2
+  compatibility_version 3
   head "https://github.com/capnproto/capnproto.git", branch: "v2"
 
   livecheck do
