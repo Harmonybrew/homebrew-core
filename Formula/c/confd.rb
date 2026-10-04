@@ -7,7 +7,8 @@ class Confd < Formula
   head "https://github.com/kelseyhightower/confd.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b24cef1df884be8fd195be044f4af0175e8f4a8fcf5ea87b5a54f719f9a55344"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a426f0d948f251afd2e96383bd2762db5f0d89b328facf5002cfea1a793a4afa"
   end
 
   depends_on "go" => :build
