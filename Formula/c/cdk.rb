@@ -3,7 +3,7 @@ class Cdk < Formula
   homepage "https://invisible-island.net/cdk/"
   url "https://invisible-mirror.net/archives/cdk/cdk-5.0-20260119.tgz"
   sha256 "46bb68441e698a7b1f642e2564968a7700afef0386442afd5cf2e7b296d30ee5"
-  license "BSD-4-Clause-UC"
+  license "X11-distribute-modifications-variant"
 
   livecheck do
     url "https://invisible-mirror.net/archives/cdk/"
@@ -11,7 +11,8 @@ class Cdk < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "af2adb9378790f7e9d4489850c102c584b70965dd6ace76ad951eb96635a2aee"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "37c579f3966c9b5968e29c7c7e6baebdd98a7148c2a067514264bd7284a849fb"
   end
 
   uses_from_macos "ncurses"
