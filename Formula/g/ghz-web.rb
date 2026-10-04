@@ -11,16 +11,22 @@ class GhzWeb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "db2ad5198eac3a65519b45fbf7ec71cf88414915bbc120eeece7c6c05dafc44a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "64ec84b1d6b84b1283dc2882964855007513fb7b68ffa17a374489451ede2588"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
-    ldflags = "-s -w -X main.version=#{version}"
-    system "go", "build", *std_go_args(ldflags:), "./cmd/ghz-web"
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/ghz-web"
   end
 
   test do
