@@ -7,7 +7,8 @@ class Globstar < Formula
   head "https://github.com/DeepSourceCorp/globstar.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "49bde8d5f2f94ec14c0877a79d684a2275c35c1025d9a2c1bfbb25b1c379015f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f791a54da9ef31571a92a3964383c723ae45e4da714e43b687f580e1c6c1085b"
   end
 
   depends_on "go" => :build
