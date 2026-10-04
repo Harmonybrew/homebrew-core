@@ -13,10 +13,15 @@ class Kubevela < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "0"
     ldflags = %W[
-      -s -w
       -X github.com/oam-dev/kubevela/version.VelaVersion=#{version}
       -X github.com/oam-dev/kubevela/version.GitRevision=#{Utils.git_head}
     ]
