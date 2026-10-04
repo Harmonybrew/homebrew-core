@@ -7,7 +7,8 @@ class GatewayGo < Formula
   head "https://github.com/OpenIoTHub/gateway-go.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff694b26087bdbafa20ba59efe0ff5ce8cf665725faaa7600f33cfef306ae0b6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c29e8af78c169266961220ea4fbd6a49b037eee8bd89e3f6b651bf397e427af0"
   end
 
   depends_on "go" => :build
