@@ -15,7 +15,8 @@ class Flye < Formula
   head "https://github.com/mikolmogorov/Flye.git", branch: "flye"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "72744ee8b9065f72af2d4cd36cb71f8cc34c905b78f70295967ea23a50b4b9dc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd4423a26bf726683cfa27507edc88d153303b5f0ebab25bcdd42f5f32db865a"
   end
 
   depends_on "python@3.14"
@@ -28,7 +29,7 @@ class Flye < Formula
   def install
     # Replace bundled samtools
     rm_r(Dir["lib/samtools*"])
-    (buildpath/"bin").write_exec_script Formula["samtools"].opt_bin/"samtools"
+    (buildpath/"bin").write_exec_script formula_opt_bin("samtools")/"samtools"
     (buildpath/"bin").install "bin/samtools" => "flye-samtools"
     chmod 0755, "bin/flye-samtools"
 
