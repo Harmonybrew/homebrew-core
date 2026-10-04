@@ -7,10 +7,13 @@ class Aicommits < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "84db082015662b5bc7b7ccb969c6d9c5afae3b467c558bd4eb3f1394264a150e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "200ed2b3746f453c5416a104681f1552392206aa0f64091fcc0c07efa533e7ee"
   end
 
   depends_on "node"
+
+  deny_network_access! [:postinstall, :test]
 
   def install
     system "npm", "install", *std_npm_args
