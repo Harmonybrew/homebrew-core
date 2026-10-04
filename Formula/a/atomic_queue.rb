@@ -1,12 +1,13 @@
 class AtomicQueue < Formula
   desc "C++14 lock-free queues"
-  homepage "https://github.com/max0x7ba/atomic_queue"
+  homepage "https://max0x7ba.github.io/atomic_queue/html/benchmarks.html"
   url "https://github.com/max0x7ba/atomic_queue/archive/refs/tags/v1.9.4.tar.gz"
   sha256 "fecfa9ca12fc203e40fd967c2bfa8033f77d0bde0e3b21c8ca5f5f9eeeabe022"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "264c380691055aad21e04a9fb442885949d5036343d8eeda2af6b4b1bf32db01"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a7902a695718558640ff50d3951bc38a7a3ac53aecae93013bd07e518f070625"
   end
 
   depends_on "meson" => :build
