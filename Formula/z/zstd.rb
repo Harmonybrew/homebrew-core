@@ -33,9 +33,16 @@ class Zstd < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
-    inreplace "lib/common/zstd_deps.h", "!defined(__ANDROID__)", "!defined(__ANDROID__) && !defined(__OHOS__)"
-    inreplace "lib/dictBuilder/cover.c", "!defined(__ANDROID__)", "!defined(__ANDROID__) && !defined(__OHOS__)"
+    # OHOS libc, like the Android NDK, does not expose glibc's qsort_r(),
+    # so mirror the Android NDK guard: skip defining _GNU_SOURCE and let zstd
+    # take its own qsort_r fallback path.
+    if OS.ohos?
+      inreplace "lib/common/zstd_deps.h", "!defined(__ANDROID__)", "!defined(__ANDROID__) && !defined(__OHOS__)"
+      inreplace "lib/dictBuilder/cover.c", "!defined(__ANDROID__)", "!defined(__ANDROID__) && !defined(__OHOS__)"
+    end
 
     # Legacy support is the default after
     # https://github.com/facebook/zstd/commit/db104f6e839cbef94df4df8268b5fecb58471274
