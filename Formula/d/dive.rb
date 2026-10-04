@@ -7,7 +7,8 @@ class Dive < Formula
   head "https://github.com/wagoodman/dive.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d384d104560a65957ca056e6a41af74d9372f03e0a1c206f17c820bdb37cfd1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd95e2066597d1cf204206e10d3f5fd3eeab707d6ff6167f7017d44f50cb0958"
   end
 
   depends_on "go" => :build
