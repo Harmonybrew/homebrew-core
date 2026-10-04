@@ -10,7 +10,8 @@ class Fairymax < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d5ac76bef086e85c12dd10f42e0a8cc43e1275ca5d71329bc5d640ccf9d635c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "47dcd2ddfcd06e0578f6fe0ff962cf4fa963d09ebccbae9211d0fe36c6ddc8f3"
   end
 
   def install
