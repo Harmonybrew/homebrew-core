@@ -13,14 +13,20 @@ class Goreleaser < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f328276658b2d0095f6c8ba3df0ca6a5c71dea241646dde670fd8193491a930"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "551004ab299a5307abef6a4f81fd17a1022a0994aea0fae1b9d4a4c4d2db1db8"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version} -X main.commit=#{Utils.git_head} -X main.builtBy=#{tap.user}"
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags: :goreleaser)
 
     generate_completions_from_executable(bin/"goreleaser", shell_parameter_format: :cobra)
   end
