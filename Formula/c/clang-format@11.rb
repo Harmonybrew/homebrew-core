@@ -7,7 +7,8 @@ class ClangFormatAT11 < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c6619c8dbd7d9cf7b2ca2664a988f201879fd1751e2d738239d697fdf989c2f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c4ac89e79c014a1e36e12a6e3ba316705f313d200361c73262890dfbc2981ea"
   end
 
   deprecate! date: "2026-02-18", because: :unmaintained, replacement_formula: "clang-format"
