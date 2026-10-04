@@ -1,6 +1,6 @@
 class Csprecon < Formula
   desc "Discover new target domains using Content Security Policy"
-  homepage "https://github.com/edoardottt/csprecon"
+  homepage "https://edoardottt.com/"
   url "https://github.com/edoardottt/csprecon/archive/refs/tags/v0.4.7.tar.gz"
   sha256 "93f448d1c8b9f4b45e066fb84665410f554fc815cad75c9cb8aa1b0df2cceab5"
   license "MIT"
@@ -12,8 +12,14 @@ class Csprecon < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/csprecon"
+    system "go", "build", *std_go_args, "./cmd/csprecon"
   end
 
   test do
