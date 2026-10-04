@@ -5,7 +5,7 @@ class Go < Formula
   mirror "https://fossies.org/linux/misc/go1.27.1.src.tar.gz"
   sha256 "4e408abae126d916b6164627193f2c54f0e3ca1312d693b86db45f862ab238b1"
   license "BSD-3-Clause"
-  compatibility_version 4
+  compatibility_version 11
   head "https://go.googlesource.com/go.git", branch: "master"
   revision 3
 
@@ -64,42 +64,46 @@ class Go < Formula
     end
   end
 
-  # ═══════════════════════════════════════════════════════════════════
-  # OpenHarmony patches
-  #
-  # Problem: On HarmonyOS PC, hmdfs does not support mmap(PROT_WRITE)
-  # causing linker failures. Also, compiled ELF binaries require code
-  # signing to execute.
-  #
-  #   0001: Default GOCACHE → /data/storage/el2/base/files/go-build (hmfs)
-  #   0002: Default GOTMPDIR → /data/storage/el2/base/cache (tmpfs)
-  #   0003: Vendored selfsign.go (byte-identical to ohos-selfsign, kept
-  #         in its own patch so it can be upgraded independently)
-  #   0004: Adapt vendored selfsign.go to an importable library
-  #         (package main → selfsign, export API, drop main())
-  #   0005: Auto-sign ELF binaries after buildid -w (in cmd/go, not linker);
-  #         treats selfsign.go as a library (import + call)
-  # ═══════════════════════════════════════════════════════════════════
+  if OS.ohos?
+    # ═══════════════════════════════════════════════════════════════════
+    # OpenHarmony patches
+    #
+    # Problem: On HarmonyOS PC, hmdfs does not support mmap(PROT_WRITE)
+    # causing linker failures. Also, compiled ELF binaries require code
+    # signing to execute.
+    #
+    #   0001: Default GOCACHE → /data/storage/el2/base/files/go-build (hmfs)
+    #   0002: Default GOTMPDIR → /data/storage/el2/base/cache (tmpfs)
+    #   0003: Vendored selfsign.go (byte-identical to ohos-selfsign, kept
+    #         in its own patch so it can be upgraded independently)
+    #   0004: Adapt vendored selfsign.go to an importable library
+    #         (package main → selfsign, export API, drop main())
+    #   0005: Auto-sign ELF binaries after buildid -w (in cmd/go, not linker);
+    #         treats selfsign.go as a library (import + call)
+    # ═══════════════════════════════════════════════════════════════════
 
-  patch do
-    file "Patches/go/0001-gocache-default.patch"
+    patch do
+      file "Patches/go/0001-gocache-default.patch"
+    end
+
+    patch do
+      file "Patches/go/0002-gotmpdir-default.patch"
+    end
+
+    patch do
+      file "Patches/go/0003-vendor-selfsign-go.patch"
+    end
+
+    patch do
+      file "Patches/go/0004-export-selfsign-lib.patch"
+    end
+
+    patch do
+      file "Patches/go/0005-auto-sign-elf.patch"
+    end
   end
 
-  patch do
-    file "Patches/go/0002-gotmpdir-default.patch"
-  end
-
-  patch do
-    file "Patches/go/0003-vendor-selfsign-go.patch"
-  end
-
-  patch do
-    file "Patches/go/0004-export-selfsign-lib.patch"
-  end
-
-  patch do
-    file "Patches/go/0005-auto-sign-elf.patch"
-  end
+  deny_network_access!
 
   def install
     libexec.install Dir["*"]
