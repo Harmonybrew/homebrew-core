@@ -1,19 +1,20 @@
 class Bomber < Formula
   desc "Scans Software Bill of Materials for security vulnerabilities"
-  homepage "https://github.com/devops-kung-fu/bomber"
+  homepage "https://devops-kung-fu.github.io/bomber/"
   url "https://github.com/devops-kung-fu/bomber/archive/refs/tags/v0.5.1.tar.gz"
   sha256 "f4d8165ea9d3be0e88fdb33d35870588df308f31a4c40f14f09f0b68570f6ae1"
   license "MPL-2.0"
   head "https://github.com/devops-kung-fu/bomber.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "90f6053d64fc423e9d799d0dcbf012a7d0cbea2abe880a05d5ce1879e5a35139"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed4509738a1a01da3b29fa58755c9287e68fd40b0d78137340a22b106397e873"
   end
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
 
     generate_completions_from_executable(bin/"bomber", shell_parameter_format: :cobra)
 
