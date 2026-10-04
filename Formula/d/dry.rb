@@ -7,14 +7,20 @@ class Dry < Formula
   head "https://github.com/moncho/dry.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4461b9f496f46eba12d5709272146378f418f935d0f730851a6bd268831c11c7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0a12708da2388d38c57289872461f0a6dcded478462eefe16227360c80cacd3"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/moncho/dry/version.VERSION=#{version}
       -X github.com/moncho/dry/version.GITCOMMIT=#{tap.user}
     ]
