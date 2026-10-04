@@ -4,7 +4,7 @@ class Pandoc < Formula
   url "https://github.com/jgm/pandoc/archive/refs/tags/3.12.tar.gz"
   sha256 "b19c416525f00e2c35a75dc377c767a57084ac22a9f1f4f9c5f6448dabe9819e"
   license "GPL-2.0-or-later"
-  compatibility_version 3
+  compatibility_version 8
   head "https://github.com/jgm/pandoc.git", branch: "main"
 
   bottle do
@@ -22,10 +22,12 @@ class Pandoc < Formula
     depends_on "zlib-ng-compat"
   end
 
-  # OpenHarmony: clang 15 does not accept the ARMv8 crypto target attributes
-  # crypton relies on, so make it use the global -march flags instead.
-  patch do
-    file "Patches/pandoc/0001-crypton-armv8-target-flag.patch"
+  if OS.ohos?
+    # OpenHarmony: clang 15 does not accept the ARMv8 crypto target attributes
+    # crypton relies on, so make it use the global -march flags instead.
+    patch do
+      file "Patches/pandoc/0001-crypton-armv8-target-flag.patch"
+    end
   end
 
   allow_network_access! :build
