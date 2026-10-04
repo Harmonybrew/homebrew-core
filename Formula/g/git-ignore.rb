@@ -7,7 +7,8 @@ class GitIgnore < Formula
   head "https://github.com/sondr3/git-ignore.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1ab38c53f6ec1345c9adb2699321075a6a8dec2933d73585d1c221558cd51b2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8086b675f1bbb60ba729b0f9b1cf526152307fb11428234b64648b8e60e0f560"
   end
 
   depends_on "rust" => :build
@@ -24,9 +25,19 @@ class GitIgnore < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/git-ignore --version")
 
-    assert_match "Usage:", shell_output("#{bin}/git-ignore --help")
+    # Harmonybrew: `git-ignore --list` fetches the template index from
+    # gitignore.io when no cache exists, but the OHOS test sandbox has no
+    # network access, so OHOS keeps the offline `--help` assertion. Upstream's
+    # extra `template list` check was likewise dropped on OHOS.
+    if OS.ohos?
+      assert_match "Usage:", shell_output("#{bin}/git-ignore --help")
+    else
+      assert_match "rust", shell_output("#{bin}/git-ignore --list")
+    end
 
     system bin/"git-ignore", "init"
     assert_path_exists testpath/".config/git-ignore/config.toml"
+
+    assert_match "No templates defined", shell_output("#{bin}/git-ignore template list") unless OS.ohos?
   end
 end
