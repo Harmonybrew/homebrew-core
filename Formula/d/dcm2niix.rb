@@ -13,7 +13,8 @@ class Dcm2niix < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "07a1b1dee02fae39a956d51f6cc5278be0ccdfaa23d42169bf3771fdfd42f915"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "52df183c51261b0610e02817f63495e245f11cefe1c45c9b17af75bee7ba95fc"
   end
 
   depends_on "cmake" => :build
