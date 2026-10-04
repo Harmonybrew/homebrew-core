@@ -26,7 +26,10 @@ class Aften < Formula
 
   # The ToT actually compiles fine, but there's no official release made from that changeset.
   # So fix the Apple Silicon compile issues.
+  # https://sourceforge.net/p/aften/code/ci/dca9c03930d669233258c114e914a01f7c0aeb05/
   patch :DATA
+
+  deny_network_access!
 
   def install
     # Fix build with CMake 4.0+.
