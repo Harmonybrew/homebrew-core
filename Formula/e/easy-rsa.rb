@@ -7,7 +7,8 @@ class EasyRsa < Formula
   head "https://github.com/OpenVPN/easy-rsa.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e098d9edb86bc81e076b5285016e07d1d6d10068c42c8f47af215b9e6784ad7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdb7f7e1a099c5458191761b16264d05dbbabb0c9250f49168c9a2de308a9855"
   end
 
   depends_on "openssl@4"
@@ -21,7 +22,7 @@ class EasyRsa < Formula
     libexec.install "easyrsa"
     (bin/"easyrsa").write_env_script libexec/"easyrsa",
       EASYRSA:         pkgetc,
-      EASYRSA_OPENSSL: Formula["openssl@4"].opt_bin/"openssl",
+      EASYRSA_OPENSSL: formula_opt_bin("openssl@4")/"openssl",
       EASYRSA_PKI:     "${EASYRSA_PKI:-#{etc}/easy-rsa/pki}"
 
     pkgetc.install %w[
