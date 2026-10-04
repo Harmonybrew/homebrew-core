@@ -12,7 +12,8 @@ class John < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "75d46367775abfd5a3e1814051c89faf284505a83e2f9942b758b5855a3ad3ed"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "31d63e00dda0122a45de6c02c61af23e2bcd86d773e98ba3e894af1e63884bff"
   end
 
   uses_from_macos "libxcrypt"
