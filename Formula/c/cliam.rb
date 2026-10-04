@@ -7,14 +7,20 @@ class Cliam < Formula
   head "https://github.com/securisec/cliam.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "23c195100219b7c751cda5511ade9ba20c6f40615f39385db79c31e2b7aa2333"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c0b8858a77eae52f15a1c1eb0a908d0b5da9ea8ec7eb303e8280de0c115c2cf"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/securisec/cliam/cli/version.BuildDate=#{time.iso8601}
       -X github.com/securisec/cliam/cli/version.GitCommit=
       -X github.com/securisec/cliam/cli/version.GitBranch=
