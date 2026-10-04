@@ -10,7 +10,8 @@ class Dooit < Formula
   head "https://github.com/dooit-org/dooit.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c5fa51a2e3e60c35fafffb3c687d3d122faff7fda00e9c8cde0cdf343255225"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cce5784c0cd9007b25742a14b5611bd81b609601500b3137eef0956222de639b"
   end
 
   depends_on "cmake" => :build
