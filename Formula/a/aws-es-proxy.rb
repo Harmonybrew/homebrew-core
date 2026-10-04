@@ -7,7 +7,8 @@ class AwsEsProxy < Formula
   head "https://github.com/abutaha/aws-es-proxy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e51b13f1209d1e7e4ae137ac968407aa32958a006210f3110203ca1234732d0f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "795e13d6af2472fd8f1294f19b3a9d473c456a6878da3351af4c394722ba51cf"
   end
 
   depends_on "go" => :build
