@@ -7,7 +7,8 @@ class Cloudfox < Formula
   head "https://github.com/BishopFox/cloudfox.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "034d1c4addcfb139e624dd790ad6d94b29c38be8aa7ac4a4e5aa94abd75baa83"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4251edfed3cfb314742c6646a1f4d9fb961e47570ea9785e741328f78ce1bb57"
   end
 
   depends_on "go" => :build
