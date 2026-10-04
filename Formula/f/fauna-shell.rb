@@ -24,12 +24,14 @@ class FaunaShell < Formula
     libexec.glob("lib/node_modules/fauna-shell/dist/{*.node,fauna}")
            .each { |f| rm(f) }
 
-    # Fix os.userInfo() crash on HarmonyOS where getpwuid() returns NULL
-    # (HarmonyOS does not register users in /etc/passwd)
-    patch_dir = File.expand_path("../../Patches/fauna-shell", __dir__)
-    pkg_dir = libexec/"lib/node_modules/fauna-shell"
-    Dir[File.join(patch_dir, "*.patch")].sort.each do |patch_file|
-      system "patch", "-p1", "-d", pkg_dir, "-i", patch_file
+    if OS.ohos?
+      # Fix os.userInfo() crash on HarmonyOS where getpwuid() returns NULL
+      # (HarmonyOS does not register users in /etc/passwd)
+      patch_dir = File.expand_path("../../Patches/fauna-shell", __dir__)
+      pkg_dir = libexec/"lib/node_modules/fauna-shell"
+      Dir[File.join(patch_dir, "*.patch")].sort.each do |patch_file|
+        system "patch", "-p1", "-d", pkg_dir, "-i", patch_file
+      end
     end
   end
 
