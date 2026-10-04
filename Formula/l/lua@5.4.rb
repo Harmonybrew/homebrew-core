@@ -7,18 +7,17 @@ class LuaAT54 < Formula
   revision 1
   compatibility_version 1
 
-  # Check for new releases until https://www.lua.org/versions.html#5.4
-  # says "There will be no further releases of Lua 5.4".
-  livecheck do
-    url "https://www.lua.org/ftp/"
-    regex(/href=.*?lua[._-]v?(5\.4(?:\.\d+)+)\.t/i)
-  end
-
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "988fb821d78f82710df64c5015a3bb820995af0219b0f7f54be3ff1855357a4f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "df90aeb9b58e4ca338b69c62faabba4351ea30986aa13bf6570e1f56e0ba8a2d"
   end
 
   keg_only :versioned_formula
+
+  # See: https://www.lua.org/versions.html#5.4
+  # Last release on 2026-08-25
+  deprecate! date: "2026-08-26", because: :unsupported
+  disable! date: "2027-08-26", because: :unsupported
 
   on_linux do
     depends_on "readline"
@@ -70,7 +69,7 @@ class LuaAT54 < Formula
     # We ship our own pkg-config file as Lua no longer provide them upstream.
     libs = %w[-llua -lm]
     libs << "-ldl" if OS.linux?
-    (lib/"pkgconfig/lua.pc").write <<~EOS
+    (lib/"pkgconfig/lua.pc").write <<~PC
       V=#{version.major_minor}
       R=#{version}
       prefix=#{opt_prefix}
@@ -90,7 +89,7 @@ class LuaAT54 < Formula
       Requires:
       Libs: -L${libdir} #{libs.join(" ")}
       Cflags: -I${includedir}
-    EOS
+    PC
 
     # Fix some software potentially hunting for different pc names.
     bin.install_symlink "lua" => "lua#{version.major_minor}"
