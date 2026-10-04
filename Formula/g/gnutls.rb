@@ -38,7 +38,9 @@ class Gnutls < Formula
   depends_on "pkgconf" => :build
   depends_on "texinfo" => :build
   depends_on "ca-certificates" => :no_linkage
-  depends_on "gettext"
+  # OHOS uses musl, which does not provide libintl, so gettext is still needed;
+  # upstream only depends on it on macOS.
+  depends_on "gettext" if OS.ohos?
   depends_on "gmp"
   depends_on "libidn2"
   depends_on "libtasn1"
@@ -46,11 +48,20 @@ class Gnutls < Formula
   depends_on "nettle"
   depends_on "p11-kit"
 
+  on_macos do
+    depends_on "gettext"
+  end
+
   # Backport support for building with older clang
   patch do
     url "https://gitlab.com/gnutls/gnutls/-/commit/29c2027c963cf559817d0da37c1fc2efd0c1bd6a.diff"
     sha256 "c0bfc0164ff131c9d2e1c4d0367430f8b767b64c9c21e0f408bd634d21fb0302"
+    type :backport
+    resolves "https://gitlab.com/gnutls/gnutls/-/merge_requests/2106"
   end
+
+  # Test performs a TLS handshake with expired.badssl.com
+  allow_network_access! :test
 
   def install
     # DANE support is disabled so GnuTLS does not have an indirect dependency on OpenSSL.
@@ -75,9 +86,8 @@ class Gnutls < Formula
     mv man1/"certtool.1", man1/"gnutls-certtool.1"
   end
 
-  def post_install
-    rm(pkgetc/"cert.pem") if (pkgetc/"cert.pem").exist?
-    pkgetc.install_symlink Formula["ca-certificates"].pkgetc/"cert.pem"
+  post_install_steps do
+    symlink "{{etc}}/ca-certificates/cert.pem", "{{pkgetc}}/cert.pem", overwrite: true
   end
 
   def caveats
