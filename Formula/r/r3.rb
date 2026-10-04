@@ -23,7 +23,8 @@ class R3 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1cc59a5f591eb2fd4e062adb5b881551910873fcd7a91f69c7c18dc6762348c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "500fe236d9a4893a49089325da2f8cd69cddaab991e208aa13ccce272ae83a1d"
   end
 
   depends_on "autoconf" => :build
