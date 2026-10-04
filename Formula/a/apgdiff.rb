@@ -12,7 +12,8 @@ class Apgdiff < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "508e01b170e9d5f717f448b505104bf3972960f556d3e7084bfc2ba747277080"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a08c1ccf91fb04ccbd3c27cffa1ba35a9923cb0e49bfd0fd2a91cddcbdfa9cf"
   end
 
   head do
