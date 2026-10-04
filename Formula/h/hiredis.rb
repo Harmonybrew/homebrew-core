@@ -5,7 +5,7 @@ class Hiredis < Formula
   sha256 "ca3180359a8b1275838a45415851f8cd5c411e27bdbf18f4823012e45507d2e4"
   license "BSD-3-Clause"
   revision 1
-  compatibility_version 1
+  compatibility_version 2
   head "https://github.com/redis/hiredis.git", branch: "master"
 
   bottle do
