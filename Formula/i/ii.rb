@@ -15,6 +15,8 @@ class Ii < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "902d7d8097a001af8b14afaeb5d5b0aa0b33edb082c98ba732d7ee7534027322"
   end
 
+  allow_network_access! :test
+
   def install
     # macOS already provides strlcpy
     if OS.mac?
