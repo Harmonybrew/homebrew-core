@@ -11,13 +11,18 @@ class Pax < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "70eb7fd542d8b642fea4770c88c85972dce4815d0d1be699a7a33a2431780998"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0b722f6b795c9f7147fe889708d0a13800c5e9029c8ac39a850a29df54e8604"
   end
 
   keg_only :provided_by_macos
 
-  patch do
-    file "Patches/pax/musl-fts.patch"
+  if OS.ohos?
+    # OpenHarmony uses musl, which lacks the BSD fts(3) API; bundle NetBSD's
+    # fts.c and add it to the build.
+    patch do
+      file "Patches/pax/musl-fts.patch"
+    end
   end
 
   def install
