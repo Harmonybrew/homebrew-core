@@ -7,7 +7,8 @@ class AwsRotateKey < Formula
   head "https://github.com/stefansundin/aws-rotate-key.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "36a939f5616498518602cd7f61a4d9cc385db22fbfe0e4bc0fd6d93eb7bcf726"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b48b0e340c2d081697ad899350dda9e00098ba588760e18b4f4f91ddbf2203c9"
   end
 
   depends_on "go" => :build
