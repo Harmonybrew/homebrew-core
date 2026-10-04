@@ -11,6 +11,7 @@ class Asn1c < Formula
 
   head do
     url "https://github.com/vlm/asn1c.git", branch: "master"
+
     depends_on "autoconf" => :build
     depends_on "automake" => :build
     depends_on "libtool" => :build
@@ -28,7 +29,7 @@ class Asn1c < Formula
   end
 
   test do
-    (testpath/"test.asn1").write <<~EOS
+    (testpath/"test.asn1").write <<~ASN1
       MyModule DEFINITIONS ::=
       BEGIN
 
@@ -44,7 +45,7 @@ class Asn1c < Formula
       MyInt ::= INTEGER (0..65535)
 
       END
-    EOS
+    ASN1
 
     system bin/"asn1c", "test.asn1"
   end
