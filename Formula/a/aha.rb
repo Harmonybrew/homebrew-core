@@ -10,6 +10,8 @@ class Aha < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "c42b88d9529b189e545f12b7fe18a12c454c44defa87c751352fcb8e08f91d9e"
   end
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
   end
