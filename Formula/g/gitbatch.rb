@@ -7,13 +7,20 @@ class Gitbatch < Formula
   head "https://github.com/isacikgoz/gitbatch.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e72defe4d117c6ec33fea41e6aec57cd6b1f001972593b927c787333447aca5f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "581e9e5cd55bc866fe98f04388d2aaebb35af81715a79e704acd2f6b86a9b6af"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/gitbatch"
+    system "go", "build", *std_go_args, "./cmd/gitbatch"
   end
 
   test do
