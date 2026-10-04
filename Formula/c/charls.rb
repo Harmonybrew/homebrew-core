@@ -8,10 +8,13 @@ class Charls < Formula
   head "https://github.com/team-charls/charls.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "93d3e60b8ae52a4fc58349783a509c1dfd7121f5c5315c21d9614d0404f599b1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5cddf75edc266a0c09343e1c01d5b5a0894fa8fb00ad7edb2f07a463479e66a6"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = %w[
