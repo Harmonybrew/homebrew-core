@@ -2,14 +2,15 @@ class Gitingest < Formula
   include Language::Python::Virtualenv
 
   desc "Turn any Git repository into a prompt-friendly text ingest for LLMs"
-  homepage "https://github.com/coderamp-labs/gitingest"
+  homepage "https://gitingest.com"
   url "https://files.pythonhosted.org/packages/d6/fe/a915f0c32a3d7920206a677f73c185b3eadf4ec151fb05aedd52e64713f7/gitingest-0.3.1.tar.gz"
   sha256 "4587cab873d4e08bdb16d612bb153c23e0ce59771a1d57a438239c5e39f05ebf"
   license "MIT"
   revision 8
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ada2b3a66711abc8c33c9ee52445604fb9b2fca5bc2646b6e47c102537fc120b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "216abc513df1c2c8d09cfa328f410b182d4f1dba41f31ffd4743e522893b65d1"
   end
 
   depends_on "rust" => :build # for tiktoken
