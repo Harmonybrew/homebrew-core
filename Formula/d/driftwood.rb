@@ -7,7 +7,8 @@ class Driftwood < Formula
   head "https://github.com/trufflesecurity/driftwood.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5926c99ed5f34866a945eb2d2a7c0b6d09d06da41ac5acbbd3b219f952363ef7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d50cc20d9a7074bc5a4429859966c45f1844a7582610995aacd3ff7d277faecf"
   end
 
   deprecate! date: "2025-04-27", because: :repo_archived, replacement_formula: "trufflehog"
@@ -16,8 +17,7 @@ class Driftwood < Formula
   depends_on "go" => :build
 
   def install
-    ldflags = "-s -w -X main.version=#{version}"
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
   end
 
   test do
