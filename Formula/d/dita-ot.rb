@@ -12,7 +12,8 @@ class DitaOt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2404cd9d995840490fb2bf202da2ddd42afba77fe26bb100a1b4cf97fc4e41a2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a968aad8c1d2f871abb5e2c729133b5220db6d1e1afc16ea31dfb090a793906"
   end
 
   depends_on "openjdk"
@@ -20,7 +21,7 @@ class DitaOt < Formula
   def install
     rm(Dir["bin/*.bat", "config/env.bat", "startcmd.*"])
     libexec.install Dir["*"]
-    (bin/"dita").write_env_script libexec/"bin/dita", JAVA_HOME: Formula["openjdk"].opt_prefix
+    (bin/"dita").write_env_script libexec/"bin/dita", JAVA_HOME: formula_opt_prefix("openjdk")
 
     # Build an `:all` bottle by removing doc file.
     rm libexec/"docsrc/topics/installing-via-homebrew.dita"
