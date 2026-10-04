@@ -12,7 +12,8 @@ class Butane < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "62ea36305947406d83540c579dce8ab9c955e816380e48863389d2b4b7af9382"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "275ee04613588a721876f6fc7995bbde03cbc5d173bfe8d43104787b79f69e93"
   end
 
   depends_on "go" => :build
