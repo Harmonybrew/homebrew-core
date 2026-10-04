@@ -6,7 +6,8 @@ class Grex < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "801ee3e10716ced777eb15e0f0699d05930b9d1f19c4e7556a332cc02c7e7746"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f27bffcc110ef78841478d2f410769257e6892a195df4cf03b377a35ce34bcd1"
   end
 
   depends_on "rust" => :build
