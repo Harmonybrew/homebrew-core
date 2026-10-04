@@ -10,7 +10,8 @@ class GiDocgen < Formula
   head "https://gitlab.gnome.org/GNOME/gi-docgen.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "35b269b9e4744f493b675ac261833271d2d37f6df359431259f8f33d7a10e768"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "53bb3a14e1ee10568f90fb0aa42105f0a8a0e11b0872a0a4f024622b52b0a7b0"
   end
 
   depends_on "python@3.14"
@@ -66,7 +67,7 @@ class GiDocgen < Formula
       website_url = "https://brew.sh/"
     TOML
 
-    (testpath/"brew.gir").write <<~EOS
+    (testpath/"brew.gir").write <<~XML
       <?xml version="1.0"?>
       <repository version="1.2"
                   xmlns="http://www.gtk.org/introspection/core/1.0"
@@ -79,7 +80,7 @@ class GiDocgen < Formula
           </record>
         </namespace>
       </repository>
-    EOS
+    XML
 
     output = shell_output("#{bin}/gi-docgen generate -C brew.toml brew.gir")
     assert_match "Creating namespace index file for brew-1.0", output
