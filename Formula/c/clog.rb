@@ -13,7 +13,8 @@ class Clog < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "615eaa91ed81062b4872cbaf6d57395276fb44d1aeb09a8edea443815b3b619c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "169af16cf9c87d945a1a97fb872c3288e2aa3cad9cecc167ad6bb1e440e13be9"
   end
 
   depends_on "cmake" => :build
