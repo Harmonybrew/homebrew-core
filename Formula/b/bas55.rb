@@ -11,7 +11,8 @@ class Bas55 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ef645fbc349efaa0226a1a8a91e40ac73b008e459831c6313a36f5500f2e678"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4bc72354f6f87a09f408a986a44ce55727c9565e7b1f479849b3a6378481d81"
   end
 
   def install
