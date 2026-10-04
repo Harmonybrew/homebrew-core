@@ -11,10 +11,17 @@ class Ares < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "21e7c0490a62bd13f23a12f94514854b29457592bcd7ee8a190139cdfc5458af"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b90400dd9b13f8ffa6895f1d707f2711137cf58cc281b38da83932f78cc94bc1"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
