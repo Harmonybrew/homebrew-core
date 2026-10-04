@@ -7,13 +7,20 @@ class ExcalidrawConverter < Formula
   head "https://github.com/sindrel/excalidraw-converter.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ff572570834e5d7d0a384c8d04a00b22021a9e22874abbf01ae888c44cd2fed"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "188ca318af33724261cea58c205b8c8ee0c7eccf8e203df600d738c7aa39056d"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X diagram-converter/cmd.version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X diagram-converter/cmd.version=#{version}")
     bin.install_symlink "excalidraw-converter" => "exconv"
   end
 
