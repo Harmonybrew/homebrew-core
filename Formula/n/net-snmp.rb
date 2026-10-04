@@ -14,7 +14,8 @@ class NetSnmp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ceaf019bc3cab5a6b93758e6054881d20cf82cd7ad59fdbdf7d2b9d347dc0d3b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d473601f6727c11ba9ff6d5dcb0b5affca07892fd375b3d7c185cb8258eeeb1"
   end
 
   keg_only :provided_by_macos
@@ -49,19 +50,25 @@ class NetSnmp < Formula
 
     system "autoreconf", "--force", "--install", "--verbose" if Hardware::CPU.arm?
 
-    # The OHOS SDK's `utmpx.h` defines `struct utmpx` but does not declare
-    # `getutxent()`, so `hr_system.c` fails to compile when `HAVE_UTMPX_H` is
-    # set. Force the `utmp` API instead, which the SDK provides.
-    ENV["ac_cv_header_utmpx_h"] = "no"
+    if OS.ohos?
+      # The OHOS SDK's `utmpx.h` defines `struct utmpx` but does not declare
+      # `getutxent()`, so `hr_system.c` fails to compile when `HAVE_UTMPX_H` is
+      # set. Force the `utmp` API instead, which the SDK provides.
+      ENV["ac_cv_header_utmpx_h"] = "no"
+    end
 
     system "./configure", *args, *std_configure_args
 
-    # `libnetsnmptrapd` references symbols from `libnetsnmpagent` (e.g.
-    # `send_v2trap`, `run_shell_command`), but the generated link rule only
-    # links the mibs and snmp libraries; link the agent library explicitly so
-    # the shared library has no unresolved symbols.
-    inreplace "apps/Makefile", /^(\t\$\(LIB_LD_CMD\) \$@ \$\{LLIBTRAPD_OBJS\} \$\(MIBLIB\))/,
-              "\\1 $(AGENTLIB)"
+    if OS.ohos?
+      # The OHOS toolchain rejects the shared library because of the unresolved
+      # symbols described below.
+      # `libnetsnmptrapd` references symbols from `libnetsnmpagent` (e.g.
+      # `send_v2trap`, `run_shell_command`), but the generated link rule only
+      # links the mibs and snmp libraries; link the agent library explicitly so
+      # the shared library has no unresolved symbols.
+      inreplace "apps/Makefile", /^(\t\$\(LIB_LD_CMD\) \$@ \$\{LLIBTRAPD_OBJS\} \$\(MIBLIB\))/,
+                "\\1 $(AGENTLIB)"
+    end
 
     system "make"
     # Work around snmptrapd.c:(.text+0x1e0): undefined reference to `dropauth'
