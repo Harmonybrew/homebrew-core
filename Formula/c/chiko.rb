@@ -7,7 +7,8 @@ class Chiko < Formula
   head "https://github.com/felangga/chiko.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5b7a641d1dfdf1c7e046873405673a4383f4ff2a58a5f4216693a245eb9651a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "43e1ee0fa610e7dc7e4eaa7bc7bbc0bacdfc8cea99e70db98e1708587400355d"
   end
 
   depends_on "go" => :build
