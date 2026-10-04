@@ -15,13 +15,18 @@ class OpensslAT35 < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "e2bfd5adae1b9e115c2704f18d5ce0ba05860615161d9ffe64359d0f00e36f83"
   end
 
-  patch do
-    file "Patches/openssl@3.5/0001-armcap-disable-sve2.patch"
+  # OpenHarmony: some devices have heterogeneous CPU cores where only part of
+  # the cores support SVE2. OpenSSL can probe SVE2 on a capable core and then
+  # run the SVE2 assembly on a core without SVE2, raising SIGILL. Disable SVE2.
+  if OS.ohos?
+    patch do
+      file "Patches/openssl@3.5/0001-armcap-disable-sve2.patch"
+    end
   end
 
   keg_only :versioned_formula
 
-  depends_on "ca-certificates"
+  depends_on "ca-certificates" => :no_linkage
 
   on_linux do
     resource "Test::Harness" do
@@ -55,8 +60,9 @@ class OpensslAT35 < Formula
       no-ssl3
       no-ssl3-method
       no-zlib
-      no-docs
     ]
+    # OpenHarmony: skip generating the documentation/man pages.
+    args << "no-docs" if OS.ohos?
     on_linux do
       args += (ENV.cflags || "").split
       args += (ENV.cppflags || "").split
@@ -85,7 +91,7 @@ class OpensslAT35 < Formula
     # This ensures where Homebrew's Perl is needed the Cellar path isn't
     # hardcoded into OpenSSL's scripts, causing them to break every Perl update.
     # Whilst our env points to opt_bin, by default OpenSSL resolves the symlink.
-    ENV["PERL"] = Formula["perl"].opt_bin/"perl" if which("perl") == Formula["perl"].opt_bin/"perl"
+    ENV["PERL"] = formula_opt_bin("perl")/"perl" if which("perl") == formula_opt_bin("perl")/"perl"
 
     arch_args = []
     if OS.mac?
@@ -108,13 +114,10 @@ class OpensslAT35 < Formula
     touch %w[certs private].map { |subdir| openssldir/subdir/".keepme" }
   end
 
-  def openssldir
-    etc/"openssl@3.5"
-  end
+  def openssldir = pkgetc
 
-  def post_install
-    rm(openssldir/"cert.pem") if (openssldir/"cert.pem").exist?
-    openssldir.install_symlink Formula["ca-certificates"].pkgetc/"cert.pem"
+  post_install_steps do
+    symlink "{{etc}}/ca-certificates/cert.pem", "{{pkgetc}}/cert.pem", overwrite: true
   end
 
   def caveats
