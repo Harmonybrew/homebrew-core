@@ -7,29 +7,30 @@ class Flyscrape < Formula
   head "https://github.com/philippta/flyscrape.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d541adfb127d707e738595e9d3de2443890f94c21f9fdcc31196f8e580398d1e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d3e89c28eefbae5f5166fdeed9eedd1a795f67b894fa743ed0992b3c22066cd"
   end
 
   depends_on "go" => :build
 
   uses_from_macos "sqlite"
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     tags = "osusergo,netgo,sqlite_omit_load_extension"
-    system "go", "build", *std_go_args(ldflags: "-s -w", tags:), "./cmd/flyscrape"
+    system "go", "build", *std_go_args(tags:), "./cmd/flyscrape"
 
     pkgshare.install "examples"
   end
 
   test do
-    test_config = pkgshare/"examples/hackernews.js"
-    return_status = OS.mac? ? 1 : 0
-    output = shell_output("#{bin}/flyscrape run #{test_config} 2>&1", return_status)
-    expected = if OS.mac?
-      "failed to create database file"
-    else
-      "\"url\": \"https://news.ycombinator.com/\""
-    end
-    assert_match expected, output
+    cp pkgshare/"examples/hackernews.js", testpath
+    output = shell_output("#{bin}/flyscrape run hackernews.js 2>&1")
+    assert_match "\"url\": \"https://news.ycombinator.com/\"", output
   end
 end
