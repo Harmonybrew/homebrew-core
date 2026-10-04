@@ -39,11 +39,16 @@ class Flex < Formula
   uses_from_macos "bison" => :build
   uses_from_macos "m4"
 
-  depends_on "gettext"
+  # OHOS needs gettext at runtime/build; upstream only depends on it on macOS.
+  depends_on "gettext" if OS.ohos?
+
+  on_macos do
+    depends_on "gettext"
+  end
 
   def install
     if build.head?
-      ENV.prepend_path "PATH", Formula["gnu-sed"].opt_libexec/"gnubin"
+      ENV.prepend_path "PATH", formula_opt_libexec("gnu-sed")/"gnubin"
 
       system "./autogen.sh"
     end
