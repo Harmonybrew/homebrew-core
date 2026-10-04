@@ -10,8 +10,8 @@ class Fades < Formula
   head "https://github.com/PyAr/fades.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa0542a8cee160bc0902dafaee5af5b8e96693b5eaee89b3bece3310c9537de7"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "94cb8927204d0869a46b0ee57a83981af5c5669e623548604ce56fb42f2d0363"
   end
 
   depends_on "python@3.14"
