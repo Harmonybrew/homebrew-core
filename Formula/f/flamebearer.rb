@@ -6,7 +6,8 @@ class Flamebearer < Formula
   license "ISC"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "052bd1547704567e6f6b97c96da30cca399f7efad12e49b4589c896990d24a4e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7d3d8f9f44de6e76a6c0416b931418c927afcace2307c027b0448e3299b6f4a"
   end
 
   depends_on "node"
@@ -22,7 +23,7 @@ class Flamebearer < Formula
       for (let i = 0; i < 5e6; i++) x += Math.sqrt(i);
       console.log(x);
     JS
-    system Formula["node"].bin/"node", "--cpu-prof", "--cpu-prof-dir=#{testpath}", testpath/"app.js"
+    system formula_opt_bin("node")/"node", "--cpu-prof", "--cpu-prof-dir=#{testpath}", testpath/"app.js"
     profile = testpath.glob("*.cpuprofile").first
 
     assert_match(/samples:\s+\d+/, shell_output("#{bin}/flamebearer #{profile}"))
