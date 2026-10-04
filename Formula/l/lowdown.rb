@@ -4,7 +4,7 @@ class Lowdown < Formula
   url "https://kristaps.bsd.lv/lowdown/snapshots/lowdown-3.2.1.tar.gz"
   sha256 "664afc7c00aadbaf16cdcf7dc464e64b529f432eba9dffc950acb0d55d1be90d"
   license "ISC"
-  compatibility_version 1
+  compatibility_version 3
   head "https://github.com/kristapsdz/lowdown.git", branch: "master"
 
   livecheck do
