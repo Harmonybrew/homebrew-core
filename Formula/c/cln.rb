@@ -12,7 +12,8 @@ class Cln < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f6510b6f749c72fe1cea6ac9e843ef1c8fbb5e68db4dd66893de7768e278926"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "371a3e7445c332db9c534b362eca88d74019f93b5e025cb1a492af205d53e39d"
   end
 
   head do
@@ -30,6 +31,9 @@ class Cln < Formula
   depends_on "gmp"
 
   def install
+    # Apple clang 21 miscompiles the negative-index-via-unsigned idiom in `cl_DS.h`, breaking `make check`
+    ENV.append_to_cflags "-fwrapv-pointer" if DevelopmentTools.clang_build_version >= 2100
+
     system "./autogen.sh" if build.head?
     system "./configure", *std_configure_args
     system "make"
