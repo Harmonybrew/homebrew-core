@@ -7,7 +7,8 @@ class Gotop < Formula
   head "https://github.com/xxxserxxx/gotop.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a91ee95bc9a786013ee0126021d5889a394b7ea7ff4fdf259a70128c35f0a65"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a846bfb2b57017cc0469d750d3043683097ba9846cab72903783adfed22c290"
   end
 
   depends_on "go" => :build
