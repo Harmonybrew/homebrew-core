@@ -6,7 +6,8 @@ class Gitbucket < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef11a377360a0c35abc6d78841e2b33c262fa9ed35d7672753067cac1e8d4cf7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "78d16828e6f12eabfb02f0473d955459139190c7bf5db486aa136e1a2eb11aab"
   end
 
   head do
@@ -32,12 +33,18 @@ class Gitbucket < Formula
   end
 
   service do
-    run [Formula["openjdk"].opt_bin/"java", "-Dmail.smtp.starttls.enable=true", "-jar", opt_libexec/"gitbucket.war",
-         "--host=127.0.0.1", "--port=8080"]
+    run [
+      formula_opt_bin("openjdk")/"java",
+      "-Dmail.smtp.starttls.enable=true",
+      "-jar",
+      opt_libexec/"gitbucket.war",
+      "--host=127.0.0.1",
+      "--port=8080",
+    ]
   end
 
   test do
-    java = Formula["openjdk"].opt_bin/"java"
+    java = formula_opt_bin("openjdk")/"java"
     fork do
       $stdout.reopen(testpath/"output")
       exec "#{java} -jar #{libexec}/gitbucket.war --port=#{free_port}"
