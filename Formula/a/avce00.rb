@@ -8,7 +8,8 @@ class Avce00 < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4285ca2e886eaf70aeecc963e86688811bd68f20067ffb1a685ec167e1964e70"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e75668d668b87f09dd9e28bcc793001a7a192ece41262932f0e591f360d98f3"
   end
 
   # Last release on 2006-08-17
