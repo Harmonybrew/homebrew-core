@@ -6,7 +6,8 @@ class Babel < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "651c2e44da2cc021ac2407e1130a9b88dbde97f1b4cdee9525ca1c7d8e40507e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f87086262b7238b3cd45f689cbe0831c7e59b91a5c1e3e714d5960bbe763c0e7"
   end
 
   depends_on "node"
@@ -14,9 +15,6 @@ class Babel < Formula
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
-
-    node_modules = libexec/"lib/node_modules/@babel/cli/node_modules"
-    deuniversalize_machos node_modules/"fsevents/fsevents.node" if OS.mac?
   end
 
   test do
