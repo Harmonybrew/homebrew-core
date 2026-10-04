@@ -7,7 +7,8 @@ class Gqlplus < Formula
   revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e879be5e9a28aaf642b8aefce5b66c85acea7070fd8e43632740bacefc2753c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a96dcd71dfd2fbf47971bfc2cde9c166051d450194693f15728a4266b5fa463b"
   end
 
   # readline's license is incompatible with GPL-2.0-only.
@@ -15,8 +16,8 @@ class Gqlplus < Formula
   depends_on "libedit"
 
   def install
-    ENV.append_to_cflags "-I#{Formula["libedit"].opt_libexec}/include"
-    ENV.append "LDFLAGS", "-L#{Formula["libedit"].opt_libexec}/lib"
+    ENV.append_to_cflags "-I#{formula_opt_libexec("libedit")}/include"
+    ENV.append "LDFLAGS", "-L#{formula_opt_libexec("libedit")}/lib"
 
     # Fix compile with newer Clang
     ENV.append_to_cflags "-Wno-implicit-function-declaration" if DevelopmentTools.clang_build_version >= 1403
