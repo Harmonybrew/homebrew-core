@@ -17,9 +17,15 @@ class Aptly < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     system "go", "generate"
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.Version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}")
 
     bash_completion.install "completion.d/aptly"
     zsh_completion.install "completion.d/_aptly"
