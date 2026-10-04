@@ -7,7 +7,8 @@ class EasyRsa < Formula
   head "https://github.com/OpenVPN/easy-rsa.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e098d9edb86bc81e076b5285016e07d1d6d10068c42c8f47af215b9e6784ad7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdb7f7e1a099c5458191761b16264d05dbbabb0c9250f49168c9a2de308a9855"
   end
 
   depends_on "openssl@4"
