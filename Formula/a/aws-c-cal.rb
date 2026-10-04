@@ -8,7 +8,8 @@ class AwsCCal < Formula
   compatibility_version 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "98959f32850a23883a03e123a0e58dc000dc90d7dd38699c2eaa2ca11fc56402"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "acb71d7089d078093b882fafd63d06c611ddca8515361daed04544a31cda3810"
   end
 
   depends_on "cmake" => :build
