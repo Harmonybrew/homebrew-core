@@ -7,13 +7,20 @@ class Deck < Formula
   head "https://github.com/k1LoW/deck.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "31e6ab4173687f7d8a1e4a1898b3764ef502a349d1bf9d30737591ff957d9530"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eef6c3bae592bcefc6fbae9955d838d45a393243b4842e01f8bcacb1f59abb75"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/deck"
+    system "go", "build", *std_go_args, "./cmd/deck"
 
     generate_completions_from_executable(bin/"deck", shell_parameter_format: :cobra)
   end
