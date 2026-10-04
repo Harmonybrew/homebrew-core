@@ -7,7 +7,8 @@ class Abduco < Formula
   head "https://github.com/martanne/abduco.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ded4c2b2dd875b9f5258ed2455ec626dcf8329676fe9c40cf5f2a13e4604ce58"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86cde2240cd765ada7782a4ef7f01eaa1ef7c7ce23d6faeab0c8e78f8265220d"
   end
 
   deny_network_access!
