@@ -7,10 +7,13 @@ class Emp < Formula
   head "https://github.com/remind101/empire.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b676a2304f66f918cdba8051a10d79a591a5354a030c23f97e5bb62cfbcf2ee"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "40c15b7b0ab9ab01d824ea9975eb581b68b260ef2b1d197a6b064da33159bfaa"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
 
   def install
     ENV["GOPATH"] = buildpath
