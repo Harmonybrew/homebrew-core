@@ -7,7 +7,8 @@ class D2 < Formula
   head "https://github.com/d2lang/d2.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c96acd75484aa7286399d13a9954fafcea5375c4afdd886ec5d171f99deaef4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e5d6829b3bf591921557b2ed21e7b0f63bec00783cf3362760dbe6864a0c1cb"
   end
 
   depends_on "go" => :build
