@@ -7,15 +7,18 @@ class Cheat < Formula
   head "https://github.com/cheat/cheat.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ff6a7008f8acef5f9c0c70efb205567994ae1d773e17a1574be562659434b06"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8dab31f595e58e5e2f207327086972e044bcbab5bb53a55f755299bdb42db2c5"
   end
 
   depends_on "go" => :build
 
   conflicts_with "bash-snippets", because: "both install a `cheat` executable"
 
+  deny_network_access!
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/cheat"
+    system "go", "build", *std_go_args, "./cmd/cheat"
 
     generate_completions_from_executable(bin/"cheat", "--completion", shells: [:bash, :zsh, :fish, :pwsh])
 
