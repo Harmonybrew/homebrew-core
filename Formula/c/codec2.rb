@@ -20,19 +20,22 @@ class Codec2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f4d321e46d064852750ebab2642f908c4ced6d865be8fe4e9181d37b1e6662f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "75c5bd6ebfb1853060e9a9aa799a141c49dafcc2da4619e490ce185e44793d0e"
   end
 
   depends_on "cmake" => :build
 
-  def install
-    mkdir "build_osx" do
-      system "cmake", "..", *std_cmake_args, "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-rpath,#{rpath}"
-      system "make", "install"
+  deny_network_access!
 
-      bin.install "demo/c2demo"
-      bin.install Dir["src/c2*"]
-    end
+  def install
+    system "cmake", "-S", ".", "-B", "build", *std_cmake_args,
+                    "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-rpath,#{rpath}"
+    system "cmake", "--build", "build"
+    system "cmake", "--install", "build"
+
+    bin.install "build/demo/c2demo"
+    bin.install Dir["build/src/c2*"]
   end
 
   test do
