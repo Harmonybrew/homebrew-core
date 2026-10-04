@@ -7,7 +7,8 @@ class Cjson < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3fd4f23572ba5ffb57ece5ba4871980de953f2200d3777b43ae31a9bcea7a4f2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c75a26bc0e3eac9786f7b9625918e9f3348c884fbe6a71427dafbb65bc29121"
   end
 
   depends_on "cmake" => :build
@@ -18,6 +19,8 @@ class Cjson < Formula
     url "https://github.com/DaveGamble/cJSON/commit/887642c0a93bd8a6616bf90daacac0ea7d4b095e.patch?full_index=1"
     sha256 "98c2d5ef6cf325ccd089bf4301b0d07e453d4c6276d38a36306c50f106baec82"
   end
+
+  deny_network_access!
 
   def install
     args = %W[
