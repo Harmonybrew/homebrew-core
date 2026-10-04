@@ -7,13 +7,20 @@ class Dockviz < Formula
   head "https://github.com/justone/dockviz.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ae3cdfb6c8a0564909eb05c9f0b443e64cea60a5b489062b71d88fa00f82bc1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9652dd56a0f3a7458ccde49acab3642f103a4c4d8ceb704fde9fda173c09726b"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
