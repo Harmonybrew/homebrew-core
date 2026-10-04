@@ -17,9 +17,11 @@ class Atop < Formula
   depends_on "ncurses"
   depends_on "zlib-ng-compat"
 
-  # musl libc (OHOS) lacks glibc's qsort_r; ship a shim reimplemented on qsort.
-  patch do
-    file "Patches/atop/0001-add-qsort_r-shim-for-musl-libc.patch"
+  if OS.ohos?
+    # musl libc (OHOS) lacks glibc's qsort_r; ship a shim reimplemented on qsort.
+    patch do
+      file "Patches/atop/0001-add-qsort_r-shim-for-musl-libc.patch"
+    end
   end
 
   def install
