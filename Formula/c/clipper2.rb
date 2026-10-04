@@ -11,7 +11,8 @@ class Clipper2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "67a9df0f8adc6800c4548254ee536ba5166c56fba1df53281420d40d38edeb44"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2249f62d4dddea4a4451ef6441cd6aa0be5cee57d3c016830c83d2d8651a54cf"
   end
 
   depends_on "cmake" => :build
