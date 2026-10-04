@@ -13,10 +13,17 @@ class BrigadeCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bcb209e6fafb9dc38194542bff8a00ae43213be6180c284c5010e6bbd6a5151a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8421de23615f49a88fd0223c27c54b7deaaa60a53be6755d07f3e030ac5415cf"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download", "-C", "v2"
+  end
 
   def install
     ENV["SKIP_DOCKER"] = "true"
