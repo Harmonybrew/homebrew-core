@@ -14,7 +14,8 @@ class Glm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "597c8f6a6dcdfdf80a1bda8995b1ff10f9e77d95af5430f7a58179813781ef99"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bcebfb9f3c8d53c0779dc277704d15b0e496c00d8bd42b6790d4496ad69121d2"
   end
 
   depends_on "cmake" => :build
