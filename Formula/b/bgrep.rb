@@ -4,10 +4,11 @@ class Bgrep < Formula
   url "https://github.com/tmbinc/bgrep/archive/refs/tags/bgrep-0.3.tar.gz"
   sha256 "a54ad3101150d750c180718b487406bef630f062a5ef30fde59be10a7caaaf1e"
   license "BSD-2-Clause"
-  head "https://github.com/tmbinc/bgrep.git", branch: "master"
+  head "https://github.com/tmbinc/bgrep.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f921bbcfcaaab18e9ed9252f175b0011efa44a576407f05143d32c64bcb9e8a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "952dedda82f115490e6adc05a5c11aaf6f5ab95857d157399a619024c0295f3f"
   end
 
   def install
