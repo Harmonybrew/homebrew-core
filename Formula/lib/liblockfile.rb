@@ -20,7 +20,8 @@ class Liblockfile < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "114beebd25b3389c1984bd067130dc6539112648d2395f0f9702f1efa59f09a2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "04381985edcf1bd25b313c6ab638c1300bb93cb33a3f271cd88bdabc85bae5e0"
   end
 
   def install
