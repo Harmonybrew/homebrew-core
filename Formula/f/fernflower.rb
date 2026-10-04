@@ -12,7 +12,8 @@ class Fernflower < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf3a3efaeb4a2fef3b23f54e296361db11c7b645008f528d920c8c8678d1db4c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d8fd8f8869c498de725f73dbfdba520d10c237764cacf4e8748963cdf12675a"
   end
 
   depends_on "openjdk"
@@ -29,7 +30,7 @@ class Fernflower < Formula
       }
     JAVA
 
-    system Formula["openjdk"].opt_bin/"javac", "Main.java"
+    system formula_opt_bin("openjdk")/"javac", "Main.java"
     (testpath/"out").mkpath
     system bin/"fernflower", "Main.class", "out"
 
