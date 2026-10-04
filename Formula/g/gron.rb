@@ -7,7 +7,8 @@ class Gron < Formula
   head "https://github.com/tomnomnom/gron.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "24f7d4d87368f7639b5f2ec5024276d2c04b7dd301a5bfffc83ef58d89efe6f4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "197b4e9d21464ff4c292568be1e39929beb5cb84f4866859be2aa7e37b82e9f9"
   end
 
   depends_on "go" => :build
