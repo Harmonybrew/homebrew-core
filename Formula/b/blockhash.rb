@@ -8,7 +8,8 @@ class Blockhash < Formula
   head "https://github.com/commonsmachinery/blockhash.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3023d7c3e2c9c864acd6a1da02118e41eeda643d49cc3f7be77688a380a13755"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed9eb9bdc40c61703136dbf1e5efc46952bdfa3a3551cdcd474a54cded75187a"
   end
 
   depends_on "pkgconf" => :build
@@ -20,7 +21,11 @@ class Blockhash < Formula
     system "python3", "./waf", "configure", "--prefix=#{prefix}"
     # pkg-config adds -fopenmp flag during configuring
     # This fails the build on system clang, and OpenMP is not used in blockhash
-    inreplace "build/c4che/_cache.py", "-fopenmp", ""
+    # Upstream dropped this workaround in its imagemagick revision bump, but the
+    # OHOS clang toolchain still hits the same -fopenmp failure, so keep it here.
+    if OS.ohos?
+      inreplace "build/c4che/_cache.py", "-fopenmp", ""
+    end
     system "python3", "./waf"
     system "python3", "./waf", "install"
   end
