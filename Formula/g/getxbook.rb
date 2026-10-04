@@ -16,6 +16,8 @@ class Getxbook < Formula
 
   depends_on "openssl@3"
 
+  deny_network_access!
+
   def install
     system "make", "CC=#{ENV.cc}", "PREFIX=#{prefix}"
     bin.install "getgbook", "getabook", "getbnbook"
