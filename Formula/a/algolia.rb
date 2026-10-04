@@ -1,5 +1,5 @@
 class Algolia < Formula
-  desc "CLI for Algolia"
+  desc "Command-line tool to manage Algolia applications, accounts, and search resources"
   homepage "https://www.algolia.com/doc/tools/cli/get-started"
   url "https://github.com/algolia/cli/archive/refs/tags/v1.17.0.tar.gz"
   sha256 "0234fda05d6351fec58b8749ba618054db9d783a202c142c246eef12b35d200e"
@@ -12,8 +12,14 @@ class Algolia < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/algolia/cli/pkg/version.Version=#{version}"
+    ldflags = "-X github.com/algolia/cli/pkg/version.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/algolia"
 
     generate_completions_from_executable(bin/"algolia", shell_parameter_format: :cobra)
