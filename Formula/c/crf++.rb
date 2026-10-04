@@ -17,7 +17,8 @@ class Crfxx < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1bcd1f02839f2981e021096d49a249358e8149785dec6f60361beefe69bce0a0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d163295d279eea4d95b272349a7a4f319e3c3a80f3d54ea190a66437fbc3ea7"
   end
 
   # Fix -flat_namespace being used on Big Sur and later.
