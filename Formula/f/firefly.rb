@@ -12,7 +12,8 @@ class Firefly < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "713e0450b0e8d1bc0133f5268055d67a69573eb3c7273e90913cb68201e1734b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d913ec83b3fb80656f88eacb67626302819d394f5efa742ff04f03cd4da5077"
   end
 
   depends_on "go" => :build
