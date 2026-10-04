@@ -7,7 +7,8 @@ class CpuFeatures < Formula
   head "https://github.com/google/cpu_features.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5d23ea4130d235a6df96d8a3216c7cc38108d3f7cb1375ab7dcf3658091d332"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed04fa00605a07aca15fd3d6a4dc434208197cfafbb6369240cc47b011ef6ed6"
   end
 
   depends_on "cmake" => :build
