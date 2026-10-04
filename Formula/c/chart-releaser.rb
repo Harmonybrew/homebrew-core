@@ -13,9 +13,14 @@ class ChartReleaser < Formula
   depends_on "go" => :build
   depends_on "helm" => :test
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/helm/chart-releaser/cr/cmd.Version=#{version}
       -X github.com/helm/chart-releaser/cr/cmd.GitCommit=#{tap.user}
       -X github.com/helm/chart-releaser/cr/cmd.BuildDate=#{time.iso8601}
