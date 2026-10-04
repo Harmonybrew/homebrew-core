@@ -7,14 +7,21 @@ class Gokey < Formula
   head "https://github.com/cloudflare/gokey.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f3e61855cbe4b7471f7577961edc6d57d8f60c4bfc72433dc5ddcc414954a88"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d154c21cc7d43f2056a6af334bf51d238a60f8e3a4bfb57e58d1d807f9b982a"
   end
 
   depends_on "go" => :build
   depends_on "go-md2man" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/gokey"
+    system "go", "build", *std_go_args, "./cmd/gokey"
 
     system "go-md2man", "-in=gokey.1.md", "-out=gokey.1"
     man1.install "gokey.1"
