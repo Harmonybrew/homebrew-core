@@ -7,11 +7,14 @@ class Editorconfig < Formula
   head "https://github.com/editorconfig/editorconfig-core-c.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c20c9bc201c900680d22a793c7a1000fb21be4946d44ceb6a3a777d2cc952d0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a784ccc1bec9382b0b089d89b80802a7e5874c542277d57af96795a1eda4fcf9"
   end
 
   depends_on "cmake" => :build
   depends_on "pcre2"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DCMAKE_INSTALL_RPATH=#{rpath}", *std_cmake_args
