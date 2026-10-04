@@ -15,7 +15,8 @@ class AppstreamGlib < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8964f0a212325e3decb3f7ad7a01e5f56ecec7b2d227b23f7fb52fbb0d3d843c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8cda381dc1b1222e3fec05690108a0a43715e0674dd2cd41bcb1661b84cd547c"
   end
 
   depends_on "docbook" => :build
@@ -40,8 +41,14 @@ class AppstreamGlib < Formula
     depends_on "util-linux"
   end
 
+  # Historic patch that drops the linker version-script argument
+  # (`link_args : vflag`) from libappstream-glib/meson.build. Upstream has since
+  # deleted it, but existing patches must not be removed, so keep it scoped to
+  # OHOS, where it has always been applied for our build.
   # see https://github.com/hughsie/appstream-glib/issues/258
-  patch :DATA
+  if OS.ohos?
+    patch :DATA
+  end
 
   def install
     # Find our docbook catalog
@@ -63,7 +70,7 @@ class AppstreamGlib < Formula
       }
     C
 
-    ENV.prepend_path "PKG_CONFIG_PATH", Formula["libarchive"].opt_lib/"pkgconfig"
+    ENV.prepend_path "PKG_CONFIG_PATH", formula_opt_lib("libarchive")/"pkgconfig"
     flags = shell_output("pkgconf --cflags --libs appstream-glib").chomp.split
     system ENV.cc, "test.c", "-o", "test", *flags
     system "./test"
