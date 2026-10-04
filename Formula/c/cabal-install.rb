@@ -37,8 +37,15 @@ class CabalInstall < Formula
     end
     on_linux do
       on_arm do
-        url "https://downloads.haskell.org/~cabal/cabal-install-3.14.2.0/cabal-install-3.14.2.0-aarch64-linux-alpine3_18.tar.xz"
-        sha256 "f2728933bb42aef1e202d946854140f2aa02f26a8c74f6aabb93932a79a6aec4"
+        if OS.ohos?
+          # OpenHarmony is musl-based, so upstream's glibc (deb10) bootstrap
+          # binary cannot run here; use the musl (alpine) build instead.
+          url "https://downloads.haskell.org/~cabal/cabal-install-3.14.2.0/cabal-install-3.14.2.0-aarch64-linux-alpine3_18.tar.xz"
+          sha256 "f2728933bb42aef1e202d946854140f2aa02f26a8c74f6aabb93932a79a6aec4"
+        else
+          url "https://downloads.haskell.org/~cabal/cabal-install-3.14.2.0/cabal-install-3.14.2.0-aarch64-linux-deb10.tar.xz"
+          sha256 "63ee40229900527e456bb71835d3d7128361899c14e691cc7024a5ce17235ec3"
+        end
       end
       on_intel do
         url "https://downloads.haskell.org/~cabal/cabal-install-3.14.2.0/cabal-install-3.14.2.0-x86_64-linux-ubuntu20_04.tar.xz"
@@ -47,25 +54,29 @@ class CabalInstall < Formula
     end
   end
 
-  # resolv-0.2.0.3 C FFI uses glibc-specific `_res` global variable
-  # which is not available on OpenHarmony (musl libc). We ship a patched copy.
-  resource "resolv-src" do
-    url "https://hackage.haskell.org/package/resolv-0.2.0.3/resolv-0.2.0.3.tar.gz"
-    sha256 "7702a48ab88b2ccbb78d4c4748f70a0bca2347b603daa2eb8ab014439d577103"
+  if OS.ohos?
+    # resolv-0.2.0.3 C FFI uses glibc-specific `_res` global variable
+    # which is not available on OpenHarmony (musl libc). We ship a patched copy.
+    resource "resolv-src" do
+      url "https://hackage.haskell.org/package/resolv-0.2.0.3/resolv-0.2.0.3.tar.gz"
+      sha256 "7702a48ab88b2ccbb78d4c4748f70a0bca2347b603daa2eb8ab014439d577103"
 
-    patch do
-      file "Patches/cabal-install/0001-add-resolv-musl-support.patch"
+      patch do
+        file "Patches/cabal-install/0001-add-resolv-musl-support.patch"
+      end
     end
   end
 
   def install
-    # Use patched resolv as a local package
-    (buildpath/"vendor").mkpath
-    resource("resolv-src").stage(buildpath/"vendor/resolv")
-    (buildpath/"cabal.project").write <<~EOS
-      packages: .
-      packages: vendor/resolv
-    EOS
+    if OS.ohos?
+      # Use patched resolv as a local package
+      (buildpath/"vendor").mkpath
+      resource("resolv-src").stage(buildpath/"vendor/resolv")
+      (buildpath/"cabal.project").write <<~EOS
+        packages: .
+        packages: vendor/resolv
+      EOS
+    end
 
     resource("bootstrap").stage(buildpath/"bin")
     cabal = buildpath/"bin/cabal"
@@ -81,4 +92,3 @@ class CabalInstall < Formula
     system bin/"cabal", "--config-file=#{testpath}/config", "info", "Cabal"
   end
 end
-
