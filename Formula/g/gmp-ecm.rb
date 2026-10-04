@@ -7,7 +7,8 @@ class GmpEcm < Formula
   head "https://gitlab.inria.fr/zimmerma/ecm.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "659d1b4a047a857039df485168544849bc8f373ca45934e32da0b7c051f6883f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "453de7566faa14e59437f46d7843d4a01c711597cc3f121bae0ce08747cd9306"
   end
 
   depends_on "autoconf" => :build
