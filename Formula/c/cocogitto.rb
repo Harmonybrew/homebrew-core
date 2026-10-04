@@ -6,7 +6,8 @@ class Cocogitto < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "41ead8f1b37368c2e444752af066c78c9609947cb9a6ca9ce8521a802a321ef7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b82d6f76cf54c0b06dbf1261d27ac81051dd5b70776f74c26272555501fb2e1"
   end
 
   depends_on "pkgconf" => :build
