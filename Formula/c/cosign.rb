@@ -8,15 +8,21 @@ class Cosign < Formula
   head "https://github.com/sigstore/cosign.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85270719bb0fe60691869357ed9af65341c26568055a2f7baf3caa25b8c96084"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce3135efba74589cb8b1cadfaa2a80cf98f084520e2d7764905e59d5cd22315f"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     pkg = "sigs.k8s.io/release-utils/version"
     ldflags = %W[
-      -s -w
       -X #{pkg}.gitVersion=#{version}
       -X #{pkg}.gitCommit=#{Utils.git_head}
       -X #{pkg}.gitTreeState="clean"
