@@ -9,7 +9,8 @@ class GitDeleteMergedBranches < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b5aa6fa69c085c8df945e4942108091a4853a9df36be019247cd9a51a67dd4a3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e9f83b7c0285c49c191f6e351ce25fd08320e9733e01c0087a3abe4cf2865a9"
   end
 
   depends_on "python@3.14"
@@ -41,8 +42,14 @@ class GitDeleteMergedBranches < Formula
     clone = testpath/"clone"
 
     cd origin do
-      system "git", "config", "--global", "init.defaultBranch", "master"
-      system "git", "init"
+      # Harmonybrew: on OHOS the initial branch is selected through the global git
+      # config; upstream initializes it directly with `git init --initial-branch`.
+      if OS.ohos?
+        system "git", "config", "--global", "init.defaultBranch", "master"
+        system "git", "init"
+      else
+        system "git", "init", "--initial-branch", "master"
+      end
       system "git", "config", "user.name", "BrewTestBot"
       system "git", "config", "user.email", "BrewTestBot@example.com"
       system "git", "commit", "--allow-empty", "-m", "Initial commit"
