@@ -7,17 +7,24 @@ class Goyacc < Formula
   head "https://gitlab.com/cznic/goyacc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d7a363861c045746cf7a7c9cfe0ffa532c131f5ab748128acc230b2e0f22e45"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b5cb17ca5861ab92317216ae0b6b5601e4073b8244066b074423dd3016114da8"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
-    (testpath/"test.y").write <<~EOS
+    (testpath/"test.y").write <<~YACC
       %{
       package main
       %}
@@ -37,7 +44,7 @@ class Goyacc < Formula
             | NUM           { $$ = $1; }
             ;
       %%
-    EOS
+    YACC
 
     system bin/"goyacc", "-o", "test.go", "test.y"
     assert_match "package main", (testpath/"test.go").read
