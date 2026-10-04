@@ -7,7 +7,8 @@ class Code2prompt < Formula
   head "https://github.com/mufeedvh/code2prompt.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "596560d2af9bc283976d6e66672d39a08c0a1cea511001fb6c8851344ea4f7fb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3605a0c7e2bbd03a46163e34fc721815040115d7ab274d6f49ab99b4af66fb57"
   end
 
   depends_on "pkgconf" => :build
