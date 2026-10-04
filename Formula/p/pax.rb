@@ -16,8 +16,12 @@ class Pax < Formula
 
   keg_only :provided_by_macos
 
-  patch do
-    file "Patches/pax/musl-fts.patch"
+  if OS.ohos?
+    # OpenHarmony uses musl, which lacks the BSD fts(3) API; bundle NetBSD's
+    # fts.c and add it to the build.
+    patch do
+      file "Patches/pax/musl-fts.patch"
+    end
   end
 
   def install
