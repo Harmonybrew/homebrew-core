@@ -19,11 +19,13 @@ class CdDiscid < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7836060456fca0222bc1a8f92cb0c7bbde633eaf62a68041d70313a6c2498193"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "92c316ffb70da9be195e4a3f27b17dd35ef86ee07110f2d50ed1460675e499bc"
   end
 
   # Last commit was 9 years ago, upstream site is gone
   deprecate! date: "2025-10-16", because: :unmaintained
+  disable! date: "2026-10-16", because: :unmaintained
 
   def install
     system "make", "CC=#{ENV.cc}"
