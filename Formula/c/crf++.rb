@@ -2,7 +2,7 @@ class Crfxx < Formula
   desc "Conditional random fields for segmenting/labeling sequential data"
   homepage "https://taku910.github.io/crfpp/"
   url "https://mirrors.sohu.com/gentoo/distfiles/f2/CRF%2B%2B-0.58.tar.gz"
-  mirror "https://drive.google.com/uc?id=0B4y35FiV1wh7QVR6VXJ5dWExSTQ&export=download"
+  mirror "https://drive.google.com/uc?id=1lEwSRLAXpPnlPMPv8fx48y13Xy5eHNU9&export=download"
   sha256 "9d1c0a994f25a5025cede5e1d3a687ec98cd4949bfb2aae13f2a873a13259cb2"
   license any_of: ["LGPL-2.1-only", "BSD-3-Clause"]
   head "https://github.com/taku910/crfpp.git", branch: "master"
@@ -17,7 +17,8 @@ class Crfxx < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1bcd1f02839f2981e021096d49a249358e8149785dec6f60361beefe69bce0a0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d163295d279eea4d95b272349a7a4f319e3c3a80f3d54ea190a66437fbc3ea7"
   end
 
   # Fix -flat_namespace being used on Big Sur and later.
