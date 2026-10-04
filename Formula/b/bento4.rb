@@ -13,7 +13,8 @@ class Bento4 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "898b474a80dd272848ee0473e2e7d5302d661630e9bd1dfd0ce65e966969470a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e7c4774cac01f1bb597fe68d8c53be24e4e9d408c47d5ea35aa9102ae407563"
   end
 
   depends_on "cmake" => :build
