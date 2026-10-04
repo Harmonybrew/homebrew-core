@@ -6,10 +6,13 @@ class AmplAsl < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aaac9ea6c74e9e411f55207afa683805f69d0e14f9d102cd842d53880586d50f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "52a87ce4742debdb6b6eaf71eca95d47cf43b74a02907bd8d25eeed94fd9d0bb"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = %w[
