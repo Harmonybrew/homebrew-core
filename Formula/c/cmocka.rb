@@ -7,7 +7,8 @@ class Cmocka < Formula
   head "https://git.cryptomilk.org/projects/cmocka.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2c2218dbb45c75987b9fed1a6d7fed61f513bec4044a3b2389e6f52605ab831"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f532d78b88fe105fc0467728bf722c02c7c68e0f5332388566f666bf76d48646"
   end
 
   depends_on "cmake" => :build
