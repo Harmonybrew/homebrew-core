@@ -7,14 +7,20 @@ class BazelRemote < Formula
   head "https://github.com/buchgr/bazel-remote.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d54475b2ea2ec2c2f1e994645e4a499ce104d30beb9bf85d756227ece57af2df"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba54bc3444429559da3454b9f102aa648edbda80e20dbfeac87578be1ccf7afa"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.gitCommit=#{version}"
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags: "-X main.gitCommit=#{version}")
   end
 
   test do
