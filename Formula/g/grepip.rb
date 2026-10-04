@@ -17,8 +17,10 @@ class Grepip < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./grepip"
+    system "go", "build", *std_go_args, "./grepip"
 
     generate_completions_from_executable(bin/"grepip", shell_parameter_format: "--completions-")
   end
