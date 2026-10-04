@@ -13,8 +13,6 @@ class Fish < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
-  pour_bottle? only_if: :default_prefix
-
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "b69900762789eb3d807fa99ee29bfddcc5e8ed7e33c1ad368cf461b5112f5ad2"
   end
@@ -24,8 +22,11 @@ class Fish < Formula
   depends_on "sphinx-doc" => :build
   depends_on "pcre2"
 
-  patch do
-    file "Patches/fish/sscanf_fix.patch"
+  if OS.ohos?
+    # Rust's libc crate exposes no sscanf for musl/OHOS, so declare it directly.
+    patch do
+      file "Patches/fish/sscanf_fix.patch"
+    end
   end
 
   def install
@@ -37,12 +38,6 @@ class Fish < Formula
                     "-Dextra_confdir=#{HOMEBREW_PREFIX}/share/fish/vendor_conf.d"
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
-  end
-
-  def post_install
-    (pkgshare/"vendor_functions.d").mkpath
-    (pkgshare/"vendor_completions.d").mkpath
-    (pkgshare/"vendor_conf.d").mkpath
   end
 
   test do
