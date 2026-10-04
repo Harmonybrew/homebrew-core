@@ -11,7 +11,8 @@ class Abcm2ps < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fbd7725114ac828f92a6eb0edcc7d65b1cc9e08e04a46ca2ceb6a15caddb2052"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "293b827fbcece171f9d1d2549d6133fe0b4a8d07c1606ba2540649f77d577d3e"
   end
 
   depends_on "pkgconf" => :build
@@ -21,10 +22,12 @@ class Abcm2ps < Formula
     depends_on "gnu-sed" => :build
   end
 
+  deny_network_access!
+
   def install
     if OS.mac?
-      ENV.prepend_path "PATH", Formula["gnu-sed"].libexec/"gnubin"
-      ENV.prepend_path "PATH", Formula["coreutils"].libexec/"gnubin"
+      ENV.prepend_path "PATH", formula_opt_libexec("gnu-sed")/"gnubin"
+      ENV.prepend_path "PATH", formula_opt_libexec("coreutils")/"gnubin"
     end
 
     system "./configure", "--prefix=#{prefix}"
