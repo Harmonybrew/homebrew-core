@@ -1,6 +1,6 @@
 class LaceworkCli < Formula
   desc "CLI for managing Lacework"
-  homepage "https://docs.lacework.com/cli"
+  homepage "https://github.com/lacework/go-sdk"
   url "https://github.com/lacework/go-sdk.git",
       tag:      "v2.19.1",
       revision: "ce6c365de09686761e71f43d5890051f193883f6"
@@ -23,7 +23,6 @@ class LaceworkCli < Formula
 
   def install
     ldflags = %W[
-      -s -w
       -X github.com/lacework/go-sdk/v2/cli/cmd.Version=#{version}
       -X github.com/lacework/go-sdk/v2/cli/cmd.GitSHA=#{Utils.git_head}
       -X github.com/lacework/go-sdk/v2/cli/cmd.HoneyDataset=lacework-cli-prod
