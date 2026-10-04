@@ -11,10 +11,13 @@ class Ctre < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c718692e5e547c50b3f461f407fe9c911adbe4e6e0c4ffa6bf215c3033bae2c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "184084f6305d023827a7196380265cde5069a22f87952a782dcea799c0fcf5e3"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
