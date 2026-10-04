@@ -17,18 +17,25 @@ class Lazygit < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"
-    ldflags = "-s -w -X main.version=#{version} -X main.buildSource=#{tap.user}"
+    ldflags = "-X main.version=#{version} -X main.buildSource=#{tap.user}"
     system "go", "build", "-mod=vendor", *std_go_args(ldflags:)
   end
 
   test do
+    assert_match version.to_s, shell_output("#{bin}/lazygit -v")
+
     system "git", "init", "--initial-branch=main"
 
-    output = shell_output("#{bin}/lazygit log 2>&1", 1)
-    assert_match "An error occurred", output
-
-    assert_match version.to_s, shell_output("#{bin}/lazygit -v")
+    s = testpath/"test.txt"
+    pid = spawn(bin/"lazygit", "-l", out: s.to_s, err: [:child, :out])
+    sleep 2
+    assert_match "Log file does not exist. Run `lazygit --debug` first to create the log file", s.read
+  ensure
+    Process.kill("TERM", pid)
+    Process.wait(pid)
   end
 end
