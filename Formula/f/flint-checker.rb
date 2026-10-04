@@ -6,7 +6,8 @@ class FlintChecker < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0795342931190e9f6c6f86738ced9c374bf5c50ba6044f2a8d3ac9a4262daf1c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a2517cf76859c63d5deefd76f33ab42519833e90b040d00d81c4ffb57d81c7e"
   end
 
   depends_on "go" => :build
