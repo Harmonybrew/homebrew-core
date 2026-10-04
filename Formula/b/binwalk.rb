@@ -12,15 +12,19 @@ class Binwalk < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85adb75777da77db6d90a305c3c0c37608529051d854b1f2d4e0fe430f9ce31f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1bb6769c7f8ac452f981337059dc458c5d9e5b9719a1b2e8babb39a865cf899f"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
+  # Upstream now backports binwalk's "switch to 7zip" change and therefore
+  # depends on `sevenzip` (for `7zz`). We do not carry that patch, so unpatched
+  # 3.1.0 still shells out to `7z` provided by p7zip.
   depends_on "p7zip"
-  depends_on "xz"
 
   uses_from_macos "bzip2"
+  uses_from_macos "xz"
 
   on_linux do
     depends_on "fontconfig"
@@ -29,6 +33,12 @@ class Binwalk < Formula
 
   pypi_packages exclude_packages: ["numpy", "pillow"],
                 extra_packages:   %w[capstone gnupg matplotlib pycryptodome]
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
