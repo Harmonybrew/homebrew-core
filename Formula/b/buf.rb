@@ -1,6 +1,6 @@
 class Buf < Formula
   desc "New way of working with Protocol Buffers"
-  homepage "https://github.com/bufbuild/buf"
+  homepage "https://buf.build"
   url "https://github.com/bufbuild/buf/archive/refs/tags/v1.73.0.tar.gz"
   sha256 "5b74e94416114ccfcef2692592150a5c8459a9cb6f94088d42341ac06c389a22"
   license "Apache-2.0"
@@ -20,9 +20,15 @@ class Buf < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     %w[buf protoc-gen-buf-breaking protoc-gen-buf-lint].each do |name|
-      system "go", "build", *std_go_args(ldflags: "-s -w", output: bin/name), "./cmd/#{name}"
+      system "go", "build", *std_go_args(output: bin/name), "./cmd/#{name}"
     end
 
     generate_completions_from_executable(bin/"buf", shell_parameter_format: :cobra)
