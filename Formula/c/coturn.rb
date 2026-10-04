@@ -11,7 +11,8 @@ class Coturn < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "37b8c8e0249c4245c5da998c0f3ea61fbbe6d8fcc3a11980282a14a2bb628eef"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "95d040d3ac2def7acd624f56b79dc355037ebdc5d0ec5b584eea9e7d478413fa"
   end
 
   depends_on "pkgconf" => :build
