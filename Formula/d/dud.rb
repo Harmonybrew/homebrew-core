@@ -7,7 +7,8 @@ class Dud < Formula
   head "https://github.com/kevin-hanselman/dud.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dde0c46768002d998880f60977e0f882355b36300c3381961da012d90433faf2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1752a5636fdec6d65c47311b847298271fc553c258eaee813781b1f64f3643bc"
   end
 
   depends_on "go" => :build
