@@ -12,7 +12,8 @@ class Autossh < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dc47e544a97f9ef58eb0c49594727a1a3db16040b740aa5ab64d3a6338bf6978"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b21cf29ad47361983fc99e3b11d863fedb86ff8e03faa901b256c39e7da86630"
   end
 
   patch :DATA
