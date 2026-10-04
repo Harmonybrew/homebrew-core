@@ -12,7 +12,8 @@ class Cog < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e40f9d5e1f61d12b4fc418263da00510eb75ebac2ebdc50e95b8daafefc7d05a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4c4822b0bfa40f8e2a43c2f6b639264158eebc8e5d31d612acb7bdb9807f8d4"
   end
 
   depends_on "go" => :build
