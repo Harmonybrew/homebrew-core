@@ -19,10 +19,15 @@ class Kyverno < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     project = "github.com/kyverno/kyverno"
     ldflags = %W[
-      -s -w
       -X #{project}/pkg/version.BuildVersion=#{version}
       -X #{project}/pkg/version.BuildHash=
       -X #{project}/pkg/version.BuildTime=#{time.iso8601}
