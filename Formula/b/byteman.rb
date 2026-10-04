@@ -12,7 +12,8 @@ class Byteman < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ebf9c9ecad179108ab21340ab57d8d0c8270c884f042d8553cc3beec3ddbb2c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba3d90a05797b63967df683fc33167d40f4eda85b7d1112f4daacdee2c82ce43"
   end
 
   depends_on "openjdk"
