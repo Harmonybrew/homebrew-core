@@ -11,15 +11,19 @@ class Colordiff < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9fedbfdf8c80961a8f06dc3055eade076862f87eac66304ea31cb4b06478793"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "28c75e162ec9e970433bd8dc903334e5132ece583265178ad7c2b8981d2a36c1"
   end
 
   depends_on "coreutils" => :build # GNU install
-  depends_on "perl"
+  # OpenHarmony has no /usr/bin/perl; use the brewed perl instead.
+  depends_on "perl" if OS.ohos?
 
   def install
     man1.mkpath
-    system "make", "INSTALL=install",
+    # Harmonybrew builds coreutils without the `g` prefix on OHOS, so GNU
+    # install is spelled `install` there; upstream uses `ginstall`.
+    system "make", "INSTALL=#{OS.ohos? ? "install" : "ginstall"}",
                    "INSTALL_DIR=#{bin}",
                    "ETC_DIR=#{etc}",
                    "MAN_DIR=#{man1}",
@@ -27,9 +31,11 @@ class Colordiff < Formula
 
     inreplace bin/"colordiff", "/usr/local", HOMEBREW_PREFIX if OS.mac? && Hardware::CPU.intel?
 
-    # OpenHarmony has no /usr/bin/perl; rewrite shebang to the brewed perl.
-    perl_bin = Formula["perl"].opt_bin/"perl"
-    inreplace bin/"colordiff", /^#!\/usr\/bin\/perl/, "#!#{perl_bin}"
+    if OS.ohos?
+      # OpenHarmony has no /usr/bin/perl; rewrite shebang to the brewed perl.
+      perl_bin = Formula["perl"].opt_bin/"perl"
+      inreplace bin/"colordiff", /^#!\/usr\/bin\/perl/, "#!#{perl_bin}"
+    end
   end
 
   test do
