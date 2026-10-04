@@ -7,13 +7,20 @@ class GoBlueprint < Formula
   head "https://github.com/Melkeydev/go-blueprint.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "badde145500000a45ebdc9f4cd3ab80103cd33210cb995fb994d11b789ffd3c3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "03798bef70f7347b225063d3c845e01d0ac1bc02d0380473ae44784b166d9be5"
   end
 
   depends_on "go"
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/melkeydev/go-blueprint/cmd.GoBlueprintVersion=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X github.com/melkeydev/go-blueprint/cmd.GoBlueprintVersion=#{version}")
 
     generate_completions_from_executable(bin/"go-blueprint", shell_parameter_format: :cobra)
   end
