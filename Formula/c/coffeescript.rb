@@ -7,7 +7,8 @@ class Coffeescript < Formula
   head "https://github.com/jashkenas/coffeescript.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1923d7b4ee36926e47289d3bca2d5c36a4122869003f02b92fc1426cdc14ded3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4143e63a54570e4741093b8b0e3f9c2e6c785afb479f50a14af28b174c371e0"
   end
 
   depends_on "node"
