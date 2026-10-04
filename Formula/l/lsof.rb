@@ -7,7 +7,8 @@ class Lsof < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "988444e2588e769ccc54df3b3fc75774f90c51386f7451152bd627711fae7476"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ead2255b38a07d819e8c4f57bffedaf072ca1cf191c6235325c15aeffc508770"
   end
 
   keg_only :provided_by_macos
