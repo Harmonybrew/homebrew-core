@@ -82,12 +82,20 @@ class B4 < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/b4 --version")
 
-    ENV["GIT_CONFIG_GLOBAL"] = "#{testpath}/.gitconfig"
-    (testpath/".gitconfig").write <<~EOS
-      [user]
-        name = Homebrew
-        email = foo@brew.sh
-    EOS
+    # The OHOS sandbox runs with GIT_CONFIG_GLOBAL=/dev/null, so b4 cannot find a
+    # user identity and refuses to run; supply one in a local repo config.
+    if OS.ohos?
+      system "git", "init"
+      system "git", "config", "user.name", "BrewTestBot"
+      system "git", "config", "user.email", "BrewTestBot@test.com"
+      ENV["GIT_CONFIG_GLOBAL"] = (testpath/".gitconfig").to_s
+      (testpath/".gitconfig").write <<~EOS
+        [user]
+          name = BrewTestBot
+          email = BrewTestBot@test.com
+      EOS
+    end
+
     assert_match "No thanks necessary.", shell_output("#{bin}/b4 ty 2>&1")
   end
 end
