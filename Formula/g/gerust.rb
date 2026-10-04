@@ -7,7 +7,8 @@ class Gerust < Formula
   head "https://github.com/mainmatter/gerust.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9427466918cdfb7ddd8081cacf42327c8e498cc712e3b4d2037f1b1cc61f33e4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dc634d7b8a7eb2b151dbf7ca50bcd8d31816916914a4ad379c59828fba8e5399"
   end
 
   depends_on "pkgconf" => :build
@@ -19,7 +20,7 @@ class Gerust < Formula
   end
 
   def install
-    ENV["OPENSSL_DIR"] = Formula["openssl@3"].opt_prefix
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
 
     system "cargo", "install", *std_cargo_args
   end
@@ -34,8 +35,8 @@ class Gerust < Formula
     assert_match "Could not generate project!", output
 
     [
-      Formula["openssl@3"].opt_lib/shared_library("libssl"),
-      Formula["openssl@3"].opt_lib/shared_library("libcrypto"),
+      formula_opt_lib("openssl@3")/shared_library("libssl"),
+      formula_opt_lib("openssl@3")/shared_library("libcrypto"),
     ].each do |library|
       assert Utils.binary_linked_to_library?(bin/"gerust", library),
              "No linkage with #{library.basename}! Cargo is likely using a vendored version."
