@@ -1,6 +1,6 @@
 class Fselect < Formula
   desc "Find files with SQL-like queries"
-  homepage "https://github.com/jhspetersson/fselect"
+  homepage "https://fselect.rocks"
   url "https://github.com/jhspetersson/fselect/archive/refs/tags/0.10.3.tar.gz"
   sha256 "e2dc2d40c58c273a6e9efece80ad14dc05f07ad01bbafd0fba5da3ebd73464e1"
   license any_of: ["Apache-2.0", "MIT"]
@@ -31,7 +31,7 @@ class Fselect < Formula
     assert_match "test.txt", shell_output(cmd).chomp
 
     linked_libraries = [
-      Formula["libgit2"].opt_lib/shared_library("libgit2"),
+      formula_opt_lib("libgit2")/shared_library("libgit2"),
     ]
     linked_libraries.each do |library|
       assert Utils.binary_linked_to_library?(bin/"fselect", library),
