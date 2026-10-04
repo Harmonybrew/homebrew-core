@@ -5,7 +5,7 @@ class Abseil < Formula
   sha256 "f7e05179df39c45434cad433f5783840bb3788ef322976f9138bc6b72b3a107d"
   license "Apache-2.0"
   revision 1
-  compatibility_version 1
+  compatibility_version 3
   head "https://github.com/abseil/abseil-cpp.git", branch: "master"
 
   bottle do
@@ -14,6 +14,8 @@ class Abseil < Formula
 
   depends_on "cmake" => [:build, :test]
   depends_on "googletest" => :build # For test helpers
+
+  deny_network_access!
 
   def install
     ENV.runtime_cpu_detection
