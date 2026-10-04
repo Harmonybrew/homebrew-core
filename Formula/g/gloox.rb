@@ -11,7 +11,8 @@ class Gloox < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b8b6de3ba58260a9e395a59850c3646197fe96095bfac6e69afb8fa54cb28e77"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "35b6f7bdb4f12d8afd19a0f9dd9cf2ee68aa89f3085b2c5257b01571f1a8e42b"
   end
 
   depends_on "pkgconf" => :build
@@ -28,7 +29,7 @@ class Gloox < Formula
   def install
     system "./configure", "--disable-silent-rules",
                           "--with-zlib",
-                          "--with-openssl=#{Formula["openssl@3"].opt_prefix}",
+                          "--with-openssl=#{formula_opt_prefix("openssl@3")}",
                           "--without-tests",
                           "--without-examples",
                           *std_configure_args
