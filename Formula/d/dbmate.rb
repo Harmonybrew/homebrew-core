@@ -7,17 +7,24 @@ class Dbmate < Formula
   head "https://github.com/amacneil/dbmate.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bce3af7b6c8167735c719a080249a893fedd5cfd2a8c325896497c322335948c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "742e5021d19c821e88ff8346aa574ee855e01205b5cb07eed5046a15822e0b76"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1"
     tags = %w[
       sqlite_omit_load_extension sqlite_json sqlite_fts5
     ]
-    system "go", "build", *std_go_args(ldflags: "-s -w", tags:)
+    system "go", "build", *std_go_args(tags:)
   end
 
   test do
