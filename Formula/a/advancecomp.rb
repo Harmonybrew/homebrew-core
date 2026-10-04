@@ -6,7 +6,8 @@ class Advancecomp < Formula
   license "GPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "94b2e103f7e0ef29d9474bbaf99093d35e879074b9b6a8e7f36755c41e38b040"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ec2a3298fd5c06d3777f3967678cdb9d6b459d9e2de72b63cf467c3065b11e2"
   end
 
   depends_on "autoconf" => :build
@@ -18,6 +19,8 @@ class Advancecomp < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "autoreconf", "--force", "--install", "--verbose"
