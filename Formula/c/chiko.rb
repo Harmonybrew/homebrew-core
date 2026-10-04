@@ -7,13 +7,20 @@ class Chiko < Formula
   head "https://github.com/felangga/chiko.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5b7a641d1dfdf1c7e046873405673a4383f4ff2a58a5f4216693a245eb9651a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "43e1ee0fa610e7dc7e4eaa7bc7bbc0bacdfc8cea99e70db98e1708587400355d"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/chiko"
+    system "go", "build", *std_go_args, "./cmd/chiko"
   end
 
   test do
@@ -22,7 +29,7 @@ class Chiko < Formula
 
     PTY.spawn(bin/"chiko") do |r, w, _pid|
       w.write "q"
-      assert_match "The Ultimate Beauty GRPC Client", r.read
+      assert_match "Chiko dev", r.read
     rescue Errno::EIO
       # GNU/Linux raises EIO when read is done on closed pty
     end
