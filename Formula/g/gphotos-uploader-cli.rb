@@ -6,16 +6,20 @@ class GphotosUploaderCli < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f1312d1e0f2b82bb538d6fce2eb2226b252f87fc7058c0e34d2bae3e7ff5233"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d99952fd591f9e338f80469598e467eadd75ac6b04cd802bf88b7790732f079"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/gphotosuploader/gphotos-uploader-cli/version.versionString=#{version}
-    ]
+    ldflags = %W[-X github.com/gphotosuploader/gphotos-uploader-cli/version.versionString=#{version}]
     system "go", "build", *std_go_args(ldflags:)
     generate_completions_from_executable(bin/"gphotos-uploader-cli", shell_parameter_format: :cobra)
   end
