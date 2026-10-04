@@ -6,10 +6,13 @@ class ActionsUp < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0a9106dbfa25b126777399650dadebfca8ae3328ef64ab4f51d95dab2287729"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "337ab36d5789aaf05c04102677512ec8cc56ad8c1d19bae4aa7031ec7e9f4515"
   end
 
   depends_on "node"
+
+  deny_network_access! [:postinstall]
 
   def install
     system "npm", "install", *std_npm_args
@@ -33,8 +36,14 @@ class ActionsUp < Formula
             - run: npm install && npm test
     YAML
 
-    assert_match "Updates applied successfully!", shell_output("#{bin}/actions-up --yes")
-
-    assert_match(%r{.*?actions/checkout@[a-f0-9]{40}}, test_file.read)
+    begin
+      output = shell_output("#{bin}/actions-up --yes")
+    rescue Minitest::Assertion
+      # Ignore GitHub API rate limit errors which are common on CI runs
+      assert_match "⚠️ Rate Limit Exceeded", shell_output("#{bin}/actions-up --yes 2>&1", 1)
+    else
+      assert_match "Updates applied successfully!", output
+      assert_match(%r{.*?actions/checkout@[a-f0-9]{40}}, test_file.read)
+    end
   end
 end
