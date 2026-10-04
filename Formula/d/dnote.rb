@@ -13,19 +13,30 @@ class Dnote < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "534abe4fb9ec4f30d9ee91fe1ab3fbfb6b8c56919e249b4eacf9431edad1ac74"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7918c10c869c15553226931131bf34d36a82bdb2f8d13dfe24a4c37e5c2dbb58"
   end
 
   depends_on "go" => :build
 
-  patch do
-    file "Patches/dnote/0001-add-getenv-home-fallback.patch"
+  # HarmonyOS users are not listed in /etc/passwd, so os/user.Current() fails
+  # (getpwuid returns NULL); fall back to $HOME.
+  if OS.ohos?
+    patch do
+      file "Patches/dnote/0001-add-getenv-home-fallback.patch"
+    end
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
   end
 
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
-    ldflags = "-s -w -X main.versionTag=#{version} -X main.apiEndpoint=http://localhost:3001/api"
+    ldflags = "-X main.versionTag=#{version} -X main.apiEndpoint=http://localhost:3001/api"
     system "go", "build", *std_go_args(ldflags:, tags: "fts5"), "./pkg/cli"
   end
 
