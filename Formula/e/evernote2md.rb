@@ -7,17 +7,24 @@ class Evernote2md < Formula
   head "https://github.com/wormi4ok/evernote2md.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "783b027a3f4729eda3362488d67dbec430a66fddd570083f53677acd705f88cb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbb86baaee6016412b519d63ac230c3014af5ad1333eb045e578c499fb0ebf31"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
   end
 
   test do
-    (testpath/"export.enex").write <<~EOF
+    (testpath/"export.enex").write <<~XML
       <?xml version="1.0" encoding="UTF-8"?>
       <!DOCTYPE en-export SYSTEM "http://xml.evernote.com/pub/evernote-export3.dtd">
       <en-export>
@@ -29,7 +36,7 @@ class Evernote2md < Formula
           </content>
         </note>
       </en-export>
-    EOF
+    XML
     system bin/"evernote2md", "export.enex"
     assert_path_exists testpath/"notes/Test.md"
   end
