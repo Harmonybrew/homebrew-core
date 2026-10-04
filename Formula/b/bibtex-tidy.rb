@@ -7,7 +7,8 @@ class BibtexTidy < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9404291343bf03aa17f6b14b778d7cd311bc9d9257016146910db5a31fbe6a52"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff5cfc2d20784ccbf5d8fb778f184f35da8741a140718cdec509c46eb41e241f"
   end
 
   depends_on "node"
