@@ -6,7 +6,8 @@ class Celero < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8da42724d235a5be0488bec6563f0fa4ca64da18589becfc5629bfa2b748603"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "95b7c00f37998cb536073e4490b59e5dd1ccbf9bc80e13e91892b46b5550e0f6"
   end
 
   depends_on "cmake" => :build
