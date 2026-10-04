@@ -8,13 +8,20 @@ class Gosec < Formula
   head "https://github.com/securego/gosec.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "131970ffbcd034e5092dbd95024cfaa36eb541f513055f18464e840c08c90111"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a841398dba1758c42083bba83a651f54c32bfef4a77a2b52e219158ec92a3aec"
   end
 
   depends_on "go"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.Version=#{version} -X main.GitTag= -X main.BuildDate=#{time.iso8601}"
+    ldflags = "-X main.Version=#{version} -X main.GitTag= -X main.BuildDate=#{time.iso8601}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/gosec"
   end
 
