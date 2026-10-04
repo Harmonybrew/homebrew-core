@@ -1,6 +1,6 @@
 class Butane < Formula
   desc "Translates human-readable Butane Configs into machine-readable Ignition Configs"
-  homepage "https://github.com/coreos/butane"
+  homepage "https://coreos.github.io/butane/"
   url "https://github.com/coreos/butane/archive/refs/tags/v0.29.0.tar.gz"
   sha256 "fb53732f08479a8057f60e7d7535e3717ecd013e362d65f474272b44374e0f97"
   license "Apache-2.0"
@@ -16,6 +16,8 @@ class Butane < Formula
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
 
   def install
     system "go", "build", "-mod=vendor",
