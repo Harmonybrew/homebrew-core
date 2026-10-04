@@ -14,6 +14,8 @@ class Abnfgen < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "8b63b78daa675b2899dec26caef75825b6d1191341f0307bad842c8cddb63a71"
   end
 
+  deny_network_access!
+
   def install
     system "./configure", *std_configure_args
     system "make", "install"
