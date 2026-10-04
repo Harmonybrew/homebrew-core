@@ -12,8 +12,14 @@ class Hcledit < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/minamijoyo/hcledit/cmd.Version=#{version}"
+    ldflags = "-X github.com/minamijoyo/hcledit/cmd.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:)
   end
 
