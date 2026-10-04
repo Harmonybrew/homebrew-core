@@ -9,7 +9,8 @@ class Concurrentqueue < Formula
   ]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "732815066d4d2d2f61b32dae368edd956906adabdf96077856a9f3e645322501"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aec58a997b5b068110e99a199699450e21df4ef2adff8e50e8ba3e85f7ca56a3"
   end
 
   depends_on "cmake" => :build
