@@ -15,6 +15,9 @@ class Denominator < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "aaa5fce67b8d461eb031a078224f55691e650b4c22880f484443b1d46a98f288"
   end
 
+  deprecate! date: "2026-07-17", because: :repo_archived
+  disable! date: "2027-01-17", because: :repo_archived
+
   depends_on "openjdk"
 
   def install
