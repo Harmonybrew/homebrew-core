@@ -12,7 +12,8 @@ class GhOst < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5517c57262e1d753d50e2fec21863f89b2d7472ed5745a12b37eee1274a17839"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e89af1b43985b3b9a4aa57ee5c2bbbc4fe276221f5edba18e2cd66a5dd9a7fa1"
   end
 
   depends_on "go" => :build
