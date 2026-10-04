@@ -7,7 +7,8 @@ class Flyscrape < Formula
   head "https://github.com/philippta/flyscrape.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d541adfb127d707e738595e9d3de2443890f94c21f9fdcc31196f8e580398d1e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d3e89c28eefbae5f5166fdeed9eedd1a795f67b894fa743ed0992b3c22066cd"
   end
 
   depends_on "go" => :build
