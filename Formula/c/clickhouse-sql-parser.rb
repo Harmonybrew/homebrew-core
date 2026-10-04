@@ -7,14 +7,20 @@ class ClickhouseSqlParser < Formula
   head "https://github.com/AfterShip/clickhouse-sql-parser.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fec1799aeb9acfabd631b6dda2d71a00fbadb617e617a758c32da7b2111cb4a2"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca931f01837e39c8c9b849c6011ac31d4439abf4e36824460498347f79415feb"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
