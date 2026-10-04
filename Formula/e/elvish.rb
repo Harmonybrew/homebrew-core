@@ -7,14 +7,21 @@ class Elvish < Formula
   head "https://github.com/elves/elvish.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "93d826493aa4489e570b03db745fd4a16d81d90a0b9066ee5ae4acd9b14893cc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b63fcb0004988168febf181b784510054bc1f59b84390c4044401f779316a658"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build",
-      *std_go_args(ldflags: "-s -w -X src.elv.sh/pkg/buildinfo.VersionSuffix="), "./cmd/elvish"
+    ldflags = "-X src.elv.sh/pkg/buildinfo.VersionSuffix="
+    system "go", "build", *std_go_args(ldflags:), "./cmd/elvish"
   end
 
   test do
