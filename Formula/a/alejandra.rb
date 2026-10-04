@@ -7,10 +7,17 @@ class Alejandra < Formula
   head "https://github.com/kamadorueda/alejandra.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9098079746169833da9f31ac19c4f0098ae5282138c478c0bc62e10c497e417f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "516fdb06ae99e52cc685d859908a5b345981a494478a9d2e703fb877c87b8831"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "src/alejandra_cli")
