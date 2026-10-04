@@ -10,10 +10,13 @@ class Dragonbox < Formula
   head "https://github.com/jk-jeon/dragonbox.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e03ad54b630d6e962ed6e78766eb8a325b8ada2de4d408aa48ff31905fd38c07"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0fc5b63fec16ed96e972e446515e43797a9496de951fcf6a35ffaeb0fb45d4f0"
   end
 
   depends_on "cmake" => [:build, :test]
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
