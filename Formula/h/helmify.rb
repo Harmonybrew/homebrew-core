@@ -12,9 +12,14 @@ class Helmify < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X main.version=#{version}
       -X main.date=#{time.iso8601}
       -X main.commit=#{tap.user}
