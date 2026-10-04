@@ -31,6 +31,8 @@ class Figlet < Formula
     sha256 "e6493f51c96f8671c29ab879a533c50b31ade681acfb59e50bae6b765e70c65a"
   end
 
+  deny_network_access!
+
   def install
     (pkgshare/"fonts").install resource("contrib"), resource("intl")
 
@@ -38,10 +40,13 @@ class Figlet < Formula
     man6.mkpath
     bin.mkpath
 
+    cflags = "-Wno-implicit-function-declaration"
     # OpenHarmony uses musl libc which lacks the glibc-specific macros
     # __BEGIN_DECLS / __END_DECLS. Provide fallback definitions.
+    cflags += " -D__BEGIN_DECLS= -D__END_DECLS=" if OS.ohos?
+
     system "make", "prefix=#{prefix}",
-                   "CFLAGS=-Wno-implicit-function-declaration -D__BEGIN_DECLS= -D__END_DECLS=",
+                   "CFLAGS=#{cflags}",
                    "DEFAULTFONTDIR=#{pkgshare}/fonts",
                    "MANDIR=#{man}",
                    "install"
