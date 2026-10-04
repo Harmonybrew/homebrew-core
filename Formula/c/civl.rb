@@ -16,7 +16,8 @@ class Civl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c57079145764e063b59fdab450ebdb07d13184389a16fcdd17f0e6aba40ee3a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "381e7ac39c87e5c92b374d51a71dee9c97010cd6232378d67b3ed738ec6b265f"
   end
 
   depends_on "openjdk"
