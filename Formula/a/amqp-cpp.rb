@@ -12,7 +12,8 @@ class AmqpCpp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1b8178b2c59db7e5fe55099a0c6628ba363772ba6fb336ca6eff246595b9731"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "15c9bc046b3cd67d392f5b958458fc3b7fa60473cae6a73b67a2a72e03abade9"
   end
 
   depends_on "cmake" => :build
