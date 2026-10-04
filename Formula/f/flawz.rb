@@ -7,7 +7,8 @@ class Flawz < Formula
   head "https://github.com/orhun/flawz.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "36f4c067e6f656d44ce0bae5f237e74d549a095ad0bed81fb43e93f3f76021ee"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d09ce45da76ac5bb3fb6902169c0ff75207fa7a0eeb01a395afa22a03b0653a"
   end
 
   depends_on "pkgconf" => :build
