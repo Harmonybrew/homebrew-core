@@ -13,10 +13,12 @@ class Dispenso < Formula
 
   deny_network_access!
 
-  # OpenHarmony's musl-based libc does not provide pthread_setaffinity_np,
-  # which dispenso 1.6.2 started using in the new cpu_set.cpp.
-  patch do
-    file "Patches/dispenso/0001-ohos-cpu-affinity.patch"
+  if OS.ohos?
+    # OpenHarmony's musl-based libc does not provide pthread_setaffinity_np,
+    # which dispenso 1.6.2 started using in the new cpu_set.cpp.
+    patch do
+      file "Patches/dispenso/0001-ohos-cpu-affinity.patch"
+    end
   end
 
   def install
