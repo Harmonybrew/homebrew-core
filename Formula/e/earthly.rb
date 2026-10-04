@@ -8,7 +8,8 @@ class Earthly < Formula
   head "https://github.com/earthly/earthly.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e49fcde1f67cca54917c75fa4e2edf247a5baa237361e0e7e79582e50b847427"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c486d2b48cebfa6a9adae090c650528e7044f847dc5532a6b7c44e3b4d473a22"
   end
 
   # https://github.com/earthly/earthly/commit/9e553bc2905da5fa4f39ad327b80fefed178f70a
