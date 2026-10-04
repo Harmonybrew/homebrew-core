@@ -7,7 +7,8 @@ class Gostatic < Formula
   head "https://github.com/piranha/gostatic.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "92d4b27b0a374b70fda656a52c2ba724e76a49d2123cfa6ebc4e80515d33a900"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fffb5aac2b62bc019d114dca1232c5d1ba91cf1308e1d6254ee8b64d29bdf53c"
   end
 
   depends_on "go" => :build
