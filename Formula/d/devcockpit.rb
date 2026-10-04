@@ -11,8 +11,15 @@ class Devcockpit < Formula
   end
 
   depends_on "go" => :build
+
   on_macos do
     depends_on arch: :arm64
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download", "-C", "app"
   end
 
   def install
@@ -24,9 +31,7 @@ class Devcockpit < Formula
       ENV.append "GOFLAGS", "-buildmode=pie"
     end
 
-    cd "app" do
-      system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}"), "./cmd/devcockpit"
-    end
+    system "go", "build", "-C", "app", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/devcockpit"
   end
 
   test do
