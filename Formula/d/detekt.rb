@@ -11,8 +11,8 @@ class Detekt < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "40e977d0bce57f12593a03675c9efd9bcede77ae04998b152043e5edf1361f25"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e5b501a8d119cfde80bebebe6f8eb08be83d32c00cbe37ce9e58c1e9619d200a"
   end
 
   depends_on "openjdk@21"
