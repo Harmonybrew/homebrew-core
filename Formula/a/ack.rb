@@ -11,7 +11,8 @@ class Ack < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "762d287c2074812ae5e5a80c8fee946e2df24729ec5a53c163d6081cdd7591c2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea7499b8bcf974319cce47c3086ec3e5455f01808fca5fb6f7e6dcdafbf4be70"
   end
 
   head do
