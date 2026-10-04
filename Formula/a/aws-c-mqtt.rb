@@ -5,7 +5,7 @@ class AwsCMqtt < Formula
   sha256 "28d9d9edd5f643b5a8db4e4f116c09d0781fd3715341ad3b039da3233a3d7b12"
   license "Apache-2.0"
   revision 1
-  compatibility_version 1
+  compatibility_version 2
 
   livecheck do
     url :stable
@@ -13,13 +13,16 @@ class AwsCMqtt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1d90dbfd276cb6c4d66de9ef2d29f256c1a4e5109ae12041b9f7c66c1ab2be0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b66a4d00612a0cf622f677b20f86ef0d458e70e5db684c7453d8b157c5d17f9"
   end
 
   depends_on "cmake" => :build
   depends_on "aws-c-common"
   depends_on "aws-c-http"
   depends_on "aws-c-io"
+
+  deny_network_access!
 
   def install
     args = ["-DBUILD_SHARED_LIBS=ON"]
@@ -44,7 +47,7 @@ class AwsCMqtt < Formula
       }
     C
     system ENV.cc, "test.c", "-o", "test", "-L#{lib}", "-laws-c-mqtt",
-                   "-L#{Formula["aws-c-common"].opt_lib}", "-laws-c-common"
+                   "-L#{formula_opt_lib("aws-c-common")}", "-laws-c-common"
     system "./test"
   end
 end
