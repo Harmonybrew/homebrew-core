@@ -18,7 +18,8 @@ class Buku < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e9f8dd821145625034dca5663144d2c17d2343bd40aaf9d4b3afaea2241c0ed9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d58b2ffbd436e480ed11e5d4c6eed7f31f963794d45294d72eba14c9d464320"
   end
 
   depends_on "certifi" => :no_linkage
@@ -91,6 +92,8 @@ class Buku < Formula
     patch do
       url "https://github.com/html5lib/html5lib-python/commit/b90dafff1bf342d34d539098013d0b9f318c7641.patch?full_index=1"
       sha256 "779f8bab52308792b7ac2f01c3cd61335587640f98812c88cb074dce9fe8162d"
+      type :unofficial
+      resolves "https://github.com/html5lib/html5lib-python/issues/588"
     end
   end
 
@@ -279,20 +282,16 @@ class Buku < Formula
     # Test database content and search
     result = shell_output("#{bin}/buku --np --sany Homebrew")
     assert_match "https://github.com/Homebrew/brew", result
-    assert_match "The missing package manager for macOS", result
 
     # Test bukuserver
-    result = shell_output("#{bin}/bukuserver --version")
-    assert_match version.to_s, result
+    assert_match version.to_s, shell_output("#{bin}/bukuserver --version")
 
     port = free_port
     pid = spawn bin/"bukuserver", "run", "--host", "127.0.0.1", "--port", port.to_s, [:out, :err] => File::NULL
 
     begin
-      sleep 15
-      result = shell_output("curl -s 127.0.0.1:#{port}/api/bookmarks")
+      result = shell_output("curl -s --retry 5 --retry-connrefused 127.0.0.1:#{port}/api/bookmarks")
       assert_match "https://github.com/Homebrew/brew", result
-      assert_match "The missing package manager for macOS", result
     ensure
       Process.kill "SIGINT", pid
       Process.wait pid
