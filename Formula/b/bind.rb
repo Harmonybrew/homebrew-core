@@ -39,6 +39,9 @@ class Bind < Formula
 
   depends_on "pkgconf" => :build
 
+  # Upstream requires jemalloc; our OHOS build keeps its dependency set
+  # unchanged and has never linked it, so hide it on OHOS.
+  depends_on "jemalloc" unless OS.ohos?
   depends_on "json-c"
   depends_on "libidn2"
   depends_on "libnghttp2"
@@ -73,8 +76,8 @@ class Bind < Formula
         "--sysconfdir=#{pkgetc}",
         "--localstatedir=#{var}",
         "--with-json-c",
-        "--with-libidn2=#{Formula["libidn2"].opt_prefix}",
-        "--with-openssl=#{Formula["openssl@3"].opt_prefix}",
+        "--with-libidn2=#{formula_opt_prefix("libidn2")}",
+        "--with-openssl=#{formula_opt_prefix("openssl@3")}",
         "--without-lmdb",
       ]
 
