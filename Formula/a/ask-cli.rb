@@ -1,12 +1,13 @@
 class AskCli < Formula
   desc "CLI tool for Alexa Skill Kit"
-  homepage "https://github.com/alexa/ask-cli"
+  homepage "https://developer.amazon.com/en-US/docs/alexa/smapi/ask-cli-intro.html"
   url "https://registry.npmjs.org/ask-cli/-/ask-cli-2.30.7.tgz"
   sha256 "437b55f774064e053b0185956afc69ecb38a8b53c996a6e1e49960918b54f909"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "72ae718ea091d756a85984aa5591ff1459c4b93248b1200f55c5f7ddd623b826"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e3af5d61e7d90d0f5b689ff4c47c9c029073a60cc7049eae9ebf5dd3f60da8d"
   end
 
   depends_on "node"
@@ -14,6 +15,9 @@ class AskCli < Formula
   def install
     system "npm", "install", *std_npm_args
     bin.write_exec_script libexec/"bin/ask"
+
+    node_modules = libexec/"lib/node_modules/ask-cli/node_modules"
+    deuniversalize_machos node_modules/"fsevents/fsevents.node" if OS.mac?
   end
 
   test do
