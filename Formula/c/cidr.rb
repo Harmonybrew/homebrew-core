@@ -7,7 +7,8 @@ class Cidr < Formula
   head "https://github.com/bschaatsbergen/cidr.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f3d0e5b933fb286048aa4bd197f5153f679712ddf47fa35534e77345301dd24"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f7be1da94dd065d917d21e7322fd016f82aa00ec0b9668e09face199a7f2797"
   end
 
   depends_on "go" => :build
