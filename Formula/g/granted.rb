@@ -12,6 +12,12 @@ class Granted < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
       -s -w
@@ -29,6 +35,7 @@ class Granted < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/granted --version")
 
+    ENV["XDG_CONFIG_HOME"] = testpath
     output = shell_output("#{bin}/granted registry add 2>&1", 1)
     assert_match "[✘] Required flags \"name, url\" not set", output
 
