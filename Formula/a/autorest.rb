@@ -9,6 +9,9 @@ class Autorest < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "fdd617de388b3a907996e0188cd73038198e89b6d8c5e927b7b1448cc94ced2a"
   end
 
+  deprecate! date: "2026-07-17", because: :deprecated_upstream
+  disable! date: "2027-01-17", because: :deprecated_upstream
+
   depends_on "node"
 
   def install
