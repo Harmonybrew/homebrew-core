@@ -14,7 +14,8 @@ class Aften < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "486656d0964ebb944a069459f4b991edad83095af62ecbc03460392cac83142f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a30f775345baab8c80694c0b4eec9bce3b5cb67d07a398c1f18a3c004894de4"
   end
 
   depends_on "cmake" => :build
