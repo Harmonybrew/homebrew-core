@@ -7,7 +7,8 @@ class Codesnap < Formula
   head "https://github.com/codesnap-rs/codesnap.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "228d1d05d3a16175e430336647ecfa9a99643383554af4810d6cafeb1bf11e1c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d6789652e383583057d06b5caf2665fc029c0a8dd27fd27e66e2c5ff1ca7b3f"
   end
 
   depends_on "pkgconf" => :build
