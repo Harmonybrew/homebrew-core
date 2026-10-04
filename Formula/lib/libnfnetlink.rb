@@ -34,6 +34,11 @@ class Libnfnetlink < Formula
       }
     C
 
-    system ENV.cc, "-D__MUSL__", "test.c", "-I#{include}", "-L#{lib}", "-lnfnetlink", "-o", "test"
+    # Harmonybrew: musl-based OHOS needs __MUSL__ defined explicitly (upstream glibc does not).
+    if OS.ohos?
+      system ENV.cc, "-D__MUSL__", "test.c", "-I#{include}", "-L#{lib}", "-lnfnetlink", "-o", "test"
+    else
+      system ENV.cc, "test.c", "-I#{include}", "-L#{lib}", "-lnfnetlink", "-o", "test"
+    end
   end
 end
