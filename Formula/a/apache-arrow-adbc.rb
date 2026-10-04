@@ -13,7 +13,8 @@ class ApacheArrowAdbc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0c67aab4fe6ed9ca87d21cc91aace98554d4e431d4b9bcf2bf3200a79017fef"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e61ebdcccb6b513eee0f566ac530d762d0270fe07764dcd6a8aef2ae1ddcc77"
   end
 
   depends_on "cmake" => :build
