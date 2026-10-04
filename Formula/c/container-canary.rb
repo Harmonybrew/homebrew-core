@@ -7,7 +7,8 @@ class ContainerCanary < Formula
   head "https://github.com/NVIDIA/container-canary.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "34a11af77427b166f1dc68b6784ecd3246633595ca65669e4a379fe2b2087bd8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fca62ae82e2886186f391e591697bd30bff17e11ba142df03cc72939eff88b14"
   end
 
   depends_on "go" => :build
