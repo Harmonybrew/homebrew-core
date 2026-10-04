@@ -19,9 +19,15 @@ class Kubescape < Formula
 
   depends_on "go" => :build
 
+  # `test do` block downloads framework artifacts and scans a remote URL
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601}"
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags: :goreleaser)
 
     generate_completions_from_executable(bin/"kubescape", shell_parameter_format: :cobra)
   end
