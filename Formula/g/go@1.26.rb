@@ -30,6 +30,8 @@ class GoAT126 < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   # ═══════════════════════════════════════════════════════════════════
   # OpenHarmony patches
   #
@@ -47,24 +49,27 @@ class GoAT126 < Formula
   #         treats selfsign.go as a library (import + call)
   # ═══════════════════════════════════════════════════════════════════
 
-  patch do
-    file "Patches/go@1.26/0001-gocache-default.patch"
-  end
+  # These patches are HarmonyOS-specific; they must not be applied on other platforms.
+  if OS.ohos?
+    patch do
+      file "Patches/go@1.26/0001-gocache-default.patch"
+    end
 
-  patch do
-    file "Patches/go@1.26/0002-gotmpdir-default.patch"
-  end
+    patch do
+      file "Patches/go@1.26/0002-gotmpdir-default.patch"
+    end
 
-  patch do
-    file "Patches/go@1.26/0003-vendor-selfsign-go.patch"
-  end
+    patch do
+      file "Patches/go@1.26/0003-vendor-selfsign-go.patch"
+    end
 
-  patch do
-    file "Patches/go@1.26/0004-export-selfsign-lib.patch"
-  end
+    patch do
+      file "Patches/go@1.26/0004-export-selfsign-lib.patch"
+    end
 
-  patch do
-    file "Patches/go@1.26/0005-auto-sign-elf.patch"
+    patch do
+      file "Patches/go@1.26/0005-auto-sign-elf.patch"
+    end
   end
 
   def install
