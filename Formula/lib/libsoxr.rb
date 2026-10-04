@@ -12,7 +12,8 @@ class Libsoxr < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf028cd540d780c8a532a6c178d34684659c7c6fd4a44f1f06b0f716be70b64a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ed385c7b26c079d4befedd12b6ce1e4cdd58bcf32a8d30e5e329672f0cf3d38"
   end
 
   depends_on "cmake" => :build
