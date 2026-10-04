@@ -13,7 +13,8 @@ class Glslang < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b87bcd727f0b7a7624b954e7b28d1d840933ffd896cb0fc1569321a66c4d32e6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26768f8ecd10c66f928b0abbe6d93cfae1f9d75d12da778b4696350472f15132"
   end
 
   depends_on "cmake" => :build
@@ -21,6 +22,8 @@ class Glslang < Formula
   depends_on "spirv-tools"
 
   uses_from_macos "python" => :build
+
+  deny_network_access!
 
   def install
     args = %W[
