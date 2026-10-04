@@ -20,7 +20,8 @@ class Cattle < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "966e3cc1b911c160f6d07fb3c9f0d5a19da6bc55c467d771780ffe33f77930fc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c5b740f019f98377a2784137e19ab06f047ea21add70095f4f1fef618d74091"
   end
 
   head do
@@ -62,10 +63,10 @@ class Cattle < Formula
     cp_r (pkgshare/"tests").children, testpath
     system ENV.cc, "common.c", "run.c", "-o", "test",
            "-I#{include}/cattle-1.0",
-           "-I#{Formula["glib"].include}/glib-2.0",
-           "-I#{Formula["glib"].lib}/glib-2.0/include",
+           "-I#{formula_opt_include("glib")}/glib-2.0",
+           "-I#{formula_opt_lib("glib")}/glib-2.0/include",
            "-L#{lib}",
-           "-L#{Formula["glib"].lib}",
+           "-L#{formula_opt_lib("glib")}",
            "-lcattle-1.0", "-lglib-2.0", "-lgio-2.0", "-lgobject-2.0"
     assert_match "Unbalanced brackets", shell_output("./test program.c 2>&1", 1)
   end
