@@ -17,7 +17,8 @@ class Liblqr < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe070580f55ee593aa0d21f65d945c5bb19cc8cb6cb2b574d4a26b2166507d95"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4111fa96ca0c4ae2610556400440589495f0da97e75b5e7db32a7c92bde58b8f"
   end
 
   depends_on "pkgconf" => :build
