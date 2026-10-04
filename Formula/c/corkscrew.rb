@@ -11,10 +11,13 @@ class Corkscrew < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "908c77780dbc28f227d8e868a488e9127a963c412c92c2b9d2ddca45f6906038"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "198fc118309552ab557aad47abe1ba3549edac8ffdcb8cf4f7ae59bf38dc3963"
   end
 
   depends_on "libtool" => :build
+
+  allow_network_access! :test
 
   def install
     # Workaround for newer Clang
