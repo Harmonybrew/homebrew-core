@@ -7,7 +7,8 @@ class Erfa < Formula
   head "https://github.com/liberfa/erfa.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a5b67a96dc541c32d5f8235d98b2b85fc1b049766205b3d5b2b95b84fd8da3a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "452d89defb6cc9ef6d21a8167415e0d27853ae82e8bee41c5b498bfbad47e6de"
   end
 
   depends_on "meson" => :build
@@ -20,7 +21,7 @@ class Erfa < Formula
   end
 
   test do
-    (testpath/"test.c").write <<~EOS
+    (testpath/"test.c").write <<~C
       #include <erfa.h>
       #include <erfaextra.h>
       #include <stdio.h>
@@ -44,7 +45,7 @@ class Erfa < Formula
 
         return 0;
       }
-    EOS
+    C
     system ENV.cc, "test.c", "-L#{lib}", "-lerfa", "-o", "test"
     system "./test"
   end
