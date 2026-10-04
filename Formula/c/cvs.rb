@@ -17,7 +17,8 @@ class Cvs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9013ea7a317bd12c6f412aedb827ff27c9fbcdc86cd42b23fcc49f9803926a9c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b5278a71b4f3f098ec5a9cdf7677c4283916f2b6931257e953dc304fc7103ac9"
   end
 
   depends_on "autoconf" => :build
@@ -40,6 +41,7 @@ class Cvs < Formula
   patch :p0 do
     url "https://github.com/apple-oss-distributions/cvs/archive/refs/tags/cvs-47.tar.gz"
     sha256 "57652695bbfbc33eacb8f1ecb3ca5e2df0f773e4abb307b840bf948e3840f3d3"
+    type :unofficial
     patches = ["patches/PR5178707.diff",
                "patches/ea.diff",
                "patches/endian.diff",
@@ -81,6 +83,8 @@ class Cvs < Formula
 
     # Fix compile with newer Clang
     ENV.append_to_cflags "-Wno-implicit-function-declaration" if DevelopmentTools.clang_build_version >= 1200
+    # C23 makes `()` mean `(void)`, breaking K&R-style handler calls in lib/sighandle.c
+    ENV.append_to_cflags "-std=gnu17"
 
     system "./configure", "--infodir=#{info}",
                           "--mandir=#{man}",
