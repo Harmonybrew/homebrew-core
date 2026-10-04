@@ -18,7 +18,8 @@ class Cmrc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3853c327cb9e62427a6dadb19edced1d6a471defe9faafc7558d013a318aca93"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "491f92f2284f9bf992acc4883ca8abf3bf8c0461943aa6e34a0f2a1bcd58cba0"
   end
 
   depends_on "cmake" => [:build, :test]
