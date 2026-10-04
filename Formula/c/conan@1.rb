@@ -26,6 +26,10 @@ class ConanAT1 < Formula
   depends_on "libyaml"
   depends_on "python@3.12" # https://github.com/conan-io/conan/issues/17220#issuecomment-2437381133
 
+  on_tahoe :or_newer do
+    depends_on "gcc@14" => :test
+  end
+
   pypi_packages exclude_packages: "certifi",
                 extra_packages:   "distro"
 
@@ -128,6 +132,8 @@ class ConanAT1 < Formula
   patch do
     url "https://github.com/conan-io/conan/commit/21089afd5d260c4d2d688ca8a44fb406d1dd1a75.patch?full_index=1"
     sha256 "ede46dfde4ab3b96299854ff6f6adde4267a8e8939799f3f79a694aae696129a"
+    type :unofficial
+    resolves "https://github.com/conan-io/conan/pull/18445"
   end
 
   def install
@@ -137,6 +143,7 @@ class ConanAT1 < Formula
   test do
     system bin/"conan", "search", "zlib", "--remote", "conancenter"
 
+    ENV.method(:"gcc-14").call if OS.mac? && MacOS.version >= :tahoe
     system bin/"conan", "install", "zlib/1.3.1@", "--build"
     assert_path_exists testpath/".conan/data/zlib/1.3.1"
   end
