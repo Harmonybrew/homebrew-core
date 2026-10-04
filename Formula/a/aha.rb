@@ -7,8 +7,11 @@ class Aha < Formula
   head "https://github.com/theZiz/aha.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c42b88d9529b189e545f12b7fe18a12c454c44defa87c751352fcb8e08f91d9e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "273ab4c0fd459e1ea1a18296202b2238d57a3449ad9960eb4cb21206abce78b1"
   end
+
+  deny_network_access!
 
   def install
     system "make", "install", "PREFIX=#{prefix}"
