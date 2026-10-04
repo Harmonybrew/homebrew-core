@@ -12,7 +12,8 @@ class Anubis < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "397f365a604f2bd77da86e4d3fb9b41eab83eb9fe715014da214bcd829bac26f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6da3b9faa8bfab25e9fc306ed4d60b9b3ff0fd2fd6311771496cbf18b775807"
   end
 
   depends_on "brotli" => :build
