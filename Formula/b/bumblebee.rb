@@ -12,7 +12,8 @@ class Bumblebee < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "23b6060bc8f7203de754f33b741ff97fc7d3e4a28db8ded920298013cf2ec6b3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "985a59503c5fbc046481951a993e2cebb87f781ea63b028de6c8f59026dffb03"
   end
 
   depends_on "go" => :build
