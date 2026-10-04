@@ -12,7 +12,8 @@ class Energy < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f67e79f7d5b698ce6f244a25e90291b1d42b47be3062b1beda50128d6805d00a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "80dca8bd923da6281df5cb5fc5fa2bb90cbd5af377229495171063c2076b011f"
   end
 
   depends_on "go" => :build
