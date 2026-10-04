@@ -27,7 +27,7 @@ class Pgbackrest < Formula
   end
 
   def install
-    ENV.append "LDFLAGS", "-Wl,-rpath,#{rpath(target: Formula["libpq"].opt_lib)}" if OS.linux?
+    ENV.append "LDFLAGS", "-Wl,-rpath,#{rpath(target: formula_opt_lib("libpq"))}" if OS.linux?
 
     system "meson", "setup", "build", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
@@ -35,10 +35,14 @@ class Pgbackrest < Formula
   end
 
   test do
-    # pgbackrest 2.59+ refuses to run the info command as root, which is the
-    # case in the OHOS build environment (only the root user exists).
-    args = Process.uid.zero? ? ["--allow-root"] : []
-    output = shell_output("#{bin}/pgbackrest info #{args.join(" ")}")
+    if OS.ohos?
+      # pgbackrest 2.59+ refuses to run the info command as root, which is the
+      # case in the OHOS build environment (only the root user exists).
+      args = Process.uid.zero? ? ["--allow-root"] : []
+      output = shell_output("#{bin}/pgbackrest info #{args.join(" ")}")
+    else
+      output = shell_output("#{bin}/pgbackrest info")
+    end
     assert_match "No stanzas exist in the repository.", output
   end
 end
