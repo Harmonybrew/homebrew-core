@@ -1,13 +1,14 @@
 class Canfigger < Formula
   desc "Simple configuration file parser library"
-  homepage "https://github.com/andy5995/canfigger/"
+  homepage "https://andy5995.github.io/canfigger/"
   url "https://github.com/andy5995/canfigger/releases/download/v0.3.2/canfigger-0.3.2.tar.xz"
   sha256 "f128a62cec50cce16e1e8c87012f8564d972b663316b27358d1d7f6b4486bec8"
   license "MIT"
   head "https://github.com/andy5995/canfigger.git", branch: "trunk"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5db8546f59d83977b0d160868f9b57892be80851b5ad69f6ae3930d263af2192"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e5f42c3ddbb0a7594846b777088b7d3bd39cabaa78e394301dd97d39cd27b478"
   end
 
   depends_on "meson" => :build
