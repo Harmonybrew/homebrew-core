@@ -11,6 +11,9 @@ class LtexLs < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "b730448d319341815c3ba2ca19db72deb23d08cbcec69b7e2dc5e67a19585a1f"
   end
 
+  deprecate! date: "2026-07-06", because: :repo_archived, replacement_formula: "ltex-ls-plus"
+  disable! date: "2027-07-06", because: :repo_archived, replacement_formula: "ltex-ls-plus"
+
   depends_on "maven" => :build
   depends_on "python@3.14" => :build
   # Do not bump, 25+ is not working with an error: java.lang.IllegalArgumentException: 25
@@ -21,11 +24,11 @@ class LtexLs < Formula
     # Reported upstream at https://github.com/valentjn/ltex-ls/issues/244.
     inreplace "pom.xml", "<arg>-Werror</arg>", ""
 
-    ENV.prepend_path "PATH", Formula["python@3.14"].opt_libexec/"bin"
+    ENV.prepend_path "PATH", formula_opt_libexec("python@3.14")/"bin"
     ENV["JAVA_HOME"] = Language::Java.java_home(Formula["openjdk@21"].version.major.to_s)
     ENV["TMPDIR"] = buildpath
 
-    system "python3.14", "-u", "tools/createCompletionLists.py"
+    system python3, "-u", "tools/createCompletionLists.py"
 
     system "mvn", "-B", "-e", "-DskipTests", "package"
 
