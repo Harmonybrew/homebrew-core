@@ -7,20 +7,27 @@ class GoRice < Formula
   head "https://github.com/GeertJohan/go.rice.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "790ad97a28f24884e3661f74ec83f9d5b537f213a3337df38eea2aae728a67ba"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "474983098fcc1bc28781211c03327a1aae87ee17fed8194c2fabccf2edd5d2ac"
   end
 
   depends_on "go" => [:build, :test]
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.BuildVersion=#{version}"
+    ldflags = "-X main.BuildVersion=#{version}"
     system "go", "build", *std_go_args(ldflags:, output: bin/"rice"), "./rice"
   end
 
   test do
     (testpath/"testproject").mkpath
     cd "testproject" do
-      (testpath/"testproject/main.go").write <<~EOS
+      (testpath/"testproject/main.go").write <<~GO
         package main
 
         import (
@@ -36,7 +43,7 @@ class GoRice < Formula
           }
           fmt.Print(str)
         }
-      EOS
+      GO
 
       (testpath/"testproject/templates").mkpath
       (testpath/"testproject/templates/test.txt").write "Hello, rice!"
