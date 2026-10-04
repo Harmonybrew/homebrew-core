@@ -9,7 +9,8 @@ class Ant < Formula
   head "https://git-wip-us.apache.org/repos/asf/ant.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "59677e93873e54869447535a899f3a8edfce1cc285d38a710fa51397d57b3507"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "747609b22790eef1ac610c1390f1422bc9fd218e7898ebaf9292ba06578fbf47"
   end
 
   depends_on "openjdk"
@@ -26,6 +27,8 @@ class Ant < Formula
     sha256 "e9d838da3fc4c20c4891de35e87f0fe0f7fd69b79053202338ee14402cd697bd"
   end
 
+  deny_network_access!
+
   def install
     rm Dir["bin/*.{bat,cmd,dll,exe}"]
 
@@ -34,7 +37,7 @@ class Ant < Formula
     rm bin/"ant"
     (bin/"ant").write <<~SHELL
       #!/bin/bash
-      JAVA_HOME="${JAVA_HOME:-#{Formula["openjdk"].opt_prefix}}" exec "#{libexec}/bin/ant" -lib #{HOMEBREW_PREFIX}/share/ant "$@"
+      JAVA_HOME="${JAVA_HOME:-#{formula_opt_prefix("openjdk")}}" exec "#{libexec}/bin/ant" -lib #{HOMEBREW_PREFIX}/share/ant "$@"
     SHELL
 
     resource("ivy").stage do
