@@ -8,7 +8,8 @@ class DockerLs < Formula
   head "https://github.com/mayflower/docker-ls.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aac0c7afa94890bc39a5c4de4c9f2527f908a2e002b30fbf8d7ce26794dd8a14"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2347db6850fbe3f2d218789c5a25155c1442999e5dc8bca3b2364792665ea25"
   end
 
   deprecate! date: "2026-02-17", because: :repo_archived
