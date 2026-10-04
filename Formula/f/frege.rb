@@ -23,7 +23,8 @@ class Frege < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f85ca8daac711acb96f0c8d2b0b1a4f5590d3693592ff9d8a2defca3ac643563"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3bd8da5036ae8b066e598e8b4d6b0b84093f6e023024cf0dc147e75a0025cdd9"
   end
 
   depends_on "openjdk"
