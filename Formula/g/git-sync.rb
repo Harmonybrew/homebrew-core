@@ -7,7 +7,8 @@ class GitSync < Formula
   head "https://github.com/kubernetes/git-sync.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "82e578844a54213bdf594490081e8e687a6a5ad7c5b59e3efc595526f556054b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9235b8eda7d90f5721ad72af68d13a7c19366835f085e1537bf6922d32fe78dc"
   end
 
   depends_on "go" => :build
