@@ -16,6 +16,8 @@ class Giflib < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "9009e46719fb8071434b2f266fef099e4601c7747e6c304f8896d2ad7c9f22aa"
   end
 
+  deny_network_access!
+
   def install
     args = ["PREFIX=#{prefix}"]
     # Manually skipping shared libutil due to https://sourceforge.net/p/giflib/bugs/189/.
