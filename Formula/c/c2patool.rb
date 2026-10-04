@@ -12,7 +12,8 @@ class C2patool < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "47120e22af502524fc27c3048c66852cc9f0bb98523bd3fb3449963bce0d9902"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d527dfe14deb6324eec61c9fc2e8609d9fad85ca49614413e75fc8e266b90961"
   end
 
   depends_on "pkgconf" => :build
