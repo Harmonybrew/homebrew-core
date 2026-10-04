@@ -7,13 +7,20 @@ class Goodls < Formula
   head "https://github.com/tanaikech/goodls.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0af2e68648aaa178579076d85bfae2043666f44917e6c32b5c5f33d4c2a8ae5f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7fb8430cb38892351bf608ca6c29955b1429d0580d444ec961ef7a520f21b2b"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/goodls"
+    system "go", "build", *std_go_args, "./cmd/goodls"
   end
 
   test do
