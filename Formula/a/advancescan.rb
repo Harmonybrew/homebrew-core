@@ -6,7 +6,8 @@ class Advancescan < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7972cde0461fea6514acb6bcc2be41ad968b08942e1c57f1335e6b740310849"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2cdab35041effffaaf580fd0666ae4fcb98387d546aea4bab03e00df77a2a438"
   end
 
   on_linux do
