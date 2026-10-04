@@ -7,7 +7,8 @@ class Aiac < Formula
   head "https://github.com/gofireflyio/aiac.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3036df3f7e527fa8999ab2a8cd7727b2514aee1ede8d4eb9858e9fe8db50e092"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a91d339bcc4a9cea987329a31c1d2c17df7d045f65f965dd4642edaea59e6c8"
   end
 
   depends_on "go" => :build
