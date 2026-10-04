@@ -18,7 +18,8 @@ class Pcre < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a65f6b3dde602779466080f468acd06b5ea5c9b7f10d1d33e0cf7f9b63e90b94"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e67677cfb13c9e098429b6daf7382707465d4a2f00c2f07b2814bf9c771ac405"
   end
 
   # Final release on 2021-06-22. As an exception, PCRE is given an extended
