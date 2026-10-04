@@ -12,11 +12,16 @@ class DockerAgent < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
     ldflags = %W[
-      -s -w
       -X github.com/docker/docker-agent/pkg/version.Version=v#{version}
       -X github.com/docker/docker-agent/pkg/version.Commit=#{tap.user}
     ]
