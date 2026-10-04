@@ -7,7 +7,8 @@ class Decompose < Formula
   head "https://github.com/s0rg/decompose.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d56e813f0b61370d7749f6eccb4f0ba41983afc51ce188f7c52aee7cc148061"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "382383586a020d8ab759d8a02980d39950b15fa41a01362cda3766ff450a199e"
   end
 
   depends_on "go" => :build
