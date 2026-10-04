@@ -8,7 +8,8 @@ class Gum < Formula
   head "https://github.com/charmbracelet/gum.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "da81b0ce00c1b2a901d5718de4976a5a0a13cb7bb48cbbcdbf9eac5f03d04d1d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a5ec3f3c34b0bbf1dec36650e132573bff3ac46389246ba0ae9e99cb295a23b"
   end
 
   depends_on "go" => :build
