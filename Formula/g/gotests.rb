@@ -7,13 +7,20 @@ class Gotests < Formula
   head "https://github.com/cweill/gotests.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "08d1f49ccd74635cbc4146c689f697937cc1365b8865351d56d7e8191c8c73fa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "effb407378b0d0eaa8b0b8fc4612fd0121e4bca2e930a0c2d1a9a28f59372fe7"
   end
 
   depends_on "go" => [:build, :test]
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./gotests"
+    system "go", "build", *std_go_args, "./gotests"
   end
 
   test do
@@ -24,7 +31,7 @@ class Gotests < Formula
       	return x + y
       }
     GO
-    expected = <<~EOS
+    expected = <<~GO
       Generated Test_add
       package main
 
@@ -50,7 +57,7 @@ class Gotests < Formula
       		})
       	}
       }
-    EOS
+    GO
     assert_equal expected, shell_output("#{bin}/gotests -all test.go")
   end
 end
