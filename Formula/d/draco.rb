@@ -6,10 +6,13 @@ class Draco < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc0f7260a4508e2d95637d2147491703274c02e3258609122808bea48198a6f5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd11c3aa1590d0bb73171416c79a8daa01226f9e842596a7be507a4d825ff95b"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = %W[
