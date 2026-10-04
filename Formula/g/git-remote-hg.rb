@@ -11,7 +11,8 @@ class GitRemoteHg < Formula
   head "https://github.com/felipec/git-remote-hg.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "733ad1cd8ba751583cca7efd436d67e5e2290cc10579f42209e90ea78a244dc5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8d5feea64a8e3549a863d928317ccaf8e553d9b42ac30446fa464269468bf4a"
   end
 
   depends_on "mercurial" => :test
