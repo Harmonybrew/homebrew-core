@@ -6,7 +6,8 @@ class AdrTools < Formula
   license "CC-BY-4.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "82a65890bd6368b13eaed5b70a154670d0a7a9876699c6aabb3eed341e57bc5a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "af7d69f76b0f38a8383934fac54fa96660455c1d38940947d3ddda9fb4395d88"
   end
 
   deny_network_access!
