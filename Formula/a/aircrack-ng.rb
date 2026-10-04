@@ -16,7 +16,8 @@ class AircrackNg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5e4056b00279a38807b76da1f8ebdaff1f072b0c5bb5b2a48756919964f2898"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a238d155a1227657baf70e3f4b3cda1870c2856d26452161c9a4329255156fdb"
   end
 
   depends_on "autoconf" => :build
