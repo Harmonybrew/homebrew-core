@@ -19,14 +19,18 @@ class Bubblewrap < Formula
   depends_on "libcap"
   depends_on :linux
 
+  deny_network_access!
+
   def install
-    # get_current_dir_name() is a GNU extension, not available on musl.
-    # Use the POSIX equivalent getcwd(NULL, 0) instead.
-    inreplace "bubblewrap.c", "get_current_dir_name ()", "getcwd(NULL, 0)"
-    # PATH_MAX requires an explicit <limits.h> include; musl-based libcs do not
-    # pull it in transitively via other headers like glibc does.
-    inreplace "bubblewrap.c", "#include <sched.h>", "#include <sched.h>\n#include <limits.h>"
-    inreplace "safe_openat.c", "#include <sys/syscall.h>", "#include <sys/syscall.h>\n#include <limits.h>"
+    if OS.ohos?
+      # get_current_dir_name() is a GNU extension, not available on musl.
+      # Use the POSIX equivalent getcwd(NULL, 0) instead.
+      inreplace "bubblewrap.c", "get_current_dir_name ()", "getcwd(NULL, 0)"
+      # PATH_MAX requires an explicit <limits.h> include; musl-based libcs do not
+      # pull it in transitively via other headers like glibc does.
+      inreplace "bubblewrap.c", "#include <sched.h>", "#include <sched.h>\n#include <limits.h>"
+      inreplace "safe_openat.c", "#include <sys/syscall.h>", "#include <sys/syscall.h>\n#include <limits.h>"
+    end
     # Meson modifies RPATHs during install but cannot handle paths injected by
     # our shim and results in a non-relocatable binary. Instead, we can remove
     # the shim RPATHs and pass them via the available meson option.
