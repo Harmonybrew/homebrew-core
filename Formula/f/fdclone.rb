@@ -8,7 +8,8 @@ class Fdclone < Formula
   license :cannot_represent
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1af23d734fe2ee40cf28f52e6782924fa564957e581703dbe6b3750219254dc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6dc21c0e5ff7cb078754952589a7638baa23b9f59033d758bf44aebc69a48952"
   end
 
   # Upstream homepage is gone and doesn't build on macOS Sequoia and later
