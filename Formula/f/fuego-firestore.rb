@@ -7,15 +7,22 @@ class FuegoFirestore < Formula
   head "https://github.com/sgarciac/fuego.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "08c8e6398f9f5a8d85edf0a280110061ee3e9e1ef6ee906fd9a217eb422766a5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e36fb01d4b5da0badfaae98068a969411e4c1048fa7cb0b0ec8e87f97623a201"
   end
 
   depends_on "go" => :build
 
   conflicts_with "fuego", because: "both install `fuego` binaries"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(output: bin/"fuego", ldflags: "-s -w")
+    system "go", "build", *std_go_args(output: bin/"fuego")
   end
 
   test do
