@@ -13,7 +13,8 @@ class Fnm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab3fc16aef5b1f281a60f0b51996c2b2cecd7a0907410c281570e036b40adb10"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7621da83189f40ac505cf6f1432b0085833678b5a65c8022831d835452439be9"
   end
 
   depends_on "rust" => :build
