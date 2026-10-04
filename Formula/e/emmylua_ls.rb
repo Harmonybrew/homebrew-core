@@ -15,7 +15,9 @@ class EmmyluaLs < Formula
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    # HarmonyOS: the OHOS build has always declared OpenSSL on Linux; upstream
+    # has since dropped it, but the OHOS dependency set must not change.
+    depends_on "openssl@3" if OS.ohos?
   end
 
   def install
