@@ -14,14 +14,19 @@ class GoAir < Formula
 
   conflicts_with "air", because: "both install binaries with the same name"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X main.BuildTimestamp=#{time.iso8601}
       -X main.airVersion=v#{version}
       -X main.goVersion=#{Formula["go"].version}
     ]
-    system "go", "build", *std_go_args(ldflags: ldflags.join(" "), output: bin/"air")
+    system "go", "build", *std_go_args(ldflags:, output: bin/"air")
   end
 
   test do
