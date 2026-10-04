@@ -7,18 +7,22 @@ class DockerLanguageServer < Formula
   head "https://github.com/docker/docker-language-server.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ce208ea6f912710577b058271d2c45cc8f0ce351f3c9e39a78464a35dea0dfc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6f1d5b6f15e779ffd61bf86315ca6b0c269241a5ccb1bebfaa32aaf10344373"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"
 
-    ldflags = %W[
-      -s -w
-      -X github.com/docker/docker-language-server/internal/pkg/cli/metadata.Version=v#{version}
-    ]
+    ldflags = %W[-X github.com/docker/docker-language-server/internal/pkg/cli/metadata.Version=v#{version}]
 
     system "go", "build", *std_go_args(ldflags:), "./cmd/docker-language-server"
   end
