@@ -12,8 +12,14 @@ class Cntb < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X contabo.com/cli/cntb/cmd.version=#{version}"
+    ldflags = "-X contabo.com/cli/cntb/cmd.version=#{version}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"cntb", shell_parameter_format: :cobra)
