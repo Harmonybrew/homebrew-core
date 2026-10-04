@@ -12,8 +12,11 @@ class ChibiScheme < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d181ba12fe7e105a7aa26d4f30b8214ea801b2343607963263143ff9236e4441"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea7cd472f1c8fb1c3464ca83518d0ce89fbb0284251d031e030ce7eac9ac96ae"
   end
+
+  deny_network_access!
 
   def install
     ENV.deparallelize
