@@ -16,6 +16,8 @@ class Libxo < Formula
   # Only include `bsd/string.h` in the gettext test when configure found it
   patch do
     file "Patches/libxo/0001-tests-only-include-bsd-string-h.patch"
+    type :unofficial
+    resolves "https://github.com/Juniper/libxo/pull/119"
   end
 
   deny_network_access!
@@ -30,7 +32,19 @@ class Libxo < Formula
                           "--disable-silent-rules",
                           "--with-gettext=#{formula_opt_prefix("gettext")}",
                           "--prefix=#{prefix}"
-    system "make", "install"
+
+    # glibc 2.38+ has `strlcpy` but does not declare it, so libxo leaves it
+    # undefined in `libxo.so`; resolve it at load time (keeping the `-ldl` the
+    # Makefile sets). Not needed on macOS, where `strlcpy` is in libc.
+    if OS.ohos?
+      # OHOS is musl-based and declares `strlcpy`; keep the plain install so the
+      # OHOS build behaviour is unchanged.
+      system "make", "install"
+    elsif OS.linux?
+      system "make", "install", "LDFLAGS=-ldl -Wl,--allow-shlib-undefined"
+    else
+      system "make", "install"
+    end
   end
 
   test do
