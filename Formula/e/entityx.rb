@@ -6,7 +6,8 @@ class Entityx < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "de8a24920a59452f6a1644d31fab4dde996761e8d23b8f0878e78d0368ffefb4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "87eb051c728bcc0160143de8466b2feacc30bf2732a44ed3248075cb1667f066"
   end
 
   depends_on "cmake" => :build
