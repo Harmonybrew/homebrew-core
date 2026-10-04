@@ -12,7 +12,8 @@ class Flank < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ea0c8539975c5ee1791cbff5e70f966b959e4c5df7e15dd114d428b46fdb5aa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbe8e7d0f59605647af9d5f81057349cff4981dfdb19c1e7aee0d8e971edc6db"
   end
 
   depends_on "openjdk"
