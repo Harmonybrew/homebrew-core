@@ -6,7 +6,8 @@ class GitMob < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "60fea6531d7581b842df5754738d93129af088b411e1911ff2cbc344b2bd2138"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3330ceba6bf580edd86d78b7d7a358833b1e93bcf4615b0e05fe75ee848e9911"
   end
 
   depends_on "node"
@@ -17,7 +18,9 @@ class GitMob < Formula
   end
 
   test do
-    system "git", "init", "--initial-branch=main"
+    ENV["GIT_CONFIG_GLOBAL"] = "#{testpath}/.gitconfig"
+
+    system "git", "init", "--initial-branch", "main"
     system "git", "config", "--global", "user.name", "Jane Doe"
     system "git", "config", "--global", "user.email", "jane@example.com"
 
