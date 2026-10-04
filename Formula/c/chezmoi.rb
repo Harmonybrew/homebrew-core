@@ -14,20 +14,20 @@ class Chezmoi < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5012fac8fd584c0b76dc5ace3a785ba7b2dba9b5531c6696f6d4002802ad49e8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7366b2c95bb19c68c50132c3ab751e3ce1d654cdbc001078b48ae1a4bc79c24d"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X main.version=#{version}
-      -X main.commit=#{File.read("COMMIT")}
-      -X main.date=#{time.iso8601}
-      -X main.builtBy=#{tap.user}
-    ]
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags: :goreleaser)
 
     bash_completion.install "completions/chezmoi-completion.bash" => "chezmoi"
     fish_completion.install "completions/chezmoi.fish"
@@ -36,9 +36,9 @@ class Chezmoi < Formula
 
   test do
     # test version to ensure that version number is embedded in binary
-    assert_match(/commit [0-9a-f]{40}/, shell_output("#{bin}/chezmoi --version"))
-    assert_match "version v#{version}", shell_output("#{bin}/chezmoi --version")
-    assert_match "built by #{tap.user}", shell_output("#{bin}/chezmoi --version")
+    output = shell_output("#{bin}/chezmoi --version")
+    assert_match "version v#{version}", output
+    assert_match "built by #{tap.user}", output
 
     system bin/"chezmoi", "init"
     assert_path_exists testpath/".local/share/chezmoi"
