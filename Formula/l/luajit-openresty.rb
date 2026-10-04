@@ -24,6 +24,8 @@ class LuajitOpenresty < Formula
 
   keg_only "it conflicts with the LuaJIT formula"
 
+  deny_network_access!
+
   def install
     # 1 - Override the hardcoded gcc.
     # 2 - Remove the "-march=i686" so we can set the march in cflags.
@@ -67,10 +69,10 @@ class LuajitOpenresty < Formula
   end
 
   test do
-    system bin/"luajit", "-e", <<~EOS
+    system bin/"luajit", "-e", <<~LUA
       local ffi = require("ffi")
       ffi.cdef("int printf(const char *fmt, ...);")
       ffi.C.printf("Hello %s!\\n", "#{ENV["USER"]}")
-    EOS
+    LUA
   end
 end
