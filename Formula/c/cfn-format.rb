@@ -6,18 +6,18 @@ class CfnFormat < Formula
   license "Apache-2.0"
   head "https://github.com/aws-cloudformation/rain.git", branch: "main"
 
-  livecheck do
-    formula "rain"
+  bottle do
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c66bc2895c4b5c178af190ebc5c35ce6afe2c28e19511b096abed2a652c33cf9"
   end
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "801dbca896a49da72abafc4637cc648f10de6d6386b4c04d64a1f02a1fca43f5"
-  end
+  deprecate! date: "2026-08-08", because: :repo_archived
+  disable! date: "2027-02-08", because: :repo_archived
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/cfn-format"
+    system "go", "build", *std_go_args, "./cmd/cfn-format"
   end
 
   test do
