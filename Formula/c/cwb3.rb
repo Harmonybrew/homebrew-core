@@ -22,7 +22,8 @@ class Cwb3 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "217f284f8410a95732427f1b9915af293cbfc5f01239b6f10e45963ac23fb2e4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8750ca58ff642c8caaa92d0d1fef9035e399138a1d602d7b39e31f16fa70850"
   end
 
   depends_on "pkgconf" => :build
@@ -57,25 +58,21 @@ class Cwb3 < Formula
     system "make", "install", *args
 
     # Avoid rebuilds when dependencies are bumped.
+    glib_prefix = formula_opt_prefix("glib")
+    pcre2_prefix = formula_opt_prefix("pcre2")
     inreplace bin/"cwb-config" do |s|
-      s.gsub! Formula["glib"].prefix.realpath, Formula["glib"].opt_prefix
-      s.gsub! Formula["pcre2"].prefix.realpath, Formula["pcre2"].opt_prefix
+      s.gsub! glib_prefix.realpath, glib_prefix
+      s.gsub! pcre2_prefix.realpath, pcre2_prefix
     end
   end
 
-  def default_registry
-    HOMEBREW_PREFIX/"share/cwb/registry"
-  end
-
-  def post_install
+  post_install_steps do
     # make sure default registry exists
-    default_registry.mkpath
+    mkdir_p "{{HOMEBREW_PREFIX}}/share/cwb/registry"
   end
 
   def caveats
-    <<~STOP
-      CWB default registry directory: #{default_registry}
-    STOP
+    "CWB default registry directory: #{HOMEBREW_PREFIX}/share/cwb/registry"
   end
 
   test do
