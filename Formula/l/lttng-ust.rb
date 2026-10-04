@@ -11,7 +11,8 @@ class LttngUst < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "60891e129c2f055b8d588a193dd1a37bd21f342a89b6dc2916a7df2fc7589bca"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "333adaa3bdbcd848251808c1b177c804e7726844a165f3034e738dfeef31d231"
   end
 
   depends_on "pkgconf" => :build
