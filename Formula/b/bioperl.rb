@@ -17,7 +17,8 @@ class Bioperl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "255f7c359fd6af6ad9eed4bb8f0be6d7353e9ebe89cfe708de217dff97d71e68"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea8fe41d5b3a04539086c04de4247c96ed5978166342fa7816948f197bab2cd9"
   end
 
   depends_on "pkgconf" => :build
