@@ -11,7 +11,6 @@ class Libgtop < Formula
   end
 
   depends_on "gobject-introspection" => :build
-  depends_on "intltool" => :build
   depends_on "pkgconf" => [:build, :test]
   depends_on "glib"
   depends_on "libxau"
@@ -23,7 +22,7 @@ class Libgtop < Formula
   def install
     # workaround for newer clang
     # upstream bug report, https://gitlab.gnome.org/GNOME/libgtop/-/issues/73
-    ENV.append_to_cflags "-Wno-int-conversion" if DevelopmentTools.clang_build_version >= 1403
+    ENV.append_to_cflags "-Wno-int-conversion" if OS.ohos? || DevelopmentTools.clang_build_version >= 1403
 
     system "./configure", "--without-x", *std_configure_args
     system "make", "install"
