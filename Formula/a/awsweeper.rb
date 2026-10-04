@@ -7,7 +7,8 @@ class Awsweeper < Formula
   head "https://github.com/jckuester/awsweeper.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dadaf35a42be1b08c60650554ba215ec3b72a704aa120a2dd98a9ca0cd27b115"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c10775b4b2017a14adcd8b470417adf9bdd57e6071c04cb0f86f478de7cea30"
   end
 
   depends_on "go" => :build
