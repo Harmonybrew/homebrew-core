@@ -12,21 +12,22 @@ class Apigeecli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fef6f7659e13bc26030e1be57ac335ab51dd7c206b66afea1633c43abe7c1e55"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d157bfebdb675d32e2c7b3c1cabb4369f0f52ea7d028c6411d686c9569afb001"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "0"
-    ldflags = %W[
-      -s -w
-      -X main.version=#{version}
-      -X main.commit=#{version}
-      -X main.date=#{time.iso8601}
-    ]
     gcflags = 'all="-l"'
-    system "go", "build", *std_go_args(ldflags:, gcflags:), "./cmd/apigeecli"
+    system "go", "build", *std_go_args(ldflags: :goreleaser, gcflags:), "./cmd/apigeecli"
 
     generate_completions_from_executable(bin/"apigeecli", shell_parameter_format: :cobra)
   end
