@@ -7,10 +7,15 @@ class Chainsaw < Formula
   head "https://github.com/WithSecureLabs/chainsaw.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f3cd9447772a3565e8c3cbdd02c16d16dd9f7c43eea15b0579b9d0fce9d74b6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "808c160a8168b3878927dcfc4f0af4e610183bb71dfa7c0ad87f3ca1e429ee05"
   end
 
   depends_on "rust" => :build
+
+  # Upstream pulls the macOS-provided LLVM for libclang. Our OHOS build has never
+  # needed it, so keep it off the OHOS dependency set.
+  uses_from_macos "llvm" => :build unless OS.ohos? # for libclang
 
   def install
     system "cargo", "install", *std_cargo_args
