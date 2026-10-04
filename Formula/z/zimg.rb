@@ -8,15 +8,18 @@ class Zimg < Formula
   head "https://github.com/sekrit-twc/zimg.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e49dbde5bf0fda437028ec8b767ef7addec24cfbc98c2f300dc86cf6e57442f3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "af63e9fbdf3e4dfc64cc2b8366b647428e25a2a121e55f5f70caabfb30dc5c8f"
   end
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
 
+  deny_network_access!
+
   def install
-    if OS.linux?
+    if OS.ohos?
       # Fix libzimg.so.2: __eqtf2: symbol not found error on OHOS.
       # 128-bit float software routines (__eqtf2 etc.) from compiler-rt
       # are not pulled in by the linker automatically on OHOS; force them.
