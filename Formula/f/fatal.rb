@@ -7,8 +7,12 @@ class Fatal < Formula
   head "https://github.com/facebook/fatal.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c3922cd4737a77bc5d46594d5dbdd31356b3ee21f523ed4174ef273386b2457"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b2e132d89fab58a98493bfcbc2c2025695298ba03b871c6d8f80bbf9ab16c40"
   end
+
+  deprecate! date: "2026-09-27", because: :repo_archived
+  disable! date: "2027-03-27", because: :repo_archived
 
   def install
     rm "fatal/.clang-tidy"
