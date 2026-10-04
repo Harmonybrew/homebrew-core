@@ -16,7 +16,8 @@ class Bottom < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b26e5221034d1b8ca1f7b361dee6b7f7ed3e9a745ad598378cb574152f7922e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3353d2194cac16b74860463167f3650e895f9da0d4b3c7c4e6b960cb336d65ca"
   end
 
   depends_on "rust" => :build
