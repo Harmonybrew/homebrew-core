@@ -13,9 +13,16 @@ class Kubelogin < Formula
   depends_on "go" => :build
   depends_on "kubernetes-cli" => :test
 
+  # `test do` block performs OIDC discovery against samples.auth0.com
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"
-    ldflags = "-s -w -X main.version=#{version}"
+    ldflags = "-X main.version=#{version}"
     system "go", "build", *std_go_args(ldflags:, output: bin/"kubectl-oidc_login")
 
     generate_completions_from_executable(bin/"kubectl-oidc_login", shell_parameter_format: :cobra)
