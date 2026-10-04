@@ -8,7 +8,8 @@ class Dfc < Formula
   head "https://github.com/Rolinh/dfc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "46f4e99d4ae2af91dc2db51ff2c8a2b9b8d8ca4d3acfcbe556c212d1fee311b1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3140d3f0833810c6587209c2a568ce280078164b22126d40ab099948190369bf"
   end
 
   depends_on "cmake" => :build
