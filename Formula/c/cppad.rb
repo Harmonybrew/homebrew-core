@@ -13,7 +13,8 @@ class Cppad < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "49321e9723ec21a1b0d204b64b936725d3e101ecbfaffda991e08424a4594312"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b9b6e4e9a3061c9124c3e0ca47ce3f3bc2e1d5ec01c171c937689cdfccba9e4"
   end
 
   depends_on "cmake" => :build
