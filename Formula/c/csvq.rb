@@ -12,7 +12,8 @@ class Csvq < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "84228c64927ec7b9b6d51088aec24d73b2e049fa1ace2e67d36b2050a16c6a8f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ada9f05a5bc4ecc6ebab19e98739dcf99a45275c9ef8142848507c5f1fe1aebd"
   end
 
   depends_on "go" => :build
