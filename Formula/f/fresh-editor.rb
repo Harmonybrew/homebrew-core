@@ -6,7 +6,8 @@ class FreshEditor < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "139ceecba35176f249a96b213017349c8894a0c32b7a0c5f8d20f1d6d7230ada"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "92aa3a075970c796cf06e7f2792d327c874e1bd6fd0d64ca448308473cfe40a4"
   end
 
   # OHOS builds get libclang from the OHOS SDK instead of the macOS-provided LLVM.
