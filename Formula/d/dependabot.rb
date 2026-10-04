@@ -7,16 +7,20 @@ class Dependabot < Formula
   head "https://github.com/dependabot/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c823aa929175509ee3fb434881d6d53408d432548e072cef76c5fdc15b4c9f5c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "71e5bab247af643cc2b4d5b03172f99b53aa1023c2546481895fc0c740986c54"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/dependabot/cli/cmd/dependabot/internal/cmd.version=#{version}
-    ]
+    ldflags = %W[-X github.com/dependabot/cli/cmd/dependabot/internal/cmd.version=#{version}]
     system "go", "build", *std_go_args(ldflags:), "./cmd/dependabot"
 
     generate_completions_from_executable(bin/"dependabot", shell_parameter_format: :cobra)
