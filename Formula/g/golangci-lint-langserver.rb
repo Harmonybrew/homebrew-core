@@ -7,7 +7,8 @@ class GolangciLintLangserver < Formula
   head "https://github.com/nametake/golangci-lint-langserver.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0dbf6550636dd379fd0d62c57eca27f36820cd148f85648058b40f1f1be7406f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f050b2d853312b30e740cd8251b2bee6889ac500ccb4056093d3586acfc9bba3"
   end
 
   depends_on "go" => :build
