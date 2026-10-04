@@ -7,16 +7,23 @@ class ChiselTunnel < Formula
   head "https://github.com/jpillora/chisel.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "45830d9eabb9d3191cd2d78cdb965c5bfe384eebacd38139f9771c65710d2796"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c557e6dad3a24647a3211ac46e7f0279c587dc3b944bfa66d830716fe22f8646"
   end
 
   depends_on "go" => :build
 
-  conflicts_with "chisel", because: "both install `chisel` binaries"
+  conflicts_with "chisel-ubuntu", because: "both install `chisel` binaries"
   conflicts_with "foundry", because: "both install `chisel` binaries"
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/jpillora/chisel/share.BuildVersion=v#{version}"
+    ldflags = "-X github.com/jpillora/chisel/share.BuildVersion=v#{version}"
     system "go", "build", *std_go_args(ldflags:, output: bin/"chisel")
   end
 
