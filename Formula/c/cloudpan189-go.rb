@@ -7,7 +7,8 @@ class Cloudpan189Go < Formula
   head "https://github.com/tickstep/cloudpan189-go.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c0835fd221fb605e728377ce669e0eb7c31d44964a09fc1ed029f461727360a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f9e6410cb7b676c3cedd0aa66d03570eb9b9d5d46740c31350dab1e75383274"
   end
 
   deprecate! date: "2026-03-22", because: :repo_archived
