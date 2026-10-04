@@ -11,10 +11,13 @@ class AmplMp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d289a709f6f954fd8e8f7a65353f76f0fa77ce5333b5d0667010685cf8b8ca7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e15a6f2f27b4bc78393dd99df90612f9bd894cae057d036edda4d423c1bc6ffe"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = %W[
