@@ -1,5 +1,5 @@
 class Gopeed < Formula
-  desc "Modern download manager that supports all platform"
+  desc "Multi protocol download manager"
   homepage "https://gopeed.com"
   url "https://github.com/GopeedLab/gopeed/archive/refs/tags/v1.9.3.tar.gz"
   sha256 "da8da9516fbe2a01db1dab11dda97c7e3096e43a14a7c13202a2f92976aa6db9"
@@ -7,13 +7,20 @@ class Gopeed < Formula
   head "https://github.com/GopeedLab/gopeed.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2da246bff193862c4359ef28d253ec4c7db2da969bb7e2bf6884868842f70596"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "79afe5f71c89c55c37e67f0adbf4042e05245aeb18b72953119fbb0f75ed6ce7"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/gopeed"
+    system "go", "build", *std_go_args, "./cmd/gopeed"
   end
 
   test do
