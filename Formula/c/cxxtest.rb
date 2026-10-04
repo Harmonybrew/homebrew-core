@@ -10,13 +10,14 @@ class Cxxtest < Formula
   revision 3
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "45fe26008c81627d1a7bc384546ee7520abc17e71302cbdbad9bdd9db4a01345"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "73b1b0afd0fc44d95f90c151fc9affcde49ec2c56885ffad0743168721228cfa"
   end
 
   depends_on "python@3.14"
 
   def install
-    venv = virtualenv_create(libexec, "python3.14")
+    venv = virtualenv_create(libexec, python3)
     venv.pip_install_and_link buildpath/"python"
 
     include.install "cxxtest"
