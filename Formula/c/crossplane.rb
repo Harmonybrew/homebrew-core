@@ -12,16 +12,20 @@ class Crossplane < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "284d3917546a92af030adf52578f187e3d343122d921aa86841d5c961aa70f4a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d433ed6bfbd39b65ef4e012088e892b921720e5efd016c8b064c7789ed2c310a"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/crossplane/crossplane-runtime/v#{version.major}/pkg/version.version=v#{version}
-    ]
+    ldflags = %W[-X github.com/crossplane/crossplane-runtime/v#{version.major}/pkg/version.version=v#{version}]
     system "go", "build", *std_go_args(ldflags:), "./cmd/crossplane"
   end
 
