@@ -12,7 +12,8 @@ class Ppl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7517320659edb9381f72b023d90b8aaea2ba038a526a319d4480d3db93313a2e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e8e1dc3aac33a2b1fc0a63c5006a53719e1d0a79e89961273b6f0c4a2cc0c85"
   end
 
   depends_on "gmp"
