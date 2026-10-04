@@ -1,26 +1,26 @@
 class Cxgo < Formula
   desc "Transpiling C to Go"
-  homepage "https://github.com/gotranspile/cxgo"
+  homepage "https://gotranspile.dev"
   url "https://github.com/gotranspile/cxgo/archive/refs/tags/v0.5.2.tar.gz"
   sha256 "942393dc381dcf47724c93b5d6c4cd7695c0000628ecb7f30c5b99be4676ae83"
   license "MIT"
   head "https://github.com/gotranspile/cxgo.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f851ddd355287a3bfc108d8307372069ada1a828747b524646128564dc8b194"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "145061f1c2acd97fd55fcadcfa3caec35d386a28cf5cdcaaf670ffc7c7285db7"
   end
 
   depends_on "go" => :build
 
-  def install
-    ldflags = %W[
-      -s -w
-      -X main.version=#{version}
-      -X main.commit=#{tap.user}
-      -X main.date=#{time.iso8601}
-    ]
+  deny_network_access!
 
-    system "go", "build", *std_go_args(ldflags:), "./cmd/cxgo"
+  def fetch
+    system "go", "mod", "download"
+  end
+
+  def install
+    system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/cxgo"
     generate_completions_from_executable(bin/"cxgo", shell_parameter_format: :cobra)
   end
 
