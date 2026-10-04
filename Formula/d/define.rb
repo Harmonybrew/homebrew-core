@@ -7,7 +7,8 @@ class Define < Formula
   head "https://github.com/Rican7/define.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "105fdb811c55ef3dcccb7ba222ff814324eb8045585435ae1e801d1310ca759b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "03dbb49a74e41301f70fb6be5986815af342628d4ef7630220c5c29642a4b130"
   end
 
   depends_on "go" => :build
