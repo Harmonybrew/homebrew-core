@@ -12,7 +12,8 @@ class Byteman < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ebf9c9ecad179108ab21340ab57d8d0c8270c884f042d8553cc3beec3ddbb2c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba3d90a05797b63967df683fc33167d40f4eda85b7d1112f4daacdee2c82ce43"
   end
 
   depends_on "openjdk"
@@ -23,7 +24,7 @@ class Byteman < Formula
     libexec.install ["bin", "lib", "contrib"]
     pkgshare.install ["sample"]
 
-    env = { JAVA_HOME: "${JAVA_HOME:-#{Formula["openjdk"].opt_prefix}}", BYTEMAN_HOME: libexec }
+    env = { JAVA_HOME: "${JAVA_HOME:-#{formula_opt_prefix("openjdk")}}", BYTEMAN_HOME: libexec }
     Pathname.glob("#{libexec}/bin/*") do |file|
       target = bin/File.basename(file, File.extname(file))
       # Drop the .sh from the scripts
@@ -58,7 +59,7 @@ class Byteman < Formula
       ENDRULE
     BTM
 
-    system "#{Formula["openjdk"].bin}/javac", "src/main/java/BytemanHello.java"
+    system formula_opt_bin("openjdk")/"javac", "src/main/java/BytemanHello.java"
 
     actual = shell_output("#{bin}/bmjava -l brew.btm -cp src/main/java BytemanHello")
     assert_match("Hello, Brew!", actual)
