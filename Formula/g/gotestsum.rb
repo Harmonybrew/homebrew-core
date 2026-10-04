@@ -7,7 +7,8 @@ class Gotestsum < Formula
   head "https://github.com/gotestyourself/gotestsum.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "796217b1d38af137520c0de7a498ac8a80b52f2a4ef29671107bcf45a0c80e53"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bbc3315ddd0d333920a7328ca4c90fc03b09c364d657bdf1373d76c9ff2a7dc9"
   end
 
   depends_on "go" => [:build, :test]
