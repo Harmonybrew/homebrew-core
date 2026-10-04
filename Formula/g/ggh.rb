@@ -7,13 +7,20 @@ class Ggh < Formula
   head "https://github.com/byawitz/ggh.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0c6f788b3a096a7b69283c19cc32e79825e3f6aae1d55ecabbfae8a4f2dbf5b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6dfcf22b7f6b89abafd6bc32230a2a5103fbad389099b440c666ae1bd898a12"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
