@@ -9,7 +9,8 @@ class Atlas < Formula
   head "https://github.com/ariga/atlas.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "679d7b37097afe7e39f00d9c4c5cf81a2fdf6fc9c26528938ffe5bd0341ad45a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed7f961ac9db96bf9f809336ff91ffa2c7674680adc85b0214f380d8f18924a6"
   end
 
   depends_on "go" => :build
