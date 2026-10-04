@@ -6,7 +6,8 @@ class Libxo < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5cc7060a261f395bced99ad979dfd8479ff358d4a1addeaa2bdd87633af8e52e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e630b82bfe28d84f931153b30ca2c9296795e7f59fb4e5a8f54f9bbe7835d9b"
   end
 
   depends_on "byacc" => :build # the XPath parser needs byacc, not bison
@@ -16,6 +17,8 @@ class Libxo < Formula
   # Only include `bsd/string.h` in the gettext test when configure found it
   patch do
     file "Patches/libxo/0001-tests-only-include-bsd-string-h.patch"
+    type :unofficial
+    resolves "https://github.com/Juniper/libxo/pull/119"
   end
 
   deny_network_access!
@@ -30,7 +33,19 @@ class Libxo < Formula
                           "--disable-silent-rules",
                           "--with-gettext=#{formula_opt_prefix("gettext")}",
                           "--prefix=#{prefix}"
-    system "make", "install"
+
+    # glibc 2.38+ has `strlcpy` but does not declare it, so libxo leaves it
+    # undefined in `libxo.so`; resolve it at load time (keeping the `-ldl` the
+    # Makefile sets). Not needed on macOS, where `strlcpy` is in libc.
+    if OS.ohos?
+      # OHOS is musl-based and declares `strlcpy`; keep the plain install so the
+      # OHOS build behaviour is unchanged.
+      system "make", "install"
+    elsif OS.linux?
+      system "make", "install", "LDFLAGS=-ldl -Wl,--allow-shlib-undefined"
+    else
+      system "make", "install"
+    end
   end
 
   test do
