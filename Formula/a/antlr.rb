@@ -12,7 +12,8 @@ class Antlr < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85391df2a594d52c36900e87da5c09e6107a7fca38aacacbb22710f530d14dbb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6b28562239ecdf31fa661be28d1ecd0e9b805edc0ee0db35497038136e2ced3"
   end
 
   depends_on "openjdk"
