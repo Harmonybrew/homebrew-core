@@ -7,7 +7,8 @@ class Arelo < Formula
   head "https://github.com/makiuchi-d/arelo.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba61d5c43594b2e753e8d4df6bc836e3851bdba1f0caff9be3c9a9f86a54ff49"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f3b99902b90ed12eed587e3872667fc98efd3f161c20ff3e6dc06c05e83dd7a"
   end
 
   depends_on "go" => :build
