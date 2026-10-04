@@ -1,6 +1,6 @@
 class Algernon < Formula
   desc "Pure Go web server with Lua, Markdown, HTTP/2 and template support"
-  homepage "https://github.com/xyproto/algernon"
+  homepage "https://algernon.roboticoverlords.org"
   url "https://github.com/xyproto/algernon/archive/refs/tags/v1.17.11.tar.gz"
   sha256 "74df2a6983ff1e57be4f0fe4cca66f86b2d9156a399517215ffda69ecc57feac"
   license "BSD-3-Clause"
@@ -18,8 +18,11 @@ class Algernon < Formula
 
   depends_on "go" => :build
 
+  # `test do` block runs a local HTTP server
+  allow_network_access! :test
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "-mod=vendor"
+    system "go", "build", *std_go_args, "-mod=vendor"
 
     bin.install "desktop/mdview"
   end
