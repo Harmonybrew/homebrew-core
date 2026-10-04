@@ -7,13 +7,20 @@ class Gotestwaf < Formula
   head "https://github.com/wallarm/gotestwaf.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "67e68614f3e81a885ff539826294eb7a75ab066d86823c07ca2bc9a3864ad925"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "949cf133df4d37e2b3dcd80d6814358b7b996a491cdf3fe8edf1a41bf49e36b6"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/wallarm/gotestwaf/internal/version.Version=#{version}"
+    ldflags = "-X github.com/wallarm/gotestwaf/internal/version.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/gotestwaf"
 
     pkgetc.install "config.yaml"
