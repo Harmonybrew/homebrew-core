@@ -10,6 +10,8 @@ class AdamstarkAudiofile < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "d2ad957a666518d82fa812e460367cbdec32e78cd7816a2dcc62e79bfa03612b"
   end
 
+  deny_network_access!
+
   def install
     include.install "AudioFile.h"
   end
