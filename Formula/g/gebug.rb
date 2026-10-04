@@ -7,7 +7,8 @@ class Gebug < Formula
   head "https://github.com/moshebe/gebug.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "afaf39c00c6806b313a2a591cff000376acf434cdb720ad2205a25ea87c8fbcb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d087517bb4b45349510364cac60c5eaa0f654d197019680043a522de7e302afb"
   end
 
   depends_on "go" => :build
