@@ -12,8 +12,14 @@ class LibpahoMqtt < Formula
   depends_on "cmake" => :build
   depends_on "openssl@3"
 
-  patch do
-    file "Patches/libpaho-mqtt/heap_pthread.patch"
+  deny_network_access!
+
+  if OS.ohos?
+    # glibc pulls in pthread.h transitively, but musl/OHOS does not, so Heap.h
+    # must include it explicitly for the heap tracker's pthread usage.
+    patch do
+      file "Patches/libpaho-mqtt/heap_pthread.patch"
+    end
   end
 
   def install
