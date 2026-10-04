@@ -21,10 +21,16 @@ class Ooniprobe < Formula
   def install
     ENV["CGO_ENABLED"] = "1"
 
-    # OHOS uses musl libc; the prebuilt libuniffi_ooniprobe.a bundled by
-    # `make userauth` is built against glibc and fails to link here. Build
-    # with the `nouserauth` tag to use the pure-Go stub instead.
-    system "go", "build", "-tags", "nouserauth", *std_go_args, "./cmd/ooniprobe"
+    if OS.ohos?
+      # OHOS uses musl libc; the prebuilt libuniffi_ooniprobe.a bundled by
+      # `make userauth` is built against glibc and fails to link here. Build
+      # with the `nouserauth` tag to use the pure-Go stub instead.
+      system "go", "build", "-tags", "nouserauth", *std_go_args, "./cmd/ooniprobe"
+    else
+      system "make", "userauth"
+
+      system "go", "build", *std_go_args, "./cmd/ooniprobe"
+    end
     (var/"ooniprobe").mkpath
   end
 
