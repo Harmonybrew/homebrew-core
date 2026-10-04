@@ -1,6 +1,6 @@
 class Kitex < Formula
   desc "Golang RPC framework for microservices"
-  homepage "https://github.com/cloudwego/kitex"
+  homepage "https://www.cloudwego.io/docs/kitex/"
   url "https://github.com/cloudwego/kitex/archive/refs/tags/v0.16.3.tar.gz"
   sha256 "89a82cb1e86b2c8f7cdee8d73ba243674d159c22a23d33c398291a5cfd79b725"
   license "Apache-2.0"
@@ -18,8 +18,14 @@ class Kitex < Formula
   depends_on "go" => [:build, :test]
   depends_on "thriftgo" => :test
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./tool/cmd/kitex"
+    system "go", "build", *std_go_args, "./tool/cmd/kitex"
   end
 
   test do
