@@ -12,13 +12,20 @@ class CloudNuke < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f0d50fbc4791aef12706ae7f0479bef22da87d37551beceace502be2bfbe3ef"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7682feace59bd93f7a4765d453d73add51998e3a1bf58760274a03eaf29fd9db"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.VERSION=v#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.VERSION=v#{version}")
   end
 
   test do
