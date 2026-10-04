@@ -6,8 +6,8 @@ class DuoUnix < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a3e41ec83aa7d5c1279bbd3df090f3cb06f1f2e31e4624cda88b29bfd9c397a9"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "738e0ef1caa4b6945854388bb26d40bae7f11165b1f5333ae2d856b24143f900"
   end
 
   depends_on "autoconf" => :build
