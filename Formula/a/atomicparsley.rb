@@ -9,7 +9,8 @@ class Atomicparsley < Formula
   head "https://github.com/wez/atomicparsley.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f1b295918cbd2cc6a1aa350e9c3aedbcf17c11c342d4c345ecd25667add53a7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae678d4e23bbd2b82890e14a8739cc74085ad8e6eed576f413ab16d282e35a69"
   end
 
   depends_on "cmake" => :build
@@ -17,6 +18,8 @@ class Atomicparsley < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
