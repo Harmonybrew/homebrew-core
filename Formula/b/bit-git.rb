@@ -7,12 +7,19 @@ class BitGit < Formula
   head "https://github.com/chriswalz/bit.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a413d00f0c1fb28528f8c311905225928da46bf9e390717eacab1289c71c895b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3383d29baf863a42110b10d2f9f4d3922505cd7f5ea6c45b5f4b7a1047b88e57"
   end
 
   depends_on "go" => :build
 
   conflicts_with "bit", because: "both install `bit` binaries"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=v#{version}")
