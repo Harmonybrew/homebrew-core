@@ -15,6 +15,8 @@ class Cntlm < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "7059086e9e0072fbdc5e0bdeea1396a98740693b311d61255863a82ceaaed11c"
   end
 
+  allow_network_access! :test
+
   def install
     system "./configure"
     system "make", "CC=#{ENV.cc}", "SYSCONFDIR=#{etc}"
