@@ -16,7 +16,15 @@ class Flawz < Formula
   uses_from_macos "sqlite"
 
   on_linux do
-    depends_on "openssl@3"
+    # HarmonyOS: keep the OpenSSL dependency the OHOS build has always declared;
+    # upstream dropped it, but the OHOS dependency set must not change.
+    depends_on "openssl@3" if OS.ohos?
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
@@ -41,10 +49,12 @@ class Flawz < Formula
     assert_match version.to_s, shell_output("#{bin}/flawz --version")
 
     require "pty"
-    PTY.spawn(bin/"flawz", "--url", "https://nvd.nist.gov/feeds/json/cve/1.1") do |r, _w, _pid|
-      assert_match "Syncing CVE Data", r.read
-    rescue Errno::EIO
-      # GNU/Linux raises EIO when read is done on closed pty
-    end
+    output_log = testpath/"output.log"
+    pid = PTY.spawn(bin/"flawz", [:out, :err] => output_log.to_s).last
+    sleep 2
+    assert_match "Syncing CVE Data", output_log.read
+  ensure
+    Process.kill "TERM", pid
+    Process.wait pid
   end
 end
