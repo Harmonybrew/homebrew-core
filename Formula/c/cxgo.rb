@@ -7,7 +7,8 @@ class Cxgo < Formula
   head "https://github.com/gotranspile/cxgo.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f851ddd355287a3bfc108d8307372069ada1a828747b524646128564dc8b194"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "145061f1c2acd97fd55fcadcfa3caec35d386a28cf5cdcaaf670ffc7c7285db7"
   end
 
   depends_on "go" => :build
