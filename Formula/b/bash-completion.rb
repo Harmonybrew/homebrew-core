@@ -13,7 +13,8 @@ class BashCompletion < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f78df88bce350e48544d7725fc50df72ab64d972da6a0af1327df170eab044c6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "69129dd289d1ba82641945c9a184f5cc06f1e78d410d54294de021dd9cf8b511"
   end
 
   on_linux do
