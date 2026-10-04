@@ -4,14 +4,23 @@ class ApacheArrowAdbc < Formula
   url "https://www.apache.org/dyn/closer.lua?path=arrow/apache-arrow-adbc-24/apache-arrow-adbc-24.tar.gz"
   sha256 "2b4b420937f62f7ae56f46dbd6951a5e4ef0da43158080a58cb44cdd09a8b2e0"
   license "Apache-2.0"
+  compatibility_version 1
   head "https://github.com/apache/arrow-adbc.git", branch: "main"
 
+  livecheck do
+    url "https://archive.apache.org/dist/arrow/"
+    regex(%r{href=["']?apache-arrow-adbc[._-]v?(\d+(?:\.\d+)*)/}i)
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0c67aab4fe6ed9ca87d21cc91aace98554d4e431d4b9bcf2bf3200a79017fef"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e61ebdcccb6b513eee0f566ac530d762d0270fe07764dcd6a8aef2ae1ddcc77"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
+
+  deny_network_access!
 
   def install
     args = %w[
