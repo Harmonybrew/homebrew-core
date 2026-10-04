@@ -7,14 +7,14 @@ class Filebrowser < Formula
   head "https://github.com/filebrowser/filebrowser.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec6fdc9ac388385aec770e3c1a89df8e5375b3b53b4d15e7c3d4f894e8ca8f0b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf36b2b54e9ddb2f18d9b2507c18a8bc864336ef7bfb3e944d895193dddc48ce"
   end
 
   depends_on "go" => :build
 
   def install
     ldflags = %W[
-      -s -w
       -X github.com/filebrowser/filebrowser/v2/version.Version=#{version}
       -X github.com/filebrowser/filebrowser/v2/version.CommitSHA=#{tap.user}
     ]
