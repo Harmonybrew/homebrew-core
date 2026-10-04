@@ -7,10 +7,13 @@ class GoogleBenchmark < Formula
   head "https://github.com/google/benchmark.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4c4dade18a310370a966bb193334db7daf202d849828c44b986baa8eb6ce220"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6c7ee95c3d2a6261c673f3c147da4138f5490045150f7ff2f569d513a4ec48c"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = %w[-DBENCHMARK_ENABLE_GTEST_TESTS=OFF]
