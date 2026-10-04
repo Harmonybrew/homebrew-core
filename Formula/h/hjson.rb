@@ -12,8 +12,10 @@ class Hjson < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.Version=#{version}"), "./hjson-cli"
+    system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}"), "./hjson-cli"
   end
 
   test do
