@@ -4,7 +4,7 @@ class Icu4cAT77 < Formula
   url "https://github.com/unicode-org/icu/releases/download/release-77-1/icu4c-77_1-src.tgz"
   version "77.1"
   sha256 "588e431f77327c39031ffbb8843c0e3bc122c211374485fa87dc5f3faff24061"
-  license "ICU"
+  license "Unicode-3.0"
   revision 2
 
   bottle do
@@ -30,13 +30,13 @@ class Icu4cAT77 < Formula
       system "make", "install"
     end
 
-    # libicudata.so built by ICU's pkgdata tool is a pure data file
+    # HarmonyOS-only: libicudata.so built by ICU's pkgdata tool is a pure data file
     # wrapped in an ELF container, not a real shared library. The
     # HarmonyOS system loader rejects such data-only ELFs.  Re-link
     # the objects from libicudata.a into a proper shared library so
     # that the system recognises it and the pipeline signing step
     # can process it successfully.
-    if (lib/"libicudata.a").exist?
+    if OS.ohos? && (lib/"libicudata.a").exist?
       ohai "Re-linking libicudata.so as a real shared library"
       ver = version.major
       so_name = "libicudata.so.#{ver}"
