@@ -6,7 +6,8 @@ class Avanor < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4b99d657a43871501cf7dfe705a18678217f9785fdeeaf7696c4291ebaa6e7c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e074d82c8a5fbb5f7018ce55ad6bbe0ed8412bf37bb4a07da18c42504a9bcbf"
   end
 
   uses_from_macos "ncurses"
@@ -15,6 +16,7 @@ class Avanor < Formula
   patch :p0 do
     url "https://gist.githubusercontent.com/mistydemeo/64f47233ee64d55cb7d5/raw/c1847d7e3a134e6109ad30ce1968919dd962e727/avanor-clang.diff"
     sha256 "2d24ce7b71eb7b20485d841aabffa55b25b9074f9a5dd83aee33b7695ba9d75c"
+    type :cherry_pick # from 0.5 branch
   end
 
   def install
