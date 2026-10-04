@@ -8,7 +8,8 @@ class GoogleworkspaceCli < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "31bce84c1f67d04485fe95349d3dcce09962d3344156584bf83cc8c633c2fd9b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a57df502f0b784a152eff5448bcbd9c69f12d24d8ea92b9ac7d4af127eb0876"
   end
 
   depends_on "rust" => :build
