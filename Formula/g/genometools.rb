@@ -8,7 +8,8 @@ class Genometools < Formula
   head "https://github.com/genometools/genometools.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b37e268fd0bd3d08e73c86465c9c23be0f5f0a4f78a21ac233511bd6aa8c82b9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "41c7ef85a7ba4d2fbdeb2ecd6db215f8b3e14177e1c896c776cb0cc2f7cbd53d"
   end
 
   depends_on "pkgconf" => :build
@@ -32,10 +33,6 @@ class Genometools < Formula
   end
 
   conflicts_with "gastown", "libslax", because: "both install `gt` binaries"
-
-  def python3
-    which("python3.14")
-  end
 
   def install
     # Workaround for arm64 linux from char being unsigned.
