@@ -17,24 +17,28 @@ class Rathole < Formula
     depends_on "openssl@3"
   end
 
-  # rust 1.80 build patch, upstream bug report, https://github.com/rathole-org/rathole/issues/380
+  # rust 1.80 build patch
   patch do
     url "https://raw.githubusercontent.com/Homebrew/homebrew-core/1cf441a0/Patches/rathole/rust-1.80.patch"
     sha256 "deca6178df16517f752c309f6290678cbddb24cd3839057f746d0817405965f9"
+    type :unofficial
+    resolves "https://github.com/rathole-org/rathole/issues/380"
   end
 
   def install
-    # First fetch all dependencies so socket2 sources exist in the cache
-    system "cargo", "fetch"
+    if OS.ohos?
+      # First fetch all dependencies so socket2 sources exist in the cache
+      system "cargo", "fetch"
 
-    # Add OHOS support to socket2 crate (dep lacks target_env = "ohos")
-    Dir[File.join(ENV["CARGO_HOME"], "registry/src/**/socket2-*/src/sys/unix.rs")].each do |f|
-      inreplace f,
-        "target_env = \"musl\",\n            " \
-        "all(target_env = \"uclibc\", target_pointer_width = \"32\")",
-        "target_env = \"musl\",\n            " \
-        "target_env = \"ohos\",\n            " \
-        "all(target_env = \"uclibc\", target_pointer_width = \"32\")"
+      # Add OHOS support to socket2 crate (dep lacks target_env = "ohos")
+      Dir[File.join(ENV["CARGO_HOME"], "registry/src/**/socket2-*/src/sys/unix.rs")].each do |f|
+        inreplace f,
+          "target_env = \"musl\",\n            " \
+          "all(target_env = \"uclibc\", target_pointer_width = \"32\")",
+          "target_env = \"musl\",\n            " \
+          "target_env = \"ohos\",\n            " \
+          "all(target_env = \"uclibc\", target_pointer_width = \"32\")"
+      end
     end
 
     system "cargo", "install", *std_cargo_args
@@ -60,14 +64,24 @@ class Rathole < Formula
       bind_addr = "127.0.0.1:#{service_port}"
     TOML
 
-    # rathole logs its startup lines from two concurrent tasks, so match the whole log, not just the first line.
-    log = testpath/"rathole.log"
-    fork do
-      exec bin/"rathole", "-s", testpath/"rathole.toml", out: log.to_s
-    end
-    sleep 5
+    if OS.ohos?
+      # rathole logs its startup lines from two concurrent tasks, so match the whole log, not just the first line.
+      log = testpath/"rathole.log"
+      fork do
+        exec bin/"rathole", "-s", testpath/"rathole.toml", out: log.to_s
+      end
+      sleep 5
 
-    output = log.read
+      output = log.read
+    else
+      read, write = IO.pipe
+      fork do
+        exec bin/"rathole", "-s", testpath/"rathole.toml", out: write
+      end
+      sleep 5
+
+      output = read.gets
+    end
     assert_match(/Listening at 127.0.0.1:#{bind_port}/i, output)
 
     assert_match(/Build Version:\s*#{version}/, shell_output("#{bin}/rathole --version"))
