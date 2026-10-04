@@ -13,7 +13,9 @@ class Libnsl < Formula
 
   depends_on "pkgconf" => :build
   depends_on "libtirpc"
-  depends_on "gettext"
+  # OHOS's musl-based libc has no GNU gettext, so link the libintl shipped by the gettext
+  # formula; glibc (upstream Linux) provides it in libc, so upstream needs no such dependency.
+  depends_on "gettext" if OS.ohos?
   depends_on :linux
 
   link_overwrite "include/rpcsvc"
