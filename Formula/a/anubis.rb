@@ -12,7 +12,8 @@ class Anubis < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "397f365a604f2bd77da86e4d3fb9b41eab83eb9fe715014da214bcd829bac26f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6da3b9faa8bfab25e9fc306ed4d60b9b3ff0fd2fd6311771496cbf18b775807"
   end
 
   depends_on "brotli" => :build
@@ -27,7 +28,7 @@ class Anubis < Formula
 
   def install
     system "make", "assets"
-    ldflags = "-s -w -X github.com/TecharoHQ/anubis.Version=#{version}"
+    ldflags = "-X github.com/TecharoHQ/anubis.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/anubis"
   end
 
@@ -35,7 +36,7 @@ class Anubis < Formula
     webify_port = free_port
     anubis_port = free_port
 
-    webify_pid = spawn Formula["webify"].opt_bin/"webify", "-addr", ":#{webify_port}", "echo", "Homebrew"
+    webify_pid = spawn formula_opt_bin("webify")/"webify", "-addr", ":#{webify_port}", "echo", "Homebrew"
     anubis_pid = spawn bin/"anubis", "-bind", ":#{anubis_port}", "-target", "http://localhost:#{webify_port}",
       "-serve-robots-txt", "-use-remote-address", "127.0.0.1"
 
