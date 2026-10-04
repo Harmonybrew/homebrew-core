@@ -7,7 +7,8 @@ class Gitql < Formula
   head "https://github.com/filhodanuvem/gitql.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "557c6861b70f1117ae595706fe89c608aca64bcec5f7be847f39a105e800d793"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "56cdac2c5f65e78ab1745e0612a710acffc80586b70a6b80704cb4ff780e1d03"
   end
 
   depends_on "go" => :build
