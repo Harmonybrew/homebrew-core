@@ -27,6 +27,8 @@ class Ack < Formula
 
   uses_from_macos "perl"
 
+  deny_network_access!
+
   def install
     if build.head?
       ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
@@ -47,7 +49,7 @@ class Ack < Formula
       man1.install "blib/man1/ack.1"
     else
       bin.install "ack-v#{version.to_s.tr("-", "_")}" => "ack"
-      system "#{Formula["pod2man"].opt_bin}/pod2man", bin/"ack", "ack.1", "--release=ack v#{version}"
+      system "#{formula_opt_bin("pod2man")}/pod2man", bin/"ack", "ack.1", "--release=ack v#{version}"
       man1.install "ack.1"
     end
   end
