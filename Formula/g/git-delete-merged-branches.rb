@@ -9,7 +9,8 @@ class GitDeleteMergedBranches < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b5aa6fa69c085c8df945e4942108091a4853a9df36be019247cd9a51a67dd4a3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e9f83b7c0285c49c191f6e351ce25fd08320e9733e01c0087a3abe4cf2865a9"
   end
 
   depends_on "python@3.14"
