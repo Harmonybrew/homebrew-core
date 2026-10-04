@@ -35,9 +35,11 @@ class Libbsd < Formula
     depends_on "libmd"
   end
 
-  # Add /proc/self/comm fallback for getprogname() on Linux without glibc
-  patch do
-    file "Patches/libbsd/progname.patch"
+  if OS.ohos?
+    # Add /proc/self/comm fallback for getprogname() on Linux without glibc
+    patch do
+      file "Patches/libbsd/progname.patch"
+    end
   end
 
   def install
