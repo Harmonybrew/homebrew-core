@@ -7,14 +7,17 @@ class Grafanactl < Formula
   head "https://github.com/grafana/grafanactl.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a0236b660f2d45a3d0b71fed30f2d96420be66137f02f2bf8027709ee6e90bc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "badaddcf0be9b03d538ea4e0771715f12073dd1ccbd3787e48a8d0a05eb5c730"
   end
+
+  deprecate! date: "2026-07-17", because: :deprecated_upstream, replacement_formula: "gcx"
+  disable! date: "2027-01-17", because: :deprecated_upstream, replacement_formula: "gcx"
 
   depends_on "go" => :build
 
   def install
-    ldflags = "-s -w -X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601}"
-    system "go", "build", *std_go_args(ldflags:), "./cmd/grafanactl"
+    system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/grafanactl"
 
     generate_completions_from_executable(bin/"grafanactl", shell_parameter_format: :cobra)
   end
