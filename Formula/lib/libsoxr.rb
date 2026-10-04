@@ -25,6 +25,8 @@ class Libsoxr < Formula
     sha256 "9df5737a21b9ce70cc136c302e195fad9f9f6c14418566ad021f14bb34bb022c"
   end
 
+  deny_network_access!
+
   def install
     args = %w[
       -DCMAKE_POLICY_VERSION_MINIMUM=3.5
