@@ -19,16 +19,20 @@ class LttngUst < Formula
   depends_on "numactl"
   depends_on "userspace-rcu"
 
-  # OpenHarmony: the dynamic linker may not support dlclose at destructor time.
-  # Skip abort() and let the OS reclaim resources at process exit.
-  patch do
-    file "Patches/lttng-ust/0001-ohos-skip-dlclose-abort-on-OHOS.patch"
+  if OS.ohos?
+    # OpenHarmony: the dynamic linker may not support dlclose at destructor time.
+    # Skip abort() and let the OS reclaim resources at process exit.
+    patch do
+      file "Patches/lttng-ust/0001-ohos-skip-dlclose-abort-on-OHOS.patch"
+    end
   end
 
   def install
-    # lld on OHOS defaults to --no-allow-shlib-undefined which is stricter than GNU ld.
-    # Shared libraries may reference pthread symbols resolved at runtime.
-    ENV.append "LDFLAGS", "-Wl,--allow-shlib-undefined"
+    if OS.ohos?
+      # lld on OHOS defaults to --no-allow-shlib-undefined which is stricter than GNU ld.
+      # Shared libraries may reference pthread symbols resolved at runtime.
+      ENV.append "LDFLAGS", "-Wl,--allow-shlib-undefined"
+    end
     system "./configure", "--disable-silent-rules", *std_configure_args
     system "make", "install"
   end
