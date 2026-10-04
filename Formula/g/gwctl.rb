@@ -12,9 +12,14 @@ class Gwctl < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X sigs.k8s.io/gwctl/pkg/version.version=#{version}
       -X sigs.k8s.io/gwctl/pkg/version.gitCommit=#{tap.user}
       -X sigs.k8s.io/gwctl/pkg/version.buildDate=#{time.iso8601}
