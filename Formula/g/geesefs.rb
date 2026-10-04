@@ -7,13 +7,14 @@ class Geesefs < Formula
   head "https://github.com/yandex-cloud/geesefs.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "07105329f552269d957305f06b10246c67f4529fd6e42d075832907a4e7e81db"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fda30cbcd048bdf2b3dad7b79f11b61af5f8781efe11f0441b901a7fd2631720"
   end
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
