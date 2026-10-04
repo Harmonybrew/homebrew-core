@@ -12,6 +12,8 @@ class Libmxml < Formula
 
   depends_on "pkgconf" => :test
 
+  deny_network_access!
+
   def install
     system "./configure", "--enable-shared", *std_configure_args
     system "make"
