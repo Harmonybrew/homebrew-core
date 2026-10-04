@@ -26,15 +26,17 @@ class Wolfssl < Formula
 
   deny_network_access!
 
-  # OpenHarmony's musl defines the PTHREAD_CANCEL_* constants but does not
-  # provide pthread_setcancelstate(). wolfSSL's RNG auto-lock code tests only
-  # the constants, so the call survives into libwolfssl.so as an undefined
-  # symbol, and OHOS's lld rejects that when linking executables because it
-  # defaults to --no-allow-shlib-undefined. Treat OHOS as a platform without
-  # cancellation, which is already what the configure probe for the RNG fork
-  # handlers concluded.
-  patch do
-    file "Patches/wolfssl/0001-ohos-avoid-missing-pthread-setcancelstate.patch"
+  if OS.ohos?
+    # OpenHarmony's musl defines the PTHREAD_CANCEL_* constants but does not
+    # provide pthread_setcancelstate(). wolfSSL's RNG auto-lock code tests only
+    # the constants, so the call survives into libwolfssl.so as an undefined
+    # symbol, and OHOS's lld rejects that when linking executables because it
+    # defaults to --no-allow-shlib-undefined. Treat OHOS as a platform without
+    # cancellation, which is already what the configure probe for the RNG fork
+    # handlers concluded.
+    patch do
+      file "Patches/wolfssl/0001-ohos-avoid-missing-pthread-setcancelstate.patch"
+    end
   end
 
   def install
