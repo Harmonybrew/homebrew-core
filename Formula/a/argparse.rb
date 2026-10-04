@@ -7,7 +7,8 @@ class Argparse < Formula
   head "https://github.com/p-ranav/argparse.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "db655e48de8cfff3a2da83285b9fb5222f37b3e89726c7a023b8f78138f70695"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "007dac96757eacd5b990375af67fb366e7281cea3c444783c496253d58de79b4"
   end
 
   depends_on "cmake" => :build
