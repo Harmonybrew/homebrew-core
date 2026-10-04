@@ -11,6 +11,8 @@ class Afio < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "2d337d6d697bf8c8ad943503e6bf00962d3174ae705e173b418867ee4edf1ebe"
   end
 
+  deny_network_access!
+
   def install
     # Fix compile with newer Clang
     ENV.append_to_cflags "-Wno-implicit-function-declaration" if DevelopmentTools.clang_build_version >= 1403
