@@ -12,7 +12,8 @@ class FleetCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b515ed7e4b5ab311f0dffb4e162a6cdce13d97ee9ac47da5b58000d6142167bf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d86544c60cb2310c6c829efaa60e8b0fa8f35aed79d46dc73d7d1a8e6406cfd"
   end
 
   depends_on "go" => :build
