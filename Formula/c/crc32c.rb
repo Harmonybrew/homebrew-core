@@ -7,7 +7,8 @@ class Crc32c < Formula
   head "https://github.com/google/crc32c.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a26c16c17dce1dbb85c7384016c71ad17ce8075cb1008bcd7decd696233ae12c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd6b00c51615b7cb953dd27d1c9a8128a6db6508dddb2b2a41426f46083ab2c9"
   end
 
   depends_on "cmake" => :build
