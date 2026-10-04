@@ -13,10 +13,17 @@ class GitAppraise < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "899bc67c793308694e6a8d48ed8fa63fdaa82b6583b10aa66ee06b99339a2b3f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2da93ddaaef42ae912415f6bc20dc05d8ac573b4829e02491e47c76db5877d97"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args, "./git-appraise"
