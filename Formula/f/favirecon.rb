@@ -7,7 +7,8 @@ class Favirecon < Formula
   head "https://github.com/edoardottt/favirecon.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb3ef8ebfa1d3f9b44ea569f3ec9eacafdf4bf1b5f0808a27e27a59f97456983"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e60ba33d628d9cc81514932a47fede6d87d39dd72ade9fffe6ce06b65c4bd760"
   end
 
   depends_on "go" => :build
