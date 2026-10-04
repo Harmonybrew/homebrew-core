@@ -7,7 +7,8 @@ class Gflags < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "448a2fb291120ac23112bf665da417ba3415c53282a9ce6241573726b6438552"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "54a87b382c1597dba4b04a5f225d1fd7bd2dcf11a3b3b546f39aba3d780ce2d5"
   end
 
   depends_on "cmake" => [:build, :test]
