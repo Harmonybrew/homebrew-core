@@ -7,16 +7,20 @@ class Doppler < Formula
   head "https://github.com/DopplerHQ/cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a362c30561e609a370f23a7c0ce04600dcfab866c808a70288a40bed12c8b570"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3994482dc3acc464ea62da9793ed619fbfab4e992a1c4e3c93f08aabcd72f89a"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/DopplerHQ/cli/pkg/version.ProgramVersion=dev-#{version}
-    ]
+    ldflags = %W[-X github.com/DopplerHQ/cli/pkg/version.ProgramVersion=dev-#{version}]
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"doppler", "completion")
