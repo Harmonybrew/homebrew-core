@@ -11,7 +11,8 @@ class GobjectIntrospection < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e3d86fa50df8c44109a79af3684f5561c2603787be5166bbae5425613d47417"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a06c303eefc5363314f4e33ff35c58982b1b9dba8883bbd733a1fa07d84300e0"
   end
 
   depends_on "bison" => :build
@@ -55,14 +56,11 @@ class GobjectIntrospection < Formula
   patch :DATA
 
   def install
-    venv = virtualenv_create(libexec, "python3.14")
+    venv = virtualenv_create(libexec, python3)
     venv.pip_install resources
     ENV.prepend_path "PATH", venv.root/"bin"
 
     ENV["GI_SCANNER_DISABLE_CACHE"] = "true"
-    if OS.mac? && MacOS.version == :ventura && DevelopmentTools.clang_build_version == 1500
-      ENV.append "LDFLAGS", "-Wl,-ld_classic"
-    end
 
     inreplace "giscanner/transformer.py", "/usr/share", "#{HOMEBREW_PREFIX}/share"
     inreplace "meson.build",
