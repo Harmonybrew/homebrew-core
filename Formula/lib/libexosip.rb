@@ -20,6 +20,8 @@ class Libexosip < Formula
   depends_on "libosip"
   depends_on "openssl@3"
 
+  allow_network_access! :test
+
   def install
     # Extra linker flags are needed to build this on macOS. See:
     # https://growingshoot.blogspot.com/2013/02/manually-install-osip-and-exosip-as.html
