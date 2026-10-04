@@ -9,7 +9,8 @@ class ConanAT1 < Formula
   revision 3
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c7ca095706d3089b23c3d58318975c165a06c7bbd3749c6d937e4c92eed2ad3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6949678ed9b36d656fb64504b60d209715d5104959232392637ac966e7f73252"
   end
 
   keg_only :versioned_formula
