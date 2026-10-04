@@ -4,7 +4,7 @@ class AwsCS3 < Formula
   url "https://github.com/awslabs/aws-c-s3/archive/refs/tags/v1.3.0.tar.gz"
   sha256 "c0a782dacd9d6ee3d6ca838dbdfdc335383282656fa3576251dc06b00bfbcbd1"
   license "Apache-2.0"
-  compatibility_version 1
+  compatibility_version 6
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "03db7c59834b5e453f800b24258a5941ee0657df348d21d1b56bd2cf15f6b057"
@@ -17,6 +17,8 @@ class AwsCS3 < Formula
   depends_on "aws-c-http"
   depends_on "aws-c-io"
   depends_on "aws-checksums"
+
+  deny_network_access!
 
   def install
     args = ["-DBUILD_SHARED_LIBS=ON"]
