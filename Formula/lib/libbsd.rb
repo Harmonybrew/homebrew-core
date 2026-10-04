@@ -20,7 +20,8 @@ class Libbsd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c44771fa2ab85d11a0aca73484d4a11904500a838721babd3ab037241481d7d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c89f2b422080ef207f1dd963cb503d07b8975f59fdc3b81cf9f4c642d79cafcc"
   end
 
   head do
@@ -35,9 +36,11 @@ class Libbsd < Formula
     depends_on "libmd"
   end
 
-  # Add /proc/self/comm fallback for getprogname() on Linux without glibc
-  patch do
-    file "Patches/libbsd/progname.patch"
+  if OS.ohos?
+    # Add /proc/self/comm fallback for getprogname() on Linux without glibc
+    patch do
+      file "Patches/libbsd/progname.patch"
+    end
   end
 
   def install
