@@ -13,7 +13,8 @@ class ArpScanRs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4586705eed2ed1b26796e212f0ee87bef3c3921c193ba68f5b5264ead4fb70e8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f58612f015b9c102b1764f51f07211b66c7ff79e34473efb366654cfb60ccba3"
   end
 
   depends_on "rust" => :build
