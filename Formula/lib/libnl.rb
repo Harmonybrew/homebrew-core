@@ -15,7 +15,8 @@ class Libnl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "74b399dd43ed563268b2b776e499e8d02dc6e89b5aec33faefa72d80b2e0fc00"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee5c1b1b722e141cb8de144850e85af7f776e678244664163f3ef49d1f8ac38f"
   end
 
   depends_on "bison" => :build
@@ -27,7 +28,7 @@ class Libnl < Formula
     # Harmonybrew injects -D__MUSL__, which causes OHOS SDK's sys/socket.h to skip
     # the sockaddr_storage definition, but netinet/in.h and netinet/tcp.h need it.
     # Use absolute path to bypass libnl's private linux/socket.h shadow.
-    ENV.append_to_cflags "-include /opt/ohos-sdk/ohos/native/sysroot/usr/include/linux/socket.h"
+    ENV.append_to_cflags "-include /opt/ohos-sdk/ohos/native/sysroot/usr/include/linux/socket.h" if OS.ohos?
     system "./configure", "--disable-silent-rules", "--sysconfdir=#{etc}", *std_configure_args
     system "make", "install"
   end
@@ -67,9 +68,13 @@ class Libnl < Formula
     C
 
     flags = shell_output("pkgconf --cflags --libs libnl-3.0 libnl-route-3.0").chomp.split
-    # -D__MUSL__ prevents sys/socket.h from defining sockaddr_storage,
-    # avoiding redefinition conflict with linux/socket.h.
-    system ENV.cc, "-D__MUSL__", "test.c", "-o", "test", *flags
+    if OS.ohos?
+      # -D__MUSL__ prevents sys/socket.h from defining sockaddr_storage,
+      # avoiding redefinition conflict with linux/socket.h.
+      system ENV.cc, "-D__MUSL__", "test.c", "-o", "test", *flags
+    else
+      system ENV.cc, "test.c", "-o", "test", *flags
+    end
     assert_match "Unable to delete link: Operation not permitted", shell_output("./test 2>&1", 228)
 
     assert_match "inet 127.0.0.1", shell_output("#{bin}/nl-route-list")
