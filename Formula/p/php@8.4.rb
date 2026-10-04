@@ -37,7 +37,8 @@ class PhpAT84 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c9331d43ac4b5b42ad187109007ba4b275fe9e1e15418ba0ab257b0dbac84a01"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ee80ebcf715c3df8f058d1ae1e2b033aba77c3f9617a9699c55ce5592bd5713"
   end
 
   keg_only :versioned_formula
