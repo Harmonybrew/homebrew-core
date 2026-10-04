@@ -1,6 +1,6 @@
 class Allure < Formula
   desc "Flexible lightweight test report tool"
-  homepage "https://github.com/allure-framework/allure2"
+  homepage "https://allurereport.org/"
   url "https://repo.maven.apache.org/maven2/io/qameta/allure/allure-commandline/2.46.1/allure-commandline-2.46.1.zip"
   sha256 "d25c519bbde940dc953cff8901130ce18b73013dc19a8f8b90b8b4b1c5eb252f"
   license "Apache-2.0"
@@ -17,13 +17,15 @@ class Allure < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     # Remove all windows files
     rm(Dir["bin/*.bat"])
 
     libexec.install Dir["*"]
     bin.install libexec.glob("bin/*")
-    bin.env_script_all_files libexec/"bin", JAVA_HOME: Formula["openjdk"].opt_prefix
+    bin.env_script_all_files libexec/"bin", JAVA_HOME: formula_opt_prefix("openjdk")
   end
 
   test do
