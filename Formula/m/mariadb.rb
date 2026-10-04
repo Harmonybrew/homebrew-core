@@ -50,23 +50,30 @@ class Mariadb < Formula
 
   conflicts_with "mysql", "percona-server", because: "mariadb, mysql, and percona install the same binaries"
 
-  patch do
-    file "Patches/mariadb/0001-wsrep-gtid-include-sys-types.patch"
+  # OHOS-specific patches.
+  if OS.ohos?
+    # wsrep's gtid.hpp needs <sys/types.h>, which the OHOS headers do not
+    # include transitively.
+    patch do
+      file "Patches/mariadb/0001-wsrep-gtid-include-sys-types.patch"
+    end
+
+    patch do
+      # The OHOS clang toolchain compiles without unwind tables, so the
+      # .cfi_escape directives in the DuckDB/libmariadb fiber context asm
+      # land outside any .cfi_startproc frame and fail to assemble.
+      file "Patches/mariadb/0002-fix-fiber-context-cfi-on-ohos.patch"
+    end
+
+    patch do
+      # The DuckDB engine links -latomic for 16-byte atomics, but aarch64
+      # lowers them to native instructions and the OHOS toolchain ships no
+      # libatomic, so only link it on non-aarch64.
+      file "Patches/mariadb/0003-duckdb-skip-libatomic-on-aarch64.patch"
+    end
   end
 
-  patch do
-    # The OHOS clang toolchain compiles without unwind tables, so the
-    # .cfi_escape directives in the DuckDB/libmariadb fiber context asm
-    # land outside any .cfi_startproc frame and fail to assemble.
-    file "Patches/mariadb/0002-fix-fiber-context-cfi-on-ohos.patch"
-  end
-
-  patch do
-    # The DuckDB engine links -latomic for 16-byte atomics, but aarch64
-    # lowers them to native instructions and the OHOS toolchain ships no
-    # libatomic, so only link it on non-aarch64.
-    file "Patches/mariadb/0003-duckdb-skip-libatomic-on-aarch64.patch"
-  end
+  allow_network_access! :test
 
   def install
     ENV.runtime_cpu_detection
@@ -107,7 +114,8 @@ class Mariadb < Formula
       args << "-DWITH_NUMA=OFF"
       args << "-DENABLE_DTRACE=NO"
       args << "-DCONNECT_WITH_JDBC=OFF"
-      args << "-DPLUGIN_DAEMON_EXAMPLE=NO"
+      # OHOS: the example daemon plugin is not built.
+      args << "-DPLUGIN_DAEMON_EXAMPLE=NO" if OS.ohos?
     end
 
     system "cmake", "-S", ".", "-B", "_build", *std_cmake_args, *args
@@ -160,18 +168,10 @@ class Mariadb < Formula
     etc.install "my.cnf"
   end
 
-  def post_install
+  post_install_steps do
     # Make sure the var/mysql directory exists
-    (var/"mysql").mkpath
-
     # Don't initialize database, it clashes when testing other MySQL-like implementations.
-    return if ENV["HOMEBREW_GITHUB_ACTIONS"]
-
-    unless File.exist? "#{var}/mysql/mysql/user.frm"
-      ENV["TMPDIR"] = nil
-      system bin/"mysql_install_db", "--verbose", "--user=#{ENV["USER"]}",
-        "--basedir=#{prefix}", "--datadir=#{var}/mysql", "--tmpdir=/tmp"
-    end
+    init_data_dir "mysql", using: :mariadb, base: :var
   end
 
   def caveats
