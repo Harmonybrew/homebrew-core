@@ -1,6 +1,6 @@
 class Copa < Formula
   desc "Tool to directly patch container images given the vulnerability scanning results"
-  homepage "https://github.com/project-copacetic/copacetic"
+  homepage "https://project-copacetic.github.io/copacetic/"
   url "https://github.com/project-copacetic/copacetic/archive/refs/tags/v0.15.0.tar.gz"
   sha256 "603d0882485fc41d27173a52b5d9c50c92223066bc40592cec2423f6da35d142"
   license "Apache-2.0"
@@ -14,7 +14,6 @@ class Copa < Formula
 
   def install
     ldflags = %W[
-      -s -w
       -X github.com/project-copacetic/copacetic/pkg/version.GitVersion=#{version}
       -X github.com/project-copacetic/copacetic/pkg/version.GitCommit=#{tap.user}
       -X github.com/project-copacetic/copacetic/pkg/version.BuildDate=#{time.iso8601}
