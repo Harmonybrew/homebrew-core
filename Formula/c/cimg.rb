@@ -21,6 +21,7 @@ class Cimg < Formula
   end
 
   test do
+    ENV.append "CXX", "-std=c++17"
     cp_r pkgshare/"examples", testpath
     cp_r pkgshare/"plugins", testpath
     cp include/"CImg.h", testpath
