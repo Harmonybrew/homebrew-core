@@ -8,7 +8,8 @@ class Ffuf < Formula
   head "https://github.com/ffuf/ffuf.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3094e4bfae29a91588a31154cb1eda81fd82469b20e22be97f89ef9d8443ab3f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3bd7dae84979e4ca0c208fc4645b5a9c84ba50e04d4d2945ac96aeea256d9e10"
   end
 
   depends_on "go" => :build
