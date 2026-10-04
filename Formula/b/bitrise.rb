@@ -19,9 +19,15 @@ class Bitrise < Formula
 
   uses_from_macos "rsync"
 
+  # Test downloads the envman and stepman tools and the step library
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/bitrise-io/bitrise/v#{version.major}/version.VERSION=#{version}
       -X github.com/bitrise-io/bitrise/v#{version.major}/version.Commit=#{tap.user}
     ]
