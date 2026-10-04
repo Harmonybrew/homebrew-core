@@ -7,7 +7,8 @@ class Datatype99 < Formula
   head "https://github.com/Hirrolot/datatype99.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "25d1abe6c0a21fd74a50f925ac17b8fd91107280000fe72c81ed097b6f354bcb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f7f4b7487fabec355307c54b7137e0a2ff72f0fdf20263c4bb2005e2dfb51c9"
   end
 
   depends_on "metalang99"
@@ -46,7 +47,7 @@ class Datatype99 < Formula
           return 0;
       }
     C
-    system ENV.cc, "test.c", "-I#{include}", "-I#{Formula["metalang99"].opt_include}", "-o", "test"
+    system ENV.cc, "test.c", "-I#{include}", "-I#{formula_opt_include("metalang99")}", "-o", "test"
     assert_equal "28", shell_output("./test")
   end
 end
