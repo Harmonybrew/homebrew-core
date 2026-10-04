@@ -22,7 +22,9 @@ class Libedit < Formula
   uses_from_macos "ncurses"
 
   def install
-    ENV.append_to_cflags "-D__STDC_ISO_10646__"
+    # HarmonyOS: explicitly enable ISO 10646 wide-character support; the
+    # OHOS/musl build does not advertise it for libedit.
+    ENV.append_to_cflags "-D__STDC_ISO_10646__" if OS.ohos?
 
     system "./configure", "--disable-silent-rules", *std_configure_args
     system "make", "install"
