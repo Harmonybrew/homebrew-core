@@ -22,7 +22,8 @@ class Cwb3 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "217f284f8410a95732427f1b9915af293cbfc5f01239b6f10e45963ac23fb2e4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8750ca58ff642c8caaa92d0d1fef9035e399138a1d602d7b39e31f16fa70850"
   end
 
   depends_on "pkgconf" => :build
