@@ -5,7 +5,7 @@ class AzureCoreCpp < Formula
   sha256 "25f8badf23c66ae82debd95e0d074d6269b276e5fa2ce5d4d3cff38fda9ab8c2"
   license "MIT"
   revision 1
-  compatibility_version 1
+  compatibility_version 2
 
   livecheck do
     url :stable
