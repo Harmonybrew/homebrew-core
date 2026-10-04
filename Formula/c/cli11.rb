@@ -7,7 +7,8 @@ class Cli11 < Formula
   head "https://github.com/CLIUtils/CLI11.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8bebb0ce8fe9f2f8acd0ca830672d002162a458551ced4433d45bc12ee2c7cdc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "beebe408e29621ca8727c800539c5413de65d882544f70f290f05c21042102a6"
   end
 
   depends_on "cmake" => :build
