@@ -6,11 +6,13 @@ class Cctz < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bdf52f392365cfddd1513b79365270dfacc58ecfe70003c39e7a861d7f405a06"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8bd65826fadcb737cb8976089e2388649f7d93149882ea9f05456c85e39d6d1"
   end
 
   depends_on "cmake" => :build
 
+  deny_network_access!
   def install
     args = ["-DCMAKE_POSITION_INDEPENDENT_CODE=ON"]
 
