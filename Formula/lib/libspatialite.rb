@@ -24,7 +24,8 @@ class Libspatialite < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d2a9fe916573bc9aa566159ce13c8f5a874444d0890d31bf57f7cc1cb1fe5031"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "abd13a41469230a57b78306bce4b393c2836d9f658c9f0c2f83265aa9797c8d9"
   end
 
   head do
