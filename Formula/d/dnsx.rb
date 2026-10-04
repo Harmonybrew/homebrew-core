@@ -7,13 +7,20 @@ class Dnsx < Formula
   head "https://github.com/projectdiscovery/dnsx.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a1b48f0e8366d670156d5152e4e8f2c365a1836f95737132e7ce6e72e126ac6f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4be16ce228db7c2ed50234914ff9a44585d39bb3834a4873e8581785d180118"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/dnsx"
+    system "go", "build", *std_go_args, "./cmd/dnsx"
   end
 
   test do
