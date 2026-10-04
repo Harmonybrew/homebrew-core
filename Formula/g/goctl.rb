@@ -12,7 +12,8 @@ class Goctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b183f4ce82c2bd8104e69fcdffec80bd70fd6333e77cbaca849762ccfb2caf27"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8788230e301f7aa919dfb22182a7c468724d6a57ccb249e16244a0463cea366"
   end
 
   depends_on "go" => :build
