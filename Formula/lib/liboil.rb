@@ -7,14 +7,14 @@ class Liboil < Formula
   # The license for liboil/motovec/* is excluded as it is only used on PowerPC.
   license all_of: ["BSD-2-Clause", "BSD-3-Clause"]
 
-  livecheck do
-    url "https://liboil.freedesktop.org/download/"
-    regex(/href=.*?liboil[._-]v?(\d+(?:\.\d+)+)\.t/i)
-  end
-
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "97d4ad91978534374e9236a7671e9714a78fa2ec63ef85547bd52dae0a048614"
   end
+
+  # https://lists.freedesktop.org/archives/liboil/2010-February/000251.html
+  # https://gitlab.freedesktop.org/archived-projects/liboil
+  deprecate! date: "2026-08-14", because: :unmaintained, replacement_formula: "orc"
+  disable! date: "2027-02-14", because: :unmaintained, replacement_formula: "orc"
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
