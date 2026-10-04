@@ -10,10 +10,18 @@ class Glab < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "677b3462872a4f7bba2ab785362aa6f5f30800a69b15e039875407036f9c495e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "df51b2f4a755f3495514e66501298869a35d9104be95470f6a20ea3adc9174c7"
   end
 
   depends_on "go" => :build
+
+  # `test do` block queries the GitLab API
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1" if OS.mac?
