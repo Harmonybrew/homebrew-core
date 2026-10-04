@@ -6,13 +6,16 @@ class Cpptrace < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "08931fc40fdf79474bbe7c2222ace9c8375c401e4879bf8ffe899fec7fd833d5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c62fc6a15842fc76c9bb61ec69bf06308642fd8f5c831b609234ffeb1ada1297"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "dwarfutils"
   depends_on "zstd"
+
+  deny_network_access!
 
   def install
     args = %W[
