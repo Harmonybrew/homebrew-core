@@ -7,7 +7,8 @@ class Cornelis < Formula
   head "https://github.com/agda/cornelis.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf28a9224af0e5538ae11565634b342fad8ba0e3dc52c7c73f2251e27d696343"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "874ca947bb0827ffec1732e9c194425f1451a3b66e57f30016a25385e41f92a8"
   end
 
   depends_on "cabal-install" => :build
