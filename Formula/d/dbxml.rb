@@ -7,7 +7,8 @@ class Dbxml < Formula
   revision 4
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc193a13216b187971f83b51d4b52ec98c87d235c63b677f5c5f966c418b8ed1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e45409eac5efc0ccc04730e3c3b99617ea7c5b8720bf0665afb497910740f1a8"
   end
 
   deprecate! date: "2026-04-18", because: :unmaintained
@@ -25,6 +26,7 @@ class Dbxml < Formula
   patch do
     url "https://raw.githubusercontent.com/Homebrew/homebrew-core/2c3abc44ccac26dc8ecf09a8fb6cf33f47b5cfc9/Patches/dbxml/cxx11.patch"
     sha256 "98d518934072d86c15780f10ceee493ca34bba5bc788fd9db1981a78234b0dc4"
+    type :unofficial
   end
 
   def install
@@ -39,11 +41,11 @@ class Dbxml < Formula
     end
 
     args = %W[
-      --with-xqilla=#{Formula["xqilla"].opt_prefix}
-      --with-xerces=#{Formula["xerces-c"].opt_prefix}
-      --with-berkeleydb=#{Formula["berkeley-db"].opt_prefix}
+      --with-xqilla=#{formula_opt_prefix("xqilla")}
+      --with-xerces=#{formula_opt_prefix("xerces-c")}
+      --with-berkeleydb=#{formula_opt_prefix("berkeley-db")}
     ]
-    args << "--with-zlib=#{Formula["zlib-ng-compat"].opt_prefix}" unless OS.mac?
+    args << "--with-zlib=#{formula_opt_prefix("zlib-ng-compat")}" unless OS.mac?
     # Help old config scripts identify arm64 linux
     args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm64?
 
