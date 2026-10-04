@@ -7,13 +7,20 @@ class Dyff < Formula
   head "https://github.com/homeport/dyff.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f9a3a8d44d7c76193cc2684357c6caeec2a36e904c31f4a7f0c34cc2430d30a9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba2b0a0a4bcc102dff91686b88eda69598c3475b5340c605a2299f18ecf31268"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/homeport/dyff/internal/cmd.version=#{version}"
+    ldflags = "-X github.com/homeport/dyff/internal/cmd.version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/dyff"
 
     generate_completions_from_executable(bin/"dyff", shell_parameter_format: :cobra)
