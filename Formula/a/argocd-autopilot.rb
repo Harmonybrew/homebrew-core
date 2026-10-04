@@ -8,10 +8,17 @@ class ArgocdAutopilot < Formula
   head "https://github.com/argoproj-labs/argocd-autopilot.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "734abc39acd186c60d35557a20b835064e2a22e2ca84fb877f0b81c9e2ad978a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6293df62620ba46b848dfbf1078ff44a27d5b96d8347dd07c0fb9cdc73a9866f"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "make", "cli-package", "DEV_MODE=false"
