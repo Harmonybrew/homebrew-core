@@ -7,10 +7,17 @@ class Granted < Formula
   head "https://github.com/fwdcloudsec/granted.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9701b83297a15423280491d08c8aeebb941e221015243ff47774e79d6d12c029"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef7ee314d4dfd449d5e2bebbae540ce264454192c005b8e463f59f54621b1a63"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[
@@ -29,6 +36,7 @@ class Granted < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/granted --version")
 
+    ENV["XDG_CONFIG_HOME"] = testpath
     output = shell_output("#{bin}/granted registry add 2>&1", 1)
     assert_match "[✘] Required flags \"name, url\" not set", output
 
