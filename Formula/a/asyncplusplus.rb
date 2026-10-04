@@ -6,7 +6,8 @@ class Asyncplusplus < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bcac80383f7f5e9609ac9f71bb07eddd34816fdbee440041b73428acc0df4a17"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f960f8a3d8548f98eb43cbd4702f9c12a27f2c8e0b0e5e7bf0b3bdc0461b9538"
   end
 
   depends_on "cmake" => :build
