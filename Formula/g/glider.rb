@@ -7,7 +7,8 @@ class Glider < Formula
   head "https://github.com/nadoo/glider.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae1b3717dcf3dba7cdf5d3d13eff28a4d152228680fd49a6044a0b9931b20e53"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b448708c956e9e2c11c1c70ef5b48acf0a9ab93b30bd9be870ab6d4b26f171c0"
   end
 
   depends_on "go" => :build
