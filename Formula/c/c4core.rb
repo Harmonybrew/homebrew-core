@@ -6,12 +6,15 @@ class C4core < Formula
   license all_of: ["MIT", "BSL-1.0"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce6834e79e35ed33f28aa7b407dcbac4bd6f5dd34d0f89ae7bcda851956163a0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5ac083f6dc951c5ef1049df1b0dd03cd2331871a4075da8f2c7ab061c290633"
   end
 
   depends_on "cmake" => [:build, :test]
 
   conflicts_with "rapidyaml", because: "both install `c4core` files `include/c4`"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args
