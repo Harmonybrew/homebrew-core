@@ -1,6 +1,6 @@
 class Defuddle < Formula
   desc "Extract article content and metadata from web pages"
-  homepage "https://github.com/kepano/defuddle"
+  homepage "https://defuddle.md"
   url "https://registry.npmjs.org/defuddle/-/defuddle-0.19.4.tgz"
   sha256 "affb9cbb19ae0f072c833a0dba45ef71ecb512118b9258a49bacd1d8b124fd30"
   license "MIT"
