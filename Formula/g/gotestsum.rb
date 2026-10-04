@@ -7,20 +7,28 @@ class Gotestsum < Formula
   head "https://github.com/gotestyourself/gotestsum.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "796217b1d38af137520c0de7a498ac8a80b52f2a4ef29671107bcf45a0c80e53"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bbc3315ddd0d333920a7328ca4c90fc03b09c364d657bdf1373d76c9ff2a7dc9"
   end
 
   depends_on "go" => [:build, :test]
 
   # Workaround to inject version as ldflags
-  # PR ref: https://github.com/gotestyourself/gotestsum/pull/528
   patch do
     url "https://github.com/gotestyourself/gotestsum/commit/47842dbc0c69364e0bacb61cc1ac4fce5ed2b6c5.patch?full_index=1"
     sha256 "ed666978dac6b6757b1e71978d8f2bf9726aee5939ebca0d3837efd3073f718c"
+    type :backport
+    resolves "https://github.com/gotestyourself/gotestsum/pull/528"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
   end
 
   def install
-    ldflags = "-s -w -X gotest.tools/gotestsum/cmd.version=#{version}"
+    ldflags = "-X gotest.tools/gotestsum/cmd.version=#{version}"
     system "go", "build", *std_go_args(ldflags:)
   end
 
