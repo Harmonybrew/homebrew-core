@@ -7,7 +7,8 @@ class Blocky < Formula
   head "https://github.com/0xerr0r/blocky.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "816b1a977b10546988b31fb0fd1ede8fb7d28f3ea2107778dcb366fc0d97a06b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4fdafce345366640f49ed87455a986a303dc95df9231eec705412fb07fadd4c6"
   end
 
   depends_on "go" => :build
