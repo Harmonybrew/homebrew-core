@@ -23,11 +23,21 @@ class LibnetfilterConntrack < Formula
     system "./configure", "--disable-silent-rules", *std_configure_args
     system "make", "install"
     pkgshare.install "examples"
+    # OHOS's configure records the real system linker path (`/usr/bin/ld`)
+    # instead of the Homebrew shims path, so there is no shims reference to
+    # replace and the upstream `inreplace` must be skipped there.
+    inreplace pkgshare/"examples/Makefile", Superenv.shims_path/"ld", "ld" unless OS.ohos?
   end
 
   test do
     flags = shell_output("pkgconf --cflags --libs libnetfilter_conntrack libmnl").chomp.split
-    system ENV.cc, "-D__MUSL__", pkgshare/"examples/nfct-mnl-get.c", "-o", "nfct-mnl-get", *flags
+    if OS.ohos?
+      # OHOS uses a musl sysroot; define __MUSL__ (as Harmonybrew's build does) so
+      # sys/socket.h skips sockaddr_storage and doesn't clash with linux/socket.h.
+      system ENV.cc, "-D__MUSL__", pkgshare/"examples/nfct-mnl-get.c", "-o", "nfct-mnl-get", *flags
+    else
+      system ENV.cc, pkgshare/"examples/nfct-mnl-get.c", "-o", "nfct-mnl-get", *flags
+    end
     assert_match "mnl_socket_recvfrom: Operation not permitted", shell_output("./nfct-mnl-get inet 2>&1", 1)
   end
 end
