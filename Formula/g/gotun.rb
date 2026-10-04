@@ -6,7 +6,8 @@ class Gotun < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "305a5256bf421afc0615f3b0532c3262aacea7dde3a20edd37cce1e331a50c0d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7db23e4cea87a0aef113f0d749bff40066cc74f6b8b63d2929067164d755be5"
   end
 
   depends_on "go" => :build
