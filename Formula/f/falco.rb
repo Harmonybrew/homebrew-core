@@ -7,13 +7,20 @@ class Falco < Formula
   head "https://github.com/ysugimoto/falco.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "966a29b81ab7806502dd7e14c56ab9553a45d97839946071fa8078e5125213fc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d829b76625a102718d4bd168a7a4cdef0210e758f7fd53621d0a259b4ea80ef6"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version}"
+    ldflags = "-X main.version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/falco"
   end
 
@@ -21,23 +28,23 @@ class Falco < Formula
     assert_match version.to_s, shell_output("#{bin}/falco -V 2>&1")
 
     pass_vcl = testpath/"pass.vcl"
-    pass_vcl.write <<~EOS
+    pass_vcl.write <<~VCL
       sub vcl_recv {
       #FASTLY RECV
         return (pass);
       }
-    EOS
+    VCL
 
     assert_match "VCL looks great", shell_output("#{bin}/falco #{pass_vcl} 2>&1")
 
     fail_vcl = testpath/"fail.vcl"
-    fail_vcl.write <<~EOS
+    fail_vcl.write <<~VCL
       sub vcl_recv {
       #FASTLY RECV
         set req.backend = httpbin_org;
         return (pass);
       }
-    EOS
+    VCL
     assert_match "Type mismatch: req.backend requires type REQBACKEND",
       shell_output("#{bin}/falco #{fail_vcl} 2>&1", 1)
   end
