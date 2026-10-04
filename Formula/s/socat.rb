@@ -18,16 +18,23 @@ class Socat < Formula
 
   depends_on "openssl@3"
 
+  # Test connects to a remote host
+  allow_network_access! :test
+
   def install
-    inreplace "filan.c", "#ifdef I_LIST", "#if defined(I_LIST) && !defined(__OHOS__)"
+    if OS.ohos?
+      # OHOS: filan's I_LIST handling clashes with the OHOS headers
+      inreplace "filan.c", "#ifdef I_LIST", "#if defined(I_LIST) && !defined(__OHOS__)"
+    end
 
     # NOTE: readline must be disabled as the license is incompatible with GPL-2.0-only,
     # https://www.gnu.org/licenses/gpl-faq.html#AllCompatibility
-    system "./configure",
-           "--disable-readline",
-           "--disable-posixmq",
-           "ac_cv_header_resolv_h=no",
-           *std_configure_args
+    args = ["--disable-readline"]
+    if OS.ohos?
+      # OHOS has no POSIX message queues and its toolchain does not provide resolv.h
+      args += ["--disable-posixmq", "ac_cv_header_resolv_h=no"]
+    end
+    system "./configure", *args, *std_configure_args
     system "make", "install"
   end
 
