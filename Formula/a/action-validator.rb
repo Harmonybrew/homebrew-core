@@ -8,7 +8,8 @@ class ActionValidator < Formula
   head "https://github.com/mpalmer/action-validator.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a2501c6ffbed5f737516c9f1b54028c6d54e210b923a1aa09350440fe2ea091"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2058b82aa47839d2c1d06c5a9bafe89dd79cb9139166773bedcb5fec8aea6ccf"
   end
 
   depends_on "rust" => :build
