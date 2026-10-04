@@ -13,22 +13,14 @@ class CcConnect < Formula
   depends_on "node" => :build
 
   def install
-    ldflags = %W[
-      -s -w
-      -X main.version=#{version}
-      -X main.commit=#{tap.user}
-      -X main.buildTime=#{time.iso8601}
-    ]
-
     cd "web" do
       system "npm", "install", *std_npm_args(prefix: false)
       system "npm", "run", "build"
     end
 
-    system "go", "build", *std_go_args(ldflags:), "./cmd/cc-connect"
+    system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/cc-connect"
 
     pkgetc.install "config.example.toml" => "config.toml"
-    (var/"cc-connect").mkpath
   end
 
   service do
@@ -41,7 +33,7 @@ class CcConnect < Formula
   test do
     assert_match "cc-connect #{version}", shell_output("#{bin}/cc-connect --version")
 
-    (testpath/"config.toml").write <<~EOS
+    (testpath/"config.toml").write <<~TOML
       [[projects]]
       name = "brew-project"
 
@@ -57,7 +49,7 @@ class CcConnect < Formula
 
       [projects.platforms.options]
       token = "MTk4NjIyNDgzNDcOTY3NDUxMg.G8vKqh.xxx..."
-    EOS
+    TOML
 
     output = testpath/"output.txt"
 
