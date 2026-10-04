@@ -8,11 +8,14 @@ class Caf < Formula
   head "https://github.com/actor-framework/actor-framework.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb981f7c972a58cdafacfb1a5be9da2863196db237ea6c0f3283e268bfc711e9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ddc2cb52b72533a1c453dc00eae8b30d30255accbf3fd97f04be34a55c9dff5"
   end
 
   depends_on "cmake" => :build
   depends_on "openssl@4"
+
+  deny_network_access!
 
   def install
     tools = pkgshare/"tools"
