@@ -85,7 +85,7 @@ class Php < Formula
     depends_on "zlib-ng-compat"
   end
 
-  deny_network_access! [:build, :postinstall]
+  allow_network_access! :test
 
   def install
     system "./buildconf", "--force" if build.head?
@@ -127,10 +127,6 @@ class Php < Formula
     # Identify build provider in php -v output and phpinfo()
     ENV["PHP_BUILD_PROVIDER"] = tap.user
 
-    # OHOS has no system libintl.h, so always point gettext detection at the
-    # Homebrew gettext (upstream relies on a glibc system header on Linux).
-    gettext_path = "=#{formula_opt_prefix("gettext")}"
-
     if OS.mac?
       sdk_path = MacOS.sdk_for_formula(self).path
       ENV["SASL_CFLAGS"] = "-I#{sdk_path}/usr/include/sasl"
@@ -138,7 +134,11 @@ class Php < Formula
 
       # Each extension needs a direct reference to the sdk path or it won't find the headers
       headers_path = "=#{sdk_path}/usr"
+      gettext_path = "=#{formula_opt_prefix("gettext")}"
     else
+      # OHOS has no system libintl.h, so always point gettext detection at the
+      # Homebrew gettext (upstream relies on a glibc system header on Linux).
+      gettext_path = "=#{formula_opt_prefix("gettext")}" if OS.ohos?
       ENV["BZIP_DIR"] = formula_opt_prefix("bzip2")
     end
 
@@ -224,30 +224,32 @@ class Php < Formula
     # pthread_cancel/pthread_setcanceltype, which the OHOS musl libc does not
     # provide, so `phpdbg` would fail to link. Disable the feature by
     # pre-setting the configure cache variable.
-    ENV["ac_cv_have_decl_UFFDIO_WRITEPROTECT_MODE_WP"] = "no"
+    ENV["ac_cv_have_decl_UFFDIO_WRITEPROTECT_MODE_WP"] = "no" if OS.ohos?
 
     system "./configure", *args
 
-    # Shared PHP extensions (and the Apache SAPI module `libphp.so`) are
-    # linked without the external libraries and resolve their symbols against
-    # the main `php` binary / `httpd` process at runtime. This works on glibc
-    # (dlopen global scope) but fails on the musl-based OHOS loader ("Error
-    # relocating opcache.so: pcre2_code_free_8: symbol not found"). Record
-    # NEEDED dependencies on the external libraries for every shared object by
-    # adding them to `EXTRA_LDFLAGS` (used by the shared link rule in
-    # build/php.m4) with `--as-needed`, so each object only keeps the
-    # libraries it actually references. APR/APR-util are needed by `libphp.so`
-    # (like the Darwin bundle case in sapi/apache2handler/config.m4).
-    php_shared_ldflags = [
-      "-Wl,--as-needed",
-      "-L#{formula_opt_lib("apr")} -lapr-1 -L#{formula_opt_lib("apr-util")} -laprutil-1",
-      "-lpcre2-8 -lxml2 -lxslt -lexslt -lsqlite3 -lssl -lcrypto -lonig",
-      "-lcurl -lgd -lgmp -licui18n -licuuc -licuio -lsodium -lzip -lpq",
-      "-lsybdb -lodbc -lldap -llber -largon2 -ltidy -lnetsnmp",
-      "-lbz2 -ledit -lffi -lz -lintl -lc++_shared",
-    ].join(" ")
-    inreplace "Makefile" do |s|
-      s.gsub!(/^(EXTRA_LDFLAGS ?= ?)(.*)$/, "\\1#{php_shared_ldflags} \\2")
+    if OS.ohos?
+      # Shared PHP extensions (and the Apache SAPI module `libphp.so`) are
+      # linked without the external libraries and resolve their symbols against
+      # the main `php` binary / `httpd` process at runtime. This works on glibc
+      # (dlopen global scope) but fails on the musl-based OHOS loader ("Error
+      # relocating opcache.so: pcre2_code_free_8: symbol not found"). Record
+      # NEEDED dependencies on the external libraries for every shared object by
+      # adding them to `EXTRA_LDFLAGS` (used by the shared link rule in
+      # build/php.m4) with `--as-needed`, so each object only keeps the
+      # libraries it actually references. APR/APR-util are needed by `libphp.so`
+      # (like the Darwin bundle case in sapi/apache2handler/config.m4).
+      php_shared_ldflags = [
+        "-Wl,--as-needed",
+        "-L#{formula_opt_lib("apr")} -lapr-1 -L#{formula_opt_lib("apr-util")} -laprutil-1",
+        "-lpcre2-8 -lxml2 -lxslt -lexslt -lsqlite3 -lssl -lcrypto -lonig",
+        "-lcurl -lgd -lgmp -licui18n -licuuc -licuio -lsodium -lzip -lpq",
+        "-lsybdb -lodbc -lldap -llber -largon2 -ltidy -lnetsnmp",
+        "-lbz2 -ledit -lffi -lz -lintl -lc++_shared",
+      ].join(" ")
+      inreplace "Makefile" do |s|
+        s.gsub!(/^(EXTRA_LDFLAGS ?= ?)(.*)$/, "\\1#{php_shared_ldflags} \\2")
+      end
     end
 
     system "make"
@@ -337,10 +339,16 @@ class Php < Formula
       pm.max_spare_servers = 3
     INI
 
-    # Validate the php-fpm configuration using the test's own pool config
-    # (which has no `user`), so the check doesn't depend on a pool user that
-    # may not exist on the host; the installed config's user is site-specific.
-    system sbin/"php-fpm", "-t", "-y", "fpm.conf", "--allow-to-run-as-root"
+    # OHOS: php-fpm refuses to run as root without an explicit pool `user` and
+    # the installed config's user may not exist on the host. Validate the
+    # php-fpm configuration using the test's own pool config (which has no
+    # `user`), so the check doesn't depend on a pool user; also allow running
+    # as root when CI does.
+    if OS.ohos?
+      system sbin/"php-fpm", "-t", "-y", "fpm.conf", "--allow-to-run-as-root"
+    else
+      system sbin/"php-fpm", "-t"
+    end
     system bin/"phpdbg", "-V"
     system bin/"php-cgi", "-m"
 
@@ -395,7 +403,11 @@ class Php < Formula
 
       # php-fpm refuses to run as root without an explicit pool `user`, so
       # allow it when tests run as root (e.g. CI); harmless for non-root users.
-      fpm_pid = spawn sbin/"php-fpm", "-y", "fpm.conf", "--allow-to-run-as-root"
+      fpm_pid = if OS.ohos?
+        spawn sbin/"php-fpm", "-y", "fpm.conf", "--allow-to-run-as-root"
+      else
+        spawn sbin/"php-fpm", "-y", "fpm.conf"
+      end
       pid = spawn formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd-fpm.conf"
       sleep 10
       assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
