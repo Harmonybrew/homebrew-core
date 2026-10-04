@@ -11,7 +11,8 @@ class Cadaver < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "81c8db30c6486787b2e609510f8c2925a1aa9b4920283873fcaba49cab85a789"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a351afe2f879387f96a9e62e9378964f21d6f0c2879f2ca4fbb1640ab2386b60"
   end
 
   head do
@@ -38,8 +39,8 @@ class Cadaver < Formula
       system "./autogen.sh"
     end
     system "./configure", "--with-ssl=openssl",
-                          "--with-libs=#{Formula["openssl@3"].opt_prefix}",
-                          "--with-neon=#{Formula["neon"].opt_prefix}",
+                          "--with-libs=#{formula_opt_prefix("openssl@3")}",
+                          "--with-neon=#{formula_opt_prefix("neon")}",
                           *std_configure_args
     system "make"
     system "make", "install"
