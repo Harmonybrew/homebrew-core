@@ -15,6 +15,8 @@ class ChibiScheme < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "d181ba12fe7e105a7aa26d4f30b8214ea801b2343607963263143ff9236e4441"
   end
 
+  deny_network_access!
+
   def install
     ENV.deparallelize
 
