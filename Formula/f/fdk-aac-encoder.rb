@@ -9,6 +9,9 @@ class FdkAacEncoder < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "ecef08be2b4e992e329dd92a91f6caac9d7ed3dafb3dff20b8efbc26fe1e7d50"
   end
 
+  deprecate! date: "2026-09-13", because: "needs `fdk-aac` which does not meet the license policy"
+  disable! date: "2026-09-13", because: "needs `fdk-aac` which does not meet the license policy"
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
