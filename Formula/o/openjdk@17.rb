@@ -18,12 +18,11 @@ class OpenjdkAT17 < Formula
 
   keg_only :versioned_formula
 
-  deprecate! date: "2026-09-30", because: :unmaintained
+  deprecate! date: "2027-09-30", because: :unmaintained
   disable! date: "2029-09-30", because: :unmaintained
 
   depends_on "autoconf" => :build
   depends_on "pkgconf" => :build
-  depends_on xcode: :build # for metal
 
   depends_on "freetype"
   depends_on "giflib"
@@ -32,19 +31,23 @@ class OpenjdkAT17 < Formula
   depends_on "libpng"
   depends_on "little-cms2"
 
-  uses_from_macos "cups"
-  uses_from_macos "unzip"
-  uses_from_macos "zip"
+  uses_from_macos "unzip" => :build
+  uses_from_macos "zip" => :build
+  uses_from_macos "cups" => :no_linkage
+
+  on_macos do
+    depends_on xcode: :build # for metal
+  end
 
   on_linux do
+    depends_on "libxt" => :build
     depends_on "alsa-lib"
-    depends_on "fontconfig"
+    depends_on "fontconfig" => :no_linkage
     depends_on "libx11"
     depends_on "libxext"
     depends_on "libxi"
-    depends_on "libxrandr"
+    depends_on "libxrandr" => :no_linkage
     depends_on "libxrender"
-    depends_on "libxt"
     depends_on "libxtst"
     depends_on "zlib-ng-compat"
   end
@@ -63,9 +66,14 @@ class OpenjdkAT17 < Formula
     end
     on_linux do
       on_arm do
-        # From BellSoft
-        url "https://download.bell-sw.com/java/17.0.18+10/bellsoft-jdk17.0.18+10-linux-aarch64-musl.tar.gz"
-        sha256 "ed7251cd91a979ed5bb6c6beff3c4fc458eb0efd85c8cf71ec64fb783f15fb38"
+        if OS.ohos?
+          # From BellSoft: OHOS/musl is not compatible with the glibc boot JDK.
+          url "https://download.bell-sw.com/java/17.0.18+10/bellsoft-jdk17.0.18+10-linux-aarch64-musl.tar.gz"
+          sha256 "ed7251cd91a979ed5bb6c6beff3c4fc458eb0efd85c8cf71ec64fb783f15fb38"
+        else
+          url "https://download.java.net/java/GA/jdk17.0.2/dfd4a8d0985749f896bed50d7138ee7f/8/GPL/openjdk-17.0.2_linux-aarch64_bin.tar.gz"
+          sha256 "13bfd976acf8803f862e82c7113fb0e9311ca5458b1decaef8a09ffd91119fa4"
+        end
       end
       on_intel do
         url "https://download.java.net/java/GA/jdk17.0.2/dfd4a8d0985749f896bed50d7138ee7f/8/GPL/openjdk-17.0.2_linux-x64_bin.tar.gz"
@@ -74,26 +82,29 @@ class OpenjdkAT17 < Formula
     end
   end
 
-  patch do
-    file "Patches/openjdk@17/0001-support-ohos.patch"
-  end
+  if OS.ohos?
+    # OHOS support: adapt the JDK build to the OHOS/musl toolchain.
+    patch do
+      file "Patches/openjdk@17/0001-support-ohos.patch"
+    end
 
-  # The OHOS musl linker ignores a bare RTLD_GLOBAL at dlopen time: a library
-  # only lands in the global symbol scope if it carries DF_1_GLOBAL itself
-  # (-Wl,-z,global). The launcher dlopens libjvm.so with RTLD_GLOBAL, so mark
-  # it to keep the JVM's symbols visible to native libraries dlopened later,
-  # as they are on Linux.
-  patch do
-    file "Patches/openjdk@17/0002-mark-libjvm-global.patch"
-  end
+    # The OHOS musl linker ignores a bare RTLD_GLOBAL at dlopen time: a library
+    # only lands in the global symbol scope if it carries DF_1_GLOBAL itself
+    # (-Wl,-z,global). The launcher dlopens libjvm.so with RTLD_GLOBAL, so mark
+    # it to keep the JVM's symbols visible to native libraries dlopened later,
+    # as they are on Linux.
+    patch do
+      file "Patches/openjdk@17/0002-mark-libjvm-global.patch"
+    end
 
-  # Same rule for the AWT toolkit library: libawt.so dlopens
-  # libawt_headless.so with RTLD_GLOBAL, and libfontmanager.so carries no
-  # DT_NEEDED entry for it (JDK-8196516), relying on that global scope to
-  # resolve AWTFreeFont. Without DF_1_GLOBAL the toolkit library stays
-  # invisible and headless AWT fails to initialize.
-  patch do
-    file "Patches/openjdk@17/0003-mark-libawt-headless-global.patch"
+    # Same rule for the AWT toolkit library: libawt.so dlopens
+    # libawt_headless.so with RTLD_GLOBAL, and libfontmanager.so carries no
+    # DT_NEEDED entry for it (JDK-8196516), relying on that global scope to
+    # resolve AWTFreeFont. Without DF_1_GLOBAL the toolkit library stays
+    # invisible and headless AWT fails to initialize.
+    patch do
+      file "Patches/openjdk@17/0003-mark-libawt-headless-global.patch"
+    end
   end
 
   def install
@@ -102,8 +113,8 @@ class OpenjdkAT17 < Formula
     boot_jdk /= "Contents/Home" if OS.mac?
     java_options = ENV.delete("_JAVA_OPTIONS")
 
-    # For boot-jdk
-    ENV.prepend_path "LD_LIBRARY_PATH", "#{HOMEBREW_PREFIX}/lib"
+    # For boot-jdk; OHOS needs the Homebrew prefix's native libraries on the loader path.
+    ENV.prepend_path "LD_LIBRARY_PATH", "#{HOMEBREW_PREFIX}/lib" if OS.ohos?
 
     args = %W[
       --disable-warnings-as-errors
@@ -127,10 +138,15 @@ class OpenjdkAT17 < Formula
       --with-libjpeg=system
       --with-libpng=system
       --with-zlib=system
-      --enable-headless-only=yes
-      --with-toolchain-type=clang
-      --host=aarch64-unknown-linux-musl
     ]
+
+    if OS.ohos?
+      args += %W[
+        --enable-headless-only=yes
+        --with-toolchain-type=clang
+        --host=aarch64-unknown-linux-musl
+      ]
+    end
 
     ldflags = ["-Wl,-rpath,#{loader_path.gsub("$", "\\$$")}/server"]
     args += if OS.mac?
@@ -141,8 +157,8 @@ class OpenjdkAT17 < Formula
 
       %W[
         --enable-dtrace
-        --with-freetype-include=#{Formula["freetype"].opt_include}
-        --with-freetype-lib=#{Formula["freetype"].opt_lib}
+        --with-freetype-include=#{formula_opt_include("freetype")}
+        --with-freetype-lib=#{formula_opt_lib("freetype")}
         --with-sysroot=#{MacOS.sdk_path}
       ]
     else
@@ -154,10 +170,6 @@ class OpenjdkAT17 < Formula
       ]
     end
     args << "--with-extra-ldflags=#{ldflags.join(" ")}"
-
-    if DevelopmentTools.clang_build_version == 1600 && MacOS::Xcode.version < "16.2"
-      args << "--with-extra-cflags=-mllvm -enable-constraint-elimination=0"
-    end
 
     system "bash", "configure", *args
 
