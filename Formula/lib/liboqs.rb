@@ -19,10 +19,12 @@ class Liboqs < Formula
   depends_on "ninja" => :build
   depends_on "openssl@3"
 
+  deny_network_access!
+
   def install
     args = %W[
       -DOQS_USE_OPENSSL=ON
-      -DOPENSSL_ROOT_DIR=#{Formula["openssl@3"].opt_prefix}
+      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@3")}
     ]
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
@@ -35,8 +37,8 @@ class Liboqs < Formula
   test do
     cp pkgshare/"tests/example_kem.c", "test.c"
     system ENV.cc, "test.c",
-                  "-I#{Formula["openssl@3"].include}", "-I#{include}",
-                  "-L#{Formula["openssl@3"].lib}", "-L#{lib}",
+                  "-I#{formula_opt_include("openssl@3")}", "-I#{include}",
+                  "-L#{formula_opt_lib("openssl@3")}", "-L#{lib}",
                   "-loqs", "-lssl", "-lcrypto", "-o", "test"
     assert_match "operations completed", shell_output("./test")
   end
