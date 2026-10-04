@@ -17,7 +17,8 @@ class Wolfssl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "589c7a137d90b44586be14924ebc9a6b6477f5dc26b96b53e761e52c9ec41064"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1da0291b47f7809eca03f87ce0fc46764c9169d1771cfbfa412888cc0e3a63f1"
   end
 
   depends_on "autoconf" => :build
