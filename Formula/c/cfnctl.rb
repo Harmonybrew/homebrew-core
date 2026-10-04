@@ -7,13 +7,20 @@ class Cfnctl < Formula
   head "https://github.com/rogerwelin/cfnctl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "33e7ec0626efeeff960df687f5bdc542c696db2134673b39dedf2dff398ecca9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "df3f844087c5e07d2149cee3a46515abb43e03e417cb5d93956e6333b9f039fb"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X cli.version=#{version}"), "./cmd/cfnctl"
+    system "go", "build", *std_go_args(ldflags: "-X cli.version=#{version}"), "./cmd/cfnctl"
   end
 
   test do
