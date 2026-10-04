@@ -1,6 +1,6 @@
 class Corrosion < Formula
   desc "Easy Rust and C/C++ Integration"
-  homepage "https://github.com/corrosion-rs/corrosion"
+  homepage "https://corrosion-rs.github.io/corrosion/"
   url "https://github.com/corrosion-rs/corrosion/archive/refs/tags/v0.6.1.tar.gz"
   sha256 "e9e95b1ee2bad52681f347993fb1a5af5cce458c5ce8a2636c9e476e4babf8e3"
   license "MIT"
@@ -11,7 +11,8 @@ class Corrosion < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "23f520ac3ac0f9456255f8d228960f77bba450f9c1879fb074896c67078aa0a0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "36f3be325291c15ecb39a1df5a7a609fe25a05f77256d6249dd8a8e6de6475fb"
   end
 
   depends_on "cmake" => [:build, :test]
