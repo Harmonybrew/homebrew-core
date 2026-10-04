@@ -7,7 +7,8 @@ class Cig < Formula
   head "https://github.com/stevenjack/cig.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d910b508aa1ab5d4e423d1988e28e42751e303df1f846d136d4235cb8719001"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f7ea2a786ec5b5c1d30759c7c4106d9a1bce5e59a824610c294ecc606e6960d"
   end
 
   # Last release on 2015-07-19. Needs patches from closed PR to build on maintained Go
