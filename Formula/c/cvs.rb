@@ -40,6 +40,7 @@ class Cvs < Formula
   patch :p0 do
     url "https://github.com/apple-oss-distributions/cvs/archive/refs/tags/cvs-47.tar.gz"
     sha256 "57652695bbfbc33eacb8f1ecb3ca5e2df0f773e4abb307b840bf948e3840f3d3"
+    type :unofficial
     patches = ["patches/PR5178707.diff",
                "patches/ea.diff",
                "patches/endian.diff",
@@ -81,6 +82,8 @@ class Cvs < Formula
 
     # Fix compile with newer Clang
     ENV.append_to_cflags "-Wno-implicit-function-declaration" if DevelopmentTools.clang_build_version >= 1200
+    # C23 makes `()` mean `(void)`, breaking K&R-style handler calls in lib/sighandle.c
+    ENV.append_to_cflags "-std=gnu17"
 
     system "./configure", "--infodir=#{info}",
                           "--mandir=#{man}",
