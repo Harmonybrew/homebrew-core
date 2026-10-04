@@ -6,19 +6,22 @@ class Gtkx < Formula
   license "LGPL-2.0-or-later"
   revision 2
 
+  bottle do
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "73b5b56b54b06c8ab395fdb68f7e2b39a29526deba05feae9329355f7a25955b"
+  end
+
   # From https://blog.gtk.org/2020/12/16/gtk-4-0/:
   # "It does mean, however, that GTK 2 has reached the end of its life.
   # We will do one final 2.x release in the coming days, and we encourage
   # everybody to port their GTK 2 applications to GTK 3 or 4."
   #
-  # TODO: Deprecate and remove livecheck once `gtk+` has no active dependents
-  livecheck do
-    skip "GTK 2 was declared end of life in 2020-12"
-  end
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "417e0ac85cda4e77b5e2215cc801453ad5540298aa2d31630acc4c6b99a3751e"
-  end
+  # This aligns with major Linux distros:
+  # * Arch Linux and RHEL 10 have already removed it
+  # * Debian is planning to remove in Forky, https://bugs.debian.org/947713
+  # * Gentoo is also working on removal, https://bugs.gentoo.org/768993
+  deprecate! date: "2026-08-28", because: :unsupported
+  disable! date: "2027-08-28", because: :unsupported
 
   depends_on "gobject-introspection" => :build
   depends_on "pkgconf" => [:build, :test]
@@ -64,6 +67,8 @@ class Gtkx < Formula
   patch do
     url "https://gitlab.gnome.org/GNOME/gtk/uploads/2a194d81de8e8346a81816870264b3bf/gdkimage.patch"
     sha256 "ce5adf1a019ac7ed2a999efb65cfadeae50f5de8663638c7f765f8764aa7d931"
+    type :unofficial
+    resolves "https://gitlab.gnome.org/GNOME/gtk/-/issues/580"
   end
 
   def backend
