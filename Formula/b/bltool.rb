@@ -7,13 +7,17 @@ class Bltool < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "97b4c0e3eea8d14add5f57f890c2578f02b5705452e918dc1e7b54026d4aa8d0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b9f3f6c5c464bbb5fd43d714d734a11d812b372e127053d441836bef0435466"
   end
 
   head do
     url "https://github.com/ToxicFrog/bltool.git", branch: "master"
     depends_on "leiningen" => :build
   end
+
+  deprecate! date: "2026-07-17", because: :deprecated_upstream
+  disable! date: "2027-01-17", because: :deprecated_upstream
 
   depends_on "openjdk"
 
