@@ -11,7 +11,8 @@ class Getxbook < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ca390bf0ced105eb6e30f5522ca0a67ad51350162e60c27e69e860675ca7ec9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff49f54ae475ca1b1023c75ee50930c835012a1b7de495fa2124dcea3cb32adc"
   end
 
   depends_on "openssl@3"
