@@ -7,13 +7,20 @@ class Gaze < Formula
   head "https://github.com/wtetsu/gaze.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a65222c2e8468d5d5cd54d53b9793ef1da67ae1996cfe91d2bcf9e238b238e8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d342a96e2a4531e73169fe68f41330ae96817c08f06c9b318c9e24e523587bd9"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "cmd/gaze/main.go"
+    system "go", "build", *std_go_args, "cmd/gaze/main.go"
   end
 
   test do
