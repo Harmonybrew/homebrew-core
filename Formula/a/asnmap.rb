@@ -7,13 +7,20 @@ class Asnmap < Formula
   head "https://github.com/projectdiscovery/asnmap.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "baec837d2f13ed58f8fb6f098d36cdc43eb3b7a8e51d04ca935b92a12f13f9f7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ae58ae184003694765d632de4e2afe9301148f8b49273f70faa7ad329a38985"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/asnmap"
+    system "go", "build", *std_go_args, "./cmd/asnmap"
   end
 
   test do
