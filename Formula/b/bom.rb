@@ -7,14 +7,20 @@ class Bom < Formula
   head "https://github.com/kubernetes-sigs/bom.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "25fb0c8a30c053a0aef53e1f53b403ec0685aa8d6d3b11dca5bdb14e0652c2dd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c629511eaa448e17a0dc88f57e99282088b29b99ab14297ac8dba5a2a478f71c"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X sigs.k8s.io/release-utils/version.gitVersion=v#{version}
       -X sigs.k8s.io/release-utils/version.gitTreeState=clean
     ]
