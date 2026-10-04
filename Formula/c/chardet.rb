@@ -5,10 +5,11 @@ class Chardet < Formula
   homepage "https://chardet.readthedocs.io/en/latest/"
   url "https://files.pythonhosted.org/packages/b1/51/cd61c567092a6cec796144510a68aff158ebfc1df82950a45bae65f28413/chardet-7.6.0.tar.gz"
   sha256 "93d9df6089ded42ed1fe9f57e272c0b74bd0464d45c0c7d50f09f26f31105c3c"
-  license "LGPL-2.1-or-later"
+  license "0BSD"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3eef8e36385f91f7090d39505bd05346433dc5dcb278c871e50b5c93cdace90c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dbdce55b17e49b62e603e3dc654767c7999e40a4e4c08750594c29a5ecb21682"
   end
 
   depends_on "python@3.14"
