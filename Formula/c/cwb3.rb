@@ -57,25 +57,21 @@ class Cwb3 < Formula
     system "make", "install", *args
 
     # Avoid rebuilds when dependencies are bumped.
+    glib_prefix = formula_opt_prefix("glib")
+    pcre2_prefix = formula_opt_prefix("pcre2")
     inreplace bin/"cwb-config" do |s|
-      s.gsub! Formula["glib"].prefix.realpath, Formula["glib"].opt_prefix
-      s.gsub! Formula["pcre2"].prefix.realpath, Formula["pcre2"].opt_prefix
+      s.gsub! glib_prefix.realpath, glib_prefix
+      s.gsub! pcre2_prefix.realpath, pcre2_prefix
     end
   end
 
-  def default_registry
-    HOMEBREW_PREFIX/"share/cwb/registry"
-  end
-
-  def post_install
+  post_install_steps do
     # make sure default registry exists
-    default_registry.mkpath
+    mkdir_p "{{HOMEBREW_PREFIX}}/share/cwb/registry"
   end
 
   def caveats
-    <<~STOP
-      CWB default registry directory: #{default_registry}
-    STOP
+    "CWB default registry directory: #{HOMEBREW_PREFIX}/share/cwb/registry"
   end
 
   test do
