@@ -1,6 +1,6 @@
 class Lightgbm < Formula
   desc "Fast, distributed, high performance gradient boosting framework"
-  homepage "https://github.com/lightgbm-org/LightGBM"
+  homepage "https://lightgbm.readthedocs.io/en/latest/"
   url "https://github.com/lightgbm-org/LightGBM.git",
       tag:      "v4.7.0",
       revision: "8f7036f03627054d5a54a6f965b13f4b9ff2cb63"
