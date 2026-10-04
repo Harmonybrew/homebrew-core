@@ -13,8 +13,8 @@ class Figlet < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "705ce68445d6632f8b7eaeb10f28773a306df9ab6ba83724a7f97d76840f72f3"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "943fe2e9a44b30968924e6eaca83ade0ca40fe547a044fd6014bc944b7ce984b"
   end
 
   resource "contrib" do
