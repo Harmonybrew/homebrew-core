@@ -7,7 +7,8 @@ class Cjson < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3fd4f23572ba5ffb57ece5ba4871980de953f2200d3777b43ae31a9bcea7a4f2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c75a26bc0e3eac9786f7b9625918e9f3348c884fbe6a71427dafbb65bc29121"
   end
 
   depends_on "cmake" => :build
