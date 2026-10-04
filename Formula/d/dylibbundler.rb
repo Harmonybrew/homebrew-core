@@ -7,7 +7,8 @@ class Dylibbundler < Formula
   head "https://github.com/auriamg/macdylibbundler.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "52b2905320d82c86babb71d7c34dd47ccb8cedc185f94552c020f4cc60a20a1d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c3a8fd95b8b620c54e0caadce2daddefa558a978ba2d10abae16ce9315dc04f"
   end
 
   deny_network_access!
