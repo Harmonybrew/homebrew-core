@@ -7,7 +7,8 @@ class FoxgloveCli < Formula
   head "https://github.com/foxglove/foxglove-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "788c0b731bbc10957370033a39acb3fa8c87d4742988e911eb80c8e3a08e937d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "208294c1649b93264bcf6b5d943d067ad402afa76bf0421044ebaeff71eddf4a"
   end
 
   depends_on "go" => :build
