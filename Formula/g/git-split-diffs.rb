@@ -6,7 +6,8 @@ class GitSplitDiffs < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b32a635f7b7f224b974f1543f429fd1792fa30ff276db3f2e5d9abc75fbd48c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c08dbf6ceca658b5526774811eb5cef32c35b1fa9775a9bb2272567ac3985553"
   end
 
   depends_on "node"
@@ -29,7 +30,7 @@ class GitSplitDiffs < Formula
     system "git", "add", "test"
     system "git", "commit", "-m", "Second commit"
 
-    system "git", "config", "--global", "core.pager", "git-split-diffs --color | less -RFX"
+    system "git", "config", "core.pager", "git-split-diffs --color | less -RFX"
 
     assert_match "bar", shell_output("git diff HEAD^1...HEAD")
   end
