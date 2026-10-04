@@ -23,10 +23,12 @@ class ElmFormat < Formula
     (buildpath/"cabal.project.freeze").truncate(0)
     inreplace "cabal.project", /^with-compiler: .*$/, ""
 
+    args = std_cabal_v2_args(installdir: false)
     # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    (buildpath/"cabal.project.local").write "allow-newer: base, containers, template-haskell\n"
+    args << "--allow-newer=base,containers,template-haskell"
 
     system "cabal", "v2-update"
+    system "cabal", "v2-configure", *args
 
     # Directly running `cabal v2-install` fails: Invalid file name in tar archive: "avh4-lib-0.0.0.1/../"
     # Instead, we can use the upstream's build.sh script, which utilizes the Shake build system.
