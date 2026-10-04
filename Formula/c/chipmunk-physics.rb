@@ -14,7 +14,8 @@ class ChipmunkPhysics < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6cc51d753dc4f9e08a707f41bf6b009c38c4bdf69faed249a986dc6589a9816"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a60b09a0c173fb3266fc89a99fd4fe0d8e74f2b41d5681409688942a4fadbbd2"
   end
 
   depends_on "cmake" => :build
