@@ -7,13 +7,20 @@ class Cozyhr < Formula
   head "https://github.com/cozystack/cozyhr.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5897b29d1396edd7cbd902a15200ece4858d83323dd3eb14104e10971e0cf1ba"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a77c3434af1fafc44c526c1da660bf57b4a42f38898eb30bcd1a1b0e5590e851"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.Version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}")
     generate_completions_from_executable(bin/"cozyhr", shell_parameter_format: :cobra)
   end
 
