@@ -10,7 +10,8 @@ class Csshx < Formula
   head "https://github.com/brockgr/csshx.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c443c9d8b28256f8f217afbefd0dd30d675ae8b3a05f93b035327b0fcc9b96f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c7341de8cbbc6bb63a0d6151af34c577c7416b15de2c2aab3f83b2f8219dcbd"
   end
 
   def install
