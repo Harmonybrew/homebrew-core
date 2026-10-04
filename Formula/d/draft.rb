@@ -7,7 +7,8 @@ class Draft < Formula
   head "https://github.com/Azure/draft.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e33f5837197329f98aed9e2683e8d11f4a3bae786f6073e1dd6301201601259"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "03b4d800eef35c76fc4ca7bf66705b15ec8bf35590972741a5935870ec6243df"
   end
 
   depends_on "go" => :build
