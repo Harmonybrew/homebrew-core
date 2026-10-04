@@ -10,11 +10,13 @@ class HubTool < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "b72a091533e83360eb951260b772a788a440f322470c10f0f365663efd1daaa1"
   end
 
+  deprecate! date: "2026-07-08", because: :repo_archived
+  disable! date: "2026-10-08", because: :repo_archived
+
   depends_on "go" => :build
 
   def install
     ldflags = %W[
-      -s -w
       -X github.com/docker/hub-tool/internal.Version=#{version}
       -X github.com/docker/hub-tool/internal.GitCommit=#{tap.user}
     ]
