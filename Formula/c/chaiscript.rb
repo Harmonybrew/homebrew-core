@@ -7,10 +7,13 @@ class Chaiscript < Formula
   head "https://github.com/ChaiScript/ChaiScript.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff193feb9bf671553366784bb15cec25d58b264d5ba86a698a44b0796bf065c8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9657c06fa07119d39fab51232e7ec2e60c6ddac3e3b3122f7ecd613e57b5e4e"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     # Workaround to build with CMake 4
