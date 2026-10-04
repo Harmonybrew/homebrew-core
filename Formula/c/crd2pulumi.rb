@@ -7,7 +7,8 @@ class Crd2pulumi < Formula
   head "https://github.com/pulumi/crd2pulumi.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0f70293a4887d13b301fd6b09374cf19375ad8abc8b6072242e259a5a9ac198"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "527b80aee40ea3e0355b5064b34dd56ada3dc9270dc4c79942747c1f2bbb1a2c"
   end
 
   depends_on "go" => :build
