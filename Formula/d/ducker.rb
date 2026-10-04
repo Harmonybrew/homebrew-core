@@ -6,7 +6,8 @@ class Ducker < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4110aef267364c44ef1788785dffc4a466e2a741dab4eef51ee8be8b266db5f8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3398c878b8f0580e65ffaad6e7e347ad405ef56a32d1cb0eb3ab51c96d1740f"
   end
 
   depends_on "rust" => :build
