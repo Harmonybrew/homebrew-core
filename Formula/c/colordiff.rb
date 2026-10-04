@@ -11,7 +11,8 @@ class Colordiff < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9fedbfdf8c80961a8f06dc3055eade076862f87eac66304ea31cb4b06478793"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "28c75e162ec9e970433bd8dc903334e5132ece583265178ad7c2b8981d2a36c1"
   end
 
   depends_on "coreutils" => :build # GNU install
