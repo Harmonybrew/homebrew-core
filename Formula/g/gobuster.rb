@@ -7,13 +7,21 @@ class Gobuster < Formula
   head "https://github.com/OJ/gobuster.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "de59e931794e888d2d8febe65e6dcbd50ad0908e7ce7f0e1b6515faaf2177b2f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a8f319e0dc31c84089241c76480783728a43c9ebeff681f19021dc76e6b3a5ee"
   end
 
   depends_on "go" => :build
 
+  # `test do` block scans a remote URL
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
