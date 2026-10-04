@@ -13,7 +13,8 @@ class Cabocha < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ca0fb2a0e23f06c30eb6ccbec1d754c08aacdd63e5422da01b2c6e859183980"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "08cd47be7797314d81b67aed6761ab6ae7a3d143e21a55bf9e8506d706e50ddd"
   end
 
   depends_on "crf++"
