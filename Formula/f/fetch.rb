@@ -7,10 +7,17 @@ class Fetch < Formula
   head "https://github.com/gruntwork-io/fetch.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "902a79e8b0ed3f26200328ed23d96d04c7358274a2296c0faf0480875c5c6039"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2816b6afef956d8d78445fa70cbbe5dfd120c940684f65bf82c057d90dbb300a"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.VERSION=v#{version}")
