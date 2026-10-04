@@ -8,7 +8,8 @@ class AwsCHttp < Formula
   compatibility_version 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "62e793161b91449c9d916feb334294766cfc2cdfa9f422f61d965953999e3830"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a9b8e0c921a4ef714b8118dab4897566cc66232563d99dfa96adc7b03b6f04a"
   end
 
   depends_on "cmake" => :build
