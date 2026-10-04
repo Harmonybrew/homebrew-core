@@ -17,7 +17,8 @@ class GitImerge < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d315e4c799f9c31b1b38c4076ce657fbc2bab0f7f79e5017ad8112914f50229a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "76e69978275a991343b5283defccd498d0ca5809805fae8c2accd0532651f106"
   end
 
   depends_on "python@3.14"
@@ -28,8 +29,14 @@ class GitImerge < Formula
   end
 
   test do
-    system "git", "config", "--global", "init.defaultBranch", "master"
-    system "git", "init"
+    # Harmonybrew: on OHOS the initial branch is selected through the global git
+    # config; upstream initializes it directly with `git init --initial-branch`.
+    if OS.ohos?
+      system "git", "config", "--global", "init.defaultBranch", "master"
+      system "git", "init"
+    else
+      system "git", "init", "--initial-branch", "master"
+    end
     system "git", "config", "user.name", "BrewTestBot"
     system "git", "config", "user.email", "BrewTestBot@test.com"
 
