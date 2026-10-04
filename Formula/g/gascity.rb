@@ -21,12 +21,29 @@ class Gascity < Formula
     depends_on "flock"
   end
 
+  deny_network_access!
+
+  def fetch
+    if OS.ohos?
+      # grpc v1.82.1 uses http2.TrailerPrefix which is excluded in
+      # golang.org/x/net v0.54.0 on Go ≥1.27 (build constraint). Pin to v0.53.0.
+      # HarmonyOS is built with that Go toolchain; the pin has to run here because
+      # defining `fetch` makes the install phase network-denied.
+      inreplace "go.mod", /^go\s+\S+$/, "\\0\nreplace golang.org/x/net => golang.org/x/net v0.53.0"
+      system "go", "mod", "tidy"
+    end
+
+    system "go", "mod", "download"
+  end
+
   def install
-    # grpc v1.82.1 uses http2.TrailerPrefix which is excluded in
-    # golang.org/x/net v0.54.0 on Go ≥1.27 (build constraint). Pin to v0.53.0.
-    inreplace "go.mod", /^go\s+\S+$/, "\\0\nreplace golang.org/x/net => golang.org/x/net v0.53.0"
-    system "go", "mod", "tidy"
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}", output: bin/"gc"), "./cmd/gc"
+    if OS.ohos?
+      system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}", output: bin/"gc"), "./cmd/gc"
+    else
+      # TODO: Remove http2legacy tag when Gascity works without it in Go 1.27 (in release > 1.4.1?)
+      # ref: https://github.com/gastownhall/gascity/pull/5030
+      system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}", tags: "http2legacy", output: bin/"gc"), "./cmd/gc"
+    end
   end
 
   test do
