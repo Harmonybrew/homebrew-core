@@ -11,7 +11,8 @@ class Cimg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d5d4427a4e161baa3985fb0c38709d8d762a2c20d6e8be74b36972ab2710f4e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f3ff1da886f162fe073e5809c46e833ad3422fea864983525afa61cc0125c6f"
   end
 
   def install
@@ -21,6 +22,7 @@ class Cimg < Formula
   end
 
   test do
+    ENV.append "CXX", "-std=c++17"
     cp_r pkgshare/"examples", testpath
     cp_r pkgshare/"plugins", testpath
     cp include/"CImg.h", testpath
