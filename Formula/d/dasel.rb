@@ -1,19 +1,26 @@
 class Dasel < Formula
   desc "JSON, YAML, TOML, XML, and CSV query and modification tool"
-  homepage "https://github.com/TomWright/dasel"
+  homepage "https://daseldocs.tomwright.me"
   url "https://github.com/TomWright/dasel/archive/refs/tags/v3.11.2.tar.gz"
   sha256 "5471fe33b28c98efed2b1a13431ed24097785f56a24dc9fb15e37b1e266446e1"
   license "MIT"
   head "https://github.com/TomWright/dasel.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a632de0f1acdb4f9b7f44815421ad2d977d0636721387ed47f85383c212eadca"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed6b76b20f9587f57514b34d1bc12418b41ce8c2a090975fca373b5ec74abbae"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/tomwright/dasel/v#{version.major}/internal.Version=#{version}"
+    ldflags = "-X github.com/tomwright/dasel/v#{version.major}/internal.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/dasel"
 
     generate_completions_from_executable(bin/"dasel", "completion", shells: [:bash, :zsh, :fish, :pwsh])
