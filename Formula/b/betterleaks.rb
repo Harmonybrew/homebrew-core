@@ -1,19 +1,26 @@
 class Betterleaks < Formula
   desc "Secrets scanner built for configurability and speed"
-  homepage "https://github.com/betterleaks/betterleaks"
+  homepage "https://betterleaks.com"
   url "https://github.com/betterleaks/betterleaks/archive/refs/tags/v1.9.0.tar.gz"
   sha256 "d59617a0ee7f7763e71b91e333665d35541e51189e2b265fea538ae5f19f6715"
   license "MIT"
   head "https://github.com/betterleaks/betterleaks.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6e777ad7ec6814bac9e6aae6a6f7872b595e2f9d76132a2029c6c1e18a5d8e1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c14eed697ac7c52ee3954c2c1fafe62fbf27b648678c69331bc8d81663754edc"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/betterleaks/betterleaks/version.Version=#{version}"
+    ldflags = "-X github.com/betterleaks/betterleaks/version.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"betterleaks", shell_parameter_format: :cobra)
