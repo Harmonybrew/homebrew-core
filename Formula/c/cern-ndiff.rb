@@ -13,7 +13,8 @@ class CernNdiff < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dfe6090f8527696ea3f2aa61f06327c1075626b205b654503ceff87da18b07a7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "59da007ce23c8a43cf016e3eaa198c6fb3f13426917ff9864781fe63c9e63138"
   end
 
   depends_on "cmake" => :build
