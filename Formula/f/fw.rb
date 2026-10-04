@@ -15,7 +15,8 @@ class Fw < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0fdc4f949e2f7e1e0008d447ebc088594b15fd18359669a409dff0a3e79967b2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e04f5f221f647075377dfda1686a4dffb965c77230fcaaa3f70f54e41a8553fa"
   end
 
   depends_on "rust" => :build
@@ -36,7 +37,7 @@ class Fw < Formula
 
   def install
     # Ensure that the `openssl` crate picks up the intended library.
-    ENV["OPENSSL_DIR"] = Formula["openssl@3"].opt_prefix
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
 
     system "cargo", "install", *std_cargo_args
     man1.install resource("fw.1")
