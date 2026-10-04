@@ -7,21 +7,28 @@ class Define < Formula
   head "https://github.com/Rican7/define.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "105fdb811c55ef3dcccb7ba222ff814324eb8045585435ae1e801d1310ca759b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "03dbb49a74e41301f70fb6be5986815af342628d4ef7630220c5c29642a4b130"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/Rican7/define/internal/version.identifier=#{version}"
+    ldflags = "-X github.com/Rican7/define/internal/version.identifier=#{version}"
     system "go", "build", *std_go_args(ldflags:)
   end
 
   test do
     assert_match "Free Dictionary API", shell_output("#{bin}/define --list-sources")
 
-    output = shell_output("#{bin}/define -s FreeDictionaryAPI homebrew")
-    assert_match "A beer brewed by enthusiasts rather than commercially", output
+    output = shell_output("#{bin}/define -s FreeDictionaryAPI hello")
+    assert_match '"Hello!" or an equivalent greeting', output
 
     assert_match "define #{version}", shell_output("#{bin}/define --version")
   end
