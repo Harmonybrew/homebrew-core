@@ -11,17 +11,23 @@ class Dalfox < Formula
   end
 
   depends_on "rust" => :build
-  depends_on "cmake" => :build
+  # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
+  # aws-lc-sys build path requires (upstream images have it preinstalled).
+  depends_on "cmake" => :build if OS.ohos?
 
   def install
-    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
+    # HarmonyOS: superenv overrides the `-O0` that aws-lc-sys' CPU Jitter RNG
+    # needs, so opt out of building that entropy source.
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
     system "cargo", "install", *std_cargo_args
   end
 
   test do
-    # Development container doesn't have /system/lib64/ndk,
-    # but the library exists in the OHOS SDK sysroot
-    ENV.prepend_path "LD_LIBRARY_PATH", "/opt/ohos-sdk/ohos/native/sysroot/usr/lib/aarch64-linux-ohos"
+    if OS.ohos?
+      # Development container doesn't have /system/lib64/ndk,
+      # but the library exists in the OHOS SDK sysroot
+      ENV.prepend_path "LD_LIBRARY_PATH", "/opt/ohos-sdk/ohos/native/sysroot/usr/lib/aarch64-linux-ohos"
+    end
     assert_match version.to_s, shell_output("#{bin}/dalfox -V 2>&1")
 
     url = "https://pentest-ground.com:4280/vulnerabilities/xss_r/"
