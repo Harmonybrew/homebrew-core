@@ -7,7 +7,8 @@ class Gitbackup < Formula
   head "https://github.com/amitsaha/gitbackup.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c3cad9e0f6104e44821b7a36bf9d984b2cce1e0781c5cff2b966209fa3a5166"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "843c1e2ec6a2c7d8b7845ed315e3c054205640d499c64455d878e93a2df96d5f"
   end
 
   depends_on "go" => :build
