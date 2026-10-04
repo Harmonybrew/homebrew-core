@@ -12,7 +12,8 @@ class Antlr4CppRuntime < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4ee79b3bda71cca1ea1338bfc38274fac794bcb4eb4d089fe3e9fa146112099"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4dbd25e165c2c404da67e813c32cb2bd4816700506a5eb46dd836e81a71167b"
   end
 
   depends_on "cmake" => :build
@@ -21,6 +22,8 @@ class Antlr4CppRuntime < Formula
   on_linux do
     depends_on "util-linux"
   end
+
+  deny_network_access!
 
   def install
     args = %w[
