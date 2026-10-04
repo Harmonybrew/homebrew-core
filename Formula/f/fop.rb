@@ -8,7 +8,8 @@ class Fop < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "87bc1da16dee6b6949f3e78d8fbf565802fc6162c4b4bb8bb4bccf48c786d91f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9aad920f4a3edf6bd7d66823ee83afa80b10b66da583d5e87912b469410bd1c5"
   end
 
   depends_on "openjdk"
@@ -24,7 +25,7 @@ class Fop < Formula
 
     executable = libexec/"fop/fop"
     executable.chmod 0555
-    (bin/"fop").write_env_script executable, JAVA_HOME: Formula["openjdk"].opt_prefix
+    (bin/"fop").write_env_script executable, JAVA_HOME: formula_opt_prefix("openjdk")
 
     resource("hyph").stage do
       (libexec/"fop/build").install "fop-hyph.jar"
@@ -33,7 +34,7 @@ class Fop < Formula
 
   test do
     (testpath/"test.xml").write "<name>Homebrew</name>"
-    (testpath/"test.xsl").write <<~EOS
+    (testpath/"test.xsl").write <<~XML
       <?xml version="1.0" encoding="utf-8"?>
       <xsl:stylesheet version="1.0"
             xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
@@ -57,7 +58,7 @@ class Fop < Formula
           </fo:root>
         </xsl:template>
       </xsl:stylesheet>
-    EOS
+    XML
     system bin/"fop", "-xml", "test.xml", "-xsl", "test.xsl", "-pdf", "test.pdf"
     assert_path_exists testpath/"test.pdf"
   end
