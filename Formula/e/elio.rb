@@ -1,12 +1,13 @@
 class Elio < Formula
   desc "Batteries-included terminal file manager with rich previews"
-  homepage "https://github.com/elio-fm/elio"
+  homepage "https://elio-fm.github.io/"
   url "https://github.com/elio-fm/elio/archive/refs/tags/v1.12.0.tar.gz"
   sha256 "89c8bcb656dbee17cccfd4b0e676523bc1f3ff34c63a84ab8327646ce72984c6"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "27c06a84ce045d14b232d12159599f5c08d7697ee5746bea922beaf04ca8e466"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d311d917d09fc12d7e217a92dd30c89a636d413648bb0d43977a63f37b888dfd"
   end
 
   depends_on "rust" => :build
