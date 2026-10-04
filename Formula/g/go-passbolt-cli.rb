@@ -7,7 +7,8 @@ class GoPassboltCli < Formula
   head "https://github.com/passbolt/go-passbolt-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a673a6131c9be46f6471fa06b2e6f54f1fc70b0c76dd5f1e219c7511d86175a1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc172c30cc7a891e3ecf4bb8269fe1b60ec6f4ba6c5e059edd5020dacc49d465"
   end
 
   depends_on "go" => :build
