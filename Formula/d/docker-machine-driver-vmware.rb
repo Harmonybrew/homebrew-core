@@ -11,6 +11,14 @@ class DockerMachineDriverVmware < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "295d62bcb6d4beeae2a89b4bb1c8719abc9182f1dd787b4be7909b2e8d738a04"
   end
 
+  # After Docker ended support for original docker-machine[^1], we have used
+  # GitLab-maintained fork. However, the fork is now officially deprecated[^2]
+  # and scheduled for removal in GitLab 20.0 (May 2027)
+  #
+  # [^1]: https://docs.docker.com/retired/#docker-machine
+  # [^2]: https://docs.gitlab.com/runner/executors/docker_machine/
+  disable! date: "2027-06-30", because: :deprecated_upstream
+
   depends_on "go" => :build
   depends_on "docker-machine"
 
@@ -19,7 +27,7 @@ class DockerMachineDriverVmware < Formula
   end
 
   test do
-    docker_machine = Formula["docker-machine"].opt_bin/"docker-machine"
+    docker_machine = formula_opt_bin("docker-machine")/"docker-machine"
     output = shell_output("#{docker_machine} create --driver vmware -h")
     assert_match "engine-env", output
   end
