@@ -17,10 +17,16 @@ class Lisette < Formula
 
   depends_on "rust" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/cli")
 
-    generate_completions_from_executable(bin/"lis", "complete", shells: [:bash, :zsh, :fish])
+    generate_completions_from_executable(bin/"lis", "complete")
   end
 
   test do
