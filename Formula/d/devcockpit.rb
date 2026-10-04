@@ -7,7 +7,8 @@ class Devcockpit < Formula
   head "https://github.com/caioricciuti/dev-cockpit.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b077e2d099148db14c88a883dec3647eb1e24a7c17a36bbfddcbb8cd5894f977"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "430eca8c5298c81a49e6fcd3165a00a616e596e9ae16cd2e5c29f108198179e2"
   end
 
   depends_on "go" => :build
