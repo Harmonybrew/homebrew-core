@@ -1,12 +1,13 @@
 class Dssim < Formula
   desc "RGBA Structural Similarity Rust implementation"
-  homepage "https://github.com/kornelski/dssim"
+  homepage "https://kornel.ski/dssim"
   url "https://github.com/kornelski/dssim/archive/refs/tags/3.4.0.tar.gz"
   sha256 "5267e79f4604558d9f24ce02aa20597396a9b052d0ad1b2f8000d4d6bd162126"
   license "AGPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "22c57c70b5102976aa466ac5b8be8ad437cd230dae436c17c23babc6dc4d89e7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a7c22ba676dfd44e87049afd885a2e0dc63f54ab80fba92618ec7af7fd433725"
   end
 
   depends_on "rust" => :build
