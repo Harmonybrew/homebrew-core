@@ -14,7 +14,8 @@ class AssimpAT5 < Formula
   ]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac175fd3ba8d18b1de7d477d7e1b527a0cb513d7c96739c5da48f1dc98a48565"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ea4467694c46092c65b5f65e03c2ee7858c96d3c99cfd7de07fe6632d432b89"
   end
 
   keg_only :versioned_formula
