@@ -1,6 +1,6 @@
 class Grpcurl < Formula
   desc "Like cURL, but for gRPC"
-  homepage "https://github.com/fullstorydev/grpcurl"
+  homepage "https://www.fullstory.com/resources/content/fullstory-engineering-blog/"
   url "https://github.com/fullstorydev/grpcurl/archive/refs/tags/v1.9.4.tar.gz"
   sha256 "bea899ba2f483a951bf40aa05d41e069dd2f7bfe52d2a229717abfdb5620cb7c"
   license "MIT"
@@ -21,7 +21,7 @@ class Grpcurl < Formula
   end
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}"), "./cmd/grpcurl"
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/grpcurl"
   end
 
   test do
