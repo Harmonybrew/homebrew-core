@@ -14,14 +14,20 @@ class Calicoctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "789f27656e08df35c93f05ed962ea8661ba704c71c1f25ed35fcf8f247d1a957"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae2d961dabf7b3d905ec95f2f3822259a36f582d225d6063145fcd51a858f6db"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/projectcalico/calico/pkg/buildinfo.Version=#{version}
       -X github.com/projectcalico/calico/pkg/buildinfo.GitRevision=#{Utils.git_short_head}
       -X github.com/projectcalico/calico/pkg/buildinfo.BuildDate=#{time.iso8601}
