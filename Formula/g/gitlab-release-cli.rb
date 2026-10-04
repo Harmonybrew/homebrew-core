@@ -10,10 +10,13 @@ class GitlabReleaseCli < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "ac7c4b2411eeebece173efb041d901ff8bcacc1f13c899790bb4c987273fb435"
   end
 
+  deprecate! date: "2026-07-17", because: :deprecated_upstream, replacement_formula: "glab"
+  disable! date: "2027-01-17", because: :deprecated_upstream, replacement_formula: "glab"
+
   depends_on "go" => :build
 
   def install
-    ldflags = "-s -w -X main.VERSION=#{version}"
+    ldflags = "-X main.VERSION=#{version}"
     system "go", "build", *std_go_args(ldflags:, output: bin/"release-cli"), "./cmd/release-cli"
   end
 
