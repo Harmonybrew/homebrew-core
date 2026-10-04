@@ -11,7 +11,8 @@ class Deark < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e93715d35133f037c1e81ff8768b343c7b193458258b4fc6d500ec861091889"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f084d3bf6489fabad093b80704855152f03eb56a8aab8a391492a3140b3120e"
   end
 
   def install
@@ -20,9 +21,7 @@ class Deark < Formula
   end
 
   test do
-    require "base64"
-
-    (testpath/"test.gz").write ::Base64.decode64 <<~EOS
+    (testpath/"test.gz").write <<~EOS.unpack1("m")
       H4sICKU51VoAA3Rlc3QudHh0APNIzcnJ11HwyM9NTSpKLVfkAgBuKJNJEQAAAA==
     EOS
     system bin/"deark", "test.gz"
