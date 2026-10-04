@@ -8,7 +8,8 @@ class Eksctl < Formula
   head "https://github.com/eksctl-io/eksctl.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "105eca6fe26e6726685848b3747664aaee11534091c0d8a9e3795b6ddd258323"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8aaad952340b5475dc3b6f6506255ee7f7a62960092c4d2e34b7e9af92b9cca0"
   end
 
   depends_on "go" => :build
