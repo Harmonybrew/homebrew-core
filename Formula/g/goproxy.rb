@@ -12,8 +12,14 @@ class Goproxy < Formula
 
   depends_on "go" => [:build, :test]
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
@@ -22,7 +28,6 @@ class Goproxy < Formula
     begin
       server = IO.popen("#{bin}/goproxy -proxy=https://goproxy.io -listen=#{bind_address}", err: [:child, :out])
       sleep 1
-      sleep 2 if OS.mac? && Hardware::CPU.intel?
       ENV["GOPROXY"] = "http://#{bind_address}"
       system "go", "install", "golang.org/x/tools/cmd/goimports@latest"
     ensure
