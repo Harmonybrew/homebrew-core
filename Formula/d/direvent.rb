@@ -14,12 +14,14 @@ class Direvent < Formula
   # Issue ref: https://puszcza.gnu.org.ua/bugs/index.php?678
   patch :DATA
 
-  # OHOS: when brew runs without a TTY (e.g. in `brew test`) COLUMNS is 0.
-  # parseopt then left the right margin at 0, so the wordwrap buffer was never
-  # allocated and the first write dereferenced NULL.  Reject a zero/invalid
-  # COLUMNS and fall back to the default margin.
-  patch do
-    file "Patches/direvent/0001-fix-wordwrap-columns-zero.patch"
+  if OS.ohos?
+    # OHOS: when brew runs without a TTY (e.g. in `brew test`) COLUMNS is 0.
+    # parseopt then left the right margin at 0, so the wordwrap buffer was never
+    # allocated and the first write dereferenced NULL.  Reject a zero/invalid
+    # COLUMNS and fall back to the default margin.
+    patch do
+      file "Patches/direvent/0001-fix-wordwrap-columns-zero.patch"
+    end
   end
 
   def install
