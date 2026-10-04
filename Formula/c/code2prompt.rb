@@ -7,7 +7,8 @@ class Code2prompt < Formula
   head "https://github.com/mufeedvh/code2prompt.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "596560d2af9bc283976d6e66672d39a08c0a1cea511001fb6c8851344ea4f7fb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3605a0c7e2bbd03a46163e34fc721815040115d7ab274d6f49ab99b4af66fb57"
   end
 
   depends_on "pkgconf" => :build
@@ -20,7 +21,7 @@ class Code2prompt < Formula
 
   def install
     # Ensure the correct `openssl` will be picked up.
-    ENV["OPENSSL_DIR"] = Formula["openssl@3"].opt_prefix
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
 
     system "cargo", "install", *std_cargo_args(path: "crates/code2prompt")
   end
@@ -40,8 +41,8 @@ class Code2prompt < Formula
     assert_match "ChatGPT models, text-embedding-ada-002", JSON.parse(json_output)["model_info"]
 
     [
-      Formula["openssl@3"].opt_lib/shared_library("libssl"),
-      Formula["openssl@3"].opt_lib/shared_library("libcrypto"),
+      formula_opt_lib("openssl@3")/shared_library("libssl"),
+      formula_opt_lib("openssl@3")/shared_library("libcrypto"),
     ].each do |library|
       assert Utils.binary_linked_to_library?(bin/"code2prompt", library),
              "No linkage with #{library.basename}! Cargo is likely using a vendored version."
