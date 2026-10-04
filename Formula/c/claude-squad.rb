@@ -7,7 +7,8 @@ class ClaudeSquad < Formula
   head "https://github.com/smtg-ai/claude-squad.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f96257c91797d2c8e26cca4012eb7be7cb6ea1c14908ec95503efb7f08dae392"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27e94c26e8914f4c0fe6678db3d7936cb67f20d943b8c3c300e8649708add32a"
   end
 
   depends_on "go" => :build
