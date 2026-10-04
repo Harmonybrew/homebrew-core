@@ -10,7 +10,8 @@ class ArgpStandalone < Formula
   ]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f33353a122ef2b7335708a79a0475fb4ef03d0451fa96f516a06225d373b8960"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "92b0e2655db081d882b9e746196d575014bd41111e1fef21e1a6f134ca04b6bc"
   end
 
   depends_on "meson" => :build
