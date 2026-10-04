@@ -7,19 +7,22 @@ class Direvent < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7985c766170d1ebef13086f1c12a9ed7152cc9cd1c0860f2b913e48c96017135"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e27cb076ba37339cb51d256dc0f71078f32882ad37b462a8d75b782c03682f84"
   end
 
   # Fix macOS build: clock_nanosleep/TIMER_ABSTIME are unavailable.
   # Issue ref: https://puszcza.gnu.org.ua/bugs/index.php?678
   patch :DATA
 
-  # OHOS: when brew runs without a TTY (e.g. in `brew test`) COLUMNS is 0.
-  # parseopt then left the right margin at 0, so the wordwrap buffer was never
-  # allocated and the first write dereferenced NULL.  Reject a zero/invalid
-  # COLUMNS and fall back to the default margin.
-  patch do
-    file "Patches/direvent/0001-fix-wordwrap-columns-zero.patch"
+  if OS.ohos?
+    # OHOS: when brew runs without a TTY (e.g. in `brew test`) COLUMNS is 0.
+    # parseopt then left the right margin at 0, so the wordwrap buffer was never
+    # allocated and the first write dereferenced NULL.  Reject a zero/invalid
+    # COLUMNS and fall back to the default margin.
+    patch do
+      file "Patches/direvent/0001-fix-wordwrap-columns-zero.patch"
+    end
   end
 
   def install
