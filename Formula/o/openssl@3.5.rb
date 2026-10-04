@@ -12,7 +12,8 @@ class OpensslAT35 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2bfd5adae1b9e115c2704f18d5ce0ba05860615161d9ffe64359d0f00e36f83"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd2f8efbff48122e2b5407cc1ed0169de09d352465797b9ef297f465f2f9f028"
   end
 
   # OpenHarmony: some devices have heterogeneous CPU cores where only part of
