@@ -7,10 +7,17 @@ class GitHound < Formula
   head "https://github.com/ezekg/git-hound.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3017486d53c5801d642892fc14d86bf048ad7ce0cafbb60a23c462b304cc113"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "48ac6c8a9eede7d448b7068fbdc6a1898a428fa9c2cb941fcfecd595c2a8a521"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
