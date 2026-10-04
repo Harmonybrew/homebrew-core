@@ -19,7 +19,8 @@ class Cereal < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "715e7c5cac836ab36a93d3ebfa96dd6ebced8f32cf9e7f710cb879727d535fe9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb1620e8149719c2bff355cf0b1da5aa86a9237632dc21952e21bab8a428d403"
   end
 
   depends_on "cmake" => :build
