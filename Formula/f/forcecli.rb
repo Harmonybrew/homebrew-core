@@ -7,13 +7,20 @@ class Forcecli < Formula
   head "https://github.com/ForceCLI/force.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5dd4ea5e74a468bd6d651b065ece0d1e6326845d24deb220c58719bfc3a2599e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "013ea5ae4a4a9461dd198f90299ab306be38a71a1fecdb680b27c2bd01a67c9a"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w", output: bin/"force")
+    system "go", "build", *std_go_args(output: bin/"force")
 
     generate_completions_from_executable(bin/"force", shell_parameter_format: :cobra)
   end
