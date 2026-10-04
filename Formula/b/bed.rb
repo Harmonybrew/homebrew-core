@@ -7,13 +7,20 @@ class Bed < Formula
   head "https://github.com/itchyny/bed.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0a9acb99557b296cb9afc854f92fe03471537b87e089d58d05f0018d1939cab"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "01b6c45bc019b8201fdb11268d878bf89366c551102d0dab4b73a59c5dcf6884"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.revision=#{version}"
+    ldflags = "-X main.revision=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/bed"
   end
 
