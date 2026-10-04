@@ -7,7 +7,8 @@ class ExcelCompare < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "79a0730cee0b5119279f2f280abac09037f20a1fba9e8cc55fd5ab88b28878b3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "77746af38ca12edf3540d738839d4f618d9cd6658a42443b6d04f47c5521c226"
   end
 
   depends_on "openjdk"
@@ -20,11 +21,11 @@ class ExcelCompare < Formula
   def install
     libexec.install Dir["lib/*"]
 
-    (bin/"excel_cmp").write <<~EOS
+    (bin/"excel_cmp").write <<~BASH
       #!/bin/bash
-      export JAVA_HOME="${JAVA_HOME:-#{Formula["openjdk"].opt_prefix}}"
+      export JAVA_HOME="${JAVA_HOME:-#{formula_opt_prefix("openjdk")}}"
       exec "${JAVA_HOME}/bin/java" -ea -cp "#{libexec}/*" com.ka.spreadsheet.diff.SpreadSheetDiffer "$@"
-    EOS
+    BASH
   end
 
   test do
