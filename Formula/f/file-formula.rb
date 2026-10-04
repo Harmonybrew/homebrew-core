@@ -14,7 +14,8 @@ class FileFormula < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1edf2c780b8afd0efecbc57b9c0f85ff41a1476ba811ecb02d92f1da5de412a1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "54cd0e5a050168466cb6926f78a8b5d700abbca45ed8202206dacd172853162e"
   end
 
   keg_only :provided_by_macos
@@ -22,7 +23,7 @@ class FileFormula < Formula
   depends_on "libmagic"
 
   def install
-    ENV.prepend "LDFLAGS", "-L#{Formula["libmagic"].opt_lib} -lmagic"
+    ENV.prepend "LDFLAGS", "-L#{formula_opt_lib("libmagic")} -lmagic"
 
     system "./configure", *std_configure_args
     system "make", "install-exec", "file_DEPENDENCIES=", "file_LDADD=$(LDADD) -lm"
