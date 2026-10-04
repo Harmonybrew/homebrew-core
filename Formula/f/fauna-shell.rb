@@ -7,7 +7,8 @@ class FaunaShell < Formula
   revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "23cd8c53443936ba90a4355fc30d22a0e8ab6ad540a6b4b931b25ad3d5bdef07"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa4341f10fcf4b132ed7a706b39f69b12515db1f2e03a0162d320e99ba09347a"
   end
 
   # Fauna Service Winding Down, https://news.ycombinator.com/item?id=43414742
