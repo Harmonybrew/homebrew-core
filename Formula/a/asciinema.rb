@@ -7,10 +7,17 @@ class Asciinema < Formula
   head "https://github.com/asciinema/asciinema.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e778f7fa5e91bc4b1f87688d85d2b9d9afb7a81b77e56309ba39a46abf3eabdd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "12495161bd18540976ef84c88263283d43f040b4561db8db4b7aa1fbbfa5e7c5"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     ENV["ASCIINEMA_GEN_DIR"] = "."
