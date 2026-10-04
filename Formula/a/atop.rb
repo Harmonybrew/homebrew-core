@@ -8,7 +8,8 @@ class Atop < Formula
   head "https://github.com/Atoptool/atop.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d9ceb0018b5afb310476b630918ee5e537b8f7ebb3f1cd0d2623b059764c6cf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c00012816e18f913675a515d7923d48884c67f892ed2fc236d928c7faefade6a"
   end
 
   depends_on "pkgconf" => :build
