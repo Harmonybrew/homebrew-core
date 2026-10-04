@@ -11,7 +11,8 @@ class Sqliteodbc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3707030caa7cc301c3a350a441e6c76ad5ac6522b1aa475fb84c6bedfcdf3b3d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b97afe77699de05a23337d9a333e9fcbc7c8edd4c89117435e565064e2b11ec1"
   end
 
   depends_on "sqlite"
