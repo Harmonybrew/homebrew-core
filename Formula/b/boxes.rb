@@ -7,7 +7,8 @@ class Boxes < Formula
   head "https://github.com/ascii-boxes/boxes.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "57d01293e7a7dfd1ab780f0bbf819aac04ad3e6ea27ea5fa1350399bccba3b83"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba25c59a455d8f81b8d316426cb20eec59761283847bebce066a515a357ac4bd"
   end
 
   depends_on "bison" => :build
