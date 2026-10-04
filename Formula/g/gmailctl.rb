@@ -7,16 +7,20 @@ class Gmailctl < Formula
   head "https://github.com/mbrt/gmailctl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "adf1d041d549ea90ad9d1660741e8b0b8fd511ed6377e14cf9c6c2de3b4c1deb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "838dce2d8fe57caf980a9659b3ee1befd41f2aafec00e4215c4ba7acfaad725d"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/mbrt/gmailctl/cmd/gmailctl/cmd.version=#{version}
-    ]
+    ldflags = %W[-X github.com/mbrt/gmailctl/cmd/gmailctl/cmd.version=#{version}]
     system "go", "build", *std_go_args(ldflags:), "cmd/gmailctl/main.go"
 
     generate_completions_from_executable(bin/"gmailctl", shell_parameter_format: :cobra)
