@@ -12,7 +12,8 @@ class Libsoxr < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf028cd540d780c8a532a6c178d34684659c7c6fd4a44f1f06b0f716be70b64a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ed385c7b26c079d4befedd12b6ce1e4cdd58bcf32a8d30e5e329672f0cf3d38"
   end
 
   depends_on "cmake" => :build
@@ -24,6 +25,8 @@ class Libsoxr < Formula
     url "https://raw.githubusercontent.com/Homebrew/homebrew-core/1cf441a0/Patches/libsoxr/arm64_defines.patch"
     sha256 "9df5737a21b9ce70cc136c302e195fad9f9f6c14418566ad021f14bb34bb022c"
   end
+
+  deny_network_access!
 
   def install
     args = %w[
