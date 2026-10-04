@@ -13,7 +13,8 @@ class Chamber < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4706bd0fe788513b755cd561913207d5f2870a2435384d05acad651ad628c365"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dae6f20a5899b6105bcc30108ce234b56077c29c65c0c7b0fdca12feba14b3ad"
   end
 
   depends_on "go" => :build
