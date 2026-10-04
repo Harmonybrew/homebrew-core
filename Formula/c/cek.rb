@@ -7,7 +7,8 @@ class Cek < Formula
   head "https://github.com/bschaatsbergen/cek.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "51cba0c0981d4cf077ff9a899c9208d2806d26704cb721706a273ba256c693ca"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "83971a2cbc2c472b616beb0512443670e06290d105d63c59c09dda54b699949b"
   end
 
   depends_on "go" => :build
