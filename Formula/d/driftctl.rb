@@ -16,14 +16,20 @@ class Driftctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b721af9bab58ea808d96fc3deed2dc28983f2358dcf50d8b98d59128c7b86c6a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e44a77679f59adcb452b517c9610854db2ca4da67d11fc846a97042017bed88"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/snyk/driftctl/build.env=release
       -X github.com/snyk/driftctl/pkg/version.version=v#{version}
     ]
