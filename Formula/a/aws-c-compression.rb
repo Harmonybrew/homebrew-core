@@ -8,11 +8,14 @@ class AwsCCompression < Formula
   compatibility_version 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b5ce94395161a72f5eb36210b8a21352573def57066482e0e00274ef7613a86"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2e0ec8f4859d58767cb9b8090ac0138c084a735668462c8a0fad508799b4ae6"
   end
 
   depends_on "cmake" => :build
   depends_on "aws-c-common"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args
