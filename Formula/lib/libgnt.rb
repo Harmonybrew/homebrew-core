@@ -14,7 +14,6 @@ class Libgnt < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "323960633d79f1c72858aaf909a998a60ba8e7ea8c33ff44c41ebd8376fbad74"
   end
 
-  depends_on "gtk-doc" => :build
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
@@ -29,13 +28,11 @@ class Libgnt < Formula
   end
 
   def install
-    ENV["XML_CATALOG_FILES"] = etc/"xml/catalog"
-
     # upstream bug report on this workaround, https://issues.imfreedom.org/issue/LIBGNT-15
     inreplace "meson.build", "ncurses_sys_prefix = '/usr'",
-                             "ncurses_sys_prefix = '#{Formula["ncurses"].opt_prefix}'"
+                             "ncurses_sys_prefix = '#{formula_opt_prefix("ncurses")}'"
 
-    system "meson", "setup", "build", "-Dpython2=false", *std_meson_args
+    system "meson", "setup", "build", "-Ddoc=false", "-Dpython2=false", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
     system "meson", "install", "-C", "build"
   end
@@ -53,11 +50,11 @@ class Libgnt < Formula
     C
 
     flags = [
-      "-I#{Formula["glib"].opt_include}/glib-2.0",
-      "-I#{Formula["glib"].opt_lib}/glib-2.0/include",
+      "-I#{formula_opt_include("glib")}/glib-2.0",
+      "-I#{formula_opt_lib("glib")}/glib-2.0/include",
       "-I#{include}",
       "-L#{lib}",
-      "-L#{Formula["glib"].opt_lib}",
+      "-L#{formula_opt_lib("glib")}",
       "-lgnt",
       "-lglib-2.0",
     ]
