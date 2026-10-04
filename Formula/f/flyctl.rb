@@ -18,15 +18,21 @@ class Flyctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d2232fa83a74fe5a2cd1d7a8f6e37d5e0c2483ea5c40a49bd7131464ae043d8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f526b3d7deb8dfddbf43e83c25e0fdb17f5e57796caba8398d1428f0df1ba101"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "0"
     ldflags = %W[
-      -s -w
       -X github.com/superfly/flyctl/internal/buildinfo.buildDate=#{time.iso8601}
       -X github.com/superfly/flyctl/internal/buildinfo.buildVersion=#{version}
       -X github.com/superfly/flyctl/internal/buildinfo.commit=#{Utils.git_short_head}
