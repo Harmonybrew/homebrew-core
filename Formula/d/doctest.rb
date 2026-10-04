@@ -6,7 +6,8 @@ class Doctest < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ad19540eccc5f8dccb6a89db24f02c1724eceed99a19c98466cebd6ab76e19c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff30995a94b4931ee2679f76190ca0b6ca230f98867d7ddac9f3a0d7c5b2c3b0"
   end
 
   depends_on "cmake" => :build
