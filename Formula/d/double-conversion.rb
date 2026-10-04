@@ -8,10 +8,13 @@ class DoubleConversion < Formula
   head "https://github.com/google/double-conversion.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "768e121c3d9abee0c18f9dbde4d012daa31e46a675ea70658c58fe99a39337ad"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "555dd97ebb5c49e6d80e2a539fd68191fc9566519dca091d0ef3ab406e4258cf"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "shared", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args
