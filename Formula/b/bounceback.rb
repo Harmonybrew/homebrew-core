@@ -7,7 +7,8 @@ class Bounceback < Formula
   head "https://github.com/D00Movenok/BounceBack.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2aa1506de236343923dce8084ee4c207bff86777c0e08a67bb0485e173539ba7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "68ce834e50e1d3058e8ab534c14b7499d86ff202eb831ec6f0da33eca8b3d3af"
   end
 
   depends_on "go" => :build
