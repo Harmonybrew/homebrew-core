@@ -12,7 +12,8 @@ class Ooniprobe < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d374d0dcf5876266330de0b976f67f771d34bc62ee0c52532b12bc3427798cf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e9a1f8ec4f45bd77aedf2ce378bcdc2cbb562dfeb8529b777cdecaa5eebd79e"
   end
 
   depends_on "go" => :build
@@ -21,10 +22,16 @@ class Ooniprobe < Formula
   def install
     ENV["CGO_ENABLED"] = "1"
 
-    # OHOS uses musl libc; the prebuilt libuniffi_ooniprobe.a bundled by
-    # `make userauth` is built against glibc and fails to link here. Build
-    # with the `nouserauth` tag to use the pure-Go stub instead.
-    system "go", "build", "-tags", "nouserauth", *std_go_args, "./cmd/ooniprobe"
+    if OS.ohos?
+      # OHOS uses musl libc; the prebuilt libuniffi_ooniprobe.a bundled by
+      # `make userauth` is built against glibc and fails to link here. Build
+      # with the `nouserauth` tag to use the pure-Go stub instead.
+      system "go", "build", "-tags", "nouserauth", *std_go_args, "./cmd/ooniprobe"
+    else
+      system "make", "userauth"
+
+      system "go", "build", *std_go_args, "./cmd/ooniprobe"
+    end
     (var/"ooniprobe").mkpath
   end
 
