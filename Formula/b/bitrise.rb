@@ -12,16 +12,23 @@ class Bitrise < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae85d08899d02688ded2a453c3f00db37120d5c0b829361f5bb212f9d59b96cb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "824b0a0a00ffb41b20e01315f35f325c733df3271a0ce015aace940c3dad4121"
   end
 
   depends_on "go" => [:build, :test]
 
   uses_from_macos "rsync"
 
+  # Test downloads the envman and stepman tools and the step library
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/bitrise-io/bitrise/v#{version.major}/version.VERSION=#{version}
       -X github.com/bitrise-io/bitrise/v#{version.major}/version.Commit=#{tap.user}
     ]
