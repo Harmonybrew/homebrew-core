@@ -5,7 +5,7 @@ class AwsCHttp < Formula
   sha256 "ae992d9f24a88430cdd4b7538fab565e71faedb1f156f38d6a74f2a77269417f"
   license "Apache-2.0"
   revision 1
-  compatibility_version 1
+  compatibility_version 2
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "62e793161b91449c9d916feb334294766cfc2cdfa9f422f61d965953999e3830"
@@ -16,6 +16,11 @@ class AwsCHttp < Formula
   depends_on "aws-c-common"
   depends_on "aws-c-compression"
   depends_on "aws-c-io"
+
+  on_macos do
+    depends_on "openssl@3"
+    depends_on "s2n"
+  end
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args
@@ -55,7 +60,7 @@ class AwsCHttp < Formula
       }
     C
     system ENV.cc, "test.c", "-o", "test", "-L#{lib}", "-laws-c-http",
-                   "-L#{Formula["aws-c-common"].opt_lib}", "-laws-c-common"
+                   "-L#{formula_opt_lib("aws-c-common")}", "-laws-c-common"
     system "./test"
   end
 end
