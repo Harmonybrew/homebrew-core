@@ -6,7 +6,8 @@ class BrunoCli < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6efb19dbda53535db350550e2cf5ebb0d732949a54bbcb9ad829576c2193341a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7c8180b1a71b5ba62c03cfbd5a44b07be3eebfeb5c8c43fce07b8a6280acf59"
   end
 
   depends_on "node"
