@@ -1,13 +1,14 @@
 class Ekphos < Formula
   desc "Terminal-based markdown research tool inspired by Obsidian"
-  homepage "https://ekphos.xyz"
+  homepage "https://ekphos.netlify.app/docs"
   url "https://github.com/hanebox/ekphos/archive/refs/tags/v0.50.0.tar.gz"
   sha256 "fe42ee4e01b31041d2813c91d88271f3cebbd0d16cc79eebce9a1289dbecbcea"
   license "MIT"
-  head "https://github.com/hanebox/ekphos.git", branch: "release"
+  head "https://github.com/hanebox/ekphos.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "62b6444b36fb1b944f82e92f1aa4b9caded7d183d1563aeb5f3e9fcccb03b4c0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef2b6667c7a079b02dda3f59c1defba254e995077a1fe248cea2e94f001f4412"
   end
 
   depends_on "rust" => :build
