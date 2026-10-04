@@ -13,7 +13,8 @@ class AwsCMqtt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1d90dbfd276cb6c4d66de9ef2d29f256c1a4e5109ae12041b9f7c66c1ab2be0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b66a4d00612a0cf622f677b20f86ef0d458e70e5db684c7453d8b157c5d17f9"
   end
 
   depends_on "cmake" => :build
