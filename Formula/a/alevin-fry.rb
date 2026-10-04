@@ -6,13 +6,20 @@ class AlevinFry < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c66f29a37101c2110a7f45bb9867cb8d0ee186fdf91fde7c92c70be0a0432e8a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b0c9314cecfd2cccd5a069c98b23937cfc7c66b7f6687ba6c808937e3e8ae0d"
   end
 
   depends_on "cmake" => :build
   depends_on "rust" => :build
 
   uses_from_macos "bzip2"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
