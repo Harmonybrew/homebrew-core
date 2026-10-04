@@ -8,7 +8,8 @@ class Bamtools < Formula
   head "https://github.com/pezmaster31/bamtools.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "75b0c1f3821f45c99a76162a01243ce8e1f2b682e0589f06c8c0410775e6802d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "03d611dc29e48f4ce7eb9678f12d97f4ddcf62ae24bf0903123bbed212073695"
   end
 
   depends_on "cmake" => :build
