@@ -15,7 +15,8 @@ class Doxygen < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce04199b68a2edef2c63a091523f30fb15f23e4820d3978c9847995a6a705204"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "52c3a0c3f5101b39b908f10e8672f3f54a3e0539aedec5c506b6f608db6e42d4"
   end
 
   depends_on "bison" => :build
