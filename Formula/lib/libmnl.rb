@@ -42,6 +42,12 @@ class Libmnl < Formula
       }
     C
 
-    system ENV.cc, "-D__MUSL__", "test.c", "-I#{include}", "-L#{lib}", "-lmnl", "-o", "test"
+    if OS.ohos?
+      # -D__MUSL__ makes the OHOS SDK's sys/socket.h skip sockaddr_storage,
+      # avoiding a redefinition conflict with linux/socket.h.
+      system ENV.cc, "-D__MUSL__", "test.c", "-I#{include}", "-L#{lib}", "-lmnl", "-o", "test"
+    else
+      system ENV.cc, "test.c", "-I#{include}", "-L#{lib}", "-lmnl", "-o", "test"
+    end
   end
 end
