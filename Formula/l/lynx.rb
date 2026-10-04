@@ -23,6 +23,8 @@ class Lynx < Formula
     depends_on "zlib-ng-compat"
   end
 
+  allow_network_access! :test
+
   def install
     # Fix compile with newer Clang
     ENV.append_to_cflags "-Wno-implicit-function-declaration" if DevelopmentTools.clang_build_version >= 1403
@@ -36,10 +38,10 @@ class Lynx < Formula
                           "--enable-default-colors",
                           "--with-zlib",
                           "--with-bzlib",
-                          "--with-ssl=#{Formula["openssl@4"].opt_prefix}",
+                          "--with-ssl=#{formula_opt_prefix("openssl@4")}",
                           "--enable-ipv6",
                           "--with-screen=ncurses",
-                          "--with-curses-dir=#{Formula["ncurses"].opt_prefix}",
+                          "--with-curses-dir=#{formula_opt_prefix("ncurses")}",
                           "--enable-externs",
                           "--disable-config-info"
     system "make", "install"
