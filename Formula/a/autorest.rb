@@ -6,7 +6,8 @@ class Autorest < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fdd617de388b3a907996e0188cd73038198e89b6d8c5e927b7b1448cc94ced2a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "35fe0787ba1b7d4744e0de8d4c803f53381e8599c4ca02eac9e4f46c61dc9c43"
   end
 
   deprecate! date: "2026-07-17", because: :deprecated_upstream
