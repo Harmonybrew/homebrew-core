@@ -1,12 +1,13 @@
 class DockerComposeLangserver < Formula
   desc "Language service for Docker Compose documents"
-  homepage "https://github.com/microsoft/compose-language-service"
+  homepage "https://github.com/microsoft/vscode-containers"
   url "https://registry.npmjs.org/@microsoft/compose-language-service/-/compose-language-service-1.0.0.tgz"
   sha256 "a05c72415a94db9ebcbf51f99eca082f93d99e1e78ae4bd3d187eda6832c9d5f"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "da4c0db3b0a18bb88cb6cb2df8d512c1f4a8fbc46e4274fd32f847c6d3423a9f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c625bffd086f92f57c6d44c58fcfe6f1a22cb44b8aa2dcd283a86288b03941ca"
   end
 
   depends_on "node"
