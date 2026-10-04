@@ -7,7 +7,8 @@ class FakeGcsServer < Formula
   head "https://github.com/fsouza/fake-gcs-server.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a0d3fb106597022ec2d41d6ba1e35c09c794dbdd4bc1dba856fe634162ab300"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91277ff9adfa4367bc02d6676964cb45dafa13c24a9461f715b9234792c9e690"
   end
 
   depends_on "go" => :build
