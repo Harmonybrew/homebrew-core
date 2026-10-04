@@ -15,7 +15,8 @@ class AwscliAT1 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "51a70b0726d1f8460d740face57343984fae20cf4fd80a3f7a4c967309a3160b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9479ff740c720844380bc7c3b1d8e1eadc6fcfd8e6a1447cff82e97485f93fdd"
   end
 
   keg_only :versioned_formula
