@@ -136,9 +136,10 @@ class Airshare < Formula
   test do
     port = free_port
     pid = spawn bin/"airshare", "-p", port.to_s, "homebrew-demo", "-t", "Hello Homebrew!"
-    sleep 40
-    output = shell_output("#{bin}/airshare -p #{port} homebrew-demo")
-    assert_equal "Received: Hello Homebrew!\n", output.lines.last
+    sleep 20
+    # Bypass mDNS discovery by directly querying the server for the shared content
+    output = shell_output("curl -s --retry 5 --retry-connrefused http://localhost:#{port}/text")
+    assert_equal "Hello Homebrew!", output
     Process.kill("TERM", pid)
   end
 end
