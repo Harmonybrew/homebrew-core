@@ -21,13 +21,15 @@ class Le < Formula
   patch do
     url "https://github.com/lavv17/le/commit/f5582ae199e4c4b80d32e4764715d630203b44f6.patch?full_index=1"
     sha256 "aa7ce012a03b86a5e3e7724fcd1c4d3cd304a92193510905eb71e614473c66ef"
+    type :backport
+    resolves "https://github.com/lavv17/le/pull/39"
   end
 
   def install
     # Configure script makes bad assumptions about curses locations.
     # Future versions allow this to be manually specified:
     # https://github.com/lavv17/le/commit/d921a3cdb3e1a0b50624d17e5efeb5a76d64f29d
-    ncurses = OS.mac? ? MacOS.sdk_path/"usr/include" : Formula["ncurses"].include
+    ncurses = OS.mac? ? MacOS.sdk_path/"usr/include" : formula_opt_include("ncurses")
     inreplace "configure", "/usr/local/include/ncurses", ncurses
 
     ENV.deparallelize
