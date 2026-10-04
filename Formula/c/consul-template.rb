@@ -7,15 +7,21 @@ class ConsulTemplate < Formula
   head "https://github.com/hashicorp/consul-template.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e648991312c60d7758adb075803006265205f41f732a5d16a118b85060057c3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c84ea699df49e8acacd8c7cf6e80abb1a4339a55a79c0ffbc273696e860b3c11"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     project = "github.com/hashicorp/consul-template"
     ldflags = %W[
-      -s -w
       -X #{project}/version.Name=consul-template
       -X #{project}/version.GitCommit=#{tap.user}
     ]
