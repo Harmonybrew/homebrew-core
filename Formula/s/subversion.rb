@@ -19,7 +19,8 @@ class Subversion < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4526c2667f3aceef14af3f3f0736bfc3a9e8c05172fc0646d588c6e4556ca695"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6533d0201c42bf6c574760bdd9194adce9b9abeebca8af79e4f476900752f813"
   end
 
   head do
