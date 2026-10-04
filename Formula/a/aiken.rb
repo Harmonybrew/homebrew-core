@@ -7,7 +7,8 @@ class Aiken < Formula
   head "https://github.com/aiken-lang/aiken.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a18627d2929ec69a9ea32fba99a03c59ce4948a5966d72f5ed1a9681bbe5954"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "666f1c7fec9720f0ad14f8fee4e86bc15ba36bb3c82dbd0571c9110135210d79"
   end
 
   depends_on "pkgconf" => :build
@@ -15,6 +16,12 @@ class Aiken < Formula
 
   on_linux do
     depends_on "openssl@4"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
