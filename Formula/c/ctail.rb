@@ -6,7 +6,8 @@ class Ctail < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "84bb4a0eebc76f1adb089140fe850398263287984bb9328da935b6b78af3c2e3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "acb3de7794e0600a0477c455f430b126b931b5f0037716e9267fd7ce0c429aba"
   end
 
   depends_on "autoconf" => :build
