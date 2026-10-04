@@ -20,7 +20,11 @@ class Blockhash < Formula
     system "python3", "./waf", "configure", "--prefix=#{prefix}"
     # pkg-config adds -fopenmp flag during configuring
     # This fails the build on system clang, and OpenMP is not used in blockhash
-    inreplace "build/c4che/_cache.py", "-fopenmp", ""
+    # Upstream dropped this workaround in its imagemagick revision bump, but the
+    # OHOS clang toolchain still hits the same -fopenmp failure, so keep it here.
+    if OS.ohos?
+      inreplace "build/c4che/_cache.py", "-fopenmp", ""
+    end
     system "python3", "./waf"
     system "python3", "./waf", "install"
   end
