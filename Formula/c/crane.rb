@@ -8,16 +8,21 @@ class Crane < Formula
   head "https://github.com/google/go-containerregistry.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a542cd252a91c2f33953bcf858511737ee54c4e5e33517b446d391fcddcd91ba"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0afe28ee8c3d440cb54084ff1505db3d0e937dd907b08a858cfcc48ab6559fe"
   end
 
   depends_on "go" => :build
 
+  # `test do` block fetches a manifest from gcr.io
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/google/go-containerregistry/cmd/crane/cmd.Version=#{version}
-    ]
+    ldflags = %W[-X github.com/google/go-containerregistry/cmd/crane/cmd.Version=#{version}]
 
     system "go", "build", *std_go_args(ldflags:), "./cmd/crane"
 
