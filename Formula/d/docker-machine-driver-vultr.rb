@@ -14,11 +14,11 @@ class DockerMachineDriverVultr < Formula
   depends_on "docker-machine"
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./machine"
+    system "go", "build", *std_go_args, "./machine"
   end
 
   test do
     assert_match "--vultr-api-key",
-      shell_output("#{Formula["docker-machine"].bin}/docker-machine create --driver vultr -h")
+      shell_output("#{formula_opt_bin("docker-machine")}/docker-machine create --driver vultr -h")
   end
 end
