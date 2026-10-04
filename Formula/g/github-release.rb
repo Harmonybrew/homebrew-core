@@ -7,7 +7,8 @@ class GithubRelease < Formula
   head "https://github.com/github-release/github-release.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5f31e35e2b5ace94434ffb632d5013d5f57fbaed9d14480db7cd858f0e75e39"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a62c8cde65b52c6b4134d1318fbcc470999039a61f5921161ed7a2097e60031"
   end
 
   depends_on "go" => :build
