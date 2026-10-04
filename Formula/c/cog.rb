@@ -12,23 +12,18 @@ class Cog < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e40f9d5e1f61d12b4fc418263da00510eb75ebac2ebdc50e95b8daafefc7d05a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4c4822b0bfa40f8e2a43c2f6b639264158eebc8e5d31d612acb7bdb9807f8d4"
   end
 
   depends_on "go" => :build
-  depends_on "python@3.14" => :build
 
   conflicts_with "cocogitto", "cogapp", because: "both install `cog` binaries"
-
-  def python3
-    "python3.14"
-  end
 
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
     ldflags = %W[
-      -s -w
       -X github.com/replicate/cog/pkg/global.Version=#{version}
       -X github.com/replicate/cog/pkg/global.Commit=#{tap.user}
       -X github.com/replicate/cog/pkg/global.BuildTime=#{time.iso8601}
