@@ -7,15 +7,21 @@ class Cmctl < Formula
   head "https://github.com/cert-manager/cmctl.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f094fb45cbf74af941117985e6e2a0354799eb61395e1305644c6fc6186c5d2a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2cb345d559cded5341510bee2cdd0b5820e5586ee0c69e013e97a5723060a15"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     project = "github.com/cert-manager/cmctl/v2"
     ldflags = %W[
-      -s -w
       -X #{project}/pkg/build.name=cmctl
       -X #{project}/pkg/build/commands.registerCompletion=true
       -X github.com/cert-manager/cert-manager/pkg/util.AppVersion=v#{version}
