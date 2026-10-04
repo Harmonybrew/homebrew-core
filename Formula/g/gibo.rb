@@ -7,7 +7,8 @@ class Gibo < Formula
   head "https://github.com/simonwhitaker/gibo.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e8af70addd013797f259afa4d678538091f25394f38dda09206bc9c405f10dc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "102a9debaed78b5487d040209862ed31cc35cd72f749e15d79a8ab2c31aa83a6"
   end
 
   depends_on "go" => :build
