@@ -7,7 +7,8 @@ class Rathole < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3c3712da287f6c2c2c87c535b30c21a36e3b8031b58e9c898e1bb4d082190f5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3269be37eec1e1f69e08e3457a5b9830517fc9e910c08ed7e608b68b9097865b"
   end
 
   depends_on "pkgconf" => :build
