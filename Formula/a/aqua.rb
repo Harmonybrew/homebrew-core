@@ -15,7 +15,8 @@ class Aqua < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c4c58cf087d098f22b7392349c720388a6479d71459429b152e9c4c6df94f35"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c6d50ee21b35ac1d2e06101f2884bed9da51ee3a3657eade0ff0decf12928df"
   end
 
   depends_on "go" => :build
