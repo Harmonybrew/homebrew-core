@@ -19,24 +19,33 @@ class Jasper < Formula
   depends_on "cmake" => :build
   depends_on "jpeg-turbo"
 
-  # OHOS: tmpfile() is broken (returns ENOENT). Use jpeg_mem_src() instead.
-  patch do
-    file "Patches/jasper/0001-replace-tmpfile-with-jpeg-mem-src.patch"
+  if OS.ohos?
+    # OHOS: tmpfile() is broken (returns ENOENT). Use jpeg_mem_src() instead.
+    patch do
+      file "Patches/jasper/0001-replace-tmpfile-with-jpeg-mem-src.patch"
+    end
   end
 
   def install
-    args = %W[
+    args = %w[
       -DJAS_ENABLE_DOC=OFF
       -DJAS_ENABLE_AUTOMATIC_DEPENDENCIES=OFF
-      -DJAS_ENABLE_OPENGL=OFF
     ]
 
-    # Build shared library.
+    args << if OS.mac?
+      # Make sure macOS's GLUT.framework is used, not XQuartz or freeglut
+      # Reported to CMake upstream 4 Apr 2016 https://gitlab.kitware.com/cmake/cmake/issues/16045
+      glut_lib = "#{MacOS.sdk_path}/System/Library/Frameworks/GLUT.framework"
+      "-DGLUT_glut_LIBRARY=#{glut_lib}"
+    else
+      "-DJAS_ENABLE_OPENGL=OFF"
+    end
+
+    # Build in the parent of `buildpath` to avoid errors from upstream's in-source build detection.
     system "cmake", "-S", ".", "-B", "../build-shared", "-DJAS_ENABLE_SHARED=ON", *args, *std_cmake_args
     system "cmake", "--build", "../build-shared"
     system "cmake", "--install", "../build-shared"
 
-    # Build static library.
     system "cmake", "-S", ".", "-B", "../build-static", "-DJAS_ENABLE_SHARED=OFF", *args, *std_cmake_args
     system "cmake", "--build", "../build-static"
     lib.install "../build-static/src/libjasper/libjasper.a"
