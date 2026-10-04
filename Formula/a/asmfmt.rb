@@ -7,13 +7,16 @@ class Asmfmt < Formula
   head "https://github.com/klauspost/asmfmt.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ccee017d4522531d459a88a30d9f92100463f1b12c2323d92ebea0d5d8da5d4f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "52b88dac49bc998ccc8e1a0958a244b8f95a38d29dbcce0e0bd467e82b7a5316"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/asmfmt"
+    system "go", "build", *std_go_args, "./cmd/asmfmt"
   end
 
   test do
