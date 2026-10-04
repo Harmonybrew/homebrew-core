@@ -13,7 +13,8 @@ class Acpica < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "edfb519f92e42303f7ddda94bb5c2a118f465c1dc87082622c2aff4c484c96ae"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7408ade4c0f64ee070dc4aed8525cf9d4384ce262a634cfd493b9f015f744892"
   end
 
   uses_from_macos "bison" => :build
