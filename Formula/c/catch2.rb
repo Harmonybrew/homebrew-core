@@ -8,10 +8,13 @@ class Catch2 < Formula
   head "https://github.com/catchorg/Catch2.git", branch: "devel"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6fcd0e4959739c9c3ab3d257bd666c3078d81162eba697cabc7abf92bf832ca"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc7ba63c7b7b88a61acf206fa3ecb62be8ca2d96956c15bd5e46fe0f96f3296b"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DCMAKE_CXX_STANDARD=17", *std_cmake_args
