@@ -9,7 +9,8 @@ class Fortls < Formula
   head "https://github.com/fortran-lang/fortls.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "199416ec76a6a1b42ff1cedf922aaa46f52be0011fc935792af7f24cc1cd35b5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3bfe3eab3a854dc8cb3eea9125c435500ef81baec71d1ff0d81fccd491d639d7"
   end
 
   depends_on "python@3.14"
