@@ -15,6 +15,10 @@ class ArgpStandalone < Formula
 
   depends_on "meson" => :build
   depends_on "ninja" => :build
+  # Upstream requires macOS because argp is provided by glibc on Linux; OHOS has no
+  # glibc, so it must build this standalone copy. Keep the upstream requirement for
+  # every other OS and skip it on OHOS.
+  depends_on :macos unless OS.ohos? # argp is provided by glibc on Linux
 
   def install
     system "meson", "setup", "build", *std_meson_args
@@ -32,7 +36,12 @@ class ArgpStandalone < Formula
         return argp_parse(0, argc, argv, 0, 0, 0);
       }
     C
-    system ENV.cc, "test.c", "-L#{lib}", "-largp", "-lintl", "-o", "test"
+    if OS.ohos?
+      # OHOS's libc does not provide the gettext symbols argp references, so link libintl.
+      system ENV.cc, "test.c", "-L#{lib}", "-largp", "-lintl", "-o", "test"
+    else
+      system ENV.cc, "test.c", "-L#{lib}", "-largp", "-o", "test"
+    end
     system "./test"
   end
 end
