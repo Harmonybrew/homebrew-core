@@ -7,16 +7,20 @@ class BackplaneCli < Formula
   head "https://github.com/openshift/backplane-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c114cb5857be885a8477507c6bae9c8000667f1e618a961e669435d717d39807"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4fea54ef008e167a06566157e57509f0fc78258813b6cbffb69a18724e15e1cd"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/openshift/backplane-cli/pkg/info.Version=#{version}
-    ]
+    ldflags = %W[-X github.com/openshift/backplane-cli/pkg/info.Version=#{version}]
     system "go", "build", *std_go_args(ldflags:, output: bin/"ocm-backplane"), "./cmd/ocm-backplane"
     generate_completions_from_executable(bin/"ocm-backplane", shell_parameter_format: :cobra)
   end
