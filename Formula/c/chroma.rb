@@ -7,14 +7,21 @@ class Chroma < Formula
   head "https://github.com/alecthomas/chroma.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "10ecdf9a4d2d29f71896491f2b03037e7b377058e3ba5d867a1f7fe3d23200ca"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba29547dfa0e50f5acbd7692036d037bfb0e9ddee1749132a672ed2f8996b5b4"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download", "-C", "cmd/chroma"
+  end
+
   def install
     cd "cmd/chroma" do
-      system "go", "build", *std_go_args(ldflags: "-s -w")
+      system "go", "build", *std_go_args
     end
   end
 
