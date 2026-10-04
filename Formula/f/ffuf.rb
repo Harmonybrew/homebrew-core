@@ -8,13 +8,21 @@ class Ffuf < Formula
   head "https://github.com/ffuf/ffuf.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3094e4bfae29a91588a31154cb1eda81fd82469b20e22be97f89ef9d8443ab3f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3bd7dae84979e4ca0c208fc4645b5a9c84ba50e04d4d2945ac96aeea256d9e10"
   end
 
   depends_on "go" => :build
 
+  # `test do` block issues HTTP requests against example.org
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
@@ -26,7 +34,7 @@ class Ffuf < Formula
       ape
     EOS
 
-    output = shell_output("#{bin}/ffuf -u https://example.org/FUZZ -w words.txt 2>&1")
+    output = shell_output("#{bin}/ffuf -noninteractive -u https://example.org/FUZZ -w words.txt 2>&1")
     assert_match %r{:: Progress: \[5/5\].*Errors: 0 ::$}, output
   end
 end
