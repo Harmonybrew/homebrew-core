@@ -12,13 +12,22 @@ class CloudfoundryCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9198a499d8625f89e9de8da5073e90b4596174018be4892045adfae0aac4d72a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0cafbb1193dc5a0a5f770e66141b6a7b06528ae0914ebdc72b56523eac89878d"
   end
 
+  # TODO: unpin go@1.26 when go 1.27 is supported
+  # ref: https://github.com/cloudfoundry/cli/issues/3851
   # `SermoDigital/jose` registers `crypto.Hash(0)`, which Go 1.27 `RegisterHash` panics on
   depends_on "go@1.26" => :build
 
   conflicts_with "cf", because: "both install `cf` binaries"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[
