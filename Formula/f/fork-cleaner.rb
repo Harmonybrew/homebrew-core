@@ -10,10 +10,13 @@ class ForkCleaner < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "62841349f5b2312f8ce8c41ca2d554302b632c7a7ecc4019801430e73034199a"
   end
 
+  deprecate! date: "2026-07-16", because: :repo_archived
+  disable! date: "2027-01-16", because: :repo_archived
+
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}"), "./cmd/fork-cleaner"
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/fork-cleaner"
   end
 
   test do
