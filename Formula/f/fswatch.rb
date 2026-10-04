@@ -1,6 +1,6 @@
 class Fswatch < Formula
   desc "Monitor a directory for changes and run a shell command"
-  homepage "https://github.com/emcrisostomo/fswatch"
+  homepage "https://emcrisostomo.github.io/fswatch/"
   url "https://github.com/emcrisostomo/fswatch/releases/download/1.22.0/fswatch-1.22.0.tar.gz"
   sha256 "fa6e2becba0a629964b466b39c5997e72d8a6da40d82b88190aae7359065c758"
   license all_of: ["GPL-3.0-or-later", "Apache-2.0"]
@@ -11,7 +11,8 @@ class Fswatch < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "44da5254bcb722ac5d2500ea318994ccde35cde033a17f4cb7d9ed0aebc6f61f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd82a7679e6f4b62eb234e0e0be147fb2602d650419aae9ac88317bbb26e454c"
   end
 
   def install
