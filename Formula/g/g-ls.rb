@@ -7,13 +7,20 @@ class GLs < Formula
   head "https://github.com/Equationzhao/g.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e6d1b1428cc66d5301b4351a87bf23c1a01faa5ef6b64b1bb8363504d6f059c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "92937ed9dd3bedd29f97c991d1d2e06b46f187d2d303ad2ea7e25fff8bf5ee44"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(output: bin/"g", ldflags: "-s -w")
+    system "go", "build", *std_go_args(output: bin/"g")
 
     bash_completion.install "completions/bash/g-completion.bash" => "g"
     fish_completion.install "completions/fish/g.fish"
