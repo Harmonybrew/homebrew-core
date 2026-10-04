@@ -12,24 +12,29 @@ class Freexl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e10b041fd58605560b368d264d28e4f8585ccc84d772bb42dd16fd599a73010a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7765839e9500bd235f02085700243a86410c1fffd4885372c07e1f0d5a6ce147"
   end
 
-  depends_on "doxygen" => :build
+  # Upstream dropped the doxygen-built HTML docs ("freexl: remove HTML docs").
+  # Keep them on OHOS so the dependency set and build output there stay unchanged.
+  depends_on "doxygen" => :build if OS.ohos?
   depends_on "minizip"
 
   uses_from_macos "expat"
 
   def install
-    args = []
+    args = ["--disable-silent-rules"]
     # Help old config scripts identify arm64 linux
-    args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+    args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm64?
 
-    system "./configure", "--disable-silent-rules", *args, *std_configure_args
+    system "./configure", *args, *std_configure_args
     system "make", "install"
 
-    system "doxygen"
-    doc.install "html"
+    if OS.ohos?
+      system "doxygen"
+      doc.install "html"
+    end
   end
 
   test do
