@@ -12,9 +12,14 @@ class Hcloud < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/hetznercloud/cli/internal/version.version=v#{version}
       -X github.com/hetznercloud/cli/internal/version.versionPrerelease=
     ]
