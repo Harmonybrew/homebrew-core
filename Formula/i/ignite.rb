@@ -15,14 +15,13 @@ class Ignite < Formula
   depends_on "node"
 
   def install
-    system "go", "build", "-mod=readonly", *std_go_args(ldflags: "-s -w", output: bin/"ignite"), "./ignite/cmd/ignite"
+    system "go", "build", "-mod=readonly", *std_go_args, "./ignite/cmd/ignite"
   end
 
   test do
     ENV["DO_NOT_TRACK"] = "1"
     system bin/"ignite", "s", "chain", "mars", "--no-module", "--skip-proto"
     sleep 5
-    sleep 10 if OS.mac? && Hardware::CPU.intel?
     assert_path_exists testpath/"mars/go.mod"
   end
 end
