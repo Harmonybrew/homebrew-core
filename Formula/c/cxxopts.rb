@@ -7,10 +7,13 @@ class Cxxopts < Formula
   head "https://github.com/jarro2783/cxxopts.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b9512af141e0ea3b45adcf1b5e9f663f6745a94ec42c6f6516d3b4ce7726427"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1fbffd989409578465c8b1fffd9d678f356c6d3512faa85118ea6638b7411219"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     # set `CXXOPTS_CMAKE_DIR` and `CMAKE_INSTALL_LIBDIR_ARCHIND` to create an `:all` bottle.
