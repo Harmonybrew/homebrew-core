@@ -7,10 +7,17 @@ class Godap < Formula
   head "https://github.com/Macmod/godap.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e3dc4375e33c4e245fb6fea6df7ec1cd511a50212e2335896b1e4d84dc0ddb70"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5af15da2ba87fa69050d1ad015317a002d683c761a54b55885a926fc501cc33"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}")
