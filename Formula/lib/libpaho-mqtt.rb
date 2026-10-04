@@ -6,14 +6,21 @@ class LibpahoMqtt < Formula
   license "EPL-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "02a37ed20b1e87514d7b9e056c201c6ff3fca7c368191cc815471feab3c780ba"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ab9ade17819929d6356c10825db87a42343d257ca6da0536d9bd50840e3fbd5"
   end
 
   depends_on "cmake" => :build
   depends_on "openssl@3"
 
-  patch do
-    file "Patches/libpaho-mqtt/heap_pthread.patch"
+  deny_network_access!
+
+  if OS.ohos?
+    # glibc pulls in pthread.h transitively, but musl/OHOS does not, so Heap.h
+    # must include it explicitly for the heap tracker's pthread usage.
+    patch do
+      file "Patches/libpaho-mqtt/heap_pthread.patch"
+    end
   end
 
   def install
