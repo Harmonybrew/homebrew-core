@@ -7,7 +7,8 @@ class ContainerStructureTest < Formula
   head "https://github.com/GoogleContainerTools/container-structure-test.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0acc38acc3c93c8c0c23f7f2559486d5fe25745d10aa05e8e3d9c3902c3fe7aa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "912ff248fdf51e88b76268896e7628520aebb98e46fde088fe760bbb1b929db2"
   end
 
   depends_on "go" => :build
