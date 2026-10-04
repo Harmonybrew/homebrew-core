@@ -7,7 +7,8 @@ class Benchi < Formula
   head "https://github.com/ConduitIO/benchi.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b82adc4d879020d927474250fe0d6e96c3fb819bb915b300d466c19dd3fc546"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "23be1b8ba2aa6280ca08e438ca280a9f632d60647987042c164cdc49b4bac382"
   end
 
   depends_on "go" => :build
