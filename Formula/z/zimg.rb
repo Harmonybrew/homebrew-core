@@ -8,7 +8,8 @@ class Zimg < Formula
   head "https://github.com/sekrit-twc/zimg.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e49dbde5bf0fda437028ec8b767ef7addec24cfbc98c2f300dc86cf6e57442f3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "af63e9fbdf3e4dfc64cc2b8366b647428e25a2a121e55f5f70caabfb30dc5c8f"
   end
 
   depends_on "autoconf" => :build
