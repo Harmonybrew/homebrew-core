@@ -12,6 +12,10 @@ class Chainsaw < Formula
 
   depends_on "rust" => :build
 
+  # Upstream pulls the macOS-provided LLVM for libclang. Our OHOS build has never
+  # needed it, so keep it off the OHOS dependency set.
+  uses_from_macos "llvm" => :build unless OS.ohos? # for libclang
+
   def install
     system "cargo", "install", *std_cargo_args
   end
