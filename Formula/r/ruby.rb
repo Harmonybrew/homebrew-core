@@ -34,9 +34,14 @@ class Ruby < Formula
 
   head do
     url "https://github.com/ruby/ruby.git", branch: "master"
+
+    # OHOS builds declare autoconf unconditionally below.
+    depends_on "autoconf" => :build unless OS.ohos?
   end
 
-  depends_on "autoconf" => :build
+  # OHOS: the tap patch below rewrites configure.ac, so stable builds must
+  # regenerate configure and therefore need autoconf as well.
+  depends_on "autoconf" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "libyaml"
@@ -49,12 +54,18 @@ class Ruby < Formula
     depends_on "zlib-ng-compat"
   end
 
-  patch do
-    file "Patches/ruby/0001-add-target-os.patch"
+  # OHOS: teach configure to recognise the OpenHarmony target OS.
+  if OS.ohos?
+    patch do
+      file "Patches/ruby/0001-add-target-os.patch"
+    end
   end
 
   # TODO: remove when enabling default_user_install
   link_overwrite "bin/bundle", "bin/bundler"
+
+  # Test installs gems from rubygems.org
+  allow_network_access! :test
 
   def determine_api_version
     Utils.safe_popen_read(bin/"ruby", "-e", "print Gem.ruby_api_version")
@@ -105,7 +116,7 @@ class Ruby < Formula
     # causes the GC to misinterpret non-pointer data as valid pointers, leading
     # to a segmentation fault. Using the main thread stack (typically 8MB)
     # avoids this alignment issue entirely.
-    args << "ac_cv_func_sigaltstack=no"
+    args << "ac_cv_func_sigaltstack=no" if OS.ohos?
 
     # Avoid stdckdint.h on macOS 15 as it's not available in Xcode 16.0-16.2,
     # and if the build system picks it up it'll use it for runtime builds too.
@@ -127,7 +138,7 @@ class Ruby < Formula
     system "./autogen.sh" if build.head?
     # Regenerate configure: the OHOS patches modify configure.ac and the
     # shipped configure is generated from it.
-    system "autoconf"
+    system "autoconf" if OS.ohos?
     system "./configure", *args
     system "make"
     system "make", "install"
@@ -136,11 +147,13 @@ class Ruby < Formula
     elisp.install Dir["misc/*.el"].reject { |f| f == "misc/ruby-mode.el" }
 
     if build.stable? # Use bundled RubyGems for --HEAD (will be newer)
-      # OHOS-only workaround: enc/ext .so RUNPATHs embed the build dir, and
-      # OHOS's linker loads that libruby copy ("linked to incompatible"),
-      # leaving ruby with no encodings. Remove once ruby stops embedding
-      # the build dir in those RUNPATHs.
-      rm Dir[buildpath/"libruby.so*"]
+      if OS.ohos?
+        # OHOS-only workaround: enc/ext .so RUNPATHs embed the build dir, and
+        # OHOS's linker loads that libruby copy ("linked to incompatible"),
+        # leaving ruby with no encodings. Remove once ruby stops embedding
+        # the build dir in those RUNPATHs.
+        rm Dir[buildpath/"libruby.so*"]
+      end
 
       # This is easier than trying to keep both current & versioned Ruby
       # formulae repeatedly updated with Rubygem patches.
