@@ -6,7 +6,8 @@ class Epubcheck < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2abf0f17970b7a17f67404d3b88e6d5d8861435439981cdc8da165535206121"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1187af8cc99ccb73d6e8a78a36880d45e3f41a4d5bbb7aa85ad7ba81dabd51bd"
   end
 
   depends_on "openjdk"
