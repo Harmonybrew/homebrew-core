@@ -1,6 +1,6 @@
 class AstGrep < Formula
   desc "Code searching, linting, rewriting"
-  homepage "https://github.com/ast-grep/ast-grep"
+  homepage "https://ast-grep.github.io/"
   url "https://github.com/ast-grep/ast-grep/archive/refs/tags/0.45.3.tar.gz"
   sha256 "0ad252ce2535493e105bd4b2dd6db2829439732d15599825aecb0b02fc9e606f"
   license "MIT"
@@ -8,10 +8,17 @@ class AstGrep < Formula
   head "https://github.com/ast-grep/ast-grep.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "45ddbdf29ad988005742e786eb25a8e928ae0c138f04bdce6b67c3a3dfedf826"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "053dbd956b6228a00d36a6f5ad0c42a891cf6a33687a6a1dd99e447ff52036ce"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/cli")
