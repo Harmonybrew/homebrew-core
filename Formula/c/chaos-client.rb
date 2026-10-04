@@ -7,7 +7,8 @@ class ChaosClient < Formula
   head "https://github.com/projectdiscovery/chaos-client.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "267ee2bd0b6b718054bdea1410c0155ea439589fffcf2b10354e13174c56c028"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "468b2f5c89eb5fe99a8d6a8f49a3828a173697f67c478e501722b3437dfcd185"
   end
 
   depends_on "go" => :build
