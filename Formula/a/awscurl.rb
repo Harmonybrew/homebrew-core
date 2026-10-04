@@ -10,7 +10,8 @@ class Awscurl < Formula
   head "https://github.com/okigan/awscurl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b9e1add9fcbdfd8c7a195f578dcdf46ee380540528d2f7c590b955f27d55a2b5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fdfdfdf8b1efd26c758476852eaa9c9b3bf6ec90559d31f65b4568b33647a393"
   end
 
   depends_on "cmake" => :build # for `awscrt`
