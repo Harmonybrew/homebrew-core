@@ -5,7 +5,7 @@ class AwsCIo < Formula
   sha256 "5fecb19c2c0a165687cdd94723943a02ab23a0270deade5661fd935a3cd55e78"
   license "Apache-2.0"
   revision 1
-  compatibility_version 1
+  compatibility_version 2
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "2d7b704e03ce1cc213e0a730d912033e47e3fa652a7042efccfd94be9da56ba3"
@@ -14,10 +14,12 @@ class AwsCIo < Formula
   depends_on "cmake" => :build
   depends_on "aws-c-cal"
   depends_on "aws-c-common"
+  # openssl@3 is already pulled in transitively on OHOS (via s2n/aws-c-cal); guard the
+  # new upstream dep so the OHOS dependency set stays exactly as before.
+  depends_on "openssl@3" unless OS.ohos?
+  depends_on "s2n"
 
-  on_linux do
-    depends_on "s2n"
-  end
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args
@@ -50,7 +52,7 @@ class AwsCIo < Formula
       }
     C
     system ENV.cc, "test.c", "-o", "test", "-L#{lib}", "-laws-c-io",
-                   "-L#{Formula["aws-c-common"].opt_lib}", "-laws-c-common"
+                   "-L#{formula_opt_lib("aws-c-common")}", "-laws-c-common"
     system "./test"
   end
 end
