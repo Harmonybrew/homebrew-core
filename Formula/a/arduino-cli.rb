@@ -17,9 +17,14 @@ class ArduinoCli < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/arduino/arduino-cli/internal/version.versionString=#{version}
       -X github.com/arduino/arduino-cli/internal/version.commit=#{tap.user}
       -X github.com/arduino/arduino-cli/internal/version.date=#{time.iso8601}
