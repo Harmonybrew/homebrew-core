@@ -7,10 +7,17 @@ class Colfer < Formula
   head "https://github.com/pascaldekloe/colfer.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ccd8f5620369e1f69f40b829bb0c39b29a9a34cf949b6d1fbfad8f52f8cba8a1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "335adddb123f032030465206d52357893dac4a4352d0693fc9c4404fcb40c252"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(output: bin/"colf"), "./cmd/colf"
