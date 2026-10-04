@@ -1,6 +1,6 @@
 class Hebcal < Formula
   desc "Perpetual Jewish calendar for the command-line"
-  homepage "https://github.com/hebcal/hebcal"
+  homepage "https://hebcal.github.io/"
   url "https://github.com/hebcal/hebcal/archive/refs/tags/v5.16.0.tar.gz"
   sha256 "8d3ebabca1f622c236943f9b442014a81148ecb3ddd701ef70db15b5c6db4e26"
   license "GPL-2.0-or-later"
@@ -12,10 +12,12 @@ class Hebcal < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   def install
     # populate DEFAULT_CITY variable
     system "make", "dcity.go", "man"
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
     man1.install "hebcal.1"
   end
 
