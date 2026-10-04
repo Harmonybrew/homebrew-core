@@ -17,7 +17,11 @@ class DockerCredentialHelperEcr < Formula
 
   depends_on "go" => :build
 
-  conflicts_with cask: "docker-desktop"
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download", "-C", "ecr-login"
+  end
 
   def install
     (buildpath/"GITCOMMIT_SHA").write tap.user
