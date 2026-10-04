@@ -6,25 +6,30 @@ class Rmux < Formula
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d367c103bdcca82524c7043266a9dfe031e41c5e930bc0756463a716b272fb5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "864a72c722fa9072f6325669c538494fee0de2fd691484605afd454db9b1c3cc"
   end
 
   depends_on "rust" => :build
 
   def install
-    # Fetch all dependencies first so rmux-client sources exist in the cache
-    rm_r(Dir.glob("#{HOMEBREW_CACHE}/cargo_cache/registry/src/**/rmux-client-0.10.0"))
-    system "cargo", "fetch"
+    # OHOS: fetch dependencies first, then patch the cached rmux-client crate
+    # before building. std::os::unix::thread::JoinHandleExt::as_pthread_t()
+    # returns u64 on OHOS while libc::pthread_t is *mut c_void, so pthread_kill()
+    # gets the wrong argument type.
+    if OS.ohos?
+      # Fetch all dependencies first so rmux-client sources exist in the cache
+      rm_r(Dir.glob("#{HOMEBREW_CACHE}/cargo_cache/registry/src/**/rmux-client-0.10.0"))
+      system "cargo", "fetch"
 
-    # Patch rmux-client: std::os::unix::thread::JoinHandleExt::as_pthread_t() returns
-    # u64 on OHOS while libc::pthread_t is *mut c_void, so pthread_kill() gets the
-    # wrong argument type. Cast explicitly.
-    termination = Pathname.glob(
-      "#{HOMEBREW_CACHE}/cargo_cache/registry/src/**/rmux-client-0.10.0/src/attach/termination.rs",
-    ).first
-    inreplace termination,
-      "libc::pthread_kill(thread.as_pthread_t(), signal)",
-      "libc::pthread_kill(thread.as_pthread_t() as libc::pthread_t, signal)"
+      # Patch rmux-client: cast as_pthread_t() explicitly to libc::pthread_t.
+      termination = Pathname.glob(
+        "#{HOMEBREW_CACHE}/cargo_cache/registry/src/**/rmux-client-0.10.0/src/attach/termination.rs",
+      ).first
+      inreplace termination,
+        "libc::pthread_kill(thread.as_pthread_t(), signal)",
+        "libc::pthread_kill(thread.as_pthread_t() as libc::pthread_t, signal)"
+    end
 
     system "cargo", "install", *std_cargo_args
     man1.install "docs/man/rmux.1"
