@@ -12,7 +12,8 @@ class Ahcpd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4f7aaa324528bc0bf8eb21f4868789dee75ebf74ec8ab6cfcba6edc2eeee064"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4c9fedd071303403b708703b34d3641b71a85b8f86d539497fac2f9ab184b0d"
   end
 
   # Upstream now installs the man page with `share.install prefix/"man"` and no
