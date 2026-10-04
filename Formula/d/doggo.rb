@@ -7,13 +7,21 @@ class Doggo < Formula
   head "https://github.com/mr-karan/doggo.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c8da871cce3ec18020ac38e56f4b72c21d5f5a2912c8e2a4bc0c5fe6110e432"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "75a1fcacd59011eb67783a37d58e8e6744b2db0a8137ab754909ee76fb4ca205"
   end
 
   depends_on "go" => :build
 
+  # `test do` block performs DNS lookups
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.buildVersion=#{version} -X main.buildDate=#{time.iso8601}"
+    ldflags = "-X main.buildVersion=#{version} -X main.buildDate=#{time.iso8601}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/doggo"
 
     generate_completions_from_executable(bin/"doggo", "completions")
