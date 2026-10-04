@@ -1,16 +1,21 @@
 class Asyncapi < Formula
   desc "All in one CLI for all AsyncAPI tools"
-  homepage "https://github.com/asyncapi/cli"
+  homepage "https://www.asyncapi.com/tools/cli"
   url "https://registry.npmjs.org/@asyncapi/cli/-/cli-6.2.0.tgz"
   sha256 "6597de4e7f47006696fa158685a7c2c0d73422e59d267db024fdacad8771b316"
   license "Apache-2.0"
   version_scheme 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f13486340875c6da9773ac1389e147f5da8784011fb6d00a9bf31bcffe379bd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "11a2d332f3cd68cc797fae868cec81d667e39c8bc458956956ce7a65d925926d"
   end
 
   depends_on "node"
+
+  on_macos do
+    depends_on "macos-term-size"
+  end
 
   def install
     # Set the log directory to var/log/asyncapi
@@ -28,6 +33,21 @@ class Asyncapi < Formula
     arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch.to_s
     node_modules.glob("{bare-fs,bare-os,bare-path,bare-url}/prebuilds/*")
                 .each { |dir| rm_r(dir) if dir.basename.to_s != "#{os}-#{arch}" }
+
+    # Upstream removes the vendored pre-built `term-size` binaries and, on macOS,
+    # replaces them with a copy built by the `macos-term-size` formula. Keep the
+    # vendored binaries on OHOS so its build (and existing bottle) is unchanged.
+    unless OS.ohos?
+      term_size_vendor_dir = node_modules/"term-size/vendor"
+      rm_r(term_size_vendor_dir) # remove pre-built binaries
+
+      if OS.mac?
+        macos_dir = term_size_vendor_dir/"macos"
+        macos_dir.mkpath
+        # Replace the vendored pre-built term-size with one we build ourselves
+        ln_sf (formula_opt_bin("macos-term-size")/"term-size").relative_path_from(macos_dir), macos_dir
+      end
+    end
 
     (var/"log/asyncapi").mkpath
   end
