@@ -34,12 +34,12 @@ class Gdcm < Formula
     depends_on "zlib-ng-compat"
   end
 
-  patch do
-    file "Patches/gdcm/0001-python3-swig-typemaps.patch"
-  end
-
-  def python3
-    which("python3.14")
+  if OS.ohos?
+    # Harmonybrew's SWIG (4.5.0+) removed the Python 2 compatibility macros
+    # GDCM's typemaps still use, so apply the tap-local Python 3 port.
+    patch do
+      file "Patches/gdcm/0001-python3-swig-typemaps.patch"
+    end
   end
 
   def install
