@@ -7,7 +7,8 @@ class GsettingsDesktopSchemas < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f2adfee4c5d022657e5b648c999b192d17d587dc502b05e6af304a759dd534cb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e63bb8efdb6941d6eea455920e05f4e31f4611a1221f5f021176d498c08a9ec"
   end
 
   depends_on "gettext" => :build
