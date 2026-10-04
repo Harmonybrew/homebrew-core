@@ -9,7 +9,8 @@ class GitWhenMerged < Formula
   head "https://github.com/mhagger/git-when-merged.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d7fb0d1e51b18c5759912b932b72f6d2b584599021a02f10ca8023a263a2c696"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0741173956d1a40f714dfb7ee6c1a3d9c087db449301d6ee08812f8159c203c8"
   end
 
   uses_from_macos "python"
