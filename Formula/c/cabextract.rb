@@ -14,6 +14,8 @@ class Cabextract < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "eca00cba3e34c64b99c48a8653c8313186139873748c784c2bc8b5dc760d4248"
   end
 
+  deny_network_access!
+
   def install
     system "./configure", "--disable-dependency-tracking",
                           "--disable-silent-rules",
