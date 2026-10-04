@@ -12,7 +12,8 @@ class Freexl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e10b041fd58605560b368d264d28e4f8585ccc84d772bb42dd16fd599a73010a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7765839e9500bd235f02085700243a86410c1fffd4885372c07e1f0d5a6ce147"
   end
 
   # Upstream dropped the doxygen-built HTML docs ("freexl: remove HTML docs").
