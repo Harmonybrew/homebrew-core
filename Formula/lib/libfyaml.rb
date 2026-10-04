@@ -16,7 +16,11 @@ class Libfyaml < Formula
   patch do
     url "https://github.com/pantoniou/libfyaml/commit/45faa819b6c3eb54b2d63b46d4c7690fa1e8e8ff.patch?full_index=1"
     sha256 "22fbbb360b96cf879397f1ab3dadf8876277f8d77708b6252c0908d37e09a4f9"
+    type :backport
+    resolves "https://github.com/pantoniou/libfyaml/pull/267"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", *std_configure_args, "--disable-silent-rules"
