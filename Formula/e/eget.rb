@@ -7,7 +7,8 @@ class Eget < Formula
   head "https://github.com/zyedidia/eget.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "374506b7a14c6fd92d000aaeb4b6ee97850b9d36684987878bd2d43aad31fc90"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5aa2afb0442300084d63a755b74b7d536f72c542e7572d8363d0cf329df7d0de"
   end
 
   depends_on "go" => :build
