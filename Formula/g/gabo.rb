@@ -1,6 +1,6 @@
 class Gabo < Formula
   desc "Generates GitHub Actions boilerplate"
-  homepage "https://github.com/ashishb/gabo"
+  homepage "https://ashishb.net/tech/common-pitfalls-of-github-actions/"
   url "https://github.com/ashishb/gabo/archive/refs/tags/v1.22.0.tar.gz"
   sha256 "d0e3b4bc4011aa8cb4b3371bbb6b887ca652edbbfc04ed7f4837809c3339e652"
   license "Apache-2.0"
@@ -12,9 +12,15 @@ class Gabo < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download", "-C", "src/gabo"
+  end
+
   def install
     cd "src/gabo" do
-      system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/gabo"
+      system "go", "build", *std_go_args, "./cmd/gabo"
     end
   end
 
