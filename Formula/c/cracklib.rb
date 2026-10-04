@@ -11,7 +11,8 @@ class Cracklib < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "117e1f446bb8f82132111bfb07e6128e487de22546c180e2c9847ea5fb92c22b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "921f027539c18da34ddc566cfb8bf7e076ff3b14d2dfa1ce73a8444cf0cace4a"
   end
 
   head do
@@ -53,10 +54,10 @@ class Cracklib < Formula
     share.install resource("cracklib-words")
   end
 
-  def post_install
-    (var/"cracklib").mkpath
-    cp share/"cracklib-words-#{resource("cracklib-words").version}", var/"cracklib/cracklib-words"
-    system "#{bin}/cracklib-packer < #{var}/cracklib/cracklib-words"
+  post_install_steps do
+    mkdir_p "cracklib", base: :var
+    copy "cracklib-words-*", "cracklib/cracklib-words", source_base: :share, target_base: :var, source_glob: true
+    run "cracklib-packer", base: :bin, stdin_path: "{{var}}/cracklib/cracklib-words"
   end
 
   test do
