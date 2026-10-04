@@ -6,7 +6,7 @@ class Nginx < Formula
   url "https://nginx.org/download/nginx-1.31.6.tar.gz"
   sha256 "974ed5298a5e398e008704ed5db284e655fc270c596493dbccada452448fc9f1"
   license "BSD-2-Clause"
-  compatibility_version 6
+  compatibility_version 11
   head "https://github.com/nginx/nginx.git", branch: "master"
 
   livecheck do
@@ -15,7 +15,8 @@ class Nginx < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a033c5dd0155404db549bdcd2b83d4b807f040bb30b43a97cb2e143a266d9aa6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6b02737abf02a0c53d1fbe5ca285834e96549616e6ec39a230020480d1069c7"
   end
 
   depends_on "openssl@3"
@@ -28,9 +29,19 @@ class Nginx < Formula
     depends_on "zlib-ng-compat"
   end
 
-  patch do
-    file "Patches/nginx/0001-support-ohos.patch"
+  if OS.ohos?
+    # OHOS sandbox has a dynamic runtime UID (>= 20000000) and rejects
+    # FIOASYNC/F_SETOWN, so nginx must skip its usual root/privilege-drop path.
+    patch do
+      file "Patches/nginx/0001-support-ohos.patch"
+    end
   end
+
+  # Allow broken symlink to be created by post install
+  skip_clean "html"
+
+  # Test starts a local nginx server
+  allow_network_access! :test
 
   def install
     # keep clean copy of source for compiling dynamic modules e.g. passenger
@@ -43,11 +54,8 @@ class Nginx < Formula
       s.gsub! "    #}\n\n}", "    #}\n    include servers/*;\n}"
     end
 
-    openssl = Formula["openssl@3"]
-    pcre = Formula["pcre2"]
-
-    cc_opt = "-I#{pcre.opt_include} -I#{openssl.opt_include}"
-    ld_opt = "-L#{pcre.opt_lib} -L#{openssl.opt_lib}"
+    cc_opt = "-I#{formula_opt_include("pcre2")} -I#{formula_opt_include("openssl@3")}"
+    ld_opt = "-L#{formula_opt_lib("pcre2")} -L#{formula_opt_lib("openssl@3")}"
 
     args = %W[
       --prefix=#{prefix}
@@ -108,33 +116,21 @@ class Nginx < Formula
     else
       man8.install "man/nginx.8"
     end
-  end
 
-  def post_install
-    (etc/"nginx/servers").mkpath
+    touch (etc/"nginx/servers").mkpath/".keepme"
     (var/"run/nginx").mkpath
 
     # nginx's docroot is #{prefix}/html, this isn't useful, so we symlink it
     # to #{HOMEBREW_PREFIX}/var/www. The reason we symlink instead of patching
     # is so the user can redirect it easily to something else if they choose.
-    html = prefix/"html"
-    dst = var/"www"
+    libexec.install prefix/"html"
+    prefix.install_symlink var/"www" => "html"
+  end
 
-    if dst.exist?
-      rm_r(html)
-      dst.mkpath
-    else
-      dst.dirname.mkpath
-      html.rename(dst)
+  post_install_steps do
+    unless_path_exists "{{var}}/www" do
+      move "{{libexec}}/html", "{{var}}/www"
     end
-
-    prefix.install_symlink dst => "html"
-
-    # for most of this formula's life the binary has been placed in sbin
-    # and Homebrew used to suggest the user copy the plist for nginx to their
-    # ~/Library/LaunchAgents directory. So we need to have a symlink there
-    # for such cases
-    sbin.install_symlink bin/"nginx" if rack.subdirs.any? { |d| d.join("sbin").directory? }
   end
 
   def caveats
