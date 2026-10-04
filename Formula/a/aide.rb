@@ -6,7 +6,8 @@ class Aide < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "03a4d2026c86fc07d8b9bcfde4e31ff6bcd6609684398971c13215fce39f7dce"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb6468e158690ee00b5bd8d39a85d0d68dc4cc3946db6752be9f078ad531ef0d"
   end
 
   head do
