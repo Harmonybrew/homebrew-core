@@ -7,7 +7,8 @@ class DockerDebug < Formula
   head "https://github.com/zeromake/docker-debug.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c972c25b14e9d8553a8ad0afd22478ca0600e6e6c2727b1f351c70f871f48cf8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "90ecbbab66eba087713a257620cc9646e83a876985adb6dc5a7694b36f42823b"
   end
 
   depends_on "go" => :build
@@ -15,7 +16,6 @@ class DockerDebug < Formula
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"
     ldflags = %W[
-      -s -w
       -X github.com/zeromake/docker-debug/version.Version=#{version}
       -X github.com/zeromake/docker-debug/version.GitCommit=#{tap.user}
       -X github.com/zeromake/docker-debug/version.BuildTime=#{time.iso8601}
