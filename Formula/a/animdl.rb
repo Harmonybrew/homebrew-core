@@ -11,7 +11,8 @@ class Animdl < Formula
   head "https://github.com/justfoolingaround/animdl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3acbe97732452f98f2fb1601138f08601fbc0031d58eb8b3f01e8a1dce721b17"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f256ab0f21a7d70f52cd91c57345fc6bba4f7daf2c04737fce01b14076ccc32d"
   end
 
   deprecate! date: "2026-04-27", because: :unmaintained
