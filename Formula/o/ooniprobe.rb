@@ -12,7 +12,8 @@ class Ooniprobe < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d374d0dcf5876266330de0b976f67f771d34bc62ee0c52532b12bc3427798cf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e9a1f8ec4f45bd77aedf2ce378bcdc2cbb562dfeb8529b777cdecaa5eebd79e"
   end
 
   depends_on "go" => :build
