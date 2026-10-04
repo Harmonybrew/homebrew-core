@@ -7,7 +7,8 @@ class Clhep < Formula
   head "https://gitlab.cern.ch/CLHEP/CLHEP.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "70c6df43830f261fc10d4d82a26e39250cc3fdb0e43a54cd13cc1ea34761869c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0685af6aa78403976b2e67a6791d40f5cb02f09a8ba21d87ac35533542648ca"
   end
 
   depends_on "cmake" => :build
