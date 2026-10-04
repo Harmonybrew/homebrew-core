@@ -13,7 +13,8 @@ class G2o < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c947c798d31eff8b1bb139d14ce91be5f8af95ed3e5605f9ddbacce080a2518"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6a7805aff6d90e684b967d2b0d72344ab082f6c23c072ca92cf8b8ce4484d1b"
   end
 
   depends_on "cmake" => :build
