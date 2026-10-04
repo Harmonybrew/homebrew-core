@@ -7,7 +7,8 @@ class Curlpp < Formula
   revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c008fe500aca96849b36625641532fc679a568a6299dcf9193f8aa62fdfbdebb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1827bc814160d439f580529edb23cd54e71eda8ed28c500d7c4f937d086b85a8"
   end
 
   depends_on "cmake" => :build
@@ -22,8 +23,9 @@ class Curlpp < Formula
     end
   end
 
+  allow_network_access! :test
+
   def install
-    ENV.cxx11
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
@@ -55,7 +57,7 @@ class Curlpp < Formula
         return 0;
       }
     CPP
-    system ENV.cxx, "-std=c++11", "test.cpp", "-o", "test", "-I#{include}",
+    system ENV.cxx, "-std=c++17", "test.cpp", "-o", "test", "-I#{include}",
                     "-L#{lib}", "-lcurlpp", "-lcurl"
     system "./test"
   end
