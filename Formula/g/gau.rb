@@ -7,13 +7,20 @@ class Gau < Formula
   head "https://github.com/lc/gau.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "32b537f5341c0f51c54f7b92e055106c8fc471892272d7a8d0032c26acf09e86"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "011b1551dd8d2751706616b886d4d9db0bda03babf792dd2b691d9cf258d5ad2"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/gau"
+    system "go", "build", *std_go_args, "./cmd/gau"
   end
 
   test do
