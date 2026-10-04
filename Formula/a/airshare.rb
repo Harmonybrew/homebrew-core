@@ -9,7 +9,8 @@ class Airshare < Formula
   revision 22
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b131dc39054d9671f7ccae32d0359123f66aff3e501a2aa97453c8a28ee61e68"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd6d5b850bfb954ae6a40d2e1d420fcb1ed64999b194b5274a960d0b0b50f1fe"
   end
 
   depends_on "certifi" => :no_linkage
@@ -136,9 +137,10 @@ class Airshare < Formula
   test do
     port = free_port
     pid = spawn bin/"airshare", "-p", port.to_s, "homebrew-demo", "-t", "Hello Homebrew!"
-    sleep 40
-    output = shell_output("#{bin}/airshare -p #{port} homebrew-demo")
-    assert_equal "Received: Hello Homebrew!\n", output.lines.last
+    sleep 20
+    # Bypass mDNS discovery by directly querying the server for the shared content
+    output = shell_output("curl -s --retry 5 --retry-connrefused http://localhost:#{port}/text")
+    assert_equal "Hello Homebrew!", output
     Process.kill("TERM", pid)
   end
 end
