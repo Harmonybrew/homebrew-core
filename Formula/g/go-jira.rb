@@ -12,7 +12,8 @@ class GoJira < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ecf6f5ee8fc3530ea766c83293d459fe09d12b764fd3a2aefb93193288c8c03c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca2ecb5d73cbebb810f942130566154ffabab2d265ec23161e7fa480bf2f3c99"
   end
 
   depends_on "go" => :build
