@@ -7,7 +7,8 @@ class Blahtexml < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aea19ae7851f34ed9ec3bdc20495de045d6a7b1be797c1f2faf2f4f847168e5d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b39fa42fc67b55ce2430f3d94c40f0ee38cd288386f3dd88515cf0a3989f0f4f"
   end
 
   depends_on "xerces-c"
