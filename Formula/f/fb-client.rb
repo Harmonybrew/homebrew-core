@@ -14,7 +14,8 @@ class FbClient < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c21dde35aac37407df8ef15116a60bc7accd460f44384d9bddf76f35506b311"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae57d1981e7ba881e34613b8f099944e1e7492c61e8f6bb4e1c34f99085474a5"
   end
 
   depends_on "curl"
