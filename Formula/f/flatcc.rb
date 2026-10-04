@@ -7,10 +7,13 @@ class Flatcc < Formula
   head "https://github.com/dvidelabs/flatcc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e3655779c2908384ea8f7ff728d3442a845b31f0d4e466d84cf557294771bbd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4564a5b8e04dac3db9011e26c8e25ac281797dc6ccaf4e2399830b32e8684da"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = %W[
