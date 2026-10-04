@@ -12,8 +12,14 @@ class Cli53 < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/cli53"
+    system "go", "build", *std_go_args, "./cmd/cli53"
   end
 
   test do
