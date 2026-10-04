@@ -11,7 +11,8 @@ class Fping < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "693c1aa6f0e2756dc13ac79add079a4b1801719d46ee41649d2bb14b2685512e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "001ed1aee79d66a2df77a4ef136a0f1c70f3f073c822784fbd3074ffcaedec67"
   end
 
   head do
@@ -20,6 +21,8 @@ class Fping < Formula
     depends_on "autoconf" => :build
     depends_on "automake" => :build
   end
+
+  allow_network_access! :test
 
   def install
     system "./autogen.sh" if build.head?
