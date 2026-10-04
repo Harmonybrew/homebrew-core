@@ -8,7 +8,8 @@ class GameMusicEmu < Formula
   head "https://github.com/libgme/game-music-emu.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bdfe2b9de20cdf2359c9e03a1bad7385723c886cb7e3b9081823acbc172cc2d9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "94b6bce70af0fd77e87e3b19a670b6a661c0e4ed4f7aeae9badfbeff9b395e9c"
   end
 
   depends_on "cmake" => :build
