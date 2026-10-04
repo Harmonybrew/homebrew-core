@@ -17,12 +17,17 @@ class Kubehound < Formula
 
   depends_on "go" => [:build, :test]
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    goos = Utils.safe_popen_read("#{Formula["go"].bin}/go", "env", "GOOS").chomp
-    goarch = Utils.safe_popen_read("#{Formula["go"].bin}/go", "env", "GOARCH").chomp
+    goos = Utils.safe_popen_read("#{formula_opt_bin("go")}/go", "env", "GOOS").chomp
+    goarch = Utils.safe_popen_read("#{formula_opt_bin("go")}/go", "env", "GOARCH").chomp
 
     ldflags = %W[
-      -s -w
       -X github.com/DataDog/KubeHound/pkg/config.BuildVersion=v#{version}
       -X github.com/DataDog/KubeHound/pkg/config.BuildBranch=main
       -X github.com/DataDog/KubeHound/pkg/config.BuildOs=#{goos}
