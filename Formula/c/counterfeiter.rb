@@ -12,17 +12,24 @@ class Counterfeiter < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "06aac671bc57f04eb7caec84e162cdefcb556ce8ca6c8be7c90d65436854daed"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "575bfde294d7b0600ed00c659acc61f6b0e88c9159e38a2b92f287bc62ab9f1d"
   end
 
   depends_on "go"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
-    ENV["GOROOT"] = Formula["go"].opt_libexec
+    ENV["GOROOT"] = formula_opt_libexec("go")
 
     output = shell_output("#{bin}/counterfeiter -p os 2>&1")
     assert_path_exists testpath/"osshim"
