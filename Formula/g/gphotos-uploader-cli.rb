@@ -6,7 +6,8 @@ class GphotosUploaderCli < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f1312d1e0f2b82bb538d6fce2eb2226b252f87fc7058c0e34d2bae3e7ff5233"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d99952fd591f9e338f80469598e467eadd75ac6b04cd802bf88b7790732f079"
   end
 
   depends_on "go" => :build
