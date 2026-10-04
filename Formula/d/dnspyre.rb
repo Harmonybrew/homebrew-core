@@ -7,7 +7,8 @@ class Dnspyre < Formula
   head "https://github.com/Tantalor93/dnspyre.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "017a6a37a344d0509ef1ee3794f05bded0ef1d531ee4a2d0dbacc6571a3372ee"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b232454b9bb5b47c1834297759875480897d58657c194ac014febaabdce2d5b9"
   end
 
   depends_on "go" => :build
