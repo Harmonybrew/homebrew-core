@@ -13,6 +13,12 @@ class ActionValidator < Formula
 
   depends_on "rust" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     ENV["GEN_DIR"] = buildpath
     system "cargo", "install", *std_cargo_args
