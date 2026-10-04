@@ -17,10 +17,13 @@ class Binwalk < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
+  # Upstream now backports binwalk's "switch to 7zip" change and therefore
+  # depends on `sevenzip` (for `7zz`). We do not carry that patch, so unpatched
+  # 3.1.0 still shells out to `7z` provided by p7zip.
   depends_on "p7zip"
-  depends_on "xz"
 
   uses_from_macos "bzip2"
+  uses_from_macos "xz"
 
   on_linux do
     depends_on "fontconfig"
@@ -29,6 +32,12 @@ class Binwalk < Formula
 
   pypi_packages exclude_packages: ["numpy", "pillow"],
                 extra_packages:   %w[capstone gnupg matplotlib pycryptodome]
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
