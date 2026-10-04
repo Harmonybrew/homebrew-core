@@ -18,7 +18,8 @@ class Buku < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e9f8dd821145625034dca5663144d2c17d2343bd40aaf9d4b3afaea2241c0ed9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d58b2ffbd436e480ed11e5d4c6eed7f31f963794d45294d72eba14c9d464320"
   end
 
   depends_on "certifi" => :no_linkage
