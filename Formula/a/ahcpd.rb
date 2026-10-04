@@ -2,6 +2,7 @@ class Ahcpd < Formula
   desc "Autoconfiguration protocol for IPv6 and IPv6/IPv4 networks"
   homepage "https://www.irif.fr/~jch/software/ahcp/"
   url "https://www.irif.fr/~jch/software/files/ahcpd-0.53.tar.gz"
+  mirror "https://deb.debian.org/debian/pool/main/a/ahcpd/ahcpd_0.53.orig.tar.gz"
   sha256 "a4622e817d2b2a9b878653f085585bd57f3838cc546cca6028d3b73ffcac0d52"
   license "MIT"
 
@@ -14,16 +15,28 @@ class Ahcpd < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "c4f7aaa324528bc0bf8eb21f4868789dee75ebf74ec8ab6cfcba6edc2eeee064"
   end
 
-  patch :DATA
+  # Upstream now installs the man page with `share.install prefix/"man"` and no
+  # longer carries this Makefile patch. Existing patches must not be removed, so
+  # keep the historical patch on OHOS, where it installs the man page directly
+  # under share/man.
+  if OS.ohos?
+    patch :DATA
+  end
+
+  allow_network_access! :test
 
   def install
-    if OS.mac?
-      # LDLIBS='' fixes: ld: library not found for -lrt
-      system "make", "LDLIBS=''"
-    else
+    if OS.ohos?
       system "make"
+      system "make", "install", "PREFIX=", "TARGET=#{prefix}"
+    else
+      args = ["PREFIX=", "TARGET=#{prefix}"]
+      # LDLIBS='' fixes: ld: library not found for -lrt
+      args << "LDLIBS=" if OS.mac?
+
+      system "make", "install", *args
+      share.install prefix/"man"
     end
-    system "make", "install", "PREFIX=", "TARGET=#{prefix}"
   end
 
   test do
