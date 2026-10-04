@@ -9,7 +9,8 @@ class Azqr < Formula
   head "https://github.com/Azure/azqr.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3dbb4e87d53e211127ab25e96ee62054924ca230adb3463f10a2c40d84453a86"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "65e1b78cb50d1feb4ed53ee53aca5b6a1ce540af60d6c995611a47fc85178ca1"
   end
 
   depends_on "go" => :build
