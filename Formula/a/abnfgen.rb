@@ -11,8 +11,11 @@ class Abnfgen < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b63b78daa675b2899dec26caef75825b6d1191341f0307bad842c8cddb63a71"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "444883bb5a95e2278ddd550e00ce99ba6a3107395f68361a539ceb8101d1fa41"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", *std_configure_args
