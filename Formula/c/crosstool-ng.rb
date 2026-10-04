@@ -13,7 +13,8 @@ class CrosstoolNg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f14c3b076ea7c5176954fedfd79d850a3a39af72ba5f13320fa59b2f873dd46c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb51c798237dd9b32610865bf95db8d532aecf51ada4cb79f33efa0b08113b76"
   end
 
   depends_on "help2man" => :build
