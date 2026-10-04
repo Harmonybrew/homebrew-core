@@ -6,7 +6,8 @@ class Fruit < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f0fbb9df6369b66a6c0c30fe0051a769c99cfac070cb34cc7b2c146acae4fd1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4135cd90241a247a3d4aa5c0b9f7400a547f72f538ff04e82775efccd4fc2b6"
   end
 
   depends_on "cmake" => :build
@@ -16,7 +17,10 @@ class Fruit < Formula
   patch do
     url "https://github.com/google/fruit/commit/b731fdb6426b07bd6674d2d9a057ad13c8e247e7.patch?full_index=1"
     sha256 "dacdf25c966dba2df55526c3c77a036ef48ac1f8fc7a53b17c0e87492963d0f7"
+    type :backport
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "_build", "-DFRUIT_USES_BOOST=False", *std_cmake_args
