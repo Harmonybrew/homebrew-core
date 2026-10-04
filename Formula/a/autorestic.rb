@@ -7,7 +7,8 @@ class Autorestic < Formula
   head "https://github.com/cupcakearmy/autorestic.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "72e29005cb52086fcb4f9c4f9e79677a5adc142dcae52f6a83c0efa69e9c3847"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "806d2860cdeec1be022a891840625e7a1a0aa87e4c569811b4dbab5054c9377c"
   end
 
   depends_on "go" => :build
