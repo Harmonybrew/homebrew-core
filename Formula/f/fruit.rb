@@ -6,7 +6,8 @@ class Fruit < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f0fbb9df6369b66a6c0c30fe0051a769c99cfac070cb34cc7b2c146acae4fd1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4135cd90241a247a3d4aa5c0b9f7400a547f72f538ff04e82775efccd4fc2b6"
   end
 
   depends_on "cmake" => :build
