@@ -7,7 +7,8 @@ class Akamai < Formula
   head "https://github.com/akamai/cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9ff1786cc3d6aa134eba1b54746fb85a80e3259c31a18dd0a727ef7c981e4e1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1074438b4a51ab5c34931a7693d270c21ffadd069e6846a92a0d6627e0625341"
   end
 
   depends_on "go" => [:build, :test]
