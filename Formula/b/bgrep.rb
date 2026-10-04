@@ -4,7 +4,7 @@ class Bgrep < Formula
   url "https://github.com/tmbinc/bgrep/archive/refs/tags/bgrep-0.3.tar.gz"
   sha256 "a54ad3101150d750c180718b487406bef630f062a5ef30fde59be10a7caaaf1e"
   license "BSD-2-Clause"
-  head "https://github.com/tmbinc/bgrep.git", branch: "master"
+  head "https://github.com/tmbinc/bgrep.git", branch: "main"
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "0f921bbcfcaaab18e9ed9252f175b0011efa44a576407f05143d32c64bcb9e8a"
