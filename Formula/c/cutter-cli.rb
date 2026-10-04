@@ -7,7 +7,8 @@ class CutterCli < Formula
   head "https://github.com/clear-code/cutter.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c522d6fa361bc4b3e5a74fe7f50becb532c149fbcf607071f6f6dc322097270b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "acf2c0cf65e15477e5633f5f70828ed07b0d851244e927b8484446aa9efc0d8c"
   end
 
   depends_on "autoconf" => :build
@@ -30,7 +31,7 @@ class CutterCli < Formula
   end
 
   def install
-    ENV.prepend_path "PERL5LIB", Formula["perl-xml-parser"].libexec/"lib/perl5" unless OS.mac?
+    ENV.prepend_path "PERL5LIB", formula_opt_libexec("perl-xml-parser")/"lib/perl5" unless OS.mac?
 
     system "autoreconf", "--force", "--install", "--verbose"
     system "./configure", "--prefix=#{prefix}",
