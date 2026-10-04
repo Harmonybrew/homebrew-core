@@ -12,7 +12,8 @@ class John < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "75d46367775abfd5a3e1814051c89faf284505a83e2f9942b758b5855a3ad3ed"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "31d63e00dda0122a45de6c02c61af23e2bcd86d773e98ba3e894af1e63884bff"
   end
 
   uses_from_macos "libxcrypt"
@@ -24,6 +25,8 @@ class John < Formula
     url "https://raw.githubusercontent.com/Homebrew/homebrew-core/1cf441a0/Patches/john/1.9.0.patch"
     sha256 "3137169c7f3c25bf58a4f4db46ddf250e49737fc2816a72264dfe87a7f89b6a1"
   end
+
+  deny_network_access!
 
   def install
     inreplace "src/params.h" do |s|
