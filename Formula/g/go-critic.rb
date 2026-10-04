@@ -13,7 +13,8 @@ class GoCritic < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "057c92d7ffd769020edeba2c744e9dc764899369e9d12ada8de857a07ff30ae8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "77be0d3c0c6002367d57d9bf54ae2f5ac77fa4d6ade72548d5cd9875c6e50b6c"
   end
 
   depends_on "go"
