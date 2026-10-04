@@ -7,13 +7,20 @@ class Aurora < Formula
   head "https://github.com/xuri/aurora.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "34367a3fe9940f85fe99035dd7bfb0e8b4ead163d9d3dc2fbff14fef66b396d6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b4a3f6293c2d34f1774b4247573c3b891b84ef075fb4bbeb948f4433772f3ce"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
