@@ -22,8 +22,19 @@ class Fnm < Formula
     depends_on "zlib-ng-compat"
   end
 
-  patch do
-    file "Patches/fnm/0001-support-ohos.patch"
+  if OS.ohos?
+    # OHOS is target_os = "linux" with target_env = "ohos"; teach fnm's
+    # system_info.rs to report "openharmony" instead of falling back to "linux".
+    patch do
+      file "Patches/fnm/0001-support-ohos.patch"
+    end
+  end
+
+  # `test do` block downloads a Node.js release
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
@@ -33,6 +44,8 @@ class Fnm < Formula
   end
 
   def caveats
+    return unless OS.ohos?
+
     <<~EOS
       On OpenHarmony, the support tier of Node.js is currently marked
       as "Experimental", so the official distribution source
@@ -53,6 +66,13 @@ class Fnm < Formula
   end
 
   test do
-    system bin/"fnm", "--version"
+    if OS.ohos?
+      # Official nodejs.org/dist publishes no OpenHarmony builds, so only the
+      # version self-check runs here (see caveats for installing Node builds).
+      system bin/"fnm", "--version"
+    else
+      system bin/"fnm", "install", "19.0.1"
+      assert_match "v19.0.1", shell_output("#{bin}/fnm exec --using=19.0.1 -- node --version")
+    end
   end
 end
