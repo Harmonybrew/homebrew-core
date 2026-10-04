@@ -20,6 +20,8 @@ class Glm < Formula
   depends_on "cmake" => :build
   depends_on "doxygen" => :build
 
+  deny_network_access!
+
   def install
     args = %w[
       -DGLM_BUILD_TESTS=OFF
@@ -32,7 +34,7 @@ class Glm < Formula
 
     include.install "glm"
     lib.install "cmake"
-    (lib/"pkgconfig/glm.pc").write <<~EOS
+    (lib/"pkgconfig/glm.pc").write <<~PC
       prefix=#{prefix}
       includedir=${prefix}/include
 
@@ -40,7 +42,7 @@ class Glm < Formula
       Description: OpenGL Mathematics
       Version: #{version.to_s.match(/\d+\.\d+\.\d+/)}
       Cflags: -I${includedir}
-    EOS
+    PC
 
     cd "doc" do
       system "doxygen", "man.doxy"
