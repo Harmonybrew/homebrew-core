@@ -12,8 +12,11 @@ class Cntlm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7059086e9e0072fbdc5e0bdeea1396a98740693b311d61255863a82ceaaed11c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2dda9985c15157d1097f11843334bf0df68a3651c2a70a38f07f79cb121cfc77"
   end
+
+  allow_network_access! :test
 
   def install
     system "./configure"
