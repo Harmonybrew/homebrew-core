@@ -6,7 +6,8 @@ class Graphqlviz < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e19df88b9e6d9397cd4803a1e0b9eb88b050eeb6aefb04712f424035bca50922"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd97cd31b1577d529f59db0a588f19413c3ba81ef47d138dcdcbcec9891d6201"
   end
 
   depends_on "node"
