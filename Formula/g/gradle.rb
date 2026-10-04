@@ -15,8 +15,9 @@ class Gradle < Formula
   end
 
   depends_on "gradle-completion"
-  # https://github.com/gradle/gradle/blob/master/platforms/documentation/docs/src/docs/userguide/releases/compatibility.adoc
   depends_on "openjdk"
+
+  allow_network_access! :test
 
   def install
     rm(Dir["bin/*.bat"])
@@ -27,9 +28,11 @@ class Gradle < Formula
     # which fails to strip internal quotes correctly during downstream `xargs -n1`
     # pipe execution on this system, leading to java.lang.ClassNotFoundException.
     # Flattening the nested quotes to standard double quotes safe-resolves this.
-    inreplace libexec/"bin/gradle" do |s|
-      s.gsub! "DEFAULT_JVM_OPTS='\"-Xmx64m\" \"-Xms64m\"'\" \\\"-javaagent:$APP_HOME/lib/agents/gradle-instrumentation-agent-#{version}.jar\\\"\"",
-              "DEFAULT_JVM_OPTS=\"-Xmx64m -Xms64m -javaagent:$APP_HOME/lib/agents/gradle-instrumentation-agent-#{version}.jar\""
+    if OS.ohos?
+      inreplace libexec/"bin/gradle" do |s|
+        s.gsub! "DEFAULT_JVM_OPTS='\"-Xmx64m\" \"-Xms64m\"'\" \\\"-javaagent:$APP_HOME/lib/agents/gradle-instrumentation-agent-#{version}.jar\\\"\"",
+                "DEFAULT_JVM_OPTS=\"-Xmx64m -Xms64m -javaagent:$APP_HOME/lib/agents/gradle-instrumentation-agent-#{version}.jar\""
+      end
     end
 
     env = Language::Java.overridable_java_home_env
