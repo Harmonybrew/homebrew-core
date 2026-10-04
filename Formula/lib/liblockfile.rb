@@ -6,10 +6,12 @@ class Liblockfile < Formula
   license "LGPL-2.0-or-later"
   revision 1
 
-  # Use open(O_CREAT|O_EXCL) instead of link() for lockfile creation.
-  # HarmonyOS HMDFS doesn't support hard links (link() returns EPERM).
-  patch do
-    file "Patches/liblockfile/0001-use-open-excl-instead-of-link.patch"
+  if OS.ohos?
+    # Use open(O_CREAT|O_EXCL) instead of link() for lockfile creation.
+    # HarmonyOS HMDFS doesn't support hard links (link() returns EPERM).
+    patch do
+      file "Patches/liblockfile/0001-use-open-excl-instead-of-link.patch"
+    end
   end
 
   livecheck do
