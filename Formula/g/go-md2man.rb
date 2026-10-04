@@ -7,7 +7,8 @@ class GoMd2man < Formula
   head "https://github.com/cpuguy83/go-md2man.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6150020b1de9cc36514a06cf4b8dba394b5401a994452e158d96bcbee2717a7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f6108d9579cadc451e1b4ed7cd10672cb7bec3983e927e33a76e433a9d89695"
   end
 
   depends_on "go" => :build
