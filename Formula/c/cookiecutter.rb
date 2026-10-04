@@ -10,7 +10,8 @@ class Cookiecutter < Formula
   head "https://github.com/cookiecutter/cookiecutter.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ad9117ceff127352af304ed24158048536b1331debb038fa99b7961f1533818"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f60f2e6264d5475ad41e1f7878cefebeabac8d3da0e6b60bd5c960936858c147"
   end
 
   depends_on "certifi" => :no_linkage
