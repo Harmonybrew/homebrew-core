@@ -13,7 +13,8 @@ class Algernon < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "97108c41b8cbc0f20de4c91c6ef6af12043d6870521637ce0ca75c0c69371add"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e8eb9b90fe8d209610710a7801a6380cffb18bd2460036c41fdbb9d6a4ba6fe"
   end
 
   depends_on "go" => :build
