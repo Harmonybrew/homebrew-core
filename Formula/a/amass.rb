@@ -7,7 +7,8 @@ class Amass < Formula
   head "https://github.com/owasp-amass/amass.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dec3ada2c378a3ec6ebd8802c78ddee1c309739ac05ca6ecc8ec30093a20bec8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "59b3eb6e002afeb437af38826ee1facf06c7c16457e10f2c33dd18bd639e1a52"
   end
 
   depends_on "go" => :build
