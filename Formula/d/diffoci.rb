@@ -7,16 +7,20 @@ class Diffoci < Formula
   head "https://github.com/reproducible-containers/diffoci.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aeeebb45b302df48d2ff3e938f27db8f1d189fcd04f9493f09e6ede833a48df9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa93af8e307000da0bafe5f37e373ad0238731994f4a1a3758bc6425ba9960de"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/reproducible-containers/diffoci/cmd/diffoci/version.Version=#{version}
-    ]
+    ldflags = %W[-X github.com/reproducible-containers/diffoci/cmd/diffoci/version.Version=#{version}]
     system "go", "build", *std_go_args(ldflags:), "./cmd/diffoci"
 
     generate_completions_from_executable(bin/"diffoci", shell_parameter_format: :cobra)
