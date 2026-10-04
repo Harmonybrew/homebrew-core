@@ -7,12 +7,15 @@ class Cmark < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "abd14b3add489b28db111a97dfb54906662770ff07c685d377fdb5214b6fb6e5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6f1d954d3b4917a654aa03b2d25506a5c7d84702e1cb7a9e35a931fc70fe0bf"
   end
 
   depends_on "cmake" => :build
 
   uses_from_macos "python" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args
