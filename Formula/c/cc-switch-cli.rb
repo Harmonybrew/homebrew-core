@@ -12,27 +12,36 @@ class CcSwitchCli < Formula
 
   depends_on "rust" => :build
 
-  # Upstream rejects a managed config directory that is writable by group or
-  # other users. OpenHarmony user storage (/storage/Users/currentUser)
-  # creates directories group-writable, so cc-switch cannot run there; relax
-  # the check to only reject directories writable by other users.
-  patch do
-    file "Patches/cc-switch-cli/0001-relax-config-dir-permissions.patch"
+  if OS.ohos?
+    # Upstream rejects a managed config directory that is writable by group or
+    # other users. OpenHarmony user storage (/storage/Users/currentUser)
+    # creates directories group-writable, so cc-switch cannot run there; relax
+    # the check to only reject directories writable by other users.
+    patch do
+      file "Patches/cc-switch-cli/0001-relax-config-dir-permissions.patch"
+    end
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", "src-tauri/Cargo.toml"
+
+    if OS.ohos?
+      # rquickjs-sys 0.8.1 does not ship pre-generated bindings for the OHOS
+      # target, so its build.rs prints a warning and lib.rs fails to include
+      # bindings/aarch64-unknown-linux-ohos.rs. OpenHarmony's libc is musl-based,
+      # so reuse the musl bindings, which are ABI-compatible. The cargo fetch
+      # above has already unpacked the rquickjs-sys sources into the cache, and
+      # the cache is read-only once the network-denied build phase starts.
+      bindings_dir = Pathname.glob(
+        "#{HOMEBREW_CACHE}/cargo_cache/registry/src/**/rquickjs-sys-0.8.1/src/bindings",
+      ).first
+      cp bindings_dir/"aarch64-unknown-linux-musl.rs", bindings_dir/"aarch64-unknown-linux-ohos.rs"
+    end
   end
 
   def install
-    # Fetch all dependencies first so rquickjs-sys sources exist in the cache
-    system "cargo", "fetch", "--manifest-path", "src-tauri/Cargo.toml"
-
-    # rquickjs-sys 0.8.1 does not ship pre-generated bindings for the OHOS
-    # target, so its build.rs prints a warning and lib.rs fails to include
-    # bindings/aarch64-unknown-linux-ohos.rs. OpenHarmony's libc is musl-based,
-    # so reuse the musl bindings, which are ABI-compatible.
-    bindings_dir = Pathname.glob(
-      "#{HOMEBREW_CACHE}/cargo_cache/registry/src/**/rquickjs-sys-0.8.1/src/bindings",
-    ).first
-    cp bindings_dir/"aarch64-unknown-linux-musl.rs", bindings_dir/"aarch64-unknown-linux-ohos.rs"
-
     system "cargo", "install", *std_cargo_args(path: "src-tauri")
     generate_completions_from_executable(bin/"cc-switch", "completions")
   end
