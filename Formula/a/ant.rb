@@ -9,7 +9,8 @@ class Ant < Formula
   head "https://git-wip-us.apache.org/repos/asf/ant.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "59677e93873e54869447535a899f3a8edfce1cc285d38a710fa51397d57b3507"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "747609b22790eef1ac610c1390f1422bc9fd218e7898ebaf9292ba06578fbf47"
   end
 
   depends_on "openjdk"
