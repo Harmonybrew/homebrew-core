@@ -32,11 +32,13 @@ class Mosquitto < Formula
   end
 
   def install
-    # musl libc does not provide pthread_cancel.
-    # config.h has a guard for Android/Win32 only; extend it to musl.
-    inreplace "config.h",
-              "#if !defined(ANDROID) && !defined(WIN32)",
-              "#if !defined(ANDROID) && !defined(WIN32) && !defined(__OHOS__)"
+    if OS.ohos?
+      # musl libc does not provide pthread_cancel.
+      # config.h has a guard for Android/Win32 only; extend it to musl.
+      inreplace "config.h",
+                "#if !defined(ANDROID) && !defined(WIN32)",
+                "#if !defined(ANDROID) && !defined(WIN32) && !defined(__OHOS__)"
+    end
     args = %W[
       -DCMAKE_INSTALL_RPATH=#{rpath}
       -DWITH_PLUGINS=ON
@@ -47,8 +49,6 @@ class Mosquitto < Formula
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
-
-    (var/"mosquitto").mkpath
   end
 
   def caveats
