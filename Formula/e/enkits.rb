@@ -6,7 +6,8 @@ class Enkits < Formula
   license "Zlib"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bee12cd7777918c7250bd1b9a7bd802a85f04eb4bfef3277ba679be76ff6d613"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "53b5f1413e2871e95c29cedb634162997df3ead4a09211ffa67d88b79020da36"
   end
 
   depends_on "cmake" => :build
