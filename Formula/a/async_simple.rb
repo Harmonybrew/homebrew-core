@@ -7,7 +7,8 @@ class AsyncSimple < Formula
   head "https://github.com/alibaba/async_simple.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8b1f4ebde2a8be6fa76dc5713c8a9b79ba94037dd3f911c262466336fcf3b56"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6751eda0d77c4edeedfb5c66f746a21e92aa9d4fa297fbe5af1264df6789f84"
   end
 
   depends_on "cmake" => :build
