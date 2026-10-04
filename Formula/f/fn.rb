@@ -10,10 +10,16 @@ class Fn < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "5436b4628d8ed5f525127a006d021b5f542f794ecbd9108077e71933be933ead"
   end
 
-  depends_on "go" => :build
+  depends_on "go" => [:build, :test]
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
