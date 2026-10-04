@@ -7,7 +7,8 @@ class Addlicense < Formula
   head "https://github.com/google/addlicense.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf61c2115a50cdb8cbe0c547b352826de7bd70033bfb5d299079f8571bfd0146"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "635c549dff76bc8137d518c7f790a0debe0789321cc65cda833704e0bec43635"
   end
 
   depends_on "go" => :build
