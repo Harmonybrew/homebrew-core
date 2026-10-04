@@ -7,21 +7,27 @@ class GoAir < Formula
   head "https://github.com/air-verse/air.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0f096b09a7edbda5e5d1152984555c7a7c45f64b9a0f05ca4c694592028ef67"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea0bfb69b04b2fdc3f986a0f1f98a6a31fda2afdaa00cf666fae5e588fddd1e6"
   end
 
   depends_on "go"
 
   conflicts_with "air", because: "both install binaries with the same name"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X main.BuildTimestamp=#{time.iso8601}
       -X main.airVersion=v#{version}
       -X main.goVersion=#{Formula["go"].version}
     ]
-    system "go", "build", *std_go_args(ldflags: ldflags.join(" "), output: bin/"air")
+    system "go", "build", *std_go_args(ldflags:, output: bin/"air")
   end
 
   test do
