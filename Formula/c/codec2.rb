@@ -20,7 +20,8 @@ class Codec2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f4d321e46d064852750ebab2642f908c4ced6d865be8fe4e9181d37b1e6662f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "75c5bd6ebfb1853060e9a9aa799a141c49dafcc2da4619e490ce185e44793d0e"
   end
 
   depends_on "cmake" => :build
