@@ -7,13 +7,20 @@ class Dish < Formula
   head "https://github.com/thevxn/dish.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c031458dee23606d3bf340bd3c1a4a296bd66536b0e3a77c42f4a9726219d63"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b36b0866128798ab5ab3eba5d41b77afdd97be1b11d9da4c5d89ad2a2b9d2d34"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/dish"
+    system "go", "build", *std_go_args, "./cmd/dish"
   end
 
   test do
