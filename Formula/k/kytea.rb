@@ -39,7 +39,8 @@ class Kytea < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fc2f0267602335f42bd3725c98df23c9a1f504626a0ff2073cc540c2a705f555"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3f955a326b9a127aa23438bd69ce981a2d0879fd9a4f86af62677e44309d610"
   end
 
   head do
