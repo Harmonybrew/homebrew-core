@@ -17,9 +17,14 @@ class Kumactl < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/kumahq/kuma/v2/pkg/version.version=#{version}
       -X github.com/kumahq/kuma/v2/pkg/version.gitTag=#{version}
       -X github.com/kumahq/kuma/v2/pkg/version.buildDate=#{time.strftime("%F")}
