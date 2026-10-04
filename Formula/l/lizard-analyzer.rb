@@ -15,6 +15,18 @@ class LizardAnalyzer < Formula
 
   conflicts_with "lizard", because: "both install `lizard` binaries"
 
+  pypi_packages extra_packages: "jinja2"
+
+  resource "jinja2" do
+    url "https://files.pythonhosted.org/packages/df/bf/f7da0350254c0ed7c72f3e33cef02e048281fec7ecec5f032d4aac52226b/jinja2-3.1.6.tar.gz"
+    sha256 "0137fb05990d35f1275a587e9aee6d56da821fc83491a0fb838183be43f66d6d"
+  end
+
+  resource "markupsafe" do
+    url "https://files.pythonhosted.org/packages/7e/99/7690b6d4034fffd95959cbe0c02de8deb3098cc577c67bb6a24fe5d7caa7/markupsafe-3.0.3.tar.gz"
+    sha256 "722695808f4b6457b320fdc131280796bdceb04ab50fe1795cd540799ebe1698"
+  end
+
   resource "pathspec" do
     url "https://files.pythonhosted.org/packages/5a/82/42f767fc1c1143d6fd36efb827202a2d997a375e160a71eb2888a925aac1/pathspec-1.1.1.tar.gz"
     sha256 "17db5ecd524104a120e173814c90367a96a98d07c45b2e10c2f3919fff91bf5a"
@@ -43,6 +55,9 @@ class LizardAnalyzer < Formula
       }
     SWIFT
 
-    assert_match "1 file analyzed.", shell_output("#{bin}/lizard -l swift #{testpath}/test.swift")
+    output = shell_output("#{bin}/lizard --languages swift #{testpath}/test.swift")
+    assert_match "1 file analyzed.", output
+    html_output = shell_output("#{bin}/lizard --html --languages swift #{testpath}/test.swift")
+    assert_match "<!DOCTYPE HTML PUBLIC", html_output
   end
 end
