@@ -7,7 +7,8 @@ class CniPlugins < Formula
   head "https://github.com/containernetworking/plugins.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "555a305b9af50d681398ed946135364e121bef3278f7b5e448348dc8c7d51eb1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1afe9a63ce477427bcb612091170beea145a02cf89143a33ccabc49d1e1cf25e"
   end
 
   keg_only "plugin binaries are not intended to be under the $PATH"
@@ -20,7 +21,7 @@ class CniPlugins < Formula
       basename = plugin_path.basename
       next if basename.to_s == "windows"
 
-      system "go", "build", *std_go_args(ldflags: "-s -w", output: bin/basename), plugin_path
+      system "go", "build", *std_go_args(output: bin/basename), plugin_path
     end
   end
 
