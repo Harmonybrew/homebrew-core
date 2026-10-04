@@ -16,14 +16,20 @@ class AwsIamAuthenticator < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb77cd802469a9a470f42e12f785dca5afab837c4faecb9fa61d389d2a5214f2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6f2117641169379e9a185b6664e3129de19961bc4cd5481d3e0dada2ac822c4"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X sigs.k8s.io/aws-iam-authenticator/pkg.Version=#{version}
       -X sigs.k8s.io/aws-iam-authenticator/pkg.CommitID=#{tap.user}
       -buildid=
