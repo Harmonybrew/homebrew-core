@@ -12,7 +12,8 @@ class Daemontools < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c58697fba1c82a2ab0e007637b6c9743b84e57a92c070231c690264a6431b646"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cfbb7991aead1e8f1fcedd867c18aa246c5273966b944401f52f8d36b04a038e"
   end
 
   resource "man" do
