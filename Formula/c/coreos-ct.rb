@@ -7,12 +7,15 @@ class CoreosCt < Formula
   head "https://github.com/flatcar/container-linux-config-transpiler.git", branch: "flatcar-master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a73506f9ca1d6b1c0f06f71660760741224c951c1bbe2a978c0d830e5603275c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe19c19c4cdda69451239e1f6193f41f1b80f8763c8f9a78e1d2bc6ec122edd3"
   end
 
   depends_on "go" => :build
 
   conflicts_with "chart-testing", because: "both install `ct` binaries"
+
+  deny_network_access!
 
   def install
     system "make", "all", "VERSION=v#{version}"
