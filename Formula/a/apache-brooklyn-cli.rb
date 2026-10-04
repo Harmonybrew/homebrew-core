@@ -12,7 +12,8 @@ class ApacheBrooklynCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b9db296d30f3adf534f4797100b087b7fac0a07da0c49144d9d19cdf6a9ccde"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "663e76b30d53ebdc5d1b1b8e209a684681d993406f422b0edb037e5c02db17e6"
   end
 
   depends_on "go" => :build
