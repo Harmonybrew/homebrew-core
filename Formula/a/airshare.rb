@@ -9,7 +9,8 @@ class Airshare < Formula
   revision 22
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b131dc39054d9671f7ccae32d0359123f66aff3e501a2aa97453c8a28ee61e68"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd6d5b850bfb954ae6a40d2e1d420fcb1ed64999b194b5274a960d0b0b50f1fe"
   end
 
   depends_on "certifi" => :no_linkage
