@@ -13,12 +13,15 @@ class Beast < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dddd5131753be13e55c9967577082b6115d075f866cb4cf85bb721ac7d219a5a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "be2314244835f5ca8e6293cb4d70d9216422d06d87ef957a873264bc177c0235"
   end
 
   depends_on "ant" => :build
   depends_on "beagle"
   depends_on "openjdk@25"
+
+  deny_network_access!
 
   def install
     ENV["JAVA_HOME"] = Language::Java.java_home("25")
