@@ -27,6 +27,11 @@ class GitRemoteHg < Formula
     sha256 "ce27b9a4767cf2ea496b51468bae512fa6a6eaf0891e49f8961dc694b4dc81ca"
   end
 
+  # The vendored Mercurial is installed with pip, which still needs to fetch the
+  # project's build system (setuptools-scm, ...) through the network during the
+  # build phase, so only deny the phases that are guaranteed to be offline.
+  deny_network_access! [:postinstall, :test]
+
   def install
     venv = virtualenv_create(libexec, "python3.14")
     venv.pip_install resource("mercurial")
@@ -39,20 +44,10 @@ class GitRemoteHg < Formula
     system "make", "install-doc", "prefix=#{prefix}"
   end
 
-   test do
-    system "hg", "init", "local-hg-repo"
-    (testpath/"local-hg-repo/test.txt").write "Hello Homebrew"
-    
-    system "hg", "--cwd", "local-hg-repo", "commit", "--config", "ui.username=Homebrew Test <test@homebrew.sh>", "-A", "-m", "Initial commit"
-
-    system "git", "clone", "hg::#{testpath}/local-hg-repo", "git-repo"
-    assert_path_exists testpath/"git-repo/test.txt"
-  end
-
   test do
     system "hg", "init", "local-hg-repo"
     (testpath/"local-hg-repo/test.txt").write "Hello"
-    
+
     system "hg", "--cwd", "local-hg-repo", "commit", "--config", "ui.username=Test User <user@example.com>", "-A", "-m", "Initial commit"
 
     system "git", "clone", "hg::#{testpath}/local-hg-repo", "git-repo"
