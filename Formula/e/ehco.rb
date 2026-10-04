@@ -12,14 +12,20 @@ class Ehco < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "57eb09adb2f8255826a15a35abf0bdf5390abb2b2a90d8e31f5a681ce8ea437a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "df6cd55fc43d05586970f56866c2cc22d3657ba1fad8f6326017c151f895716c"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/Ehco1996/ehco/internal/constant.GitBranch=master
       -X github.com/Ehco1996/ehco/internal/constant.GitRevision=#{tap.user}
       -X github.com/Ehco1996/ehco/internal/constant.BuildTime=#{time.iso8601}
