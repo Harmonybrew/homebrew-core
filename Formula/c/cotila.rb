@@ -7,10 +7,13 @@ class Cotila < Formula
   head "https://github.com/calebzulawski/cotila.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cef20bb3b5b7b38940d8c2f25b1e7c240ad697466ced806c0f0c38ea8d2d1aeb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "911b6e549da78f455f99181dafa4fcf1f7f6d3facf2d1fe1c2b2a73a6d6d9e7b"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
