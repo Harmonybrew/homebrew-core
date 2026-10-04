@@ -14,15 +14,26 @@ class GmpEcm < Formula
   depends_on "automake" => :build
   depends_on "libtool" => :build
   depends_on "gmp"
+  # Upstream's OpenMP build links against primesieve; OHOS keeps the plain build.
+  depends_on "primesieve" unless OS.ohos?
 
   uses_from_macos "m4" => :build
 
+  on_macos do
+    depends_on "libomp"
+  end
+
   def install
     system "autoreconf", "--force", "--install"
-    system "./configure", "--with-gmp=#{Formula["gmp"].prefix}",
-                          "--enable-shared",
-                          *std_configure_args
-    system "make"
+    if OS.ohos?
+      # OHOS builds without OpenMP/primesieve, so configure gmp explicitly.
+      system "./configure", "--with-gmp=#{Formula["gmp"].prefix}",
+                            "--enable-shared",
+                            *std_configure_args
+      system "make"
+    else
+      system "./configure", "--enable-openmp", "--enable-shared", "--disable-silent-rules", *std_configure_args
+    end
     system "make", "install"
   end
 
@@ -59,9 +70,17 @@ class GmpEcm < Formula
         return 0;
       }
     C
-    system ENV.cc, "test.c", "-o", "test",
-           "-I#{include}", "-L#{lib}", "-L#{Formula["gmp"].lib}",
-           "-lecm", "-lgmp"
+    if OS.ohos?
+      # OHOS links only gmp (the formula is built without primesieve).
+      system ENV.cc, "test.c", "-o", "test",
+             "-I#{include}", "-L#{lib}", "-L#{Formula["gmp"].lib}",
+             "-lecm", "-lgmp"
+    else
+      system ENV.cc, "test.c", "-o", "test",
+             "-I#{include}", "-L#{lib}", "-L#{Formula["gmp"].lib}",
+             "-L#{Formula["primesieve"].lib}",
+             "-lecm", "-lgmp", "-lprimesieve"
+    end
     system "./test"
   end
 end
