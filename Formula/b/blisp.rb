@@ -8,7 +8,8 @@ class Blisp < Formula
   head "https://github.com/pine64/blisp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5530ca6109ccbe4dc737664189437c2b0e57adeede7249021fc4767c0ce0dad8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a3050f15f01ab9d7a6195393146d7da80e833f82f52c3b9d9b031467f4f22961"
   end
 
   depends_on "cmake" => :build
