@@ -13,7 +13,8 @@ class Fail2ban < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a35baac03b86e2e4d05e99e623989cc448ad74bf604feff84ca3af73c3eb10f8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb06507904c012ad7851120a628d4b6f403da1db4c18d42b0938a999323eeceb"
   end
 
   depends_on "sphinx-doc" => :build
