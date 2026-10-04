@@ -4,7 +4,7 @@ class Icu4cAT76 < Formula
   url "https://github.com/unicode-org/icu/releases/download/release-76-1/icu4c-76_1-src.tgz"
   version "76.1"
   sha256 "dfacb46bfe4747410472ce3e1144bf28a102feeaa4e3875bac9b4c6cf30f4f3e"
-  license "ICU"
+  license "Unicode-3.0"
   revision 3
 
   bottle do
@@ -37,7 +37,7 @@ class Icu4cAT76 < Formula
     # the objects from libicudata.a into a proper shared library so
     # that the system recognises it and the pipeline signing step
     # can process it successfully.
-    if (lib/"libicudata.a").exist?
+    if OS.ohos? && (lib/"libicudata.a").exist?
       ohai "Re-linking libicudata.so as a real shared library"
       ver = version.major
       so_name = "libicudata.so.#{ver}"
