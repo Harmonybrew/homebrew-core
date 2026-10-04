@@ -7,13 +7,20 @@ class Cassowary < Formula
   head "https://github.com/rogerwelin/cassowary.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b75602431699a8560e019a97b7039c1c4613d8cc3a94f935a49078e5ff75754a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8fed0057a5694c27625b67742b8392bd4d75d94250fb0ee5d47977ec174cd879"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}"), "./cmd/cassowary"
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/cassowary"
   end
 
   test do
