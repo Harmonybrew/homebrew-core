@@ -7,7 +7,8 @@ class Gci < Formula
   head "https://github.com/daixiang0/gci.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5162e2a64093b1ec0426636b6560d460ffd326d299e57ba75ed9710dda3cdc0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5dd9bf24cbcc089f8229d98e646dd494c443598577691ecd6cd063a95edb9ef8"
   end
 
   depends_on "go" => :build
