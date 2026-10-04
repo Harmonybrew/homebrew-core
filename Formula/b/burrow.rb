@@ -7,10 +7,17 @@ class Burrow < Formula
   head "https://github.com/linkedin/Burrow.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3838f21794ba44eaa1c556d95ea68f7dac6f83b90f3921f72be43a7c62575965"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e1489217cb9a038a50fad5be6aa7e711cd89756ad6e5e99f46e80d94ef279e0"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args
