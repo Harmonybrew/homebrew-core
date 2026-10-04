@@ -18,8 +18,14 @@ class AlsaLib < Formula
 
   depends_on :linux
 
+  deny_network_access!
+
   def install
-    system "./configure", "--disable-silent-rules", *std_configure_args
+    args = %W[
+      --disable-silent-rules
+      --with-plugindir=#{HOMEBREW_PREFIX}/lib/alsa-lib
+    ]
+    system "./configure", *args, *std_configure_args
     system "make", "install"
     prefix.install "aserver/COPYING" => "COPYING-aserver"
   end
