@@ -10,7 +10,8 @@ class Doc8 < Formula
   head "https://github.com/PyCQA/doc8.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "58b3886e9177fc844356e541ce8e22a9dca18ea2c060539c662a831c8b6c86b8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "62922755de962040bff02385c2eb38e8ab8268c3445b4d557def7d25409936e0"
   end
 
   depends_on "python@3.14"
