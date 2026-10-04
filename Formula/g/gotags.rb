@@ -7,14 +7,17 @@ class Gotags < Formula
   head "https://github.com/jstemmer/gotags.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "68abf4d19e5f267f9fb30a13f0483ace4df0ba7eaf98a061adbccb01db7f9fc6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f5654c743a51a3278ef444944455ef2d7178767f7224dc5e0748d7de9145967"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   def install
     ENV["GO111MODULE"] = "auto"
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
