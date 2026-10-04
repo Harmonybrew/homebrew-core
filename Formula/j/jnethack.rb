@@ -9,7 +9,8 @@ class Jnethack < Formula
   head "https://github.com/jnethack/jnethack-release.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ab547586bfe03ce1d8f401630c14a0624bce22521a717576f0621b50b830311"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "889c595c165355826163c0f2a63a5a25e9d04caeee7558fe2fedbaf9c4e2d5f0"
   end
 
   uses_from_macos "bison" => :build
@@ -31,9 +32,11 @@ class Jnethack < Formula
     file "Patches/jnethack/0002-unix-japanese-defines.patch"
   end
 
-  # HarmonyOS libc is not glibc but it does provide backtrace(3).
-  patch do
-    file "Patches/jnethack/0003-ohos-panictrace-libc.patch"
+  if OS.ohos?
+    # HarmonyOS libc is not glibc but it does provide backtrace(3).
+    patch do
+      file "Patches/jnethack/0003-ohos-panictrace-libc.patch"
+    end
   end
 
   def install
