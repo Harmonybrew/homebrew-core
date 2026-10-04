@@ -11,7 +11,8 @@ class Cgdb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9bbbcdbee4cb6aa5b8e3542ef37e9cd1db474c0c52f0e35ba02dd131b139964"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5461e54cb31675a053c381b637463f4eca69f5d250212e77a7790ca81ccdb989"
   end
 
   head do
