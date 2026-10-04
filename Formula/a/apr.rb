@@ -34,8 +34,12 @@ class Apr < Formula
     inreplace bin/"apr-#{version.major}-config", prefix, opt_prefix
 
     # Avoid references to the Homebrew shims directory
-    # NOTE: libtool may not contain shims path on OpenHarmony
-    inreplace prefix/"build-#{version.major}/libtool", Superenv.shims_path, "/usr/bin" if OS.linux? && File.read(prefix/"build-#{version.major}/libtool").include?(Superenv.shims_path)
+    if OS.ohos?
+      # NOTE: libtool may not contain shims path on OpenHarmony
+      inreplace prefix/"build-#{version.major}/libtool", Superenv.shims_path, "/usr/bin" if File.read(prefix/"build-#{version.major}/libtool").include?(Superenv.shims_path)
+    else
+      inreplace prefix/"build-#{version.major}/libtool", Superenv.shims_path, "/usr/bin" if OS.linux?
+    end
   end
 
   test do
