@@ -17,15 +17,19 @@ class CBlosc2 < Formula
 
   on_macos do
     depends_on "llvm" => :build if DevelopmentTools.clang_build_version <= 1400
-
-    fails_with :clang do
-      build 1400
-    end
   end
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  # The OHOS toolchain reports `clang_build_version` as `15.0.4`, which the
+  # upstream `fails_with` guard mis-reads as an ancient clang and refuses to build.
+  fails_with :clang do
+    build 1400
+  end unless OS.ohos?
+
+  deny_network_access!
 
   def install
     args = %w[
