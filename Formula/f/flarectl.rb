@@ -13,7 +13,8 @@ class Flarectl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f61be90fe155951f74b1a3b1e2538875e321fe129bf97a574c7f798e42d93f05"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "49af997d301fd4b09cbcfa9934546d68993dd271d04e900c82f1e9ba6af33d72"
   end
 
   depends_on "go" => :build
