@@ -12,11 +12,14 @@ class Beagle < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f06f87eabb06e87e0e2b127539f27e1bfecc0e772faadcaa5d6d911ec1a9a118"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c7999934e303810478c7c16c1e54576f66c7969d335dfc7f542c56901ebc13c"
   end
 
   depends_on "cmake" => :build
   depends_on "openjdk" => [:build, :test]
+
+  deny_network_access!
 
   def install
     # Avoid building Linux bottle with `-march=native`. Need to enable SSE4.1 for _mm_dp_pd
@@ -54,7 +57,7 @@ class Beagle < Formula
         public static void main(String[] args) {}
       }
     JAVA
-    system Formula["openjdk"].bin/"javac", "T.java"
-    system Formula["openjdk"].bin/"java", "-Djava.library.path=#{lib}", "T"
+    system formula_opt_bin("openjdk")/"javac", "T.java"
+    system formula_opt_bin("openjdk")/"java", "-Djava.library.path=#{lib}", "T"
   end
 end
