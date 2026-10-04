@@ -19,6 +19,8 @@ class Cjson < Formula
     sha256 "98c2d5ef6cf325ccd089bf4301b0d07e453d4c6276d38a36306c50f106baec82"
   end
 
+  deny_network_access!
+
   def install
     args = %W[
       -DENABLE_CJSON_UTILS=ON
