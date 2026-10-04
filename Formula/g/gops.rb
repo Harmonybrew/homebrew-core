@@ -7,13 +7,20 @@ class Gops < Formula
   head "https://github.com/google/gops.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7fb55ba476b7eee8a09b963adcadedd6b602ccb2e448a87f9b2edda221e5270b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "95e32a5fe8db9e81b5aa91c3e28f74d0f416692b56a15c123fc1a482827099e9"
   end
 
   depends_on "go" => [:build, :test]
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
     generate_completions_from_executable(bin/"gops", shell_parameter_format: :cobra)
   end
 
