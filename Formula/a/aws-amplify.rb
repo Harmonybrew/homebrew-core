@@ -6,7 +6,8 @@ class AwsAmplify < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "432265acd905ac3f0b36db4e04bbbff192dc6765e92b0069d39045a3ac56dcf0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "068af4a1dbceb51c6d03ab27220d43b2b5e97fbd7f6e9c051f305b002b13d4f7"
   end
 
   depends_on "node"
