@@ -13,9 +13,15 @@ class P7zip < Formula
   # Remove non-free RAR sources
   patch :DATA
 
-  patch do
-    file "Patches/p7zip/uint64_t.patch"
+  if OS.ohos?
+    # OHOS/musl's <stdint.h> doesn't define glibc's _UINT32_T_DECLARED/_UINT64_T_DECLARED
+    # guards, so 7-Zip's fallback typedefs clash with the system uint32_t/uint64_t.
+    patch do
+      file "Patches/p7zip/uint64_t.patch"
+    end
   end
+
+  deny_network_access!
 
   def install
     if OS.mac?
@@ -23,9 +29,13 @@ class P7zip < Formula
     else
       mv "makefile.linux_any_cpu", "makefile.machine"
     end
-    inreplace "CPP/myWindows/config.h",
-              "#define ENV_HAVE_GETPASS",
-              "// #define ENV_HAVE_GETPASS"
+    if OS.ohos?
+      # OHOS/musl lacks getpass(3), so build 7-Zip without ENV_HAVE_GETPASS.
+      inreplace "CPP/myWindows/config.h",
+                "#define ENV_HAVE_GETPASS",
+                "// #define ENV_HAVE_GETPASS"
+    end
+
     system "make", "all3",
                    "CC=#{ENV.cc} $(ALLFLAGS)",
                    "CXX=#{ENV.cxx} $(ALLFLAGS)"
