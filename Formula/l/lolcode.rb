@@ -20,6 +20,8 @@ class Lolcode < Formula
 
   conflicts_with "lci", because: "both install `lci` binaries"
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"
@@ -30,12 +32,12 @@ class Lolcode < Formula
 
   test do
     path = testpath/"test.lol"
-    path.write <<~EOS
+    path.write <<~LOLCODE
       HAI 1.2
       CAN HAS STDIO?
       VISIBLE "HAI WORLD"
       KTHXBYE
-    EOS
+    LOLCODE
     assert_equal "HAI WORLD\n", shell_output("#{bin}/lci #{path}")
   end
 end
