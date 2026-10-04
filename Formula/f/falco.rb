@@ -7,7 +7,8 @@ class Falco < Formula
   head "https://github.com/ysugimoto/falco.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "966a29b81ab7806502dd7e14c56ab9553a45d97839946071fa8078e5125213fc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d829b76625a102718d4bd168a7a4cdef0210e758f7fd53621d0a259b4ea80ef6"
   end
 
   depends_on "go" => :build
