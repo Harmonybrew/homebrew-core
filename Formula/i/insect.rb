@@ -1,6 +1,6 @@
 class Insect < Formula
   desc "High precision scientific calculator with support for physical units"
-  homepage "https://github.com/sharkdp/insect"
+  homepage "https://numbat.dev/"
   url "https://registry.npmjs.org/insect/-/insect-5.9.0.tgz"
   sha256 "dcb8d696e9209157f596c7c102cdc436d520629d2aed71585767af77bde2cb70"
   license "MIT"
@@ -30,7 +30,7 @@ class Insect < Formula
       linux_dir = clipboardy_fallbacks_dir/"linux"
       linux_dir.mkpath
       # Replace the vendored pre-built xsel with one we build ourselves
-      ln_sf (Formula["xsel"].opt_bin/"xsel").relative_path_from(linux_dir), linux_dir
+      ln_sf (formula_opt_bin("xsel")/"xsel").relative_path_from(linux_dir), linux_dir
     end
   end
 
