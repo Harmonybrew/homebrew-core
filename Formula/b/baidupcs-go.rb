@@ -12,7 +12,8 @@ class BaidupcsGo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d60ca580f94339e5f87e24533f93514fd8a603e7543aa45d79406bbc7365da55"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef20cf707ab38c3a6280d049421002c6d11fd22d4e0497340a3f1092ee79bc62"
   end
 
   depends_on "go" => :build
