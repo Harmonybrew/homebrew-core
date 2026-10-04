@@ -1,6 +1,6 @@
 class F2 < Formula
   desc "Command-line batch renaming tool"
-  homepage "https://github.com/ayoisaiah/f2"
+  homepage "https://f2.freshman.tech"
   url "https://github.com/ayoisaiah/f2/archive/refs/tags/v2.2.2.tar.gz"
   sha256 "0785e40b1fd2adb55165f668dc2635d47559fd7534b0f1da33849f155c4e539b"
   license "MIT"
@@ -14,13 +14,20 @@ class F2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "49e32000cda93047930525cdef7f6c2510a072fe830cc1e5a8f76d67bec570b1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "813f28e8f13753d7df5444af12ef68323c9a8c3e44e746daaf5f7063733a955c"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/f2"
+    system "go", "build", *std_go_args, "./cmd/f2"
 
     bash_completion.install "scripts/completions/f2.bash" => "f2"
     fish_completion.install "scripts/completions/f2.fish"
