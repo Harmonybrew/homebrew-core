@@ -9,7 +9,8 @@ class Drogon < Formula
   head "https://github.com/drogonframework/drogon.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "337db4165d4684ac7f8d1e98fcb64aba493b79899d27c154c029c4e1655f0071"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4257806f599337e9d2f12258adf97c4aff4293bb40716595d9586902f8401b39"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -25,9 +26,11 @@ class Drogon < Formula
     depends_on "zlib-ng-compat"
   end
 
+  allow_network_access! :test
+
   def install
     args = ["-DBUILD_SHARED_LIBS=ON", "-DCMAKE_INSTALL_RPATH=#{rpath}"]
-    args << "-DUUID_DIR=#{Formula["util-linux"].opt_prefix}" if OS.linux?
+    args << "-DUUID_DIR=#{formula_opt_prefix("util-linux")}" if OS.linux?
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
