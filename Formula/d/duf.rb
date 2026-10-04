@@ -7,7 +7,8 @@ class Duf < Formula
   head "https://github.com/muesli/duf.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5507f1b075e15595161d4e2d28ab6193752bfdff269823776ea3a007831a8c7a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba571c209db997baad80c17cf01e517eb86a7c4ad68533ebb5702e14dad521c7"
   end
 
   depends_on "go" => :build
