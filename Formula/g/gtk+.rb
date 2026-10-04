@@ -7,7 +7,8 @@ class Gtkx < Formula
   revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "417e0ac85cda4e77b5e2215cc801453ad5540298aa2d31630acc4c6b99a3751e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "73b5b56b54b06c8ab395fdb68f7e2b39a29526deba05feae9329355f7a25955b"
   end
 
   # From https://blog.gtk.org/2020/12/16/gtk-4-0/:
