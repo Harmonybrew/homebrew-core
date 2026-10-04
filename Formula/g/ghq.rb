@@ -8,10 +8,17 @@ class Ghq < Formula
   head "https://github.com/x-motemen/ghq.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e835b970e576e451d594134d5a1e26074fbfc68cf20b13de728374093d7d26bd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "186cb559d0646316c328d6661110fd23010d574f9cb2d1db92566d457c3b52a2"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download", "all"
+  end
 
   def install
     system "make", "build", "VERBOSE=1"
