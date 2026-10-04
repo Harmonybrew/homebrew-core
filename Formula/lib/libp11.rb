@@ -26,6 +26,8 @@ class Libp11 < Formula
   depends_on "libtool"
   depends_on "openssl@3"
 
+  deny_network_access!
+
   def install
     openssl = deps.find { |d| d.name.match?(/^openssl/) }
                   .to_formula
@@ -45,8 +47,9 @@ class Libp11 < Formula
   end
 
   test do
-    system ENV.cc, pkgshare/"auth.c", "-I#{Formula["openssl@3"].include}",
-                   "-L#{lib}", "-L#{Formula["openssl@3"].lib}",
+    openssl = "openssl@3"
+    system ENV.cc, pkgshare/"auth.c", "-I#{formula_opt_include(openssl)}",
+                   "-L#{lib}", "-L#{formula_opt_lib(openssl)}",
                    "-lp11", "-lcrypto", "-o", "test"
   end
 end
