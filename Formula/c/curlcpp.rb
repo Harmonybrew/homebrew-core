@@ -7,20 +7,25 @@ class Curlcpp < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8cca90f850fdd0b9b7c44ccb8dda0e95231b8cc50023f25eb8135ecf6a7794b9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d34ec7ce653a3e05bf92a0ab7414bd3cc93d9905b275a482aea9ec809cb98d5"
   end
 
   depends_on "cmake" => :build
 
   uses_from_macos "curl"
 
-  # remove use of CURLOPT_CLOSEPOLICY (removed since curl 8.10+), upstream pr ref, https://github.com/JosephP91/curlcpp/pull/159
+  # remove use of CURLOPT_CLOSEPOLICY (removed since curl 8.10+)
   patch do
     on_linux do
       url "https://github.com/JosephP91/curlcpp/commit/bc3800510f30ed74c90227b166d134cd13fd63cf.patch?full_index=1"
       sha256 "0954b32d0304ad9b4acecf3f647242b2c5736f4c6576a390e665e57883dcf10f"
+      type :backport
+      resolves "https://github.com/JosephP91/curlcpp/pull/159"
     end
   end
+
+  allow_network_access! :test
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=SHARED", *std_cmake_args
