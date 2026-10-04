@@ -7,7 +7,8 @@ class Gotify < Formula
   head "https://github.com/gotify/cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a7792689ff39ccc60f121ee2a27a8ad2c9af15cef4b4dbc495bbaaf7465052b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c347bfd381f8ca71bcfeb169ade2cff1f2493dff9f3a359421879a30662c66d"
   end
 
   depends_on "go" => :build
