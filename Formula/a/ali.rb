@@ -7,16 +7,22 @@ class Ali < Formula
   head "https://github.com/nakabonne/ali.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6558b780acb82e74654fffcbe65c0366c3c13c236fadae1f3f996a118b827a98"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f60bbe96883e5e432aeee458b5d043fc683308a16cb85ca0e89a944ada6dbe6"
   end
 
   depends_on "go" => :build
 
   conflicts_with "nmh", because: "both install `ali` binaries"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version} -X main.commit= -X main.date=#{time.iso8601}}"
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags: :goreleaser)
   end
 
   test do
