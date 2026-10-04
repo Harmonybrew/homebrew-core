@@ -12,9 +12,14 @@ class GitlabCiLinter < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X gitlab.com/orobardet/gitlab-ci-linter/config.VERSION=#{version}
       -X gitlab.com/orobardet/gitlab-ci-linter/config.REVISION=#{tap.user}
       -X gitlab.com/orobardet/gitlab-ci-linter/config.BUILDTIME=#{time.iso8601}
