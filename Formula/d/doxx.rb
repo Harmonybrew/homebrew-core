@@ -7,7 +7,8 @@ class Doxx < Formula
   head "https://github.com/bgreenwell/doxx.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "555f47cb54596cf8513fc27820a8d10e3a91f70f19e4d7c1868578d1406b4a30"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "58b4df458117d83eb700df21608b073bc583604885bda316fc13ffcf6988cdbd"
   end
 
   depends_on "rust" => :build
