@@ -7,7 +7,8 @@ class Changie < Formula
   head "https://github.com/miniscruff/changie.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6cd02a6679e71530e81a7f13b25818592e9395e744da06c66cbbf0647f7fb4f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "49b0f77947a13e584eabb61624b3977507e3e2f3e04b56e91083b1685916bb3c"
   end
 
   depends_on "go" => :build
