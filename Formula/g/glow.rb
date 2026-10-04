@@ -7,20 +7,27 @@ class Glow < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ffdf326f03c13d8caeebc20173bf85c11630f769850501d9680c53b2ebb40f2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "511f68dc8ea5aee3135bb6d85658af9514e3cb1b8ea0b1f163991357ecfec1ae"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.Version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}")
 
     generate_completions_from_executable(bin/"glow", shell_parameter_format: :cobra)
   end
 
   test do
     test_file = testpath/"test.md"
-    test_file.write <<~EOS
+    test_file.write <<~MARKDOWN
       # header
 
       **bold**
@@ -28,7 +35,7 @@ class Glow < Formula
       ```
       code
       ```
-    EOS
+    MARKDOWN
 
     # failed with Linux CI run, but works with local run
     # https://github.com/charmbracelet/glow/issues/454
