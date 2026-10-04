@@ -13,7 +13,8 @@ class E1s < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4c0a5ce7acc74d8761967bbc532323111c87f1ddff0fba02377e6475a787bf2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "70e6934e48740f41a90061f39975fbe8584d483c46d750b86c57763819b573c8"
   end
 
   depends_on "go" => :build
