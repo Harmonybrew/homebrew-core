@@ -12,10 +12,13 @@ class Flatbuffers < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "89c2620e47f1c1876a2992bc4a3ce9db631836c019e66bb572b2c31162daf042"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91b6eccc2520d2b9bd5d7719f2eae30516903a0afb7cc1bb42ae3bbc385ec9b2"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build",
