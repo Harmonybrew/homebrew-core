@@ -14,7 +14,8 @@ class CfrDecompiler < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7fb155d6c83022720218c7d70e266796dad564ac7aaac38d4efd822839beaa2a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae6ed156d60c5e03fead6b34a444a3f91de7c8bd9290c495d4374b840c4ab756"
   end
 
   depends_on "maven" => :build
