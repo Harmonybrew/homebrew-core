@@ -6,7 +6,8 @@ class Apachetop < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9abd26cccfe22cefb7814ca8dba7202f02b3218388ce801a05aed1aeec7bf1be"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0543f2efc6aa2b3c8e5fbe7eca45f3fe74f24b770a81aaff97458632f2d8dc0"
   end
 
   depends_on "autoconf" => :build
@@ -25,8 +26,8 @@ class Apachetop < Formula
 
     system "./configure", "--mandir=#{man}",
                           "--with-logfile=#{var}/log/apache2/access_log",
-                          "--with-adns=#{Formula["adns"].opt_prefix}",
-                          "--with-pcre2=#{Formula["pcre2"].opt_prefix}",
+                          "--with-adns=#{formula_opt_prefix("adns")}",
+                          "--with-pcre2=#{formula_opt_prefix("pcre2")}",
                           *std_configure_args
     system "make", "install"
   end
