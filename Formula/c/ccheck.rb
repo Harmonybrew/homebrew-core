@@ -7,7 +7,8 @@ class Ccheck < Formula
   head "https://github.com/nerdlem/ccheck.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ebd4455968fd4eb33a674e3589448f62b8cf60757b1cf3f04a81159272e1785e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6518ce1a748f604df0ac8ebc68710144711714493e1f0b5f2f3890f5cd1fa990"
   end
 
   depends_on "go" => :build
