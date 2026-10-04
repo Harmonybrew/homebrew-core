@@ -14,7 +14,8 @@ class Fish < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b69900762789eb3d807fa99ee29bfddcc5e8ed7e33c1ad368cf461b5112f5ad2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "852e9fa711d95d1170a104db96caa8fe44787a8660ede7d2fb84b5bf233f7db8"
   end
 
   depends_on "cmake" => :build
