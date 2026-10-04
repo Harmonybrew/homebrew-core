@@ -7,13 +7,20 @@ class Gat < Formula
   head "https://github.com/koki-develop/gat.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e708abb427a177ce52daf63132dbc6ebde656333ffa433f3a08de33f977bec59"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "debbe54559433f8f3dbb59ae3983a8acf850e617770bb65d312b656df5582b93"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/koki-develop/gat/cmd.version=v#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X github.com/koki-develop/gat/cmd.version=v#{version}")
   end
 
   test do
