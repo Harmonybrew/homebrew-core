@@ -8,11 +8,12 @@ class Ctags < Formula
     url "https://downloads.sourceforge.net/project/ctags/ctags/5.8/ctags-5.8.tar.gz"
     sha256 "0e44b45dcabe969e0bbbb11e30c246f81abe5d32012db37395eb57d66e9e99c7"
 
-    # also fixes https://sourceforge.net/p/ctags/bugs/312/
     # merged upstream but not yet in stable
     patch :p2 do
       url "https://gist.githubusercontent.com/naegelejd/9a0f3af61954ae5a77e7/raw/16d981a3d99628994ef0f73848b6beffc70b5db8/Ctags%20r782"
       sha256 "26d196a75fa73aae6a9041c1cb91aca2ad9d9c1de8192fce8cdc60e4aaadbcbb"
+      type :backport
+      resolves "https://sourceforge.net/p/ctags/bugs/312/"
     end
 
     # Use Debian patch to fix build with glibc 2.34+
@@ -20,6 +21,7 @@ class Ctags < Formula
       on_linux do
         url "https://sources.debian.org/data/main/e/exuberant-ctags/1%3A5.9~svn20110310-18/debian/patches/use-conventional-unused-marker.patch"
         sha256 "65e92a8472e00386466888e441fd0f1223aabcf1d3812102f41fa34be003a668"
+        type :unofficial
       end
     end
   end
@@ -30,7 +32,8 @@ class Ctags < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b06c0e136ed0562fff3cc7090346836b4a365e33e0510d1f4a5ed02f3a595bf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "51463dcb422cb7b4360d1d027cbbaef743bc640899f74c7784f3aac9ffa8409b"
   end
 
   head do
