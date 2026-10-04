@@ -14,7 +14,8 @@ class F2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "49e32000cda93047930525cdef7f6c2510a072fe830cc1e5a8f76d67bec570b1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "813f28e8f13753d7df5444af12ef68323c9a8c3e44e746daaf5f7063733a955c"
   end
 
   depends_on "go" => :build
