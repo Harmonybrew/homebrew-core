@@ -55,14 +55,11 @@ class GobjectIntrospection < Formula
   patch :DATA
 
   def install
-    venv = virtualenv_create(libexec, "python3.14")
+    venv = virtualenv_create(libexec, python3)
     venv.pip_install resources
     ENV.prepend_path "PATH", venv.root/"bin"
 
     ENV["GI_SCANNER_DISABLE_CACHE"] = "true"
-    if OS.mac? && MacOS.version == :ventura && DevelopmentTools.clang_build_version == 1500
-      ENV.append "LDFLAGS", "-Wl,-ld_classic"
-    end
 
     inreplace "giscanner/transformer.py", "/usr/share", "#{HOMEBREW_PREFIX}/share"
     inreplace "meson.build",
