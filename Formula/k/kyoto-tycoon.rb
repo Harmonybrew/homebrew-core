@@ -12,7 +12,8 @@ class KyotoTycoon < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ea848fc24ef9c58e460cdf4f7a73e2ad014b8806ad2a98593812a500421e4cb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "30a20f9757f7885ecc6f2ca23a1dffad9e9cf551d1dfba0818bfc6acedd38200"
   end
 
   depends_on "lua" => :build
