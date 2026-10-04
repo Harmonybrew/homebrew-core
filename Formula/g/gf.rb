@@ -7,7 +7,8 @@ class Gf < Formula
   head "https://github.com/gogf/gf.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "26579e08e833c95b27d38ac5094f1ee0b64b10bbb05bdc4c0bba1ad3ff437849"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "60d57562b532d37875fea4cf90460a559b432aed334dc920a38e0da23eeb2547"
   end
 
   depends_on "go" => [:build, :test]
