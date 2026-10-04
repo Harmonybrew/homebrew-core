@@ -6,7 +6,8 @@ class Cocogitto < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "41ead8f1b37368c2e444752af066c78c9609947cb9a6ca9ce8521a802a321ef7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b82d6f76cf54c0b06dbf1261d27ac81051dd5b70776f74c26272555501fb2e1"
   end
 
   depends_on "pkgconf" => :build
@@ -14,6 +15,12 @@ class Cocogitto < Formula
   depends_on "libgit2"
 
   conflicts_with "cogapp", "cog", because: "both install `cog` binaries"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     ENV["LIBGIT2_NO_VENDOR"] = "1"
@@ -36,7 +43,7 @@ class Cocogitto < Formula
     assert_equal "No errored commits", shell_output("#{bin}/cog check 2>&1").strip
 
     require "utils/linkage"
-    library = Formula["libgit2"].opt_lib/shared_library("libgit2")
+    library = formula_opt_lib("libgit2")/shared_library("libgit2")
     assert Utils.binary_linked_to_library?(bin/"cog", library),
            "No linkage with #{library.basename}! Cargo is likely using a vendored version."
   end
