@@ -6,7 +6,8 @@ class Gptfdisk < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85af2fe6108484e85a60199bff47218d8885138e648e7a0670f8120137c4a932"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0486abab2c77c081c752ef9a1111ceb9a737cda62b54e627d0675e1ca0706eb1"
   end
 
   depends_on "popt"
