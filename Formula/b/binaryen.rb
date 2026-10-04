@@ -12,7 +12,8 @@ class Binaryen < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "74b426a544aeadd277b78c7c09ff7ee6eb4bd74b0fe3fe665d0d6b65e12190da"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "39876bebe759879bdb17fb58468712d8dabdd6af982543471ad177ddc9a8428a"
   end
 
   depends_on "cmake" => :build
