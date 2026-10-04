@@ -7,7 +7,8 @@ class Cariddi < Formula
   head "https://github.com/edoardottt/cariddi.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "da44843ca12210d887888e3d4b12500bcb90ca08c716c205a175a75537886d9d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d18c493b3b44836aa450ef6b098cd7687f30d8e6a772be1eefeeb6db0afea65"
   end
 
   depends_on "go" => :build
