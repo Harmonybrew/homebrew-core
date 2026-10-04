@@ -7,7 +7,8 @@ class Dbxml < Formula
   revision 4
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc193a13216b187971f83b51d4b52ec98c87d235c63b677f5c5f966c418b8ed1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e45409eac5efc0ccc04730e3c3b99617ea7c5b8720bf0665afb497910740f1a8"
   end
 
   deprecate! date: "2026-04-18", because: :unmaintained
