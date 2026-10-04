@@ -6,7 +6,8 @@ class AskCli < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "72ae718ea091d756a85984aa5591ff1459c4b93248b1200f55c5f7ddd623b826"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e3af5d61e7d90d0f5b689ff4c47c9c029073a60cc7049eae9ebf5dd3f60da8d"
   end
 
   depends_on "node"
