@@ -7,10 +7,13 @@ class Frozen < Formula
   head "https://github.com/serge-sans-paille/frozen.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e812cd7967525efa81fef981f6423daa6730e85e279472c9b7e03f500928007"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6105c263e4ad1bcfe0550f09ef7510fcea8b4ecf54313987fcfbdf04681b1386"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
