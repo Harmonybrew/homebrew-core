@@ -14,7 +14,8 @@ class DocbookXsl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "95b956c309c83ba3fa414649d05093264291f4710885247020b9d3ab7a625770"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "900ecaa1f21bd62538c7cc65425c380fb6a4cce6a8f8b57d8a8f19de2367f228"
   end
 
   depends_on "docbook"
