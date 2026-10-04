@@ -12,7 +12,8 @@ class Aptly < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6a2caa2d0734d69eef0da0a50cf00bbea77f5c5a59d511816ad77c7f0e25bbb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f295d00592b4952f61fdc3ece875def2487b3e78698b023b598c851671ef35e4"
   end
 
   depends_on "go" => :build
