@@ -5,16 +5,19 @@ class AwsCEventStream < Formula
   sha256 "c3817ab04bf9c70fa3582a31243666a9a643ebe45f121f58d5fef5ff4787f8e0"
   license "Apache-2.0"
   revision 1
-  compatibility_version 1
+  compatibility_version 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "00ddc98660c48230a1eb8e3b6f1bacd1c35f9731f944752038b13dba19d87b23"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5ed49af0563cbffc6349cbc0f859d29802ca7cf5ffd4269a0b66b16e7c42a57"
   end
 
   depends_on "cmake" => :build
   depends_on "aws-c-common"
   depends_on "aws-c-io"
   depends_on "aws-checksums"
+
+  deny_network_access!
 
   def install
     args = ["-DBUILD_SHARED_LIBS=ON"]
@@ -51,7 +54,7 @@ class AwsCEventStream < Formula
       }
     C
     system ENV.cc, "test.c", "-o", "test", "-L#{lib}", "-laws-c-event-stream",
-                   "-L#{Formula["aws-c-common"].opt_lib}", "-laws-c-common"
+                   "-L#{formula_opt_lib("aws-c-common")}", "-laws-c-common"
     system "./test"
   end
 end
