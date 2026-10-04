@@ -6,10 +6,13 @@ class Eventpp < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0f86d4a2a1e8c92a979e767914442e01e9ca55b2974a62dad8918527ab18a9d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc005cc40e4c290a051a8896a7f5cedb8ed3f402c05a01763e8c148dbd655a02"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
