@@ -7,7 +7,8 @@ class DockerMachineDriverVultr < Formula
   head "https://github.com/vultr/docker-machine-driver-vultr.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d36d91d0833660808fb039b4a74b1fb5ed8266e9b84983d345dddc171646b8ce"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b275f9ebeb4e8e0fff2a24ba1e6ef6bf683780d69cc6627cf3e3348cac1049c5"
   end
 
   depends_on "go" => :build
