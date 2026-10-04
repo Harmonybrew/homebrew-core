@@ -7,13 +7,20 @@ class Goat < Formula
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c97449bf826907971f0d4ef7b7b0a0c743548568f42913d995984a2d592f143f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "01d430339ee190adef59c17760a78199a5fe071a741bf0f40dce9a646638f019"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
