@@ -12,10 +12,13 @@ class Geographiclib < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "39106ddb02406395cb4b0d00ba78759a9148b16ab43046f24dd88eae0e008bb3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6780170ac7bd379aef5d4363190d33a11ae8c4703b8e40c6e54aca115d8d1491"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = ["-DEXAMPLEDIR="]
