@@ -7,7 +7,8 @@ class Cgrep < Formula
   head "https://github.com/awgn/cgrep.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e5d5914b59516b10652efb3fa2f54a72e99a9b01025fbf46a94ee4cd3be63790"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea2000af5cb9528d834e9c250caf7c030102c5cf3ea885f6932966c8cd8fe8c0"
   end
 
   depends_on "cabal-install" => :build
@@ -19,8 +20,14 @@ class Cgrep < Formula
 
   conflicts_with "aerleon", because: "both install `cgrep` binaries"
 
-  def install
+  deny_network_access!
+
+  def fetch
     system "cabal", "v2-update"
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
+  end
+
+  def install
     system "cabal", "v2-install", *std_cabal_v2_args
   end
 
