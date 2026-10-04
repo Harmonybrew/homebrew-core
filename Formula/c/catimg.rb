@@ -7,10 +7,13 @@ class Catimg < Formula
   head "https://github.com/posva/catimg.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e28dabbaa97ac0eb598ec76bc38d1eb8ccc59f42174fa8b77fb483bb03480ce0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2f0869b2d9ee692b429fc3735fd22cbf9388d7eab342ff8a804f1d672167136"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = %W[-DMAN_OUTPUT_PATH=#{man1}]
