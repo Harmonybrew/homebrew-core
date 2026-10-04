@@ -15,6 +15,8 @@ class Aespipe < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "72ca8de67d273859a9ca795831c8b2f632a0826a4533c105981cfd7831e37790"
   end
 
+  deny_network_access!
+
   def install
     system "./configure", "--prefix=#{prefix}"
     system "make", "install"
