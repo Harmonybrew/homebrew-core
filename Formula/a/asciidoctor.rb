@@ -6,7 +6,8 @@ class Asciidoctor < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a8ac38113fdf1383f0eaa82666877f056ceddf6719dd71b5cabf8dc697c45f0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4af68c0ae2b55cc5385e75563842ce2be26069356f18b1a24f4e0ae76dfdea57"
   end
 
   # Some gems require >= ruby 2.7
