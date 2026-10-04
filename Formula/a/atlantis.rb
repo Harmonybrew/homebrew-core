@@ -12,16 +12,22 @@ class Atlantis < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2142169a81d6d2c0a345d9b020e27828bc6215be879f493d75d8e099dbc5890"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0fd76f5e15dd40785706e8dc1bd747b052d24b5382392dacaaf29a75cee0c77d"
   end
 
   depends_on "go" => :build
   depends_on "opentofu" => :test
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     # The commit variable only displays 7 characters, so we can't use #{tap.user} or "Homebrew".
     ldflags = %W[
-      -s -w
       -X main.version=#{version}
       -X main.commit=brew
       -X main.date=#{time.iso8601}
