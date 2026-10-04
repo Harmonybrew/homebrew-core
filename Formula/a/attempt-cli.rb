@@ -7,10 +7,17 @@ class AttemptCli < Formula
   head "https://github.com/MaxBondABE/attempt.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b574a9f222745cdf2d672cfd6d06ed8080e6c55f674b2146d6a5ee6dbf962ef"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f79d74608a2f5db9b083bf5cc5799fb4012a78a3ee91066715ed779217dc95ed"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
