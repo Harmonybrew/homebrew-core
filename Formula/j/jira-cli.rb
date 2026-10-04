@@ -15,9 +15,14 @@ class JiraCli < Formula
 
   conflicts_with "go-jira", because: "both install `jira` binaries"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/ankitpokhrel/jira-cli/internal/version.Version=#{version}
       -X github.com/ankitpokhrel/jira-cli/internal/version.GitCommit=#{tap.user}
       -X github.com/ankitpokhrel/jira-cli/internal/version.SourceDateEpoch=#{time.to_i}
