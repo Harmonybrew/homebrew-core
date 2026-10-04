@@ -7,17 +7,21 @@ class Acpica < Formula
   head "https://github.com/acpica/acpica.git", branch: "master"
 
   livecheck do
-    url "https://www.intel.com/content/www/us/en/download/776303/acpi-component-architecture-downloads-unix-format-source-code-and-build-environment-with-an-intel-license.html"
+    url "https://www.intel.com/content/www/us/en/download/776303/acpi-component-architecture-downloads-unix-format-source-code-and-build-environment-with-an-intel-license.html",
+        user_agent: :browser
     regex(/href=.*?acpica-unix[._-]v?(\d+(?:\.\d+)*)\.t/i)
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "edfb519f92e42303f7ddda94bb5c2a118f465c1dc87082622c2aff4c484c96ae"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7408ade4c0f64ee070dc4aed8525cf9d4384ce262a634cfd493b9f015f744892"
   end
 
   uses_from_macos "bison" => :build
   uses_from_macos "flex" => :build
   uses_from_macos "m4" => :build
+
+  deny_network_access!
 
   def install
     # ACPI_PACKED_POINTERS_NOT_SUPPORTED:
