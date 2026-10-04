@@ -11,8 +11,14 @@ class Bento < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w  -X github.com/warpstreamlabs/bento/internal/cli.Version=#{version} -X main.Version=#{version}"
+    ldflags = "-X github.com/warpstreamlabs/bento/internal/cli.Version=#{version} -X main.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/bento"
   end
 
@@ -31,7 +37,6 @@ class Bento < Formula
         stdout: {}
     YAML
 
-    output = shell_output("echo foobar | bento -c #{testpath}/config.yaml")
-    assert_match "FOOBAR", output
+    assert_match "FOOBAR", pipe_output("#{bin}/bento -c #{testpath}/config.yaml", "foobar", 0)
   end
 end
