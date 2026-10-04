@@ -8,7 +8,8 @@ class LuaAT54 < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "988fb821d78f82710df64c5015a3bb820995af0219b0f7f54be3ff1855357a4f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "df90aeb9b58e4ca338b69c62faabba4351ea30986aa13bf6570e1f56e0ba8a2d"
   end
 
   keg_only :versioned_formula
