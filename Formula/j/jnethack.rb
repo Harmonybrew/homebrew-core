@@ -31,9 +31,11 @@ class Jnethack < Formula
     file "Patches/jnethack/0002-unix-japanese-defines.patch"
   end
 
-  # HarmonyOS libc is not glibc but it does provide backtrace(3).
-  patch do
-    file "Patches/jnethack/0003-ohos-panictrace-libc.patch"
+  if OS.ohos?
+    # HarmonyOS libc is not glibc but it does provide backtrace(3).
+    patch do
+      file "Patches/jnethack/0003-ohos-panictrace-libc.patch"
+    end
   end
 
   def install
