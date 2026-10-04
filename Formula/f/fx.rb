@@ -7,13 +7,22 @@ class Fx < Formula
   head "https://github.com/antonmedv/fx.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7aede44d0111f939fa1de38506cf387bdf4040200d778198bab5b810a479e3d6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e4e3f65a3d0612fae61d70009f69ac561255e2dd35009dbde215caf43eaac78"
   end
 
   depends_on "go" => :build
 
+  conflicts_with "fx-agent", because: "both install an `fx` binary"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
     generate_completions_from_executable(bin/"fx", "--comp")
   end
 
