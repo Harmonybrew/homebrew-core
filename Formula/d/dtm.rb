@@ -7,7 +7,8 @@ class Dtm < Formula
   head "https://github.com/dtm-labs/dtm.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e122c723492925f38073daf6c54ad949ef10654d7a37a887ce29d703e04c25c3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e04041ef1dc1c4461b0fb3e5ed76203b43a0e200386e1b504ee214ac7abf69e"
   end
 
   depends_on "go" => :build
