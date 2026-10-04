@@ -7,7 +7,8 @@ class GnomeThemesExtra < Formula
   revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d8ce8dbc04d30e36ac0999c124443f5927d24d9827de7c51a72a74a8c4c6c6f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "151ce1612be4eafcb9881f70233f6a5fb30130037ff4510e6631c31c70eb3c37"
   end
 
   deprecate! date: "2024-12-10", because: :repo_archived
@@ -37,7 +38,7 @@ class GnomeThemesExtra < Formula
 
   def install
     # To find gtk-update-icon-cache
-    ENV.prepend_path "PATH", Formula["gtk+"].opt_libexec
+    ENV.prepend_path "PATH", formula_opt_libexec("gtk+")
     system "./configure", "--disable-gtk3-engine",
                           "--disable-silent-rules",
                           *std_configure_args
