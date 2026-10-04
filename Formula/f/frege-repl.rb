@@ -8,7 +8,8 @@ class FregeRepl < Formula
   revision 3
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a85339dbf405d4d4809ba00568f473c323d17818f738555a1a9a34a4f072b7dc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "99cfac73ddc4b4207d5ef256ac3706cc5571829d3cee0dd8662f84ed110d66df"
   end
 
   # Last release on 2015-10-18, last commit on 2019-02-22.
@@ -21,7 +22,7 @@ class FregeRepl < Formula
   def install
     rm(Dir["bin/*.bat"])
     libexec.install "bin", "lib"
-    (bin/"frege-repl").write_env_script libexec/"bin/frege-repl", JAVA_HOME: Formula["openjdk@17"].opt_prefix
+    (bin/"frege-repl").write_env_script libexec/"bin/frege-repl", JAVA_HOME: formula_opt_prefix("openjdk@17")
   end
 
   test do
