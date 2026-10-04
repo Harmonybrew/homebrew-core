@@ -7,14 +7,21 @@ class Babelfish < Formula
   head "https://github.com/bouk/babelfish.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "07125eba26c1d8c8d8dba42ae9d5a5c22e106cb0c6a80d89ddf08b62ee2a83ef"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd93217847ec7e6fda1da51e29aee7233b5ffa0db254c5c0a89abe40d42fa241"
   end
 
   depends_on "go" => :build
   depends_on "fish" => :test
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-w -s", gcflags: "all=-l -B -wb=false")
+    system "go", "build", *std_go_args(gcflags: "all=-l -B -wb=false")
     fish_function.install "babel.fish"
   end
 
