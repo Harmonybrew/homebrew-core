@@ -399,7 +399,6 @@ class AwsSamCli < Formula
   def install
     ENV["AWS_CRT_BUILD_USE_SYSTEM_LIBCRYPTO"] = "1"
 
-    python3 = "python3.14"
     venv = virtualenv_create(libexec, python3, system_site_packages: false)
     venv.pip_install resources.reject { |r| ["awscrt", "aws-lambda-rie"].include?(r.name) }
     # CPU detection is available in AWS C libraries
@@ -416,7 +415,7 @@ class AwsSamCli < Formula
         with_env(CGO_ENABLED: "0", GOOS: "linux", GOARCH: goarch) do
           output = rapid_dir/"aws-lambda-rie-#{arch}"
           rm(output)
-          system "go", "build", "-buildvcs=false", *std_go_args(ldflags: "-s -w", output:), "./cmd/aws-lambda-rie"
+          system "go", "build", "-buildvcs=false", *std_go_args(output:), "./cmd/aws-lambda-rie"
         end
       end
     end
