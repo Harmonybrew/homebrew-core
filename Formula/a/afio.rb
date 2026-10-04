@@ -8,7 +8,8 @@ class Afio < Formula
   head "https://github.com/kholtman/afio.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d337d6d697bf8c8ad943503e6bf00962d3174ae705e173b418867ee4edf1ebe"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9689a370e1b6ce8902cacfe945e093b955deaa31d404bd06a1b8ce30b0f1fe78"
   end
 
   deny_network_access!
