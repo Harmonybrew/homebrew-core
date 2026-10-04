@@ -7,17 +7,23 @@ class Gdu < Formula
   head "https://github.com/dundee/gdu.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bbf91400cb3b2f58b19ea06a548da81c8901047dca5409140522c3c4fa9c37e3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f7188db7d0989c304e7a434d199e5ac747326435d0a6aa8084a059e8a1ce081"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     user = Utils.safe_popen_read("id", "-u", "-n")
     major = version.major
 
     ldflags = %W[
-      -s -w
       -X "github.com/dundee/gdu/v#{major}/build.Version=v#{version}"
       -X "github.com/dundee/gdu/v#{major}/build.Time=#{time}"
       -X "github.com/dundee/gdu/v#{major}/build.User=#{user}"
