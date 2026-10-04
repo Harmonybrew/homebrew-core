@@ -12,12 +12,17 @@ class Gdu < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     user = Utils.safe_popen_read("id", "-u", "-n")
     major = version.major
 
     ldflags = %W[
-      -s -w
       -X "github.com/dundee/gdu/v#{major}/build.Version=v#{version}"
       -X "github.com/dundee/gdu/v#{major}/build.Time=#{time}"
       -X "github.com/dundee/gdu/v#{major}/build.User=#{user}"
