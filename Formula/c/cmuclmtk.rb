@@ -5,17 +5,13 @@ class Cmuclmtk < Formula
   sha256 "d23e47f00224667c059d69ac942f15dc3d4c3dd40e827318a6213699b7fa2915"
   license "BSD-2-Clause"
 
-  # We check the "cmuclmtk" directory page since versions aren't present in the
-  # RSS feed as of writing.
-  livecheck do
-    url "https://sourceforge.net/projects/cmusphinx/files/cmuclmtk/"
-    regex(%r{href=.*?/v?(\d+(?:\.\d+)+)/?["' >]}i)
-    strategy :page_match
+  bottle do
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "98116e78b323aa44171c891dc8351c932f7c24c5965e4fd04856f0c92c7966c9"
   end
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d370245ac29e65dc90e51a0ca9691078f8dd24b82c27a3a34ea3e1fc01c747c2"
-  end
+  deprecate! date: "2026-07-18", because: :unmaintained
+  disable! date: "2027-01-18", because: :unmaintained
 
   depends_on "pkgconf" => :build
 
