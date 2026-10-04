@@ -7,7 +7,8 @@ class Cgoban < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd13132adc2b3b0a63bbfa014958dfdb00f8a345d7d9e73fe175981260a5afe2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "67e37eb40d6e83bb5b8b9690824ed24973298fd374d42c3facd3e76035a7d126"
   end
 
   depends_on "libice"
@@ -20,8 +21,8 @@ class Cgoban < Formula
                           "--prefix=#{prefix}",
                           "--mandir=#{man}",
                           "--with-x",
-                          "--x-includes=#{Formula["libx11"].opt_include}",
-                          "--x-libraries=#{Formula["libx11"].opt_lib}"
+                          "--x-includes=#{formula_opt_include("libx11")}",
+                          "--x-libraries=#{formula_opt_lib("libx11")}"
     system "make", "install"
   end
 
