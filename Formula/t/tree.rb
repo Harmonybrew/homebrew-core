@@ -11,13 +11,17 @@ class Tree < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "d4783c4b2549ed5423cf90f4ec32c7dcee9be855f13efad7a845b631f407c66f"
   end
 
+  deny_network_access!
+
   def install
     # OpenHarmony is Linux but uses musl libc which lacks the GNU extension
     # strverscmp. The original check (!__linux__ || __ANDROID__) skips the
     # built-in implementation on Linux, assuming glibc. Check __GLIBC__ instead.
-    inreplace "strverscmp.c",
-              "#if !defined(__linux__) || defined(__ANDROID__)",
-              "#if !defined(__GLIBC__)"
+    if OS.ohos?
+      inreplace "strverscmp.c",
+                "#if !defined(__linux__) || defined(__ANDROID__)",
+                "#if !defined(__GLIBC__)"
+    end
     system "make", "install", "PREFIX=#{prefix}", "MANDIR=#{man}"
   end
 
