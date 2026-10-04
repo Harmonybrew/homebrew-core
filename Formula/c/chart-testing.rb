@@ -9,7 +9,8 @@ class ChartTesting < Formula
   head "https://github.com/helm/chart-testing.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "acff43f17ed07578b46b78ed773c1ea17c3650ec8fed90b6021ee2f5e83ca146"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "01dcd15dfe9b3716a92da267b52810af93eaa58989b1bc56de1037c1a6811862"
   end
 
   depends_on "go" => :build
@@ -19,11 +20,16 @@ class ChartTesting < Formula
 
   conflicts_with "coreos-ct", because: "both install `ct` binaries"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     # Fix default search path for configuration files, needed for ARM
     inreplace "pkg/config/config.go", "/usr/local/etc", etc
     ldflags = %W[
-      -s -w
       -X github.com/helm/chart-testing/v#{version.major}/ct/cmd.Version=#{version}
       -X github.com/helm/chart-testing/v#{version.major}/ct/cmd.GitCommit=#{Utils.git_head}
       -X github.com/helm/chart-testing/v#{version.major}/ct/cmd.BuildDate=#{time.strftime("%F")}
