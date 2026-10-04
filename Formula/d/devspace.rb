@@ -12,7 +12,8 @@ class Devspace < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e857b79a3245140867721bf0d844a39d1906e82a035360a7e638e6d60911839"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a55db889bbd2094c64741fea2e3636eec766aa16e57abd1dce699e80825b278"
   end
 
   depends_on "go" => :build
