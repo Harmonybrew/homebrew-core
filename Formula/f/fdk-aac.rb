@@ -6,7 +6,8 @@ class FdkAac < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c1dd86503299892386b33443e6c478636171e6af5c94a224439aa9fe1752caf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c46c5aea5b551fb2b5b23f68b38bd182f7fc6bc403e37b9b000d24c0b13aa65"
   end
 
   head do
@@ -16,6 +17,9 @@ class FdkAac < Formula
     depends_on "automake" => :build
     depends_on "libtool" => :build
   end
+
+  deprecate! date: "2026-09-13", because: "does not meet the license policy"
+  disable! date: "2026-09-13", because: "does not meet the license policy"
 
   def install
     system "./autogen.sh" if build.head?
