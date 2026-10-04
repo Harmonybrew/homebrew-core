@@ -6,7 +6,8 @@ class Bar < Formula
   license "Zlib"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d83753e0cddaa61e580c7c8cbd017fe8e5d407b55fb0df9cb9d1b76a6c7d365a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "561758a3957b6f3a3c3f0ee6b515545b5dfdfcda48907435371842edc0cc433a"
   end
 
   deprecate! date: "2026-01-05", because: "is not available via HTTPS"
