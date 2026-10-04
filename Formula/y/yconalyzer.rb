@@ -6,8 +6,14 @@ class Yconalyzer < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "86b7257e21a6f2454080d34d426331034a2825b5d9dec7a2b0e2962d1a35747b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "409c04e695a5aad96e07b3fa2876f92b71a57b44e50447dba11f7305b39c9f3e"
   end
+
+  # Last release on 2010-06-29. Also zero installs in last 90 days:
+  # "install: 0 (30 days), 0 (90 days), 20 (365 days)"
+  deprecate! date: "2026-06-05", because: :unmaintained
+  disable! date: "2027-06-05", because: :unmaintained
 
   uses_from_macos "libpcap"
 
@@ -16,6 +22,8 @@ class Yconalyzer < Formula
   patch :p0 do
     url "https://raw.githubusercontent.com/Homebrew/homebrew-core/1cf441a0/Patches/yconalyzer/1.0.4.patch"
     sha256 "a4e87fc310565d91496adac9343ba72841bde3b54b4996e774fa3f919c903f33"
+    type :unofficial
+    resolves "https://sourceforge.net/p/yconalyzer/bugs/3/"
   end
 
   def install
