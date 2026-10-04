@@ -20,27 +20,54 @@ class Doxygen < Formula
 
   depends_on "bison" => :build
   depends_on "cmake" => :build
+  depends_on "fmt" unless OS.ohos?
+  depends_on "spdlog" unless OS.ohos?
 
   uses_from_macos "flex" => :build, since: :big_sur
   uses_from_macos "python" => :build
+  uses_from_macos "sqlite" unless OS.ohos?
 
-  patch do
-    file "Patches/doxygen/structured_binding.patch"
-  end
+  if OS.ohos?
+    # OHOS's toolchain cannot compile this C++17 structured binding in dotrunner.cpp.
+    patch do
+      file "Patches/doxygen/structured_binding.patch"
+    end
 
-  patch do
-    file "Patches/doxygen/disable_lto.patch"
+    # The OHOS toolchain cannot link doxygen with LTO, so turn interprocedural optimization off.
+    patch do
+      file "Patches/doxygen/disable_lto.patch"
+    end
   end
 
   def install
-    system "cmake", "-S", ".", "-B", "build",
-                    "-DPython_EXECUTABLE=#{which("python3")}",
-                    *std_cmake_args
-    system "cmake", "--build", "build"
-    system "cmake", "--install", "build"
+    if OS.ohos?
+      system "cmake", "-S", ".", "-B", "build",
+                      "-DPython_EXECUTABLE=#{which("python3")}",
+                      *std_cmake_args
+      system "cmake", "--build", "build"
+      system "cmake", "--install", "build"
 
-    system "cmake", "-S", ".", "-B", "build", "-Dbuild_doc=1", *std_cmake_args
-    man1.install buildpath.glob("build/man/*.1")
+      system "cmake", "-S", ".", "-B", "build", "-Dbuild_doc=1", *std_cmake_args
+      man1.install buildpath.glob("build/man/*.1")
+    else
+      # Remove bundled dependencies
+      rm_r(%w[
+        deps/fmt
+        deps/spdlog
+        deps/sqlite3
+      ])
+
+      args = %W[
+        -DPython_EXECUTABLE=#{which("python3")}
+        -Duse_sys_fmt=ON
+        -Duse_sys_spdlog=ON
+        -Duse_sys_sqlite3=ON
+      ]
+
+      system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
+      system "cmake", "--build", "build"
+      system "cmake", "--install", "build"
+    end
   end
 
   test do
