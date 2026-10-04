@@ -7,7 +7,8 @@ class Functionalplus < Formula
   head "https://github.com/Dobiasd/FunctionalPlus.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "23569962247034b419c64fdd2eec47c2f2bb73247982732bfe4de58feeaf9956"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8074cb4f78b0da24b88028cd8fa449c54ab92f2f77bff480e8fec33443938193"
   end
 
   depends_on "cmake" => :build
