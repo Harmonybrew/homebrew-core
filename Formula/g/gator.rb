@@ -7,16 +7,20 @@ class Gator < Formula
   head "https://github.com/open-policy-agent/gatekeeper.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b666e43a2e766d5cafa5eddd364b1e33d33ff670f264dd899c23e67d0fec973d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6eba14989dbffa36692cee1345ebba1a2cec2a6db10f95506e493e8d366b84d5"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/open-policy-agent/gatekeeper/v3/pkg/version.Version=#{version}
-    ]
+    ldflags = %W[-X github.com/open-policy-agent/gatekeeper/v3/pkg/version.Version=#{version}]
     system "go", "build", *std_go_args(ldflags:), "./cmd/gator"
 
     generate_completions_from_executable(bin/"gator", shell_parameter_format: :cobra)
