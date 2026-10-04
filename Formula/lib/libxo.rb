@@ -6,7 +6,8 @@ class Libxo < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5cc7060a261f395bced99ad979dfd8479ff358d4a1addeaa2bdd87633af8e52e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e630b82bfe28d84f931153b30ca2c9296795e7f59fb4e5a8f54f9bbe7835d9b"
   end
 
   depends_on "byacc" => :build # the XPath parser needs byacc, not bison
