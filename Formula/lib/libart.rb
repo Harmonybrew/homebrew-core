@@ -13,7 +13,8 @@ class Libart < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3da39f09e436f3573a89c562171b5f654c67d9ee0b74c55bc7588d157480d21d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d0ad095f2a34402fa6434c5f09c57e62b96bd11bf2a355e7db2f2a3e068fa93"
   end
 
   deprecate! date: "2026-07-17", because: :repo_archived
