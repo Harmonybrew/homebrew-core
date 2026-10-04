@@ -6,7 +6,8 @@ class Cwalk < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b568102662036648b31013f11346d9f5604e3df4b493c9676b8c14f5bfd87ad8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "330c5f4c1f5b74ad989c79d811d55882ecf6d22feba18aecf85fdecfeb5f4fa4"
   end
 
   depends_on "cmake" => :build
