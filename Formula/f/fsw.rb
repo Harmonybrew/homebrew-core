@@ -6,7 +6,8 @@ class Fsw < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6f0095fd7a9a2a14e358bace6f8623e255407fddbedb2ae09dfdd939295aa19"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "80bb3384c345b3c39470f4b7d3be30f571cb081f4262949dbfc9e6709d1893fd"
   end
 
   # https://github.com/emcrisostomo/fsw/commit/36152c3d1ea3495420bdef809ddaff0fa972ab77
