@@ -15,10 +15,17 @@ class GolangMigrate < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dced0f1352e66942f514e7e4a47313368564628c4c8f51c1d045e35331d2e3e3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "46a27581e780692a7aea18503bf00146d9e48eca066e796d2ced354db81b4ae6"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "make", "VERSION=v#{version}"
