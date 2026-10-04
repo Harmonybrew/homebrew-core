@@ -12,7 +12,8 @@ class C2patool < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "47120e22af502524fc27c3048c66852cc9f0bb98523bd3fb3449963bce0d9902"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d527dfe14deb6324eec61c9fc2e8609d9fad85ca49614413e75fc8e266b90961"
   end
 
   depends_on "pkgconf" => :build
@@ -20,7 +21,7 @@ class C2patool < Formula
   depends_on "openssl@4"
 
   def install
-    ENV["OPENSSL_DIR"] = Formula["openssl@4"].opt_prefix
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
     system "cargo", "install", *std_cargo_args(path: "cli")
   end
 
