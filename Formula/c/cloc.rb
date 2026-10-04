@@ -7,7 +7,8 @@ class Cloc < Formula
   head "https://github.com/AlDanial/cloc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff03927c625d35244749babef387d2f4fb73d83e83cdd3cdd38d71a95b1ea8fa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a7d647c484ca052c93ff8ae0eae57b407cb30179502c0f1d343ca17833183520"
   end
 
   uses_from_macos "perl"
@@ -60,6 +61,8 @@ class Cloc < Formula
       sha256 "d535b7954d64da1ac1305b1fadf98202769e3599376854b2ced90c382beac056"
     end
   end
+
+  deny_network_access!
 
   def install
     ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
