@@ -12,18 +12,24 @@ class BuildpulseTestReporter < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3c2861e0d78e67c935c738b25e38655bc79d370789d27da59396d346472f1f1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26b7645f6b055f96eb025c62b21b4f100ae82c90a89dc4c24bc63e8f951fe8a2"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    goldflags = %W[
-      -s -w
+    ldflags = %W[
       -X main.Version=#{version}
       -X main.Commit=#{tap.user}
     ]
-    system "go", "build", *std_go_args(ldflags: goldflags), "./cmd/test-reporter"
+    system "go", "build", *std_go_args(ldflags:), "./cmd/test-reporter"
   end
 
   test do
