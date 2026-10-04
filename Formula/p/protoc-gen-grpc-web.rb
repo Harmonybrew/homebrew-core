@@ -12,7 +12,8 @@ class ProtocGenGrpcWeb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f203dfd178c890bcafef36c71fdf13ca91b574366375b599f3b9166696170d84"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e9a3f493eacb373ac18fa895c1df2822331096cb61b53a1551f9365d9c0d510"
   end
 
   depends_on "cmake" => :build
@@ -57,7 +58,7 @@ class ProtocGenGrpcWeb < Formula
         rpc RunTest(Test) returns (TestResult);
       }
     PROTO
-    protoc = Formula["protobuf"].bin/"protoc"
+    protoc = formula_opt_bin("protobuf")/"protoc"
     system protoc, "test.proto", "--plugin=#{bin}/protoc-gen-grpc-web",
                    "--grpc-web_out=import_style=typescript,mode=grpcwebtext:."
 
