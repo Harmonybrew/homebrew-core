@@ -7,7 +7,8 @@ class Chkbit < Formula
   head "https://github.com/laktak/chkbit.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2dd88e876202170be7b6218688dfdd43e061886ed40634d5357b4bcaa530f5b2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d28411639785290e2fa3c0a240b90f6237be939c6ba189e50d63c812072084c4"
   end
 
   depends_on "go" => :build
