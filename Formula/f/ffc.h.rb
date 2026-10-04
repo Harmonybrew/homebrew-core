@@ -7,10 +7,13 @@ class FfcH < Formula
   head "https://github.com/kolemannix/ffc.h.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe90fee98f22a464747a090fef9e25138ac59a3959796e84fc8b8dd9c37f97a9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3752e98157fab1f1eacbebcb79ac4b7d59c883d896fbeee4c5b90f06f92ec271"
   end
 
   depends_on "cmake" => [:build, :test]
+
+  deny_network_access!
 
   def install
     args = %w[-DFETCHCONTENT_SOURCE_DIR_SUPPLEMENTAL_TEST_FILES=/dev/null] # unused
@@ -58,8 +61,8 @@ class FfcH < Formula
       target_link_libraries(ffc_install_test PRIVATE ffc::ffc)
     CMAKE
     ENV.prepend_path "CMAKE_PREFIX_PATH", prefix
-    system "cmake", "."
-    system "cmake", "--build", "."
-    system "./ffc_install_test"
+    system "cmake", "-S", ".", "-B", "build"
+    system "cmake", "--build", "build"
+    system "build/ffc_install_test"
   end
 end
