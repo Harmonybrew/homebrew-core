@@ -12,10 +12,13 @@ class Adns < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8801c6578552e468403bb3104c4becbe9a2eb7a46b312aeb586f1ce8ee8a0b38"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c83a339284d5e6a60b41ce67c98df915504feaacf4eb9bd6cb423653d9005ba8"
   end
 
   uses_from_macos "m4" => :build
+
+  deny_network_access!
 
   def install
     system "./configure", "--prefix=#{prefix}", "--disable-dynamic"
