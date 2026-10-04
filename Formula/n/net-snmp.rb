@@ -49,19 +49,25 @@ class NetSnmp < Formula
 
     system "autoreconf", "--force", "--install", "--verbose" if Hardware::CPU.arm?
 
-    # The OHOS SDK's `utmpx.h` defines `struct utmpx` but does not declare
-    # `getutxent()`, so `hr_system.c` fails to compile when `HAVE_UTMPX_H` is
-    # set. Force the `utmp` API instead, which the SDK provides.
-    ENV["ac_cv_header_utmpx_h"] = "no"
+    if OS.ohos?
+      # The OHOS SDK's `utmpx.h` defines `struct utmpx` but does not declare
+      # `getutxent()`, so `hr_system.c` fails to compile when `HAVE_UTMPX_H` is
+      # set. Force the `utmp` API instead, which the SDK provides.
+      ENV["ac_cv_header_utmpx_h"] = "no"
+    end
 
     system "./configure", *args, *std_configure_args
 
-    # `libnetsnmptrapd` references symbols from `libnetsnmpagent` (e.g.
-    # `send_v2trap`, `run_shell_command`), but the generated link rule only
-    # links the mibs and snmp libraries; link the agent library explicitly so
-    # the shared library has no unresolved symbols.
-    inreplace "apps/Makefile", /^(\t\$\(LIB_LD_CMD\) \$@ \$\{LLIBTRAPD_OBJS\} \$\(MIBLIB\))/,
-              "\\1 $(AGENTLIB)"
+    if OS.ohos?
+      # The OHOS toolchain rejects the shared library because of the unresolved
+      # symbols described below.
+      # `libnetsnmptrapd` references symbols from `libnetsnmpagent` (e.g.
+      # `send_v2trap`, `run_shell_command`), but the generated link rule only
+      # links the mibs and snmp libraries; link the agent library explicitly so
+      # the shared library has no unresolved symbols.
+      inreplace "apps/Makefile", /^(\t\$\(LIB_LD_CMD\) \$@ \$\{LLIBTRAPD_OBJS\} \$\(MIBLIB\))/,
+                "\\1 $(AGENTLIB)"
+    end
 
     system "make"
     # Work around snmptrapd.c:(.text+0x1e0): undefined reference to `dropauth'
