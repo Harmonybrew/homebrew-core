@@ -10,7 +10,8 @@ class AwsSsoUtil < Formula
   head "https://github.com/61418/aws-sso-util.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa53a50d65e0be9d830f9e1a15d480653ddd9f7e06f8daf3e591269a15e9ec88"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f9683d9192dd154daa752972f0d627c60bbd12dc8843a1c1b3cf090eba404a5e"
   end
 
   depends_on "certifi" => :no_linkage
