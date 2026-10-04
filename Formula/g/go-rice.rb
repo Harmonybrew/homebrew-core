@@ -12,15 +12,21 @@ class GoRice < Formula
 
   depends_on "go" => [:build, :test]
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.BuildVersion=#{version}"
+    ldflags = "-X main.BuildVersion=#{version}"
     system "go", "build", *std_go_args(ldflags:, output: bin/"rice"), "./rice"
   end
 
   test do
     (testpath/"testproject").mkpath
     cd "testproject" do
-      (testpath/"testproject/main.go").write <<~EOS
+      (testpath/"testproject/main.go").write <<~GO
         package main
 
         import (
@@ -36,7 +42,7 @@ class GoRice < Formula
           }
           fmt.Print(str)
         }
-      EOS
+      GO
 
       (testpath/"testproject/templates").mkpath
       (testpath/"testproject/templates/test.txt").write "Hello, rice!"
