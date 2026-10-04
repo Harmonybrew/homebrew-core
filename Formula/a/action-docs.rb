@@ -6,10 +6,13 @@ class ActionDocs < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9303102d6bf94020e4061dff1f20299bd4cc8499d0a5a8a7d7d6fb5a6f585525"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bae8bd9fc483aa909a537bb64b18c12b95626f176a9106ada8947923f7677c6a"
   end
 
   depends_on "node"
+
+  deny_network_access! [:postinstall, :test]
 
   def install
     system "npm", "install", *std_npm_args
