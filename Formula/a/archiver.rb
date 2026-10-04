@@ -7,7 +7,8 @@ class Archiver < Formula
   head "https://github.com/mholt/archiver.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "28180a74e985ef919a09646fe6178c10e74ad4f5db0154dc096a8433342f94df"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2a066e75deebbb24587332669fcd00e4d8e327c454a9410cd9ab30287dfac3f"
   end
 
   deprecate! date: "2025-04-27", because: :repo_archived
@@ -16,7 +17,7 @@ class Archiver < Formula
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w", output: bin/"arc"), "./cmd/arc"
+    system "go", "build", *std_go_args(output: bin/"arc"), "./cmd/arc"
   end
 
   test do
