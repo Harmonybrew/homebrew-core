@@ -11,7 +11,8 @@ class Acl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a8d968d30745869747cb6dcf57a6a8cbd4c5da3c33ef54fe1811c38bb7b8eebd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7913c0208c3112204fb28d4106f3654f7c83a2b906692a87b7b2c64cd9527faa"
   end
 
   depends_on "attr" => :build
