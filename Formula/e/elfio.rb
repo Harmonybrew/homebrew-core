@@ -7,10 +7,13 @@ class Elfio < Formula
   head "https://github.com/serge1/ELFIO.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "72b0953f40376f8f9cac192c3cb1edad503d353a7256aed263c81daa8fb7771c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "04b22e138bb6ae03f5beeefbe371a7600bea6805cb03afff97cc455ea6d1f68b"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
