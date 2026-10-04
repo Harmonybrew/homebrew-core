@@ -21,15 +21,16 @@ class LibcapNg < Formula
   depends_on "swig" => :build
   depends_on :linux
 
-  def python3
-    "python3.14"
-  end
-
   def install
     system "./autogen.sh"
+    # OpenHarmony's sysroot does not provide <linux/capability.h> on the
+    # compiler's default include search path, so point configure at the SDK's
+    # copy explicitly.
+    configure_args = []
+    configure_args << "--with-capability-header=/opt/ohos-sdk/ohos/native/sysroot/usr/include/linux/capability.h" if OS.ohos?
     system "./configure", "--disable-silent-rules",
                           "--with-python3",
-                          "--with-capability-header=/opt/ohos-sdk/ohos/native/sysroot/usr/include/linux/capability.h",
+                          *configure_args,
                           *std_configure_args
     system "make", "install", "py3execdir=#{prefix/Language::Python.site_packages(python3)}"
   end
