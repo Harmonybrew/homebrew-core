@@ -6,7 +6,8 @@ class Foreman < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "855af4d6ba947b2b4f1769ca0e7aa530608c028801671ec39d1a80bb37a6827f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "63ab73b641e8a7f9a0dd69a059982d9e5dd253d3739c4875f082250c6b8ea6fb"
   end
 
   depends_on "ruby"
