@@ -12,7 +12,8 @@ class Halibut < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b49fe01b9d51d9244c9da1c3d5bea46dd24f21780da17c8548fc6c066807907"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1726035bb05ac44237e401d4114642050e78e6ca2667dc04106c6f820e37ddcf"
   end
 
   depends_on "cmake" => :build
