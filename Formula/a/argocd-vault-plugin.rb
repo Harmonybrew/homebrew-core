@@ -7,7 +7,8 @@ class ArgocdVaultPlugin < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6dfe8e28cf64976cca4eb9f384d7d4dd95d098cdeb4158101335fb956d4c1a37"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f230917979c54859f00afac9a145198922a90b9441c2395f46defa6630ac34fd"
   end
 
   depends_on "go" => :build
