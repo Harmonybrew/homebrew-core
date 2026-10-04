@@ -10,7 +10,8 @@ class Cookiecutter < Formula
   head "https://github.com/cookiecutter/cookiecutter.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ad9117ceff127352af304ed24158048536b1331debb038fa99b7961f1533818"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f60f2e6264d5475ad41e1f7878cefebeabac8d3da0e6b60bd5c960936858c147"
   end
 
   depends_on "certifi" => :no_linkage
@@ -126,11 +127,20 @@ class Cookiecutter < Formula
     system "git", "clone", "https://github.com/audreyfeldroy/cookiecutter-pypackage.git", "--depth", "1"
 
     require "open3"
-    Open3.popen3(bin/"cookiecutter", "--no-input", "cookiecutter-pypackage") do |stdin, _stdout, _stderr, wait_thr|
-      stdin.write "public"
-      stdin.close
-      wait_thr.value
-      assert (testpath/"Python-Boilerplate").directory?
+    if OS.ohos?
+      # Harmonybrew: wait for the cookiecutter process to exit; a fixed sleep is not reliable on OHOS.
+      Open3.popen3(bin/"cookiecutter", "--no-input", "cookiecutter-pypackage") do |stdin, _stdout, _stderr, wait_thr|
+        stdin.write "public"
+        stdin.close
+        wait_thr.value
+        assert (testpath/"Python-Boilerplate").directory?
+      end
+    else
+      Open3.popen3(bin/"cookiecutter", "--no-input", "cookiecutter-pypackage") do |stdin, _stdout|
+        stdin.write "public"
+        sleep 3
+        assert (testpath/"Python-Boilerplate").directory?
+      end
     end
   end
 end
