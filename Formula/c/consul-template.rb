@@ -12,10 +12,15 @@ class ConsulTemplate < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     project = "github.com/hashicorp/consul-template"
     ldflags = %W[
-      -s -w
       -X #{project}/version.Name=consul-template
       -X #{project}/version.GitCommit=#{tap.user}
     ]
