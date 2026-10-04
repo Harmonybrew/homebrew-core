@@ -12,7 +12,8 @@ class Ghz < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "682561e35a4a65f85a356ea2c177ee94d592ef76dbf9073ba15f262465d0be24"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb7ad1621064223ef3ab4354ad9f724edb68120e77336cf3a86971ea201b3bce"
   end
 
   depends_on "go" => :build
