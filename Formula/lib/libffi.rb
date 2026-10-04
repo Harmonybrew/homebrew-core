@@ -25,8 +25,15 @@ class Libffi < Formula
 
   keg_only :provided_by_macos
 
-  patch do
-    file "Patches/libffi/0001-fix-tramp-path-resolution-for-ohos-sandbox.patch"
+  deny_network_access!
+
+  if OS.ohos?
+    # OHOS sandbox/HMDFS hides real library paths in /proc/self/maps, so static
+    # trampolines cannot re-open libffi and fall back to W^X-blocked dynamic
+    # codegen; resolve the load path via dladdr() instead.
+    patch do
+      file "Patches/libffi/0001-fix-tramp-path-resolution-for-ohos-sandbox.patch"
+    end
   end
 
   def install
