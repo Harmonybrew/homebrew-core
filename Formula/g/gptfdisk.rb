@@ -6,7 +6,8 @@ class Gptfdisk < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85af2fe6108484e85a60199bff47218d8885138e648e7a0670f8120137c4a932"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0486abab2c77c081c752ef9a1111ceb9a737cda62b54e627d0675e1ca0706eb1"
   end
 
   depends_on "popt"
@@ -21,14 +22,14 @@ class Gptfdisk < Formula
     if OS.mac?
       inreplace "Makefile.mac" do |s|
         s.gsub! "/usr/local/Cellar/ncurses/6.2/lib/libncurses.dylib", "-L/usr/lib -lncurses"
-        s.gsub! "-L/usr/local/lib $(LDLIBS) -lpopt", "-L#{Formula["popt"].opt_lib} $(LDLIBS) -lpopt"
+        s.gsub! "-L/usr/local/lib $(LDLIBS) -lpopt", "-L#{formula_opt_lib("popt")} $(LDLIBS) -lpopt"
       end
 
       system "make", "-f", "Makefile.mac"
     else
       %w[ncurses popt util-linux].each do |dep|
-        ENV.append_to_cflags "-I#{Formula[dep].opt_include}"
-        ENV.append "LDFLAGS", "-L#{Formula[dep].opt_lib}"
+        ENV.append_to_cflags "-I#{formula_opt_include(dep)}"
+        ENV.append "LDFLAGS", "-L#{formula_opt_lib(dep)}"
       end
 
       system "make", "-f", "Makefile"
