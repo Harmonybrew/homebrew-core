@@ -9,17 +9,14 @@ class Arjun < Formula
   revision 7
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e13e030b877456c5dff96ce9f39180105259b06723b8c0e31ee943e04057dc31"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "89d88cb7bc52d9a61b152515fdb0a84974bd84ece1a4df3b573c733d162a90bd"
   end
 
   depends_on "certifi"
   depends_on "python@3.14"
 
   pypi_packages exclude_packages: "certifi"
-
-  def python3
-    "python3.14"
-  end
 
   resource "charset-normalizer" do
     url "https://files.pythonhosted.org/packages/e7/a1/67fe25fac3c7642725500a3f6cfe5821ad557c3abb11c9d20d12c7008d3e/charset_normalizer-3.4.7.tar.gz"
@@ -70,15 +67,15 @@ class Arjun < Formula
           def log_message(self, *args):
               pass
 
-      HTTPServer(("127.0.0.1", #{port}), Handler).serve_forever()
+      HTTPServer(("localhost", #{port}), Handler).serve_forever()
     PYTHON
 
     server_pid = spawn python3, testpath/"server.py"
-    sleep 2
+    sleep 10
 
     begin
       dbfile = libexec/Language::Python.site_packages(python3)/"arjun/db/small.txt"
-      output = shell_output("#{bin}/arjun -u http://127.0.0.1:#{port}/ -m GET -w #{dbfile}")
+      output = shell_output("#{bin}/arjun -u http://localhost:#{port}/ -m GET -w #{dbfile}")
       assert_match "No parameters were discovered", output
     ensure
       Process.kill("TERM", server_pid)
