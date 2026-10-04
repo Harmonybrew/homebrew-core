@@ -7,14 +7,21 @@ class GitGet < Formula
   head "https://github.com/grdl/git-get.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0cb2fb1f88362d08c86b7e14c59e684adf3e8a77bac6fc18debd1e8b9b03b90e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec0b76784a7a2e6b779db0ab28dacd9dafb79cc9cdd5b54e0d4e26a49e6d5017"
   end
 
   depends_on "go" => :build
   depends_on "go-md2man" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X git-get/pkg/cfg.version=#{version}"
+    ldflags = "-X git-get/pkg/cfg.version=#{version}"
     system "go", "build", *std_go_args(ldflags:, output: bin/"git-get"), "./cmd"
     bin.install_symlink "git-get" => "git-list"
 
