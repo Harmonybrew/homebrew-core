@@ -6,12 +6,19 @@ class Gemmi < Formula
   license "MPL-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "db3b22a9db35fa9f2da81dff6b45d73cd1af505131c677106fdaab1ffb8b59ef"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e4dd4333c95288ec9b0471b6fa6d96fcc2c51aecdec6d889add9a3acc914aab"
   end
 
   depends_on "cmake" => :build
 
-  uses_from_macos "zlib"
+  on_linux do
+    # HarmonyOS keeps `zlib`; upstream now uses `zlib-ng-compat` on Linux.
+    uses_from_macos "zlib" if OS.ohos?
+    depends_on "zlib-ng-compat" unless OS.ohos?
+  end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
