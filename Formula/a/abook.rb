@@ -25,7 +25,8 @@ class Abook < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee8d29ec41908f8649d4412ed2915cc0ce5ecad5e70cabdc7cbb642aeda89798"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a2f9bfaded88cecaf25ed4e8b3cc6a54e7d1aebf7bf77fef5854de154d932b0"
   end
 
   depends_on "autoconf" => :build
