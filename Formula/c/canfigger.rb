@@ -7,7 +7,8 @@ class Canfigger < Formula
   head "https://github.com/andy5995/canfigger.git", branch: "trunk"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5db8546f59d83977b0d160868f9b57892be80851b5ad69f6ae3930d263af2192"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e5f42c3ddbb0a7594846b777088b7d3bd39cabaa78e394301dd97d39cd27b478"
   end
 
   depends_on "meson" => :build
