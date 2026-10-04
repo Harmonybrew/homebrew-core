@@ -7,13 +7,20 @@ class Evans < Formula
   head "https://github.com/ktr0731/evans.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "501c760ca5845a9a79faccd660dcfadd4c1a8914631cfcff15cac3c94411869f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ede3d59f17959ac054438d884f5cda4e309488ccad1fe472bb6119a27d2959ad"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
