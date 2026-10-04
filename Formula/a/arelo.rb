@@ -12,18 +12,23 @@ class Arelo < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version}"
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/arelo --version")
 
-    (testpath/"test.sh").write <<~EOS
+    (testpath/"test.sh").write <<~SH
       #!/bin/sh
       echo "Hello, world!"
-    EOS
+    SH
     chmod 0755, testpath/"test.sh"
 
     logfile = testpath/"arelo.log"
