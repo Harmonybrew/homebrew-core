@@ -26,6 +26,8 @@ class Libfixbuf < Formula
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def install
     system "./configure", "--with-openssl=#{Formula["openssl@3"].opt_prefix}",
                           "--mandir=#{man}",
