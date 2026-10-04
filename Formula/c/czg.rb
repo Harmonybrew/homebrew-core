@@ -7,7 +7,8 @@ class Czg < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd83399101caba9d31e660019627660b078ced311fcf683052f03d5eceb1a3b4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1dcb4ed4cfe743cd389617c7f9e0f0945b3c7814960201e7ef23cfb6c01462b6"
   end
 
   depends_on "node"
