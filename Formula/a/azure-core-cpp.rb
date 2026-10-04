@@ -5,7 +5,7 @@ class AzureCoreCpp < Formula
   sha256 "25f8badf23c66ae82debd95e0d074d6269b276e5fa2ce5d4d3cff38fda9ab8c2"
   license "MIT"
   revision 1
-  compatibility_version 1
+  compatibility_version 2
 
   livecheck do
     url :stable
@@ -13,7 +13,8 @@ class AzureCoreCpp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d05a4c5aebff8ee031f5d08836a6bf9322827993b397aac61b6c20bdd07c0fa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "58b58fc78cdadae43e89b75786475903a9c8ac57376ba32a6a1ee5f17bdc89e7"
   end
 
   depends_on "cmake" => :build
