@@ -14,7 +14,8 @@ class Capnp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "978b354fdbe9d985a1ec2135c257b5d133cfe43f920dd0d3385cf5227f1c1695"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ecba48e9a836e7bff39950f924b763b9be5707613b0a8f09cdb8d2ad051a6ce"
   end
 
   depends_on "cmake" => :build
