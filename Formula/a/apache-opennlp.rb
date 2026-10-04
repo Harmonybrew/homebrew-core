@@ -7,7 +7,8 @@ class ApacheOpennlp < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "979692988f899ae863e3142f976c866beb1dfe9ef627f367abdb0187cfec6079"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "386a37b72e20c95fb9f8d54febeea00a21d11b53499cf8df1dfeb07772e089e9"
   end
 
   depends_on "openjdk"
@@ -17,7 +18,7 @@ class ApacheOpennlp < Formula
     rm(Dir["bin/*.bat"])
 
     libexec.install Dir["*"]
-    (bin/"opennlp").write_env_script libexec/"bin/opennlp", JAVA_HOME:    Formula["openjdk"].opt_prefix,
+    (bin/"opennlp").write_env_script libexec/"bin/opennlp", JAVA_HOME:    formula_opt_prefix("openjdk"),
                                                             OPENNLP_HOME: libexec
   end
 
