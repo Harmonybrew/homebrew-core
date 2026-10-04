@@ -9,7 +9,8 @@ class Grip < Formula
   revision 20
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d28fe2fc347aeb3f2f48dc1391f15be31b96f6218c43761f82c643dc8789dfcb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b64b09a44553ab9040a3b8cec563abfa94e61fd7a53388da048fece6d65e4510"
   end
 
   depends_on "certifi"
