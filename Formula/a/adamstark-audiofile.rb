@@ -7,7 +7,8 @@ class AdamstarkAudiofile < Formula
   head "https://github.com/adamstark/AudioFile.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d2ad957a666518d82fa812e460367cbdec32e78cd7816a2dcc62e79bfa03612b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "90936d4eb43ffea7dbb5fe64a040458f4951d277ece793a40adb2c18dad0aea2"
   end
 
   deny_network_access!
