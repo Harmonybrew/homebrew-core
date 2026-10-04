@@ -8,7 +8,8 @@ class ElmFormat < Formula
   head "https://github.com/avh4/elm-format.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "51dd91e5480004afb28c310d8e292eeea9ffdcd6f2efa67c1cac5013ad5aa5bd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1702f02081c5e28a0e212f8c2c5faea93424ceb2dc3a776d177e0830af9260ab"
   end
 
   depends_on "cabal-install" => :build
@@ -23,10 +24,12 @@ class ElmFormat < Formula
     (buildpath/"cabal.project.freeze").truncate(0)
     inreplace "cabal.project", /^with-compiler: .*$/, ""
 
+    args = std_cabal_v2_args(installdir: false)
     # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    (buildpath/"cabal.project.local").write "allow-newer: base, containers, template-haskell\n"
+    args << "--allow-newer=base,containers,template-haskell"
 
     system "cabal", "v2-update"
+    system "cabal", "v2-configure", *args
 
     # Directly running `cabal v2-install` fails: Invalid file name in tar archive: "avh4-lib-0.0.0.1/../"
     # Instead, we can use the upstream's build.sh script, which utilizes the Shake build system.
