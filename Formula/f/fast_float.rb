@@ -1,16 +1,19 @@
 class FastFloat < Formula
   desc "Fast and exact implementation of the C++ from_chars functions for number types"
-  homepage "https://github.com/fastfloat/fast_float"
+  homepage "https://fastfloat.github.io/fast_float/"
   url "https://github.com/fastfloat/fast_float/archive/refs/tags/v8.3.0.tar.gz"
   sha256 "90485994d0fed61d0693e8dba32c464b0e8adf7f2e7c2efbf5bff0df5ef5b13f"
   license "Apache-2.0"
   head "https://github.com/fastfloat/fast_float.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "69f4221bdc4734895912e88306ceab161cedc620f07c27e1b0344775115939fa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "053284a7aa6ec915f1b74dac452cb444abb095ee70e57388733238834bb53266"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
