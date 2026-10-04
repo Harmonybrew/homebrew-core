@@ -7,15 +7,21 @@ class ContainerStructureTest < Formula
   head "https://github.com/GoogleContainerTools/container-structure-test.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0acc38acc3c93c8c0c23f7f2559486d5fe25745d10aa05e8e3d9c3902c3fe7aa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "912ff248fdf51e88b76268896e7628520aebb98e46fde088fe760bbb1b929db2"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     project = "github.com/GoogleContainerTools/container-structure-test"
     ldflags = %W[
-      -s -w
       -X #{project}/pkg/version.version=#{version}
       -X #{project}/pkg/version.buildDate=#{time.iso8601}
     ]
@@ -25,7 +31,7 @@ class ContainerStructureTest < Formula
   test do
     # Small Docker image to run tests against
     resource "homebrew-test_resource" do
-      url "https://gist.github.com/AndiDog/1fab301b2dbc812b1544cd45db939e94/raw/5160ab30de17833fdfe183fc38e4e5f69f7bbae0/busybox-1.31.1.tar", using: :nounzip
+      url "https://gist.githubusercontent.com/AndiDog/1fab301b2dbc812b1544cd45db939e94/raw/5160ab30de17833fdfe183fc38e4e5f69f7bbae0/busybox-1.31.1.tar", using: :nounzip
       sha256 "ab5088c314316f39ff1d1a452b486141db40813351731ec8d5300db3eb35a316"
     end
 
