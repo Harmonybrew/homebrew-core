@@ -16,7 +16,8 @@ class Libsecret < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "afb5ed374a6c83fb1054aa9f48ec605efc095906409acf24824cd97d81a99c7e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b6d9c7357871b36a3788a284776aeef894cdfd48e57664f112af7b96682b04b"
   end
 
   depends_on "docbook-xsl" => :build
@@ -25,6 +26,8 @@ class Libsecret < Formula
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => [:build, :test]
+  # vala isn't packaged for this platform yet, so the .vapi can't be built.
+  depends_on "vala" => :build unless OS.ohos?
   depends_on "glib"
   depends_on "libgcrypt"
   uses_from_macos "libxslt" => :build
@@ -34,26 +37,28 @@ class Libsecret < Formula
     depends_on "gettext"
   end
 
-  # OHOS musl doesn't export getpass(); reimplement it on top of termios
-  # in tool/secret-tool.c.
-  patch do
-    file "Patches/libsecret/getpass_fix.patch"
-  end
+  if OS.ohos?
+    # OHOS musl doesn't export getpass(); reimplement it on top of termios
+    # in tool/secret-tool.c.
+    patch do
+      file "Patches/libsecret/getpass_fix.patch"
+    end
 
-  # OHOS musl's <sys/file.h> doesn't pull in <fcntl.h>, so the O_CREAT/O_RDWR
-  # flags used by the new keyring lock file code are undeclared.
-  patch do
-    file "Patches/libsecret/fcntl_include_fix.patch"
+    # OHOS musl's <sys/file.h> doesn't pull in <fcntl.h>, so the O_CREAT/O_RDWR
+    # flags used by the new keyring lock file code are undeclared.
+    patch do
+      file "Patches/libsecret/fcntl_include_fix.patch"
+    end
   end
 
   def install
     ENV["XML_CATALOG_FILES"] = "#{etc}/xml/catalog"
 
+    args = ["-Dbashcompdir=#{bash_completion}", "-Dgtk_doc=false"]
     # vala isn't packaged for this platform yet, so the .vapi can't be built.
-    system "meson", "setup", "build", "-Dbashcompdir=#{bash_completion}",
-                                      "-Dgtk_doc=false",
-                                      "-Dvapi=false",
-                                      *std_meson_args
+    args << "-Dvapi=false" if OS.ohos?
+
+    system "meson", "setup", "build", *args, *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
     system "meson", "install", "-C", "build"
   end
