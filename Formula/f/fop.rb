@@ -8,7 +8,8 @@ class Fop < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "87bc1da16dee6b6949f3e78d8fbf565802fc6162c4b4bb8bb4bccf48c786d91f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9aad920f4a3edf6bd7d66823ee83afa80b10b66da583d5e87912b469410bd1c5"
   end
 
   depends_on "openjdk"
