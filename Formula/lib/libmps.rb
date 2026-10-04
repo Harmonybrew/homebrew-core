@@ -10,7 +10,9 @@ class Libmps < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "4a8143e41a35e13db417b843b24cf92d59388e8c8365a9807541ea74c8ca7579"
   end
 
-  depends_on xcode: :build
+  on_macos do
+    depends_on xcode: :build
+  end
 
   def install
     if OS.mac?
