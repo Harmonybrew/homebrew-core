@@ -7,7 +7,8 @@ class EbookTools < Formula
   revision 4
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e603b92591f5aeb39a8976c3367aa03b16d28b55931b601d1696e6a1d80fc54c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae191a7252c9897ab0ed8a18111c5518be2ac69aec34451af16290d7bc47ad11"
   end
 
   depends_on "cmake" => :build
