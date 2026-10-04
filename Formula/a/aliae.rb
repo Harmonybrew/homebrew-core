@@ -7,15 +7,23 @@ class Aliae < Formula
   head "https://github.com/jandedobbeleer/aliae.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "582fc1e9ccc06f9a6f0b159294f8663e3cf5b83bcabb3321cd40e40dd7de45fd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "abcd496e7f99d9119401b83ae308c35ffb1add303212d46e3e9f92669b1c2803"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    cd "src" do
+      system "go", "mod", "download"
+    end
+  end
+
   def install
     cd "src" do
-      ldflags = "-s -w -X main.Version=#{version}"
-      system "go", "build", *std_go_args(ldflags:)
+      system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}")
     end
 
     generate_completions_from_executable(bin/"aliae", shell_parameter_format: :cobra)
