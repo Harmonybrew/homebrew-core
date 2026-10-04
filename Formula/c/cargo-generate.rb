@@ -10,13 +10,15 @@ class CargoGenerate < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "790a4d6551bab4258087baeaf6f08dccf0a6e21f9a4ab4dfba3969316ab861f7"
   end
 
-  depends_on "cmake" => :build
+  # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
+  # aws-lc-sys build path requires (upstream images have it preinstalled).
+  depends_on "cmake" => :build if OS.ohos?
   depends_on "rust" => :build
 
   def install
     # HarmonyOS/superenv breaks the `-O0` that aws-lc-sys needs to build its
     # CPU Jitter RNG, so build without that entropy source.
-    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
 
     system "cargo", "install", *std_cargo_args
   end
