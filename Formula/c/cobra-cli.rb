@@ -7,13 +7,20 @@ class CobraCli < Formula
   head "https://github.com/spf13/cobra-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "90a8aed14628e5be78790790723629bc205b955afb72602603813510880a4478"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1580fd5fc5aac6a22d464436258f426ab6a7ecaef1306d9f86c98dd3a1c0e59d"
   end
 
   depends_on "go"
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
     generate_completions_from_executable(bin/"cobra-cli", shell_parameter_format: :cobra)
   end
 
