@@ -8,13 +8,20 @@ class Gif2png < Formula
   head "https://gitlab.com/esr/gif2png.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa10e6ae5f299fcd7fcf02ab18bcf98f41b7a3c7cc3e87dd00687b37c22b1f44"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4b6a7a9ae193010d20fb2f8b9ebcf8f88fd8f3c19551de9058879ac32d7a1c5"
   end
 
   depends_on "asciidoctor" => :build
   depends_on "go" => :build
 
   uses_from_macos "python" # for web2png
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "make", "install", "PREFIX=#{prefix}"
