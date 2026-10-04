@@ -1,6 +1,6 @@
 class Jinx < Formula
   desc "Embeddable scripting language for real-time applications"
-  homepage "https://github.com/JamesBoer/Jinx"
+  homepage "https://jamesboer.github.io/Jinx/"
   url "https://github.com/JamesBoer/Jinx/archive/refs/tags/v1.3.11.tar.gz"
   sha256 "58ca494e965b799e7296c4dc98936230fdc97f0072e78d6f658c976c0cfaa6f5"
   license "MIT"
@@ -11,6 +11,8 @@ class Jinx < Formula
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     # disable building tests
