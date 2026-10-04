@@ -7,13 +7,21 @@ class Croc < Formula
   head "https://github.com/schollz/croc.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d5be8835faaf13121e6e08b7118cc7a6ae6d1d3cf2d91883ab77fba557ba89b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0825cb8d76be6a4fc9dc96bf756373ff059e3f38eede6749c662a8867d85c01"
   end
 
   depends_on "go" => :build
 
+  # `test do` block runs a local relay
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
