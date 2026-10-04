@@ -7,7 +7,8 @@ class Aria2 < Formula
   revision 3
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5fc37851b54a52876dff394a7f900a4a28606325e550b1c1643f97f06c2af2f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5ea8db0de4259dca1e62402a66379cb8f4a2e9a34a0f263f6ecb8a7c9dc8a02"
   end
 
   depends_on "pkgconf" => :build
@@ -26,8 +27,10 @@ class Aria2 < Formula
     depends_on "zlib-ng-compat"
   end
 
+  # Test downloads a file from the network
+  allow_network_access! :test
+
   def install
-    ENV.cxx11
     ENV.append "LIBS", "-framework Security" if OS.mac?
 
     args = %w[
