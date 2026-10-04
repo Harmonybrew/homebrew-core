@@ -6,7 +6,8 @@ class GithubMarkdownToc < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba6550c1835a7f84a96b6c6a58f1798f62e18db229af2d31b6a99070434ebffa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6882211656a8e1d328383991c48978801d08a35cd4f53750c7cc3b3183852c2d"
   end
 
   depends_on "go" => :build
