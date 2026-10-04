@@ -2,15 +2,16 @@ class AwsSsoUtil < Formula
   include Language::Python::Virtualenv
 
   desc "Smooth out the rough edges of AWS SSO (temporarily, until AWS makes it better)"
-  homepage "https://github.com/benkehoe/aws-sso-util"
+  homepage "https://github.com/61418/aws-sso-util"
   url "https://files.pythonhosted.org/packages/4f/64/f00272ecbc60703d0f1a3b17ab75d893c05ec5d60b0e6e9d59ef9b8b9c61/aws_sso_util-4.33.0.tar.gz"
   sha256 "e48d7f5911443450d28e1ac1613f81b9aa15babb1b2055b4531df87db43a09df"
   license "Apache-2.0"
   revision 8
-  head "https://github.com/benkehoe/aws-sso-util.git", branch: "master"
+  head "https://github.com/61418/aws-sso-util.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa53a50d65e0be9d830f9e1a15d480653ddd9f7e06f8daf3e591269a15e9ec88"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f9683d9192dd154daa752972f0d627c60bbd12dc8843a1c1b3cf090eba404a5e"
   end
 
   depends_on "certifi" => :no_linkage
