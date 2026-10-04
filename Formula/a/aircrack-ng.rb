@@ -37,19 +37,24 @@ class AircrackNg < Formula
   patch do
     url "https://github.com/aircrack-ng/aircrack-ng/commit/adbb91bbec99b8c12924966314714a26ec86f504.patch?full_index=1"
     sha256 "b3b4eae6987f1a0a812f30426b7ceb77cd50da958c05415840291f69cbe005d6"
+    type :backport
   end
   patch do
     url "https://github.com/aircrack-ng/aircrack-ng/commit/88408f6441a1527b6e7e55ab5bccd113cfad4156.patch?full_index=1"
     sha256 "fe162569841b0f101759e019ba2034e7370555c2bea7b2b9113c70910708b062"
+    type :backport
   end
   patch do
     url "https://github.com/aircrack-ng/aircrack-ng/commit/f7d65bdbdd83ba8ae4ea0f145939da7a5a2fb0d1.patch?full_index=1"
     sha256 "98a675f0bca1fc7a8e85b8ac67f1a0e554aae824679b849b0e41f77d2d84a69f"
+    type :backport
   end
 
   # Remove root requirement from OUI update script. See:
   # https://github.com/Homebrew/homebrew/pull/12755
   patch :DATA
+
+  deny_network_access!
 
   def install
     system "./autogen.sh", "--disable-silent-rules",
