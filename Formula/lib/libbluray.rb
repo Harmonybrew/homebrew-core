@@ -4,7 +4,7 @@ class Libbluray < Formula
   url "https://download.videolan.org/videolan/libbluray/1.5.0/libbluray-1.5.0.tar.xz"
   sha256 "f676408e91a5d321abf8b8d4dfdae36205c297dab5c54c3ec519639025f474a2"
   license "LGPL-2.1-or-later"
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.videolan.org/videolan/libbluray.git", branch: "master"
 
   livecheck do
