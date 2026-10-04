@@ -10,7 +10,8 @@ class Bashate < Formula
   head "https://github.com/openstack/bashate.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ebc9204ca4d5f8d2bf4b8764fe8906511cfe105d9d7b32796c17f2ea661f64c8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d589804efc1d7f4226973a061c9ecc39da38872a236ccfc757f1edbdca3aabab"
   end
 
   depends_on "python@3.14"
