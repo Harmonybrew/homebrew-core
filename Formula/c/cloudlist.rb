@@ -7,13 +7,20 @@ class Cloudlist < Formula
   head "https://github.com/projectdiscovery/cloudlist.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fa7f098c09ea6a3c8f8c3d790212dc30e8d1b5beb5b4d44ef77f98fc53c3b03"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ffaac5564215d0bba350156b90ed6e296edef0644f9e4a18cbf331a4bcde6a1"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/cloudlist"
+    system "go", "build", *std_go_args, "./cmd/cloudlist"
   end
 
   test do
