@@ -6,7 +6,8 @@ class Asciidoctor < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a8ac38113fdf1383f0eaa82666877f056ceddf6719dd71b5cabf8dc697c45f0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4af68c0ae2b55cc5385e75563842ce2be26069356f18b1a24f4e0ae76dfdea57"
   end
 
   # Some gems require >= ruby 2.7
@@ -162,7 +163,7 @@ class Asciidoctor < Formula
 
   test do
     %w[rouge coderay].each do |highlighter|
-      (testpath/"test.adoc").atomic_write <<~EOS
+      (testpath/"test.adoc").atomic_write <<~ASCIIDOC
         = AsciiDoc is Writing Zen
         Random J. Author <rjauthor@example.com>
         :icons: font
@@ -184,7 +185,7 @@ class Asciidoctor < Formula
         - one
         - two
         - three
-      EOS
+      ASCIIDOC
       output = Utils.popen_read bin/"asciidoctor", "-b", "html5", "-o", "test.html", "test.adoc", err: :out
       refute_match(/optional gem '#{highlighter}' is not available/, output)
       assert_match "<h1>AsciiDoc is Writing Zen</h1>", File.read("test.html")
