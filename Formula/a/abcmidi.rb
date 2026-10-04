@@ -14,7 +14,12 @@ class Abcmidi < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "774be8d05a74fcdf2ef8e816c19c5f2b50328005fa3789dceb771e82b8460091"
   end
 
+  deny_network_access!
+
   def install
+    # Work around incompatible function pointer types with newer Clang
+    ENV.append_to_cflags "-Wno-incompatible-function-pointer-types" if DevelopmentTools.clang_build_version >= 1500
+
     system "./configure", *std_configure_args
     system "make", "install"
   end
