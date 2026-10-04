@@ -16,7 +16,8 @@ class ApacheSpark < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2c1d4fe742ea210cabae0edb4749cfcea7dad1c4432c4951c69c60a8ed2a721"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "182deaca162775cf9052288d3ae1985f51c7017eedfa7352510e51c382890126"
   end
 
   depends_on "openjdk@21"
@@ -28,7 +29,7 @@ class ApacheSpark < Formula
     rm(Dir["bin/*.cmd"])
     libexec.install Dir["*"]
     bin.install Dir[libexec/"bin/*"]
-    bin.env_script_all_files(libexec/"bin", JAVA_HOME: Language::Java.overridable_java_home_env("21")[:JAVA_HOME])
+    bin.env_script_all_files(libexec/"bin", Language::Java.overridable_java_home_env("21"))
   end
 
   test do
