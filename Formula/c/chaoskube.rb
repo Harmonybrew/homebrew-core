@@ -12,14 +12,20 @@ class Chaoskube < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e577f2b2e91d4a5dccd16c0c209167764c9c8ddd506992ce6067acdd28973839"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e73a4292648fa8b7e7ce39e4ffa3ce764187900ce25ebb955f46e6cc65f468a1"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version}"
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
   end
 
   test do
