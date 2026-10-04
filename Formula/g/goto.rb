@@ -6,7 +6,8 @@ class Goto < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f5aa87c99f6aeda15b9a8015445c8e95e4229ec889c1338dd80860a10a8f994"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b9abcaf11a97cda44e5ee50407a437ccfeeeaa04ab9f359f3522d5d3a1c30d5"
   end
 
   def install
