@@ -12,18 +12,22 @@ class AmqpCpp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1b8178b2c59db7e5fe55099a0c6628ba363772ba6fb336ca6eff246595b9731"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "15c9bc046b3cd67d392f5b958458fc3b7fa60473cae6a73b67a2a72e03abade9"
   end
 
   depends_on "cmake" => :build
   depends_on "openssl@3"
 
-  # Backport fix for CMake 4
-  # PR ref: https://github.com/CopernicaMarketingSoftware/AMQP-CPP/pull/541
+  # Fix for CMake 4
   patch do
     url "https://github.com/CopernicaMarketingSoftware/AMQP-CPP/commit/3a80a681ec258807c24f54214a3b6c7fc0dc28c0.patch?full_index=1"
     sha256 "70337b274251cfe890ecf560109d7389e43ae44fb93b43f1279871aa9aa7f139"
+    type :unofficial
+    resolves "https://github.com/CopernicaMarketingSoftware/AMQP-CPP/pull/541"
   end
+
+  deny_network_access!
 
   def install
     args = %w[
