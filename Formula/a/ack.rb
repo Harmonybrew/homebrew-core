@@ -11,7 +11,8 @@ class Ack < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "762d287c2074812ae5e5a80c8fee946e2df24729ec5a53c163d6081cdd7591c2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea7499b8bcf974319cce47c3086ec3e5455f01808fca5fb6f7e6dcdafbf4be70"
   end
 
   head do
@@ -26,6 +27,8 @@ class Ack < Formula
   depends_on "pod2man" => :build
 
   uses_from_macos "perl"
+
+  deny_network_access!
 
   def install
     if build.head?
@@ -47,7 +50,7 @@ class Ack < Formula
       man1.install "blib/man1/ack.1"
     else
       bin.install "ack-v#{version.to_s.tr("-", "_")}" => "ack"
-      system "#{Formula["pod2man"].opt_bin}/pod2man", bin/"ack", "ack.1", "--release=ack v#{version}"
+      system "#{formula_opt_bin("pod2man")}/pod2man", bin/"ack", "ack.1", "--release=ack v#{version}"
       man1.install "ack.1"
     end
   end
