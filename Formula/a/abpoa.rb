@@ -12,7 +12,8 @@ class Abpoa < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e3f61cf651b8f084694b4c5cc31b6cb603cc1870fff3fe3ceb011b34849e8c6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ca6f5ced0eca91b6e2b3de4394b2790b6e5137bbd17b8bb26f6f61fc0e3727a"
   end
 
   on_linux do
