@@ -25,11 +25,13 @@ class Libmaxminddb < Formula
   def install
     system "./bootstrap" if build.head?
 
-    # OHOS musl open_memstream bug: fclose fails to flush, leaving buf/sz
-    # unset. Explicit fflush before fclose works around this.
-    inreplace "t/dump_t.c",
-              "fclose(stream);",
-              "fflush(stream);\n    fclose(stream);"
+    if OS.ohos?
+      # OHOS musl open_memstream bug: fclose fails to flush, leaving buf/sz
+      # unset. Explicit fflush before fclose works around this.
+      inreplace "t/dump_t.c",
+                "fclose(stream);",
+                "fflush(stream);\n    fclose(stream);"
+    end
 
     system "./configure", "--disable-debug",
                           "--disable-dependency-tracking",
