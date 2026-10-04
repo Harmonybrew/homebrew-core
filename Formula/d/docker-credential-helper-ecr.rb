@@ -12,7 +12,8 @@ class DockerCredentialHelperEcr < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b15cfe12fe811081d5c26231b0a4dd8ee0bc33ef3bda7cb2369e155f5e081aa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "42ef4b262722d203b973db8a7883f8c72e24b378fedcfa86d8f8b4b31ad0e9a9"
   end
 
   depends_on "go" => :build
