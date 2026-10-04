@@ -7,7 +7,8 @@ class Gomodifytags < Formula
   head "https://github.com/fatih/gomodifytags.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e5524f97e154d2780ee832399700d9746d1e84f2ffa882ab9b6d5e2597eb1f9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f41f397faa446462ff1f7cd5123a035b558acc5d28df6fdb0d3a12c8b0f9c293"
   end
 
   depends_on "go" => :build
