@@ -5,7 +5,7 @@ class Libcdio < Formula
   sha256 "bf7cde63762bb12db7755c395c441e49406fde7e1d9f9a9be7e3b940b1f405d7"
   license "GPL-3.0-or-later"
   revision 1
-  compatibility_version 1
+  compatibility_version 2
 
   livecheck do
     url :stable
