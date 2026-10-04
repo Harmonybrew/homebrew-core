@@ -8,8 +8,8 @@ class PhpAT81 < Formula
   license "PHP-3.01"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "71a207f9d12c6d6a872c73e926da06da2763fb2a7143642195d670ea871c6555"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f11ec0eb56ea8cc93e009120aca8312822498db27000a5ab7c59bf108fb45c1"
   end
 
   keg_only :versioned_formula
