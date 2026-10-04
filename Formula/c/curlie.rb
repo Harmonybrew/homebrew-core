@@ -6,7 +6,8 @@ class Curlie < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8560d083a489db0d3806e66f16758cea9b679d4b83f2e2f89720fe5ac5b20e11"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "69e1f10bc5d5ea92108ece46e792623963a753631c63f49b41b2334362dd1558"
   end
 
   depends_on "go" => :build
