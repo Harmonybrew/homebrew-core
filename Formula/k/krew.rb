@@ -14,6 +14,13 @@ class Krew < Formula
   depends_on "go" => :build
   depends_on "kubernetes-cli"
 
+  # `test do` block updates the krew plugin index from GitHub
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "0"
 
@@ -28,7 +35,7 @@ class Krew < Formula
 
   test do
     ENV["KREW_ROOT"] = testpath
-    kubectl = Formula["kubernetes-cli"].opt_bin/"kubectl"
+    kubectl = formula_opt_bin("kubernetes-cli")/"kubectl"
 
     system bin/"kubectl-krew", "update"
     system bin/"kubectl-krew", "install", "ctx"
