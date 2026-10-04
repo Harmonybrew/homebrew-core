@@ -15,14 +15,20 @@ class Aqua < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c4c58cf087d098f22b7392349c720388a6479d71459429b152e9c4c6df94f35"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c6d50ee21b35ac1d2e06101f2884bed9da51ee3a3657eade0ff0decf12928df"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601}"
-    system "go", "build", *std_go_args(ldflags:), "./cmd/aqua"
+    system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/aqua"
 
     generate_completions_from_executable(bin/"aqua", "completion")
   end
