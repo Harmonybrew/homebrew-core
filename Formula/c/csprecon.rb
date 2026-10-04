@@ -7,7 +7,8 @@ class Csprecon < Formula
   head "https://github.com/edoardottt/csprecon.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "77247789c8d06e08cfac9c1b6e68bba46017256b43208e889ef93179b198f422"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "475ef7766be865c60dba30e54521d7408d8c1fb5796e111a2c127aac8645d0b1"
   end
 
   depends_on "go" => :build
