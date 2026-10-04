@@ -7,14 +7,14 @@ class Avce00 < Formula
   sha256 "c0851f86b4cd414d6150a04820491024fb6248b52ca5c7bd1ca3d2a0f9946a40"
   license "MIT"
 
-  livecheck do
-    url :homepage
-    regex(/href=.*?avce00[._-]v?(\d+(?:\.\d+)+)\.t/i)
+  bottle do
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e75668d668b87f09dd9e28bcc793001a7a192ece41262932f0e591f360d98f3"
   end
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4285ca2e886eaf70aeecc963e86688811bd68f20067ffb1a685ec167e1964e70"
-  end
+  # Last release on 2006-08-17
+  deprecate! date: "2026-07-17", because: :unmaintained
+  disable! date: "2027-01-17", because: :unmaintained
 
   conflicts_with "gdal", because: "both install a cpl_conv.h header"
 
