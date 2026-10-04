@@ -15,14 +15,20 @@ class Ain < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6404ab3370852f9c76e3ddc12750d119a88e7f9fd6976face83d51086daf2d0e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ea5bd428d493d5d7156a61cafd5c832be8c20d57218c2a4461e692c4582bb0e"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.gitSha=#{version}"
-    system "go", "build", *std_go_args(ldflags:), "./cmd/ain"
+    system "go", "build", *std_go_args(ldflags: "-X main.gitSha=#{version}"), "./cmd/ain"
   end
 
   test do
