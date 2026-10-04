@@ -6,15 +6,15 @@ class Aamath < Formula
   sha256 "9843f4588695e2cd55ce5d8f58921d4f255e0e65ed9569e1dcddf3f68f77b631"
   license "GPL-2.0-only"
 
-  livecheck do
-    url :homepage
-    regex(/href=.*?aamath[._-]v?(\d+(?:\.\d+)+)\.t/i)
-  end
-
   bottle do
     rebuild 1
     sha256 cellar: :any_skip_relocation, arm64_ohos: "e4cd7a0174f0bb3d9f04faaf4010f123c499f7ac8470919142b201e8fe5a5dba"
   end
+
+  # Last release on 2005-06-22 and requires non-upstreamed patch to build.
+  # As of deprecation date, homepage is down and HTTP-only.
+  deprecate! date: "2026-07-17", because: :unmaintained
+  disable! date: "2027-01-05", because: :unmaintained
 
   uses_from_macos "bison" => :build # for yacc
   uses_from_macos "flex" => :build
@@ -27,11 +27,13 @@ class Aamath < Formula
     sha256 "9443881d7950ac8d2da217a23ae3f2c936fbd6880f34dceba717f1246d8608f1"
   end
 
+  deny_network_access!
+
   def install
     unless OS.mac?
       inreplace "Makefile" do |s|
-        s.change_make_var! "CFLAGS", "#{s.get_make_var("CFLAGS")} -I#{Formula["libedit"].opt_libexec}/include"
-        s.change_make_var! "LFLAGS", "#{s.get_make_var("LFLAGS")} -L#{Formula["libedit"].opt_libexec}/lib"
+        s.change_make_var! "CFLAGS", "#{s.get_make_var("CFLAGS")} -I#{formula_opt_libexec("libedit")}/include"
+        s.change_make_var! "LFLAGS", "#{s.get_make_var("LFLAGS")} -L#{formula_opt_libexec("libedit")}/lib"
       end
     end
 
