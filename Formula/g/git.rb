@@ -25,7 +25,8 @@ class Git < Formula
   depends_on "gettext" => :build
   depends_on "pkgconf" => :build
   depends_on "pcre2"
-  depends_on "less"
+  # OHOS images don't ship a system pager for git.
+  depends_on "less" if OS.ohos?
 
   uses_from_macos "curl"
   uses_from_macos "expat"
@@ -33,8 +34,15 @@ class Git < Formula
   # Don't try to add a libiconv dependency without reading this PR first:
   # https://github.com/Homebrew/homebrew-core/pull/258461
 
-  depends_on "gettext"
-  depends_on "libiconv"
+  on_macos do
+    depends_on "gettext"
+  end
+
+  # OHOS's musl libc ships neither iconv nor gettext, so git needs Homebrew's copies.
+  if OS.ohos?
+    depends_on "gettext"
+    depends_on "libiconv"
+  end
 
   on_linux do
     depends_on "openssl@3" # for git-imap-send (GPL-2.0-or-later), uses CommonCrypto on macOS
@@ -69,15 +77,21 @@ class Git < Formula
     sha256 "7b29c45add19d3d5084b751f7ba89a8e40479a446ce21cfd9cc741e558332a00"
   end
 
-  patch do
-    file "Patches/git/0001-disable-pthread-setcancelstate.patch"
+  # OHOS-specific patches: musl lacks pthread cancel-state APIs and the OHOS
+  # application sandbox already enforces ownership, so skip git's own check.
+  if OS.ohos?
+    # run-command.c: pthread_setcancelstate is unavailable under OHOS.
+    patch do
+      file "Patches/git/0001-disable-pthread-setcancelstate.patch"
+    end
+
+    # setup.c: OHOS application UIDs (>= 20000000) never match the file st_uid.
+    patch do
+      file "Patches/git/0002-skip-ownership-check.patch"
+    end
   end
 
-  patch do
-    file "Patches/git/0002-skip-ownership-check.patch"
-  end
-
-  deny_network_access! [:build, :postinstall]
+  allow_network_access! :test
 
   def install
     odie "html resource needs to be updated" if build.stable? && version != resource("html").version
@@ -116,13 +130,20 @@ class Git < Formula
       CFLAGS=#{ENV.cflags}
       LDFLAGS=#{ENV.ldflags}
       NO_TCLTK=1
-      NO_REGEX=NeedsStartEnd
-      USE_HOMEBREW_LIBICONV=UnfortunatelyYes
-      NEEDS_LIBICONV=YesPlease
-      NEEDS_LIBINTL_BEFORE_LIBICONV=YesPlease
-      HOMEBREW_PREFIX=#{HOMEBREW_PREFIX}
       NO_RUST=1
     ]
+
+    if OS.ohos?
+      # musl/OHOS lacks REG_STARTEND and the libiconv/libintl symbols in libc,
+      # so point the build at Homebrew's copies.
+      args += %W[
+        NO_REGEX=NeedsStartEnd
+        USE_HOMEBREW_LIBICONV=UnfortunatelyYes
+        NEEDS_LIBICONV=YesPlease
+        NEEDS_LIBINTL_BEFORE_LIBICONV=YesPlease
+        HOMEBREW_PREFIX=#{HOMEBREW_PREFIX}
+      ]
+    end
 
     args += if OS.mac?
       %w[NO_OPENSSL=1 APPLE_COMMON_CRYPTO=1]
