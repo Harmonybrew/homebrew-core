@@ -7,7 +7,8 @@ class Ecoji < Formula
   head "https://github.com/keith-turner/ecoji.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cba18d81a73037e1af8584336ff61ccbed0fb292deedffc12cb6a84338c0cadf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c343e21c0b358727b99bf1696a4318e4abdad8633d51c27efd301b8b11fbf94"
   end
 
   depends_on "go" => :build
