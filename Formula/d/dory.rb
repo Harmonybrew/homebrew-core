@@ -6,15 +6,27 @@ class Dory < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fcf38ce0b1aeb20c9afcaa8abb4447256b6eac174ad98a82faedf31c2769e941"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "741906f7033aa3cd86fd31519abdd1c8e1bcbcc747bc4104a62c6b8606e402fe"
   end
 
   depends_on "ruby"
 
+  deny_network_access!
+
+  def fetch
+    ENV["BUNDLE_PATH"] = ".bundle"
+
+    system "bundle", "cache", "--no-install"
+  end
+
   def install
     ENV["GEM_HOME"] = libexec
+
+    system "bundle", "install", "--local"
     system "gem", "build", "#{name}.gemspec"
-    system "gem", "install", "#{name}-#{version}.gem"
+    system "gem", "install", "--ignore-dependencies", "#{name}-#{version}.gem"
+
     bin.install libexec/"bin/#{name}"
     bin.env_script_all_files(libexec/"bin", GEM_HOME: ENV["GEM_HOME"])
   end
