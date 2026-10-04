@@ -12,8 +12,14 @@ class Gotests < Formula
 
   depends_on "go" => [:build, :test]
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./gotests"
+    system "go", "build", *std_go_args, "./gotests"
   end
 
   test do
@@ -24,7 +30,7 @@ class Gotests < Formula
       	return x + y
       }
     GO
-    expected = <<~EOS
+    expected = <<~GO
       Generated Test_add
       package main
 
@@ -50,7 +56,7 @@ class Gotests < Formula
       		})
       	}
       }
-    EOS
+    GO
     assert_equal expected, shell_output("#{bin}/gotests -all test.go")
   end
 end
