@@ -7,13 +7,20 @@ class Dstp < Formula
   head "https://github.com/ycd/dstp.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8796bc7b2fed363956d120581faea19362f66a297026af9b086a6424646197da"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5b9495e6dd3a80d4e169c8387ee73e650d26e6a7df3fdf44129a644987d4d66"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/dstp"
+    system "go", "build", *std_go_args, "./cmd/dstp"
   end
 
   test do
