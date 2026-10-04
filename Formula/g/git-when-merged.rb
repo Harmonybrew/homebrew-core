@@ -9,7 +9,8 @@ class GitWhenMerged < Formula
   head "https://github.com/mhagger/git-when-merged.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d7fb0d1e51b18c5759912b932b72f6d2b584599021a02f10ca8023a263a2c696"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0741173956d1a40f714dfb7ee6c1a3d9c087db449301d6ee08812f8159c203c8"
   end
 
   uses_from_macos "python"
@@ -20,8 +21,14 @@ class GitWhenMerged < Formula
   end
 
   test do
-    system "git", "config", "--global", "init.defaultBranch", "master"
-    system "git", "init"
+    # Harmonybrew: on OHOS the initial branch is selected through the global git
+    # config; upstream initializes it directly with `git init --initial-branch`.
+    if OS.ohos?
+      system "git", "config", "--global", "init.defaultBranch", "master"
+      system "git", "init"
+    else
+      system "git", "init", "--initial-branch", "master"
+    end
     system "git", "config", "user.name", "BrewTestBot"
     system "git", "config", "user.email", "BrewTestBot@example.com"
     touch "foo"
