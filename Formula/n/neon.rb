@@ -26,6 +26,8 @@ class Neon < Formula
     depends_on "zlib-ng-compat"
   end
 
+  allow_network_access! :test
+
   def install
     # Fix compile with newer Clang
     ENV.append_to_cflags "-Wno-implicit-function-declaration" if DevelopmentTools.clang_build_version >= 1200
@@ -36,7 +38,7 @@ class Neon < Formula
                           "--disable-static",
                           "--disable-nls",
                           "--with-ssl=openssl",
-                          "--with-libs=#{Formula["openssl@3"].opt_prefix}",
+                          "--with-libs=#{formula_opt_prefix("openssl@3")}",
                           *std_configure_args
     system "make", "install"
   end
