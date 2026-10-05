@@ -6,7 +6,8 @@ class Qnm < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d9cb16b928372a42e89ca4c37d4943a190c087b9a01b8c4df5edc12ac1ac8ab"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa5dc0d3bd8b9f6f7255dfdcfc76735a5f17814d8f8693c84904037e5192e8bf"
   end
 
   depends_on "node"
@@ -19,7 +20,7 @@ class Qnm < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/qnm --version")
 
-    (testpath/"package.json").write <<~EOS
+    (testpath/"package.json").write <<~JSON
       {
         "name": "test",
         "version": "0.0.1",
@@ -27,15 +28,15 @@ class Qnm < Formula
           "lodash": "^4.17.21"
         }
       }
-    EOS
+    JSON
 
     # Simulate a node_modules directory with lodash to avoid `npm install`
-    (testpath/"node_modules/lodash/package.json").write <<~EOS
+    (testpath/"node_modules/lodash/package.json").write <<~JSON
       {
         "name": "lodash",
         "version": "4.17.21"
       }
-    EOS
+    JSON
 
     # Disable remote fetch with `--no-remote`
     output = shell_output("#{bin}/qnm --no-remote lodash")
