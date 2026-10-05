@@ -6,7 +6,8 @@ class Kuto < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f2e9e29a4bd6a5edc0b795e026ac2e3c0b9edd2588b7a0a5aa52a3371328ec9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef49a39f9a27ada33b21c473e4ec0d5f4cc5d1e17527074772b1c1bc54412991"
   end
 
   depends_on "node"
