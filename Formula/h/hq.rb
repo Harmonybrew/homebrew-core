@@ -11,7 +11,8 @@ class Hq < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0bc7886cb0d5f3b2dd39bd66188c1b955e822c7194b2ed877a6e9ef7bb48c7aa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab59ff1b45b42296cfcea7e04000f4244a48c84b8142b0a177e6674b7f804600"
   end
 
   depends_on "rust" => :build
