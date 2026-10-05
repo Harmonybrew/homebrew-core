@@ -6,7 +6,8 @@ class Tunnel < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "350b6a093dfab01adf362f97d3ec635b940e40365e6c129e682273aa5b1f130d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "04fb8bed322fe8d38336a6c7b9b5098aa6df03a95a04d036d307809e0e2bd381"
   end
 
   # `https://tunnel.labstack.com/docs` is no longer accessible
@@ -16,7 +17,7 @@ class Tunnel < Formula
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/tunnel"
+    system "go", "build", *std_go_args, "./cmd/tunnel"
   end
 
   test do
