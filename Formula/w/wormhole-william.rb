@@ -7,13 +7,20 @@ class WormholeWilliam < Formula
   head "https://github.com/psanford/wormhole-william.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "38501a869f93341426fd494177d0158fbcc92ee75915ec3b6b016d82ae3e3516"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c72b4c79a27f6df3011e35812f0ac7c954520251e84a4531c1027d5346dd985d"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
 
     generate_completions_from_executable(bin/"wormhole-william", "shell-completion")
   end
