@@ -8,7 +8,8 @@ class ProtobufC < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "37cc8a54e4965fed677a91c936e059a222c8ebed90797d05a8e83248b069fa9e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8b83c2da2b04710322233ff2df32a93f6149ea76114c24a0489b70bbf363918"
   end
 
   head do
