@@ -12,6 +12,8 @@ class Poselib < Formula
   depends_on "cmake" => :build
   depends_on "eigen"
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args
     system "cmake", "--build", "build"
@@ -62,7 +64,7 @@ class Poselib < Formula
       }
     CPP
     system ENV.cxx, "test.cpp", "-std=c++17",
-                    "-I#{Formula["eigen"].opt_include}/eigen3",
+                    "-I#{formula_opt_include("eigen")}/eigen3",
                     "-L#{lib}", "-lPoseLib", "-o", "test"
 
     expected_output = <<~EOS
