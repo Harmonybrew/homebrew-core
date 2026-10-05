@@ -4,13 +4,16 @@ class AwsCCommon < Formula
   url "https://github.com/awslabs/aws-c-common/archive/refs/tags/v1.0.1.tar.gz"
   sha256 "634b782369f4c52bdd5878d0c2ab5ddeff707daaf2f087d6dd063ed92651d2c9"
   license "Apache-2.0"
-  compatibility_version 1
+  compatibility_version 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ddabe0aadc77c98e28dda458c8aef2ffe4375edf484d5bd3de92e1eb8cb22d5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f0f3eedbf151e74556daa76cff0dda1da45eafa19a5071688779282e594f404"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args
