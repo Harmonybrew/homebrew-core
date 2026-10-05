@@ -8,7 +8,8 @@ class Periscope < Formula
   head "https://github.com/anishathalye/periscope.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a686e5780d16e5641d42a2471201fc5e90d46ead093717213a274d31e057dbad"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1499ab0c271bf1bcbc03fcc7f9d5406bda2ef531897bdadeda856ad13580fee"
   end
 
   depends_on "go" => :build
