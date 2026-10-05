@@ -7,7 +7,8 @@ class NatsStreamingServer < Formula
   head "https://github.com/nats-io/nats-streaming-server.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c844d8fd3f0060d820414850ca18abfa0f185b766daa22907a91657247840df6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e7a9e79ab1ef957f9568def3d7986a4520ba220dbb5d9885e2ddbc89fc7c11a"
   end
 
   deprecate! date: "2026-02-17", because: :repo_archived
@@ -16,7 +17,7 @@ class NatsStreamingServer < Formula
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   service do
