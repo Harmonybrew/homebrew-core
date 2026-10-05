@@ -7,18 +7,22 @@ class Rdap < Formula
   head "https://github.com/openrdap/rdap.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5f77c985e6633335d78e8e554d6c0759a685b9a36e68c7237e9c1a0a6f4286c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0c70351724b40ece0fd776bb39b1aa426fc29e7d71206990c0c7ef64fc3ea06"
   end
 
   depends_on "go" => :build
 
   conflicts_with "icann-rdap", because: "icann-rdap also ships a rdap binary"
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/openrdap/rdap.releaseVersion=#{version}
-    ]
+    ldflags = %W[-X github.com/openrdap/rdap.releaseVersion=#{version}]
     system "go", "build", *std_go_args(ldflags:), "./cmd/rdap"
   end
 
