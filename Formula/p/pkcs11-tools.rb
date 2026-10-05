@@ -5,6 +5,11 @@ class Pkcs11Tools < Formula
   sha256 "ef6d07b5527214cf8dcbed4f017569146f74dd6eb6aa9d5e7297418299b7947d"
   license "Apache-2.0"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "9fb70067bf602aa7e564c176f74355fa7f7ccbc9a3a9488fb8296620455e5ae3"
   end
@@ -23,6 +28,8 @@ class Pkcs11Tools < Formula
     on_linux do
       url "https://git.savannah.gnu.org/cgit/gnulib.git/patch/lib?id=cc91160a1ea5e18fcb2ccadb32e857d365581f53"
       directory "gl"
+      type :backport
+      resolves "https://github.com/Mastercard/pkcs11-tools/issues/37"
     end
   end
 
@@ -36,14 +43,14 @@ class Pkcs11Tools < Formula
     mkdir testpath/"tokens"
     softhsm_conf = testpath/"softhsm.conf"
 
-    softhsm_conf.write <<~EOS
+    softhsm_conf.write <<~CONF
       directories.tokendir = #{testpath}/tokens
       directories.backend = file
       log.level = INFO
       slots.removable = false
       slots.mechanisms = ALL
       library.reset_on_fork = false
-    EOS
+    CONF
 
     ENV["SOFTHSM2_CONF"] = softhsm_conf
     ENV["PKCS11LIB"] = Formula["softhsm"].lib/"softhsm/libsofthsm2.so"
