@@ -4,14 +4,14 @@ class Libwmf < Formula
   url "https://github.com/caolanm/libwmf/releases/download/v0.2.16/libwmf-0.2.16.tar.gz"
   sha256 "e20a0bfc2550e779f5f2f13e1afd34cb3b3692954b7e2b73a25ac94c86cb484a"
   license all_of: [
-    "LGPL-2.0-or-later",
-    "GPL-2.0-or-later", # COPYING
+    "LGPL-2.1-or-later",
     "GD", # src/extra/gd
   ]
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "272acc294f56bf48413d0cf327e5613a63a1365dbe9a38d0a91f2265cddd182e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb086622db4c0c08341f32001e39bc7512b46142fb4cea7183dcd921a3b84f6f"
   end
 
   depends_on "pkgconf" => :build
