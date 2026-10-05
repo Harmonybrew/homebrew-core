@@ -7,7 +7,8 @@ class Ots < Formula
   head "https://github.com/sniptt-official/ots.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0a13ec864bd90052ad337843790ef9390d713e6aa14e43846323973e6c1f901"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "030ad2a079ffece7a47351fb5c4bc3dd6af8d9bdd5737d9cf7e79b4e5d2dccc9"
   end
 
   depends_on "go" => :build
