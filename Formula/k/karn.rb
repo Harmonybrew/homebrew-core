@@ -7,13 +7,20 @@ class Karn < Formula
   head "https://github.com/prydonius/karn.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dcb76b7927728dd7b25daa039c720ec1b5d061601640a073179bea57a0a6a004"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e32ac94f5171c0ad707c4114bfeff74b4ebc3693f56c03bc80ede25df7b12890"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/karn/karn.go"
+    system "go", "build", *std_go_args, "./cmd/karn/karn.go"
   end
 
   test do
@@ -24,9 +31,9 @@ class Karn < Formula
         email: test@brew.sh
     YAML
     system "git", "init"
-    system "git", "config", "--global", "user.name", "Test"
-    system "git", "config", "--global", "user.email", "test@test.com"
-    system "git", "config", "--global", "user.signingkey", "test"
+    system "git", "config", "user.name", "Test"
+    system "git", "config", "user.email", "test@test.com"
+    system "git", "config", "user.signingkey", "test"
     system bin/"karn", "update"
   end
 end
