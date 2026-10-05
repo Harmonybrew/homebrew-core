@@ -9,7 +9,8 @@ class Lolcode < Formula
   head "https://github.com/justinmeza/lci.git", branch: "future"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "01582f565c039299a90a1809ef29b66659abfafbafe9490004e98b3060bdcdea"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "38eaa7eec8f8fbb7dd44340a158a72bba6be6b8074cab26989c7df6a297ee9dd"
   end
 
   depends_on "cmake" => :build
@@ -19,6 +20,8 @@ class Lolcode < Formula
   end
 
   conflicts_with "lci", because: "both install `lci` binaries"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
@@ -30,12 +33,12 @@ class Lolcode < Formula
 
   test do
     path = testpath/"test.lol"
-    path.write <<~EOS
+    path.write <<~LOLCODE
       HAI 1.2
       CAN HAS STDIO?
       VISIBLE "HAI WORLD"
       KTHXBYE
-    EOS
+    LOLCODE
     assert_equal "HAI WORLD\n", shell_output("#{bin}/lci #{path}")
   end
 end
