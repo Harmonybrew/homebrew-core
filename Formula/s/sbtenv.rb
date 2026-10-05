@@ -7,7 +7,8 @@ class Sbtenv < Formula
   head "https://github.com/sbtenv/sbtenv.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b653acffea048757c63d1eae2685a7a37356dd5f9677d152232104a2eebed9fe"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a82157337ebda9adc489aa3e519e6579d5c01dda28e2225c200d661d9ab47278"
   end
 
   def install
@@ -15,20 +16,14 @@ class Sbtenv < Formula
     prefix.install "bin", "completions", "libexec"
     prefix.install "plugins" => "default-plugins"
 
-    %w[sbtenv-install].each do |cmd|
-      bin.install_symlink "#{prefix}/default-plugins/sbt-install/bin/#{cmd}"
-    end
+    bin.install_symlink prefix/"default-plugins/sbt-install/bin/sbtenv-install"
+    prefix.install_symlink (var/"lib/sbtenv/plugins").mkpath
+    prefix.install_symlink (var/"lib/sbtenv/versions").mkpath
   end
 
-  def post_install
-    var_lib = HOMEBREW_PREFIX/"var/lib/sbtenv"
-    %w[plugins versions].each do |dir|
-      var_dir = "#{var_lib}/#{dir}"
-      mkdir_p var_dir
-      ln_sf var_dir, "#{prefix}/#{dir}"
-    end
-
-    (var_lib/"plugins").install_symlink "#{prefix}/default-plugins/sbt-install"
+  # Var symlinks must be done in post install as bottling converts symlinks to real files
+  post_install_steps do
+    symlink "{{prefix}}/default-plugins/sbt-install", "{{var}}/lib/sbtenv/plugins/sbt-install", overwrite: true
   end
 
   test do
