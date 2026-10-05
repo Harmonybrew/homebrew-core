@@ -7,7 +7,8 @@ class Nebula < Formula
   head "https://github.com/slackhq/nebula.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2db6ddfb6bde57390b60862b9c6b89eb13b51b9bde47f625b1f1eb06ae84a41"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee374cd623f58b05031f9a4b06441eddcc34ba4516f2984048e29c4da5b7426e"
   end
 
   depends_on "go" => :build
