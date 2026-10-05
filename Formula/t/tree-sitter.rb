@@ -5,7 +5,7 @@ class TreeSitter < Formula
   sha256 "d35c96e68736bd9569d2757c3cc71052485f33082c3825f1aed9d0e86013a159"
   license "MIT"
   revision 1
-  compatibility_version 1
+  compatibility_version 2
   head "https://github.com/tree-sitter/tree-sitter.git", branch: "master"
 
   livecheck do
@@ -16,6 +16,8 @@ class TreeSitter < Formula
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "13fdeaa31b7b525af252310119aaabf7f7485f293c686d3aa787e7cc98c48d84"
   end
+
+  deny_network_access!
 
   def install
     system "make", "install", "AMALGAMATED=1", "PREFIX=#{prefix}"
