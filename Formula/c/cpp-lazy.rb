@@ -7,7 +7,8 @@ class CppLazy < Formula
   head "https://github.com/Kaaserne/cpp-lazy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c86088de32760cbd23f45a9497384162bb71b1c0e0351a22e293c36fd41ec3ee"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "779ff9e533d20bc9f8070588ab4d5ec1646de4b1a0cbcfd686ab7916e6bbe387"
   end
 
   depends_on "cmake" => :build
