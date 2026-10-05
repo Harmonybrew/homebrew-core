@@ -7,7 +7,8 @@ class Immortal < Formula
   head "https://github.com/immortal/immortal.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "beeecdd35b81d0e36a328147324a8fbf26f46740f4dd09751caf8b84d454f372"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "98d51a72f53e12def1f23d2e2bceeb0f69242fe0035acdd4c4c929d363c110cd"
   end
 
   depends_on "go" => :build
