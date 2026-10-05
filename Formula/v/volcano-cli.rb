@@ -12,9 +12,14 @@ class VolcanoCli < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X volcano.sh/volcano/pkg/version.GitSHA=#{tap.user}
       -X volcano.sh/volcano/pkg/version.Built=#{time.iso8601}
       -X volcano.sh/volcano/pkg/version.Version=#{version}
