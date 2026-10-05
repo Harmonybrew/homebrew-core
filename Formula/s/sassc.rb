@@ -8,7 +8,8 @@ class Sassc < Formula
   head "https://github.com/sass/sassc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c7a34323e8b44313f8863658fe214bf17118c23685a3e909ab0e7c6fb8738d3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f13eae28f500d8cfa55008f26f620d754b5ccef525296d99711677ff1b53d3f"
   end
 
   deprecate! date: "2026-04-02", because: :repo_archived
