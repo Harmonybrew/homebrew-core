@@ -7,7 +7,8 @@ class Kubecolor < Formula
   head "https://github.com/kubecolor/kubecolor.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef025fe68bcb529f147a364f3fee9dc04d0b036586c51d64aa70654380d00ecd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "db0e378db0433afdafae82765a739c2951916dc8698bf94d08ce62e5eabed4b8"
   end
 
   depends_on "go" => :build
