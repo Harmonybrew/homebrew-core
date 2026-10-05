@@ -8,7 +8,8 @@ class Libpciaccess < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ad157994bf7da2c646cb3fcee0b0b26b90d38779402e6cc89e85a8f537ed6e8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b368e43d763baea225b19954c25809bcb43889049c25f2b5d9d41a41c7a516aa"
   end
 
   depends_on "meson" => :build
