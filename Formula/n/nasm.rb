@@ -11,11 +11,14 @@ class Nasm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "22393093061747491faa33829c2c587f577761d229c1d93e1fc2ff91c3104d50"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b862e30c5406b8ab55e1e5836397d201a9a2b7debdc5666b0176f5e8a417c79a"
   end
 
   on_linux do
-    depends_on "zlib-ng-compat"
+    # HarmonyOS: the OHOS build has always declared zlib-ng-compat to provide
+    # zlib (OHOS has no system zlib); upstream declares no such dependency.
+    depends_on "zlib-ng-compat" if OS.ohos?
   end
 
   head do
