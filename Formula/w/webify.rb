@@ -7,10 +7,17 @@ class Webify < Formula
   head "https://github.com/beefsack/webify.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "83ed98549e559564bdc5e09e63c1295d57d520f5a282bb6eccf14a13b93b32bc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "18b3c6c8b804028635c87ceee4a4619c1f619d36b95a650642270ebe4aa5804c"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args
