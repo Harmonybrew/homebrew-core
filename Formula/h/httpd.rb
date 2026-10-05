@@ -1,11 +1,10 @@
 class Httpd < Formula
   desc "Apache HTTP server"
   homepage "https://httpd.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=httpd/httpd-2.4.68.tar.bz2"
-  mirror "https://downloads.apache.org/httpd/httpd-2.4.68.tar.bz2"
-  sha256 "68c74d4df38c26bed4dfbdb8f3baf1eb532f3872357becc1bba5d136f6b63c06"
+  url "https://www.apache.org/dyn/closer.lua?path=httpd/httpd-2.4.69.tar.bz2"
+  mirror "https://downloads.apache.org/httpd/httpd-2.4.69.tar.bz2"
+  sha256 "c5e6ebc66e349b87d7fc6916ae7cc2a808ed348003de134cf9e9d89d3e2cc73d"
   license "Apache-2.0"
-  revision 2
   compatibility_version 1
 
   bottle do
@@ -43,8 +42,8 @@ class Httpd < Formula
     inreplace "config.layout" do |s|
       s.gsub! "${datadir}/htdocs", "${datadir}"
       s.gsub! "${htdocsdir}/manual", "#{pkgshare}/manual"
-      s.gsub! "${datadir}/error",   "#{pkgshare}/error"
-      s.gsub! "${datadir}/icons",   "#{pkgshare}/icons"
+      s.gsub! "${datadir}/error", "#{pkgshare}/error"
+      s.gsub! "${datadir}/icons", "#{pkgshare}/icons"
     end
 
     if OS.mac?
@@ -84,23 +83,25 @@ class Httpd < Formula
                           "--disable-lua",
                           "--disable-luajit"
 
-    # The Apache build system links shared modules without APR libraries
-    # (`SH_LDFLAGS` is only defaulted for AIX/OS390), relying on the dlopen
-    # global symbol scope to resolve `apr_*` symbols at runtime. This works on
-    # glibc but fails on the musl-based OHOS loader ("Error relocating
-    # mod_*.so: apr_palloc: symbol not found"). Link APR into modules directly
-    # so each module records a NEEDED dependency on libapr-1/libaprutil-1.
-    #
-    # Cross-module references (e.g. mod_proxy_fcgi -> mod_proxy, mod_heartbeat
-    # -> mod_watchdog) also rely on the dlopen global symbol scope, which the
-    # OHOS loader does not provide by default ("proxy_hook_scheme_handler:
-    # symbol not found"). Marking every module DF_1_GLOBAL restores the plain
-    # Linux global-namespace behavior.
-    inreplace "build/config_vars.mk",
-              /^SH_LDFLAGS =.*$/,
-              "SH_LDFLAGS = -Wl,-z,global " \
-              "-L#{formula_opt_lib("apr")} -lapr-1 " \
-              "-L#{formula_opt_lib("apr-util")} -laprutil-1"
+    if OS.ohos?
+      # The Apache build system links shared modules without APR libraries
+      # (`SH_LDFLAGS` is only defaulted for AIX/OS390), relying on the dlopen
+      # global symbol scope to resolve `apr_*` symbols at runtime. This works on
+      # glibc but fails on the musl-based OHOS loader ("Error relocating
+      # mod_*.so: apr_palloc: symbol not found"). Link APR into modules directly
+      # so each module records a NEEDED dependency on libapr-1/libaprutil-1.
+      #
+      # Cross-module references (e.g. mod_proxy_fcgi -> mod_proxy, mod_heartbeat
+      # -> mod_watchdog) also rely on the dlopen global symbol scope, which the
+      # OHOS loader does not provide by default ("proxy_hook_scheme_handler:
+      # symbol not found"). Marking every module DF_1_GLOBAL restores the plain
+      # Linux global-namespace behavior.
+      inreplace "build/config_vars.mk",
+                /^SH_LDFLAGS =.*$/,
+                "SH_LDFLAGS = -Wl,-z,global " \
+                "-L#{formula_opt_lib("apr")} -lapr-1 " \
+                "-L#{formula_opt_lib("apr-util")} -laprutil-1"
+    end
     system "make"
     ENV.deparallelize if OS.linux?
     system "make", "install"
@@ -183,7 +184,6 @@ class Httpd < Formula
       pid = spawn bin/"httpd", "-X", "-f", testpath/"httpd.conf"
 
       sleep 3
-      sleep 2 if OS.mac? && Hardware::CPU.intel?
 
       assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
 
