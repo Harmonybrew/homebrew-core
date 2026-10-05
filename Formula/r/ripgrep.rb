@@ -22,6 +22,12 @@ class Ripgrep < Formula
   depends_on "rust" => :build
   depends_on "pcre2"
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     system "cargo", "install", *std_cargo_args(features: "pcre2")
 
