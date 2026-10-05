@@ -7,7 +7,8 @@ class Stolon < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c43f6e97b04135164a0f694db76ec1ba9ca1afbd9326e680a1624b4a726cdb62"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "67bfa9a9ddff4867b86d944492d42f5718308de87b2f09bf3c08a03a5e0c6f78"
   end
 
   depends_on "go" => :build
