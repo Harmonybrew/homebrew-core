@@ -13,8 +13,14 @@ class Tfmigrate < Formula
   depends_on "go" => :build
   depends_on "opentofu" => :test
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
