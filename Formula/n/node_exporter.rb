@@ -17,9 +17,15 @@ class NodeExporter < Formula
 
   depends_on "go" => :build
 
+  # `test do` block runs a local exporter server
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/prometheus/common/version.Version=#{version}
       -X github.com/prometheus/common/version.BuildUser=#{tap.user}
     ]
