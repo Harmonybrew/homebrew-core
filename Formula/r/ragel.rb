@@ -11,12 +11,17 @@ class Ragel < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dfb9eb75dce8c71bc5c0203794f1814f5f3e866bd8214dca6761ae655b18392a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "44962375323f599be46047c3dcb5d3607bb16fca9a00463177b1dfa1b720640a"
   end
 
   resource "pdf" do
     url "https://www.colm.net/files/ragel/ragel-guide-6.10.pdf"
     sha256 "efa9cf3163640e1340157c497db03feb4bc67d918fc34bc5b28b32e57e5d3a4e"
+
+    livecheck do
+      formula :parent
+    end
   end
 
   def install
@@ -27,7 +32,7 @@ class Ragel < Formula
 
   test do
     testfile = testpath/"rubytest.rl"
-    testfile.write <<~EOS
+    testfile.write <<~RL
       %%{
         machine homebrew_test;
         main := ( 'h' @ { puts "homebrew" }
@@ -38,7 +43,7 @@ class Ragel < Formula
         %% write data;
         %% write init;
         %% write exec;
-    EOS
+    RL
     system bin/"ragel", "-Rs", testfile
   end
 end
