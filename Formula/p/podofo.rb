@@ -23,7 +23,8 @@ class Podofo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b8f242d2d5ea7b28f4335f8bbf793dbe9c92430b785a805c97939b185ea10d9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "57090be6330e20558c02f09f9dc9f853722c3d0b22896ad6c333c74dba9fa2f1"
   end
 
   depends_on "cmake" => :build
@@ -50,11 +51,13 @@ class Podofo < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     if OS.mac? && MacOS.version <= :ventura
       # When using Homebrew's superenv shims, we need to use HOMEBREW_LIBRARY_PATHS
       # rather than LDFLAGS for libc++ in order to correctly link to LLVM's libc++.
-      ENV.prepend_path "HOMEBREW_LIBRARY_PATHS", Formula["llvm"].opt_lib/"c++"
+      ENV.prepend_path "HOMEBREW_LIBRARY_PATHS", formula_opt_lib("llvm")/"c++"
       # Workaround for error: call to 'from_chars' is ambiguous
       inreplace "src/podofo/private/charconv_compat.h", "#define WANT_FROM_CHARS", ""
     end
