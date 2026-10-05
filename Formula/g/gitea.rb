@@ -13,7 +13,8 @@ class Gitea < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "579fb1f46544cc90583e1112d8ab5d9c5e3d3a9571670441170449a038d6f5b1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d1228be9b0403acd490001efc4070d1e4089dc3a825597520ceafd31c22c8e5"
   end
 
   head do
@@ -26,6 +27,8 @@ class Gitea < Formula
   depends_on "go" => :build
 
   uses_from_macos "sqlite"
+
+  allow_network_access! :test
 
   def install
     ENV["TAGS"] = "bindata sqlite sqlite_unlock_notify"
@@ -46,7 +49,7 @@ class Gitea < Formula
   test do
     # The ci-runner container runs as root; gitea refuses to start as root
     # unless this upstream-provided escape hatch is set.
-    ENV["GITEA_I_AM_BEING_UNSAFE_RUNNING_AS_ROOT"] = "true"
+    ENV["GITEA_I_AM_BEING_UNSAFE_RUNNING_AS_ROOT"] = "true" if OS.ohos?
     ENV["GITEA_WORK_DIR"] = testpath
     port = free_port
 
