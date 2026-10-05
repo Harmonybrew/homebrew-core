@@ -7,16 +7,20 @@ class Infisical < Formula
   head "https://github.com/Infisical/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a31022aa7aa7d0a36071e686c96522d47b2d98167b59b8cc2d40eb14c49759b7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2c95722652c5b76a2a28b64f40c73a41ee179011f8c15f7d84b47951a32a846"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/Infisical/infisical-merge/packages/util.CLI_VERSION=#{version}
-    ]
+    ldflags = %W[-X github.com/Infisical/infisical-merge/packages/util.CLI_VERSION=#{version}]
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"infisical", shell_parameter_format: :cobra)
