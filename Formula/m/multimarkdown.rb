@@ -7,7 +7,8 @@ class Multimarkdown < Formula
   head "https://github.com/fletcher/MultiMarkdown-6.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "79da8b304f377a94b3339120f0d849235604540c5b9538400956c95d259bbede"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "da8e1f79a97362bb7e0a232d54a35414014329f1f6ce7ed754d8963c890c1ef0"
   end
 
   depends_on "cmake" => :build
@@ -15,6 +16,8 @@ class Multimarkdown < Formula
   conflicts_with "mtools", because: "both install `mmd` binaries"
   conflicts_with "markdown", because: "both install `markdown` binaries"
   conflicts_with "discount", because: "both install `markdown` binaries"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
