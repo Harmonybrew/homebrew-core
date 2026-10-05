@@ -11,12 +11,19 @@ class Broot < Formula
   end
 
   depends_on "rust" => :build
-  depends_on "libxcb"
 
-  uses_from_macos "curl" => :build
-
-  on_linux do
+  # Upstream shipped these dependencies with v1.60.2 and later dropped them
+  # ("broot: remove deps"); OHOS builds still rely on them, so keep them here only.
+  if OS.ohos?
+    depends_on "libxcb"
+    uses_from_macos "curl" => :build
     depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
@@ -43,8 +50,11 @@ class Broot < Formula
   end
 
   test do
-    output = shell_output("#{bin}/broot --help")
-    assert_match "lets you explore file hierarchies with a tree-like view", output
+    # The extra --help smoke check is tap-only; keep it for OHOS.
+    if OS.ohos?
+      output = shell_output("#{bin}/broot --help")
+      assert_match "lets you explore file hierarchies with a tree-like view", output
+    end
     assert_match version.to_s, shell_output("#{bin}/broot --version")
 
     (testpath/"conf.hjson").write "enable_kitty_keyboard: false\n"
