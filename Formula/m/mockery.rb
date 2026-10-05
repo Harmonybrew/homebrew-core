@@ -1,6 +1,6 @@
 class Mockery < Formula
   desc "Mock code autogenerator for Golang"
-  homepage "https://github.com/vektra/mockery"
+  homepage "https://vektra.github.io/mockery/"
   url "https://github.com/vektra/mockery/archive/refs/tags/v3.8.0.tar.gz"
   sha256 "166487e34348d95057252e5a1a172d272f12eb01902c0c05c2a948567028800f"
   license "BSD-3-Clause"
@@ -20,8 +20,14 @@ class Mockery < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/vektra/mockery/v#{version.major}/internal/logging.SemVer=v#{version}"
+    ldflags = "-X github.com/vektra/mockery/v#{version.major}/internal/logging.SemVer=v#{version}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"mockery", shell_parameter_format: :cobra)
