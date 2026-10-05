@@ -12,7 +12,8 @@ class SarifFmt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "affdf789631b355279c9456a4b19ea168b99bc61da09081888a082eba9a6c938"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "821dc00510fefde1d5f168b5a6a791fa3c5bb596946e06e7a86f3034af00677d"
   end
 
   depends_on "rust" => :build
