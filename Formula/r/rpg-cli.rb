@@ -1,12 +1,13 @@
 class RpgCli < Formula
   desc "Your filesystem as a dungeon!"
-  homepage "https://github.com/facundoolano/rpg-cli"
+  homepage "https://olano.dev/blog/deconstructing-the-role-playing-videogame/"
   url "https://github.com/facundoolano/rpg-cli/archive/refs/tags/1.2.0.tar.gz"
   sha256 "f3993abe7b73666bc3707760dcc650aa9190cd3e7f06be846a0b6adcbbc46663"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "41469e0c0ad514e9f895b49c16d49a8cc0dbac178e07600546487ee6ca8b0d84"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b206eaa9965e9dfefd67b7c107014052409ff72956235dc537a21035e06dd07d"
   end
 
   depends_on "rust" => :build
