@@ -7,13 +7,14 @@ class Microplane < Formula
   head "https://github.com/Clever/microplane.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c730c378d7e077312eea01f142d61694c88c2499e1d82f1071cf6a989cfbd230"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fa243ceb05ac7565e8fb4c97e539f6163b6ac711f2ee48093883942796c0b7c"
   end
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(output: bin/"mp", ldflags: "-s -w -X main.version=#{version}")
+    system "go", "build", *std_go_args(output: bin/"mp", ldflags: "-X main.version=#{version}")
 
     generate_completions_from_executable(bin/"mp", shell_parameter_format: :cobra)
   end
