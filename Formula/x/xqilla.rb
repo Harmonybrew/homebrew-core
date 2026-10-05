@@ -12,13 +12,20 @@ class Xqilla < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "58c35b13296f0fa051679d9c608f67462705d21d4e53c3973f31004f8da705ec"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "215dd1aee51adbe87b5fe17f95131d30c6d1f087414fa0ddddd418dd6e9533fb"
   end
 
   depends_on "xerces-c"
 
   def install
     ENV.cxx11
+
+    # error: no matching function for call to object of type 'const UniqueNodesResult::uniqueLessThanCompareFn'
+    # Submitted upstream at https://sourceforge.net/p/xqilla/bugs/57/
+    inreplace "include/xqilla/ast/XQDocumentOrder.hpp",
+              "bool operator()(const Node::Ptr &first, const Node::Ptr &second)",
+              "bool operator()(const Node::Ptr &first, const Node::Ptr &second) const"
 
     args = []
     # Help old config scripts identify arm64 linux
@@ -46,9 +53,9 @@ class Xqilla < Formula
       }
     CPP
     system ENV.cxx, "-std=c++11", testpath/"test.cpp", "-o", testpath/"test",
-                    "-I#{include}", "-I#{Formula["xerces-c"].opt_include}",
+                    "-I#{include}", "-I#{formula_opt_include("xerces-c")}",
                     "-L#{lib}", "-lxqilla",
-                    "-L#{Formula["xerces-c"].opt_lib}", "-lxerces-c"
+                    "-L#{formula_opt_lib("xerces-c")}", "-lxerces-c"
     system testpath/"test"
   end
 end
