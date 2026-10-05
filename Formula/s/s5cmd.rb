@@ -7,14 +7,16 @@ class S5cmd < Formula
   head "https://github.com/peak/s5cmd.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "24f6ba6fe2541e97966d88713b89cf0e75f217716358281fa65801fb4d6a0a46"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "491d98b0c174af1eaf128e9463c76e27ae3d129bd698c1acdba9cb544819b097"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   def install
     ldflags = %W[
-      -s -w
       -X=github.com/peak/s5cmd/v2/version.Version=#{version}
       -X=github.com/peak/s5cmd/v2/version.GitCommit=#{tap.user}
     ]
