@@ -2,7 +2,7 @@ class SpoofMac < Formula
   include Language::Python::Virtualenv
 
   desc "Spoof your MAC address in macOS"
-  homepage "https://github.com/feross/SpoofMAC"
+  homepage "https://feross.org/spoofmac/"
   url "https://files.pythonhosted.org/packages/9c/59/cc52a4c5d97b01fac7ff048353f8dc96f217eadc79022f78455e85144028/SpoofMAC-2.1.1.tar.gz"
   sha256 "48426efe033a148534e1d4dc224c4f1b1d22299c286df963c0b56ade4c7dc297"
   license "MIT"
@@ -10,7 +10,8 @@ class SpoofMac < Formula
   head "https://github.com/feross/SpoofMAC.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ca49f19ae77e9dc2d0a53d26655fcf240c4ac500cd78f68e64721f960c05005"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0beea86e2044d76be11e96d3b6f9ec5c2a309c8172b0964899b01dd9755a8813"
   end
 
   depends_on "python@3.14"
