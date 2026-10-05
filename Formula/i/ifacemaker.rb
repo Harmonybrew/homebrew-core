@@ -8,13 +8,20 @@ class Ifacemaker < Formula
   head "https://github.com/vburenin/ifacemaker.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8297b47f0f07a3e162253cfcfa26b060c057302e7a894213753b6f9d3d927be7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cda41e1fbbc11cbf25baafea88ad0758295db35fc7af800a36728a44c9b00fa3"
   end
 
   depends_on "go"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
