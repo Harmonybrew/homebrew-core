@@ -1,6 +1,6 @@
 class Ftxui < Formula
   desc "C++ Functional Terminal User Interface"
-  homepage "https://github.com/ArthurSonzogni/FTXUI"
+  homepage "https://arthursonzogni.github.io/FTXUI/"
   url "https://github.com/ArthurSonzogni/FTXUI/archive/refs/tags/v7.0.3.tar.gz"
   sha256 "e7c62ffe19009759821b4f0f8df7f2a6fb83784c3a9f1477d81f56d3ee723c88"
   license "MIT"
@@ -12,11 +12,13 @@ class Ftxui < Formula
 
   depends_on "cmake" => :build
 
+  deny_network_access!
+
   def install
     args = %W[
       -DBUILD_SHARED_LIBS=ON
       -DCMAKE_INSTALL_RPATH=#{rpath}
-      -DFTXUI_BUILD_DOCS=ON
+      -DFTXUI_BUILD_DOCS=OFF
       -DFTXUI_BUILD_EXAMPLES=OFF
       -DFTXUI_BUILD_TESTS=OFF
       -DFTXUI_QUIET=ON
