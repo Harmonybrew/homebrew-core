@@ -1,6 +1,6 @@
 class Permify < Formula
   desc "Open-source authorization service & policy engine based on Google Zanzibar"
-  homepage "https://github.com/Permify/permify"
+  homepage "https://permify.co/"
   url "https://github.com/Permify/permify/archive/refs/tags/v1.7.4.tar.gz"
   sha256 "6aa4638a282a62b9f7be1531309a093350047b35aeb06d0b923d9ceaed6f1543"
   license "AGPL-3.0-only"
@@ -12,8 +12,14 @@ class Permify < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/permify"
+    system "go", "build", *std_go_args, "./cmd/permify"
 
     generate_completions_from_executable(bin/"permify", shell_parameter_format: :cobra)
   end
