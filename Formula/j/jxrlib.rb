@@ -20,7 +20,8 @@ class Jxrlib < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d56fad7b7b3bddfd162dec418eba47845eb11be6519727c8aef08af8bc25ad0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "be665770226b7a7ae5d21db922b876f7dffd9c7084f59e54427f46c4c897849c"
   end
 
   # Original upstream is dead while Debian is only patching last git commit, which we don't track.
