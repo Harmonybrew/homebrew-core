@@ -11,12 +11,14 @@ class Pod2man < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f85f42e18874be5083358f1477d035501152723f3efe65765f2c32398f6ee97c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b409bceabc1b12dd9c294a6a0a92493e11e1d03e46da1ccf1b07108f3fa793f"
   end
 
   keg_only "it conflicts with the pod2man that ships with Perl"
 
-  depends_on "perl"
+  # OHOS has no system perl, so use the brewed perl formula.
+  depends_on "perl" if OS.ohos?
 
   resource "Pod::Simple" do
     url "https://cpan.metacpan.org/authors/id/K/KH/KHW/Pod-Simple-3.45.tar.gz"
@@ -37,13 +39,17 @@ class Pod2man < Formula
     system "make", "install"
     bin.env_script_all_files libexec/"bin", PERL5LIB: "#{lib}/perl5:#{libexec}/lib/perl5"
 
+    # OHOS-specific: use the brewed perl so the installed scripts do not point at
+    # the build machine's absolute perl path.
     # Rewrite the perl shebang so the installed scripts use the Homebrew perl
     # instead of the absolute perl path baked in at build time (which may not
     # exist on the install machine).
-    perl_bin = Formula["perl"].opt_bin/"perl"
-    libexec.glob("bin/*").each do |cmd|
-      next unless cmd.file? && cmd.executable?
-      inreplace cmd, %r{^#!.*perl\b}, "#!#{perl_bin}"
+    if OS.ohos?
+      perl_bin = Formula["perl"].opt_bin/"perl"
+      libexec.glob("bin/*").each do |cmd|
+        next unless cmd.file? && cmd.executable?
+        inreplace cmd, %r{^#!.*perl\b}, "#!#{perl_bin}"
+      end
     end
   end
 
