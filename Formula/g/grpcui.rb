@@ -12,13 +12,20 @@ class Grpcui < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fd5fee9decf4b48cdd30b607bc4b9ce08dbf73b88828d3d83c6dc3e753bea46"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bba8f84acc015a962d3c0d1435f566073755ba42d26ca03dadf11af43742ae2e"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}"), "./cmd/grpcui"
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/grpcui"
   end
 
   test do
