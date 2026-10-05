@@ -7,14 +7,15 @@ class OpenapiDiff < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f06e654ec5546c40a88677c616d591f6514e2b81e993a5f48fe4ffa82c915a90"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "44f94944c396c7461c08a5742906f184d8f602f02cc5c33868e8274d79d9ada2"
   end
 
   depends_on "maven" => :build
   depends_on "openjdk"
 
   def install
-    ENV["JAVA_HOME"] = Formula["openjdk"].opt_prefix
+    ENV["JAVA_HOME"] = formula_opt_prefix("openjdk")
 
     system "mvn", "clean", "install", "-DskipTests"
     libexec.install "cli/target/openapi-diff-cli-#{version}-all.jar" => "openapi-diff-cli-all.jar"
