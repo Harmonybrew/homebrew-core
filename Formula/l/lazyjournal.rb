@@ -7,7 +7,8 @@ class Lazyjournal < Formula
   head "https://github.com/Lifailon/lazyjournal.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "74f5ab28b25ab3a2714e17901dc9185a33e6db424ef0b82dafe1696ba7d6dcc8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "25310c87b76b39e09df00401314d8d3da6af8d83b67ed879cdfb15f3ab4e2c81"
   end
 
   depends_on "go" => :build
@@ -15,7 +16,6 @@ class Lazyjournal < Formula
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"
     ldflags = %W[
-      -s -w
       -X main.version=#{version}
       -X main.date=#{time.iso8601}
       -X main.buildSource=#{tap.user}
