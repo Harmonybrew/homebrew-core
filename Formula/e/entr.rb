@@ -15,6 +15,8 @@ class Entr < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "a6faeeeebc83e688c45f8d7cff81c6c74a4293bed844ea5f8f6b06bbb42ee35e"
   end
 
+  deny_network_access!
+
   def install
     ENV["PREFIX"] = prefix
     ENV["MANPREFIX"] = man
