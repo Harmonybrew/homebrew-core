@@ -7,7 +7,8 @@ class Tfmv < Formula
   head "https://github.com/suzuki-shunsuke/tfmv.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "197e6dd6805c74d43201ce2ed6a54440c9a1f0c98e7f223e6c34e4b734d87d4e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fbe73259b5c095d91c5136b98c54e6eac108d4240ba06f61f9e02c0e27fab046"
   end
 
   depends_on "go" => :build
