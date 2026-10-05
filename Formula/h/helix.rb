@@ -7,7 +7,8 @@ class Helix < Formula
   head "https://github.com/helix-editor/helix.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1de95e2c6b0ca932adcde33ffcdacb4830e1fba58fc272bd086bb456ce84e11"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0fae44a2837421df32e44c3e2aa23512324261dcf0d9c14668f5db2f4f6bfd85"
   end
 
   depends_on "rust" => :build
