@@ -6,10 +6,13 @@ class Mkclean < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b9ceb80fba917c2071bf487b7ef52acad38f15e1656e3442ce6a653c4799c027"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86fc3f97900833db596c4c0aedca5f73e6dd1202790c7c94b92517aed2676b1e"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     # Workaround for CMake 4 compatibility
