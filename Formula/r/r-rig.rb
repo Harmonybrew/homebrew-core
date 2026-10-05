@@ -5,6 +5,11 @@ class RRig < Formula
   sha256 "a0f00e7c84573c15819cf7d907dd8668ad67a31784b07e1edd59039e514675fd"
   license "MIT"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     rebuild 1
     sha256 cellar: :any_skip_relocation, arm64_ohos: "b42d5d8c45570de0e2395553d947baa3f2a6e5fcdba44077fa3408dadf0808bc"
