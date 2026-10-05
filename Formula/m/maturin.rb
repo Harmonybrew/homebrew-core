@@ -8,7 +8,8 @@ class Maturin < Formula
   head "https://github.com/PyO3/maturin.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ccff6557710459b09e2d13105e675459e7e9a739947f963b6ee714ec4a9944f2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1306941d0bbd2a911dac143d1626a526360e6cc6d38fd3f4d57cf744face36e6"
   end
 
   depends_on "pkgconf" => :build
@@ -20,10 +21,15 @@ class Maturin < Formula
     # Work around an Xcode 15 linker issue which causes linkage against LLVM's
     # libunwind due to it being present in a library search path.
     if DevelopmentTools.clang_build_version >= 1500
-      ENV.remove "HOMEBREW_LIBRARY_PATHS",
-                 recursive_dependencies.find { |d| d.name.match?(/^llvm(@\d+)?$/) }
-                                       &.to_formula
-                                       &.opt_lib
+      llvm = recursive_dependencies.find { |d| d.name.match?(/^llvm(@\d+)?$/) }
+      # The OHOS SDK clang reports a build version but maturin has no LLVM
+      # dependency, so tolerate a missing match there with safe navigation.
+      llvm_opt_lib = if OS.ohos?
+        llvm&.to_formula&.opt_lib
+      else
+        llvm.to_formula.opt_lib
+      end
+      ENV.remove "HOMEBREW_LIBRARY_PATHS", llvm_opt_lib
     end
 
     system "cargo", "install", *std_cargo_args
@@ -43,7 +49,6 @@ class Maturin < Formula
   end
 
   test do
-    python3 = "python3.14"
     system "cargo", "init", "homebrew", "--name=brew", "--bin"
     cd "homebrew" do
       system bin/"maturin", "build", "-o", "dist", "--compatibility", "off"
