@@ -14,13 +14,16 @@ class Libwebsockets < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a05069a4bbf46fe1153749d7cc33814530afd51395b4a1db5638c49a036124be"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "74b325786b7bcbba842a396123758412be262684db53d7a36adabbce5e86e585"
   end
 
   depends_on "cmake" => :build
   depends_on "libevent"
   depends_on "libuv"
   depends_on "openssl@3"
+
+  deny_network_access!
 
   def install
     # HTTP/3 forces the GnuTLS backend from 5.0.0 onwards, which ttyd cannot build against.
@@ -32,6 +35,7 @@ class Libwebsockets < Formula
                     "-DLWS_WITH_LIBUV=ON",
                     "-DLWS_WITHOUT_TESTAPPS=ON",
                     "-DLWS_UNIX_SOCK=ON",
+                    "-DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@3")}",
                     *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
