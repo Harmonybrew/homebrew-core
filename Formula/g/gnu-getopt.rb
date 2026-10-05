@@ -49,14 +49,22 @@ class GnuGetopt < Formula
   end
 
   # Fix macOS builds
-  # https://github.com/util-linux/util-linux/pull/4173
   patch do
     url "https://github.com/util-linux/util-linux/commit/d22edc2f100eb8dd83d3515758565cb73b0d2eed.patch?full_index=1"
     sha256 "2fb01154faa3fd8b0fce27eb88049ed9c8f839e706e412399c19c087f7f3b5e1"
+    type :unofficial
+    resolves "https://github.com/util-linux/util-linux/pull/4173"
   end
 
+  deny_network_access!
+
   def install
-    inreplace "lib/shells.c", '#include <unistd.h>', "#include <unistd.h>\nextern char *getusershell(void);\nextern void setusershell(void);\nextern void endusershell(void);"
+    # OHOS libc lacks getusershell/setusershell/endusershell; declare them extern so
+    # lib/shells.c compiles.
+    if OS.ohos?
+      inreplace "lib/shells.c", '#include <unistd.h>', "#include <unistd.h>\nextern char *getusershell(void);\nextern void setusershell(void);\nextern void endusershell(void);"
+    end
+
     system "./configure", "--disable-silent-rules",
                           "--disable-liblastlog2",
                           *std_configure_args
