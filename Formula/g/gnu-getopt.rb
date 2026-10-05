@@ -39,7 +39,8 @@ class GnuGetopt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9229d282b86dd94a0472e1bb8c08bacdab151c7f279ebf8e09ed8aa7cc850faf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a7ce1efb01e54c4639309fedff172c6838c37113a4f9f721947def49608171fc"
   end
 
   keg_only :shadowed_by_macos, "macOS provides BSD getopt"
