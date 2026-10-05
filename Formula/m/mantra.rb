@@ -7,7 +7,8 @@ class Mantra < Formula
   head "https://github.com/brosck/mantra.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3322118e7275ace0cc6c817e143c7f67a9772c423a81848bd1fb0cd862a8f6d0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f50e6be4f013cbdfffe92f414e6919752efd06813e649e6f116d6b66f3d24020"
   end
 
   depends_on "go" => :build
