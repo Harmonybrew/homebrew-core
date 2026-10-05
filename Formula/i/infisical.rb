@@ -12,11 +12,14 @@ class Infisical < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/Infisical/infisical-merge/packages/util.CLI_VERSION=#{version}
-    ]
+    ldflags = %W[-X github.com/Infisical/infisical-merge/packages/util.CLI_VERSION=#{version}]
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"infisical", shell_parameter_format: :cobra)
