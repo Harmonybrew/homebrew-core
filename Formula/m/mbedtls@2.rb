@@ -1,12 +1,13 @@
 class MbedtlsAT2 < Formula
   desc "Cryptographic & SSL/TLS library"
-  homepage "https://tls.mbed.org/"
+  homepage "https://www.trustedfirmware.org/projects/mbed-tls/"
   url "https://github.com/Mbed-TLS/mbedtls/archive/refs/tags/mbedtls-2.28.10.tar.gz"
   sha256 "c785ddf2ad66976ab429c36dffd4a021491e40f04fe493cfc39d6ed9153bc246"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9743a186024538a11d67c8af4af4f3a132f65523d133899ac522a734669ac415"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ce6bb6235cbbb697456379be841d2a7705705d66159c515b58fed59d041bb43"
   end
 
   keg_only :versioned_formula
@@ -29,7 +30,7 @@ class MbedtlsAT2 < Formula
 
     args = %W[
       -DUSE_SHARED_MBEDTLS_LIBRARY=On
-      -DPython3_EXECUTABLE=#{which("python3.12")}
+      -DPython3_EXECUTABLE=#{python3}
       -DCMAKE_INSTALL_RPATH=#{rpath}
     ]
     # Workaround for CMake 4 compatibility
