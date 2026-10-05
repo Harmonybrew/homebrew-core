@@ -18,19 +18,24 @@ class Codewhale < Formula
   depends_on "rust" => :build
 
   def install
-    # rquickjs-sys doesn't ship pre-built bindings for aarch64-unknown-linux-ohos.
-    # Enable the bindgen feature so bindings are generated at build time.
-    # The feature propagates: rquickjs/bindgen → rquickjs-core/bindgen → rquickjs-sys/bindgen.
-    inreplace "Cargo.toml",
-              'rquickjs = { version = "0.12", features = ["futures"] }',
-              'rquickjs = { version = "0.12", features = ["futures", "bindgen"] }'
+    if OS.ohos?
+      # rquickjs-sys doesn't ship pre-built bindings for aarch64-unknown-linux-ohos.
+      # Enable the bindgen feature so bindings are generated at build time.
+      # The feature propagates: rquickjs/bindgen → rquickjs-core/bindgen → rquickjs-sys/bindgen.
+      inreplace "Cargo.toml",
+                'rquickjs = { version = "0.12", features = ["futures"] }',
+                'rquickjs = { version = "0.12", features = ["futures", "bindgen"] }'
 
-    # std_cargo_args hardcodes --locked, which would reject the Cargo.toml
-    # change above.  Build args manually without --locked.
-    cargo_args = ["--jobs", ENV.make_jobs.to_s, "--root=#{prefix}"]
+      # std_cargo_args hardcodes --locked, which would reject the Cargo.toml
+      # change above.  Build args manually without --locked.
+      cargo_args = ["--jobs", ENV.make_jobs.to_s, "--root=#{prefix}"]
 
-    system "cargo", "install", *cargo_args, "--path=crates/cli"
-    system "cargo", "install", *cargo_args, "--path=crates/tui"
+      system "cargo", "install", *cargo_args, "--path=crates/cli"
+      system "cargo", "install", *cargo_args, "--path=crates/tui"
+    else
+      system "cargo", "install", *std_cargo_args(path: "crates/cli")
+      system "cargo", "install", *std_cargo_args(path: "crates/tui")
+    end
   end
 
   test do
