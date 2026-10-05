@@ -1,6 +1,6 @@
 class VirustotalCli < Formula
   desc "Command-line interface for VirusTotal"
-  homepage "https://github.com/VirusTotal/vt-cli"
+  homepage "https://virustotal.github.io/vt-cli/"
   url "https://github.com/VirusTotal/vt-cli/archive/refs/tags/1.3.1.tar.gz"
   sha256 "3d95ddab1da71ee769ec65e3ed087994fc837d2d234f9c2640c669c8ce8c7d7a"
   license "Apache-2.0"
@@ -19,8 +19,14 @@ class VirustotalCli < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X cmd.Version=#{version}", output: bin/"vt"), "./vt"
+    system "go", "build", *std_go_args(ldflags: "-X cmd.Version=#{version}", output: bin/"vt"), "./vt"
 
     generate_completions_from_executable(bin/"vt", "completion")
   end
