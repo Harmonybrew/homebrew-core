@@ -11,15 +11,12 @@ class I2cTools < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "567a5bebd4623528735601b6991cbda66def4a69fbf0d0b584641b5178c3cfc5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "65434222406c7f3bfc38cfa5f451a64dbbba56221481bbfc36a53eebc258cd08"
   end
 
   depends_on "python@3.14" => [:build, :test]
   depends_on :linux
-
-  def python3
-    "python3.14"
-  end
 
   def install
     system "make", "install", "PREFIX=#{prefix}", "EXTRA=eeprog"
