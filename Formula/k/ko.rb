@@ -7,13 +7,20 @@ class Ko < Formula
   head "https://github.com/ko-build/ko.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce2aa994505710774b282df96c22606878b70a8fad18b71d026592bec345302d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8fe90f843b4c91ef59b690e713693002911328fd225624866c4d365af668145d"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/google/ko/pkg/commands.Version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X github.com/google/ko/pkg/commands.Version=#{version}")
 
     generate_completions_from_executable(bin/"ko", shell_parameter_format: :cobra)
   end
