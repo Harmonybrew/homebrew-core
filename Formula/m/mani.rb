@@ -7,14 +7,20 @@ class Mani < Formula
   head "https://github.com/alajmo/mani.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1071de5fe1369c20a7b79b3758e3280e335492ade124bec014cf3deb87c8f626"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3aee5b2cf887f0d20838c33c74ce84f0d032d3291d79c024876c922f6c1e0f15"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/alajmo/mani/cmd.version=#{version}
       -X github.com/alajmo/mani/core/tui.version=#{version}
       -X github.com/alajmo/mani/cmd.commit=#{tap.user}
