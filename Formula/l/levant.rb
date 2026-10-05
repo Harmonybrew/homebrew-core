@@ -7,7 +7,8 @@ class Levant < Formula
   head "https://github.com/hashicorp/levant.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d406e5e6388783e60bdaacbf54148b4aadbd2c06a0dfa12c98565631bd115f6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b51ef4871680e2b2dcbe920abc911bb6944cd6c5ab89f2671d968773e9cd3c3"
   end
 
   deprecate! date: "2025-06-27", because: :repo_archived
@@ -17,7 +18,6 @@ class Levant < Formula
 
   def install
     ldflags = %W[
-      -s -w
       -X github.com/hashicorp/levant/version.Version=#{version}
       -X github.com/hashicorp/levant/version.VersionPrerelease=#{tap.user}
     ]
