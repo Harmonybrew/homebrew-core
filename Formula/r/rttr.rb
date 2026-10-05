@@ -11,13 +11,23 @@ class Rttr < Formula
   end
 
   depends_on "cmake" => :build
-  depends_on "doxygen" => :build
+  # Harmonybrew: OHOS builds RTTR's bundled HTML documentation, which needs
+  # doxygen. Upstream dropped this dependency together with the docs build
+  # (see BUILD_DOCUMENTATION=OFF below); keep the OHOS dependency set and the
+  # existing arm64_ohos bottle's build behaviour unchanged.
+  depends_on "doxygen" => :build if OS.ohos?
+
+  deny_network_access!
 
   def install
     args = %w[
       -DBUILD_UNIT_TESTS=OFF
       -DCMAKE_CXX_FLAGS=-Wno-deprecated-declarations
     ]
+
+    # Harmonybrew: follow upstream's no-docs build only off OHOS; OHOS keeps
+    # building the HTML documentation exactly as before.
+    args << "-DBUILD_DOCUMENTATION=OFF" unless OS.ohos?
 
     # Workaround to build with CMake 4
     args << "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
