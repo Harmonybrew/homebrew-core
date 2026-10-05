@@ -9,7 +9,8 @@ class Opencc < Formula
   head "https://github.com/BYVoid/OpenCC.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "65e72626ac36751138e7b88bfa9d47659602744a342455f855bd1f6757fdb9f7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9708d2f6fa7d2cbc07797f22b53384c82f54c909fe80a81224688f0b8eb7da3c"
   end
 
   depends_on "cmake" => :build
