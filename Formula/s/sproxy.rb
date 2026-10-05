@@ -12,7 +12,8 @@ class Sproxy < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ecbd8259fa59d21d2a20d418cb0ea7d2762733a93b3c6b2c388838b798ffc0f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f93cc2277fb25726cf59401f86ab67f7a03488e83be1efda6c37a667a268fcd"
   end
 
   deprecate! date: "2026-07-09", because: :repo_removed
