@@ -7,7 +7,8 @@ class Hotbuild < Formula
   head "https://github.com/wandercn/hotbuild.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e0684718e2770f644d5d55f1572d40621e1a9ff284e05ff98732f558805315a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e1091f9548a4c82a13eba5e62d52891a9964accc9a700af9d75ca9f12961c15"
   end
 
   depends_on "go" => :build
