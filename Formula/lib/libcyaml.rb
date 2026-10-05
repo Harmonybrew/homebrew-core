@@ -6,7 +6,8 @@ class Libcyaml < Formula
   license "ISC"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1173fd1afc4eec9ff284790ba9d6f4ef155ec1a4b45fa2e922fc86b8658e29f0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ab36ce79daaa49bc3224224656d8971196ae3aa8f6f5aaae96026ef77cbacb3"
   end
 
   depends_on "libyaml"
@@ -18,8 +19,8 @@ class Libcyaml < Formula
 
   test do
     flags = %W[
-      -I#{include} -I#{Formula["libyaml"].opt_include}
-      -L#{lib} -L#{Formula["libyaml"].opt_lib}
+      -I#{include} -I#{formula_opt_include("libyaml")}
+      -L#{lib} -L#{formula_opt_lib("libyaml")}
       -lcyaml -lyaml
       -o test
     ]
