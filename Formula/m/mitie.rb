@@ -14,7 +14,7 @@ class Mitie < Formula
   depends_on "python@3.14"
 
   on_sequoia do
-    depends_on xcode: ["15.3", :build]
+    depends_on xcode: ["16.4", :build] # https://github.com/mit-nlp/MITIE/issues/225
   end
 
   resource "models-english" do
@@ -32,7 +32,7 @@ class Mitie < Formula
     include.install Dir["mitielib/include/*"]
     lib.install "mitielib/#{shared_library("libmitie")}", "mitielib/libmitie.a"
 
-    (prefix/Language::Python.site_packages("python3.14")).install "mitielib/mitie.py"
+    (prefix/Language::Python.site_packages(python3)).install "mitielib/mitie.py"
     pkgshare.install "examples", "sample_text.txt",
                      "sample_text.reference-output",
                      "sample_text.reference-output-relations"
