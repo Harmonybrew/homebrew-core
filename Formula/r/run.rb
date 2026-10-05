@@ -13,17 +13,23 @@ class Run < Formula
 
   conflicts_with "run-kit", because: "both install a `run` binary"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
     text = "Hello Homebrew!"
     task = "hello"
-    (testpath/"Runfile").write <<~EOS
+    (testpath/"Runfile").write <<~MAKE
       #{task}:
         echo #{text}
-    EOS
+    MAKE
     assert_equal text, shell_output("#{bin}/#{name} #{task}").chomp
   end
 end
