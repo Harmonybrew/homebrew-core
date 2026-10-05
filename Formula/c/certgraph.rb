@@ -13,7 +13,8 @@ class Certgraph < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e106781ea1a694f3e5146bde49d241c334006d7fdc5b896242cb1891e672728"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "806530546f755dffa2e893cdbae17e7d1a09dab6b869b42d3673e8e8084f1295"
   end
 
   depends_on "go" => :build
