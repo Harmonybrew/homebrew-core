@@ -7,8 +7,8 @@ class ConfigFileValidator < Formula
   head "https://github.com/Boeing/config-file-validator.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b1a52c529a21e2c4f2a84facbcc6f28796d3c3b8484333b78c47ed15ff2ba3c"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "15761d179f80cc7b4182665432ff5e0ae88341bd30011eb8f339cb0810f55642"
   end
 
   depends_on "go" => :build
