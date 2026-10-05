@@ -7,6 +7,7 @@ class SqliteUtils < Formula
   sha256 "76114b6a5414714e6c70e5fa5c4781b301b590f6951b5da39c8cc60c21382ba1"
   license "Apache-2.0"
   revision 1
+  head "https://github.com/simonw/sqlite-utils.git", branch: "main"
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "6f42f6fe7ae9cc0f7fa3c83a140d8e4b1d3f1925ff7011fa58f1dde14648c963"
@@ -50,13 +51,12 @@ class SqliteUtils < Formula
   end
 
   def install
-    virtualenv_install_with_resources
+    venv = virtualenv_install_with_resources
 
     # Ensure uniform bottles: upstream hardcodes both /opt/homebrew (ARM)
     # and /usr/local (Intel) in SPATIALITE_PATHS; normalise to HOMEBREW_PREFIX
     # so all platforms produce identical output after relocation.
-    site_packages = libexec/Language::Python.site_packages("python3")
-    inreplace site_packages/"sqlite_utils/utils.py" do |s|
+    inreplace venv.site_packages/"sqlite_utils/utils.py" do |s|
       s.gsub!("/opt/homebrew", HOMEBREW_PREFIX)
       s.gsub!("/usr/local", HOMEBREW_PREFIX)
     end
