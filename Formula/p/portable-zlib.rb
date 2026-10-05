@@ -13,7 +13,8 @@ class PortableZlib < PortableFormula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "50bb2c38455bf2ed9ee0bae9e9816642887749cef506640864997735a800a29c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "42a08357aedecd0882f5339f9a41fa607736386d56fdbc0d2555efb2ed9367df"
   end
 
   # https://zlib.net/zlib_how.html
