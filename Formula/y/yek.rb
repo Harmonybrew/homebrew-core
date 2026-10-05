@@ -12,7 +12,8 @@ class Yek < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a7f358e69d04a17f1fc651e3f799e2b9918b691b4fa418e992a3437b46a381d8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1daba9e33078bf7981ab54a9618d8d576673c4f1b840cfe96b5379a8902647aa"
   end
 
   depends_on "pkgconf" => :build
@@ -25,7 +26,7 @@ class Yek < Formula
   end
 
   def install
-    ENV["OPENSSL_DIR"] = Formula["openssl@3"].opt_prefix
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
 
     system "cargo", "install", *std_cargo_args
   end
