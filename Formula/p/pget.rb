@@ -10,7 +10,15 @@ class Pget < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "4f652ee1e9ef5fa2916ffdef3048f752f8c36e93a65b08d403aaf892a3313bf6"
   end
 
+  deprecate! date: "2026-08-23", because: :unmaintained
+  disable! date: "2027-08-23", because: :unmaintained
+
   depends_on "go" => :build
+
+  # Failing on Intel macOS with Go 1.27 due to outdated golang.org/x/sys dependency
+  on_macos do
+    depends_on arch: :arm64
+  end
 
   def install
     ldflags = "-s -w -X main.version=#{version}"
