@@ -20,6 +20,8 @@ class Sevenzip < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "f701b94e2bb4d1dc71e11d8e6e1c929c04fe0242caf3c6882a476cb555e3495a"
   end
 
+  deny_network_access!
+
   def install
     mac_suffix = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch
     mk_suffix, directory = if OS.mac?
