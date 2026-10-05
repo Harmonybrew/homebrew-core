@@ -4,10 +4,12 @@ class Ndpi < Formula
   url "https://github.com/ntop/nDPI/archive/refs/tags/6.0.tar.gz"
   sha256 "21fc40cab5505942c0b21d9bbaf73e9adf8162ddfe782e4cd072cab855a2eda9"
   license "LGPL-3.0-or-later"
+  compatibility_version 1
   head "https://github.com/ntop/nDPI.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "954826676d29333c31de0ca08c7496e9b80a8f7c6105ea71c4190bb75131162c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee11d6dfcdf4bb6b548a3c51ac71d50ceee54a35675010c5b2647a0f6eb04886"
   end
 
   depends_on "autoconf" => :build
