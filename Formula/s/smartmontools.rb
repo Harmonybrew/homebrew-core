@@ -10,6 +10,8 @@ class Smartmontools < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "09bee911d2e8dd7382facdd410e410bb84b29f6a512726d917771d97b1237b6a"
   end
 
+  deny_network_access!
+
   def install
     (var/"run").mkpath
     (var/"lib/smartmontools").mkpath
