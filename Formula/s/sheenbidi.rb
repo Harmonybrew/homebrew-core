@@ -6,7 +6,8 @@ class Sheenbidi < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "120df3b4e6f8bb2486771cecb9e817d359caa91d7132b35ad4887b397b954867"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cd7fb40ef9f281f590df3892dc4102f58f83c072156c4f027398d689dd0d4956"
   end
 
   depends_on "cmake" => :build
