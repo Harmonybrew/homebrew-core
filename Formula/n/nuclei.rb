@@ -7,13 +7,20 @@ class Nuclei < Formula
   head "https://github.com/projectdiscovery/nuclei.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca5567f71d5f96538094ab0f4fecb8a0424f1079de420e76741436af00289056"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9a6162df9822b2483ff0d23b78da3b7e5a95b59d1cfe25afb1804c03112a1de"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/nuclei"
+    system "go", "build", *std_go_args, "./cmd/nuclei"
   end
 
   test do
