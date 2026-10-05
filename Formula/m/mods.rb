@@ -10,10 +10,13 @@ class Mods < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "cb14490fc7944fc701b0fbfc188c8c05f20eb97415ca964ee816da64f8b5d318"
   end
 
+  deprecate! date: "2026-07-17", because: :repo_archived
+  disable! date: "2027-01-17", because: :repo_archived
+
   depends_on "go" => :build
 
   def install
-    ldflags = "-s -w -X main.Version=#{version} -X main.CommitSHA=#{tap.user} -X main.CommitDate=#{time.iso8601}"
+    ldflags = "-X main.Version=#{version} -X main.CommitSHA=#{tap.user} -X main.CommitDate=#{time.iso8601}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"mods", shell_parameter_format: :cobra)
