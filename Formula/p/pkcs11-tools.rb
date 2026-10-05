@@ -11,7 +11,8 @@ class Pkcs11Tools < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fb70067bf602aa7e564c176f74355fa7f7ccbc9a3a9488fb8296620455e5ae3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4cd4c73040c1ef02f591fbbe20199bca8bb2960889130f075fb72c1ff06686f"
   end
 
   depends_on "pkgconf" => :build
