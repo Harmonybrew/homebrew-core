@@ -7,7 +7,8 @@ class TransifexCli < Formula
   head "https://github.com/transifex/cli.git", branch: "devel"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed98dbf5f0d68cb52d8723fcca8ba011abb5cdc293cd36c769729daa1ea53749"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4dcf871f6dd8fcc2bc31d740a3afd193a6a60d20b1e81805e2983710a52cb03a"
   end
 
   depends_on "go" => :build
