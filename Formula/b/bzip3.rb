@@ -1,6 +1,6 @@
 class Bzip3 < Formula
   desc "Better and stronger spiritual successor to BZip2"
-  homepage "https://github.com/kspalaiologos/bzip3"
+  homepage "https://github.com/iczelia/bzip3"
   url "https://github.com/kspalaiologos/bzip3/releases/download/1.5.4/bzip3-1.5.4.tar.gz"
   sha256 "89a5e4bf29e4aae98b29bb1ef275addfa2d0806ba1ef60bf8a87263cdb21f581"
   license "LGPL-3.0-only"
