@@ -16,7 +16,8 @@ class Npth < Formula
   end
 
   def install
-    ENV["ac_cv_search_pthread_cancel"] = "none required"
+    # OHOS: pre-seed configure's pthread_cancel search so no separate pthread library is required
+    ENV["ac_cv_search_pthread_cancel"] = "none required" if OS.ohos?
     system "./configure", "--disable-silent-rules", *std_configure_args
     system "make", "install"
   end
