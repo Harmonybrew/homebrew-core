@@ -10,7 +10,8 @@ class Sip < Formula
   head "https://github.com/Python-SIP/sip.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3da452bbd584cd5aa711702086f30f161e85a6a558859c0bee49dcf71a8f1ad"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "662fa040fe64ef09e300ca584cd889fd13bf742f0d64bf57aab03a8502ca1b69"
   end
 
   depends_on "python@3.14"
@@ -25,16 +26,12 @@ class Sip < Formula
     sha256 "f4695c21257f0d9b537ec2692c941d02ee143b7cc1276941349a546573b2ef73"
   end
 
-  def python3
-    "python3.14"
-  end
-
   def install
     venv = virtualenv_install_with_resources
 
     # Modify the path sip-install writes in scripts as we install into a
     # virtualenv but expect dependents to run with path to Python formula
-    inreplace venv.site_packages/"sipbuild/builder.py", /\bsys\.executable\b/, "\"#{which(python3)}\""
+    inreplace venv.site_packages/"sipbuild/builder.py", /\bsys\.executable\b/, "\"#{python3}\""
   end
 
   test do
@@ -49,7 +46,7 @@ class Sip < Formula
       name = "fib"
     TOML
 
-    (testpath/"fib.sip").write <<~EOS
+    (testpath/"fib.sip").write <<~SIP
       // Define the SIP wrapper to the (theoretical) fib library.
 
       %Module(name=fib, language="C")
@@ -74,7 +71,7 @@ class Sip < Formula
               sipRes = b;
           }
       %End
-    EOS
+    SIP
 
     system bin/"sip-install", "--target-dir", "."
   end
