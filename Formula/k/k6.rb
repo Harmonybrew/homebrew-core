@@ -12,7 +12,8 @@ class K6 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b189451dd4c8e6970cf1dc985091d30ddf30da6e1dbcd495696f9ec0ea9af1d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1997aab6029342eb0c4920a04a22361e20a053c4c8e8abb926a48e24a4884433"
   end
 
   depends_on "go" => :build
