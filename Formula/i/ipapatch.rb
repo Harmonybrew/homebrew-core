@@ -7,13 +7,20 @@ class Ipapatch < Formula
   head "https://github.com/asdfzxcvbn/ipapatch.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e854f1eb582b4c20c96f648e4670e613e5ab32f1ee15fc924ed00b6ef85c53f8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4012170d09d317cd4bd621bb2e957ff4ba09e949551ffa7ceef9195bfb8781c"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
