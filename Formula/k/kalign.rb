@@ -6,11 +6,22 @@ class Kalign < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3651e6d9d06a6c3ce8df43edccec80deddf7b99337284b463254d2eba650dfa9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7cf07a2ab7a52a8db52d5fd322a2072e8f2d3c66fcb5e8595d3f13f8722c4b48"
   end
 
   depends_on "cmake" => :build
-  depends_on "libomp"
+
+  on_macos do
+    depends_on "libomp"
+  end
+
+  # Harmonybrew: OHOS builds, like macOS, link against libomp for OpenMP.
+  # Upstream now declares it only inside `on_macos`; keep the OHOS dependency
+  # set unchanged so the existing arm64_ohos bottle builds as before.
+  depends_on "libomp" if OS.ohos?
+
+  deny_network_access!
 
   def install
     args = %w[
