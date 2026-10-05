@@ -6,7 +6,8 @@ class ZycoreC < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "070be2140346c8aea2b1555aa3a4edbcef3b29ea220ad8c923bdf3a62e602e65"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ece6eed9188e322f8dcbbc0e7b3ef9975b45b61472043989f557b8f8bf407fdd"
   end
 
   depends_on "cmake" => :build
