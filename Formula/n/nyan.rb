@@ -7,7 +7,8 @@ class Nyan < Formula
   head "https://github.com/toshimaru/nyan.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7f2eb679a2db038f97cc6e2a988b62dae3c26f27fe54bf4786a3845a500dc5a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b2ccab1c3b71cdcdcb9bad64d5de022b99c797dded8032e900e5bea4ea6f624"
   end
 
   depends_on "go" => :build
