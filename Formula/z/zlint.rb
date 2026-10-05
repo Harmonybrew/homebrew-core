@@ -12,11 +12,14 @@ class Zlint < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download", "-C", "v3"
+  end
+
   def install
-    cd "v3" do
-      ldflags = "-s -w -X main.version=#{version}"
-      system "go", "build", *std_go_args(ldflags:), "./cmd/zlint"
-    end
+    system "go", "build", "-C", "v3", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/zlint"
   end
 
   test do
