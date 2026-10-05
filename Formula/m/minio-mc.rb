@@ -16,8 +16,12 @@ class MinioMc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b67e976fe48a226c6357f27f294a0a8aafb85bbde39844f9968d2d5252652466"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "54c15282bb6eb86fa42829aff4f2e7287e12bf3ef9d6ac54327d7b1cbe09db05"
   end
+
+  deprecate! date: "2026-07-17", because: :repo_archived
+  disable! date: "2027-07-17", because: :repo_archived
 
   depends_on "go" => :build
 
@@ -25,14 +29,13 @@ class MinioMc < Formula
 
   def install
     if build.head?
-      system "go", "build", *std_go_args(ldflags: "-s -w", output: bin/"mc")
+      system "go", "build", *std_go_args(output: bin/"mc")
     else
       minio_release = stable.specs[:tag]
       minio_version = version.to_s.gsub(/T(\d+)-(\d+)-(\d+)Z/, 'T\1:\2:\3Z')
       proj = "github.com/minio/mc"
 
       ldflags = %W[
-        -s -w
         -X #{proj}/cmd.Version=#{minio_version}
         -X #{proj}/cmd.ReleaseTag=#{minio_release}
         -X #{proj}/cmd.CommitID=#{Utils.git_head}
