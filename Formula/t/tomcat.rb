@@ -7,7 +7,8 @@ class Tomcat < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a498a6cc58e563ea84bda31d5cceb5f3a11a0f0903ea1370b323619de6cbf21"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "391d9b91edb281d99ff08ef27247fcc1f12414271b3abaa222fad4094ee98959"
   end
 
   depends_on "openjdk"
