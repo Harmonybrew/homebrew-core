@@ -7,7 +7,8 @@ class Openfga < Formula
   head "https://github.com/openfga/openfga.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "90ea3a60c1af037749542a172eeaf0e7231f06df7ba5d44bd0ee8548a8a82ece"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "22bf588f920be30f48754c1df1c26d347b6b8cd9e9c3e01474e77d8ed87a6762"
   end
 
   depends_on "go" => :build
