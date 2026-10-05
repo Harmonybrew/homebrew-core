@@ -12,10 +12,13 @@ class Libforensic1394 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b0aeab13d4ab41572aca0d3edc402700bf423f2551447bc051f548d04bd49ad"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe9b485b08133a86280824dc2baf1c16d159ea6d1fc04bd5effcc47671b6ffd2"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DCMAKE_POLICY_VERSION_MINIMUM=3.5", *std_cmake_args
