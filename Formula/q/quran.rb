@@ -12,8 +12,14 @@ class Quran < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "src/main.go"
+    system "go", "build", *std_go_args, "src/main.go"
   end
 
   test do
