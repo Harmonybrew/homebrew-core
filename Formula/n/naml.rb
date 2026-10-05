@@ -7,7 +7,8 @@ class Naml < Formula
   head "https://github.com/krisnova/naml.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b30718e3b5be83fcaacc8f455617a6c6f67df5e057e5d3d168ab0f8f09fb40a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc7daa3ae9c2613811baa4574ed7039f5e3de6f5ee5b3b25410c4ad997819a54"
   end
 
   depends_on "go"
