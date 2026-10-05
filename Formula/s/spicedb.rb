@@ -7,13 +7,20 @@ class Spicedb < Formula
   head "https://github.com/authzed/spicedb.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "88b4f68d5a5dc171b35adab7995eb349f3caec542abba3b603ee248481983ff9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e3644ea4de5069034167fcf67ba12da5fa471a77e8c52380d013ecff5aecd34e"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/jzelinskie/cobrautil/v2.Version=#{version}"
+    ldflags = "-X github.com/jzelinskie/cobrautil/v2.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/spicedb"
 
     generate_completions_from_executable(bin/"spicedb", shell_parameter_format: :cobra)
