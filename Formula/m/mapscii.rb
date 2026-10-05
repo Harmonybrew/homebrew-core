@@ -6,7 +6,8 @@ class Mapscii < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf7e87400def36aaf0de54f997a420487051bbcaab9cb65772b5b6e61f9bbcb7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "719ebab3f04318344047dccb69ef45850420575c7d3383abd8ef6f15d21da40e"
   end
 
   depends_on "node"
@@ -20,7 +21,6 @@ class Mapscii < Formula
     output_log = testpath/"output.log"
     pid = spawn bin/"mapscii", [:out, :err] => output_log.to_s
     sleep 5
-    sleep 10 if OS.mac? && Hardware::CPU.intel?
     assert_match "Failed to start MapSCII", output_log.read
   ensure
     Process.kill("TERM", pid)
