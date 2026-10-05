@@ -8,7 +8,8 @@ class Imath < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9751604c862989c8317eebbe8255acfd398eb2379cc1a482336dff2383acc75d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "68c40036b7902bdbce1666b915dd3c57737a70c2b979b3a27069a032b7bec784"
   end
 
   depends_on "cmake" => :build
@@ -16,6 +17,8 @@ class Imath < Formula
   # These used to be provided by `ilmbase`
   link_overwrite "lib/libImath.dylib"
   link_overwrite "lib/libImath.so"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
