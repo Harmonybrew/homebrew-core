@@ -7,7 +7,8 @@ class Flvmeta < Formula
   head "https://github.com/noirotm/flvmeta.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6119a0df3ed8c52c35b0f69db7d8c6ef1b82f00735ff3d0c3b30feea6342045d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "48608680c91c470a515ae88e754f89e732b99a706e98a37bd6cd4c549e8165bf"
   end
 
   # adobe flash player EOL 12/31/2020, https://www.adobe.com/products/flashplayer/end-of-life-alternative.html
@@ -15,6 +16,8 @@ class Flvmeta < Formula
   disable! date: "2026-03-21", because: :unmaintained
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DCMAKE_POLICY_VERSION_MINIMUM=3.5", *std_cmake_args
