@@ -12,10 +12,13 @@ class SpirvHeaders < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ec72b867e98663c37e0683837513d3d56d396ea0265b6f23df5812b1ed1a944"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "333219ca44160632cd55d4c1fa412f78c1c46c6efa7e017ad39188f9bc453cc5"
   end
 
   depends_on "cmake" => [:build, :test]
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
