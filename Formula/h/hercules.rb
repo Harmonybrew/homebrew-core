@@ -7,7 +7,8 @@ class Hercules < Formula
   head "https://github.com/SDL-Hercules-390/hyperion.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0874544aab9679788ef7e861ad4ffc6e4541d505030f5efcd461296ecbf7b6a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9825dd0a954db5f6a1c1cfbb089987696ee4d4a3f827371497a40d584fe6e27"
   end
 
   depends_on "autoconf" => :build
