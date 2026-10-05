@@ -14,7 +14,8 @@ class Kubefirst < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f256362489cbee147969f74adbf9ae99a84476a44203f334a601a999c0028111"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1af72620391061834e47908cbcffad4c904c6b1afd26499382c33f3b13a7cfcc"
   end
 
   depends_on "go" => :build
