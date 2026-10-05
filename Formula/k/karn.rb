@@ -7,7 +7,8 @@ class Karn < Formula
   head "https://github.com/prydonius/karn.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dcb76b7927728dd7b25daa039c720ec1b5d061601640a073179bea57a0a6a004"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e32ac94f5171c0ad707c4114bfeff74b4ebc3693f56c03bc80ede25df7b12890"
   end
 
   depends_on "go" => :build
