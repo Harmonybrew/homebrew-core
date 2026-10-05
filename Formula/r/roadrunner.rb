@@ -7,7 +7,8 @@ class Roadrunner < Formula
   head "https://github.com/roadrunner-server/roadrunner.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ead50ea48d9c60cb0e2d07f8af86f55037eb084afc9c8809eaaec3a66d9c6e58"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "932f823f09e908f8371caab1dd5e91bb9f7545b393594adee89321c1c77f0d7a"
   end
 
   depends_on "go" => :build
