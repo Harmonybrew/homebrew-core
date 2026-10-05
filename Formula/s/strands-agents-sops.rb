@@ -2,14 +2,16 @@ class StrandsAgentsSops < Formula
   include Language::Python::Virtualenv
 
   desc "Standard Operating Procedures for AI agents using natural language"
-  homepage "https://github.com/strands-agents/agent-sop"
+  homepage "https://aws.amazon.com/blogs/opensource/introducing-strands-agent-sops-natural-language-workflows-for-ai-agents/"
   url "https://files.pythonhosted.org/packages/a0/4d/5aa7f335ad0d73a13090fec1bc7ced3de110d0b3699b5e4728ce39c6cbb6/strands_agents_sops-1.1.3.tar.gz"
   sha256 "e4994dddc75b52e65881fe33cdbab753b3e2e6ba714e5792b60876ce4894ee84"
   license "Apache-2.0"
   revision 1
+  head "https://github.com/strands-agents/agent-sop.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "441017a3eed8f6e8ee33f2573ea76b50b5c550ae7a9b4ed3ddaa083d68f82455"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d939a446ac6f7ca9039522d017dd7bff634f7807f7f1364f4ff69553b26ad4f"
   end
 
   depends_on "certifi" => :no_linkage
@@ -116,11 +118,6 @@ class StrandsAgentsSops < Formula
   end
 
   def install
-    # Add `cursor.py` to build target
-    # PR ref: https://github.com/strands-agents/agent-sop/pull/34
-    inreplace "pyproject.toml", "\"strands_agents_sops/mcp.py\",",
-                                "\"strands_agents_sops/cursor.py\",\n    \\0"
-
     virtualenv_install_with_resources
   end
 
