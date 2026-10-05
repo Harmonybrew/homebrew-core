@@ -7,10 +7,13 @@ class Libdivsufsort < Formula
   head "https://github.com/y-256/libdivsufsort.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b14156fe69c39aa697f31d5e2974e3401ef25640545f62e2dcbdc2e510ee3dcf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5917897b728d428c6e4eb7fe26d7e722d99ffb592eff10ee23d5e7eacc3e85f2"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = %w[
