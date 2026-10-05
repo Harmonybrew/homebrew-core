@@ -16,7 +16,8 @@ class RpcsvcProto < Formula
   end
 
   def install
-    inreplace "rpcgen/rpc_main.c", "rindex", "strrchr"
+    # musl/OHOS libc has no rindex() alias, only strrchr(), so rewrite the call.
+    inreplace "rpcgen/rpc_main.c", "rindex", "strrchr" if OS.ohos?
     system "./configure", "--disable-silent-rules", *std_configure_args
     system "make", "install"
   end
