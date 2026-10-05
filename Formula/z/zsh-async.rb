@@ -6,7 +6,8 @@ class ZshAsync < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "22f15389c2895a489c45c5102ea3229bfc6324a9acfe47b9b0d60f0dfb8ab5a4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eebc5100ede9d2d26d41b73db9ad5a246329abd63b96df24898991b2a770bfb6"
   end
 
   uses_from_macos "zsh"
