@@ -12,7 +12,8 @@ class Zsync < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "36d290525fbe34cba717e372cec3f22d2ee6907729a5acdc9d519443de1ee169"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a90e42ccfa885a4e0bbbbd4de62a0d129f6a5343efb37873a79eba4c773fa0b"
   end
 
   depends_on "go" => :build
