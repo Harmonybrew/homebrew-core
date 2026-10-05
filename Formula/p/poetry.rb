@@ -19,7 +19,9 @@ class Poetry < Formula
   depends_on "certifi" => :no_linkage
   depends_on "cffi"
   depends_on "python@3.14"
-  depends_on "zstd"
+  # Harmonybrew: keep `zstd` for OHOS so the OHOS dependency set (and the existing
+  # arm64_ohos bottle's build environment) is unchanged; upstream dropped it afterwards.
+  depends_on "zstd" if OS.ohos?
 
   uses_from_macos "libffi"
 
