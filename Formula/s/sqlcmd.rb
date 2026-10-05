@@ -11,14 +11,21 @@ class Sqlcmd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dfe47a84fae1b21a3b8b1e76fdd032db6e387ede9e3ecfa4136208597b89a1bc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fad0b433c99f834cfe03598ebc409ddacbf96a36dbadb6e9721e098b9c35a76e"
   end
 
   depends_on "go" => :build
 
+  # `test do` block expects `connection refused` from a local port
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version}"
-    system "go", "build", *std_go_args(ldflags:), "./cmd/modern"
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/modern"
 
     generate_completions_from_executable(bin/"sqlcmd", shell_parameter_format: :cobra)
   end
