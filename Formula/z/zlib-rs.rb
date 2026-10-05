@@ -7,7 +7,8 @@ class ZlibRs < Formula
   head "https://github.com/trifectatechfoundation/zlib-rs.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed51cbc8f468ba42df3af2341940930a64b9d28b97f335ddbe17a6ab6b2bc2ff"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9327ad367048dc7e4c2d6649b6b79166b06fd9dd1073ef2d96625e96ebe41b7d"
   end
 
   depends_on "cargo-c" => :build
