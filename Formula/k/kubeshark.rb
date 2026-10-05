@@ -15,15 +15,14 @@ class Kubeshark < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "96dbcaf0e5bf218c14ec65fd6c3a473469df0d87b451a683ca33b4231b3386f0"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b3f7e85a4907f0c53812ec503e74902bc5e089f4d9314601395b16cf6c66352"
   end
 
   depends_on "go" => :build
 
   def install
     ldflags = %W[
-      -s -w
       -X "github.com/kubeshark/kubeshark/misc.Platform=#{OS.kernel_name}_#{Hardware::CPU.arch}"
       -X "github.com/kubeshark/kubeshark/misc.BuildTimestamp=#{time}"
       -X "github.com/kubeshark/kubeshark/misc.Ver=v#{version}"
