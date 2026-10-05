@@ -18,7 +18,9 @@ class McpGoogleSheets < Formula
   depends_on "python@3.14"
   depends_on "rpds-py" => :no_linkage
 
-  pypi_packages exclude_packages: %w[certifi cryptography pydantic rpds-py]
+  # TODO: Remove the MCP 1.x pin when upstream supports MCP 2.x: https://github.com/xing5/mcp-google-sheets/issues/86
+  pypi_packages extra_packages:   "mcp<2",
+                exclude_packages: %w[certifi cryptography pydantic rpds-py]
 
   resource "anyio" do
     url "https://files.pythonhosted.org/packages/19/14/2c5dd9f512b66549ae92767a9c7b330ae88e1932ca57876909410251fe13/anyio-4.13.0.tar.gz"
