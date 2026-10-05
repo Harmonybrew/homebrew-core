@@ -8,7 +8,8 @@ class TomcatNative < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8976148b8c2f6d0155243367e63f7f81cbb9b0960f2056b113f11c353a586e6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdab1c362e97d6c2df93b470f0aec7bdbda73ea7b3eaa59ec434749449ea9336"
   end
 
   depends_on "tomcat" => :test
@@ -16,11 +17,13 @@ class TomcatNative < Formula
   depends_on "openjdk"
   depends_on "openssl@3"
 
+  allow_network_access! :test
+
   def install
     cd "native" do
-      system "./configure", "--with-apr=#{Formula["apr"].opt_prefix}",
-                            "--with-java-home=#{Formula["openjdk"].opt_prefix}",
-                            "--with-ssl=#{Formula["openssl@3"].opt_prefix}",
+      system "./configure", "--with-apr=#{formula_opt_prefix("apr")}",
+                            "--with-java-home=#{formula_opt_prefix("openjdk")}",
+                            "--with-ssl=#{formula_opt_prefix("openssl@3")}",
                             *std_configure_args
       system "make"
       system "make", "install"
@@ -50,7 +53,6 @@ class TomcatNative < Formula
 
     pid = spawn(tomcat.bin/"catalina", "start")
     sleep 10
-    sleep 10 if OS.mac? && Hardware::CPU.intel?
     begin
       system tomcat.bin/"catalina", "stop"
     ensure
