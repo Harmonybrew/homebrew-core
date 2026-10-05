@@ -8,7 +8,8 @@ class Jmeter < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "545c8a30e31594e7214b4923cfe2c51c9d5ce90a2cfceedb7983075814d7af9f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5fbe5efb79dd9099c6f78e4256506d237573fbb383847cc0b1347d97f5c4a462"
   end
 
   depends_on "openjdk@21"
