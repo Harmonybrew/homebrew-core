@@ -7,7 +7,8 @@ class Spr < Formula
   head "https://github.com/spacedentist/spr.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f150467802f01ca6e3328f8c9de53453fed8eb6e019ff297034a43b3377645d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7cd78e1c147c5b61253eeac18e7a09b10e4f7822f0d70c2635da608737ed89e8"
   end
 
   depends_on "pkgconf" => :build
@@ -26,11 +27,10 @@ class Spr < Formula
     spr = bin/"spr"
     assert_match "spr #{version}", shell_output("#{spr} --version")
 
-    system "git", "config", "--global", "user.email", "nobody@example.com"
-    system "git", "config", "--global", "user.name", "Nobody"
-    system "git", "config", "--global", "init.defaultBranch", "trunk"
-    system "git", "init", testpath/"test-repo"
+    system "git", "init", testpath/"test-repo", "--initial-branch", "trunk"
     cd "test-repo" do
+      system "git", "config", "user.email", "nobody@example.com"
+      system "git", "config", "user.name", "Nobody"
       system "git", "config", "spr.githubMasterBranch", "trunk"
 
       # Some bogus config
