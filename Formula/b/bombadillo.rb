@@ -7,7 +7,8 @@ class Bombadillo < Formula
   head "https://tildegit.org/sloum/bombadillo.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "20f8431cd801897a53aad7153e15f96bc3816700eb9be56c0522b6120747ebd4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "17cc13a68a7f8812c70255f4b2e4f1fa698429582d47659ed8e515020f2048b3"
   end
 
   depends_on "go" => :build
@@ -20,21 +21,20 @@ class Bombadillo < Formula
     require "pty"
     require "io/console"
 
-    cmd = "#{bin}/bombadillo gopher://bombadillo.colorfield.space"
-    r, w, pid = PTY.spawn({ "XDG_CONFIG_HOME" => testpath/".config" }, cmd)
-    r.winsize = [80, 43]
+    output_log = testpath/"output.log"
+    r, w, pid = PTY.spawn(bin/"bombadillo", "gopher://bombadillo.colorfield.space", [:out, :err] => output_log.to_s)
+    r.winsize = [43, 80]
     sleep 1
     w.write "q"
-    output = ""
     begin
-      r.each_line { |line| output += line }
+      r.read
     rescue Errno::EIO
       # GNU/Linux raises EIO when read is done on closed pty
     end
-    assert_match "Bombadillo is a non-web browser", output
 
     status = PTY.check(pid)
     refute_nil status
     assert status.success?
+    assert_match "Bombadillo is a non-web browser", output_log.read
   end
 end
