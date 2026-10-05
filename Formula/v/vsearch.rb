@@ -6,7 +6,8 @@ class Vsearch < Formula
   license any_of: ["BSD-2-Clause", "GPL-3.0-or-later"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0855c049ec4f35a5aa4a4a2657b0bf7842556ad6c05be63f09d68061fc3a994"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1600c831cea18f966e7dbd282cf84d36fa6c1f8e404b257dd132925bb1737b5d"
   end
 
   depends_on "autoconf" => :build
