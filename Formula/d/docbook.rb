@@ -15,7 +15,8 @@ class Docbook < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "99fb02a18cbfd389800addb942ddb27c5ecddebf00e0377e46f10e969cfb05cd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "79e95e7067134bb542a801d1178fd5456c3411fa685377763b79146ac16f6e27"
   end
 
   uses_from_macos "libxml2"
