@@ -8,7 +8,8 @@ class SolrAT811 < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ef3adf31b9a6cabc298222b46c817d5a5b568c9ddd266c5106bcf10986077b3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee96ae41956922cef36fa5838e9f071b4c058f995279bcbb4980c6c507b6cf26"
   end
 
   keg_only :versioned_formula
