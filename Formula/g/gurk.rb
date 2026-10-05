@@ -6,17 +6,27 @@ class Gurk < Formula
   license "AGPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ccd8b9cbb085194d496095ac3a6761e07c4e2d9d01aca771723df75be9f98b9c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fc21fc719fba93d00e8c269766c82c5b42775cd2962077c7f77d3442413ce072"
   end
 
   depends_on "pkgconf" => :build
   depends_on "protobuf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
+  # HarmonyOS: the OHOS build has always linked the system OpenSSL; upstream
+  # dropped this dependency at the same version, but the OHOS dependency set
+  # must not change.
+  depends_on "openssl@3" if OS.ohos?
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     # Ensure that the `openssl` crate picks up the intended library.
-    ENV["OPENSSL_DIR"] = Formula["openssl@3"].opt_prefix
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3") if OS.ohos?
 
     system "cargo", "install", *std_cargo_args
   end
