@@ -7,15 +7,22 @@ class Overdrive < Formula
   head "https://github.com/chbrown/overdrive.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a131247ccc0d67d79f3e14cc8ccacab9bd624ba7841da6ef538900805019ba0e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "51e6cd681b3dfd9f052c6ea2f3de6030dd73f3565d2f920595bc6c17401ae1f6"
   end
 
   uses_from_macos "libxml2" # for xmllint
+  # Harmonybrew/OHOS resolves OpenSSL from the versioned openssl@3 formula (see on_linux),
+  # so only take upstream's system-OpenSSL dependency on non-OHOS platforms.
+  uses_from_macos "openssl" unless OS.ohos? # for openssl (non keg-only)
 
   on_linux do
-    depends_on "openssl@3" # for openssl (non keg-only)
+    # Harmonybrew: OHOS has no system OpenSSL, so depend on the keg-only formula.
+    depends_on "openssl@3" if OS.ohos?
     depends_on "util-linux" # for uuidgen
   end
+
+  deny_network_access!
 
   def install
     bin.install "overdrive.sh" => "overdrive"
