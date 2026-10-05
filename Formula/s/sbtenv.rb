@@ -7,7 +7,8 @@ class Sbtenv < Formula
   head "https://github.com/sbtenv/sbtenv.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b653acffea048757c63d1eae2685a7a37356dd5f9677d152232104a2eebed9fe"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a82157337ebda9adc489aa3e519e6579d5c01dda28e2225c200d661d9ab47278"
   end
 
   def install
