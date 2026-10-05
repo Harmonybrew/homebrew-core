@@ -1,6 +1,6 @@
 class LaceworkCli < Formula
   desc "CLI for managing Lacework"
-  homepage "https://docs.lacework.com/cli"
+  homepage "https://github.com/lacework/go-sdk"
   url "https://github.com/lacework/go-sdk.git",
       tag:      "v2.19.1",
       revision: "ce6c365de09686761e71f43d5890051f193883f6"
@@ -16,14 +16,14 @@ class LaceworkCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "296020a958ac991bfe26a86cf5f4b1faef25df63d52f7e0de434b01c17d9a8c0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1162bafd08f6a33c7a70e033629bd2d78900716bbd4bd1e4f067ab5828d66e1"
   end
 
   depends_on "go" => :build
 
   def install
     ldflags = %W[
-      -s -w
       -X github.com/lacework/go-sdk/v2/cli/cmd.Version=#{version}
       -X github.com/lacework/go-sdk/v2/cli/cmd.GitSHA=#{Utils.git_head}
       -X github.com/lacework/go-sdk/v2/cli/cmd.HoneyDataset=lacework-cli-prod
