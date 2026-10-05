@@ -1,6 +1,6 @@
 class CppHttplib < Formula
   desc "C++ header-only HTTP/HTTPS server and client library"
-  homepage "https://github.com/yhirose/cpp-httplib"
+  homepage "https://yhirose.github.io/cpp-httplib/"
   url "https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.58.0.tar.gz"
   sha256 "31932ce8b33f2905472a987dc1984b9d8a7d338083a066021349587cc5f1cfea"
   license "MIT"
@@ -19,7 +19,19 @@ class CppHttplib < Formula
   # NOTE(ohos): upstream marks this formula as failing with Apple clang <= 13
   # (build 1300), but the referenced `request.matches = {}` error no longer
   # exists in 0.56.0 and OpenHarmony only ships the OHOS clang toolchain. The
-  # upstream guard is therefore dropped; the source builds cleanly with clang 15.
+  # upstream guard is therefore dropped on OHOS; it is kept for other platforms.
+  unless OS.ohos?
+    fails_with :clang do
+      build 1300
+      cause <<~EOS
+        include/httplib.h:5278:19: error: no viable overloaded '='
+        request.matches = {};
+        ~~~~~~~~~~~~~~~ ^ ~~
+      EOS
+    end
+  end
+
+  allow_network_access! :test
 
   def install
     # Set args for consistent dependencies used in generated CMake config
