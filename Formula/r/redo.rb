@@ -9,7 +9,8 @@ class Redo < Formula
   revision 3
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b74307cf56b89de11d723a9c3ceec85a811eb7b3933e4cbb52cb26fdff5e09a6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "359adb39cd4c589f6ffae47c00d93a820ffcd2151abac98a09f7d1953dea1940"
   end
 
   depends_on "python@3.14"
@@ -41,7 +42,6 @@ class Redo < Formula
   end
 
   def install
-    python3 = "python3.14"
     # Prevent system Python 2 from being detected
     inreplace "redo/whichpython.do", " python python3 python2 python2.7;", " #{python3};"
 
@@ -50,7 +50,7 @@ class Redo < Formula
     venv.pip_install resources
 
     # Set PYTHONPATH rather than prepending PATH with venv as shebangs are set to detected python.
-    ENV.prepend_path "PYTHONPATH", buildpath/"venv"/Language::Python.site_packages(python3)
+    ENV.prepend_path "PYTHONPATH", venv.site_packages
 
     ENV["DESTDIR"] = ""
     ENV["PREFIX"] = prefix
