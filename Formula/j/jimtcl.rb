@@ -6,7 +6,8 @@ class Jimtcl < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eead4becd2b8d2f1fdcf084af359ce30436ffb86361f3314295d2e1f95f129fb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff5fdad8b4d5f0ff9ec2fa0b0a51bc86b84a99ffed6e9cd8ac1d2bfec0139315"
   end
 
   depends_on "openssl@3"
