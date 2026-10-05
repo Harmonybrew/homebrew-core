@@ -7,11 +7,21 @@ class Leaf < Formula
   head "https://github.com/vrongmeal/leaf.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "69589f01475c170f332d39cd1c24caf44c13504e217f0ff49b460ac2fb40c6ff"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "574e123cd9aeb2c8d5ecb1b6830d15ef80066424fa696c880476be2f550aec50"
   end
+
+  deprecate! date: "2026-08-23", because: :unmaintained
+  disable! date: "2027-08-23", because: :unmaintained
 
   depends_on "go" => :build
 
+  # Failing on Intel macOS with Go 1.27 due to outdated golang.org/x/sys dependency
+  on_macos do
+    depends_on arch: :arm64
+  end
+
+  conflicts_with "leaf-markdown-viewer", because: "both install `leaf` binaries"
   conflicts_with "leaf-proxy", because: "both install `leaf` binaries"
 
   def install
