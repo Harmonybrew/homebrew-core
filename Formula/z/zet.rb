@@ -11,7 +11,8 @@ class Zet < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4383cff5d0c065dcc1023e4c0c3fa4a539560e3aed81b15ee3049fd8c616482b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2620d47db90033f02be0b0d874485a7157215be1eed2845db4ad1545ecdfd24f"
   end
 
   depends_on "rust" => :build
@@ -20,6 +21,13 @@ class Zet < Formula
   patch do
     url "https://github.com/yarrow/zet/commit/7aba3b6016ede0b0a6b8aaff292bd7f6a0d7ac86.patch?full_index=1"
     sha256 "9fca853d07ac5a81aafe8513b64ce1ef338f1ff106d7ad2eb16add777ba2e897"
+    type :backport
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
