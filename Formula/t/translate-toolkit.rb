@@ -5,11 +5,12 @@ class TranslateToolkit < Formula
   homepage "https://toolkit.translatehouse.org/"
   url "https://files.pythonhosted.org/packages/8c/0b/44ee3656e5382462d8ca0fdbaa09df1c3e7b5414e3ae778984d6b2ecaff5/translate_toolkit-3.20.0.tar.gz"
   sha256 "0cfa591c205331ce2238ea2a8fc4c3204bf399af05ad90da6ed3e3058ed315ec"
-  license "GPL-2.0-or-later"
+  license "GPL-3.0-or-later"
   head "https://github.com/translate/translate.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c33bbf786470cab2252b23f56b6c6a3b5bd57ae3a0fa8e31b4c2618e3b2cf0ce"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "18b97f5cd914f38d09665f1960ed2d0b8a15b5eb4782136aceefffcb62db08ba"
   end
 
   depends_on "rust" => :build # for `unicode_segmentation_py`
