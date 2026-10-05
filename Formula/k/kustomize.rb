@@ -17,9 +17,14 @@ class Kustomize < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X sigs.k8s.io/kustomize/api/provenance.version=#{name}/v#{version}
       -X sigs.k8s.io/kustomize/api/provenance.buildDate=#{time.iso8601}
     ]
