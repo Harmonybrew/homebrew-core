@@ -13,7 +13,8 @@ class Glassfish < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "566f8776f11132cb32201c4eedcb38e57b7c82da280a2cf928409edb2b6cf564"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa9d53d66e731a55b71c058c91c37fd39ef63bf62a0894fe79bae04a069d2a66"
   end
 
   depends_on "openjdk@25"
@@ -27,8 +28,8 @@ class Glassfish < Formula
     libexec.install Dir["*"]
     bin.install libexec.glob("bin/*")
 
-    env = Language::Java.overridable_java_home_env
-    env["GLASSFISH_HOME"] = libexec
+    env = Language::Java.overridable_java_home_env("25")
+    env[:GLASSFISH_HOME] = libexec
     bin.env_script_all_files libexec/"bin", env
 
     File.open(libexec/"glassfish/config/asenv.conf", "a") do |file|
@@ -47,6 +48,7 @@ class Glassfish < Formula
     port = free_port
     # `asadmin` needs this to talk to a custom port when running `asadmin version`
     ENV["AS_ADMIN_PORT"] = port.to_s
+    ENV["AS_HOSTNAME"] = "localhost"
 
     cp_r libexec/"glassfish/domains", testpath
     inreplace testpath/"domains/domain1/config/domain.xml", "port=\"4848\"", "port=\"#{port}\""
