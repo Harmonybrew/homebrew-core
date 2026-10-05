@@ -27,6 +27,8 @@ class Libical < Formula
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def install
     args = %W[
       -DCMAKE_DISABLE_FIND_PACKAGE_BerkeleyDB=ON
@@ -51,8 +53,8 @@ class Libical < Formula
     C
 
     system ENV.cc, "test.c", "-o", "test", "-L#{lib}", "-lical-glib",
-                   "-I#{Formula["glib"].opt_include}/glib-2.0",
-                   "-I#{Formula["glib"].opt_lib}/glib-2.0/include"
+                   "-I#{formula_opt_include("glib")}/glib-2.0",
+                   "-I#{formula_opt_lib("glib")}/glib-2.0/include"
     system "./test"
   end
 end
