@@ -7,13 +7,20 @@ class Hoverfly < Formula
   head "https://github.com/SpectoLabs/hoverfly.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e6e437f0d2039b60c1053524f5eb56467fe29fa073753b77f541d1f9fdbf75c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "659dbb2a83812ed157219d32de52c5e3b41a47a159e2597d65419fe6fee6e8ae"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.hoverctlVersion=#{version}"
+    ldflags = "-X main.hoverctlVersion=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./core/cmd/hoverfly"
   end
 
