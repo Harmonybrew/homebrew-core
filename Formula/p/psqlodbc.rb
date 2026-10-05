@@ -15,7 +15,8 @@ class Psqlodbc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2eb5fe7a05f319180fbc36a918efd062a5b9262f91d5c6569ffdaeda46718fe3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdc57bfa9fb0c6e85b0b0088a7db81e949536b2296e9bc28f6d09b971a3dfc90"
   end
 
   depends_on "autoconf" => :build
@@ -27,13 +28,13 @@ class Psqlodbc < Formula
   def install
     system "./bootstrap"
     system "./configure", "--prefix=#{prefix}",
-                          "--with-unixodbc=#{Formula["unixodbc"].opt_prefix}"
+                          "--with-unixodbc=#{formula_opt_prefix("unixodbc")}"
     system "make"
     system "make", "install"
   end
 
   test do
-    output = shell_output("#{Formula["unixodbc"].bin}/dltest #{lib}/psqlodbcw.so")
+    output = shell_output("#{formula_opt_bin("unixodbc")}/dltest #{lib}/psqlodbcw.so")
     assert_equal "SUCCESS: Loaded #{lib}/psqlodbcw.so\n", output
   end
 end
