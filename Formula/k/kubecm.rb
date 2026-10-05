@@ -7,13 +7,20 @@ class Kubecm < Formula
   head "https://github.com/sunny0826/kubecm.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "50370899fbf13020acecfe9ee7d9ad2a587aeab23a82b2db57800b99a38c3bd1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba71e24ba0454c64c1281118178b2594f391c2173a9efd8a0bd7d5d5ea9f01da"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/sunny0826/kubecm/version.Version=#{version}"
+    ldflags = "-X github.com/sunny0826/kubecm/version.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"kubecm", shell_parameter_format: :cobra)
