@@ -7,7 +7,8 @@ class Libaribcaption < Formula
   head "https://github.com/xqq/libaribcaption.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "66fe66c63e179abc2e0e9f5ed9590e9b245756eb10219301989fd1456944e1c4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "713401ea75016211493129fc532e3bfa1cecbff71a68dc08f62a77693be6ba58"
   end
 
   depends_on "cmake" => :build
@@ -17,6 +18,8 @@ class Libaribcaption < Formula
     depends_on "fontconfig"
     depends_on "freetype"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DARIBCC_SHARED_LIBRARY=ON", *std_cmake_args
