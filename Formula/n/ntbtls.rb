@@ -11,7 +11,8 @@ class Ntbtls < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "46b4160ddc866c3331244aba43d2905595cf4ab79925a6de565d57ffe7feb4c5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1bfe638df86c47c29179a80fb4f9d39d42022dca3ba85a44066f50cf5ee94984"
   end
 
   depends_on "libgcrypt"
