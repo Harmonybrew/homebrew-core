@@ -7,7 +7,8 @@ class Kubelogin < Formula
   head "https://github.com/int128/kubelogin.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e045ab22910a37c36fa1f7d8ba4d31f665ead9d5ea31fdc73de0efc88e151af9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b7a4032ed734699384726b43998847b23fe20bd0fd07c7cf61cbe56f9383102"
   end
 
   depends_on "go" => :build
