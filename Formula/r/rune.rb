@@ -7,7 +7,8 @@ class Rune < Formula
   head "https://github.com/rune-rs/rune.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dda0f998ba4f60a5f690c5168d00d4f95afcb5f1e32d34a1ccc6331706250b9e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3afb0e722e1f30b3e76336a724e39f2a3e0843bbfebe1a68f90e5639d0ec42a4"
   end
 
   depends_on "rust" => :build
@@ -18,11 +19,11 @@ class Rune < Formula
   end
 
   test do
-    (testpath/"main.rn").write <<~EOS
+    (testpath/"main.rn").write <<~RN
       pub fn main() {
         println!("Hello, world!");
       }
-    EOS
+    RN
 
     assert_equal "Hello, world!", shell_output("#{bin/"rune"} run").strip
   end
