@@ -6,13 +6,20 @@ class Recur < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2eb78be8c36ec04e3dc4ce07ca64f69e1b4dd4a6393ddd400287fb051421be7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5323804e60bb3166b238303fddc50475b5e6f34628c69d3c4e567ca79d061749"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
