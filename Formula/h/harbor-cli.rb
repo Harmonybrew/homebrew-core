@@ -7,14 +7,20 @@ class HarborCli < Formula
   head "https://github.com/goharbor/harbor-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7686ac152ee2cd85e7d87fdd828cfed515b696a2b1ca0a4280f785127004822"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ddefe01afda8bcf4985193e1855713403fffd3200c4a8352334b7896d6f1fb11"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/goharbor/harbor-cli/cmd/harbor/internal/version.Version=#{version}
       -X github.com/goharbor/harbor-cli/cmd/harbor/internal/version.GoVersion=#{Formula["go"].version}
       -X github.com/goharbor/harbor-cli/cmd/harbor/internal/version.GitCommit=#{tap.user}
