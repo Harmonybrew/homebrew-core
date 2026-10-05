@@ -7,13 +7,20 @@ class Webhook < Formula
   head "https://github.com/adnanh/webhook.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4973a6116acf132e2b00000cf491d75fcb5bfd725482a23be92a7b7e0f884a1b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4e97ff4ac427bd8faeeed75712487f52f8fd2353557af2be7cb4678a7afcbcf"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
