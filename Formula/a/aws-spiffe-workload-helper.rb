@@ -7,13 +7,20 @@ class AwsSpiffeWorkloadHelper < Formula
   head "https://github.com/spiffe/aws-spiffe-workload-helper.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1d1ed0305bb807d3e7789142bd25e11a5da7416eb55fe02de11cf3b226d2874"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce6c3d3e4b9b8bbe9f860503deb047b25b0982108e59119b6cf05acf81247626"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}"), "./cmd"
+    system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd"
 
     generate_completions_from_executable(bin/"aws-spiffe-workload-helper", shell_parameter_format: :cobra)
   end
