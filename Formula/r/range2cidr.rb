@@ -11,10 +11,13 @@ class Range2cidr < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d247c33d377d7236281e3b7b80250a3212e63fae39849b53df76baf1f2615d39"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "10ca057814306c653110583dceb955d3b9bb8fdd7bc7d9715a420bd4f01cdfc6"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
 
   def install
     system "go", "build", *std_go_args, "./range2cidr"
