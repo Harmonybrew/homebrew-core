@@ -6,10 +6,13 @@ class Hss < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8bee7bd1f3641fd1ee075938fd8532ce96ba9994d9f62b877a5bfd3b78f8144f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a3b044de7c72be945c9d8354b171e24808f753af4fe48923ceb4180a9cf81fe"
   end
 
   depends_on "readline"
+
+  allow_network_access! :test
 
   def install
     system "make"
