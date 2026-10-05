@@ -1,6 +1,6 @@
 class Boring < Formula
   desc "Simple command-line SSH tunnel manager that just works"
-  homepage "https://github.com/alebeck/boring"
+  homepage "https://alebeck.github.io/boring/"
   url "https://github.com/alebeck/boring/archive/refs/tags/v0.13.0.tar.gz"
   sha256 "c74a771e98750bcd745e282d29dbbd0cc9282adc9674e0ff44381ab2a46dae17"
   license "MIT"
@@ -9,20 +9,27 @@ class Boring < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0eb4aecf5bbc3a16c869da70708d4b8c54725e8c21d742700818105b58d68d9e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f96fd012466130366750252bdf4ec80866ce2444dca136c3ff82f5cafba551fd"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/alebeck/boring/internal/buildinfo.Version=#{version}"
+    ldflags = "-X github.com/alebeck/boring/internal/buildinfo.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/boring"
 
     generate_completions_from_executable(bin/"boring", "--shell")
   end
 
-  def post_install
-    quiet_system "killall", "boring"
+  post_install_steps do
+    terminate_process "boring", must_succeed: false
   end
 
   test do
@@ -36,6 +43,8 @@ class Boring < Formula
       host = "dev-server"
     TOML
 
+    # Keep the daemon socket inside testpath, the only place the test sandbox allows unix sockets
+    ENV["BORING_SOCK"] = testpath/"boringd.sock"
     assert_match "dev   9000   ->  localhost:9000  dev-server", shell_output("#{bin}/boring list")
   end
 end
