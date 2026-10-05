@@ -18,6 +18,8 @@ class Yajl < Formula
     sha256 "b059e4181aca7c50c71924632b5e1dc263ea05a2e7fc6def095c0cc65398282c"
   end
 
+  deny_network_access!
+
   def install
     ENV.deparallelize
 
