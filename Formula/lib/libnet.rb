@@ -7,7 +7,8 @@ class Libnet < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3335a738979f470e1232cf6ffd593a02e142f4b61cbf550532c2e31f82ac1e95"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e884888d6b52f75a29972cb4d1e6c3279205fa55eb1d166c90c89b3aad865997"
   end
 
   depends_on "doxygen" => :build
