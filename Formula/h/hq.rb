@@ -1,6 +1,6 @@
 class Hq < Formula
   desc "Jq, but for HTML"
-  homepage "https://github.com/orf/html-query"
+  homepage "https://orf.github.io/html-query/"
   url "https://github.com/orf/html-query/archive/refs/tags/html-query-v1.2.2.tar.gz"
   sha256 "0fdc12100c178cd2e5ae61c54e640ecb68533017fcee4845ceb4050d1e4fff60"
   license "MIT"
@@ -11,7 +11,8 @@ class Hq < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0bc7886cb0d5f3b2dd39bd66188c1b955e822c7194b2ed877a6e9ef7bb48c7aa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab59ff1b45b42296cfcea7e04000f4244a48c84b8142b0a177e6674b7f804600"
   end
 
   depends_on "rust" => :build
@@ -24,9 +25,9 @@ class Hq < Formula
 
   test do
     html = testpath/"test.html"
-    html.write <<~EOS
+    html.write <<~HTML
       <p class="foo">Test</p>
-    EOS
+    HTML
     output = shell_output("#{bin}/hq '{foo: .foo}' test.html")
     assert_match '{"foo":"Test"}', output
   end
