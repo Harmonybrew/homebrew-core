@@ -7,14 +7,20 @@ class Slacknimate < Formula
   head "https://github.com/mroth/slacknimate.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c86c1c14aff8990c7f182a453622b5a826dadb2bb164454e485e06da2817a2e6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a0de54ca049af5a815e1e6bac734cd2cd445fb5663bf66e0c4339a0d658f9e3"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version}"
-    system "go", "build", *std_go_args(ldflags:), "./cmd/slacknimate"
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/slacknimate"
   end
 
   test do
