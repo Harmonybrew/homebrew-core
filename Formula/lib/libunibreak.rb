@@ -4,7 +4,7 @@ class Libunibreak < Formula
   url "https://github.com/adah1972/libunibreak/releases/download/libunibreak_8_0/libunibreak-8.0.tar.gz"
   sha256 "9c4fad6e517338a098373acc9f35579ae2c325e6446666fb9ac2666ba15ceba4"
   license "Zlib"
-  compatibility_version 2
+  compatibility_version 3
 
   livecheck do
     url :stable
