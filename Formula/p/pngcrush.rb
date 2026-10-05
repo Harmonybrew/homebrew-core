@@ -13,7 +13,8 @@ class Pngcrush < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbe47d3ea88dff640f8236d9861a42621d7c09edcd1254fe7bfa1a7d47628311"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b329b91b17976fc17d4d0a0c35e9ff5a4de1f4d621501c53652b03da91332c2"
   end
 
   depends_on "libpng"
@@ -23,21 +24,22 @@ class Pngcrush < Formula
   end
 
   # Use Debian's patch to fix build with `libpng`.
-  # Issue ref: https://sourceforge.net/p/pmt/bugs/82/
   patch do
     url "https://sources.debian.org/data/main/p/pngcrush/1.8.13-1/debian/patches/ignore_PNG_IGNORE_ADLER32.patch"
     sha256 "d1794d1ffef25a1c974caa219d7e33c0aa94f98c572170ec12285298d0216c29"
+    type :unofficial
+    resolves "https://sourceforge.net/p/pmt/bugs/82/"
   end
 
   def install
-    zlib = OS.mac? ? "#{MacOS.sdk_path_if_needed}/usr" : Formula["zlib-ng-compat"].opt_prefix
+    zlib = OS.mac? ? "#{MacOS.sdk_path}/usr" : formula_opt_prefix("zlib-ng-compat")
     args = %W[
       CC=#{ENV.cc}
       LD=#{ENV.cc}
       CFLAGS=#{ENV.cflags}
       LDFLAGS=#{ENV.ldflags}
-      PNGINC=#{Formula["libpng"].opt_include}
-      PNGLIB=#{Formula["libpng"].opt_lib}
+      PNGINC=#{formula_opt_include("libpng")}
+      PNGLIB=#{formula_opt_lib("libpng")}
       ZINC=#{zlib}/include
       ZLIB=#{zlib}/lib
     ]
