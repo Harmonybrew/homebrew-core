@@ -7,7 +7,8 @@ class Kopia < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9bb4fe6280b043e804394c90f2693f5cb06c343f59c1afde3bc3df1391a2dc51"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "635b59c59ee9d321074457f6ce3dddbe3dbf91ce07fad7ba8770f370961365e0"
   end
 
   depends_on "go" => :build
