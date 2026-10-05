@@ -15,16 +15,24 @@ class Wabt < Formula
   end
 
   depends_on "cmake" => :build
-  depends_on "openssl@3"
+
+  # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
+  # dependencies/build behavior of the existing formula and bottle.
+  depends_on "openssl@3" if OS.ohos?
+  depends_on "openssl@4" unless OS.ohos?
 
   uses_from_macos "python" => :build
+
+  deny_network_access!
 
   def install
     args = %w[
       -DBUILD_TESTS=OFF
-      -DWITH_WASI=ON
       -DCMAKE_POLICY_VERSION_MINIMUM=3.5
     ]
+    # Harmonybrew: OHOS builds keep WITH_WASI so the existing OHOS package/bottle
+    # is unchanged; upstream dropped this flag at the same 1.0.42 version.
+    args << "-DWITH_WASI=ON" if OS.ohos?
     args << "-DCMAKE_POSITION_INDEPENDENT_CODE=ON" if OS.linux?
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
