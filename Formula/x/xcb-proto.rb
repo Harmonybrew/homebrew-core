@@ -6,15 +6,12 @@ class XcbProto < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "968492856cc719d6fbcc91124696891e607746acda6863b88862e953e0a6fc4f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "193bbf8bf99217c15da7809654f198ba4b624bf0de7a45795086c6aec651c7ed"
   end
 
   depends_on "pkgconf" => [:build, :test]
   depends_on "python@3.14" => [:build, :test]
-
-  def python3
-    "python3.14"
-  end
 
   def install
     args = %W[
