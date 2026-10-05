@@ -12,7 +12,8 @@ class Risor < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1354d84dd909b34e2c0355798026f9cb0f971a878d974ddc8b572c0e15fe81a4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc284e72e27470039064f127cdbca83ce3d0e258cdb77ff0600bdd44680d9c49"
   end
 
   depends_on "go" => :build
