@@ -6,7 +6,8 @@ class Rain < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c4487b7ddc15f1535ca83d087fed3f4c5abfd5484ac014c7f52f1312f61dd11"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a706adc50d3c56d56c43e7c456ad3afc48e95af661062bdd84c05e9b0374d125"
   end
 
   deprecate! date: "2026-08-08", because: :repo_archived
