@@ -8,7 +8,8 @@ class SaltLint < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "93fe4cc59818075500d6009a8c9776b49ba1cb3c2f3445c9c621ad90acee7216"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b73cd34beb6d800057687c24632317cb42cb60f738fffb7e3f6f935ada16af5f"
   end
 
   depends_on "libyaml"
