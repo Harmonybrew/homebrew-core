@@ -6,11 +6,14 @@ class T2sz < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "47616cfe971e86a7d7ca3f4e582f4845daf56d57e53c4c32866874ef533af1a1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1280c3e106c5f4dc69e522fe23e445361fbfa73915603424a4fd85cffd488374"
   end
 
   depends_on "cmake" => :build
   depends_on "zstd"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
