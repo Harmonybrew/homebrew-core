@@ -11,7 +11,8 @@ class TomcatAT10 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b4f31225207f2555beaf6e74a6f597e16cca8c59207b22aa49956f03a4c97df"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dcf1b71832cf7f70d7111f247de0b57b02ff612b0254769d3dc98b8dbeb90b68"
   end
 
   keg_only :versioned_formula
@@ -30,7 +31,7 @@ class TomcatAT10 < Formula
     libexec.install_symlink pkgetc => "conf"
 
     libexec.install Dir["*"]
-    (bin/"catalina").write_env_script "#{libexec}/bin/catalina.sh", JAVA_HOME: Formula["openjdk"].opt_prefix
+    (bin/"catalina").write_env_script "#{libexec}/bin/catalina.sh", JAVA_HOME: formula_opt_prefix("openjdk")
   end
 
   def caveats
