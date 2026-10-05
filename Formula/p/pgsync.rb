@@ -7,7 +7,8 @@ class Pgsync < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "de23cedfa799914162354040d3f9aee20b35e21250e46d83ec3b2bcef9fb8696"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5aa221a8874c91bbd329e2b2cd15d5bb8cc0a91d01e258e383383bd526dd3c6d"
   end
 
   depends_on "libpq"
