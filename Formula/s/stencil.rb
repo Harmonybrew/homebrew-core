@@ -13,9 +13,14 @@ class Stencil < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X go.rgst.io/stencil/v2/internal/version.version=#{version}
       -X go.rgst.io/stencil/v2/internal/version.builtBy=#{tap.user}
     ]
