@@ -2,6 +2,7 @@ class Mandoc < Formula
   desc "UNIX manpage compiler toolset"
   homepage "https://mandoc.bsd.lv/"
   url "https://mandoc.bsd.lv/snapshots/mandoc-1.14.6.tar.gz"
+  mirror "http://mandoc.bsd.lv/snapshots/mandoc-1.14.6.tar.gz"
   sha256 "8bf0d570f01e70a6e124884088870cbed7537f36328d512909eb10cd53179d9c"
   license "ISC"
   revision 2
@@ -13,7 +14,8 @@ class Mandoc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6dc662c1ee01a7bf8288590181c4861b47ce79523dec10117c4e94bcb294b2b6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "778f00e95c85a187b9152868204f855916d001bc8853c89fed7392bbc0d7a23d"
   end
 
   on_linux do
