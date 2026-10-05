@@ -12,7 +12,8 @@ class Xqilla < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "58c35b13296f0fa051679d9c608f67462705d21d4e53c3973f31004f8da705ec"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "215dd1aee51adbe87b5fe17f95131d30c6d1f087414fa0ddddd418dd6e9533fb"
   end
 
   depends_on "xerces-c"
