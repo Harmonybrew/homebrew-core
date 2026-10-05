@@ -7,7 +7,8 @@ class Libcds < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "29a2a80d6c77e86b005744e615fb9970b2fd5d9c7e7ddb42b126542b89932fd3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "30a89ecdec4a6a25dd8c30e53909f65c0b3d3173d040554db629a0ee272bb765"
   end
 
   depends_on "cmake" => :build
