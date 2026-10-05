@@ -12,9 +12,15 @@ class GoParquetTools < Formula
 
   depends_on "go" => :build
 
+  # `test do` block downloads a test fixture resource
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/hangxie/parquet-tools/cmd/version.version=v#{version}
       -X github.com/hangxie/parquet-tools/cmd/version.build=#{time.iso8601}
       -X github.com/hangxie/parquet-tools/cmd/version.source=#{tap.user}
