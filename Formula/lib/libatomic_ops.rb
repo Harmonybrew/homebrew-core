@@ -16,7 +16,8 @@ class LibatomicOps < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "53e99790ce73cc73b55b09809d224c2af961e3593e8744fdcdb564ff5324eb9d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7fb267eeabc72ce93d7fdfd9c3cfe6f22898eaa49b16da8eca02f68120b89ced"
   end
 
   depends_on "cmake" => :build
