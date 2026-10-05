@@ -7,10 +7,17 @@ class Slides < Formula
   head "https://github.com/maaslalani/slides.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f67a99f120b23db04552c1445ae8bacdcdd17469f12279eae89301850e6e5684"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e5677f4cd7c8e5c892049d50d7f88102f9603fd6e5df21928e1f41719a2a6c0"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args
