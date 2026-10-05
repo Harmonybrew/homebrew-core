@@ -6,7 +6,8 @@ class Vegeta < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a118489d5a845e6454e1ae1613cdab99f8e35119da267608918cd9a5429be33a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a1b8da3520741ea24eb25747825aa6ef462fe297e4057e2e33bdcf0008628402"
   end
 
   depends_on "go" => :build
