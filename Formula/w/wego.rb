@@ -7,13 +7,20 @@ class Wego < Formula
   head "https://github.com/schachmat/wego.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fe76b893f6f07357494a287b1372906ff587a53af9f6683c908dfa20d955e3c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b1dc7a39f00607bc6102db32ce2abcbd6a67885894e658b3576f3de1777f810"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
