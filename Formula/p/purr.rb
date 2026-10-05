@@ -7,7 +7,8 @@ class Purr < Formula
   head "https://github.com/google/purr.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5396e3041543a3aaa9500db52f6009db8126823910180a4393f20a8b943fa752"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7707378484af7d20a0c81a80fef16ba0a755591e0da29a8a155665a2b37fde63"
   end
 
   depends_on "fzf"
