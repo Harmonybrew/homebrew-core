@@ -4,7 +4,7 @@ class Libbluray < Formula
   url "https://download.videolan.org/videolan/libbluray/1.5.0/libbluray-1.5.0.tar.xz"
   sha256 "f676408e91a5d321abf8b8d4dfdae36205c297dab5c54c3ec519639025f474a2"
   license "LGPL-2.1-or-later"
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.videolan.org/videolan/libbluray.git", branch: "master"
 
   livecheck do
@@ -13,7 +13,8 @@ class Libbluray < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "de2b345e17fa76d2629ed1380cce71b02897578f04f7ae90545e9e77a89256ff"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c1b6ba0c478865f475a18c8f1e7cf850f2b6addae397929c998c2ac1c812d06"
   end
 
   depends_on "meson" => :build
