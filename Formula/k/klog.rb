@@ -7,7 +7,8 @@ class Klog < Formula
   head "https://github.com/jotaen/klog.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "143e619ef6186e5d9c321b07f593ee795260621b3b7c72fbdd3b672d0a072b5c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a10070b9f552fafcc2fdce49674e0b868efd8095ae2b1766442c1f7dcdae74af"
   end
 
   depends_on "go" => :build
