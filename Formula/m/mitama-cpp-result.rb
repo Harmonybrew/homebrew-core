@@ -7,7 +7,8 @@ class MitamaCppResult < Formula
   head "https://github.com/loliGothicK/mitama-cpp-result.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1fa24c4f7b9a9a3db1f2ab5b8bfceadc13463038127d7751576868cd7c88c0a8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c87df31b22678654186781402113304a798ac4566037979bcc598f812d9c5761"
   end
 
   depends_on "cmake" => :build
