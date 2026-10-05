@@ -11,7 +11,8 @@ class Txt2man < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "553c6a77bd45af9310d6f57de814b63dd4f2647796f668a07c3a994d7771678d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4afc8f8f7e831fd105e1a5d122457568ce286055dea401d8af8c116f4a34ae1e"
   end
 
   depends_on "gawk"
