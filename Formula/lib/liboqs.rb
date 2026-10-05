@@ -11,7 +11,8 @@ class Liboqs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "17493788f56262e37f9cfb42022d8c1c15e3ab981fd8c30a3df1c605aa4a1e7a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91ad23f70d0bc4f47b8c370586ea035482408bb85def133644f0ad3904029ef9"
   end
 
   depends_on "cmake" => :build
