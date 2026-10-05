@@ -12,8 +12,11 @@ class Ii < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "902d7d8097a001af8b14afaeb5d5b0aa0b33edb082c98ba732d7ee7534027322"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a04bcf5d1fdcdd3ce7edb8d60a0bef81c7edd6c10e239a933aad8ba413fff23"
   end
+
+  allow_network_access! :test
 
   def install
     # macOS already provides strlcpy
