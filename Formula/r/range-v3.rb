@@ -6,10 +6,13 @@ class RangeV3 < Formula
   license "BSL-1.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "100c870587817e792dccd263df44b5d54f48da3b13f1da1ac1d16ece0ba4d598"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "437ce2b899f4972f15847acb4d9de23e9b760466ae55bfba9a288100736cc394"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = %w[
