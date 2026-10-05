@@ -7,7 +7,8 @@ class Terramate < Formula
   head "https://github.com/terramate-io/terramate.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "944491aca10b93b9042c4ebdebea7f18226a9ac35829a3cead207005f253c75c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a959556674bec3ddd9fd65506e8152e29160bfe0a37efcb804bfc74a598bcf2"
   end
 
   depends_on "go" => :build
