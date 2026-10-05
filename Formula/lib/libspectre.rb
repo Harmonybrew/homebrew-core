@@ -13,7 +13,8 @@ class Libspectre < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "41e88140bf18ecef8c6e1119132e4a8024475514f942c480901ffab2edbe99e5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a071f344c36127d167b8d81d823f9d385ffef206488609f2b95b5ddf4322a866"
   end
 
   depends_on "ghostscript"
