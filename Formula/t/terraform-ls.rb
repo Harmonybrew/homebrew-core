@@ -12,16 +12,21 @@ class TerraformLs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "49d94ddcfeab796edff87ae6c4370771efdc3206fc423dab5c62e7badf85e7e5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "83626792b9feb7834173b694d4403eaac921dc89ff790536d76b689cc6c75929"
   end
 
   depends_on "go" => :build
 
+  # `test do` block binds a local port
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X main.rawVersion=#{version}+#{tap.user}
-    ]
+    ldflags = %W[-X main.rawVersion=#{version}+#{tap.user}]
     system "go", "build", *std_go_args(ldflags:)
   end
 
