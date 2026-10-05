@@ -11,8 +11,14 @@ class TomlTest < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/toml-test"
+    system "go", "build", *std_go_args, "./cmd/toml-test"
     pkgshare.install "tests"
   end
 
