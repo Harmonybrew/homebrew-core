@@ -6,7 +6,8 @@ class Spin < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "df23346de68edd7532ba55d0a9a24996e37c62c9dca51c8d1e2b760cfa926c31"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f7c61d57a6045362b2fa49bf64fd9f6aa242e482dff36aec88164383dbe6df48"
   end
 
   uses_from_macos "bison" => :build
@@ -21,7 +22,7 @@ class Spin < Formula
   end
 
   test do
-    (testpath/"test.pml").write <<~EOS
+    (testpath/"test.pml").write <<~PML
       mtype = { ruby, python };
       mtype = { golang, rust };
       mtype language = ruby;
@@ -35,7 +36,7 @@ class Spin < Formula
           printf("language is %e", language)
         od
       }
-    EOS
+    PML
     output = shell_output("#{bin}/spin #{testpath}/test.pml")
     assert_match "language is golang", output
   end
