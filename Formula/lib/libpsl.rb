@@ -2,12 +2,15 @@ class Libpsl < Formula
   desc "C library for the Public Suffix List"
   homepage "https://rockdaboot.github.io/libpsl"
   url "https://github.com/rockdaboot/libpsl/releases/download/0.23.3/libpsl-0.23.3.tar.gz"
+  mirror "http://distfiles.macports.org/libpsl/libpsl-0.23.3.tar.gz"
+  mirror "http://ftp2.osuosl.org/pub/blfs/conglomeration/libpsl/libpsl-0.23.3.tar.gz"
   sha256 "93941f85a1e7bd593fa94f299233cb5dfc91cd144fd9a78a6ceb75001c5b03be"
   license "MIT"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9339fc8aecd8e1f0111c726cb7b5d168e70eb17aa37fafbb1d8cb1473d7c3796"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "778e9a2380f9902159c212218811ee5fc32cb30d82db02ac12e2840142eb61c9"
   end
 
   depends_on "meson" => :build
@@ -45,8 +48,7 @@ class Libpsl < Formula
           return 0;
       }
     C
-    system ENV.cc, "-o", "test", "test.c", "-I#{include}",
-                   "-L#{lib}", "-lpsl"
+    system ENV.cc, "-o", "test", "test.c", "-I#{include}", "-L#{lib}", "-lpsl"
     system "./test"
   end
 end
