@@ -12,7 +12,8 @@ class Spotbugs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c2ac924287fac52fd4e5d61d2c1d463467ae26d148bc4bb8e63074fe4ddcbae"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab8979b62c0a235e8bd98c0f3a4864a5f33a7b08a0edca0dc887b1aea25b4147"
   end
 
   head do
@@ -26,7 +27,7 @@ class Spotbugs < Formula
   conflicts_with "fb-client", because: "both install a `fb` binary"
 
   def install
-    ENV["JAVA_HOME"] = Formula["openjdk"].opt_prefix
+    ENV["JAVA_HOME"] = formula_opt_prefix("openjdk")
     if build.head?
       system "gradle", "build"
       system "gradle", "installDist"
@@ -50,8 +51,8 @@ class Spotbugs < Formula
         }
       }
     JAVA
-    system Formula["openjdk"].bin/"javac", "HelloWorld.java"
-    system Formula["openjdk"].bin/"jar", "cvfe", "HelloWorld.jar", "HelloWorld", "HelloWorld.class"
+    system formula_opt_bin("openjdk")/"javac", "HelloWorld.java"
+    system formula_opt_bin("openjdk")/"jar", "cvfe", "HelloWorld.jar", "HelloWorld", "HelloWorld.class"
     output = shell_output("#{bin}/spotbugs -textui HelloWorld.jar")
     assert_match(/M V EI.*\nM C UwF.*\n/, output)
   end
