@@ -7,7 +7,8 @@ class Kbld < Formula
   head "https://github.com/carvel-dev/kbld.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "62077ffa8ca2cd1ab6653df30fa40a5391f0f3a5d3c6f11a93f8b51d40847f96"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8804fc805fca1e7ccacee1460a92ae28e2b881cdefd8ac683d3cbd99119de7a3"
   end
 
   depends_on "go" => :build
