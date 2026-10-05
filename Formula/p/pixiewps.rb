@@ -12,6 +12,8 @@ class Pixiewps < Formula
 
   depends_on "openssl@3"
 
+  deny_network_access!
+
   def install
     system "make", "PREFIX=#{prefix}", "OPENSSL=1", "install"
   end
