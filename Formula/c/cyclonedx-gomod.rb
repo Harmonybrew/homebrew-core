@@ -7,7 +7,8 @@ class CyclonedxGomod < Formula
   head "https://github.com/CycloneDX/cyclonedx-gomod.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "32881f7fd796030875e4e53f7100457c06cbb2f87c8332c95f76f03198130f46"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a4b4c0d25d14d3c8ad66e7a4f7dbaff32adb3020f0cf60ecbc2262722a12863"
   end
 
   depends_on "go" => [:build, :test]
