@@ -6,13 +6,20 @@ class Sonobuoy < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e1e024cb3ce2c9c2010bafd61082800aa76223afb346c8c32989042d6c938fb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e99720677955200528de141b91a6bb7aeb141c8ead36024f9b0ede2f0c9ddbbc"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/vmware-tanzu/sonobuoy/pkg/buildinfo.Version=v#{version}"
+    ldflags = "-X github.com/vmware-tanzu/sonobuoy/pkg/buildinfo.Version=v#{version}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"sonobuoy", shell_parameter_format: :cobra)
