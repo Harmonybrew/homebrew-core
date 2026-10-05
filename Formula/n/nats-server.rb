@@ -12,7 +12,8 @@ class NatsServer < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b6942614a31f9dacf2bb824a73cf043954a229c812b29274a2dea95f1d0c596"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a0cf67cb892c2dfe1bd725ad6d86b84cfe8ebf3a1d21b502f489f5df678d7c9"
   end
 
   depends_on "go" => :build
