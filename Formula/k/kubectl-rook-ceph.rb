@@ -7,7 +7,8 @@ class KubectlRookCeph < Formula
   head "https://github.com/rook/kubectl-rook-ceph.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e209a8066e53794d170869cedc86a5f912a871bdbdce882bf639e9eab49b9b9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f6ef6fc30b33d736477e4f4dfef666dcdf202b1b325043c4c0856f70e1556cc"
   end
 
   depends_on "go" => :build
