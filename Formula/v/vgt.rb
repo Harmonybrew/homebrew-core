@@ -8,7 +8,8 @@ class Vgt < Formula
   head "https://github.com/roblaszczak/vgt.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f93d354168714272594462c283625c827054d197fc93d02bf1fa6c0937f1c0a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d3bc954dcf24ba5edeef153b305f12b803ed864c698ce10fd4447aa83158263"
   end
 
   depends_on "go"
