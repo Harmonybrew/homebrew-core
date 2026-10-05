@@ -8,14 +8,20 @@ class Revive < Formula
   head "https://github.com/mgechev/revive.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4af257cb2d139e5743b16ea9811d7226803e8feed0a868a75c06a3f0412347d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bacd4bf6381cd348811a29760aeba625602a24206ee199ab230ca975d748d756"
   end
 
   depends_on "go" => [:build, :test]
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/mgechev/revive/cli.commit=#{Utils.git_head}
       -X github.com/mgechev/revive/cli.date=#{time.iso8601}
       -X github.com/mgechev/revive/cli.builtBy=#{tap.user}
