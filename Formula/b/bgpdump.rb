@@ -11,10 +11,14 @@ class Bgpdump < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e51dee585703d1aa3f315814b102b2709a53f519ecfb4bcda4e3dfe56d999d61"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "76f1c57b510f85f949e423b93c9ea0fb1121bf963ef39f1092c92876feb7ad0d"
   end
 
-  depends_on "autoconf" => :build
+  # OHOS builds from the GitHub source archive, which has no generated
+  # `configure`, so autoconf is needed for stable builds too (upstream's
+  # release tarball ships `configure` and does not depend on it).
+  depends_on "autoconf" => :build if OS.ohos?
 
   uses_from_macos "bzip2"
 
@@ -23,7 +27,9 @@ class Bgpdump < Formula
   end
 
   def install
-    system "./bootstrap.sh"
+    # OHOS builds from the source archive and must bootstrap it; upstream's
+    # release tarball already ships the generated `configure`.
+    system "./bootstrap.sh" if OS.ohos?
     system "./configure", "--disable-silent-rules", *std_configure_args
     system "make"
     system "make", "install"
