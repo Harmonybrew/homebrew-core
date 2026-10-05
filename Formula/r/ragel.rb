@@ -11,7 +11,8 @@ class Ragel < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dfb9eb75dce8c71bc5c0203794f1814f5f3e866bd8214dca6761ae655b18392a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "44962375323f599be46047c3dcb5d3607bb16fca9a00463177b1dfa1b720640a"
   end
 
   resource "pdf" do
