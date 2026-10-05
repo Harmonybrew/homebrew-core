@@ -6,8 +6,8 @@ class Witr < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b9a75d1247ad6094d6cc815a361865c855f910774627ab9cabb4945ebae3567"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d6309e6c9eaa701c8ac0a87d9efb4c7d3f2149594cd7694bace30ff25661731"
   end
 
   depends_on "go" => :build
