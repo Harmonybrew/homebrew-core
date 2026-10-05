@@ -15,7 +15,8 @@ class Mt32emu < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d15e3c84956101ff529d4ef99bf7b1b57f4db9322838edfc7d5833311d992d1d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "55ff71db141859e803553daf761b06bfed53edebeaf41bdce1270710c6a2e25a"
   end
 
   depends_on "cmake" => :build
