@@ -11,12 +11,15 @@ class AzureStorageBlobsCpp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d17b4094ddc179c3a38737bd9ee61519edef24d4af0c6430b4117638fa90a91f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "73bfd620c52e6ccadf3666e9a940f735549b46f2f59b6c3228a76306a6f5e031"
   end
 
   depends_on "cmake" => :build
   depends_on "azure-core-cpp"
   depends_on "azure-storage-common-cpp"
+
+  deny_network_access!
 
   def install
     ENV["AZURE_SDK_DISABLE_AUTO_VCPKG"] = "1"
@@ -53,7 +56,7 @@ class AzureStorageBlobsCpp < Formula
     CPP
     system ENV.cxx, "-std=c++14", "test.cpp", "-o", "test",
                     "-L#{lib}", "-lazure-storage-blobs",
-                    "-L#{Formula["azure-core-cpp"].opt_lib}", "-lazure-core"
+                    "-L#{formula_opt_lib("azure-core-cpp")}", "-lazure-core"
     system "./test"
   end
 end
