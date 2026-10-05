@@ -12,10 +12,13 @@ class WiremockStandalone < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "658f92309d9f82c1e9899d7a24142c7817ac012a58adafe054ead3b1d17a961b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "93b19d4c2fc654c29db71a8c16f94b97566c3b34fcc13fb8c854789ccb77cad3"
   end
 
   depends_on "openjdk"
+
+  allow_network_access! :test
 
   def install
     libexec.install "wiremock-standalone-#{version}.jar"
