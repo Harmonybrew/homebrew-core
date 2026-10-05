@@ -8,7 +8,8 @@ class Resvg < Formula
   head "https://github.com/linebender/resvg.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e846f686a0fac16e0abff34fd536b7ad31b7007286f9b8be933b21df83997986"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b81876965ae08e1ce497affd6c72f534035895d91b2d3c912cd3ae1ed8953ee9"
   end
 
   depends_on "cargo-c" => :build
@@ -25,11 +26,11 @@ class Resvg < Formula
   end
 
   test do
-    (testpath/"circle.svg").write <<~EOS
+    (testpath/"circle.svg").write <<~SVG
       <svg xmlns="http://www.w3.org/2000/svg" height="100" width="100" version="1.1">
         <circle cx="50" cy="50" r="40" />
       </svg>
-    EOS
+    SVG
 
     system bin/"resvg", testpath/"circle.svg", testpath/"test.png"
     assert_path_exists testpath/"test.png"
