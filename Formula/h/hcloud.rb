@@ -7,7 +7,8 @@ class Hcloud < Formula
   head "https://github.com/hetznercloud/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "30dbbdb4a987bff190090f5c959f229c72be873de7ac0d1c4047c25913f34d2f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a6a26c60a148a7b406d31f9bcafdac4083cac68513f7ac90158c94d8017a386"
   end
 
   depends_on "go" => :build
