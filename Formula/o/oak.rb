@@ -7,15 +7,22 @@ class Oak < Formula
   head "https://github.com/thesephist/oak.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8afacdb460552ab1a009b0bd223b1014d317c9aea4ed05016a8e76caf92dd267"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "92facdf5423079ce9ca95a546e8af811434201ad416b9f7268b74ec08688d1b1"
   end
 
   depends_on "go" => :build
 
   conflicts_with "oakc", because: "both install `oak` binaries"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
