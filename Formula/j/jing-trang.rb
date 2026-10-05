@@ -7,13 +7,16 @@ class JingTrang < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a0751b15b98b09de0faf659ecfdf6947cab29d32abbad28867ccd24255f3137"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4db329525f17c8cb46bf3acd151b009576e99545f6296301b2a402ec83f9ce0"
   end
 
   depends_on "ant" => :build
   depends_on "openjdk"
 
   uses_from_macos "unzip" => :build
+
+  deny_network_access!
 
   def install
     system "ant", "jing-dist"
