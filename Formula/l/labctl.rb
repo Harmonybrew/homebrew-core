@@ -7,7 +7,8 @@ class Labctl < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "03253117a391db31472bf9787e35f955bb5524f30862648268dfae1f677d774a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "546305d0ffece87194e787f1ce619c6feb83d57d8416204fa35205ab47e0eaa5"
   end
 
   depends_on "go" => :build
