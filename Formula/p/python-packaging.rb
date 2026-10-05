@@ -8,11 +8,14 @@ class PythonPackaging < Formula
   license any_of: ["Apache-2.0", "BSD-2-Clause"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ede69c3b4f5778217c3be4941304731252d7667994a8ee2de446ca1d4412384f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8dbd3d8204067235b4787e3851e402d6f94489a432e4b7070b3c29b0b22806ea"
   end
 
   depends_on "python@3.13" => [:build, :test]
   depends_on "python@3.14" => [:build, :test]
+
+  allow_network_access! :build
 
   def pythons
     deps.map(&:to_formula)
