@@ -7,14 +7,20 @@ class Runme < Formula
   head "https://github.com/runmedev/runme.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a2f717f023a4f0dc95f37fab3d06b4f3c9c6008c38e2df611f501c3fad669c4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e28840c7eb0505f28d63be0826073a692136654695567298c2af8f293025ec9"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/runmedev/runme/v3/internal/version.BuildDate=#{time.iso8601}
       -X github.com/runmedev/runme/v3/internal/version.BuildVersion=#{version}
       -X github.com/runmedev/runme/v3/internal/version.Commit=#{tap.user}
