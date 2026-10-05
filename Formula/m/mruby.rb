@@ -7,7 +7,8 @@ class Mruby < Formula
   head "https://github.com/mruby/mruby.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "001f9c5f6dc5f01aae89791814a6ad3795c9af6d0f9c40090d89f6058e2dc3df"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a92f9dedeb7673ff4acd956c4b41713aa492ed22b0b4ba2f5c4c06353e47650"
   end
 
   depends_on "bison" => :build
