@@ -7,7 +7,8 @@ class Gastown < Formula
   head "https://github.com/gastownhall/gastown.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "05643c1dc7d1a47fb43384be4939bb050b95cd4a3431e594c0ef57a3aed0437c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "42996ff09cec93f29b65f53da0879287b459133193f28732f790fd0849a7b1b4"
   end
 
   depends_on "go" => :build
@@ -16,8 +17,15 @@ class Gastown < Formula
 
   conflicts_with "genometools", "libslax", because: "both install `gt` binaries"
 
-  patch do
-    file "Patches/gastown/0001-reconcile-dolt-working-set-before-bd-init.patch"
+  if OS.ohos?
+    # Harmonybrew-only tap patch (upstream homebrew-core carries no patch here):
+    # gastown 1.2.1 seeds the town schema through the embedded beads SDK, which
+    # leaves tables in Dolt's working set; the bd shipped in this tap then
+    # refuses to run schema migrations over dirty tables and aborts `bd init`.
+    # Reconcile the working set before `bd init`.
+    patch do
+      file "Patches/gastown/0001-reconcile-dolt-working-set-before-bd-init.patch"
+    end
   end
 
   def install
