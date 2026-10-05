@@ -1,6 +1,6 @@
 class Tdlib < Formula
   desc "Cross-platform library for building Telegram clients"
-  homepage "https://github.com/tdlib/td"
+  homepage "https://core.telegram.org/tdlib"
   url "https://github.com/tdlib/td/archive/refs/tags/v1.8.0.tar.gz"
   sha256 "30d560205fe82fb811cd57a8fcbc7ac853a5b6195e9cb9e6ff142f5e2d8be217"
   license "BSL-1.0"
@@ -12,12 +12,17 @@ class Tdlib < Formula
 
   depends_on "cmake" => :build
   depends_on "gperf" => :build
-  depends_on "openssl@3"
+  # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
+  # dependencies/build behavior of the existing formula and bottle.
+  depends_on "openssl@3" if OS.ohos?
+  depends_on "openssl@4" unless OS.ohos?
   depends_on "readline"
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     # Workaround to build with CMake 4
