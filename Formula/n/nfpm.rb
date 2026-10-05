@@ -7,13 +7,20 @@ class Nfpm < Formula
   head "https://github.com/goreleaser/nfpm.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "56bf13485cc0745ff84f8fa8ec0213806e8492347b990165e898e70d7551926e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e52fd30717b055399acb2a50ff4f9eeb26b0437df333d5896be891f16b3b04aa"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=v#{version}"), "./cmd/nfpm"
+    system "go", "build", *std_go_args(ldflags: "-X main.version=v#{version}"), "./cmd/nfpm"
 
     generate_completions_from_executable(bin/"nfpm", shell_parameter_format: :cobra)
   end
