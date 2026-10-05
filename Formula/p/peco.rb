@@ -7,13 +7,20 @@ class Peco < Formula
   head "https://github.com/peco/peco.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dfb8177fa2ec394ff7a7a8a9284c7052da0df41a1be9aea211f387fc367893d8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "92babeb91ebb46fa62a66fc502e303543c27be1c67b67dde096037036c21fc80"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/peco/peco.version=#{version}"
+    ldflags = "-X github.com/peco/peco.version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/peco"
   end
 
