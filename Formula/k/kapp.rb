@@ -12,13 +12,16 @@ class Kapp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6c23048651b8212ea2991f40c21e3f85e444499dc7ab6559ba1cd7356939a30"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6861d286a42c248bf3e62cbce810ffa67cda9a62947b358ff0a25b98821f9eaa"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   def install
-    ldflags = "-s -w -X carvel.dev/kapp/pkg/kapp/version.Version=#{version}"
+    ldflags = "-X carvel.dev/kapp/pkg/kapp/version.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/kapp"
 
     generate_completions_from_executable(bin/"kapp", shell_parameter_format: :cobra)
