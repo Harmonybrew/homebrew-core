@@ -11,12 +11,14 @@ class Tengo < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/tengo"
+    system "go", "build", *std_go_args, "./cmd/tengo"
   end
 
   test do
-    (testpath/"main.tengo").write <<~EOS
+    (testpath/"main.tengo").write <<~TENGO
       fmt := import("fmt")
 
       each := func(seq, fn) {
@@ -30,7 +32,7 @@ class Tengo < Formula
 
       fmt.println(sum(0, [1, 2, 3]))   // "6"
       fmt.println(sum("", [1, 2, 3]))  // "123"
-    EOS
+    TENGO
     assert_equal "6\n123\n", shell_output("#{bin}/tengo #{testpath}/main.tengo")
   end
 end
