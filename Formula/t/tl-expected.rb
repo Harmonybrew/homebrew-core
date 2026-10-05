@@ -6,7 +6,8 @@ class TlExpected < Formula
   license "CC0-1.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d5c4ee806665a36018a14dafe2548176f9134f97f5f235e3d605263d2befa48"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e64d801f0049403c2761704f8c5a65a6fbde05bdd1ed3de1185bc0d980bd664e"
   end
 
   depends_on "cmake" => :build
