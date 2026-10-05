@@ -11,7 +11,8 @@ class Logcheck < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "285b08fe79327a0998322f6cceb58526ff91544fc9bc5642348d37517361a8fa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f9fb2b5fc605e920c2daa5d0ea554ab89b46bccbfa8dd5de0d46a843a0a795fd"
   end
 
   on_macos do
