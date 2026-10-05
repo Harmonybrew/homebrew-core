@@ -8,7 +8,8 @@ class Liboil < Formula
   license all_of: ["BSD-2-Clause", "BSD-3-Clause"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "97d4ad91978534374e9236a7671e9714a78fa2ec63ef85547bd52dae0a048614"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aed5077f46d60dd8778932c47c33eb8f86fa5629c4a5bd99c014ed88989b7081"
   end
 
   # https://lists.freedesktop.org/archives/liboil/2010-February/000251.html
