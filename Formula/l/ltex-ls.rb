@@ -8,7 +8,8 @@ class LtexLs < Formula
   head "https://github.com/valentjn/ltex-ls.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b730448d319341815c3ba2ca19db72deb23d08cbcec69b7e2dc5e67a19585a1f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c708275255b41659dfc8c7ba26be60b52be37c94aa4f29011c4073e7d8723323"
   end
 
   deprecate! date: "2026-07-06", because: :repo_archived, replacement_formula: "ltex-ls-plus"
