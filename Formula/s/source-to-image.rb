@@ -8,10 +8,13 @@ class SourceToImage < Formula
   head "https://github.com/openshift/source-to-image.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad0e49ccf080e407f0238586a57625b82116036d77bc2a38c263a8454c13457a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "df1670a474d5c94a20b27033059f041e9baf9d8ba072a487abad7028ad37c5f1"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
 
   def install
     system "hack/build-go.sh"
