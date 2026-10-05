@@ -19,7 +19,8 @@ class Nsd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fc93dc9fb811753b84f37ab97b8f9dd99111f20d2a5b1723910f18b85c19f44"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4156e96816cd9b44b4eaaf64d5769983f34c6fadc6c4ad160b8c6e618fbb648e"
   end
 
   depends_on "pkgconf" => :build
@@ -32,8 +33,8 @@ class Nsd < Formula
     system "./configure", "--sysconfdir=#{etc}",
                           "--localstatedir=#{var}",
                           "--disable-dnstap",
-                          "--with-libevent=#{Formula["libevent"].opt_prefix}",
-                          "--with-ssl=#{Formula["openssl@3"].opt_prefix}",
+                          "--with-libevent=#{formula_opt_prefix("libevent")}",
+                          "--with-ssl=#{formula_opt_prefix("openssl@3")}",
                           *std_configure_args
     system "make", "install"
   end
