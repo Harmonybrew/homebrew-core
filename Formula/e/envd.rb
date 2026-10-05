@@ -7,7 +7,8 @@ class Envd < Formula
   head "https://github.com/tensorchord/envd.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "77fc03847e45bff7f255506399a6ece1c9b6c1046df672ebfc4b4a0305472885"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "19031d68f0478a92ab13a044c662c4e17302fd1108916c60127878621787c31e"
   end
 
   depends_on "go" => :build
@@ -20,7 +21,6 @@ class Envd < Formula
 
   def install
     ldflags = %W[
-      -s -w
       -X github.com/tensorchord/envd/pkg/version.buildDate=#{time.iso8601}
       -X github.com/tensorchord/envd/pkg/version.version=#{version}
       -X github.com/tensorchord/envd/pkg/version.gitTag=v#{version}
@@ -35,7 +35,13 @@ class Envd < Formula
     assert_match version.to_s, shell_output("#{bin}/envd version --short")
 
     ENV["DOCKER_HOST"] = "unix://#{testpath}/invalid.sock"
-    expected = /failed to list containers: (?:Cannot connect to the Docker daemon|permission denied while trying to connect to the Docker daemon|failed to connect to the docker API)/
+    # Harmonybrew: on OHOS the Docker client reports a different connection error
+    # than the one upstream matches, so accept all known variants there.
+    expected = if OS.ohos?
+      /failed to list containers: (?:Cannot connect to the Docker daemon|permission denied while trying to connect to the Docker daemon|failed to connect to the docker API)/
+    else
+      "failed to list containers: failed to connect to the docker API"
+    end
     assert_match expected, shell_output("#{bin}/envd env list 2>&1", 1)
   end
 end
