@@ -7,13 +7,20 @@ class Mapcidr < Formula
   head "https://github.com/projectdiscovery/mapcidr.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1057acebdcaea9eb3d9ef723ab2724c092b20c3b08a122cbfe1af49223859889"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "993ec8b7325a256e17141b53c2d9c9a0a712fb2f798f3d19e1edc345ec5ee805"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/mapcidr"
+    system "go", "build", *std_go_args, "./cmd/mapcidr"
   end
 
   test do
