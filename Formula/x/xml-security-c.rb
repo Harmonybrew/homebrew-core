@@ -12,7 +12,8 @@ class XmlSecurityC < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "77a440d831bdf05c334d2553a1e1ba5dcce1d6f670eb32a25a5e51d7b76ccbd9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7cbf41e460c6ce8c850de5890af8d0b26f8807f33978eb084e438e6d574b78a5"
   end
 
   depends_on "pkgconf" => :build
@@ -23,10 +24,11 @@ class XmlSecurityC < Formula
   patch do
     url "https://sources.debian.org/data/main/x/xml-security-c/3.0.0-2/debian/patches/Provide-the-Xerces-URI-Resolver-for-the-tests.patch"
     sha256 "585938480165026990e874fecfae42601dde368f345f1e6ee54b189dbcd01734"
+    type :unofficial
   end
 
   def install
-    system "./configure", "--with-openssl=#{Formula["openssl@3"].opt_prefix}", *std_configure_args
+    system "./configure", "--with-openssl=#{formula_opt_prefix("openssl@3")}", *std_configure_args
     system "make", "install"
   end
 
