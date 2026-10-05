@@ -7,7 +7,8 @@ class Govulncheck < Formula
   head "https://github.com/golang/vuln.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c092a558fd5468176449ab267381ee120ba07c1d8614086e4111692c5d5a41b7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b8bc8aed4c9aea402f8bb60f35d860de14de2c9ce67b118b67d2e30f5533394f"
   end
 
   depends_on "go" => [:build, :test]
