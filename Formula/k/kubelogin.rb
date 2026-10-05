@@ -7,15 +7,23 @@ class Kubelogin < Formula
   head "https://github.com/int128/kubelogin.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e045ab22910a37c36fa1f7d8ba4d31f665ead9d5ea31fdc73de0efc88e151af9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b7a4032ed734699384726b43998847b23fe20bd0fd07c7cf61cbe56f9383102"
   end
 
   depends_on "go" => :build
   depends_on "kubernetes-cli" => :test
 
+  # `test do` block performs OIDC discovery against samples.auth0.com
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"
-    ldflags = "-s -w -X main.version=#{version}"
+    ldflags = "-X main.version=#{version}"
     system "go", "build", *std_go_args(ldflags:, output: bin/"kubectl-oidc_login")
 
     generate_completions_from_executable(bin/"kubectl-oidc_login", shell_parameter_format: :cobra)
