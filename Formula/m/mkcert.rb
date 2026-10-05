@@ -7,13 +7,20 @@ class Mkcert < Formula
   head "https://github.com/FiloSottile/mkcert.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d8b7c165d89133dbe6c15035613b0cf5a9d8a82789f7c2cd3e0242994f59cfb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f3eb3a140b1ec47d1d20b6e28f53efbdde3bc6c2e35a97b3652d77590784712"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.Version=v#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.Version=v#{version}")
   end
 
   test do
