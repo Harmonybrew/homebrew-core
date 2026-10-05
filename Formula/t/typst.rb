@@ -13,7 +13,8 @@ class Typst < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "89c9a5e8f1e033611ed394e5adbff3ce3c0a9c22ffde724779de0b7b66db818b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "335d7ab28d6cf44d7ef50064a7cf1ab9b02975eb4a1721b06a05bb58f702adbc"
   end
 
   depends_on "pkgconf" => :build
