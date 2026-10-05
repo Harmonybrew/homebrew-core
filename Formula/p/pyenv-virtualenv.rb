@@ -13,7 +13,8 @@ class PyenvVirtualenv < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7bb94d14277c2967ac49305c9247f93320afe578f01f1bfc228c6be88f150b64"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "52374519c84717430ca1e16b11caccb9efc7368e922882f769f6f4eafb7f1f5b"
   end
 
   depends_on "pyenv"
@@ -28,7 +29,7 @@ class PyenvVirtualenv < Formula
     system "./install.sh"
 
     # macOS Big Sur and earlier do not support `readlink -f`
-    inreplace bin/"pyenv-virtualenv-prefix", "readlink", "#{Formula["coreutils"].opt_bin}/greadlink" if OS.mac?
+    inreplace bin/"pyenv-virtualenv-prefix", "readlink", "#{formula_opt_bin("coreutils")}/greadlink" if OS.mac?
   end
 
   test do
