@@ -12,13 +12,20 @@ class Kubetrim < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "df949108825277885483e5668b28923be37048cb94f2cb008b2479b944d8e889"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "64fd80df1475140c8c73715ed77ca4d95585adc8fd1961e305c83ba0e645cdb5"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/alexellis/kubetrim/pkg.Version=#{version} -X github.com/alexellis/kubetrim/pkg.GitCommit=#{tap.user}"
+    ldflags = "-X github.com/alexellis/kubetrim/pkg.Version=#{version} -X github.com/alexellis/kubetrim/pkg.GitCommit=#{tap.user}"
     system "go", "build", *std_go_args(ldflags:)
   end
 
