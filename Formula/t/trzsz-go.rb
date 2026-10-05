@@ -6,7 +6,8 @@ class TrzszGo < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a49256275693200754034393c5289ae90dc7e61d1d2479a5c8251aff47e905e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cb023e9a4a352c7cf608c629cbe011f973ec8d8631c6ab931a366d6099f1773f"
   end
 
   depends_on "go" => :build
