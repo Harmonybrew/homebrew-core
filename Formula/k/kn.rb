@@ -8,16 +8,22 @@ class Kn < Formula
   head "https://github.com/knative/client.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0b4236ff599a32fe2b2c91133d34dfd34e6e2a4ff84f4e28e217ee9cb4c6dff"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7176ad9fa4724bc31fa4d854da2a27343fa7259793f2835c083745094294b5f5"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"
 
     ldflags = %W[
-      -s -w
       -X knative.dev/client/pkg/commands/version.Version=v#{version}
       -X knative.dev/client/pkg/commands/version.GitRevision=#{Utils.git_head(length: 8)}
       -X knative.dev/client/pkg/commands/version.BuildDate=#{time.iso8601}
