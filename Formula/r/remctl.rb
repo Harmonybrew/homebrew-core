@@ -11,7 +11,8 @@ class Remctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "30615b54b0a1475d2b40ac91525b06c6ed32487d3461e5dee18069bd64d83f88"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1cfe0f049c78cc5b58d64db568e2b8ea2161128e0ba198c3cc176eab625d4370"
   end
 
   depends_on "libevent"
