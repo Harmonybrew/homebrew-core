@@ -6,11 +6,13 @@ class Primesieve < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d70588b629651f6fae3b73f6b93b759fd360cb64334efa9cc7f7ecdc4010637e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c69159216906a4db48a74c61bcd79b7afc5970525edb550fe12c3e4848c03e8e"
   end
 
   depends_on "cmake" => :build
 
+  deny_network_access!
   def install
     system "cmake", "-S", ".", "-B", "build", "-DCMAKE_INSTALL_RPATH=#{rpath}", *std_cmake_args
     system "cmake", "--build", "build"
