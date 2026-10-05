@@ -7,13 +7,16 @@ class Hjson < Formula
   head "https://github.com/hjson/hjson-go.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4613fadee46abcf5dbb660776f6747834ecb5d58b8389e45d2ffd3c9f5de97bb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4669c0a52607ceac2d452e4cd9f19868020946410d43fcc7524ad5e8f6f4ce5a"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.Version=#{version}"), "./hjson-cli"
+    system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}"), "./hjson-cli"
   end
 
   test do
