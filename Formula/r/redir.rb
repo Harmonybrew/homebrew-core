@@ -9,6 +9,8 @@ class Redir < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "c1ab7c959a25f039005299ece2bc0b13ba044dde69479c049cef237c0ca71fc6"
   end
 
+  allow_network_access! :test
+
   def install
     system "./configure", "--disable-silent-rules", "--enable-compat", *std_configure_args
     system "make", "install"
