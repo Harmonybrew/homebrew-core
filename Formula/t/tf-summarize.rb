@@ -7,13 +7,20 @@ class TfSummarize < Formula
   head "https://github.com/dineshba/tf-summarize.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad4061c393c4bf357617dbbd2a40c87d3a412372ea230270a899e5c793117a3c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "befa89a6b7e6775a77eb093973fd9ac41f0adda633596b4a844676ba4fa26865"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
   end
 
   test do
