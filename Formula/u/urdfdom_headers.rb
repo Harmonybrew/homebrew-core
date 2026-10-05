@@ -14,7 +14,8 @@ class UrdfdomHeaders < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "100aa55b630a40bcfbe01c9bbf8f6ee648ce483b41b79c5676ac2774d136bcfa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7406134b76a37316168bf9bedf9f45c062eefc49dfb803418c468ed09fd3795d"
   end
 
   depends_on "cmake" => :build
