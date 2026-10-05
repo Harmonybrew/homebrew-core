@@ -7,17 +7,22 @@ class Jerryscript < Formula
   head "https://github.com/jerryscript-project/jerryscript.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2f7a424cf15e6797f4b300352e52b21568e96e9f3fe90297566827e49be11d4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc5f0e5c97386698c9e362364dd5a0ee2e62c6e689c0b9e719f2924ff3130541"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :test
 
-  # rpath patch, upstream pr ref, https://github.com/jerryscript-project/jerryscript/pull/5204
+  # rpath patch
   patch do
     url "https://github.com/jerryscript-project/jerryscript/commit/e8948ac3f34079ac6f3d6f47f8998b82f16b1621.patch?full_index=1"
     sha256 "ebce75941e1f34118fed14e317500b0ab69f48182ba9cce8635e9f62fe9aa4d1"
+    type :unofficial
+    resolves "https://github.com/jerryscript-project/jerryscript/pull/5204"
   end
+
+  deny_network_access!
 
   def install
     args = %w[
