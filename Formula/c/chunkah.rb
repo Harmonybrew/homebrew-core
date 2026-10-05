@@ -6,13 +6,17 @@ class Chunkah < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "06ecfe0cee33f2e2a15d92ef4937ce94bd341f5e93ff764ab41e2f2504fd284d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2719d4b9cb613806bc3589419924330e947158e0f5c111ab2d4f186640e57d42"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on :linux
-  depends_on "openssl@3"
+  # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
+  # dependencies/build behavior of the existing formula and bottle.
+  depends_on "openssl@3" if OS.ohos?
+  depends_on "openssl@4" unless OS.ohos?
   depends_on "zlib-ng-compat"
 
   resource "homebrew-test-rootfs" do
