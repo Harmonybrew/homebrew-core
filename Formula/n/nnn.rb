@@ -15,10 +15,16 @@ class Nnn < Formula
   depends_on "readline"
 
   def install
-    inreplace "src/nnn.c", "#include <fts.h>\n", ""
-    inreplace "src/nnn.c",
-              "#ifdef __linux__\n#ifndef __TERMUX__\n\t/* Pin thread to specific CPU core",
-              "#ifdef __GLIBC__\n#ifndef __TERMUX__\n\t/* Pin thread to specific CPU core"
+    if OS.ohos?
+      # HarmonyOS is musl-based: musl provides no <fts.h> (nnn includes it but walks
+      # with readdir and never calls FTS), and the thread-pinning block is guarded by
+      # __linux__ (which OHOS also defines) yet uses glibc-only affinity APIs. Adapt
+      # src/nnn.c for the OHOS toolchain before building.
+      inreplace "src/nnn.c", "#include <fts.h>\n", ""
+      inreplace "src/nnn.c",
+                "#ifdef __linux__\n#ifndef __TERMUX__\n\t/* Pin thread to specific CPU core",
+                "#ifdef __GLIBC__\n#ifndef __TERMUX__\n\t/* Pin thread to specific CPU core"
+    end
     system "make", "install", "PREFIX=#{prefix}"
 
     bash_completion.install "misc/auto-completion/bash/nnn-completion.bash" => "nnn"
