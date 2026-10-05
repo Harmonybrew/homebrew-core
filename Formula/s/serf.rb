@@ -7,16 +7,22 @@ class Serf < Formula
   head "https://github.com/hashicorp/serf.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d6cbfd89cb7c6b9bf7c39c118d488e6def13bef6f2eb15a7f5c3d82d436545c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "faed4f40e88852a7a63f22a1396c4f213514a4abe9cefe5b715e478e85228a08"
   end
 
   depends_on "go" => :build
 
   uses_from_macos "zip" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/hashicorp/serf/version.Version=#{version}
       -X github.com/hashicorp/serf/version.VersionPrerelease=
     ]
