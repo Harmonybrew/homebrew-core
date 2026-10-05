@@ -21,9 +21,7 @@ class XmlrpcC < Formula
 
     ENV.deparallelize
     # --enable-libxml2-backend to lose some weight and not statically link in expat
-    system "./configure", "--enable-libxml2-backend",
-                          "--prefix=#{prefix}"
-
+    system "./configure", "--enable-libxml2-backend", *std_configure_args
     # xmlrpc-config.h cannot be found if only calling make install
     system "make"
     system "make", "install"
