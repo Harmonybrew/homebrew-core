@@ -6,7 +6,8 @@ class Plow < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "daeee1e2628c8cc5a9e163c70d7e077230e5246e69a2b3a6eecccecae85ec827"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7bacfc74eec82c7112b923fea99497ea44b511b74c80ec2e0becae6de1898bbe"
   end
 
   depends_on "go" => :build
