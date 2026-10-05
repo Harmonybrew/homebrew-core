@@ -11,7 +11,8 @@ class Libgnt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "323960633d79f1c72858aaf909a998a60ba8e7ea8c33ff44c41ebd8376fbad74"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "08679e5c2df10dcbd8a7568166c8e52f6d1a412bf941afda3e592488b559d89d"
   end
 
   depends_on "meson" => :build
