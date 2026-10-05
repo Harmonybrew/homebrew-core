@@ -16,7 +16,8 @@ class Rke < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "26375c866f737a4505c078c49674a13b13c0b714cb4fbb0b419cad2fc6c070a9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d37756e0c77fcdfc401d1ab56c1988b2742b7b45f7b0ecf07738e9f26b83aa9"
   end
 
   deprecate! date: "2026-07-31", because: :deprecated_upstream
