@@ -7,7 +7,8 @@ class QbittorrentCli < Formula
   head "https://github.com/ludviglundgren/qbittorrent-cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2caee8b510c1b5526fbc132b8f82b08213a00f1bd5eb9870d259e1c2784e1445"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec411ca61a3033634778b945a6c49ab7831f9fb8ce9f4e6e4265b900ad5dfe1e"
   end
 
   depends_on "go" => :build
