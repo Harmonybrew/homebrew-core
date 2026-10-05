@@ -9,6 +9,8 @@ class Pwgen < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "aa4ba983e15fc1e9e313a416f0dc77229603ad6f7244e6f78a98b7eb31bf2633"
   end
 
+  deny_network_access!
+
   def install
     system "./configure", "--disable-debug", "--disable-dependency-tracking",
                           "--prefix=#{prefix}",
