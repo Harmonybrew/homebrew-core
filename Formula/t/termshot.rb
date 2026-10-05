@@ -6,16 +6,20 @@ class Termshot < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ddfb6580acdb9e709ccccee420f23c8c0c13b8c1ae7bc3ff668545d55d81e14"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b293607d0d4becce487d152875bb42ec3dcb5e50aa3b83afdfaee86c202336f8"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/homeport/termshot/internal/cmd.version=#{version}
-    ]
+    ldflags = %W[-X github.com/homeport/termshot/internal/cmd.version=#{version}]
     system "go", "build", *std_go_args(ldflags:), "./cmd/termshot"
   end
 
