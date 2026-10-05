@@ -11,7 +11,8 @@ class Minigraph < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9bda5b327faeeb0cc988a791e8bf20465d255b82fb51ae741eb8c52959cf18f1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d37160206aa5fbc9a4852328ca9ba6d34e5ff06d8485ae1324d19d2378b4c50"
   end
 
   on_linux do
