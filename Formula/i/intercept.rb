@@ -16,13 +16,20 @@ class Intercept < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c5fb7e0ba1deb15be7c305dd01a5f42b0ad3df5fec6e8e73e35e1ea43d4de0a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c902045a7aa8b2fe54f54743bc0830862150caf4537833d4a88743f452a526c"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
 
     generate_completions_from_executable(bin/"intercept", shell_parameter_format: :cobra)
 
