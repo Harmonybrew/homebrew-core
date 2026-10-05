@@ -7,7 +7,8 @@ class GoTask < Formula
   head "https://github.com/go-task/task.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2dc113eefb8858c1c967d77b4e0539d7291debbf8976121ec7c42bfa740d660"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e119f59e18167f64b712496d167f670b9aabffe5fcf42f0ac70da8b4c349d63"
   end
 
   depends_on "go" => :build
