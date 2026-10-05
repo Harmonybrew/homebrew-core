@@ -7,10 +7,13 @@ class Pelikan < Formula
   head "https://github.com/twitter/pelikan.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac58a81ccd7d3619e65cc25055291724dcdf03a8d93a52955b737dd479c52adc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5028184590eee634c3ac12011e7f6a2e6d23f1f2c3985c344da5184fa07a874"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     # Work around failure from GCC 10+ using default of `-fno-common`
