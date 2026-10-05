@@ -7,7 +7,8 @@ class Wifitui < Formula
   head "https://github.com/shazow/wifitui.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ff4766b436cd4dd46c2a6efc509b3f49cf93791fca63471143e1629b8eff1f4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf660533502880567ddd6b3a64046fdc598c0173ac8bff0bb047272436e1939b"
   end
 
   depends_on "go" => :build
