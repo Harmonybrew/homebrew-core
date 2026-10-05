@@ -1,13 +1,14 @@
 class Metalang99 < Formula
   desc "C99 preprocessor-based metaprogramming language"
-  homepage "https://github.com/Hirrolot/metalang99"
+  homepage "https://metalang99.readthedocs.io/en/latest/"
   url "https://github.com/Hirrolot/metalang99/archive/refs/tags/v1.13.5.tar.gz"
   sha256 "f3d1607d76b4b081d3295661c4c2b8d5fde4d5018b1aa409c84fb3a6660ffb90"
   license "MIT"
   head "https://github.com/Hirrolot/metalang99.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bff4a41e76123989c1c2541b6afd7726e296051f5073554953be5117670d8cb0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a1ba35b1fe03d2cf3486ad4acd0126f5bd9e1cc97ef35207d4b8ee1de6d98116"
   end
 
   def install
