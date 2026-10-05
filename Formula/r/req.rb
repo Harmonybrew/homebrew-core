@@ -6,13 +6,20 @@ class Req < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "614e71891ab3648bddbf029c6fe0282f0dbd8bab37e1cd9d6a62070f40a2ab47"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b661ff747ee5aca37e31481c4b0cf0934ec6811e91750121dda8a90fe0fab49"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
