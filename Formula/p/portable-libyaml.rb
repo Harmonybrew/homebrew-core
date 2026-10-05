@@ -12,7 +12,8 @@ class PortableLibyaml < PortableFormula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4cd04c04e33ede866363363b63ce25c3ce12b578b0598402abd2145ee22d9aa4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "184da0941bc998a4087a6ca792348bb43be2e544119194f1dfc3c9b7ee94bffe"
   end
 
   def install
@@ -25,7 +26,7 @@ class PortableLibyaml < PortableFormula
   end
 
   test do
-    (testpath/"test.c").write <<~EOS
+    (testpath/"test.c").write <<~C
       #include <yaml.h>
 
       int main()
@@ -35,7 +36,7 @@ class PortableLibyaml < PortableFormula
         yaml_parser_delete(&parser);
         return 0;
       }
-    EOS
+    C
     system ENV.cc, "test.c", "-I#{include}", "-L#{lib}", "-lyaml", "-o", "test"
     system "./test"
   end
