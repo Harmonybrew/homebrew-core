@@ -7,7 +7,8 @@ class Jinx < Formula
   head "https://github.com/JamesBoer/Jinx.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a1ae27b5da77eb0099d60ec27a40eb603f0f5c941813094c8ba212eba13c6ca6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "23c61aa1c2d46d4c643bb3e7fe3c69e8f19a11812b01e4766637d1b5dddba09e"
   end
 
   depends_on "cmake" => :build
