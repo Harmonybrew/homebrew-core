@@ -1,20 +1,26 @@
 class Doctl < Formula
   desc "Command-line tool for DigitalOcean"
-  homepage "https://github.com/digitalocean/doctl"
+  homepage "https://docs.digitalocean.com/reference/doctl/"
   url "https://github.com/digitalocean/doctl/archive/refs/tags/v1.175.0.tar.gz"
   sha256 "aa45675090255320d1b74541e1958bf677fb8525fce0706560a0e1ac53b3e092"
   license "Apache-2.0"
   head "https://github.com/digitalocean/doctl.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a30d9065881fbea260f70898382c6c3b49e40e47c3d937f341c3b6b0aa15af46"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "beec7eaf67fe5e47b69bfb4e96e074c3108f2f3316b21564f3bfc479ba41e383"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/digitalocean/doctl.Major=#{version.major}
       -X github.com/digitalocean/doctl.Minor=#{version.minor}
       -X github.com/digitalocean/doctl.Patch=#{version.patch}
