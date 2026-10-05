@@ -12,7 +12,8 @@ class Astyle < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d46ec37321ef7aab8b17d11faffa0d7326a28aaf4da6253ad9365dc67aa29e3d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b544eded63cac78f1e62eefc1cbc4b39bfb9266a544173b11dac24063cfb493"
   end
 
   depends_on "cmake" => :build
