@@ -7,10 +7,18 @@ class Ntfy < Formula
   head "https://github.com/binwiederhier/ntfy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "300aab725ac36b7e34817a706069adba057099428682fd7ff0d77f7120c118a6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6989aad7798b7d60c3c944fed9b64fbe720c3d5c5ea067dbc7cafe61267b1fc0"
   end
 
   depends_on "go" => :build
+
+  # `test do` block publishes a message to ntfy.sh
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     tags = %w[noserver]
