@@ -7,7 +7,8 @@ class HttpServer < Formula
   head "https://github.com/http-party/http-server.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e512d4d0874e056fa2dc78fdf56b860be2e5da27338fc8478cdc077dbd545d6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f7d1534825e3039f5664af98402d481ba4b1c6b43dda235820431ad34ef1e54"
   end
 
   depends_on "node"
