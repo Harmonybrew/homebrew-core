@@ -12,14 +12,15 @@ class RosaCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "25652d140ca841a969a13c607d62c5b45c75102a506533109fccccb7901030df"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a40929409e40718a765590f70e36c8dcc07047c1c10556eddfa72adb8a869995"
   end
 
   depends_on "go" => :build
   depends_on "awscli"
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w", output: bin/"rosa"), "./cmd/rosa"
+    system "go", "build", *std_go_args(output: bin/"rosa"), "./cmd/rosa"
 
     generate_completions_from_executable(bin/"rosa", shell_parameter_format: :cobra)
   end
