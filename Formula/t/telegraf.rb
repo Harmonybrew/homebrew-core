@@ -12,14 +12,21 @@ class Telegraf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5a762f84644a2797ce7c7fad68432f8aa59db9e51e76648920a2e11407e9b99"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e26d40e53e13949f5d4d5af9b669f7c42d61b4c7257a680fa4e3da2b9f600a15"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     build_version = build.head? ? "0.0.0-#{version}" : version
-    ldflags = "-s -w -X github.com/influxdata/telegraf/internal.Version=#{build_version}"
+    ldflags = "-X github.com/influxdata/telegraf/internal.Version=#{build_version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/telegraf"
 
     (buildpath/"telegraf.conf").write Utils.safe_popen_read(bin/"telegraf", "config")
