@@ -12,9 +12,10 @@ class S5cmd < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   def install
     ldflags = %W[
-      -s -w
       -X=github.com/peak/s5cmd/v2/version.Version=#{version}
       -X=github.com/peak/s5cmd/v2/version.GitCommit=#{tap.user}
     ]
