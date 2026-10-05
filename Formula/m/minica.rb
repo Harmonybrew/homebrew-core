@@ -12,7 +12,8 @@ class Minica < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "05700d52d0c58d55ba8974fb7e3aaaaf85d6dedb02e8468c6ede188dabc6587e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "72540b84a75af1e03a8c95668ce2fb5f15cf3cc8ce16a6d26eee6c3205eaf0cb"
   end
 
   depends_on "go" => :build
