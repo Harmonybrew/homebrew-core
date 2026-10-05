@@ -6,7 +6,8 @@ class Spglib < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f5d2ad712c7d553594897e95adf566ffad9385d52039d06e909b3701dd351fc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "209a83b28d734af9ebf3ec2a09c715b455e088b7ece43340ddf7a16a2134b3bb"
   end
 
   depends_on "cmake" => [:build, :test]
