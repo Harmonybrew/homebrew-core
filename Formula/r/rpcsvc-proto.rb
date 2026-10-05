@@ -6,7 +6,8 @@ class RpcsvcProto < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "947309297c44cd7a762ee000dc5709aead186cdf5f65713a2368eab8e0702a3b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8159ad35d64d8960d3cafe33d344de7319b4baae24e904ad69163b9c92f81094"
   end
 
   keg_only :shadowed_by_macos
@@ -16,7 +17,8 @@ class RpcsvcProto < Formula
   end
 
   def install
-    inreplace "rpcgen/rpc_main.c", "rindex", "strrchr"
+    # musl/OHOS libc has no rindex() alias, only strrchr(), so rewrite the call.
+    inreplace "rpcgen/rpc_main.c", "rindex", "strrchr" if OS.ohos?
     system "./configure", "--disable-silent-rules", *std_configure_args
     system "make", "install"
   end
