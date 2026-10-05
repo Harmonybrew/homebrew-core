@@ -7,7 +7,8 @@ class Rustic < Formula
   head "https://github.com/rustic-rs/rustic.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb74c53925d4589b71a09382da446c2d742f877f9decd590c8643bfbcbb8ce3e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "37fc0ad7d933feefe963f41227d1ac8b075033e4cbc9a1f788caa6776dac6267"
   end
 
   # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
