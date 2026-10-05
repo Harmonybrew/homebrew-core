@@ -12,7 +12,8 @@ class Ssocr < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "01914c3b549ad1eebb9877cff4c0da64025979e8e913f44a1058c173bebb7999"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f2a15a742562f3efcdaa4fe77e000a8064c4be6e6e191c3dc2674a20f680abc3"
   end
 
   depends_on "pkgconf" => :build
