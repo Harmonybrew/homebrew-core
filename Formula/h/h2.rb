@@ -10,7 +10,8 @@ class H2 < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9937210d12bd4c6b7c4f13492a9f2c2d2d48d37670e47c77804b85e865ee4a34"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ebd1121be02761415759a0ff7535944db881d038a5df5d7fc357724763f81a48"
   end
 
   depends_on "openjdk"
