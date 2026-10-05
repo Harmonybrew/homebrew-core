@@ -5,6 +5,7 @@ class AzureStorageCommonCpp < Formula
   sha256 "68b3d88d5f1358b3607b4fb76674373c91e1dd840920de05e5a82cf09fcc6e5b"
   license "MIT"
   revision 1
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -49,7 +50,7 @@ class AzureStorageCommonCpp < Formula
     CPP
     system ENV.cxx, "-std=c++14", "test.cpp", "-o", "test",
                     "-L#{lib}", "-lazure-storage-common",
-                    "-L#{Formula["azure-core-cpp"].opt_lib}", "-lazure-core"
+                    "-L#{formula_opt_lib("azure-core-cpp")}", "-lazure-core"
     system "./test"
   end
 end
