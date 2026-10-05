@@ -7,7 +7,8 @@ class ZshNavigationTools < Formula
   license any_of: ["GPL-3.0-only", "MIT"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "533afb6416f98d240d3bd5b10f9ba28915173809cd1216735a5e7a33cd68b02e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d83c2999648118ee88841fa3f8eff13de2a9c34e66b39c1aba1f4e504da5b30d"
   end
 
   uses_from_macos "zsh"
