@@ -6,7 +6,8 @@ class Webdis < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8de1bde557eb35cef87bc43e2b9543c05101daf4be40ee7a41733733df306856"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2d5bcd459814d286983f5345352b8b1249d683ef7fdfad7b508bc3f41f949ad"
   end
 
   depends_on "libevent"
