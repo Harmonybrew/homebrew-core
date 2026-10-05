@@ -7,9 +7,11 @@ class Barman < Formula
   sha256 "02dd8936e62c1829c78597eefedfcab0aa820f5618da2871f38b5bc684891a54"
   license "GPL-3.0-or-later"
   revision 1
+  head "https://github.com/EnterpriseDB/barman.git", branch: "REL_3_X_master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "492a18159b6818582c9465197cb2a419a2598ded1a995bd21f6ccee4e8575ee5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "daaf4ec9f120deda741f87a80239015d244d3f46896d09eaaccf0ca6c08e5889"
   end
 
   depends_on "rust" => :build # for uv_build > maturin
