@@ -18,7 +18,8 @@ class AzureCli < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6ff1d7a78c1dd8bae3f4f581c6b880262abe81e170acfbf4ce30bb101905448"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "db182f5b4f21edbc28a99894bdbba98cfc18b2d11dc3dee695258b8155ecbd69"
   end
 
   # `pkgconf`, `rust`, and `openssl@3` are for bcrypt and cryptography.
