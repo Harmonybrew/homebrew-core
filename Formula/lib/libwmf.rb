@@ -4,8 +4,7 @@ class Libwmf < Formula
   url "https://github.com/caolanm/libwmf/releases/download/v0.2.16/libwmf-0.2.16.tar.gz"
   sha256 "e20a0bfc2550e779f5f2f13e1afd34cb3b3692954b7e2b73a25ac94c86cb484a"
   license all_of: [
-    "LGPL-2.0-or-later",
-    "GPL-2.0-or-later", # COPYING
+    "LGPL-2.1-or-later",
     "GD", # src/extra/gd
   ]
   revision 1
