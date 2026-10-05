@@ -10,7 +10,8 @@ class Global < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b7f0119b0e92841495d71f979cc644c7e1f59098510dae6fa99b31cae8382876"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc9f28894530de3449f5989a385b0f759f1571af4f8dc5dfe4d0d1a45c722efb"
   end
 
   head do
