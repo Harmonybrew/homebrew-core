@@ -7,13 +7,20 @@ class Gup < Formula
   head "https://github.com/nao1215/gup.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9dc362a9e4596b2dd0ac92549ceee6f96e33e63773c35a0ebbb8df3b63bd3e8e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "52becdee9c138215ed5dbad9c60f58295ac8cf034201bfb8a75940bce05e4018"
   end
 
   depends_on "go"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/nao1215/gup/internal/cmdinfo.Version=v#{version}"
+    ldflags = "-X github.com/nao1215/gup/internal/cmdinfo.Version=v#{version}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"gup", shell_parameter_format: :cobra)
