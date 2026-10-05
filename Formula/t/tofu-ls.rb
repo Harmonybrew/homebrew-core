@@ -1,6 +1,6 @@
 class TofuLs < Formula
   desc "OpenTofu Language Server"
-  homepage "https://github.com/opentofu/tofu-ls"
+  homepage "https://opentofu.org"
   url "https://github.com/opentofu/tofu-ls/archive/refs/tags/v0.5.3.tar.gz"
   sha256 "c55400f22a8f3a34eefba87ada87caa4eba79ca3175d2f62ca3cceab35699dd8"
   license "MPL-2.0"
@@ -12,16 +12,20 @@ class TofuLs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "566ebb21e361673f57d75a4795683aebdd5b8eb1f2a04118b8101440b98f9bc6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "949cfb188f70d16a1fb5f7c4c3d3d2646e3ad373ecaef49741f801ae6f1222ad"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X main.rawVersion=#{version}+#{tap.user}
-    ]
+    ldflags = %W[-X main.rawVersion=#{version}+#{tap.user}]
     system "go", "build", *std_go_args(ldflags:)
   end
 
