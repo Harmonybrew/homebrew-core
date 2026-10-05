@@ -12,14 +12,20 @@ class Kustomize < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e6394de2099a3d22d07cd886d69d4fa90e1d5da5bf42d135d4496bdb13f31f8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a06573704220cb1173fa78397fa739f444f72e5d9168f0a6cadaf36769c64627"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X sigs.k8s.io/kustomize/api/provenance.version=#{name}/v#{version}
       -X sigs.k8s.io/kustomize/api/provenance.buildDate=#{time.iso8601}
     ]
