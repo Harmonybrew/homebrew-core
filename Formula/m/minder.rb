@@ -7,16 +7,20 @@ class Minder < Formula
   head "https://github.com/mindersec/minder.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "03d081ad33f11836838140eebcbcc3b8c2d0551359a46660cc87553b83ecfe67"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "64b5bab2165b992c3e168d64865b7bf0135bd2d3fd766f17539b9cd5edd186ce"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/mindersec/minder/internal/constants.CLIVersion=#{version}
-    ]
+    ldflags = %W[-X github.com/mindersec/minder/internal/constants.CLIVersion=#{version}]
     system "go", "build", *std_go_args(ldflags:), "./cmd/cli"
 
     generate_completions_from_executable(bin/"minder", shell_parameter_format: :cobra)
