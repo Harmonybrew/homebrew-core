@@ -7,7 +7,8 @@ class GoLibrespot < Formula
   head "https://github.com/devgianlu/go-librespot.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9eeea21e668dba3a797f8b97c53034f019225a179a0e1031e8db326b902fd260"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab6e3785cba523eb96f6a7415f533f5de1a1c2b00c6afd57140d28a6d831993f"
   end
 
   depends_on "go" => :build
@@ -19,6 +20,12 @@ class GoLibrespot < Formula
 
   on_linux do
     depends_on "alsa-lib"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
   end
 
   def install
