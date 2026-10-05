@@ -7,10 +7,13 @@ class Mbelib < Formula
   head "https://github.com/szechyjs/mbelib.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d2c0c24473fa17adade575fe102782c29eac8c1078ca64c0a161dd08dfde6236"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c5d321c64d931307ac2f8abe070fb23eeeac9dba81a7e76f9b4e4eb84e39c9f"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     # Workaround for CMake 4 compatibility
