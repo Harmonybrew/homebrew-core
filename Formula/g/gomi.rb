@@ -7,14 +7,20 @@ class Gomi < Formula
   head "https://github.com/babarot/gomi.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "640306c2de50db54c75525ed364ae1f7f4ae952c3bdafd73cb13fc11cb8724ab"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "98725c267abd34db9eb42487ea9c00413589338866a4382009ff0af6852ef8be"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X main.version=v#{version}
       -X main.revision=#{tap.user}
       -X main.buildDate=#{time.iso8601}
@@ -23,6 +29,8 @@ class Gomi < Formula
   end
 
   test do
+    ENV["TMPDIR"] = testpath
+
     # Create a trash directory
     mkdir ".gomi"
 
