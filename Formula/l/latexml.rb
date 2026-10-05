@@ -13,7 +13,8 @@ class Latexml < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "918ab4f6f7b5779486bdc2c2752b2bea9a8b24b64d980c1fbf06d81194d9565f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "40bf011c5647599f3da50ac80e576baef67d8ef2a7d148c7c316bad557322527"
   end
 
   depends_on "pkgconf" => :build
