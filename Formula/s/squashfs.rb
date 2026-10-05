@@ -15,7 +15,8 @@ class Squashfs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "77bdbfe456df4dfbcd0b4ec8f4b16a3e983f53db7eea7455138503fa3ef9a6f1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a3b257997ebc265923370ebe3a7b83201d17892c8f706f75783b164bde3c7e24"
   end
 
   depends_on "gnu-sed" => :build
