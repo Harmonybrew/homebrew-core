@@ -7,14 +7,17 @@ class Lazydocker < Formula
   head "https://github.com/jesseduffield/lazydocker.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "03e1ce0ce7e2c09c39d44f82ae1910a95f43a06f9e11a17afab66b3cce873a33"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2025bafae0ce8328225345a624b92a738dd49d03f07afc9ec096dbe11466eafd"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"
-    ldflags = "-s -w -X main.version=#{version} -X main.date=#{time.iso8601} -X main.buildSource=#{tap.user}"
+    ldflags = "-X main.version=#{version} -X main.date=#{time.iso8601} -X main.buildSource=#{tap.user}"
     system "go", "build", "-mod=vendor", *std_go_args(ldflags:)
   end
 
