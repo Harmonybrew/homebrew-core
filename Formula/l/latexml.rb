@@ -1,6 +1,6 @@
 class Latexml < Formula
   desc "LaTeX to XML/HTML/MathML Converter"
-  homepage "https://dlmf.nist.gov/LaTeXML/"
+  homepage "https://math.nist.gov/~BMiller/LaTeXML/"
   url "https://dlmf.nist.gov/LaTeXML/releases/LaTeXML-0.8.8.tar.gz"
   sha256 "7d2bbe2ce252baf86ba3f388cd0dec3aa4838f49d612b9ec7cc4ff88105badcc"
   license :public_domain
@@ -8,12 +8,13 @@ class Latexml < Formula
   head "https://github.com/brucemiller/LaTeXML.git", branch: "master"
 
   livecheck do
-    url "https://dlmf.nist.gov/LaTeXML/get.html"
+    url "https://math.nist.gov/~BMiller/LaTeXML/get.html"
     regex(/href=.*?LaTeXML[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "918ab4f6f7b5779486bdc2c2752b2bea9a8b24b64d980c1fbf06d81194d9565f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "40bf011c5647599f3da50ac80e576baef67d8ef2a7d148c7c316bad557322527"
   end
 
   depends_on "pkgconf" => :build
