@@ -7,7 +7,8 @@ class Nlopt < Formula
   head "https://github.com/stevengj/nlopt.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2566955ae7109e21b600dd66372f0ded31a4ed648f433013535e9090ab83e1d5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a3c77ae598ba635a6d7c97eefda49641152dc6df162b322dec6cdf48b0455770"
   end
 
   depends_on "cmake" => [:build, :test]
