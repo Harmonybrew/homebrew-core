@@ -9,7 +9,8 @@ class Tinyxml2 < Formula
   head "https://github.com/leethomason/tinyxml2.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5fef045d0f7ef7623f420d5caedeefea8031ccfa23c5d8989bb9c95a17e33e51"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "759a61f0d465821e16e36595065b299dac72b9af8daa2fae620c538cb8b81a48"
   end
 
   depends_on "cmake" => :build
