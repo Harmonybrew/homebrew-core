@@ -6,13 +6,20 @@ class Up < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "538032c60913e15eefc536d59974ceaee36fd3b60527bdb91edbfbff954c89c5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cfe4fc9f26c8bd42a56e8f055adace090ff4d0c0e37e8633c047ba492aad10a6"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "up.go"
+    system "go", "build", *std_go_args, "up.go"
   end
 
   test do
