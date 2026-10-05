@@ -1,6 +1,6 @@
 class ClojureLsp < Formula
   desc "Language Server (LSP) for Clojure"
-  homepage "https://github.com/clojure-lsp/clojure-lsp"
+  homepage "https://clojure-lsp.io"
   url "https://github.com/clojure-lsp/clojure-lsp/releases/download/2026.07.06-14.34.19/clojure-lsp-standalone.jar"
   version "2026.07.06-14.34.19"
   sha256 "194f7639e2b32a6e36432fba7cc4a9b128f45889d2ad05725551523f164d6846"
