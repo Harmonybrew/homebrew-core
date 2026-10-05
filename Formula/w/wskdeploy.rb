@@ -6,7 +6,8 @@ class Wskdeploy < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d552e6483259c9b791db62d3b7e5dcd2a6c11731254d01e57bd8e8cbdd65084f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c03ec80bf4da43136994ef2d34380be75f3ad42b9f74b0eaed11cc8c88f37529"
   end
 
   depends_on "go" => :build
