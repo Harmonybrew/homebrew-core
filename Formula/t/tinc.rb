@@ -12,7 +12,8 @@ class Tinc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e7e6a4e3107e6b11736143e4e9518db459cef10436c1f0bb15bb849b4894cdc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "754bf3b6f2445904bfa960f45c26796a958c890dc6da6c56f29b51cc58059567"
   end
 
   depends_on "lzo"
