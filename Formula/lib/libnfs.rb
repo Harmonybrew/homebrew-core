@@ -7,7 +7,8 @@ class Libnfs < Formula
   compatibility_version 5
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b32ba95dc83c4c4fdd5a60a14b2747b7fbb210f47e45cff04399d5d424355fa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "84297214c8f6833250956df5a14f37b3dd21cd47f1638d66961deda5262ada12"
   end
 
   depends_on "cmake" => :build
