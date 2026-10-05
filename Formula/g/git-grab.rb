@@ -6,7 +6,8 @@ class GitGrab < Formula
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b70350dbf8ba5ec9bd1012fbfbc90e28aa2257c472a7fa5baa0466fd15953682"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e6a5d82d430667b063e3d71736a5762a2f410663c5fc854c73ace66e938a6e1"
   end
 
   depends_on "rust" => :build
