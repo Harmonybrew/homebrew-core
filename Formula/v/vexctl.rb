@@ -6,14 +6,20 @@ class Vexctl < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "22a84896650c2232812a9ba46b9a076c64a4586dbfa6b0866837484ea81b9654"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c410284e879d07aff77ad38dc3cf4790d3cb0707acaa649243c1a1e9e2229a8d"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X sigs.k8s.io/release-utils/version.gitVersion=#{version}
       -X sigs.k8s.io/release-utils/version.gitCommit=#{tap.user}
       -X sigs.k8s.io/release-utils/version.gitTreeState=clean
