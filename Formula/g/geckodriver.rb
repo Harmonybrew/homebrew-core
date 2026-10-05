@@ -1,6 +1,6 @@
 class Geckodriver < Formula
   desc "WebDriver <-> Marionette proxy"
-  homepage "https://github.com/mozilla/geckodriver"
+  homepage "https://firefox-source-docs.mozilla.org/testing/geckodriver/"
   license "MPL-2.0"
   head "https://hg.mozilla.org/mozilla-central/", using: :hg
 
@@ -43,6 +43,9 @@ class Geckodriver < Formula
   depends_on "rust" => :build
 
   uses_from_macos "unzip"
+
+  # Test binds and drives a local geckodriver server
+  allow_network_access! :test
 
   def install
     if build.stable?
