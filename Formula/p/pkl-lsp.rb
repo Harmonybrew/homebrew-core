@@ -12,7 +12,8 @@ class PklLsp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5395aa980fe57746b2e0226c0772578e2b1dbe5a12d1e40b5ab7fe023b2eb144"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0975bda1dcdbbf08d0df5637fd1b98e070e91e72822110521f168fa8c5400e82"
   end
 
   depends_on "openjdk"
@@ -43,7 +44,6 @@ class PklLsp < Formula
       stdin.write "Content-Length: #{json.size}\r\n\r\n#{json}"
       stdin.close
       sleep 1
-      sleep 2 if OS.mac? && Hardware::CPU.intel?
       Process.kill("TERM", w.pid)
       assert_match(/^Content-Length: \d+/i, stdout.readline)
     end
