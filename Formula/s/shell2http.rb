@@ -7,7 +7,8 @@ class Shell2http < Formula
   head "https://github.com/msoap/shell2http.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fff12dfd68e30e0482244e71f11d02812f75680c6cecb707f815a54afffae2ba"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f75239bcf314c8c38c0807bf5927c8f88d48388b8cefb46cd8de673d46aef6e4"
   end
 
   depends_on "go" => :build
