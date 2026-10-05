@@ -6,7 +6,8 @@ class Uptimed < Formula
   license "GPL-2.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d2f4e4aa42f871a03e8d29b399cf429137106cb6a4c4169aab344b96308b013"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6b2cbfa1d9803da15c626a5da4ff538845989cd30c69cf9347e27c5a0be2b3d"
   end
 
   depends_on "autoconf" => :build
