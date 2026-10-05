@@ -6,7 +6,8 @@ class Tengo < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7abad40383e487cc673637a45fe54139abd601b0da1c805a86da0172e0380b92"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ea48db3df2a2c82fc55ccb14718abd82a1dd48220a840dcd62b6bb661e55696"
   end
 
   depends_on "go" => :build
