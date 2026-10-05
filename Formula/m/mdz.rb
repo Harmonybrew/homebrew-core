@@ -7,7 +7,8 @@ class Mdz < Formula
   head "https://github.com/LerianStudio/midaz.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f55f2e76b0b7ed4cef24ea9f2d5b16da5786fcde8f03ec86c942578019901a77"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "13225babdef5acb30e2c623e4ad9a7a90d709cd13d52440bedc432a474e5c5e3"
   end
 
   deprecate! date: "2026-01-13", because: :unsupported
