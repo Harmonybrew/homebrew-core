@@ -12,6 +12,8 @@ class Sqlitecpp < Formula
   depends_on "cmake" => :build
   depends_on "sqlite" # needs sqlite3_load_extension
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build",
                     "-DBUILD_SHARED_LIBS=ON",
