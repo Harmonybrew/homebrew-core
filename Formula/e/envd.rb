@@ -7,7 +7,8 @@ class Envd < Formula
   head "https://github.com/tensorchord/envd.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "77fc03847e45bff7f255506399a6ece1c9b6c1046df672ebfc4b4a0305472885"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "19031d68f0478a92ab13a044c662c4e17302fd1108916c60127878621787c31e"
   end
 
   depends_on "go" => :build
