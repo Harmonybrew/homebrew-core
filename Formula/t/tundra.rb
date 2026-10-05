@@ -16,7 +16,8 @@ class Tundra < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aca88cb405324beea999018645942e26219a7d5a27a4c6c569aa07f744442f27"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bef680c63b994f7f2ccb6e047b2aeed5e28129f89533f70cbe110b7aa1d9a440"
   end
 
   deprecate! date: "2026-02-17", because: :repo_archived
@@ -25,7 +26,7 @@ class Tundra < Formula
   depends_on "googletest" => :build
 
   def install
-    ENV.append "CFLAGS", "-I#{Formula["googletest"].opt_include}/googletest/googletest"
+    ENV.append "CFLAGS", "-I#{formula_opt_include("googletest")}/googletest/googletest"
     inreplace "Makefile", "c++11", "c++17"
 
     system "make"
