@@ -7,14 +7,20 @@ class Scmpuff < Formula
   head "https://github.com/mroth/scmpuff.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b42ac75678d361be238129eac6674776e80a0390a5f12ed7d909d883ee63b79f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c02743dccf0da7ce69a592747969e40d5c19c7bbf715c14d2700ab52800257e3"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version} -X main.commit=#{tap.user} -X main.builtBy=#{tap.user}"
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags: :goreleaser)
   end
 
   test do
