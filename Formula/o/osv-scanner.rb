@@ -1,6 +1,6 @@
 class OsvScanner < Formula
   desc "Vulnerability scanner which uses the OSV database"
-  homepage "https://github.com/google/osv-scanner"
+  homepage "https://google.github.io/osv-scanner/"
   url "https://github.com/google/osv-scanner/archive/refs/tags/v2.6.0.tar.gz"
   sha256 "848ead2e06aa6e6150cecc2d82b867da7636d241e50b88f0922511acdac00a00"
   license "Apache-2.0"
@@ -12,8 +12,15 @@ class OsvScanner < Formula
 
   depends_on "go" => [:build, :test]
 
+  # `test do` block queries api.osv.dev
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/osv-scanner"
+    system "go", "build", *std_go_args, "./cmd/osv-scanner"
   end
 
   test do
