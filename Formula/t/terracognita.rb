@@ -7,13 +7,14 @@ class Terracognita < Formula
   head "https://github.com/cycloidio/terracognita.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa57c0de4b97bb1aef3d7537a09786cc4a8377083a92edd37fc6cd7927fac060"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd7e71c51391bc89e13cb7785eda45046b400eaa13dc678ebd29d9857bec5c97"
   end
 
   depends_on "go" => :build
 
   def install
-    ldflags = "-s -w -X github.com/cycloidio/terracognita/cmd.Version=v#{version}"
+    ldflags = "-X github.com/cycloidio/terracognita/cmd.Version=v#{version}"
     system "go", "build", *std_go_args(ldflags:)
   end
 
