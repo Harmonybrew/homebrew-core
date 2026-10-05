@@ -1,6 +1,6 @@
 class Libzim < Formula
   desc "Reference implementation of the ZIM specification"
-  homepage "https://github.com/openzim/libzim"
+  homepage "https://download.openzim.org/release/libzim/"
   url "https://github.com/openzim/libzim/archive/refs/tags/9.8.2.tar.gz"
   sha256 "38f8e2139a089f00196f288f52f2d0677a6becc218f380b54ca70b6f162398bd"
   license "GPL-2.0-or-later"
