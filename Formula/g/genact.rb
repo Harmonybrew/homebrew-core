@@ -6,7 +6,8 @@ class Genact < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "147802e7418111cb0029f30c481986366bfc4b972dbd967743e29675795b0ccd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e4a83fe4f9b4ebbdd6b1769cff47569d12e8064265ddec5da8a8042ee995582"
   end
 
   depends_on "rust" => :build
