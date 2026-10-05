@@ -7,7 +7,8 @@ class Leveldb < Formula
   revision 3
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd6710313c40b90c201f08e02701c50b6ab06f45b46c318742e0cb7b3aa63ed7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1fd579012cd0daf5ee6b49e2f33a520de8519d77b85015be266a2ceeb2dc4506"
   end
 
   depends_on "cmake" => :build
