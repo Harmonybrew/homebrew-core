@@ -16,7 +16,8 @@ class Wasmtime < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8ea8723faa8174895b6a3ce6261049f2814d4508ed5d315023f36baa50dc394"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "10cd87e723da9bd1e270b99e36fca8c25e458ad2ddd9679603efee723afec021"
   end
 
   depends_on "cmake" => :build
@@ -38,12 +39,12 @@ class Wasmtime < Formula
     assert_equal "3\n",
       shell_output("#{bin}/wasmtime --invoke sum #{testpath/"sum.wasm"} 1 2")
 
-    (testpath/"hello.wat").write <<~EOS
+    (testpath/"hello.wat").write <<~WASM
       (module
         (func $hello (import "" "hello"))
         (func (export "run") (call $hello))
       )
-    EOS
+    WASM
 
     # Example from https://docs.wasmtime.dev/examples-c-hello-world.html to test C library API,
     # with comments removed for brevity
