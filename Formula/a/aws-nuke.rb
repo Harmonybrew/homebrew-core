@@ -7,7 +7,8 @@ class AwsNuke < Formula
   head "https://github.com/ekristen/aws-nuke.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3214977430287e28a58348d348b2af9b2ea70c7ae71e7e0224fe97eab4d0c2b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cfa84f8c9c09c404620735970cdd7565fbd29408e0edeb688f4b7b01d0cf6101"
   end
 
   depends_on "go" => :build
