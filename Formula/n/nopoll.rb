@@ -12,7 +12,8 @@ class Nopoll < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5498cb2b122d168cf917b3e8898343152c4c1190c27075a847bd655dbdbbb367"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a1aed70f0e9ccd108a2be79057792948e50f8c5d36505236a225149e21788550"
   end
 
   # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
