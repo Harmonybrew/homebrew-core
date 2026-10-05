@@ -7,6 +7,14 @@ class Glibmm < Formula
   revision 1
   compatibility_version 1
 
+  # This regex is intended to avoid the `Gnome` strategy's version filtering
+  # logic while maintaining the "even-numbered minor is stable" behavior, as
+  # minor versions >= 90 are still stable in this case.
+  livecheck do
+    url :stable
+    regex(/glibmm[._-]v?(\d+\.\d*[02468](?:\.\d+)*)\.t/i)
+  end
+
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "500f23cf91c464fd99f62d69a7ecbace1c6f0810245c7b4381c5b4ca7637f1c4"
   end
