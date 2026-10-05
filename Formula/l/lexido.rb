@@ -7,7 +7,8 @@ class Lexido < Formula
   head "https://github.com/micr0-dev/lexido.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd52015d1dcf4cebdfee1555dd9c2acbca070e8201882b8df92a3a61870b798f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2070456b7034307811684bf6ad457f8e8bf324f6bf7411826e88ab3812e4b04"
   end
 
   deprecate! date: "2025-12-21", because: :repo_archived
