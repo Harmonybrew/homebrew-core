@@ -16,15 +16,21 @@ class Kubekey < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "21c6f94aa42d8f9e9aaa7568fba3bdc294ea11ccd3a648c3be2bf3e747069318"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c084ef1ee6d50461b8c94f76c9f8bbdf5f2ddd92398bf9319d164d934d154287"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     project = "github.com/kubesphere/kubekey/v#{version.major}"
     ldflags = %W[
-      -s -w
       -X #{project}/version.gitMajor=#{version.major}
       -X #{project}/version.gitMinor=#{version.minor}
       -X #{project}/version.gitVersion=v#{version}
