@@ -12,19 +12,25 @@ class Textidote < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "16f008d3a82cbfe14958843911a3b8543734aa505384f562f63deafc14a663a4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "59cebcf64ce4263461f02c17da565e164ddfc45840b98cf5dceb420465259fba"
   end
 
   depends_on "ant" => :build
   depends_on "openjdk"
 
-  def install
+  deny_network_access!
+
+  def fetch
     # Skip javadoc: JDK 25 doclint rejects textidote's legacy `<tt>` tags
     inreplace "build.xml", 'depends="compile,javadoc"', 'depends="compile"'
 
-    # Build the JAR
     system "ant", "download-deps"
-    system "ant", "-Dbuild.targetjdk=#{Formula["openjdk"].version.major}"
+  end
+
+  def install
+    # Avoid downloading junit as we don't run tests
+    system "ant", "-Dbuild.targetjdk=#{Formula["openjdk"].version.major}", "-Djunit.absent=false"
 
     # Install the JAR + a wrapper script
     libexec.install "textidote-#{version}.jar" => "textidote.jar"
