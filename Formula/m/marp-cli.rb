@@ -6,7 +6,8 @@ class MarpCli < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "78b0521106ba39981fd672c8e26f011765cc51839df1dfff5bf92f425ddcdea7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b7ee1bb19179f12624166eaa2d311214464780b7333ac8661e078143a1585ea"
   end
 
   depends_on "node"
