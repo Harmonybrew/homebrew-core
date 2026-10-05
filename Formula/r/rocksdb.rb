@@ -8,7 +8,8 @@ class Rocksdb < Formula
   head "https://github.com/facebook/rocksdb.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b7a06e1759c08d1a128ac68d693ebd941e88a4ff36c2d52cc88107a804c53d9e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8831df3ae60b3badd17a07ea791fe8b4f4619d08c013eae9a36f0ba08e2ace20"
   end
 
   depends_on "cmake" => :build
@@ -23,6 +24,8 @@ class Rocksdb < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     args = %W[
       -DPORTABLE=ON
@@ -35,7 +38,7 @@ class Rocksdb < Formula
       -DWITH_ZSTD=ON
       -DROCKSDB_BUILD_SHARED=ON
       -DCMAKE_EXE_LINKER_FLAGS=-Wl,-rpath,#{rpath}
-      -DZSTD_INCLUDE_DIRS=#{Formula["zstd"].include}
+      -DZSTD_INCLUDE_DIRS=#{formula_opt_include("zstd")}
     ]
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
@@ -75,9 +78,9 @@ class Rocksdb < Formula
                                 *extra_args,
                                 "-lz", "-lbz2",
                                 "-L#{lib}", "-lrocksdb",
-                                "-L#{Formula["snappy"].opt_lib}", "-lsnappy",
-                                "-L#{Formula["lz4"].opt_lib}", "-llz4",
-                                "-L#{Formula["zstd"].opt_lib}", "-lzstd"
+                                "-L#{formula_opt_lib("snappy")}", "-lsnappy",
+                                "-L#{formula_opt_lib("lz4")}", "-llz4",
+                                "-L#{formula_opt_lib("zstd")}", "-lzstd"
     system "./db_test"
 
     assert_match "sst_dump <db_dirs_OR_sst_files...>", shell_output("#{bin}/rocksdb_sst_dump --help 2>&1")
