@@ -12,7 +12,8 @@ class Mscgen < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dcbacd23ebec25fa3def2c29fb0e2408489ca246732181b74c9bbe109e72149a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8cb81cf91ed1f4a771f185cf71967834e098c590fdb15b9abdbf85e1450a8f8"
   end
 
   depends_on "pkgconf" => :build
@@ -34,7 +35,7 @@ class Mscgen < Formula
       }
     EOS
 
-    expected_svg = <<~EOS
+    expected_svg = <<~XML
       <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
        "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
       <svg version="1.1"
@@ -75,7 +76,7 @@ class Mscgen < Formula
       <line x1="399" y1="72" x2="399" y2="78" stroke="black"/>
       <line x1="665" y1="72" x2="665" y2="78" stroke="black"/>
       </svg>
-    EOS
+    XML
 
     system bin/"mscgen", "-Tsvg", "-o", testpath/"test.svg", testpath/"test.msc"
     assert_equal expected_svg, (testpath/"test.svg").read
