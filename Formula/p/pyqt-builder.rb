@@ -30,16 +30,12 @@ class PyqtBuilder < Formula
     sha256 "dc2e58c1798a74e1b31c28e837339822fe8fa55288ae30e8986eb28100ebca5a"
   end
 
-  def python3
-    "python3.14"
-  end
-
   def install
     venv = virtualenv_install_with_resources
 
     # Modify the path sip-install writes in scripts as we install into a
     # virtualenv but expect dependents to run with path to Python formula
-    inreplace venv.site_packages/"sipbuild/builder.py", /\bsys\.executable\b/, "\"#{which(python3)}\""
+    inreplace venv.site_packages/"sipbuild/builder.py", /\bsys\.executable\b/, "\"#{python3}\""
   end
 
   test do
