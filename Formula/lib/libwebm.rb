@@ -6,10 +6,13 @@ class Libwebm < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "67ee9761b97c0abd783d5f3642c315b5f70da6d383ee4bbc8c6973064aab5d71"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dc93bdfdbf75bba56c110873c9ab0f4c2d8b7eae73b12b3195ad2512f81d70de"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
