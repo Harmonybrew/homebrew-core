@@ -8,7 +8,8 @@ class Ignite < Formula
   head "https://github.com/ignite/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2aa14d3d97b9eb3a781b712540d6abce0e37199012b4a540f3e773e30d6f56a3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aaa61603e0a58c82829f484475fe679c136aa47183ccf50285654e9f5b897a2d"
   end
 
   depends_on "go"
