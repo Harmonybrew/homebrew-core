@@ -12,7 +12,8 @@ class Kraftkit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "42562ff9e3c02d87d98ff90cac55afe419825fa2b7046eb05d647319c1b0514e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf40d144081dd17327554256ff8132c81de6d60a4a89e9503e174d3b1da7012b"
   end
 
   depends_on "go" => :build
