@@ -9,18 +9,22 @@ class Uvwasi < Formula
   head "https://github.com/nodejs/uvwasi.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "003424b2b223124fbc1f0de71ac6c427fc5d30202536fe302c7b134469353483"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "425cbdc9174df7eeef88dcac9c76c958fbf7790e9fa1ea0aff89acb6681f33b2"
   end
 
   depends_on "cmake" => :build
   depends_on "libuv"
 
-  # Apply open PR to remove find_dependency in CMake configuration file
-  # PR ref: https://github.com/nodejs/uvwasi/pull/313
+  # Remove find_dependency for a not-installed module in CMake config
   patch do
     url "https://github.com/nodejs/uvwasi/commit/fcc0be004867939389aba3cc715ea90b86ab869c.patch?full_index=1"
     sha256 "4a3a388e9831709089270b7c6bc779d86257857192dee247d32ec360cd7819cc"
+    type :unofficial
+    resolves "https://github.com/nodejs/uvwasi/pull/313"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
@@ -77,7 +81,7 @@ class Uvwasi < Formula
       }
     C
 
-    ENV.append_to_cflags "-I#{include} -I#{Formula["libuv"].opt_include}"
+    ENV.append_to_cflags "-I#{include} -I#{formula_opt_include("libuv")}"
     ENV.append "LDFLAGS", "-L#{lib}"
     ENV.append "LDLIBS", "-luvwasi"
 
