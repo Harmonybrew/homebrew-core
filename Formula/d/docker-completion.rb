@@ -15,7 +15,8 @@ class DockerCompletion < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "ef6984b4cb0ca4b2051ab0808413c8f881950deb138dca016c94b1b9039738ae"
   end
 
-  conflicts_with cask: "docker-desktop"
+  deprecate! date: "2026-05-31", because: :deprecated_upstream, replacement_formula: "docker"
+  disable! date: "2027-05-31", because: :deprecated_upstream, replacement_formula: "docker"
 
   # These used to also be provided by the `docker` formula.
   link_overwrite "etc/bash_completion.d/docker"
