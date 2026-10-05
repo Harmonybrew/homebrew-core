@@ -11,12 +11,18 @@ class Libiodbc < Formula
 
   keg_only "it conflicts with `unixodbc`"
 
-  depends_on "autoconf" => :build
-  depends_on "automake" => :build
-  depends_on "libtool" => :build
+  # OHOS builds from the GitHub source archive, which does not ship a generated
+  # `configure`, so the autotools are needed to run `autogen.sh`; upstream's
+  # release tarball ships `configure` and does not depend on them.
+  depends_on "autoconf" => :build if OS.ohos?
+  depends_on "automake" => :build if OS.ohos?
+  depends_on "libtool" => :build if OS.ohos?
 
   def install
-    system "./autogen.sh"
+    # OHOS builds from the source archive and must generate the build system
+    # with `autogen.sh` first; upstream's release tarball already ships the
+    # generated `configure`.
+    system "./autogen.sh" if OS.ohos?
     system "./configure", "--prefix=#{prefix}"
     system "make", "install"
   end
