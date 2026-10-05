@@ -7,13 +7,20 @@ class Mufetch < Formula
   head "https://github.com/ashish0kumar/mufetch.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab69473759d16440ec493da33146162fe0d0b9bd1390a4cc31e310b9a44eb047"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "42068e446955c0453bf22cc9dd4d49f1b2b3665f60bc4232fd18ff233c8f1d43"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/ashish0kumar/mufetch/cmd.version=#{version}"
+    ldflags = "-X github.com/ashish0kumar/mufetch/cmd.version=#{version}"
     system "go", "build", *std_go_args(ldflags:)
   end
 
