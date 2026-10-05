@@ -7,7 +7,8 @@ class Terrascan < Formula
   head "https://github.com/tenable/terrascan.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eddcadf334e4e49cdf9d52f7c49fc7b53f13cbbb76c3fc086fd5ddba41101c83"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f3156724a9d196325fae731f7bbb2d6d3b0825a0c416ae75cfbcc204d6854b7"
   end
 
   deprecate! date: "2026-05-23", because: :repo_archived
