@@ -12,7 +12,8 @@ class Links < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d55f53e4299cdcfea4cdc7ee13347b038346365571ecbe2149e23d2b592899ca"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "de58355a6a45d7bd175365970cc3f4248f5ad3ad7bb78b15b6225761ff53714b"
   end
 
   depends_on "pkgconf" => :build
@@ -24,9 +25,11 @@ class Links < Formula
     depends_on "zlib-ng-compat"
   end
 
+  allow_network_access! :test
+
   def install
     system "./configure", "--mandir=#{man}",
-                          "--with-ssl=#{Formula["openssl@4"].opt_prefix}",
+                          "--with-ssl=#{formula_opt_prefix("openssl@4")}",
                           "--without-lzma",
                           *std_configure_args
     system "make", "install"
