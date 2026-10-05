@@ -11,10 +11,13 @@ class TektoncdCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9fed0eaea601584b4708cf0aa6e8d50ef9f2a13b9560bea8a15a0b29c377eff"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b338269d095f9c14ece754ac0ec5a4299f9bf83f88ed8cfad3e3a9aad104e4d"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
 
   def install
     system "make", "bin/tkn"
