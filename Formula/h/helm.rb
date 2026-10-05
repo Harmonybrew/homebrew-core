@@ -9,10 +9,18 @@ class Helm < Formula
   head "https://github.com/helm/helm.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d79a03340bb1695a7d12c82d20388fb8614283262617ade251345fd659d5173"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "59d27b4d06d2d48802afa1ef23738fa07a37664d6d95d7a813b45b42d2a69749"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    # `make build` runs `go mod tidy`, which needs the full module graph
+    system "go", "mod", "download", "all"
+  end
 
   def install
     system "make", "build"
