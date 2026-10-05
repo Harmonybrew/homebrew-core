@@ -12,13 +12,14 @@ class Uftp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea092a1892d53c229f647109c2ef7657a6bcd090e33ec8ebf632ab86db9b4ccf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26c7292439a1b33dbc952339de84d7289b6c87856083a7cf3581cc4ee57897cd"
   end
 
   depends_on "openssl@4"
 
   def install
-    system "make", "OPENSSL=#{Formula["openssl@4"].opt_prefix}", "DESTDIR=#{prefix}", "install"
+    system "make", "OPENSSL=#{formula_opt_prefix("openssl@4")}", "DESTDIR=#{prefix}", "install"
     # the makefile installs into DESTDIR/usr/..., move everything up one and remove usr
     # the project maintainer was contacted via sourceforge on 12-Feb, he responded WONTFIX on 13-Feb
     prefix.install (prefix/"usr").children
