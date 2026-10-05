@@ -10,7 +10,17 @@ class Kalign < Formula
   end
 
   depends_on "cmake" => :build
-  depends_on "libomp"
+
+  on_macos do
+    depends_on "libomp"
+  end
+
+  # Harmonybrew: OHOS builds, like macOS, link against libomp for OpenMP.
+  # Upstream now declares it only inside `on_macos`; keep the OHOS dependency
+  # set unchanged so the existing arm64_ohos bottle builds as before.
+  depends_on "libomp" if OS.ohos?
+
+  deny_network_access!
 
   def install
     args = %w[
