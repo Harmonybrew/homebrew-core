@@ -12,10 +12,17 @@ class Tokei < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "55dcf87ba9c94da9ef8774bc590db819c8f16bd489b95e9bf0ea5df07061bab4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7790f850471c0d262c776123bdb23fb0965b91622040f31ce883f69e23a49123"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(features: "all")
