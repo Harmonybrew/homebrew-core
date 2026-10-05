@@ -7,7 +7,8 @@ class Samurai < Formula
   head "https://github.com/michaelforney/samurai.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7933fcf9434103dfde0f943936e1161c45b5c426ceecda75001918f5f8cecba2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d56706e9629c1160340c3995da32703ea5d4c2658b206753bcfab777b8fa7b1"
   end
 
   # Upstream dropped this historical librt patch and now passes `LDLIBS=` on
