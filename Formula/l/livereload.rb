@@ -9,7 +9,8 @@ class Livereload < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "00e17765fb13b27d6832cc9379cadaec59a5187875527d597800e63d998455a6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "50d800c0ac1a7bcefe72b7a0ce5517e692215273456a05460278f1477b90ccde"
   end
 
   depends_on "python@3.14"
