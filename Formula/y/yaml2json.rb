@@ -7,21 +7,28 @@ class Yaml2json < Formula
   head "https://github.com/bronze1man/yaml2json.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c43d84596df652d56b69831710b5c632c6efb709eb39ee7f586cbe58579323b7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "104f6280c585f3641e5495e206c61c6ffd2d7c2b4e54ccd234c2cb7eb9fe39e2"
   end
 
   depends_on "go" => :build
 
   conflicts_with "remarshal", because: "both install `yaml2json` binaries"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/yaml2json --version 2>&1", 1)
 
-    (testpath/"test.yaml").write <<~YAML
+    yaml = <<~YAML
       firstname: John
       lastname: Doe
       age: 25
@@ -34,7 +41,7 @@ class Yaml2json < Formula
           color: brown
     YAML
 
-    (testpath/"expected.json").write <<~JSON
+    json = <<~JSON
       {
         "age": 25,
         "firstname": "John",
@@ -52,7 +59,6 @@ class Yaml2json < Formula
       }
     JSON
 
-    assert_equal JSON.parse((testpath/"expected.json").read),
-      JSON.parse(shell_output("#{bin}/yaml2json < #{testpath}/test.yaml"))
+    assert_equal JSON.parse(json), JSON.parse(pipe_output(bin/"yaml2json", yaml, 0))
   end
 end
