@@ -18,12 +18,15 @@ class Tanka < Formula
   depends_on "go" => :build
   depends_on "kubernetes-cli"
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "0"
-    ldflags = %W[
-      -s -w
-      -X github.com/grafana/tanka/pkg/tanka.CurrentVersion=#{version}
-    ]
+    ldflags = %W[-X github.com/grafana/tanka/pkg/tanka.CurrentVersion=#{version}]
     system "go", "build", *std_go_args(ldflags:, output: bin/"tk"), "./cmd/tk"
   end
 
