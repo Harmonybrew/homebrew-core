@@ -12,7 +12,8 @@ class Jnettop < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "210646bacff8f4120ebaa049f40e07b151762bde515bbc4f5692ef27df27e3f0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6135af94a5e64c9b3e0050f436c62cde40540e2fc9c363ffb3152a6bbd1dae9"
   end
 
   depends_on "pkgconf" => :build
