@@ -7,7 +7,8 @@ class Libtins < Formula
   head "https://github.com/mfontanini/libtins.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "414d13f68406f116be7a77e60ce26c7d7b8cbfc6263ccb890966dcd633cd9088"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "36cfb4abc18c6d98f9f4ea0676c29265bd9ceb39557dc5b3fcf84dd9b7cf9774"
   end
 
   depends_on "cmake" => :build
