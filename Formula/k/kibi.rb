@@ -6,7 +6,8 @@ class Kibi < Formula
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0f5ef9726b828791d3a8849e99dc2955ac08a3d4df79b70592c7c70d361cf8b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0423d71dc88e0890ff5b7bb4d1264da91403ef1694e890c4be7038da5c5241b"
   end
 
   depends_on "rust" => :build
