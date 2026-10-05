@@ -6,7 +6,8 @@ class HfMcpServer < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e098a13e0d86fd21efd27082effbf169b94eb6669754d544d131fd0fd5f4215"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c63199cf06e484472aee8c9dc104b402f074bf6a179e3742d2fd30d7da6f1c9"
   end
 
   depends_on "node"
@@ -18,6 +19,16 @@ class HfMcpServer < Formula
     node_modules = libexec/"lib/node_modules/@llmindset/hf-mcp-server/node_modules"
     # Remove incompatible and unneeded Bun binaries.
     rm_r(node_modules.glob("@oven/bun-*"))
+    # Remove dev-mode-only bundler and CSS-toolchain prebuilts.
+    prebuilts = %w[
+      @rollup/rollup
+      @rolldown/binding
+      @tailwindcss/oxide
+      lightningcss
+      vite/node_modules/lightningcss
+    ]
+    rm_r(node_modules.glob("{#{prebuilts.join(",")}}-*"))
+
     deuniversalize_machos node_modules/"fsevents/fsevents.node" if OS.mac?
   end
 
@@ -27,8 +38,12 @@ class HfMcpServer < Formula
 
     output_log = testpath/"output.log"
     pid = spawn bin/"hf-mcp-server", [:out, :err] => output_log.to_s
-    sleep 10
-    sleep 10 if OS.mac? && Hardware::CPU.intel?
+    # The first `node` launch on macOS CI VMs can spend 20+ seconds in dyld
+    90.times do
+      break if output_log.read.include?("Failed to authenticate with Hugging Face API")
+
+      sleep 1
+    end
     assert_match "Failed to authenticate with Hugging Face API", output_log.read
   ensure
     Process.kill("TERM", pid)
