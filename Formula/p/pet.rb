@@ -7,13 +7,20 @@ class Pet < Formula
   head "https://github.com/knqyf263/pet.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ebe4b09094e5f3bb6aad711a3b8b2bb53c1657c46d41dbab5c094aed1e6e8c8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2a956fbfdcd3046657f159c8bc775870f17c16131ff5137eda93046652e4f7a"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/knqyf263/pet/cmd.version=#{version}"
+    ldflags = "-X github.com/knqyf263/pet/cmd.version=#{version}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"pet", shell_parameter_format: :cobra)
