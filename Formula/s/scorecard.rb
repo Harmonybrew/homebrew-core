@@ -1,6 +1,6 @@
 class Scorecard < Formula
   desc "Security health metrics for Open Source"
-  homepage "https://github.com/ossf/scorecard"
+  homepage "https://scorecard.dev"
   url "https://github.com/ossf/scorecard.git",
       tag:      "v5.5.0",
       revision: "c395761df6afe1a69e476bc60a013a94bcbc153f"
@@ -21,10 +21,15 @@ class Scorecard < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     pkg = "sigs.k8s.io/release-utils/version"
     ldflags = %W[
-      -s -w
       -X #{pkg}.gitVersion=#{version}
       -X #{pkg}.gitCommit=#{Utils.git_head}
       -X #{pkg}.gitTreeState=clean
