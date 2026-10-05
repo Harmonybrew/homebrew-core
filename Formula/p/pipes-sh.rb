@@ -1,6 +1,6 @@
 class PipesSh < Formula
   desc "Animated pipes terminal screensaver"
-  homepage "https://github.com/pipeseroni/pipes.sh"
+  homepage "https://pipeseroni.github.io/"
   url "https://github.com/pipeseroni/pipes.sh/archive/refs/tags/v1.3.0.tar.gz"
   sha256 "532976dd8dc2d98330c45a8bcb6d7dc19e0b0e30bba8872dcce352361655a426"
   license "MIT"
@@ -12,7 +12,8 @@ class PipesSh < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "225be0fa0be3cd0300a5fd3748eb0eac2c8af58dfd7bbdfa8e33baa003fdca47"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4365d49be658fc16f5c172e733afdc111ba0946a9c58679f3806048d78c4f96"
   end
 
   on_macos do
