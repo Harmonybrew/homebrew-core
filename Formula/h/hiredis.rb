@@ -9,7 +9,8 @@ class Hiredis < Formula
   head "https://github.com/redis/hiredis.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e16b23079f3a62f2ef5a5f07ae822e386a05fbe43f8c11ee6fae10131d5ccef3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d4ab088f53ccc234f7c082c68fbcfcf30dc0515a9e737d8eb3431caa80bf266"
   end
 
   depends_on "openssl@3"
