@@ -7,7 +7,8 @@ class Golines < Formula
   head "https://github.com/segmentio/golines.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce78d21de657d3b2fd38932457ea4ae16c51a453390645f74c98ced3f653811d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "751ca3d6bf2d4f501b535ee90f2f45811760c87b013a45fe8b59dd137bb1f825"
   end
 
   depends_on "go" => :build
