@@ -6,7 +6,8 @@ class ZshAutosuggestions < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "55245fb91fff46775edd07335d527bfd35ed5e67a77c0a8d7c527d61bbd27e01"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "231378dba41820f5f95d70601a2d78772ce4b45efeb79280d1163f9679d48bd0"
   end
 
   uses_from_macos "zsh" => :test
