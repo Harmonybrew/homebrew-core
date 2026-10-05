@@ -9,7 +9,8 @@ class Fava < Formula
   head "https://github.com/beancount/fava.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c02e5cb9eeafb3dc25702962a8fba4e6415a656ba1b3823211ce7090aab46d0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "69c37fd971c19460e5752a52ee3253e5cf4fda4cc748577ef3cb81989f2c2d36"
   end
 
   depends_on "bison" => :build # for beancount
