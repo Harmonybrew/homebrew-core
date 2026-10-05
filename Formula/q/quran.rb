@@ -7,7 +7,8 @@ class Quran < Formula
   license "AGPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "48458e8475ffd5a1928b198ac59d8ce0ed3b01e2272dd63bd33827192298b96b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "24ad173c50bc68a6caf21e3c80e79a724f7caab67f94b2b2784642a9770d2049"
   end
 
   depends_on "go" => :build
