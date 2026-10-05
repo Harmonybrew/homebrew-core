@@ -12,19 +12,23 @@ class Xmlsectool < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6804a03398a935e5b101ae696c3363a206915ba732d5695b046b1802cdecd8e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0131f26f38aa9aae3cda6e8130c8550508b16719ce0c59cfe22edee8db40dba8"
   end
 
   depends_on "openjdk"
-  depends_on "bash"
+  # HarmonyOS doesn't ship /bin/bash, so we need a Homebrew bash for the wrapper shebang
+  depends_on "bash" if OS.ohos?
 
   def install
     prefix.install "doc/LICENSE.txt"
     rm_r("doc")
     libexec.install Dir["*"]
     # Fix shebang: HarmonyOS doesn't have /bin/bash
-    inreplace libexec/"xmlsectool.sh", "#! /bin/bash", "#!#{Formula["bash"].opt_bin}/bash"
-    (bin/"xmlsectool").write_env_script "#{libexec}/xmlsectool.sh", JAVA_HOME: Formula["openjdk"].opt_prefix
+    if OS.ohos?
+      inreplace libexec/"xmlsectool.sh", "#! /bin/bash", "#!#{Formula["bash"].opt_bin}/bash"
+    end
+    (bin/"xmlsectool").write_env_script "#{libexec}/xmlsectool.sh", JAVA_HOME: formula_opt_prefix("openjdk")
   end
 
   test do
