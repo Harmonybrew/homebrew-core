@@ -1,6 +1,6 @@
 class Xeol < Formula
   desc "Xcanner for end-of-life software in container images, filesystems, and SBOMs"
-  homepage "https://github.com/xeol-io/xeol"
+  homepage "https://www.xeol.io/"
   url "https://github.com/xeol-io/xeol/archive/refs/tags/v0.10.8.tar.gz"
   sha256 "d26842a3ef75feef22270db4250d16d106e7f9d3ac5f4300ede1b6fc795cdaeb"
   license "Apache-2.0"
@@ -11,13 +11,18 @@ class Xeol < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     # Turn off homebrew specific database checks
     # Issue ref: https://github.com/xeol-io/xeol/issues/568
     inreplace "xeol/db/curator.go", "isBrewTest == \"1\"", "isBrewTest == \"999\""
 
     ldflags = %W[
-      -s -w
       -X main.version=#{version}
       -X main.gitCommit=#{tap.user}
       -X main.buildDate=#{time.iso8601}
