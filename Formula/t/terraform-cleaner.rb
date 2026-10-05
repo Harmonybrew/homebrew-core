@@ -7,13 +7,20 @@ class TerraformCleaner < Formula
   head "https://github.com/sylwit/terraform-cleaner.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f8d80ed4eca1dfdb7e86d9727dbc43a97ff82ac232ebbf8de8f449c3d37ca50"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a76f1b5353a299198d75a45d623f3d0843e39288337961af6bdfd378b500b662"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
