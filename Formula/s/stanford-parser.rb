@@ -12,7 +12,8 @@ class StanfordParser < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "478753c95980c2eb1b60d3931837070615bce293c6dd0c98c78a55499680e454"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c46b6b225b45c8c31dc1de201dab730ef7e9a2ff001c1bc17267e94e04506b8"
   end
 
   depends_on "openjdk"
@@ -20,7 +21,7 @@ class StanfordParser < Formula
   def install
     libexec.install Dir["*"]
     bin.install Dir["#{libexec}/*.sh"]
-    bin.env_script_all_files libexec, JAVA_HOME: Formula["openjdk"].opt_prefix
+    bin.env_script_all_files libexec, JAVA_HOME: formula_opt_prefix("openjdk")
   end
 
   test do
