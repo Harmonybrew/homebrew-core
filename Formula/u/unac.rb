@@ -11,7 +11,8 @@ class Unac < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8a9be3dfca709bf60eb7a60f00bc42a16d2fddd274bdce7265bdc59755b126c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f2a3890a3c175ffed98a9c2b99d18c7df4ea959e341fa97d9e0f25a03002d50"
   end
 
   depends_on "autoconf" => :build
