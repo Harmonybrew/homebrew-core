@@ -7,13 +7,20 @@ class FabricAi < Formula
   head "https://github.com/danielmiessler/fabric.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8f5338d4d2691ae7df9b5ee5c82a7a8480ea09e91890e94c727d598a2b3322a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ecbadbaf3977c5835e69e47797ae56dfe324a516439651d68db9602bd71a2ad"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/fabric"
+    system "go", "build", *std_go_args, "./cmd/fabric"
     # Install completions
     bash_completion.install "completions/fabric.bash" => "fabric-ai"
     fish_completion.install "completions/fabric.fish" => "fabric-ai.fish"
