@@ -10,7 +10,8 @@ class Tvnamer < Formula
   head "https://github.com/dbr/tvnamer.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1a39c18df7024232f81f193191b43ce8c3969069be107a5f9662056278adadd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6ec26664ba46becb9fadd9f7936825533e747b1f6f916a310959025dcbe9518"
   end
 
   depends_on "certifi"
