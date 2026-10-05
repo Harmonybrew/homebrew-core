@@ -23,6 +23,13 @@ class CadenceWorkflow < Formula
 
   conflicts_with "cadence", because: "both install an `cadence` executable"
 
+  # `test do` block binds a local port
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     system "make", ".just-build"
     make_args = %w[
