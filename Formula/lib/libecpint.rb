@@ -7,7 +7,8 @@ class Libecpint < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "98d8dc4c95f2e837e675e740349a15f43de543c73fc7ca5a78a5f80f1eec1762"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "24c729478f84a0c7decdb617c6f71a4e54dfe6c35a9c0b229ba85e345bed04f9"
   end
 
   depends_on "cmake" => :build
@@ -15,6 +16,8 @@ class Libecpint < Formula
   depends_on "pugixml"
 
   uses_from_macos "python" => :build
+
+  deny_network_access!
 
   def install
     # Fix the error: found '_dawson' in libcerf.3.0.dylib, declaration possibly missing 'extern "C"'
