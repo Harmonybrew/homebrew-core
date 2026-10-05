@@ -12,7 +12,8 @@ class Nuttcp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d4f6414ff84e6731c1fe4bf7ec4e44c3c765883e31f6a360e45bec3f8c0012d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0cb0240916acef67d28c88f22ab43622e54dbcad486f6fd8defb15122952746"
   end
 
   # Last release on 2020-05-11 and homepage certificate was invalid on deprecation date
