@@ -22,13 +22,13 @@ class Xtermcontrol < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/xtermcontrol --version")
 
-    expected = if OS.mac?
-      "--get-fg is unsupported or disallowed by this terminal"
-    else
+    # Harmonybrew: on OHOS xtermcontrol cannot get the controlling terminal and
+    # reports a different error than macOS; upstream only covers the macOS case.
+    expected = if OS.ohos?
       "failed to get controlling terminal"
+    else
+      "--get-fg is unsupported or disallowed by this terminal"
     end
-
-    ret_code = OS.mac? ? 0 : 1
-    assert_match expected, shell_output("#{bin}/xtermcontrol --force --get-fg 2>&1", ret_code)
+    assert_match expected, shell_output("#{bin}/xtermcontrol --force --get-fg 2>&1", 1)
   end
 end
