@@ -1,6 +1,6 @@
 class Harper < Formula
   desc "Grammar Checker for Developers"
-  homepage "https://github.com/Automattic/harper"
+  homepage "https://writewithharper.com"
   url "https://github.com/Automattic/harper/archive/refs/tags/v2.11.0.tar.gz"
   sha256 "2811d9d5fcaaee262151290f55042a9283b8d9699d18da0a52bf47a1f12609e5"
   license "Apache-2.0"
