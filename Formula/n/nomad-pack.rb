@@ -6,7 +6,8 @@ class NomadPack < Formula
   license "MPL-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d82aa62a5a21efefca54e66be8d020398cbdce2cd274d71d4fcc328eb88dffb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e634f6f65ae59fa51880d043da33b2f5581ea56acbc627be692cdcfc3538b5d3"
   end
 
   depends_on "go" => :build
