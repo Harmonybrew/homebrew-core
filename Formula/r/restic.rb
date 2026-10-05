@@ -7,10 +7,17 @@ class Restic < Formula
   head "https://github.com/restic/restic.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a198815b02002115c894ffe33f37b9a27f6bbf8a15dd5e30599ad64051645091"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "521dde3ce961ad8c298508876d232a35fc9d0bde4bd457827cd9ff79ad9225a2"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "run", "build.go"
