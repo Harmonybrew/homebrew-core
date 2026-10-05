@@ -11,7 +11,8 @@ class Tevent < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "96e0e4f51191d19b889f5d4f21e3985f4eb8e5dfd3fabf99551dcef5f9a55c0a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6bb58d39c3c1699eb6270a254eb2ee8c1c6b5f6f24ca8aa99421d5172ae9068"
   end
 
   depends_on "cmocka" => :build
