@@ -6,7 +6,8 @@ class Httpyac < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ee6bd24e6ad32da99d10bf10ab7baad1ac33de56e50b543a77b675ab66e1538"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "df6116acb76b3b5a6a4fdd1c6095abf2aabba56de717f389039ab74252aa1b33"
   end
 
   depends_on "node"
