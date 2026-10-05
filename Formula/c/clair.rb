@@ -12,10 +12,17 @@ class Clair < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "17b4cd36bcf6ee29796dfa67d59993015229af9b04f0eb3595ab337ed4144318"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5dd067a74fb9a10742332359e5940561bd7449013748c4297ec0b67bdf8b4ef1"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}"), "./cmd/clair"
