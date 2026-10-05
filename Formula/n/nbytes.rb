@@ -6,7 +6,8 @@ class Nbytes < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c79378d80972169b5d85a7e942616553cd4fea8a62664e7aa59f54353a861d68"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b7bbcff5962ed07bd9d5aa6fbcd7bc509ac04f23a5fbc02187993a829bd34d50"
   end
 
   depends_on "cmake" => :build
