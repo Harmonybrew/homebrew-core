@@ -21,16 +21,27 @@ class Fetchmail < Formula
   end
 
   depends_on "pkgconf" => :build
-  depends_on "openssl@3"
 
-  patch do
-    file "Patches/fetchmail/0001-add-getenv-home-fallback.patch"
+  # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
+  # dependencies/build behavior of the existing formula and bottle.
+  depends_on "openssl@3" if OS.ohos?
+  depends_on "openssl@4" unless OS.ohos?
+
+  deny_network_access!
+
+  if OS.ohos?
+    # HarmonyOS: getpwuid() returns NULL because users are not listed in
+    # /etc/passwd, so fall back to the USER/LOGNAME and HOME environment.
+    patch do
+      file "Patches/fetchmail/0001-add-getenv-home-fallback.patch"
+    end
   end
 
   def install
-    system "./configure", "--disable-dependency-tracking",
-                          "--prefix=#{prefix}",
-                          "--with-ssl=#{Formula["openssl@3"].opt_prefix}"
+    # Harmonybrew: OHOS keeps openssl@3; upstream uses openssl@4 elsewhere.
+    openssl = OS.ohos? ? "openssl@3" : "openssl@4"
+    system "./configure", "--with-ssl=#{formula_opt_prefix(openssl)}",
+                          *std_configure_args
     system "make", "install"
   end
 
