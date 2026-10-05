@@ -14,11 +14,21 @@ class Nessie < Formula
   # See: https://github.com/projectnessie/nessie/issues/11145
   depends_on "openjdk@21"
 
+  if OS.ohos?
+    # Gradle 9.8 no longer activates the Quarkus conditional Amazon transport
+    # extensions on OHOS, so the fast-jar is missing the recorder classes used by
+    # the Apache and netty clients. Declare those extensions explicitly so the
+    # packaged application stays complete.
+    patch do
+      file "Patches/nessie/0001-declare-conditional-amazon-transport-extensions.patch"
+    end
+  end
+
   def install
     ENV["JAVA_HOME"] = Language::Java.java_home("21")
     system "gradle", ":nessie-quarkus:assemble"
     libexec.install Dir["servers/quarkus-server/build/quarkus-app/*"]
-    bin.write_jar_script libexec/"quarkus-run.jar", "nessie"
+    bin.write_jar_script libexec/"quarkus-run.jar", "nessie", java_version: "21"
   end
 
   service do
