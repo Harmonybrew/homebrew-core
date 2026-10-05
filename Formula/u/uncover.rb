@@ -7,13 +7,20 @@ class Uncover < Formula
   head "https://github.com/projectdiscovery/uncover.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f2ad51396841a4fa88cbfc474d5663d65a093015e03dd0db4b8b91c016bd8a5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "64e519b880a027044f911f9175a72431b96f8e469e36ab9e6232addb57e7d6cd"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/uncover"
+    system "go", "build", *std_go_args, "./cmd/uncover"
   end
 
   test do
