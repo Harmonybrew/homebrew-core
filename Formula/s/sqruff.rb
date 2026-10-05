@@ -7,7 +7,8 @@ class Sqruff < Formula
   head "https://github.com/quarylabs/sqruff.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d643565dae984e94bd010b45ce0e2e642f0a5db6bac368d113e6c852d550cec"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e73f687e9391cce0cc13c4144f486926cb3eeb65a384d9ec7020da66de941ecf"
   end
 
   depends_on "rust" => :build
@@ -21,9 +22,9 @@ class Sqruff < Formula
 
     assert_match "AL01:	[aliasing.table]", shell_output("#{bin}/sqruff rules")
 
-    (testpath/"test.sql").write <<~EOS
+    (testpath/"test.sql").write <<~SQL
       SELECT * FROM user JOIN order ON user.id = order.user_id;
-    EOS
+    SQL
 
     output = shell_output("#{bin}/sqruff lint --format human #{testpath}/test.sql 2>&1")
     assert_match "All Finished", output
