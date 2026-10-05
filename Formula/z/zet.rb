@@ -11,7 +11,8 @@ class Zet < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4383cff5d0c065dcc1023e4c0c3fa4a539560e3aed81b15ee3049fd8c616482b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2620d47db90033f02be0b0d874485a7157215be1eed2845db4ad1545ecdfd24f"
   end
 
   depends_on "rust" => :build
