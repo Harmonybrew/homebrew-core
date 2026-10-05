@@ -12,11 +12,14 @@ class IkeScan < Formula
     patch do
       url "https://github.com/royhills/ike-scan/commit/9949ce4bdf9f4bcb616b2a5d273708a7ea9ee93d.patch?full_index=1"
       sha256 "99e46df8b50e26982f0462d633cf3638f9b3ff2f65b7b4588241f17628e0f9d7"
+      type :backport
+      resolves "https://github.com/royhills/ike-scan/pull/39"
     end
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "419f7bca203617961b32f0fe0b9d012471c2965bb9de0b4a85c8b0337f293b99"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cda16b8f9fa3bbaf47c4509c3b4ee164c202fdd7ef378293bce5e6fb8dff87ac"
   end
 
   depends_on "autoconf" => :build
@@ -24,10 +27,14 @@ class IkeScan < Formula
   depends_on "libtool" => :build
   depends_on "openssl@3"
 
+  deny_network_access!
+
   def install
+    # The bundled `getopt.h` declares `getopt()` without a prototype, which C23 reads as taking no arguments
+    ENV["ac_cv_prog_cc_c23"] = "no"
     system "autoreconf", "--force", "--install", "--verbose"
     system "./configure", "--mandir=#{man}",
-                          "--with-openssl=#{Formula["openssl@3"].opt_prefix}",
+                          "--with-openssl=#{formula_opt_prefix("openssl@3")}",
                           *std_configure_args
     system "make", "install"
   end
