@@ -6,15 +6,22 @@ class Pocketbase < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eef34442b10deb364a0bbdc0691f2fcaaeda4baad741270bffc5692bb37bd9cc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7eb2d166ee8abce6d2a89057e9737f98aa683a497b62aba885214d9614145462"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "0"
 
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/pocketbase/pocketbase.Version=#{version}"), "./examples/base"
+    system "go", "build", *std_go_args(ldflags: "-X github.com/pocketbase/pocketbase.Version=#{version}"), "./examples/base"
   end
 
   test do
