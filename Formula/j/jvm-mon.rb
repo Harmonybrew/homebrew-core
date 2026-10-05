@@ -12,7 +12,8 @@ class JvmMon < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7609fe783568d6788b248285615060a49364868310afe90d823bd12406b9f0b2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d8a141712a572f064736268f9993ac15e2db22b86bb489473304e60a9c505ea"
   end
 
   depends_on "go" => :build
