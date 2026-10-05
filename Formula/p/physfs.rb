@@ -7,7 +7,8 @@ class Physfs < Formula
   head "https://github.com/icculus/physfs.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1263e7f129906d4eca348b5ec0f234b83ee8cab10d015cfe7263e5dd8d61d29"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "33f231ecfb0f5880010383e01ea148daca18bc32b5d73081ebff705e3ab0f1cd"
   end
 
   depends_on "cmake" => :build
@@ -17,6 +18,8 @@ class Physfs < Formula
   on_linux do
     depends_on "readline"
   end
+
+  deny_network_access!
 
   def install
     # Workaround for CMake 4.0+. Remove on next release.
@@ -37,11 +40,11 @@ class Physfs < Formula
   test do
     (testpath/"test.txt").write "homebrew"
     system "zip", "test.zip", "test.txt"
-    (testpath/"test").write <<~EOS
+    test = <<~EOS
       addarchive test.zip 1
       cat test.txt
     EOS
-    output = shell_output("#{bin}/test_physfs < test 2>&1")
+    output = pipe_output("#{bin}/test_physfs 2>&1", test, 0)
     expected = if OS.mac?
       "Successful.\nhomebrew"
     else
