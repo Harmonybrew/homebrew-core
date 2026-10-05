@@ -11,7 +11,8 @@ class Pmtiles < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "03499194368d414ac084b6d1b7012f995ee823becae61ecb3c69524076162c0b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad15a0096758d746f33d87ffe926c8ddf6ce06db3e558cc0636559736f1b0e62"
   end
 
   depends_on "go" => :build
