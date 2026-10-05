@@ -6,10 +6,17 @@ class IcebergCli < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2508fa602b47a67e336d52f803d5639967b24c1870e5cd0ee5f16a0b4b04e839"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e343b3c25e2d6c2f0c2c7bbf87c44865d9f58952e5c4f1549d67fa42d63187f4"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     # See: https://github.com/apache/iceberg-go/pull/531
