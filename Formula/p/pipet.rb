@@ -7,7 +7,8 @@ class Pipet < Formula
   head "https://github.com/bjesus/pipet.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1729e30236deacc82c9d3af1fbc37b35ce7f469c4dab4101080f20a3251423e7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4e1a97f5eb42f1d9959051b1e5419d3f31407a322b18a30a2ac251bb4c8b85e"
   end
 
   depends_on "go" => :build
