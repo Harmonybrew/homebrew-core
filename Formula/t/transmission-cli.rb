@@ -18,6 +18,10 @@ class TransmissionCli < Formula
   depends_on "gettext" => :build
   depends_on "pkgconf" => :build
   depends_on "libevent"
+  # Harmonybrew: OHOS builds have never pulled in libpsl; keep the OHOS dependency
+  # set (and the existing bottle's build behaviour) unchanged while following
+  # upstream's dependency list on other platforms.
+  depends_on "libpsl" unless OS.ohos?
   depends_on "miniupnpc"
 
   uses_from_macos "python" => :build
