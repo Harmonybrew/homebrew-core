@@ -7,7 +7,8 @@ class Rainbarf < Formula
   head "https://github.com/creaktive/rainbarf.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "57fefe2896fff6d17b5f91dd297c952e1f2522d8343c68ee3e77379e3cc610e5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0cf6846cc30664ba817cb98153bcb378e45b933e317286af717130131433ce7"
   end
 
   depends_on "pod2man" => :build
@@ -15,7 +16,7 @@ class Rainbarf < Formula
   uses_from_macos "perl"
 
   def install
-    system "#{Formula["pod2man"].opt_bin}/pod2man", "rainbarf", "rainbarf.1"
+    system "#{formula_opt_bin("pod2man")}/pod2man", "rainbarf", "rainbarf.1"
     man1.install "rainbarf.1"
     bin.install "rainbarf"
   end
