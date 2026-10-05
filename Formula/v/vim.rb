@@ -29,7 +29,10 @@ class Vim < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "4e424084ecfb97d36ce2bf69418f4d5c5c6aff9d303be69033ba3d4c254b18e9"
   end
 
-  depends_on "gettext"
+  # OHOS is musl-based and its libc provides no libintl, so gettext is also
+  # required at runtime on OHOS. Upstream only needs it at build time on Linux.
+  depends_on "gettext" if OS.ohos?
+  depends_on "gettext" => :build unless OS.ohos?
   depends_on "lua" => [:build, :test]
   depends_on "python@3.14" => [:build, :test]
   depends_on "ruby" => [:build, :test]
@@ -38,11 +41,23 @@ class Vim < Formula
 
   uses_from_macos "perl" => [:build, :test]
 
+  on_macos do
+    depends_on "gettext"
+  end
+
+  on_linux do
+    # Upstream adds acl for Linux ACL support; leave it out on OHOS to keep the
+    # OHOS dependency set unchanged.
+    depends_on "acl" unless OS.ohos?
+  end
+
   conflicts_with "ex-vi", because: "vim and ex-vi both install bin/ex and bin/view"
   conflicts_with "macvim", because: "vim and macvim both install vi* binaries"
   conflicts_with "vim-classic", because: "vim and vim-classic both install vi* binaries"
 
   def extra_deps = deps.select { |dep| dep.build? && dep.test? }
+
+  deny_network_access!
 
   def install
     ENV.prepend_path "PATH", formula_opt_libexec("python@3.14")/"bin"
@@ -79,9 +94,13 @@ class Vim < Formula
     system "make", "install", "prefix=#{prefix}"
     bin.install_symlink "vim" => "vi"
 
-    inreplace share/"vim/vim92/defaults.vim" do |s|
-      s.gsub! "set mouse=a", "set mouse="
-      s.gsub! "set mouse=nvi", "set mouse="
+    if OS.ohos?
+      # Tap-specific OHOS tweak: keep Vim's built-in mouse modes disabled so the
+      # OHOS terminal does not try to handle mouse reporting.
+      inreplace share/"vim/vim92/defaults.vim" do |s|
+        s.gsub! "set mouse=a", "set mouse="
+        s.gsub! "set mouse=nvi", "set mouse="
+      end
     end
   end
 
