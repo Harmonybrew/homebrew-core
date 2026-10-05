@@ -7,10 +7,13 @@ class Libmxml < Formula
   head "https://github.com/michaelrsweet/mxml.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "05912ab5f8f442e7ce86ab6a98cd5187da6ac7f48800a0a5cf81ac5ac8d5db84"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2aa175913bf6fb2b59a9eb85345da675b6d7fa98458fd22594d8ded02e12c1e1"
   end
 
   depends_on "pkgconf" => :test
+
+  deny_network_access!
 
   def install
     system "./configure", "--enable-shared", *std_configure_args
