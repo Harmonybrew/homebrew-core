@@ -7,7 +7,8 @@ class Ytt < Formula
   head "https://github.com/carvel-dev/ytt.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7970c6ff2cfabf57d8ce7dde655bd54d1df818431586f76183112e8a53fc1e61"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca483a7f923da41ac9edfc6a561505aa02556a64fcac231820e16f5c575d128a"
   end
 
   depends_on "go" => :build
