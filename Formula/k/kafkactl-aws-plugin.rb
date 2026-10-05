@@ -6,16 +6,16 @@ class KafkactlAwsPlugin < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ccf56b26ec8cfcf6c0c8dc7518815f8f0d125a9baa1b7fff19bf0da8a6ef7cc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e78627100202c0ca3e0c163290b713fa06c071cdf66342df51e842ab037fb3d"
   end
 
   depends_on "go" => :build
   depends_on "kafkactl"
 
   def install
-    Dir.chdir("aws") do
+    cd "aws" do
       ldflags = %W[
-        -s -w
         -X main.Version=v#{version}
         -X main.GitCommit=#{tap.user}
         -X main.BuildTime=#{time.iso8601}
@@ -43,7 +43,7 @@ class KafkactlAwsPlugin < Formula
 
     ENV["KAFKA_CTL_PLUGIN_PATHS"] = bin
 
-    kafkactl = Formula["kafkactl"].bin/"kafkactl"
+    kafkactl = formula_opt_bin("kafkactl")/"kafkactl"
     output = shell_output("#{kafkactl} -C #{config_file} get topics -V 2>&1", 1)
     assert_match "kafkactl-aws-plugin: plugin initialized", output
   end
