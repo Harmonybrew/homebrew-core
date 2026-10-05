@@ -7,7 +7,8 @@ class PythonLauncher < Formula
   head "https://github.com/brettcannon/python-launcher.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "892c3d4ca612705eed0ccacef0add69ab96679fd06302c482365a29c667a6be0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "efbb6e48a6efa27e15ab7550a6c1b3233dca5a796d71b1aebe2caff3ce1da1e2"
   end
 
   depends_on "rust" => :build
