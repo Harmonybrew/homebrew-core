@@ -7,7 +7,8 @@ class Kbt < Formula
   head "https://github.com/bloznelis/kbt.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "83d9ab931609b4918da526fc7b041b1617e520fcc945bff4550f7e403a7a8be8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "64f4ddfba939c738a7b5f5c465aeb79b38976b4118d3a233508606d509aea4e9"
   end
 
   depends_on "pkgconf" => :build
@@ -15,6 +16,12 @@ class Kbt < Formula
 
   on_linux do
     depends_on "libx11"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
