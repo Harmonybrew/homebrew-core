@@ -13,7 +13,8 @@ class Idnits < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b7c58e5af9bab3c86b6f12535bf857dcd66a45ebcf2fb067fe6f2ded6631e78"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f5057bc4b89db52e1f235177cfd3e52561237cbd9dd815442059ba0b7bc1b1d"
   end
 
   depends_on "node"
@@ -25,7 +26,7 @@ class Idnits < Formula
 
   test do
     resource "homebrew-test" do
-      url "https://tools.ietf.org/id/draft-tian-frr-alt-shortest-path-01.txt"
+      url "https://datatracker.ietf.org/doc/id/draft-tian-frr-alt-shortest-path-01.txt"
       sha256 "dd20ac54e5e864cfd426c7fbbbd7a1c200eeff5b7b4538ba3a929d9895f01b76"
     end
 
