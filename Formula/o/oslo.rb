@@ -7,14 +7,20 @@ class Oslo < Formula
   head "https://github.com/openslo/oslo.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "de9fb9127cb849e9dd4314a86569664ff27be7c91d22dec6513309df7a33feff"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8517d1da94cc10788a8f70db0beff97bd78c14ca6ab4b8800d6c2fbcfb7d3a4d"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.Version=#{version}"
-    system "go", "build", *std_go_args(ldflags:), "./cmd/oslo"
+    system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}"), "./cmd/oslo"
 
     generate_completions_from_executable(bin/"oslo", shell_parameter_format: :cobra)
 
