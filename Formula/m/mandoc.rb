@@ -14,7 +14,8 @@ class Mandoc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6dc662c1ee01a7bf8288590181c4861b47ce79523dec10117c4e94bcb294b2b6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "778f00e95c85a187b9152868204f855916d001bc8853c89fed7392bbc0d7a23d"
   end
 
   on_linux do
