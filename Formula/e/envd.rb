@@ -20,7 +20,6 @@ class Envd < Formula
 
   def install
     ldflags = %W[
-      -s -w
       -X github.com/tensorchord/envd/pkg/version.buildDate=#{time.iso8601}
       -X github.com/tensorchord/envd/pkg/version.version=#{version}
       -X github.com/tensorchord/envd/pkg/version.gitTag=v#{version}
@@ -35,7 +34,13 @@ class Envd < Formula
     assert_match version.to_s, shell_output("#{bin}/envd version --short")
 
     ENV["DOCKER_HOST"] = "unix://#{testpath}/invalid.sock"
-    expected = /failed to list containers: (?:Cannot connect to the Docker daemon|permission denied while trying to connect to the Docker daemon|failed to connect to the docker API)/
+    # Harmonybrew: on OHOS the Docker client reports a different connection error
+    # than the one upstream matches, so accept all known variants there.
+    expected = if OS.ohos?
+      /failed to list containers: (?:Cannot connect to the Docker daemon|permission denied while trying to connect to the Docker daemon|failed to connect to the docker API)/
+    else
+      "failed to list containers: failed to connect to the docker API"
+    end
     assert_match expected, shell_output("#{bin}/envd env list 2>&1", 1)
   end
 end
