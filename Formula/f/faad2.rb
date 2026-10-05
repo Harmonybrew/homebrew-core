@@ -1,6 +1,6 @@
 class Faad2 < Formula
   desc "ISO AAC audio decoder"
-  homepage "https://sourceforge.net/projects/faac/"
+  homepage "https://freewareadvancedaudio.github.io"
   url "https://github.com/knik0/faad2/archive/refs/tags/2.11.3.tar.gz"
   sha256 "860ab62087e336c1844a70e33196c1790b525fb9a9e7b6ac4fab1a1a4e4d5ce8"
   license "GPL-2.0-or-later"
@@ -10,6 +10,8 @@ class Faad2 < Formula
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
