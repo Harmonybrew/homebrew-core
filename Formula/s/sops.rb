@@ -7,14 +7,22 @@ class Sops < Formula
   head "https://github.com/getsops/sops.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "43a90de53e963d6f86b29eff41c369350c1be1161c3d5e09624746e867f1619e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "63eb70197442580d1c1882b7badafe6d69794b63aec2430af87d0b2f20a49ac0"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/getsops/sops/v3/version.Version=#{version}"
+    ldflags = "-X github.com/getsops/sops/v3/version.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/sops"
+
     pkgshare.install "example.yaml"
 
     generate_completions_from_executable(bin/"sops", shell_parameter_format: :cobra, shells: [:bash, :zsh])
@@ -23,7 +31,7 @@ class Sops < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/sops --version")
 
-    assert_match "Recovery failed because no master key was able to decrypt the file.",
-      shell_output("#{bin}/sops #{pkgshare}/example.yaml 2>&1", 128)
+    expected = "Recovery failed because no master key was able to decrypt the file."
+    assert_match expected, shell_output("#{bin}/sops #{pkgshare}/example.yaml 2>&1", 128)
   end
 end
