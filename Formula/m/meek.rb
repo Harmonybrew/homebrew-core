@@ -7,7 +7,8 @@ class Meek < Formula
   head "https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/meek.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "74d0581d3bf7160a3b68d8da88fde7f5d0e263ed9389c2fd96311df885d9faa1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7cf57bd118b5d4bf5d9bba9351d3aa7410dc9eda8a7024e2b3e3110ccf49396f"
   end
 
   depends_on "go" => :build
