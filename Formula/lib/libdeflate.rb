@@ -8,10 +8,13 @@ class Libdeflate < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a1b933513bd58acf979637aad2299d96e74c16f627fa8f6417404188085e290a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b2c4d5652b0d60e19efa1212e399e995166cdbb8c005b2239125a7b0280a1ac"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
