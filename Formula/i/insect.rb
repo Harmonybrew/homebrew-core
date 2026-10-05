@@ -6,7 +6,8 @@ class Insect < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf76cc562504effdae8a54ec76d5f82e2e4ee9b59f1fe8f09191422772cd1c0a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d8d8fa661a281709f05b6ed47d90202d53c50eafd77c48b42f1580875ec65bb"
   end
 
   # deprecated in favor of `numbat` formula, https://github.com/sharkdp/insect/commit/6c7dea10a491b55250acede0bd740e72177d8945
