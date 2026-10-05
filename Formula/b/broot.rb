@@ -7,16 +7,24 @@ class Broot < Formula
   head "https://github.com/Canop/broot.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e9bc195753fc675a6876c82b7d92e1a20003f166188cc9a51a8d344874df0b8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4e571ee3bb303ee11bd6f867979c41599a7940ee57a632b3d664e8d1a5b8640"
   end
 
   depends_on "rust" => :build
-  depends_on "libxcb"
 
-  uses_from_macos "curl" => :build
-
-  on_linux do
+  # Upstream shipped these dependencies with v1.60.2 and later dropped them
+  # ("broot: remove deps"); OHOS builds still rely on them, so keep them here only.
+  if OS.ohos?
+    depends_on "libxcb"
+    uses_from_macos "curl" => :build
     depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
@@ -43,8 +51,11 @@ class Broot < Formula
   end
 
   test do
-    output = shell_output("#{bin}/broot --help")
-    assert_match "lets you explore file hierarchies with a tree-like view", output
+    # The extra --help smoke check is tap-only; keep it for OHOS.
+    if OS.ohos?
+      output = shell_output("#{bin}/broot --help")
+      assert_match "lets you explore file hierarchies with a tree-like view", output
+    end
     assert_match version.to_s, shell_output("#{bin}/broot --version")
 
     (testpath/"conf.hjson").write "enable_kitty_keyboard: false\n"
