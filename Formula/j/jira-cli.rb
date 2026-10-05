@@ -8,16 +8,22 @@ class JiraCli < Formula
   head "https://github.com/ankitpokhrel/jira-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5587574bac18aa7d402718a1f25a033baf9661a4405daf9045baa8a3e98eab93"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ead033ce28b2539e13cc10ba2e90c00e33f65dce0a10cdf003f1a7a0aa921cd"
   end
 
   depends_on "go" => :build
 
   conflicts_with "go-jira", because: "both install `jira` binaries"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/ankitpokhrel/jira-cli/internal/version.Version=#{version}
       -X github.com/ankitpokhrel/jira-cli/internal/version.GitCommit=#{tap.user}
       -X github.com/ankitpokhrel/jira-cli/internal/version.SourceDateEpoch=#{time.to_i}
