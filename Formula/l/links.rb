@@ -12,7 +12,8 @@ class Links < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d55f53e4299cdcfea4cdc7ee13347b038346365571ecbe2149e23d2b592899ca"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "de58355a6a45d7bd175365970cc3f4248f5ad3ad7bb78b15b6225761ff53714b"
   end
 
   depends_on "pkgconf" => :build
