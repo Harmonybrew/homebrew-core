@@ -7,7 +7,8 @@ class Hivemind < Formula
   head "https://github.com/DarthSim/hivemind.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "65884fd97e0a18e259e60ab1843e9e100be0dd843f5e07847121b1ff28bc51c2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf28d97ba8d4f3b4eb2586d6cc804a52ac9c181cb4925742153a66250868232d"
   end
 
   depends_on "go" => :build
