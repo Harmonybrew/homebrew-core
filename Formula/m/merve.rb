@@ -7,11 +7,14 @@ class Merve < Formula
   revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1bc860f7d426b8c09fe1cf880a7c659732e0296e999c42f648f3b2cb5e7ede65"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a004a4e93a2c281de9321f43eb6d6a9ea9bd96193960e590fac23a9383d32c8"
   end
 
   depends_on "cmake" => :build
   depends_on "simdutf"
+
+  deny_network_access!
 
   def install
     args = %w[
