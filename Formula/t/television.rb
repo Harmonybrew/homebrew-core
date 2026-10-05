@@ -1,6 +1,6 @@
 class Television < Formula
   desc "General purpose fuzzy finder TUI"
-  homepage "https://github.com/alexpasmantier/television"
+  homepage "https://alexpasmantier.github.io/television/"
   url "https://github.com/alexpasmantier/television/archive/refs/tags/0.15.9.tar.gz"
   sha256 "5f46cbe7b14e1d6e3958f436b1d6ed8af86e9914d7d2aee5a9379e8e1772072d"
   license "MIT"
@@ -13,6 +13,12 @@ class Television < Formula
   depends_on "rust" => :build
 
   conflicts_with "tidy-viewer", because: "both install `tv` binaries"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
