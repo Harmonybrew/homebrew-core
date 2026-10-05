@@ -7,7 +7,8 @@ class Tailor < Formula
   revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0c08afe901402b3b2f1a8ef0576522af78bdbd9977fa19c45dc368e324cbe5f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "303ce49c6eaddbec2e583d4929155993356d64ce72b8d2c15367403ee08bebf2"
   end
 
   depends_on "openjdk"
