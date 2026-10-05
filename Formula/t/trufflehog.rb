@@ -8,13 +8,21 @@ class Trufflehog < Formula
   head "https://github.com/trufflesecurity/trufflehog.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a7a43c269641e66d5f60cd8e6f5d6723aeb6182561ef9bdc7207135ff2401cb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "133e2b5f830a14741373d71fa79581fc9f372c6fb0f0e380044a64cccaadd071"
   end
 
   depends_on "go" => :build
 
+  # `test do` block scans a GitHub repository
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/trufflesecurity/trufflehog/v3/pkg/version.BuildVersion=#{version}"
+    ldflags = "-X github.com/trufflesecurity/trufflehog/v3/pkg/version.BuildVersion=#{version}"
     system "go", "build", *std_go_args(ldflags:)
     man1.install "docs/man/trufflehog.1"
   end
