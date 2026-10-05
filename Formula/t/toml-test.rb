@@ -6,7 +6,8 @@ class TomlTest < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1df84574a120fb25eb3a03eee5bccba179eba2bf34d6714ed34999f63207515c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c825292a054cf2b0727dfc56aa9579347f49bcc5ee8ef421f4f807c6b83b7f73"
   end
 
   depends_on "go" => :build
