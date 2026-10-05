@@ -8,13 +8,14 @@ class Mitie < Formula
   head "https://github.com/mit-nlp/MITIE.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba7143d24c6e8f905ad1899525d69dec52117e5df146715cbe97379947fad7fb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a5b80b43f65cb4e9b792866fb82162e4d2149e3706ef56f7d602e087c914529"
   end
 
   depends_on "python@3.14"
 
   on_sequoia do
-    depends_on xcode: ["15.3", :build]
+    depends_on xcode: ["16.4", :build] # https://github.com/mit-nlp/MITIE/issues/225
   end
 
   resource "models-english" do
@@ -32,7 +33,7 @@ class Mitie < Formula
     include.install Dir["mitielib/include/*"]
     lib.install "mitielib/#{shared_library("libmitie")}", "mitielib/libmitie.a"
 
-    (prefix/Language::Python.site_packages("python3.14")).install "mitielib/mitie.py"
+    (prefix/Language::Python.site_packages(python3)).install "mitielib/mitie.py"
     pkgshare.install "examples", "sample_text.txt",
                      "sample_text.reference-output",
                      "sample_text.reference-output-relations"
