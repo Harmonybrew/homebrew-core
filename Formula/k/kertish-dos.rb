@@ -8,7 +8,8 @@ class KertishDos < Formula
   head "https://github.com/freakmaxi/kertish-dos.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "26590e822f012dfbe86c5bfcc6c163bb0e4e40b63caebd72009086d4e97d373b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5409b42c687ce28877c4229527cd0e3c281841dae9de7d45962216df9a1461b0"
   end
 
   depends_on "go" => :build
