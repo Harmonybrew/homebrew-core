@@ -12,14 +12,15 @@ class EnteCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "33c490eeb4e63676ecaffba8d870d50b21da43196fbda91b815599fd3bb832e9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "54d765e109137615db6e8c679827afe1dd8ba1cf3124322ff47a7eeba151bcec"
   end
 
   depends_on "go" => :build
 
   def install
     cd "cli" do
-      system "go", "build", *std_go_args(ldflags: "-s -w", output: bin/"ente"), "main.go"
+      system "go", "build", *std_go_args(output: bin/"ente"), "main.go"
     end
   end
 
