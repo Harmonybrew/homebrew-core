@@ -8,7 +8,8 @@ class Librsync < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe2c7b4e1616fdc5e3f78040c70b652515f8625b1dd6d3e199057fe3338bc06d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "84fd559d6041eaeb0b41188932af50115d67a745c8d5962542b53b4f590d6a28"
   end
 
   depends_on "cmake" => :build
