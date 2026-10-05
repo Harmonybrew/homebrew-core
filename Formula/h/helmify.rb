@@ -7,14 +7,20 @@ class Helmify < Formula
   head "https://github.com/arttor/helmify.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c0e0dcac27eec8cb9fa12a9bf6c184e4a55a193e7a7a3e4cfe07c9c34a08475"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "743c0fc676a207e365676fdcbc0191929efd8a50d94be98b2732cc8e422cfd90"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X main.version=#{version}
       -X main.date=#{time.iso8601}
       -X main.commit=#{tap.user}
