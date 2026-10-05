@@ -8,15 +8,21 @@ class Kubevela < Formula
   head "https://github.com/kubevela/kubevela.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3ac8eb3a2693ddfba887210ffe767fe4dd1b5e87939ef7fb39ec0491d947354"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "23bcb2530ac39735b3c9cd74058e9d9b3baa8a05e6c9dc35a1b04b6e7f549de9"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "0"
     ldflags = %W[
-      -s -w
       -X github.com/oam-dev/kubevela/version.VelaVersion=#{version}
       -X github.com/oam-dev/kubevela/version.GitRevision=#{Utils.git_head}
     ]
