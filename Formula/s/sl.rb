@@ -7,7 +7,8 @@ class Sl < Formula
   head "https://github.com/mtoyoda/sl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e7a997a79660b017be7a2956c5addb19c7ff4176daf36a82b271476aab1bbab"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91ee8d8479b331a1bf674c98b7412ce57295c63d01b14520b3986938366aa9d0"
   end
 
   uses_from_macos "ncurses"
