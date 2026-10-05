@@ -1,10 +1,10 @@
 class GumboParser < Formula
   desc "C99 library for parsing HTML5"
   homepage "https://codeberg.org/gumbo-parser/gumbo-parser"
-  url "https://codeberg.org/gumbo-parser/gumbo-parser/archive/0.13.2.tar.gz"
-  sha256 "dbdc159dc8e5c6f3f254e50bce689dd9e439064ff06c165d5653410a5714ab66"
+  url "https://codeberg.org/gumbo-parser/gumbo-parser/archive/0.14.1.tar.gz"
+  sha256 "ba5d13b9b508ec693613b3b61518163aced38f8e885f7e28dc047348a4e61365"
   license "Apache-2.0"
-  compatibility_version 1
+  compatibility_version 2
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "6a57a1235534f182a90e8ad446898830c49e9926cf5d822de89f05633de76842"
