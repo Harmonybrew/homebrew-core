@@ -1,6 +1,6 @@
 class Quint < Formula
   desc "Core tool for the Quint specification language"
-  homepage "https://github.com/informalsystems/quint"
+  homepage "https://quint-lang.org"
   url "https://registry.npmjs.org/@informalsystems/quint/-/quint-0.33.0.tgz"
   sha256 "530a8d6bc25533387a5aaab6023de2b4505abe06639d681260eeab6b5aa1b646"
   license "Apache-2.0"
