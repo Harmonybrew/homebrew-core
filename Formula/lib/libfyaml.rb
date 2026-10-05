@@ -7,7 +7,8 @@ class Libfyaml < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dfd648ba520adfe3ebbfe4f7853170c5be84fe041d8406a3fd2ee26c21a316ac"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27a056ec2230f4269b5632ae2739d73ee059fb7c6643b42ecad35c66852855b0"
   end
 
   uses_from_macos "m4" => :build
@@ -16,7 +17,11 @@ class Libfyaml < Formula
   patch do
     url "https://github.com/pantoniou/libfyaml/commit/45faa819b6c3eb54b2d63b46d4c7690fa1e8e8ff.patch?full_index=1"
     sha256 "22fbbb360b96cf879397f1ab3dadf8876277f8d77708b6252c0908d37e09a4f9"
+    type :backport
+    resolves "https://github.com/pantoniou/libfyaml/pull/267"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", *std_configure_args, "--disable-silent-rules"
