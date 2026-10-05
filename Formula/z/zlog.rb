@@ -6,12 +6,21 @@ class Zlog < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "92c62791ae6460b4bd92b7a2cad64068643d25d10b7a37f28db2db0c8b8fba5d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "37f63f1f92b093f4c5d0d07af43a9e2fbd483082e1f1723e81337403c6843fc8"
   end
 
+  on_macos do
+    depends_on "make" => :build
+  end
+
+  deny_network_access!
+
   def install
-    system "make", "PREFIX=#{prefix}"
-    system "make", "PREFIX=#{prefix}", "install"
+    make = OS.mac? ? "gmake" : "make"
+
+    system make, "PREFIX=#{prefix}"
+    system make, "PREFIX=#{prefix}", "install"
   end
 
   test do
