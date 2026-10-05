@@ -1,6 +1,6 @@
 class Pyscn < Formula
   desc "Intelligent Python Code Quality Analyzer"
-  homepage "https://github.com/ludo-technologies/pyscn"
+  homepage "https://ludo-technologies.github.io/pyscn/"
   url "https://github.com/ludo-technologies/pyscn/archive/refs/tags/v1.32.1.tar.gz"
   sha256 "e63a1ed5c42d953ec2c40da341e897f2dee2eda44e70ab7a295d499523cc933a"
   license "MIT"
@@ -12,11 +12,16 @@ class Pyscn < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "1"
 
     ldflags = %W[
-      -s -w
       -X github.com/ludo-technologies/pyscn/internal/version.Version=#{version}
       -X github.com/ludo-technologies/pyscn/internal/version.Commit=#{tap.user}
       -X github.com/ludo-technologies/pyscn/internal/version.Date=#{time.iso8601}
