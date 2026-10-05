@@ -12,9 +12,14 @@ class Kargo < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/akuity/kargo/pkg/x/version.version=#{version}
       -X github.com/akuity/kargo/pkg/x/version.buildDate=#{time.iso8601}
       -X github.com/akuity/kargo/pkg/x/version.gitCommit=#{tap.user}
