@@ -7,7 +7,8 @@ class Mods < Formula
   head "https://github.com/charmbracelet/mods.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cb14490fc7944fc701b0fbfc188c8c05f20eb97415ca964ee816da64f8b5d318"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "565c85afe61f85a2734755e292f4a5eb3c0783d2e12e65c9a2a598a2594f175c"
   end
 
   deprecate! date: "2026-07-17", because: :repo_archived
