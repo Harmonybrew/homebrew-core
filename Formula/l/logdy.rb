@@ -7,14 +7,20 @@ class Logdy < Formula
   head "https://github.com/logdyhq/logdy-core.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0703130e42ef700009ca0f87f093a10f77e907b8e30b3bc43f7b402180f9d6f3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "59a7da76c07a820218edbb4ee8757276cec19338ee7db1e184a51f83eb5c4a64"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.Version=#{version}"
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}")
 
     generate_completions_from_executable(bin/"logdy", shell_parameter_format: :cobra)
   end
