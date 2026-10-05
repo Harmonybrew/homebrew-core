@@ -6,13 +6,20 @@ class Lazymake < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "35fd08fc908c3dc575e9ae9a95389a55dfd5e16bfa66736ed4117623543cdcf8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ac2963241d1fac698d4075282f275d97262efd738befa3caf3ed962fb8fb755"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/lazymake"
+    system "go", "build", *std_go_args, "./cmd/lazymake"
   end
 
   test do
