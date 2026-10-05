@@ -7,13 +7,20 @@ class Regclient < Formula
   head "https://github.com/regclient/regclient.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "10730156ae36823215796b343834c31308eb37bc3f18348e578710500c78522c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86e1d3ba64ad49b20207d67a9d97796240bb2f62e8de96f97a3b6a09404ccabb"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/regclient/regclient/internal/version.vcsTag=#{version}"
+    ldflags = "-X github.com/regclient/regclient/internal/version.vcsTag=#{version}"
     ["regbot", "regctl", "regsync"].each do |f|
       system "go", "build", *std_go_args(ldflags:, output: bin/f), "./cmd/#{f}"
 
