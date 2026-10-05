@@ -10,14 +10,15 @@ class Hello < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "3d87cac72d074ae8fcd7e99d751d7468a00654809438b819869b0ec08ad78535"
   end
 
+  deny_network_access!
+
   def install
     ENV.append "LDFLAGS", "-liconv" if OS.mac?
 
-    system "./configure", "--disable-dependency-tracking",
-                          "--disable-silent-rules",
-                          "--prefix=#{prefix}"
+    system "./configure", "--disable-dependency-tracking", *std_configure_args
     system "make", "install"
   end
+
   test do
     assert_equal "brew", shell_output("#{bin}/hello --greeting=brew").chomp
   end
