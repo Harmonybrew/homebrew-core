@@ -7,10 +7,17 @@ class Mycorrhiza < Formula
   head "https://github.com/bouncepaw/mycorrhiza.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a36c7802e6515333bbe9cd8df345f6f4d3f389cc6fbc951fae6866dec086d5b5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b26c3f0b22ce045cab763845a4e6482a97d23c5c6d27199a24a48b1d3dfa71a"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "make", "PREFIX=#{prefix}"
