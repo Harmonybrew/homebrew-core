@@ -6,15 +6,22 @@ class Lxc < Formula
   license "AGPL-3.0-only"
   head "https://github.com/canonical/lxd.git", branch: "main"
 
+  livecheck do
+    url :stable
+    regex(/^lxd-(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "209fe0f9c4e597edac679ca0c4b91ea14d74fbe403fa4f2b5f9a03a3e55d31e7"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3684c6977209d6acfce94e53dd3185f33978f6a11bb3793e57d8d265de37102e"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./lxc"
+    system "go", "build", *std_go_args, "./lxc"
 
     generate_completions_from_executable(bin/"lxc", shell_parameter_format: :cobra)
   end
