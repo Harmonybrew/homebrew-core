@@ -7,13 +7,20 @@ class PgSchemaDiff < Formula
   head "https://github.com/stripe/pg-schema-diff.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c2d48a9dbd2f7b9f80aed30a57e1814d203c7cbb9928d18695328bb3af8d316"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca71700a74fc673f0977c3c61ffbdad071053fa1984aebcbc1282524ceffc518"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/pg-schema-diff"
+    system "go", "build", *std_go_args, "./cmd/pg-schema-diff"
 
     generate_completions_from_executable(bin/"pg-schema-diff", shell_parameter_format: :cobra)
   end
