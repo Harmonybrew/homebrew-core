@@ -7,7 +7,8 @@ class Tbb < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8edfd1ec83b7050cd19de6bb3f3fb0cfbeb301f67e49d9b55c11a37c86f3591c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cb624efe9ad5143f28c2fee504c5141e4dfb52b73d2faa8d97f636b7040c10aa"
   end
 
   depends_on "cmake" => :build
