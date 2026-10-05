@@ -18,8 +18,8 @@ class MariadbConnectorOdbc < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f2d1f92fcbb65f8a30fa95d356bef6a3463df2d99364f3f910db22ae61d31c4"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3b735282d8ac29adbf0e5733080127352194354746ccc5f97634309ea748454"
   end
 
   depends_on "cmake" => :build
