@@ -1,6 +1,6 @@
 class Stolon < Formula
   desc "Cloud native PostgreSQL manager for high availability"
-  homepage "https://github.com/sorintlab/stolon"
+  homepage "https://talk.stolon.io"
   url "https://github.com/sorintlab/stolon/archive/refs/tags/v0.17.0.tar.gz"
   sha256 "dad967378e7d0c5ee1df53a543e4f377af2c4fea37e59f3d518d67274cff5b34"
   license "Apache-2.0"
@@ -14,8 +14,14 @@ class Stolon < Formula
   depends_on "etcd" => :test
   depends_on "libpq"
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/sorintlab/stolon/cmd.Version=#{version}"
+    ldflags = "-X github.com/sorintlab/stolon/cmd.Version=#{version}"
 
     %w[
       stolonctl ./cmd/stolonctl
