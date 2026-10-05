@@ -14,6 +14,8 @@ class PythonPackaging < Formula
   depends_on "python@3.13" => [:build, :test]
   depends_on "python@3.14" => [:build, :test]
 
+  allow_network_access! :build
+
   def pythons
     deps.map(&:to_formula)
         .select { |f| f.name.start_with?("python@") }
