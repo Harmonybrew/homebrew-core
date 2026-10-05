@@ -14,11 +14,14 @@ class Re2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5eaa6c13894d27322f065fce336876d4820def4c32ae1ffea7fae48012113301"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "073391186d05bc35e0b0824de50b6dd1fa3220d2545c2eaba523cad010857a7d"
   end
 
   depends_on "cmake" => :build
   depends_on "abseil"
+
+  deny_network_access!
 
   def install
     # Build and install static library
