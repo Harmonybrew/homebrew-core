@@ -12,7 +12,8 @@ class XmlSecurityC < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "77a440d831bdf05c334d2553a1e1ba5dcce1d6f670eb32a25a5e51d7b76ccbd9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7cbf41e460c6ce8c850de5890af8d0b26f8807f33978eb084e438e6d574b78a5"
   end
 
   depends_on "pkgconf" => :build
