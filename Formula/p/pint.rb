@@ -6,18 +6,20 @@ class Pint < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a744d8a8ea6cbfd1d85c4e461f25f18c12a83b17c9d3f6d1d674f032b8be21a4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1595f60a6f5c85ce66ad0f9df82f0c55e2d9b01ffb3842c3f2bed6bf66ea8797"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X main.version=#{version}
-      -X main.commit=#{tap.user}
-    ]
-    system "go", "build", *std_go_args(ldflags:), "./cmd/pint"
+    system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/pint"
 
     pkgshare.install "docs/examples"
   end
@@ -41,6 +43,7 @@ class Pint < Formula
     output = shell_output("#{bin}/pint -n lint #{testpath}/test.yaml 2>&1")
     assert_match "level=INFO msg=\"Loading configuration file\" path=.pint.hcl", output
     assert_match "level=INFO msg=\"Problems found\" Warning=7", output
+
     assert_match version.to_s, shell_output("#{bin}/pint version")
   end
 end
