@@ -7,10 +7,17 @@ class UutilsDiffutils < Formula
   head "https://github.com/uutils/diffutils.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "93746d5a214133b4a524f20f7f5dbb93051f93500db9da170d5732c9d780ea77"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ec25a1b6ab97561c5e31013b2f6c74486fe48974a097d20a7d3f3cbf9c73445"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(root: libexec)
