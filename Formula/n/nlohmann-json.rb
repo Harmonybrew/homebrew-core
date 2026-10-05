@@ -8,7 +8,8 @@ class NlohmannJson < Formula
   head "https://github.com/nlohmann/json.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c92d69a5a5d5bb9b8eafeb07d3bd1b16914fe07d856001f8855e5ce05eb8356"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea3c1778280e13ef3e8b4ead47423b49ee09a679f12cb7f9d0458bc4478a31fe"
   end
 
   depends_on "cmake" => :build
