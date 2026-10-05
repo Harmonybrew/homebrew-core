@@ -7,6 +7,7 @@ class PythonYq < Formula
   sha256 "a8f148930f8beb3170f451d67f29cbe0b3ac713cd2fc91ecf51d43b4879e6b4c"
   license "Apache-2.0"
   revision 1
+  head "https://github.com/kislyuk/yq.git", branch: "main"
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "8c404f796d41b2fb113a9f85ce913d53227e1277f987475baf72a016af078be8"
