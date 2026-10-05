@@ -2,7 +2,7 @@ class Khard < Formula
   include Language::Python::Virtualenv
 
   desc "Console carddav client"
-  homepage "https://github.com/lucc/khard"
+  homepage "https://khard.readthedocs.io/en/latest/"
   url "https://files.pythonhosted.org/packages/8f/47/e31cf968dbbba341887dd33bb84fd1ecba737bc762a5149c9c673f1ab6da/khard-0.21.0.tar.gz"
   sha256 "67a99a4655ceec9520ec4bb282845f83cc6c6efd29daf9b3208e5ed50270affb"
   license "GPL-3.0-only"
