@@ -7,7 +7,8 @@ class Jvgrep < Formula
   head "https://github.com/mattn/jvgrep.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2665d99d2dd9c55922c50a7cc58a1b226117032bfdf6402138e6eae00fd2c932"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7e0c396b83509700dc8a7af1b087ab156ddfb72e840f5e51fc8021dae8c7bf9d"
   end
 
   depends_on "go" => :build
