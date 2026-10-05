@@ -17,6 +17,8 @@ class Mpg123 < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "9e741df86b9f76e2c76f14dbe802b7ef6f5dc5ae9f4c985eebc4f05b79bfa308"
   end
 
+  deny_network_access!
+
   def install
     args = %w[
       --with-module-suffix=.so
