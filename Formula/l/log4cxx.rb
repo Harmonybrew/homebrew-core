@@ -7,12 +7,15 @@ class Log4cxx < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5634b253cee64f240f42855d9a1936bc487c94b2a8a82fc945120468f3bff77e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "790929a31724ffe678c5863fbb296fa0368d8d5a6d7ba93a7fcd9362f1f17dcd"
   end
 
   depends_on "cmake" => :build
   depends_on "apr"
   depends_on "apr-util"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args
