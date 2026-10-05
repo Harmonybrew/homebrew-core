@@ -6,13 +6,20 @@ class Rsc2fa < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "62f824912b3700b13f8710483b436b83918c82c2a7fc4c662fa7ed1c8ba619de"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "92a13e4c0f5052ca1ac0484ab4055d463f90e8489337283b7eb11e67f284929c"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", "-mod=mod", *std_go_args(ldflags: "-s -w", output: bin/"2fa")
+    system "go", "build", "-mod=mod", *std_go_args(output: bin/"2fa")
   end
 
   test do
