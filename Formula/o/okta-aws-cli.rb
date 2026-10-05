@@ -12,7 +12,8 @@ class OktaAwsCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e327a5d5ae26dc18f861621ea8996e781410c1aeace34ba90912481c0bb4d9f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b5850d2b559639698d463a4908f84f916cdc9002e3167a7c3bf82bd2b29678e"
   end
 
   depends_on "go" => :build
