@@ -12,6 +12,12 @@ class Sdns < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     system "make", "build"
     bin.install "sdns"
@@ -27,8 +33,9 @@ class Sdns < Formula
   end
 
   test do
-    spawn bin/"sdns", "--config", testpath/"sdns.conf"
-    sleep 2
+    require "open3"
+    stdout, = Open3.capture3(bin/"sdns", "--config", testpath/"sdns.conf", "--test")
+    assert_match "Default config file generated", stdout
     assert_path_exists testpath/"sdns.conf"
   end
 end
