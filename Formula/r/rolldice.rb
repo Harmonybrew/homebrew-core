@@ -6,7 +6,8 @@ class Rolldice < Formula
   license "GPL-2.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "089e36fd226b98cad7f10d6d6f4e5cc22203e76a0cfed3f77865a31dca85b8ee"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e68d6b512be5578b2695496274e1ab6376bd505f102d766da2eb2b922a27fec2"
   end
 
   uses_from_macos "libedit" # readline's license is incompatible with GPL-2.0-only
