@@ -7,7 +7,8 @@ class TsnetServe < Formula
   head "https://github.com/shayne/tsnet-serve.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8929b4d99eb2b16c957a454e9a03f4bb1ae653aa000438dd8232de3c024730f3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e3043c726744e415e6e5d744d5cf2ec79403518323fee7276a3f89cb688610d"
   end
 
   deprecate! date: "2026-07-17", because: :repo_archived
