@@ -8,7 +8,8 @@ class Libetpan < Formula
   head "https://github.com/dinhvh/libetpan.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ebad4a08dbabcb50dfe3b536458c12d131dc920172a6024dae9cdd721708a45"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d10e4320dd16611c4a15185191f715baa2b79fe6d775b374b4472fc482594aff"
   end
 
   depends_on "autoconf" => :build
