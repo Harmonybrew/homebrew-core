@@ -18,7 +18,7 @@ class Libpng < Formula
   end
 
   head do
-    url "https://github.com/glennrp/libpng.git", branch: "libpng16"
+    url "https://github.com/pnggroup/libpng.git", branch: "libpng16"
 
     depends_on "autoconf" => :build
     depends_on "automake" => :build
@@ -27,11 +27,28 @@ class Libpng < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
+
+    # Upstream stages a regenerated test PNG because the tarball's pngtest.png
+    # fails `make test` against zlib-ng-compat. Keep OHOS on its existing
+    # (test-free) build, so only declare the resource off OHOS.
+    unless OS.ohos?
+      # Use Fedora's regenerated test PNG for zlib-ng-compat compression
+      resource "pngtest.png" do
+        url "https://src.fedoraproject.org/rpms/libpng/raw/49e9a06ca115aaa911dd3419ee79c1870d1428fb/f/pngtest.png"
+        sha256 "f925a657a5343cfb724414c01e87afd4d60b1f82a46edc0e11f016a126f84064"
+      end
+    end
   end
 
+  deny_network_access!
+
   def install
+    # OHOS keeps the original build sequence: no staged test PNG and no `make test`.
+    resource("pngtest.png").stage(buildpath) if OS.linux? && !OS.ohos?
+
     system "./configure", "--disable-silent-rules", *std_configure_args
     system "make"
+    system "make", "test" unless OS.ohos?
     system "make", "install"
 
     # Avoid rebuilds of dependants that hardcode this path.
