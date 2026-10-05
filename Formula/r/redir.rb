@@ -6,7 +6,8 @@ class Redir < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c1ab7c959a25f039005299ece2bc0b13ba044dde69479c049cef237c0ca71fc6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd6e9448c681f6b6cb5f4b228fd49d821e71c3cb19415b08d45c8ac43e4b5fcf"
   end
 
   allow_network_access! :test
