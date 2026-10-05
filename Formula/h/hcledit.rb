@@ -7,13 +7,20 @@ class Hcledit < Formula
   head "https://github.com/minamijoyo/hcledit.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a1928c3dc69d036ef63bc712a6b25ee8ccce84e095aadd5732a750470524177a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0543606ff11043afedabc120b28ee08262e54c205932a81a1b6c88adb04b6e21"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/minamijoyo/hcledit/cmd.Version=#{version}"
+    ldflags = "-X github.com/minamijoyo/hcledit/cmd.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:)
   end
 
