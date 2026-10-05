@@ -7,7 +7,8 @@ class Libu2fServer < Formula
   revision 3
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4bb63b1706d1198108afcef90a25251429752824ff1a232e50ad62b029bb2814"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4fc4c4813d250ab722a678695a79e01f1122966dfc436f99046a17fdb395c3ea"
   end
 
   # https://www.yubico.com/support/terms-conditions/yubico-end-of-life-policy/eol-products/
@@ -25,12 +26,16 @@ class Libu2fServer < Formula
   patch do
     url "https://github.com/Yubico/libu2f-server/commit/f7c4983b31909299c47bf9b2627c84b6bfe225de.patch?full_index=1"
     sha256 "012d1d759604ea80f6075b74dc9c7d8a864e4e5889fb82a222db93a6bd72cd1b"
+    type :backport
+    resolves "https://github.com/Yubico/libu2f-server/pull/42"
   end
+
+  deny_network_access!
 
   def install
     ENV["LIBSSL_LIBS"] = "-lssl -lcrypto -lz"
     ENV["LIBCRYPTO_LIBS"] = "-lcrypto -lz"
-    ENV["PKG_CONFIG"] = "#{Formula["pkgconf"].opt_bin}/pkg-config"
+    ENV["PKG_CONFIG"] = "#{formula_opt_bin("pkgconf")}/pkg-config"
 
     system "./configure", "--disable-silent-rules", *std_configure_args
     system "make", "install"
