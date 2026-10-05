@@ -7,13 +7,20 @@ class Imgdiff < Formula
   head "https://github.com/n7olkachev/imgdiff.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6c7362e75a533e37e4c7fcd9058505337f9522153b55e2a90a48a997d97fbb1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7611f69e710557086d67d3fdc2146cb8684ea842d7b2ef7313161b55fac13c3e"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd"
+    system "go", "build", *std_go_args, "./cmd"
   end
 
   test do
