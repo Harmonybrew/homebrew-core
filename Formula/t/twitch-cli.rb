@@ -7,7 +7,8 @@ class TwitchCli < Formula
   head "https://github.com/twitchdev/twitch-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca72d37d78bbe7c6f6ada9bd8fbe8b035a9744d3b8a7e343deeabc90e292ef12"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "18871f67836287a67e8717979c61de603e9be9b3a86183b0528e8bb490937dba"
   end
 
   depends_on "go" => :build
