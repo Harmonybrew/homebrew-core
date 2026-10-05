@@ -15,6 +15,19 @@ class Nano < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "f242cfd4ece0a66370234d3a02ac483cf72e16ce7d244d33d4ae18f8346ab111"
   end
 
+  head do
+    url "https://git.savannah.gnu.org/git/nano.git", branch: "master"
+
+    depends_on "autoconf" => :build
+    depends_on "automake" => :build
+    depends_on "groff" => :build
+    depends_on "texinfo" => :build
+
+    on_linux do
+      depends_on "gettext" => :build
+    end
+  end
+
   depends_on "pkgconf" => :build
   depends_on "ncurses"
 
@@ -27,6 +40,7 @@ class Nano < Formula
   end
 
   def install
+    system "./autogen.sh" if build.head?
     system "./configure", "--enable-color",
                           "--enable-extra",
                           "--enable-multibuffer",
@@ -35,7 +49,27 @@ class Nano < Formula
                           "--sysconfdir=#{etc}",
                           *std_configure_args
     system "make", "install"
+
+    # Replace versioned paths from `sample.nanorc`
+    brew_pkgshare = HOMEBREW_PREFIX/"share"/name
+    inreplace "doc/sample.nanorc", pkgshare, brew_pkgshare
+    # Copy sample so we can install a default configuration in `etc` as well
+    cp "doc/sample.nanorc", "nanorc"
     doc.install "doc/sample.nanorc"
+
+    # Enable syntax highlighting files (including extras) by default
+    pkgshare.install Dir[pkgshare/"extra/*"]
+    inreplace "nanorc", %r{^# (include #{brew_pkgshare}/\*\.nanorc)$}o, "\\1"
+    etc.install "nanorc"
+  end
+
+  def caveats
+    <<~EOS
+      A sample configuration file is available at
+        #{HOMEBREW_PREFIX}/share/doc/#{name}/sample.nanorc
+
+      See `man nanorc` for more information.
+    EOS
   end
 
   test do
