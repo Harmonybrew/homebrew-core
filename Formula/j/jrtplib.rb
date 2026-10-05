@@ -10,13 +10,16 @@ class Jrtplib < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a3d9007a0f70886b841d2421a9673738fcc1df36e940f90073394a17e1b1935e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a8e7b55f0bb77a5c5514a2c17c89cb95bfce0710e10b24a35a4b294a04bbfed"
   end
 
   depends_on "cmake" => :build
+
   depends_on "pkgconf" => :build
   depends_on "jthread"
 
+  deny_network_access!
   def install
     # Workaround to build with CMake 4
     args = %w[-DCMAKE_POLICY_VERSION_MINIMUM=3.5]
