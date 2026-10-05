@@ -9,7 +9,8 @@ class Libff < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9cbc8122ca793144bcd9dc4705edc7b169d7db74e3662c3eddf4d81c08157a10"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "443cb22c5f8c5682fbec30785de062bad4acb23b7e40f79c58780f457255ca43"
   end
 
   depends_on "cmake" => :build
@@ -31,7 +32,7 @@ class Libff < Formula
     args = %W[
       -DWITH_PROCPS=OFF
       -DCURVE=#{curve}
-      -DOPENSSL_ROOT_DIR=#{Formula["openssl@4"].opt_prefix}
+      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@4")}
       -DCMAKE_CXX_STANDARD=17
       -DCMAKE_POSITION_INDEPENDENT_CODE=ON
     ]
