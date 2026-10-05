@@ -6,7 +6,8 @@ class TerraformDocs < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f9120b7ee76bcd4a213c179a6b9b2d84337882876638e37ec7c5431c86b156eb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "244b85814aa88abf9f2d28b8610a10a5c9262a5fb0edb6d14417ef0d17369fdc"
   end
 
   depends_on "go" => :build
