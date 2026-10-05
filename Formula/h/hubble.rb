@@ -15,13 +15,14 @@ class Hubble < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fbe96226d8d114051dfee9ab10593d3b2c7deb9970a455506c0e7b788f488e22"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aca9c8d1697d90ab1224b56f7cdf2084b01b0ca793dc2bbb733c45bc88d386aa"
   end
 
   depends_on "go" => :build
 
   def install
-    ldflags = "-s -w -X github.com/cilium/cilium/hubble/pkg.Version=#{version}"
+    ldflags = "-X github.com/cilium/cilium/hubble/pkg.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"hubble", shell_parameter_format: :cobra)
