@@ -10,7 +10,8 @@ class PassImport < Formula
   head "https://github.com/roddhjav/pass-import.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e592e631a30d32a06c66c9e0b362cd9769d367d7f68f0f28bf2e1ee8f03ffa6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ac0ea91e4692f41897a53673319d9f6d789bfa5a6ff8e67c21c551522bb7879"
   end
 
   depends_on "certifi"
