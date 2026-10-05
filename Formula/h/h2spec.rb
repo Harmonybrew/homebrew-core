@@ -8,15 +8,21 @@ class H2spec < Formula
   head "https://github.com/summerwind/h2spec.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fcaa85814c38fd72e1b061c1748748cbca334c22e6f2f1f7d5d163d4fc58eec8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "968631f13ea1d39f1198112b4c17ef19e5e25e4774e81a0e60c96b1ac7c999c0"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     commit = Utils.git_short_head
     ldflags = %W[
-      -s -w
       -X main.VERSION=#{version}
       -X main.COMMIT=#{commit}
     ]
