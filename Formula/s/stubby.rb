@@ -8,7 +8,8 @@ class Stubby < Formula
   head "https://github.com/getdnsapi/stubby.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad5052065eb0a2b1c1ad061674bb326144bac54d2097fcdadf531e5c59f6b746"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e2b605ce243f3406bb1833fd92177ff6af7b20bd86c3354bc0f16d15639db8f"
   end
 
   depends_on "cmake" => :build
