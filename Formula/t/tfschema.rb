@@ -7,19 +7,26 @@ class Tfschema < Formula
   head "https://github.com/minamijoyo/tfschema.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb2e6864ff05a25ea2d3daa72e15154f0c05f4852924fa5cbea9a3f3ecc484fe"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "92f433e9430686b66551e8f35fe99717e0b67c6fc965010de6c4363759fc45d5"
   end
 
   depends_on "go" => :build
   depends_on "opentofu" => :test
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
     (testpath/"provider.tf").write "provider \"aws\" {}"
-    system Formula["opentofu"].bin/"tofu", "init"
+    system formula_opt_bin("opentofu")/"tofu", "init"
     assert_match "permissions_boundary", shell_output("#{bin}/tfschema resource show aws_iam_user")
 
     assert_match version.to_s, shell_output("#{bin}/tfschema --version")
