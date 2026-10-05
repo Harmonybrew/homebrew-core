@@ -6,7 +6,8 @@ class Vc4asm < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e83a81c4ec0c3da25240d7a58f30d8f615dda4aa0ab63846d28e5e40e7d727a3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4bdc4ce24fbf5edca70cf3648605c570de41f307b4ca636e81c797df5ed17158"
   end
 
   depends_on "cmake" => :build
@@ -15,7 +16,11 @@ class Vc4asm < Formula
   patch do
     url "https://github.com/maazl/vc4asm/commit/ff16f635b07e14b07c1de69bf322e3bf7feecd93.patch?full_index=1"
     sha256 "b4c6e87018aa512ff8398cc77bd3f80dd9aaca196c3da76a845db7e25eaac99b"
+    type :backport
+    resolves "https://github.com/maazl/vc4asm/pull/28"
   end
+
+  deny_network_access!
 
   def install
     # Upstream create a "CMakeCache.txt" directory in their tarball
