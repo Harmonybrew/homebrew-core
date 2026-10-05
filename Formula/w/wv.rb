@@ -12,7 +12,8 @@ class Wv < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "63a5de9903e70c868098222375bf318d5dfaed4f95e4933ca7e48bdc206f2195"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f292b58d2c195c12668869f1e5ca3697937616405fd69e1b35bda2df701897de"
   end
 
   depends_on "pkgconf" => :build
