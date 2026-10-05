@@ -15,7 +15,8 @@ class SlsaVerifier < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "11c75dfa3c637edaeac2bd5de224c5e3eb362c030c5114286d0f9a8b3f826002"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "796dabfe8b81e8c8bf44d119655e85621b2a0c81d4f08e91483cee928f96277b"
   end
 
   depends_on "go" => :build
