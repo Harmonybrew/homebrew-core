@@ -6,8 +6,8 @@ class Libzim < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "31a9d125af4fe6570ddd25f1ef14827a5d127e5647aa3affe31ce6518d0e30f6"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2f8da420744f4f51d5f7f1349d5d982656d8ec36fe8638b654869294658e69b"
   end
 
   depends_on "meson" => :build
