@@ -7,11 +7,14 @@ class Uncrustify < Formula
   head "https://github.com/uncrustify/uncrustify.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "20aab6214bbbff7c47a5f3a207c841b973d00abbe8d9e30f8f3da940b73219b4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "98083f0d727ebda8fa5ec18b26423d068fdda40e4c4c3afa3be5519f50334bb2"
   end
 
   depends_on "cmake" => :build
   uses_from_macos "python" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
