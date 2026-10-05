@@ -12,7 +12,8 @@ class Kubehound < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "59afe122db24267fefd6465a23747799046aad4ef6e9f9d324599b5dafa4c2fd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8395805f71925fa7f322d17576da0d5ba0dc8a72d391866f3fb647a88513ab90"
   end
 
   depends_on "go" => [:build, :test]
