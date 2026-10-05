@@ -4,7 +4,7 @@ class Entt < Formula
   url "https://github.com/skypjack/entt/archive/refs/tags/v3.16.0.tar.gz"
   sha256 "7d7b4037b737992342049ffab14f22fa10243e01664f8c3a0657aa247ac52f71"
   license "MIT"
-  head "https://github.com/skypjack/entt.git", branch: "master"
+  head "https://github.com/skypjack/entt.git", branch: "main"
 
   livecheck do
     url :stable
@@ -12,8 +12,8 @@ class Entt < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85bc51632a4bd5d803acaa69a1a2ddb8c34f06ac5dbc9385410a340f112a23b4"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "46449796e93c08e3ff155e1b29a2c70f2c3be5d07fc4b1ded32564e5b53daf23"
   end
 
   no_autobump! because: "newer version requires c++20 support"
@@ -21,6 +21,8 @@ class Entt < Formula
   depends_on "cmake" => :build
   depends_on "doxygen" => :build
   depends_on "pkgconf" => :test
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DENTT_INSTALL=ON", "-DENTT_BUILD_DOCS=ON", *std_cmake_args
