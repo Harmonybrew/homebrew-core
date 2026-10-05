@@ -12,9 +12,16 @@ class Mihomo < Formula
 
   depends_on "go" => :build
 
+  # `test do` block binds a local port
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w -buildid=
+      -buildid=
       -X "github.com/metacubex/mihomo/constant.Version=#{version}"
       -X "github.com/metacubex/mihomo/constant.BuildTime=#{time.iso8601}"
     ]
