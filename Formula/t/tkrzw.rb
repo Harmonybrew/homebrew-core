@@ -11,7 +11,8 @@ class Tkrzw < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6caafc09d65c75b2c2b358fa9d0ce6fbef4c682cafe1777b8d3a4b119fd31052"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a83790b987f6bcde657ca31efb549d40ce719958644f48e950ea74a14d8e9fcb"
   end
 
   depends_on "lz4"
@@ -21,6 +22,8 @@ class Tkrzw < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     # Don't add -lstdc++ to tkrzw_build_util and tkrzw.pc
