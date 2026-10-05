@@ -1,15 +1,18 @@
 class Faad2 < Formula
   desc "ISO AAC audio decoder"
-  homepage "https://sourceforge.net/projects/faac/"
+  homepage "https://freewareadvancedaudio.github.io"
   url "https://github.com/knik0/faad2/archive/refs/tags/2.11.3.tar.gz"
   sha256 "860ab62087e336c1844a70e33196c1790b525fb9a9e7b6ac4fab1a1a4e4d5ce8"
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "29b5a3d11c10691b171cc7578be4d1f0df7e379636448c03897a1fdc006c1082"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9596f7e6fffb4e115b644ef309de8e12b2989769e5df7c25c2f0efdda050b7dc"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
