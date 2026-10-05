@@ -11,7 +11,8 @@ class Lziprecover < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "790a80f27eeef9b0ecd1e716a592a44ab1cf26dff8123ccb491cf2e147c2f1ed"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2de30de2359842018090657e67a06eb2f826be25ffa78768bca79be6322a8033"
   end
 
   depends_on "lzip" => :test
