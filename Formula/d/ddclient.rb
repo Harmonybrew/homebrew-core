@@ -4,7 +4,6 @@ class Ddclient < Formula
   url "https://github.com/ddclient/ddclient/archive/refs/tags/v4.0.0.tar.gz"
   sha256 "4b37c99ac0011102d7db62f1ece7ff899b06df3d4b172e312703931a3c593c93"
   license "GPL-2.0-or-later"
-  head "https://github.com/ddclient/ddclient.git", branch: "main"
 
   livecheck do
     url :stable
@@ -12,15 +11,29 @@ class Ddclient < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "13882e1b2123ff2697191818b5cbad23b064b859e18a287b691a1866718b3769"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "58ffe84a66c9a48fe8ce6b2169fffcd483ad7c50d954604ed6af3a1fca719f27"
   end
 
-  depends_on "autoconf" => :build
-  depends_on "automake" => :build
+  head do
+    url "https://github.com/ddclient/ddclient.git", branch: "main"
+
+    depends_on "autoconf" => :build unless OS.ohos?
+    depends_on "automake" => :build unless OS.ohos?
+  end
+
+  # OHOS builds from the GitHub source archive, which has no generated
+  # `configure`, so the autotools are needed for stable builds too (upstream's
+  # release tarball ships `configure` and only needs them for HEAD).
+  depends_on "autoconf" => :build if OS.ohos?
+  depends_on "automake" => :build if OS.ohos?
 
   uses_from_macos "perl"
 
-  on_linux do
+  # OHOS keeps the Linux Perl module resources that upstream removed after
+  # ddclient dropped IO::Socket::INET6/IO::Socket::SSL and Homebrew's Perl
+  # started bundling JSON::PP; retain them so the OHOS build is unchanged.
+  if OS.ohos?
     depends_on "openssl@3"
     depends_on "zlib-ng-compat"
 
@@ -46,7 +59,11 @@ class Ddclient < Formula
   end
 
   def install
-    if OS.linux?
+    # OHOS builds from the source archive and must run autogen; upstream's
+    # release tarball already ships the generated `configure`.
+    system "./autogen" if build.head? || OS.ohos?
+
+    if OS.ohos?
       ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
       ENV["PERL_MM_USE_DEFAULT"] = "1"
       ENV["OPENSSL_PREFIX"] = Formula["openssl@3"].opt_prefix
@@ -59,7 +76,6 @@ class Ddclient < Formula
       end
     end
 
-    system "./autogen"
     system "./configure", "--sysconfdir=#{etc}", "--localstatedir=#{var}", "CURL=curl", *std_configure_args
     system "make", "install", "CURL=curl"
 
@@ -68,7 +84,7 @@ class Ddclient < Formula
     inreplace "sample-etc_cron.d_ddclient", "/usr/bin/ddclient", "#{opt_bin}/ddclient"
 
     doc.install %w[sample-ddclient-wrapper.sh sample-etc_cron.d_ddclient]
-    bin.env_script_all_files(libexec/"bin", PERL5LIB: ENV["PERL5LIB"]) if OS.linux?
+    bin.env_script_all_files(libexec/"bin", PERL5LIB: ENV["PERL5LIB"]) if OS.ohos?
 
     (var/"run").mkpath
     chmod "go-r", pkgetc/"ddclient.conf"
