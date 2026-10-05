@@ -18,6 +18,8 @@ class AzureStorageBlobsCpp < Formula
   depends_on "azure-core-cpp"
   depends_on "azure-storage-common-cpp"
 
+  deny_network_access!
+
   def install
     ENV["AZURE_SDK_DISABLE_AUTO_VCPKG"] = "1"
     system "cmake", "-S", "sdk/storage/azure-storage-blobs", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args
@@ -53,7 +55,7 @@ class AzureStorageBlobsCpp < Formula
     CPP
     system ENV.cxx, "-std=c++14", "test.cpp", "-o", "test",
                     "-L#{lib}", "-lazure-storage-blobs",
-                    "-L#{Formula["azure-core-cpp"].opt_lib}", "-lazure-core"
+                    "-L#{formula_opt_lib("azure-core-cpp")}", "-lazure-core"
     system "./test"
   end
 end
