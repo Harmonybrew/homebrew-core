@@ -1,13 +1,14 @@
 class Grpcurl < Formula
   desc "Like cURL, but for gRPC"
-  homepage "https://github.com/fullstorydev/grpcurl"
+  homepage "https://www.fullstory.com/resources/content/fullstory-engineering-blog/"
   url "https://github.com/fullstorydev/grpcurl/archive/refs/tags/v1.9.4.tar.gz"
   sha256 "bea899ba2f483a951bf40aa05d41e069dd2f7bfe52d2a229717abfdb5620cb7c"
   license "MIT"
   head "https://github.com/fullstorydev/grpcurl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7bf0eaac2c2c8c64974d951a0c2948fe09e61860808c3a7ceab4c68f712ac8c8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "645cc4f90b02eec41666dd1dee135774522bf97e8358a8479cc84d01254c60db"
   end
 
   # TODO: unpin go@1.26 when grpcurl supports go 1.27
@@ -21,7 +22,7 @@ class Grpcurl < Formula
   end
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}"), "./cmd/grpcurl"
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/grpcurl"
   end
 
   test do
