@@ -11,7 +11,8 @@ class Le < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2741e0297d71eaf5a142ec3a90a2653291b84c88aaa69ac58534bd27ae3b2afa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6d19a2f07d3d0846babe87dfcc6f4f33ba4594c4eeaae5d39c82415adddd7dc"
   end
 
   uses_from_macos "ncurses"
