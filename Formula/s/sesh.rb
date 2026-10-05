@@ -7,7 +7,8 @@ class Sesh < Formula
   head "https://github.com/joshmedeski/sesh.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a8fbd4b404597927e0f55ed5eb715990fc7fe35b4ba3d1b21cdc2a3dcc437cf7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4eea65508b29edc6a59013b57f3e1f1b5d36808a907c82eccd9923fcd38518ae"
   end
 
   depends_on "go" => :build
