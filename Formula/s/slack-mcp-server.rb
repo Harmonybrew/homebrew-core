@@ -7,7 +7,8 @@ class SlackMcpServer < Formula
   head "https://github.com/korotovsky/slack-mcp-server.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c296ebc53a47e72abd11d6b26ef9d757def456cc0374416cc44feea0aa610614"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2728d76cc455270e29b0e9452f36a45ffd2ec012c491bad2fd27481069f88ec0"
   end
 
   depends_on "go" => :build
