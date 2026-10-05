@@ -12,7 +12,8 @@ class Xmlsectool < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6804a03398a935e5b101ae696c3363a206915ba732d5695b046b1802cdecd8e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0131f26f38aa9aae3cda6e8130c8550508b16719ce0c59cfe22edee8db40dba8"
   end
 
   depends_on "openjdk"
