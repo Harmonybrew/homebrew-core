@@ -6,7 +6,8 @@ class TtyShare < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9515bfe67daf849bc1d86ada351ae07ebd1826917d3302016d8062b5feec2412"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "08edf5ce2d83884bc1c9ecb80d608460521f8679253c1e170234760e44fbf56e"
   end
 
   depends_on "go" => :build
