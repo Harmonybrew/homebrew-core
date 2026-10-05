@@ -7,14 +7,20 @@ class Moribito < Formula
   head "https://github.com/ericschmar/moribito.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c240dde81e5a85c19b8d09ed929db314cbac53cf0f0eac31507a13ce97ac0b85"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c5a00df1be0d319ad0d3ac4c44f56127f16e7c6a9fed5169bebaf54235c1c58"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/ericschmar/moribito/internal/version.Version=#{version}
       -X github.com/ericschmar/moribito/internal/version.Commit=#{tap.user}
       -X github.com/ericschmar/moribito/internal/version.Date=#{time.iso8601}
