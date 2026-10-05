@@ -7,7 +7,8 @@ class Nfdump < Formula
   head "https://github.com/phaag/nfdump.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "575570bb7712b15daefa902c5fbbe0fb1fb0cb5e1f4bfee67a64c55097205746"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a68b7d8de6fb43ae5866765c2d8a19df1372bc178327347fce510a85bb4044d3"
   end
 
   depends_on "autoconf" => :build
@@ -25,6 +26,10 @@ class Nfdump < Formula
   end
 
   def install
+    # FIXME: the macOS 27 SDK `fts.h` includes `<fts_compat.h>`, which resolves to the bundled
+    # `src/libnffile/fts_compat.h` instead, so build the bundled fts implementation there
+    ENV["ac_cv_header_fts_h"] = "no" if OS.mac? && MacOS.version >= :golden_gate
+
     system "./autogen.sh"
     system "./configure", "--enable-readpcap", "LEXLIB=", *std_configure_args
     system "make", "install"
