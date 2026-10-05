@@ -4,29 +4,44 @@ class Libmodbus < Formula
   url "https://github.com/stephane/libmodbus/archive/refs/tags/v3.2.0.tar.gz"
   sha256 "0c61007b2815daf452618f8b877d15cdcd376b71ad5dbd06b330d70f53b2ccaa"
   license "LGPL-2.1-or-later"
-  head "https://github.com/stephane/libmodbus.git", branch: "master"
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "1130a80aa446e8dc5c714ab4d49da8c8705cefe03760719d1d1570e82496f0d1"
   end
 
-  depends_on "autoconf" => :build
-  depends_on "automake" => :build
-  depends_on "libtool" => :build
+  head do
+    url "https://github.com/stephane/libmodbus.git", branch: "master"
+
+    depends_on "autoconf" => :build unless OS.ohos?
+    depends_on "automake" => :build unless OS.ohos?
+    depends_on "libtool" => :build unless OS.ohos?
+  end
+
+  # OHOS builds from the GitHub source archive, which has no generated
+  # `configure`, so the autotools are needed for stable builds too (upstream's
+  # release tarball ships `configure` and only needs them for HEAD).
+  depends_on "autoconf" => :build if OS.ohos?
+  depends_on "automake" => :build if OS.ohos?
+  depends_on "libtool" => :build if OS.ohos?
 
   # Fix build on OHOS (musl): <sys/ioctl.h> does not transitively include
   # <asm/ioctls.h> like glibc does, so TCGETS2/TCSETS2 are not visible.
   # Explicitly include <asm/ioctls.h> when using termios2.
-  patch do
-    file "Patches/libmodbus/0001-configure-ac-add-asm-ioctls-h-check.patch"
-  end
+  if OS.ohos?
+    patch do
+      file "Patches/libmodbus/0001-configure-ac-add-asm-ioctls-h-check.patch"
+    end
 
-  patch do
-    file "Patches/libmodbus/0002-modbus-rtu-include-asm-ioctls-h-for-TCGETS2.patch"
+    patch do
+      file "Patches/libmodbus/0002-modbus-rtu-include-asm-ioctls-h-for-TCGETS2.patch"
+    end
   end
 
   def install
-    system "./autogen.sh"
+    # OHOS builds from the source archive and must run `autogen.sh` first to
+    # generate the build system for stable builds as well as HEAD (upstream's
+    # release tarball already ships the generated `configure`).
+    system "./autogen.sh" if build.head? || OS.ohos?
     system "./configure", "--prefix=#{prefix}"
     system "make", "install"
   end
