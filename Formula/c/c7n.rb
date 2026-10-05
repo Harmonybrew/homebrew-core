@@ -2,7 +2,7 @@ class C7n < Formula
   include Language::Python::Virtualenv
 
   desc "Rules engine for cloud security, cost optimization, and governance"
-  homepage "https://github.com/cloud-custodian/cloud-custodian"
+  homepage "https://cloudcustodian.io"
   url "https://github.com/cloud-custodian/cloud-custodian/archive/refs/tags/0.9.52.0.tar.gz"
   sha256 "0994149695058bf9ebfcd345ee8e9d9261de9366856696c582611690e89912be"
   license "Apache-2.0"
@@ -14,7 +14,8 @@ class C7n < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "484d064c51e29be9e3a41cb85337673ce6a9999562e1985d31a7f4f3c910de55"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "10578a80b7353899d1db5124e5e5c7cd57255e43af641fae13db258399c9a75e"
   end
 
   depends_on "cryptography" => :no_linkage
