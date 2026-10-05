@@ -7,10 +7,17 @@ class Ratchet < Formula
   head "https://github.com/sethvargo/ratchet.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "da40b1b5ff715f65fa3f175dab3f1a74804dda8be09534de88724e582798e998"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ff82b8d919a419b1af5c3b82edd191c4ef738880b752aa68b33186f8c70de1d"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[
