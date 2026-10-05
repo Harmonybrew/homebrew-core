@@ -7,10 +7,13 @@ class Libdivide < Formula
   head "https://github.com/ridiculousfish/libdivide.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "74c34c0e3318a80649907f2bc4b120fae022198818f13605279e20571c5ce911"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d293292ab331e1b0fee889c5d2272a4365df3ed43e77059b747a74d6f39acf7b"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     # Skip `cmake --build`, as this is only for building tests.
