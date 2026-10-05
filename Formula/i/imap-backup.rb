@@ -11,7 +11,8 @@ class ImapBackup < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3394dc9dc913ef681dd5c780bbe1369b6598159b7151b294d64f2f42614c05ac"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3521a76b4800690d92c41077e470a7a0c9ef1340f2542145708b1160a338abb7"
   end
 
   depends_on "ruby"
