@@ -1,10 +1,14 @@
 class Pcapplusplus < Formula
   desc "C++ network sniffing, packet parsing and crafting framework"
   homepage "https://pcapplusplus.github.io"
-  url "https://github.com/seladb/PcapPlusPlus/archive/refs/tags/v26.07-test.tar.gz"
-  version "26.07-test"
-  sha256 "50502d988a97a6c1f8efc790769408b570f7652c3c312f1a35ea13ca61850c95"
+  url "https://github.com/seladb/PcapPlusPlus/archive/refs/tags/v26.07.tar.gz"
+  sha256 "58efbebde9df37134ca6abffdc585562155b7fc0937ced1fd6569a8c93a22ba6"
   license "Unlicense"
+
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "7f1e84de19a504799869bb3fabcc4454b0215d7ff52f9819e3f39bb2837c34e3"
@@ -12,6 +16,8 @@ class Pcapplusplus < Formula
 
   depends_on "cmake" => [:build, :test]
   uses_from_macos "libpcap"
+
+  deny_network_access!
 
   def install
     cmake_args = %w[
