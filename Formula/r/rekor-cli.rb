@@ -11,14 +11,20 @@ class RekorCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4008698f2e1ce17ec367c62d7080c639de485b9b93b39d66542bddd5bda7fe6e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1857068969bdfabdea2c4ece09ce3c8f508e4c7d9243b0a7800b914d973118e8"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X sigs.k8s.io/release-utils/version.gitVersion=#{version}
       -X sigs.k8s.io/release-utils/version.gitCommit=#{tap.user}
       -X sigs.k8s.io/release-utils/version.gitTreeState=#{tap.user}
