@@ -11,7 +11,8 @@ class AwsLc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea545a7ddf8f9f443c647aa88de516a5a1eb29a3d4847824102c81b8728e3ec1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "923d4fae126037b862ccd1871e827918792228e117e01b1dadd7849b1f895084"
   end
 
   keg_only "it conflicts with OpenSSL"
@@ -20,6 +21,8 @@ class AwsLc < Formula
   depends_on "go" => :build
 
   uses_from_macos "perl"
+
+  deny_network_access!
 
   def install
     args = %W[
