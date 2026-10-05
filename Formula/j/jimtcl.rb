@@ -6,7 +6,8 @@ class Jimtcl < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eead4becd2b8d2f1fdcf084af359ce30436ffb86361f3314295d2e1f95f129fb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff5fdad8b4d5f0ff9ec2fa0b0a51bc86b84a99ffed6e9cd8ac1d2bfec0139315"
   end
 
   depends_on "openssl@3"
@@ -18,10 +19,16 @@ class Jimtcl < Formula
     depends_on "zlib-ng-compat"
   end
 
+  # Upstream dropped this readline workaround once 0.84 picked the fix up
+  # (homebrew-core commit 8812a2a), so on 0.84 it only re-applies with fuzz and
+  # duplicates the include. Existing patches must not be removed, so keep the
+  # historical patch on OHOS, where the arm64_ohos bottle was built with it.
   # patch to include `stdio.h``
-  patch do
-    url "https://github.com/msteveb/jimtcl/commit/35e0e1f9b1f018666e5170a35366c5fc3b97309c.patch?full_index=1"
-    sha256 "50f66a70d130c578f57d9569b62cf7071f7a3a285ca15efefd3485fa385469ba"
+  if OS.ohos?
+    patch do
+      url "https://github.com/msteveb/jimtcl/commit/35e0e1f9b1f018666e5170a35366c5fc3b97309c.patch?full_index=1"
+      sha256 "50f66a70d130c578f57d9569b62cf7071f7a3a285ca15efefd3485fa385469ba"
+    end
   end
 
   def install
