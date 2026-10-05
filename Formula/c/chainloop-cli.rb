@@ -12,14 +12,20 @@ class ChainloopCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9790a2e626eb77809a6bc327c34ea624aa478a07e4ec918ca236261eeec6f476"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "083bcc70136e14c112715cb6b3c61b5559d6ea6ff439d435552762c6fc7fc7d0"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/chainloop-dev/chainloop/app/cli/cmd.Version=#{version}
     ]
     system "go", "build", *std_go_args(ldflags:, output: bin/"chainloop"), "./app/cli"
