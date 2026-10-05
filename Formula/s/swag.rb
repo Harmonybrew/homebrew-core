@@ -7,7 +7,8 @@ class Swag < Formula
   head "https://github.com/swaggo/swag.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e64edd43b2e51073b89f0560cae0e3aed640a7701249afd6cfe9974937c3e30"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7470493677f28352486e92a6b9039ef34e58649d7ff8dac2bc67e7ecbf4148d1"
   end
 
   depends_on "go" => :build
