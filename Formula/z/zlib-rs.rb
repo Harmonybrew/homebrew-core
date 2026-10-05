@@ -7,7 +7,8 @@ class ZlibRs < Formula
   head "https://github.com/trifectatechfoundation/zlib-rs.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed51cbc8f468ba42df3af2341940930a64b9d28b97f335ddbe17a6ab6b2bc2ff"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9327ad367048dc7e4c2d6649b6b79166b06fd9dd1073ef2d96625e96ebe41b7d"
   end
 
   depends_on "cargo-c" => :build
@@ -15,6 +16,14 @@ class ZlibRs < Formula
 
   on_linux do
     depends_on "zlib-ng-compat" => :test
+  end
+
+  # FIXME: needs to download a test resource. Brew changes are needed to
+  # allow `brew fetch` to handle this properly so it works in dependent tests
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", "libz-rs-sys-cdylib/Cargo.toml"
   end
 
   def install
@@ -33,7 +42,7 @@ class ZlibRs < Formula
     end
 
     testpath.install resource("zpipe.c")
-    ENV.append_to_cflags "-I#{Formula["zlib-ng-compat"].opt_include}" if OS.linux?
+    ENV.append_to_cflags "-I#{formula_opt_include("zlib-ng-compat")}" if OS.linux?
     system ENV.cc, "zpipe.c", *ENV.cflags.to_s.split, "-L#{lib}", "-lz_rs", "-o", "zpipe"
 
     text = "Hello, Homebrew!"
