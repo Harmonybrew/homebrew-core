@@ -6,9 +6,16 @@ class Zerolang < Formula
   license "Apache-2.0"
   head "https://github.com/vercel-labs/zero.git", branch: "main"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "aa0aac135ce0956a729d2216b6a8d160a6249cae73d8e1a642bec0074cd1f4c4"
   end
+
+  deny_network_access!
 
   def install
     system "make", "-C", "native/zero-c", "OUT=#{bin}/zero"
