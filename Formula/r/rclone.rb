@@ -13,11 +13,14 @@ class Rclone < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/rclone/rclone/fs.Version=v#{version}
-    ]
+    ldflags = %W[-X github.com/rclone/rclone/fs.Version=v#{version}]
     tags = "brew" if OS.mac?
     system "go", "build", *std_go_args(ldflags:, tags:)
     man1.install "rclone.1"
