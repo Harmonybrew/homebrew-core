@@ -19,13 +19,16 @@ class Ryelang < Formula
 
   conflicts_with "rye", because: "both install `rye` binaries"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"
 
-    ldflags = %W[
-      -s -w
-      -X github.com/refaktor/rye/runner.Version=#{version}
-    ]
+    ldflags = %W[-X github.com/refaktor/rye/runner.Version=#{version}]
 
     system "go", "build", *std_go_args(ldflags:, output: bin/"rye")
     bin.install_symlink "rye" => "ryelang" # for backward compatibility
@@ -34,10 +37,10 @@ class Ryelang < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/rye --version")
 
-    (testpath/"hello.rye").write <<~EOS
+    (testpath/"hello.rye").write <<~RYE
       "Hello World" .replace "World" "Mars" |print
       "12 8 12 16 8 6" .load .unique .sum |print
-    EOS
+    RYE
     assert_path_exists testpath/"hello.rye"
     output = shell_output("#{bin}/rye hello.rye 2>&1")
     assert_match "Hello Mars\n42", output.strip
