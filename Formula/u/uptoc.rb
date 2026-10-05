@@ -7,13 +7,20 @@ class Uptoc < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "87772bc3bbedd62a608f80661665362c19013834973218b60ac6e7a6fc23e5cd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8269e0a0b33662f36d7b555cc9f2702ceace1c33144a8699d161e12e459c3d9"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.release=#{version} -X main.commit=#{Utils.git_head} -X main.repo=#{stable.url}"
+    ldflags = "-X main.release=#{version} -X main.commit=#{Utils.git_head} -X main.repo=#{stable.url}"
     system "go", "build", *std_go_args(ldflags:), "./cmd"
   end
 
