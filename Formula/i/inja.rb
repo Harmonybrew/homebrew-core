@@ -7,7 +7,8 @@ class Inja < Formula
   head "https://github.com/pantor/inja.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "435dee3280c17a0441cc9748089407c8f1c49e147eada50326c38b044ddac445"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "03aca0433700d3ab1434f015c16c4b3f2aa590b55dacd98ccc9337c48d9e3a2f"
   end
 
   depends_on "cmake" => :build
