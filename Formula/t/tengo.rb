@@ -6,17 +6,20 @@ class Tengo < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7abad40383e487cc673637a45fe54139abd601b0da1c805a86da0172e0380b92"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ea48db3df2a2c82fc55ccb14718abd82a1dd48220a840dcd62b6bb661e55696"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/tengo"
+    system "go", "build", *std_go_args, "./cmd/tengo"
   end
 
   test do
-    (testpath/"main.tengo").write <<~EOS
+    (testpath/"main.tengo").write <<~TENGO
       fmt := import("fmt")
 
       each := func(seq, fn) {
@@ -30,7 +33,7 @@ class Tengo < Formula
 
       fmt.println(sum(0, [1, 2, 3]))   // "6"
       fmt.println(sum("", [1, 2, 3]))  // "123"
-    EOS
+    TENGO
     assert_equal "6\n123\n", shell_output("#{bin}/tengo #{testpath}/main.tengo")
   end
 end
