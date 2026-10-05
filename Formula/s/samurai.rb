@@ -10,22 +10,29 @@ class Samurai < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "7933fcf9434103dfde0f943936e1161c45b5c426ceecda75001918f5f8cecba2"
   end
 
+  # Upstream dropped this historical librt patch and now passes `LDLIBS=` on
+  # macOS from `install` instead. Existing patches must not be removed, so keep
+  # the patch on OHOS, where the arm64_ohos bottle was built with it applied.
   # Only link librt on Linux, upstream PR ref, https://github.com/michaelforney/samurai/pull/121
-  patch do
-    url "https://github.com/michaelforney/samurai/commit/d17ee9ae9448731e7707b4af5824453298ce69d9.patch?full_index=1"
-    sha256 "16d65b7857f982085a76d9594ad8899a2b6a2743cb9b8379747cded6facc8dd3"
+  if OS.ohos?
+    patch do
+      url "https://github.com/michaelforney/samurai/commit/d17ee9ae9448731e7707b4af5824453298ce69d9.patch?full_index=1"
+      sha256 "16d65b7857f982085a76d9594ad8899a2b6a2743cb9b8379747cded6facc8dd3"
+    end
   end
 
   def install
-    system "make", "PREFIX=#{prefix}", "install"
+    args = ["PREFIX=#{prefix}"]
+    args << "LDLIBS=" if OS.mac?
+    system "make", "install", *args
   end
 
   test do
-    (testpath/"build.ninja").write <<~EOS
+    (testpath/"build.ninja").write <<~NINJA
       rule cc
         command = #{ENV.cc} $in -o $out
       build hello: cc hello.c
-    EOS
+    NINJA
     (testpath/"hello.c").write <<~C
       #include <stdio.h>
       int main() {
