@@ -12,10 +12,13 @@ class Vramsteg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e109e3ce799bd6a98733e5e34a0bea71550f90e439cefb153a138ffcf745ec5e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b5cfbbc789f72252b1f47d58d0bb4f19a51bfa9f88312ec665e591f136ac62e6"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     # Workaround for CMake 4 until following commit is in a release:
