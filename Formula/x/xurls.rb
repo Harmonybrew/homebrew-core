@@ -7,7 +7,8 @@ class Xurls < Formula
   head "https://github.com/mvdan/xurls.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "81ee42e795e9b5bd73a203c927dad456541c0334fc1c415fef5a8cd0a16f5a61"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d271367ead35f06c68d3cf335d872df2eea0f0b586e08ebc26907b66876020d"
   end
 
   depends_on "go" => :build
