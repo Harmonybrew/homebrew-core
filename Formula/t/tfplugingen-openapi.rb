@@ -12,9 +12,15 @@ class TfplugingenOpenapi < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     commit = build.head? ? Utils.git_short_head : tap.user
-    ldflags = "-s -w -X main.commit=#{commit} -X main.version=#{version}"
+    ldflags = "-X main.commit=#{commit} -X main.version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/tfplugingen-openapi"
   end
 
