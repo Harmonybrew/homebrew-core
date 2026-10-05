@@ -6,7 +6,8 @@ class TreeSitterPython < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d33c4b47408eda5ff73b1be7dd0f7b7e02148a38896b673c8cbac52b6dde7aea"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d76049b977b84a149468fa5d1e63a131183fb0c39f37bfd305d61a0e5bdee19a"
   end
 
   depends_on "tree-sitter" => :test
@@ -47,8 +48,8 @@ class TreeSitterPython < Formula
       }
     C
     system ENV.cc, "test.c",
-                   "-I#{include}", "-I#{Formula["tree-sitter"].opt_include}",
-                   "-L#{lib}", "-L#{Formula["tree-sitter"].opt_lib}",
+                   "-I#{include}", "-I#{formula_opt_include("tree-sitter")}",
+                   "-L#{lib}", "-L#{formula_opt_lib("tree-sitter")}",
                    "-ltree-sitter", "-ltree-sitter-python",
                    "-o", "test"
     expected = "(module (expression_statement (integer)))"
