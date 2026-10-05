@@ -8,7 +8,8 @@ class Mhonarc < Formula
   head "https://github.com/sympa-community/mhonarc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c71003466291ac45590b088106ed3678109d0067934882b584a26e5e7826f5c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86dbddcabe125a70d88516984a328b4d50af6246691cdc66cd68af4ae16f59a7"
   end
 
   depends_on "perl"
