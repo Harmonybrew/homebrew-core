@@ -12,8 +12,14 @@ class TotpCli < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
 
     bash_completion.install "autocomplete/bash_autocomplete" => "totp-cli"
     zsh_completion.install "autocomplete/zsh_autocomplete" => "_totp-cli"
