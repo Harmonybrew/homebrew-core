@@ -12,13 +12,20 @@ class Ksops < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4d2774d26270d826afd49146d7f4cced67dd6cf5cf3a0aae289e6107311574e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c48d95d69d0dd9661805746e5a63ad1fe91c92c8f46c76de0208af515ee9fabd"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
