@@ -12,8 +12,14 @@ class PolicyEngine < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/snyk/policy-engine/pkg/version.Version=#{version}"
+    ldflags = "-X github.com/snyk/policy-engine/pkg/version.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"policy-engine", shell_parameter_format: :cobra)
