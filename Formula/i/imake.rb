@@ -11,7 +11,8 @@ class Imake < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdf5fc6440bcdc4868c0e245864296b5ec202e7a7950c37fc951ef456ce2ca3b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4973cfbd0b91662c18fc2c704299ed76d80c6f5658eac233190771f680cc6ad"
   end
 
   depends_on "meson" => :build
@@ -29,7 +30,7 @@ class Imake < Formula
     ENV.deparallelize
 
     # imake runtime is broken when used with clang's cpp
-    cpp_program = Formula["tradcpp"].opt_bin/"tradcpp"
+    cpp_program = formula_opt_bin("tradcpp")/"tradcpp"
     (buildpath/"imakemdep.h").append_lines <<~C
       #define DEFAULT_CPP "#{cpp_program}"
       #undef USE_CC_E"
@@ -56,6 +57,6 @@ class Imake < Formula
   test do
     # Use pipe_output because the return code is unimportant here.
     output = pipe_output("#{bin}/imake -v -s/dev/null -f/dev/null -T/dev/null 2>&1")
-    assert_match "#{Formula["tradcpp"].opt_bin}/tradcpp", output
+    assert_match "#{formula_opt_bin("tradcpp")}/tradcpp", output
   end
 end
