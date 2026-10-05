@@ -7,13 +7,20 @@ class LsLint < Formula
   head "https://github.com/loeffel-io/ls-lint.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d2e3e7dabfc0954a327da65a3942df16e7ec6c063cb40c9291689f45f55c9b51"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d7195a770736c3994e3bccc2e1277857d1f74467d5fd9ae630f119d86a8eb1a"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.Version=#{version}"), "./cmd/ls_lint"
+    system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}"), "./cmd/ls_lint"
     pkgshare.install ".ls-lint.yml"
   end
 
