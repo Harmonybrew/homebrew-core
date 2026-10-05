@@ -7,7 +7,8 @@ class Yajl < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7913e818c9246ef9887b62fc52ba52a8060e6a3bf822c37fc4f0ac9c26722459"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e863dd36f9da4127a2458bbd6d27afa35dd4a90ce7c299280fed10e064b2a74d"
   end
 
   depends_on "cmake" => :build
@@ -17,6 +18,8 @@ class Yajl < Formula
     url "https://github.com/lloyd/yajl/commit/6fe59ca50dfd65bdb3d1c87a27245b2dd1a072f9.patch?full_index=1"
     sha256 "b059e4181aca7c50c71924632b5e1dc263ea05a2e7fc6def095c0cc65398282c"
   end
+
+  deny_network_access!
 
   def install
     ENV.deparallelize
