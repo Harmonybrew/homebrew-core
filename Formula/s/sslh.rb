@@ -7,12 +7,15 @@ class Sslh < Formula
   head "https://github.com/yrutschle/sslh.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a1807520bc79304c5c97e315bda6d2e14e582a0d7c03b852ed1e66f81936ef9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "23ea9259fa005cc6e976ec1c84a5848cfe0acf479382aad5f00f255e1c9f0adf"
   end
 
   depends_on "libconfig"
   depends_on "libev"
   depends_on "pcre2"
+
+  allow_network_access! :test
 
   def install
     system "./configure", *std_configure_args
@@ -33,7 +36,6 @@ class Sslh < Formula
     end
 
     sleep 1
-    sleep 5 if OS.mac? && Hardware::CPU.intel?
     assert_equal "Hello world!", shell_output("curl -s http://localhost:#{listen_port}")
   ensure
     Process.kill "TERM", pid
