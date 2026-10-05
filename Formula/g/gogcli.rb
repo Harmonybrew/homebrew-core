@@ -12,9 +12,14 @@ class Gogcli < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/steipete/gogcli/internal/cmd.version=#{version}
       -X github.com/steipete/gogcli/internal/cmd.commit=#{tap.user}
       -X github.com/steipete/gogcli/internal/cmd.date=#{time.iso8601}
