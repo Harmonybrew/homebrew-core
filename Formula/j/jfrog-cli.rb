@@ -16,13 +16,20 @@ class JfrogCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "74035ff4047f81e657737d3b542fb626dafe03f243f6a84d2979c5cc1a78f0fa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "63a4733805d2a4a547a5c66bec44419e776cdfcee555c183abba5374f0c013ca"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w", output: bin/"jf")
+    system "go", "build", *std_go_args(output: bin/"jf")
     bin.install_symlink "jf" => "jfrog"
 
     generate_completions_from_executable(bin/"jf", "completion")
