@@ -13,7 +13,8 @@ class Pike < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "96419d25dfcdc4b72c44dc2927c25636c0ae22d210121d599fa67779f12fdfa8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b8a5d58d5d77ec8f0fff24d61c279bb795a0de3fb81946739bff93ba18c7ebdf"
   end
 
   depends_on "gmp"
