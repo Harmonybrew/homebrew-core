@@ -7,7 +7,8 @@ class Grizzly < Formula
   head "https://github.com/grafana/grizzly.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0d5798478abacc24372b2bc9b6cf75c75722e9ee728e8d29743e2440bf1a952"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5bed69ee04790425e5ad8e8d9396e523f7c73b459988a3419b7a65dbfd5046b4"
   end
 
   # https://github.com/grafana/grizzly/pull/613
