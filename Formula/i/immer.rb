@@ -11,11 +11,14 @@ class Immer < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7798ff824cf56efa362059cff273c576c89e47a44583db05484f58991cc024f0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "34c144d8039409b6648776e33c7242f810f5ac06426bf48c58009bb2944af491"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
+
+  deny_network_access!
 
   def install
     args = %w[
