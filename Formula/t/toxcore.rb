@@ -9,7 +9,8 @@ class Toxcore < Formula
   head "https://github.com/TokTok/c-toxcore.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a127648679ce7de1146eabb200f323ac45d7d714c9d7899b0e87d4658ed91b71"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aca07a000413305b5a93a2793e387f91ec4cd7fe65c41057abac86d5515b6788"
   end
 
   depends_on "cmake" => :build
