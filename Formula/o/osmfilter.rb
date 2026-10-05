@@ -8,7 +8,8 @@ class Osmfilter < Formula
   head "https://gitlab.com/osm-c-tools/osmctools.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "771940f0cd520bcf74d13dabed9329eb9e092106a0f642296b2f9e9183acf811"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27408b3883b2a4926ed7a6f0d92be0d15cf2e48f351f2fff737dc1888bdbc662"
   end
 
   depends_on "autoconf" => :build
