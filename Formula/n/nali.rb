@@ -7,13 +7,14 @@ class Nali < Formula
   head "https://github.com/zu1k/nali.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "49038d568b741dce4ca74b3f8deabe5f3e12bcfd59104e680b7ae8d5f8d748e0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "af32c098887710c27ff60eb24d826656e195a47c1500793efe39c9cdc894dd01"
   end
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
     generate_completions_from_executable(bin/"nali", shell_parameter_format: :cobra)
   end
 
