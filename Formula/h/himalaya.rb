@@ -7,7 +7,8 @@ class Himalaya < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdc2acb2175912bcfaeb6ec453b38aa594c5bc3dfa620d377c4f253c507dae57"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "66029fa9fae55faba94822a1ab383e5703472ffbd728721153cb22b0d6c6c439"
   end
 
   depends_on "pkgconf" => :build
