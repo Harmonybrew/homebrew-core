@@ -7,7 +7,8 @@ class Yatas < Formula
   head "https://github.com/padok-team/yatas.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a1bfd7af440f23f462b90a6711042b09b501efe2764765c16db8c9f2b58f5fbe"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "42a0ae64fbd5f190c470f777c97991bc8680ab0f481c86d9b1a92f72a352d409"
   end
 
   depends_on "go" => :build
