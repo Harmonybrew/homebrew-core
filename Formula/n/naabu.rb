@@ -14,10 +14,16 @@ class Naabu < Formula
 
   uses_from_macos "libpcap"
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/naabu"
+    system "go", "build", *std_go_args, "./cmd/naabu"
   end
 
   test do
