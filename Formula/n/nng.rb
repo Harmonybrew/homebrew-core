@@ -11,7 +11,8 @@ class Nng < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8cf47698c43bbb6fb5d52d04e197d14ad01a53273a8eb9a37ba704c0a7e225e6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ffb9481d42a63bc763537b0460038bee6b07306765b3bbaf0a7a6837720fe6c5"
   end
 
   depends_on "asciidoctor" => :build
