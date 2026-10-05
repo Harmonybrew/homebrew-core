@@ -12,7 +12,8 @@ class TreeSitterAT025 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "237b49bbecbe84c2a9102b56737b0a2a49284489481f198f68fc86facec0898b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "656b7dd1f1d29ab949c23ea69d332cef7a28c3d80b132a3b8ae666d311dab3e3"
   end
 
   keg_only :versioned_formula
