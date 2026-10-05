@@ -7,7 +7,8 @@ class Liqoctl < Formula
   head "https://github.com/liqotech/liqo.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f2fb28fc507b9526383a021320bf58b048ddf24873ec252f56299e4a0dad7a38"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "21df24d9ed9476ae7f20414edc63bd22f713c812c647d38b403daa2c19903b59"
   end
 
   depends_on "go" => :build
