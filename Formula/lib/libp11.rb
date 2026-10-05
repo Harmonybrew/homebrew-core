@@ -12,7 +12,8 @@ class Libp11 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "775df0cb64277963a1fe0ed722267c68f03f8d8789e58f99fbdbb21d6d82425f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c8bc05764ac81ed7d1a5f60e8cc45110af6f0c118ea0c1cd5a33262a54589f7"
   end
 
   head do
