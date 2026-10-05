@@ -7,13 +7,20 @@ class Gtree < Formula
   head "https://github.com/ddddddO/gtree.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "af8bc3b0b64ae1c94219c278a759ac0d364efbf5cd4bc293ca9a09d3b0a52fca"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c28fb1ad0cf9c80c28f18e1e0a6ec91b1ce0c0d765e54e47fe0bdbd3367baad"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.Version=#{version} -X main.Revision=#{tap.user}"
+    ldflags = "-X main.Version=#{version} -X main.Revision=#{tap.user}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/gtree"
   end
 
