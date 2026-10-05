@@ -7,7 +7,8 @@ class ThePlatinumSearcher < Formula
   head "https://github.com/monochromegane/the_platinum_searcher.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a3096d74ce03dd79d8c99d91cbcbaf16528f061dcf3c6c940a24f525459403d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b73e523c3122e2e5c10c3d77653bbd8dd7e9ea7e2d92f9fb55b7461ed446e4e"
   end
 
   depends_on "go" => :build
