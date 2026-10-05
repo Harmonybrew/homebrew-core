@@ -9,7 +9,8 @@ class McpProxy < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aef14a908ce328c8f1ee0c4b791429f153a5e72c3681cff73fa17c39739f6a18"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5bfdafb066717f4ffb3a55f3e2e92f83f7f5c6680fef342780192f903f93bbdd"
   end
 
   depends_on "certifi" => :no_linkage
@@ -18,7 +19,9 @@ class McpProxy < Formula
   depends_on "python@3.14"
   depends_on "rpds-py" => :no_linkage
 
-  pypi_packages exclude_packages: %w[certifi cryptography pydantic rpds-py]
+  # TODO: Remove the MCP 1.x pin when upstream supports MCP 2.x: https://github.com/sparfenyuk/mcp-proxy/issues/235
+  pypi_packages extra_packages:   "mcp<2",
+                exclude_packages: %w[certifi cryptography pydantic rpds-py]
 
   resource "anyio" do
     url "https://files.pythonhosted.org/packages/19/14/2c5dd9f512b66549ae92767a9c7b330ae88e1932ca57876909410251fe13/anyio-4.13.0.tar.gz"
