@@ -7,7 +7,8 @@ class Tfk8s < Formula
   head "https://github.com/jrhouston/tfk8s.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "919f1ce67a6f8f41033e683cf3ede6804e0e8b8e36900fe08bc2b643742d7cff"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6e271d003a300759d2bfe6b8e313ac4c5790719c35038a917fa56e9cafabd95"
   end
 
   depends_on "go" => :build
