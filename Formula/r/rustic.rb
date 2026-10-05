@@ -7,14 +7,19 @@ class Rustic < Formula
   head "https://github.com/rustic-rs/rustic.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb74c53925d4589b71a09382da446c2d742f877f9decd590c8643bfbcbb8ce3e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "37fc0ad7d933feefe963f41227d1ac8b075033e4cbc9a1f788caa6776dac6267"
   end
 
-  depends_on "cmake" => :build
+  # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
+  # aws-lc-sys build path requires (upstream images have it preinstalled).
+  depends_on "cmake" => :build if OS.ohos?
   depends_on "rust" => :build
 
   def install
-    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
+    # HarmonyOS: superenv overrides the `-O0` that aws-lc-sys' CPU Jitter RNG
+    # needs, so opt out of building that entropy source.
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
     system "cargo", "install", *std_cargo_args
     generate_completions_from_executable(bin/"rustic", "completions")
   end
