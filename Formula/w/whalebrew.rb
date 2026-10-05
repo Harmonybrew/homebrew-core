@@ -7,7 +7,8 @@ class Whalebrew < Formula
   head "https://github.com/whalebrew/whalebrew.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "017a70da5495045ec20d8e2ef9bfc99af1acd5d1ebd06ae34692a4d70621bfbb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "da3c45f79f961078a401eb0fd4b9bae3b3fab386804fe5403a44576c4493af29"
   end
 
   depends_on "go" => :build
