@@ -6,7 +6,8 @@ class Pedump < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6eaf92ef39b946600b0c03f992da5d5e931d29b880b16b1b0b24910baf106121"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8be16ab7895217e34547f5d5cb77db66ae11c61ff47dcad00ba83e1c3920ee5"
   end
 
   depends_on "ruby"
