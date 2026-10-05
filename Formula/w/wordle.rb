@@ -7,7 +7,8 @@ class Wordle < Formula
   license "AGPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "17e283f531f476a6c09eaec35d65d11662b1d5179bc075bdc5449112fedb1448"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d04ea005c92444b98a68a68adbb444b656d44b1cb78a0903e08ce757eda4e911"
   end
 
   depends_on "go" => :build
