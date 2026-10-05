@@ -7,7 +7,8 @@ class OpenclClhppHeaders < Formula
   head "https://github.com/KhronosGroup/OpenCL-CLHPP.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9481d2dfcee1a87b4f4832c3a8648753f1231c25d8b7950a263b873124ce7681"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26c3bf73d0fc9fd1c41a7b1a79149d0265caa3361277260b27c70182e156a4fd"
   end
 
   keg_only :shadowed_by_macos, "macOS provides OpenCL.framework"
