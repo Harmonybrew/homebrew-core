@@ -7,16 +7,22 @@ class Kuttl < Formula
   head "https://github.com/kudobuilder/kuttl.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e72b11f78cf80c7f73dcc7f14c91516a1b121db2bb3421715e72ad0730c25e4f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3f9653438091342644866e019254ead3cd90a9c2f25528957ad4d93e52205d7"
   end
 
   depends_on "go" => :build
   depends_on "kubernetes-cli" => :test
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     project = "github.com/kudobuilder/kuttl"
     ldflags = %W[
-      -s -w
       -X #{project}/internal/version.gitVersion=v#{version}
       -X #{project}/internal/version.gitCommit=#{tap.user}
       -X #{project}/internal/version.buildDate=#{time.iso8601}
@@ -31,7 +37,7 @@ class Kuttl < Formula
     assert_match version.to_s, version_output
     assert_match stable.specs[:revision].to_s, version_output
 
-    kubectl = Formula["kubernetes-cli"].opt_bin / "kubectl"
+    kubectl = formula_opt_bin("kubernetes-cli") / "kubectl"
     assert_equal version_output, shell_output("#{kubectl} kuttl version")
 
     (testpath / "kuttl-test.yaml").write <<~YAML
