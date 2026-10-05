@@ -17,6 +17,13 @@ class Syncthing < Formula
 
   depends_on "go" => :build
 
+  # `test do` block binds local ports for config generation
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     build_version = build.head? ? "v0.0.0-#{version}" : "v#{version}"
     system "go", "run", "build.go", "--version", build_version, "--no-upgrade", "tar"
