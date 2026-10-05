@@ -9,7 +9,8 @@ class Pipdeptree < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5cd4f5e25bc1ea111b298d93e7b55b12c77278522665a69d68cea5984259c455"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab22e72604e4982c47300d452a84ac1237ab13cf885d9893a2ead28ebf352c88"
   end
 
   depends_on "meson" => :build
@@ -106,7 +107,7 @@ class Pipdeptree < Formula
   end
 
   def install
-    venv = virtualenv_create(libexec, "python3.14")
+    venv = virtualenv_create(libexec, python3)
     venv.pip_install resources.reject { |r| r.name == "meson-python" }
     # meson-python self-hosts via backend-path; without isolation it uses brew meson and ninja
     venv.pip_install resource("meson-python"), build_isolation: false
