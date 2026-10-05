@@ -7,7 +7,8 @@ class Libcoap < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "af1afe612ab69973bfcac6e0f50e2543d3dab121cc173072fa762c642277a611"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4eb7e3f804de285fc6d2c839f157891449b59b326593e04fb887f42f0bc710d0"
   end
 
   depends_on "autoconf" => :build
