@@ -6,14 +6,15 @@ class JxlOxide < Formula
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2e4408041b6283d4b2677efef0f6ef15415bd71c2cd7cbfeaac9f9e7cb0a70f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f571a69f4aafc5f200d109c433051ec4a78b0454d9cc4cf2a7e6aaa0916e630f"
   end
 
   depends_on "rust" => :build
   depends_on "little-cms2"
 
   def install
-    ENV["LCMS2_LIB_DIR"] = Formula["little-cms2"].opt_lib.to_s
+    ENV["LCMS2_LIB_DIR"] = formula_opt_lib("little-cms2").to_s
     system "cargo", "install", *std_cargo_args(path: "crates/jxl-oxide-cli")
   end
 
