@@ -8,7 +8,8 @@ class Regula < Formula
   head "https://github.com/fugue/regula.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd54d9f9f2544ec6cdfaade36d2e034316d5f49f91c94e27569fd80ba74ecfda"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e5ffa3941db58af1223b1f8acc54d70db94e43be01816c3409ece068b13ed5bd"
   end
 
   deprecate! date: "2025-04-27", because: :repo_archived, replacement_formula: "policy-engine"
