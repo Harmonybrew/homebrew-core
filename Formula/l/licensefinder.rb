@@ -10,7 +10,8 @@ class Licensefinder < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1747b032598fc447ad679ace92cefdac825a212aa6ad2b8e6904ff05da34d65e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf6d5b286342e237657d3ee382db62632fc77fcb3d2dcd6a15605d414ea679e0"
   end
 
   depends_on "ruby"
