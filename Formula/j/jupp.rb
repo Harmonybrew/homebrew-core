@@ -13,7 +13,8 @@ class Jupp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9825e95c1d9131c0af5957faa2e864cded539758e52881e14773f837acb97556"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3007113b1fad3ed3686b943594256466c545ff1698c971eccc4c6ecc074aafbb"
   end
 
   depends_on "autoconf" => :build
