@@ -7,13 +7,20 @@ class Rdb < Formula
   head "https://github.com/HDT3213/rdb.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3179b346d426a047bd27d9ff61433752640e89373b733e9a8dccbf012a75f18a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a43d96218fb08efeb3584695952e715dc5f20d0cbe75e27a01fd2de154290cfd"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
     pkgshare.install "cases"
   end
 
