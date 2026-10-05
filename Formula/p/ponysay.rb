@@ -19,7 +19,8 @@ class Ponysay < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e53fa80de64abed920520118d11391192e4ba4577065bdec5a287fc2bb2a3b4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cfa3d3bc23ad5ef9089f9633ad5603c59df872e30f7448238faaa2417ab57623"
   end
 
   depends_on "gzip" => :build
