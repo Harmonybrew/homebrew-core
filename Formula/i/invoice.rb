@@ -7,10 +7,17 @@ class Invoice < Formula
   head "https://github.com/maaslalani/invoice.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e1267670d3aa40631fc91ab5857fba839ef8ee565e9a355a89c85646e5b630b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0f65366c7e6c9851c831f67dbde151d42f60bf72c58f31cdec8c7f1d0e259dc"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args
