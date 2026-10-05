@@ -12,7 +12,8 @@ class Infracost < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9f09b1da1399db5d21c0a1126a5cd7541d2cbfc285e289475d78646d02f6e0e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "85573e391ddb0e3531053ee0cc57c2d6e5bf14d524d7359aace617a762b7ed32"
   end
 
   depends_on "go" => :build
