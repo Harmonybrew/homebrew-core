@@ -7,7 +7,8 @@ class Kubespy < Formula
   head "https://github.com/pulumi/kubespy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "59f72fa7a32295027646a1d3864b1e0ba903f9fa57840d6c38188573439eb51f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6c2c03f3a5143591487f01eea72234d08c13232d7824383fd0e5484fe07023b"
   end
 
   depends_on "go" => :build
