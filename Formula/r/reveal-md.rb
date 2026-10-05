@@ -19,8 +19,10 @@ class RevealMd < Formula
     os = OS.kernel_name.downcase
     arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch.to_s
     node_modules = libexec/"lib/node_modules/reveal-md/node_modules"
-    node_modules.glob("{bare-fs,bare-os,bare-url}/prebuilds/*")
+    node_modules.glob("{bare-fs,bare-os,bare-path,bare-url}/prebuilds/*")
                 .each { |dir| rm_r(dir) if dir.basename.to_s != "#{os}-#{arch}" }
+
+    deuniversalize_machos node_modules/"fsevents/fsevents.node" if OS.mac?
   end
 
   test do
@@ -29,7 +31,6 @@ class RevealMd < Formula
     output_log = testpath/"output.log"
     pid = spawn bin/"reveal-md", testpath/"test.md", [:out, :err] => output_log.to_s
     sleep 8
-    sleep 8 if OS.mac? && Hardware::CPU.intel?
     assert_match "Serving reveal.js", output_log.read
 
     assert_match version.to_s, shell_output("#{bin}/reveal-md --version")
