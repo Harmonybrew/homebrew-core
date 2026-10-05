@@ -13,7 +13,8 @@ class Rcm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1267afbcfad58dceecfa3cf4b46d02b78c0d15fc3c9ce0d20ab6d8c7158014a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f44890a1bb06e119953f9d66662a56f9c4f293b55ddaa7e3fd6cd34f08a5f09a"
   end
 
   def install
@@ -24,11 +25,6 @@ class Rcm < Formula
 
   test do
     (testpath/".dotfiles").mkdir
-    (testpath/".gitconfig").write <<~EOS
-      [user]
-      	name = Test User
-      	email = test@test.com
-    EOS
     assert_match(/(Moving|Linking)\.\.\./x, shell_output("#{bin}/mkrc -v ~/.gitconfig"))
   end
 end
