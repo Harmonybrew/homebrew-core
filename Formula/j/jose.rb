@@ -6,14 +6,19 @@ class Jose < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2fb034e5dda3b75ced534d3176dfb77c36d18634f3b5b1a147c1aeb8ee8b933b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1f5952fced4791192f11c9976f0d355a08d9c7711d3650f6ab7d8cb3b04b25e"
   end
 
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
   depends_on "jansson"
-  depends_on "openssl@3"
+
+  # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
+  # dependencies/build behavior of the existing formula and bottle.
+  depends_on "openssl@3" if OS.ohos?
+  depends_on "openssl@4" unless OS.ohos?
 
   on_linux do
     depends_on "zlib-ng-compat"
