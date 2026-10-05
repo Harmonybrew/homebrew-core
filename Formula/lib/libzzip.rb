@@ -6,7 +6,8 @@ class Libzzip < Formula
   license any_of: ["LGPL-2.0-or-later", "MPL-1.1"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0b14e7ec5879af21207aa405845515987adb2449c3117c474928d98f02eb17d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "04c867469d1c66dc7143db416778aa144cca75c60f7cab0a0b10e388c837451d"
   end
 
   depends_on "cmake" => :build
@@ -18,6 +19,8 @@ class Libzzip < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     args = %W[
