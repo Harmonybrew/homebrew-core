@@ -12,8 +12,8 @@ class Bender < Formula
   no_autobump! because: "newer version requires ohos-sdk with full c++20 support" if OS.ohos?
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b89a65f870a383cca7e4977b8f18b77d2446070c1e7439622cc33d91827e06a0"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c2e3d6310572bca65597176c21d05faebb22bc7034d0ae6ecbceb53206868a9"
   end
 
   depends_on "rust" => :build
