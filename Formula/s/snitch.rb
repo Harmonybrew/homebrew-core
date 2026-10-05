@@ -7,14 +7,20 @@ class Snitch < Formula
   head "https://github.com/karol-broda/snitch.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d952befee2f4e25ade2f588b918f67f6287337fe68c05d5767ee392632641be9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d6a61c6798de27d900e60ee658c40bfd9a48fb18474069ca8954cf2fd2ee590"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/karol-broda/snitch/cmd.Version=#{version}
       -X github.com/karol-broda/snitch/cmd.Date=#{time.iso8601}
       -X github.com/karol-broda/snitch/cmd.Commit=#{tap.user}
