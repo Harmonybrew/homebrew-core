@@ -12,11 +12,14 @@ class Yeet < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/TecharoHQ/yeet.Version=#{version}
-    ]
+    ldflags = %W[-X github.com/TecharoHQ/yeet.Version=#{version}]
     system "go", "build", *std_go_args(ldflags:), "./cmd/yeet"
   end
 
