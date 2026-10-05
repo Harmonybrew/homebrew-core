@@ -16,7 +16,8 @@ class Openh264 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ebfa5b6dab057a2804ff3a771665d2af4f7032881ec1f2cb5941636e381fde88"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "65945f77cfaf01171a5f41b5f5a1f2186e9f07e9eacb42211cebfe4e548a4db4"
   end
 
   # OHOS build recipe keeps nasm so the evaluated OHOS dependency set is unchanged.
