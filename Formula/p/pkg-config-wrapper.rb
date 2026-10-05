@@ -12,14 +12,21 @@ class PkgConfigWrapper < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7446fc6dd4270959f139a2ab001fa87915d0c926df31e9aa720aea9bd6b8d728"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0d735cb827c1d1ce72fe41dc519d63cabb1877172559423db60df7fb964e891"
   end
 
   depends_on "go" => :build
   depends_on "pkgconf"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
