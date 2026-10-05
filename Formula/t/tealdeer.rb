@@ -7,7 +7,8 @@ class Tealdeer < Formula
   head "https://github.com/tealdeer-rs/tealdeer.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f38385341318c543eb3b6cfd573a35a691237cca435b7fececcf9086f58ed770"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eef552ffeb679f3018261593a3c3dc862114d94fe408dfc2c04c14a5e5fe3cf0"
   end
 
   depends_on "rust" => :build
