@@ -6,7 +6,8 @@ class Pbzip2 < Formula
   license "bzip2-1.0.6"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2163a632c919c239245a853244be1dfe5463bc9d29081723bbc4e0600c6fdcbf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "00728a1d20a0df6d8f44bf103e220a943564b6e8e23c7bb7de54e25eb53c9703"
   end
 
   uses_from_macos "bzip2"
@@ -19,7 +20,14 @@ class Pbzip2 < Formula
 
   def install
     # Workaround for Xcode 16 (Clang 16) and non-macOS Clang
-    ENV.append "CXXFLAGS", "-Wno-reserved-user-defined-literal"
+    if OS.ohos?
+      # The OHOS SDK clang does not report an Apple-style build number, so the
+      # upstream clang_build_version guard cannot be relied on here.
+      ENV.append "CXXFLAGS", "-Wno-reserved-user-defined-literal"
+    else
+      # Workaround for Xcode 16 (Clang 16)
+      ENV.append "CXXFLAGS", "-Wno-reserved-user-defined-literal" if DevelopmentTools.clang_build_version >= 1600
+    end
 
     # C++20 is required for char8_t in the patch.
     ENV.append "CXXFLAGS", "-std=c++20" if OS.mac?
