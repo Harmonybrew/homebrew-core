@@ -7,7 +7,8 @@ class Secp256k1 < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0951ba81fda8166e1028c56c4fbaeda4111305ac080fe496ab8f16519c06d7b4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c3b23ed905f2d39f218bbe75cd5e8ac37525d1999c687013137eb68926c2217"
   end
 
   depends_on "autoconf" => [:build]
