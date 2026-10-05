@@ -7,7 +7,8 @@ class Humanlog < Formula
   head "https://github.com/humanlogio/humanlog.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "abb512cd5460ae4f68823aeacda03a2defe1fa573edff65a970f96cb5057415c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d800aa674985ddabd11b69edf7591c631f55e6dbdeb161c1f0a45d04c3ca679b"
   end
 
   depends_on "go" => :build
