@@ -6,7 +6,8 @@ class Ly < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "beda0574abbc4085c01c59c33c605d92849e21bd73e5abca20e0d5636a32c4a4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c8a8fe021f6e64d695e5eb71ba81f196a9155537ff9f7c86a994a5f82d41334"
   end
 
   depends_on "python@3.14"
