@@ -1,6 +1,6 @@
 class CppPeglib < Formula
   desc "Header-only PEG (Parsing Expression Grammars) library for C++"
-  homepage "https://github.com/yhirose/cpp-peglib"
+  homepage "https://yhirose.github.io/cpp-peglib/"
   url "https://github.com/yhirose/cpp-peglib/archive/refs/tags/v1.18.0.tar.gz"
   sha256 "35cfae68f6e828f066df3c3c9ecce53765a67f780133c96a39f6dc49c8973c62"
   license "MIT"
@@ -10,6 +10,8 @@ class CppPeglib < Formula
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = %w[
