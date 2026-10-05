@@ -7,7 +7,8 @@ class Yamlfmt < Formula
   head "https://github.com/google/yamlfmt.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "56a7ea41b27c64987939ee31b77769c09e5d5e6d3ac8d8dda24728cb5b3e8786"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "85898d189152ae52fa0ab4fc0b741210ce33b7af88adc34645271ab89f9059cf"
   end
 
   depends_on "go" => :build
