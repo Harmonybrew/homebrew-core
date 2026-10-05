@@ -19,9 +19,14 @@ class Zssh < Formula
   depends_on "libtool"  => :build
   depends_on "lrzsz"
 
+  deny_network_access!
+
   def install
     # Workaround for Xcode 15
     ENV.append_to_cflags "-Wno-incompatible-function-pointer-types" if DevelopmentTools.clang_build_version >= 1500
+
+    # C23 breaks K&R-style function definitions
+    ENV.append_to_cflags "-std=gnu17" if DevelopmentTools.clang_build_version >= 1700
 
     rm_r "lrzsz-0.12.20"
 
