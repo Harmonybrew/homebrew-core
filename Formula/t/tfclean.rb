@@ -7,14 +7,20 @@ class Tfclean < Formula
   head "https://github.com/takaishi/tfclean.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "201ae062289698de3481248f52dbe800522022074fcdb134e7c245876067244a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4928914b72f5a6458abbe9790804b61ecdf1658952fa900150ff6573c82fad1"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/takaishi/tfclean.Version=#{version}
       -X github.com/takaishi/tfclean.Revision=#{tap.user}
       -X github.com/takaishi/tfclean/cmd/tfclean.Version=#{version}
@@ -27,7 +33,7 @@ class Tfclean < Formula
     assert_match version.to_s, shell_output("#{bin}/tfclean --version")
 
     # https://github.com/opentofu/opentofu/blob/main/internal/command/e2etest/testdata/tf-provider/test.tfstate
-    (testpath/"test.tfstate").write <<~EOS
+    (testpath/"test.tfstate").write <<~JSON
       {
         "version": 4,
         "terraform_version": "0.13.0",
@@ -41,7 +47,7 @@ class Tfclean < Formula
         },
         "resources": []
       }
-    EOS
+    JSON
 
     system bin/"tfclean", testpath, "--tfstate=#{testpath}/test.tfstate"
   end
