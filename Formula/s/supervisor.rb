@@ -9,7 +9,8 @@ class Supervisor < Formula
   head "https://github.com/Supervisor/supervisor.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "05aae2e2b096bf559a36f786658aadbef62d811ef057a279324e8fc733478dbd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6398b9adfd5e71e14f42823d0baaae498eee5f89adad73375f3b94b2682b21a"
   end
 
   depends_on "python@3.14"
