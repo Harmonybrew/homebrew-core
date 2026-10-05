@@ -7,7 +7,8 @@ class Ncmdump < Formula
   head "https://github.com/taurusxin/ncmdump.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c2d6913196b27aaef73a5ca620b2c6f4de5688e3a2d71af24f36bfc670a614c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b42bca022e4f61951b7b418bc9934f25ddbe08926f44a335bb9b8a975d31f4d"
   end
 
   depends_on "cmake" => :build
