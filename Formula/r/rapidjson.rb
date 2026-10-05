@@ -12,22 +12,29 @@ class Rapidjson < Formula
     patch do
       url "https://github.com/Tencent/rapidjson/commit/9bd618f545ab647e2c3bcbf2f1d87423d6edf800.patch?full_index=1"
       sha256 "ce341a69d6c17852fddd5469b6aabe995fd5e3830379c12746a18c3ae858e0e1"
+      type :backport
+      resolves "https://github.com/Tencent/rapidjson/pull/719"
     end
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1470239caed617c81ba6d17ef3d63cd97ec66e0473a6f36497baa86c26d5fef1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b9c30b847f2ae108b80a0960f74647a787098060772267d0e8de7c6325defa93"
   end
 
   depends_on "cmake" => :build
 
   def install
-    system "cmake", "-S", ".", "-B", "build",
-                    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
-                    "-DRAPIDJSON_BUILD_DOC=OFF",
-                    "-DRAPIDJSON_BUILD_EXAMPLES=OFF",
-                    "-DRAPIDJSON_BUILD_TESTS=OFF",
-                    *std_cmake_args
+    args = %w[
+      -DRAPIDJSON_BUILD_DOC=OFF
+      -DRAPIDJSON_BUILD_EXAMPLES=OFF
+      -DRAPIDJSON_BUILD_TESTS=OFF
+    ]
+    # rapidjson 1.1.0 declares `cmake_minimum_required(VERSION 2.8)`, which is an error under
+    # CMake 4+. Upstream ships a pre-CMake-4 `all` bottle and carries no workaround, but the
+    # OHOS build compiles from source, so keep this workaround on OHOS only.
+    args.unshift("-DCMAKE_POLICY_VERSION_MINIMUM=3.5") if OS.ohos?
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--install", "build"
   end
 
