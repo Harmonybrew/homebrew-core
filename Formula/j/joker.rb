@@ -7,7 +7,8 @@ class Joker < Formula
   head "https://github.com/candid82/joker.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "26162601e2cd4c5414c2260b5d38b32271facd60933777df349e0b048c72723d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd4f1fb859b5b06304b3596504c5d177bb9e4c551d396437d0e3b360bbc6607f"
   end
 
   depends_on "go" => :build
