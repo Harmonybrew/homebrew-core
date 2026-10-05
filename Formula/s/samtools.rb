@@ -7,7 +7,8 @@ class Samtools < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4e10f8548d7074d37b636078c007632223fee0dbf420c26ab382ab1d3e1eb7e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f495a24e2b8ea6d28be757bdd6d8d391d61bc8e43245c3f40864013861478117"
   end
 
   depends_on "htslib"
