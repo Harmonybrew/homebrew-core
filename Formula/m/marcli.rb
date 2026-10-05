@@ -12,8 +12,14 @@ class Marcli < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/marcli"
+    system "go", "build", *std_go_args, "./cmd/marcli"
   end
 
   test do
