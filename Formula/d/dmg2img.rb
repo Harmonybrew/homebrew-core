@@ -17,10 +17,14 @@ class Dmg2img < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "095cd0d434a9dc208dc6654698ec368cbc742b6be28b4893d6e87f0c1b1613cf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2bb8c0ef61e014a9bd02c93cef9ad6baf6fbe70760cbd90922714215b635ca5"
   end
 
-  depends_on "openssl@3"
+  # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
+  # dependencies/build behavior of the existing formula and bottle.
+  depends_on "openssl@3" if OS.ohos?
+  depends_on "openssl@4" unless OS.ohos?
 
   uses_from_macos "bzip2"
 
@@ -32,6 +36,7 @@ class Dmg2img < Formula
   patch :p0 do
     url "https://raw.githubusercontent.com/Homebrew/homebrew-core/1cf441a0/Patches/dmg2img/openssl-3.diff"
     sha256 "bd57e74ecb562197abfeca8f17d0622125a911dd4580472ff53e0f0793f9da1c"
+    type :unofficial
   end
 
   def install
