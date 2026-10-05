@@ -12,11 +12,14 @@ class Libebml < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "15486de65f803b4ac3405d10dbb8953d27e9a4a7966cdc177139f76a3186e9cd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "591d6cbbe16d452f1a6e4a46ee4ce3e9a2a1e30e0191f134e181d6a84afff0ac"
   end
 
   depends_on "cmake" => :build
   depends_on "utf8cpp" => :build
+
+  deny_network_access!
 
   def install
     args = %w[-DBUILD_SHARED_LIBS=ON]
