@@ -4,6 +4,7 @@ class Stunnel < Formula
   url "https://www.stunnel.org/downloads/stunnel-5.82.tar.gz"
   sha256 "8e7438ccd6b3a2ab05182d0846e112a56a7f557ecdee40de07bf67820008bef7"
   license "GPL-2.0-or-later"
+  revision 1
 
   livecheck do
     url "https://www.stunnel.org/downloads.html"
@@ -14,25 +15,27 @@ class Stunnel < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "02c8e3737dd7dc3ad18f97b0c6a0a9bf844c9bc4f48526f9d19a389ae5077ff3"
   end
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
+
+  deny_network_access!
 
   def install
-    system "./configure", "--disable-dependency-tracking",
+    openssl = "openssl@4"
+    system "./configure", "--disable-libwrap",
                           "--disable-silent-rules",
-                          "--prefix=#{prefix}",
+                          "--disable-systemd",
                           "--sysconfdir=#{etc}",
                           "--localstatedir=#{var}",
                           "--mandir=#{man}",
-                          "--disable-libwrap",
-                          "--disable-systemd",
-                          "--with-ssl=#{Formula["openssl@3"].opt_prefix}"
+                          "--with-ssl=#{formula_opt_prefix(openssl)}",
+                          *std_configure_args
     system "make", "install"
 
     # This programmatically recreates pem creation used in the tools Makefile
     # which would usually require interactivity to resolve.
     cd "tools" do
       system "dd", "if=/dev/urandom", "of=stunnel.rnd", "bs=256", "count=1"
-      system "#{Formula["openssl@3"].opt_bin}/openssl", "req",
+      system "#{formula_opt_bin(openssl)}/openssl", "req",
         "-new", "-x509",
         "-days", "365",
         "-rand", "stunnel.rnd",
@@ -69,12 +72,19 @@ class Stunnel < Formula
   test do
     user = if OS.mac?
       "nobody"
+    elsif OS.ohos? && ENV["USER"].to_s.empty?
+      # The OHOS CI runner does not set `USER`, which would leave an empty
+      # `setuid`/`setgid` and make stunnel refuse to start.
+      Etc.getpwuid(Process.uid).name
     else
       ENV["USER"]
     end
-    (testpath/"tstunnel.conf").write <<~EOS
+    # Harmonybrew: stunnel only writes to stderr in foreground mode, so OHOS
+    # needs `foreground = yes` to capture the startup log instead of syslog.
+    foreground = "foreground = yes" if OS.ohos?
+    (testpath/"tstunnel.conf").write <<~CONF
       cert = #{etc}/stunnel/stunnel.pem
-      foreground = yes
+      #{foreground}
 
       setuid = #{user}
       setgid = #{user}
@@ -86,8 +96,10 @@ class Stunnel < Formula
       [imaps]
       accept  = 993
       connect = 143
-    EOS
+    CONF
 
-    assert_match "successful", pipe_output("timeout 1s #{bin}/stunnel #{testpath}/tstunnel.conf 2>&1")
+    # Harmonybrew: foreground mode keeps running, so bound the OHOS test runtime.
+    command = OS.ohos? ? "timeout 1s #{bin}/stunnel" : "#{bin}/stunnel"
+    assert_match "successful", pipe_output("#{command} #{testpath}/tstunnel.conf 2>&1")
   end
 end
