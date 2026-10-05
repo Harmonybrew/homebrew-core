@@ -6,13 +6,20 @@ class PowerlineGo < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "08b1fc26cc1de61ef982f983962bed0e5fa8f29127366ec0967de9f1dd2c6cee"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b05f235bfc4f5e93b4c2dad043fa0f5a90a73c6d901847cfe4d928ba9bbb0069"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
