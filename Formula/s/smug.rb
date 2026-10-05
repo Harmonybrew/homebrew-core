@@ -6,13 +6,20 @@ class Smug < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "60a3efeada94a9d3aab80dd32d696098d6860741452aebb3ffe48944e57826c3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "67aedb0cc8b3586928535c2399a2b6142e4c73d5404d9a1c59146d248c1591d3"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
 
     bash_completion.install "completion/smug.bash" => "smug"
     fish_completion.install "completion/smug.fish"
