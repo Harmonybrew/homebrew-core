@@ -7,7 +7,8 @@ class Scalaenv < Formula
   head "https://github.com/scalaenv/scalaenv.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "38b2b5c8d43b5f197147ab53c25c1296d38942b07dec88d5a7ba19629ffa11f1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1bd36fba7ec235f234cc65bfff07732dafd6946f4b264f24f537d7deffaebf67"
   end
 
   def install
