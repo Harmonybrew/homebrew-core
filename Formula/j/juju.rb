@@ -8,14 +8,21 @@ class Juju < Formula
   head "https://github.com/juju/juju.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2275005b5594a0d945dbd51fa02a99563f7c77530b116c14b194976dbdb50f32"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "16105ba25c2ff02b3a6395cfb9a08da378c881025b677f786c0ca81f40046148"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/juju"
-    system "go", "build", *std_go_args(output: bin/"juju-metadata", ldflags: "-s -w"), "./cmd/plugins/juju-metadata"
+    system "go", "build", *std_go_args, "./cmd/juju"
+    system "go", "build", *std_go_args(output: bin/"juju-metadata"), "./cmd/plugins/juju-metadata"
     bash_completion.install "etc/bash_completion.d/juju"
   end
 
