@@ -11,8 +11,14 @@ class Toxiproxy < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/Shopify/toxiproxy/v2.Version=#{version}"
+    ldflags = "-X github.com/Shopify/toxiproxy/v2.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:, output: bin/"toxiproxy-server"), "./cmd/server"
     system "go", "build", *std_go_args(ldflags:, output: bin/"toxiproxy-cli"), "./cmd/cli"
   end
