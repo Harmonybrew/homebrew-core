@@ -13,7 +13,8 @@ class Scc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4fb52101d35e21643149b0cdcc636826dbc04086600c2f53122f7745057d5a19"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3f2f0ed0463457f7eb4ac0e96e2451aba7237f73266d6c3ce643b90b284bdf2"
   end
 
   depends_on "go" => :build
