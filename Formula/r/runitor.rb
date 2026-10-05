@@ -12,7 +12,8 @@ class Runitor < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "477271dd7f7347ad1a762271952a5869838a8ee8c7431ca9b9018b6d5c8e4bc3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec5292c58c55425dd532e5865be7d716ecd4a6db28dfc13b3dab72690a32210a"
   end
 
   depends_on "go" => :build
