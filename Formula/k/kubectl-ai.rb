@@ -12,7 +12,8 @@ class KubectlAi < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "abaf2dbf5712efc4258e167ac10cf5d9f0ad4897668bc753a581ceecbce5a953"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b7c09293b4cf348a28ff7e688a3e9e9580b4531385d61136dfd3f2aaf8ea4c1f"
   end
 
   depends_on "go" => :build
