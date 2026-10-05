@@ -22,32 +22,51 @@ class Openbao < Formula
 
   conflicts_with "bao", because: "both install `bao` binaries"
 
-  def install
-    # Build ui assets
-    cd "ui" do
-      ENV.prepend_path "PATH", formula_opt_libexec("node@22")/"bin" # for pnpm
+  # `test do` block runs a local server
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+
+    if OS.ohos?
       # pnpm 11 no longer reads `packageManager` or `pnpm.overrides` from package.json.
       # Move overrides to pnpm-workspace.yaml and strip stale fields to avoid
       # identity-verification failures on platforms without @pnpm/exe binaries (e.g. openharmony).
       # Ref: https://github.com/pnpm/pnpm/issues/13622
-      pkg_json = JSON.parse(File.read("package.json"))
-      if (overrides = pkg_json.dig("pnpm", "overrides"))
-        File.open("pnpm-workspace.yaml", "a") do |f|
-          f.puts
-          f.puts "overrides:"
-          overrides.each { |k, v| f.puts "  \"#{k}\": #{v}" }
+      cd "ui" do
+        ENV.prepend_path "PATH", formula_opt_libexec("node@22")/"bin" # for pnpm
+        pkg_json = JSON.parse(File.read("package.json"))
+        if (overrides = pkg_json.dig("pnpm", "overrides"))
+          File.open("pnpm-workspace.yaml", "a") do |f|
+            f.puts
+            f.puts "overrides:"
+            overrides.each { |k, v| f.puts "  \"#{k}\": #{v}" }
+          end
+          pkg_json["pnpm"].delete("overrides")
+          pkg_json["pnpm"].empty? && pkg_json.delete("pnpm")
         end
-        pkg_json["pnpm"].delete("overrides")
-        pkg_json["pnpm"].empty? && pkg_json.delete("pnpm")
+        pkg_json.delete("packageManager")
+        File.write("package.json", JSON.pretty_generate(pkg_json) + "\n")
+        system "pnpm", "install", "--no-frozen-lockfile"
       end
-      pkg_json.delete("packageManager")
-      File.write("package.json", JSON.pretty_generate(pkg_json) + "\n")
-      system "pnpm", "install", "--no-frozen-lockfile"
-      system "pnpm", "build"
+    else
+      cd "ui" do
+        ENV.prepend_path "PATH", formula_opt_libexec("node@22")/"bin" # for pnpm
+        # Prevent pnpm from downloading another copy due to `packageManager` field
+        (buildpath/"ui/pnpm-workspace.yaml").append_lines "managePackageManagerVersions: false"
+        system "pnpm", "install", "--frozen-lockfile"
+      end
+    end
+  end
+
+  def install
+    # Build ui assets
+    cd "ui" do
+      ENV.prepend_path "PATH", formula_opt_libexec("node@22")/"bin" # for pnpm
+      system "pnpm", "--offline", "build"
     end
 
     ldflags = %W[
-      -s -w
       -X github.com/openbao/openbao/version.fullVersion=#{version}
       -X github.com/openbao/openbao/version.GitCommit=#{Utils.git_head}
       -X github.com/openbao/openbao/version.BuildDate=#{time.iso8601}
