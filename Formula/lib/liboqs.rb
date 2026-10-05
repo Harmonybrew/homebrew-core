@@ -11,7 +11,8 @@ class Liboqs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "17493788f56262e37f9cfb42022d8c1c15e3ab981fd8c30a3df1c605aa4a1e7a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91ad23f70d0bc4f47b8c370586ea035482408bb85def133644f0ad3904029ef9"
   end
 
   depends_on "cmake" => :build
@@ -19,10 +20,12 @@ class Liboqs < Formula
   depends_on "ninja" => :build
   depends_on "openssl@3"
 
+  deny_network_access!
+
   def install
     args = %W[
       -DOQS_USE_OPENSSL=ON
-      -DOPENSSL_ROOT_DIR=#{Formula["openssl@3"].opt_prefix}
+      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@3")}
     ]
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
@@ -35,8 +38,8 @@ class Liboqs < Formula
   test do
     cp pkgshare/"tests/example_kem.c", "test.c"
     system ENV.cc, "test.c",
-                  "-I#{Formula["openssl@3"].include}", "-I#{include}",
-                  "-L#{Formula["openssl@3"].lib}", "-L#{lib}",
+                  "-I#{formula_opt_include("openssl@3")}", "-I#{include}",
+                  "-L#{formula_opt_lib("openssl@3")}", "-L#{lib}",
                   "-loqs", "-lssl", "-lcrypto", "-o", "test"
     assert_match "operations completed", shell_output("./test")
   end
