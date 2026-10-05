@@ -6,7 +6,8 @@ class Replxx < Formula
   license all_of: ["BSD-3-Clause", "Unicode-TOU"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "913c9cb9ef38e55bd2069a72cf2340e81a9cce3d9c263e75165361d3b84d4760"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b9dcc0fe0b345aad2efd5c58304023ca1b95ac16e3276e164c367bf4893664dc"
   end
 
   depends_on "cmake" => :build
