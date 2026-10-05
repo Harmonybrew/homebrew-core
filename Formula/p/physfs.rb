@@ -18,6 +18,8 @@ class Physfs < Formula
     depends_on "readline"
   end
 
+  deny_network_access!
+
   def install
     # Workaround for CMake 4.0+. Remove on next release.
     if build.stable?
@@ -37,11 +39,11 @@ class Physfs < Formula
   test do
     (testpath/"test.txt").write "homebrew"
     system "zip", "test.zip", "test.txt"
-    (testpath/"test").write <<~EOS
+    test = <<~EOS
       addarchive test.zip 1
       cat test.txt
     EOS
-    output = shell_output("#{bin}/test_physfs < test 2>&1")
+    output = pipe_output("#{bin}/test_physfs 2>&1", test, 0)
     expected = if OS.mac?
       "Successful.\nhomebrew"
     else
