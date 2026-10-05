@@ -15,14 +15,20 @@ class Massdriver < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c38050cd67be2c0fb5915cb14605c3e977450823e01f5f4150913b41dd89656d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0abcd28c2fd114de911987f8d81f8e4421aa58f4bc44dcaed88afefd4064a141"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/massdriver-cloud/mass/internal/version.version=#{version}
       -X github.com/massdriver-cloud/mass/internal/version.gitSHA=#{tap.user}
     ]
