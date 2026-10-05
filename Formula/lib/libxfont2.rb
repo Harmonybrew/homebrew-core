@@ -6,7 +6,8 @@ class Libxfont2 < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e2828ad29b24cadaa05ac505854def3e6ad377586a920f7cf6b0879b08159ed"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6cbaedd6ac30407c6191ed74bb622b266b9b7102b214a8583ec63bc8f42ab6e7"
   end
 
   depends_on "pkgconf" => :build
