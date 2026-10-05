@@ -40,8 +40,10 @@ class Augeas < Formula
 
   uses_from_macos "libxml2"
 
+  deny_network_access!
+
   def install
-    ENV.append "LDFLAGS", "-L#{Formula["readline"].opt_lib}"
+    ENV.append "LDFLAGS", "-L#{formula_opt_lib("readline")}"
 
     configure = build.head? ? "./autogen.sh" : "./configure"
     system configure, *std_configure_args
@@ -62,16 +64,14 @@ class Augeas < Formula
       192.168.0.1 brew.sh test
     EOS
 
-    expected_augtool_output = <<~EOS
+    assert_equal <<~EOS, shell_output("#{bin}/augtool --root #{testpath} 'print /files/etc/hosts/1'")
       /files/etc/hosts/1
       /files/etc/hosts/1/ipaddr = "192.168.0.1"
       /files/etc/hosts/1/canonical = "brew.sh"
       /files/etc/hosts/1/alias = "test"
     EOS
-    assert_equal expected_augtool_output,
-                 shell_output("#{bin}/augtool --root #{testpath} 'print /files/etc/hosts/1'")
 
-    expected_augprint_output = <<~EOS
+    assert_equal <<~EOS, shell_output("#{bin}/augprint --lens=hosts --target=/etc/hosts #{testpath}/etc/hosts")
       setm /augeas/load/*[incl='/etc/hosts' and label() != 'hosts']/excl '/etc/hosts'
       transform hosts incl /etc/hosts
       load-file /etc/hosts
@@ -79,7 +79,5 @@ class Augeas < Formula
       set /files/etc/hosts/seq::*[ipaddr='192.168.0.1']/canonical 'brew.sh'
       set /files/etc/hosts/seq::*[ipaddr='192.168.0.1']/alias 'test'
     EOS
-    assert_equal expected_augprint_output,
-                 shell_output("#{bin}/augprint --lens=hosts --target=/etc/hosts #{testpath}/etc/hosts")
   end
 end
