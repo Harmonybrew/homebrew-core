@@ -6,7 +6,10 @@ class Bender < Formula
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/pulp-platform/bender.git", branch: "master"
 
-  no_autobump! because: "newer version requires ohos-sdk with full c++20 support"
+  # OHOS's SDK lacks full C++20 support, so newer bender releases (which pull in the
+  # `bender-slang` crate) cannot be packaged here. Keep the pin OHOS-only so that the
+  # upstream autobump behaviour is preserved on non-OHOS platforms.
+  no_autobump! because: "newer version requires ohos-sdk with full c++20 support" if OS.ohos?
 
   bottle do
     rebuild 1
