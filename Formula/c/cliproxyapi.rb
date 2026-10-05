@@ -18,9 +18,15 @@ class Cliproxyapi < Formula
 
   depends_on "go" => :build
 
+  # `test do` block needs local sockets for the login flow
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X main.Version=#{version}
       -X main.Commit=#{tap.user}
       -X main.BuildDate=#{time.iso8601}
