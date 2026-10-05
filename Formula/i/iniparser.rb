@@ -11,7 +11,12 @@ class Iniparser < Formula
   end
 
   depends_on "cmake" => :build
-  depends_on "doxygen" => :build
+  # Harmonybrew: OHOS builds have always carried the doxygen build dependency
+  # (upstream no longer declares it); keep the OHOS dependency set and the
+  # existing bottle's build behaviour unchanged while following upstream elsewhere.
+  depends_on "doxygen" => :build if OS.ohos?
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
