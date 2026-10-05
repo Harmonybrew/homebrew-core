@@ -12,7 +12,8 @@ class Po4a < Formula
   head "https://github.com/mquinson/po4a.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e64c0f3303335f0b3213fb5260ea1f381436b6d27fbbf68a02dc03f2b8939d3b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1669337ff5f5166077b2bdce65a3137879301ca294ec682f1dc847db83378ded"
   end
 
   depends_on "docbook-xsl" => :build
@@ -118,7 +119,7 @@ class Po4a < Formula
         # Workaround for macOS perl as MakeMaker can only search libraries in perl compile-time paths
         # Issue ref: https://github.com/Perl-Toolchain-Gang/ExtUtils-MakeMaker/issues/277
         if OS.mac? && r.name == "Locale::gettext"
-          inreplace "Makefile.PL", '$libs = "-lintl"', "$libs = \"-L#{Formula["gettext"].opt_lib} -lintl\""
+          inreplace "Makefile.PL", '$libs = "-lintl"', "$libs = \"-L#{formula_opt_lib("gettext")} -lintl\""
         end
 
         if File.exist?("Makefile.PL")
