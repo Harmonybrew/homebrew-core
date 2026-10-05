@@ -6,7 +6,8 @@ class Sift < Formula
   license "GPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6afe0dbb6d4c128b044e0d1cd08facc68b12a7c75f6055fb645a9d32bfb31679"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d937a172752aee888c44533c46d8f03d8072d7b5b849b602855cf5f065e1e395"
   end
 
   depends_on "go" => :build
