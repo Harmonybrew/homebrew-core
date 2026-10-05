@@ -6,7 +6,8 @@ class Pgweb < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "720ca4ea8502180e2d8bfd5aa0769d861779279b4f46ca3f1735459eec7abc8f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c62f00a05cfe48dbb02dfe24999abec819f5edd9547e0bfd88c869e7a5e0a9a"
   end
 
   depends_on "go" => :build
