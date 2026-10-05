@@ -7,10 +7,13 @@ class Zork < Formula
   head "https://github.com/devshane/zork.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "32dd7ff61d49f5016de4ed6ccfa5c90ee64f01955c051d697ce497affb137718"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2cd4411a40a4d2d85e3a58f2aed73936b0d32059a5ea925293285d4415ee5c63"
   end
 
   uses_from_macos "ncurses"
+
+  deny_network_access!
 
   def install
     system "make", "DATADIR=#{share}", "BINDIR=#{bin}"
