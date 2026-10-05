@@ -7,7 +7,8 @@ class Stormlib < Formula
   head "https://github.com/ladislav-zezula/StormLib.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6ba4c402cc7dd0c78f86d843f47d46c1afbe23f3530b187b400ab12d96084c5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dba18bd242fd3aec19d730b622fb1b2659d588a7274188e9572e718e2bd61c9e"
   end
 
   depends_on "cmake" => :build
@@ -20,6 +21,8 @@ class Stormlib < Formula
 
   # prevents cmake from trying to write to /Library/Frameworks/
   patch :DATA
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build/static", *std_cmake_args
