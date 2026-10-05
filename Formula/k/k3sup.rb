@@ -13,7 +13,8 @@ class K3sup < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f7dde91f618a70cf519b04742107cc6b821336adbddc0f18eb504a4c7076299"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b0e3a9e56d06ea31c4ae007af198e7da7ca72640a1e1a4037343b88b805398e"
   end
 
   depends_on "go" => :build
