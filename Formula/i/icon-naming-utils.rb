@@ -14,8 +14,8 @@ class IconNamingUtils < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "65799eaf25b183613f1690fc532507fa6033eeae9f4d7f6486cf3ff8a0d61467"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "20dea6ac91dc93d3d5e8ade2a5e424de48ae7521ce06c475f68257ba41bb05c2"
   end
 
   depends_on "pkgconf" => :test
