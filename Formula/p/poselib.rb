@@ -6,11 +6,14 @@ class Poselib < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b48cc1547a40122a6ee349443775bf00e03e27601c2811df3d51550ef17d458b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b87beefc98e17a4385c9bb936748941c2599bd4d71474ad17ce6ad6da4d599e"
   end
 
   depends_on "cmake" => :build
   depends_on "eigen"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args
@@ -62,7 +65,7 @@ class Poselib < Formula
       }
     CPP
     system ENV.cxx, "test.cpp", "-std=c++17",
-                    "-I#{Formula["eigen"].opt_include}/eigen3",
+                    "-I#{formula_opt_include("eigen")}/eigen3",
                     "-L#{lib}", "-lPoseLib", "-o", "test"
 
     expected_output = <<~EOS
