@@ -7,7 +7,8 @@ class Json2hcl < Formula
   head "https://github.com/kvz/json2hcl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "18dea6d5742197d86e6a632cdfff45ee795bf80b8739290c6fe48f4f42bd6d1d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "004cf9968e6d775375a7aec89225f04939c23a0eff651c0bbe4683f18ce253a9"
   end
 
   deprecate! date: "2025-10-26", because: :repo_archived
@@ -16,24 +17,24 @@ class Json2hcl < Formula
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.Version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}")
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/json2hcl -version")
 
-    (testpath/"input.json").write <<~JSON
+    json = <<~JSON
       {
         "hello": "world"
       }
     JSON
 
-    assert_equal "\"hello\" = \"world\"", shell_output("#{bin}/json2hcl < input.json")
+    assert_equal "\"hello\" = \"world\"", pipe_output(bin/"json2hcl", json, 0)
 
-    (testpath/"input.tf").write <<~HCL
+    hcl = <<~HCL
       hello = "world"
     HCL
 
-    assert_equal "{\n  \"hello\": \"world\"\n}", shell_output("#{bin}/json2hcl -reverse < input.tf").chomp
+    assert_equal json.chomp, pipe_output("#{bin}/json2hcl -reverse", hcl, 0).chomp
   end
 end
