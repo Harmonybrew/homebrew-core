@@ -14,19 +14,19 @@ class PythonGdbmAT314 < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "025d807a6fd45c9a0319b5c8c2e09d77918857246a162b6410eea095265ac829"
   end
 
+  # https://devguide.python.org/versions/#versions
+  deprecate! date: "2030-11-01", because: :deprecated_upstream
+  disable! date: "2031-11-01", because: :deprecated_upstream
+
   depends_on "gdbm"
   depends_on "python@3.14"
-
-  def python3
-    "python3.14"
-  end
 
   def install
     xy = Language::Python.major_minor_version python3
     python_include = if OS.mac?
       Formula["python@#{xy}"].opt_frameworks/"Python.framework/Versions/#{xy}/include/python#{xy}"
     else
-      Formula["python@#{xy}"].opt_include/"python#{xy}"
+      formula_opt_include("python@#{xy}")/"python#{xy}"
     end
 
     (buildpath/"Modules/pyproject.toml").write <<~TOML
@@ -41,18 +41,18 @@ class PythonGdbmAT314 < Formula
       [[tool.setuptools.ext-modules]]
       name = "_gdbm"
       sources = ["_gdbmmodule.c"]
-      include-dirs = ["#{Formula["gdbm"].opt_include}", "#{python_include}/internal"]
+      include-dirs = ["#{formula_opt_include("gdbm")}", "#{python_include}/internal"]
       libraries = ["gdbm"]
-      library-dirs = ["#{Formula["gdbm"].opt_lib}"]
+      library-dirs = ["#{formula_opt_lib("gdbm")}"]
     TOML
 
     (buildpath/"Modules/pyproject.toml").append_lines <<~TOML if OS.linux?
       [[tool.setuptools.ext-modules]]
       name = "_dbm"
       sources = ["_dbmmodule.c"]
-      include-dirs = ["#{Formula["gdbm"].opt_include}", "#{python_include}/internal"]
+      include-dirs = ["#{formula_opt_include("gdbm")}", "#{python_include}/internal"]
       libraries = ["gdbm_compat"]
-      library-dirs = ["#{Formula["gdbm"].opt_lib}"]
+      library-dirs = ["#{formula_opt_lib("gdbm")}"]
       extra-compile-args = ["-DUSE_GDBM_COMPAT", "-DHAVE_GDBM_DASH_NDBM_H"]
     TOML
 
