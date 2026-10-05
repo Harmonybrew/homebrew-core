@@ -7,7 +7,8 @@ class Qthreads < Formula
   head "https://github.com/sandialabs/qthreads.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c02496188592267f7dc2007e6082256c68b639caa423cfd35bf505cff70b91f0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "85055ecd221ee4a2dd04983d08e078a3c77261b9ad3a4544921345de4e932986"
   end
 
   depends_on "cmake" => :build
