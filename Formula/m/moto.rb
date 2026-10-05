@@ -9,7 +9,8 @@ class Moto < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c15d6b8f3660e6477e48db3473870731a1205c20cf6ff4255d57c4beae28a3fd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "76e057cb03ee13d9b67ad9638cd52c1ead2dcbf9e3ef89392b7ff54fbd4788c4"
   end
 
   depends_on "certifi" => :no_linkage
@@ -275,10 +276,6 @@ class Moto < Formula
   resource "xmltodict" do
     url "https://files.pythonhosted.org/packages/19/70/80f3b7c10d2630aa66414bf23d210386700aa390547278c789afa994fd7e/xmltodict-1.0.4.tar.gz"
     sha256 "6d94c9f834dd9e44514162799d344d815a3a4faec913717a9ecbfa5be1bb8e61"
-  end
-
-  def python3
-    which("python3.14")
   end
 
   def install
