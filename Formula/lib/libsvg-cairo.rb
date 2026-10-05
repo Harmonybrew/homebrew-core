@@ -12,7 +12,8 @@ class LibsvgCairo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7c02b387f439c53f1473518ee94f12e8416ca8395e672989613ce9ddec8e984"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "538315a2e42290e2bdc8465629d840b8c798cc72eefc5752f441f54292ad3099"
   end
 
   depends_on "autoconf" => :build
@@ -37,10 +38,10 @@ class LibsvgCairo < Formula
   end
 
   test do
-    (testpath/"test.svg").write <<~EOS
+    (testpath/"test.svg").write <<~XML
       <?xml version="1.0" encoding="utf-8"?>
       <svg xmlns:svg="http://www.w3.org/2000/svg" height="72pt" width="144pt" viewBox="0 -20 144 72"><text font-size="12" text-anchor="left" y="0" x="0" font-family="Times New Roman" fill="green">sample text here</text></svg>
-    EOS
+    XML
 
     (testpath/"test.c").write <<~C
       #include <stdio.h>
