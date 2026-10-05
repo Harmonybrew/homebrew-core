@@ -12,8 +12,14 @@ class TftpNow < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w", tags: "netgo")
+    system "go", "build", *std_go_args(tags: "netgo")
   end
 
   test do
