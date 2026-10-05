@@ -6,7 +6,8 @@ class Uni < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cb74812c1e268acb12ca997f53aa4035da57212bb49510d78dc9081008710ab6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fdaf40472c719951a1a3e0f546e19516f28078a098296f092317557e2fe39ff8"
   end
 
   depends_on "go" => :build
