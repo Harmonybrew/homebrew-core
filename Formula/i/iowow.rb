@@ -7,7 +7,8 @@ class Iowow < Formula
   head "https://github.com/Softmotions/iowow.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c741c2ea2f913e093d7ab61134e9b7da79f50659e48f11fdc499299169380207"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b648f0e6fb7c6c76303889ba250b00f3172689bce7d717b9f409f580098576a9"
   end
 
   # TODO: Can be considered for undeprecation if upstream verifies checksum change
