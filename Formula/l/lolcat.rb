@@ -7,7 +7,8 @@ class Lolcat < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b959ea3143f40bf2297c46349bdb60b87946fdc734779f63aedf3f7ae98a625"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5ee8611f5c3fc369faedaab5b9525d9835fffacd9ae19744bbbd7d530b39e1e"
   end
 
   # Upstream now depends on the ruby formula on every platform; on OHOS
