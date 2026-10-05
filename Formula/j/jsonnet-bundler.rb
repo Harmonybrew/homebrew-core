@@ -8,14 +8,21 @@ class JsonnetBundler < Formula
   head "https://github.com/jsonnet-bundler/jsonnet-bundler.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "39a80def2d1c8361438ffd761c8f71a50c0ea7a6dfe5bad13c70c436a47765b3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "130a8a1fac85baeb878728a23d80c66a4899cf853b875670699aeeba011775a4"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "0"
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.Version=#{version}", output: bin/"jb"), "./cmd/jb"
+    system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}", output: bin/"jb"), "./cmd/jb"
   end
 
   test do
