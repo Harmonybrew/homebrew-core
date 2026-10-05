@@ -7,7 +7,8 @@ class TerraformGraphBeautifier < Formula
   head "https://github.com/pcasteran/terraform-graph-beautifier.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "65aaeafb9ab4283145282eab0ddd56584adbf38cdb928caa64054f818e41d0f8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a3d83029a82e1caa92191ec9bf82d616c40b45f86720403f4b655b4ba1672cf"
   end
 
   depends_on "go" => :build
