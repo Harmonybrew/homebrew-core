@@ -6,7 +6,8 @@ class TerragruntAtlantisConfig < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ac23c19a20910464578b6d45bffa64f15e5d080bed1bb68824328b2e6be3419"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7963577aaafefd5a96175b173722d5aab179bb1bd46033589498393f3c434007"
   end
 
   depends_on "go" => :build
