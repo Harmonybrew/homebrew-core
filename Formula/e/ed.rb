@@ -12,8 +12,13 @@ class Ed < Formula
 
   keg_only :provided_by_macos
 
-  patch do
-    file "Patches/ed/0001-Use-TMPDIR-aware-mkstemp-instead-of-tmpfile.patch"
+  if OS.ohos?
+    # OpenHarmony has no /tmp and tmpfile() fails there; this tap patch makes
+    # buffer.c fall back to a TMPDIR-aware mkstemp() (e.g. the app cache dir).
+    # Upstream homebrew-core does not carry this patch.
+    patch do
+      file "Patches/ed/0001-Use-TMPDIR-aware-mkstemp-instead-of-tmpfile.patch"
+    end
   end
 
   def install
