@@ -8,7 +8,8 @@ class Jsonpp < Formula
   head "https://github.com/jmhodges/jsonpp.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "05869c31832cfa5437e63543ec8d85e6b09f6c3eb0dbad68cd9d4e9fcf7961a4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "757c76384c20cca61cf9c1d8c019862f0a0e16d9501e527118271e8ef8feafc5"
   end
 
   depends_on "go" => :build
