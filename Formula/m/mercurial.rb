@@ -21,7 +21,6 @@ class Mercurial < Formula
   depends_on "python@3.14"
 
   def install
-    python3 = "python3.14"
     system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."
 
     # Install chg (see https://www.mercurial-scm.org/wiki/CHg)
@@ -41,23 +40,6 @@ class Mercurial < Formula
 
     # Move the bash completion script
     bash_completion.install share/"bash-completion/completions/hg"
-  end
-
-  def post_install
-    return unless (opt_bin/"hg").exist?
-    return unless deps.all? { |d| d.build? || d.test? || d.to_formula.any_version_installed? }
-
-    cacerts_configured = `#{opt_bin}/hg config web.cacerts`.strip
-    return if cacerts_configured.empty?
-
-    opoo <<~EOS
-      Homebrew has detected that Mercurial is configured to use a certificate
-      bundle file as its trust store for TLS connections instead of using the
-      default OpenSSL store. If you have trouble connecting to remote
-      repositories, consider unsetting the `web.cacerts` property. You can
-      determine where the property is being set by running:
-        hg config --debug web.cacerts
-    EOS
   end
 
   test do
