@@ -11,14 +11,20 @@ class Whosthere < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "18bdd44a3536f51efda79551de1aa1b7e575000b192124fbbe80918511d8329e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d576ea59d390fff355e946956ad1c969ea0641b6aa8677bab07a2bef8dd97f43"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X main.versionStr=#{version}
       -X main.dateStr=#{time.iso8601}
     ]
