@@ -13,7 +13,8 @@ class Libbluray < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "de2b345e17fa76d2629ed1380cce71b02897578f04f7ae90545e9e77a89256ff"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c1b6ba0c478865f475a18c8f1e7cf850f2b6addae397929c998c2ac1c812d06"
   end
 
   depends_on "meson" => :build
