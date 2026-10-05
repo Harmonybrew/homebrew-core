@@ -7,7 +7,8 @@ class Pla < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0b262010cdb91b3550ee0a1b8ea8f58ff340198fb5e407f2740e0ed1aaf4fdd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0439a49dd92976d17cfa147600c9ee5d3902bb6ce3bad434e4745541d7b6dc2d"
   end
 
   depends_on "pkgconf" => :build
@@ -21,7 +22,7 @@ class Pla < Formula
   end
 
   test do
-    (testpath/"test.pla").write <<~EOS
+    (testpath/"test.pla").write <<~PLA
       [4] REF0 Install des serveurs
         color #8cb6ce
         child 1
@@ -34,7 +35,7 @@ class Pla < Formula
           color #8cb6ce
           dep 2
           dep 6
-    EOS
+    PLA
     system bin/"pla", "-i", testpath/"test.pla", "-o test"
   end
 end
