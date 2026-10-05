@@ -6,10 +6,13 @@ class Ultralist < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "93216cc1eddaa0d27805aa62ed9dcb763558405725e2935b8c47a340a961304e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "33a5027259dd954c304703369f2e694cc1da27eb1ac432ec08b00d4d099e9e59"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
 
   def install
     system "go", "build", *std_go_args
