@@ -1,6 +1,6 @@
 class Superfile < Formula
   desc "Modern and pretty fancy file manager for the terminal"
-  homepage "https://superfile.netlify.app/"
+  homepage "https://superfile.dev/"
   url "https://github.com/yorukot/superfile/archive/refs/tags/v1.6.0.tar.gz"
   sha256 "7340ce9e3e7db401164310dd5d2d1dfa3ccf76118ac49d192b0fac2a292c5b0d"
   license "MIT"
@@ -14,13 +14,20 @@ class Superfile < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6209c4ce388fcec3a8a9fb8e1ea6c7761e683422f324164e2ca632d6f70f0cdb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0127267f840fa559b37db7918e0e27651f2dc353a86058728896ff83e9b5d6ad"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w", output: bin/"spf")
+    system "go", "build", *std_go_args(output: bin/"spf")
   end
 
   test do
