@@ -1,6 +1,6 @@
 class Rggen < Formula
   desc "Code generation tool for control and status registers"
-  homepage "https://github.com/rggen/rggen"
+  homepage "https://rggen.github.io/rggen-webui/"
   license "MIT"
 
   stable do
@@ -28,7 +28,8 @@ class Rggen < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad249dc7397483c46e06f73e789521cacff7212bd4da3a7523b19edb56b8ec53"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fba98fd4ff5ef46bc5b20b0bf2676ace74c077f7b993aaab6dc9d841ee2d49d"
   end
 
   head do
