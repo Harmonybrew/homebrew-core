@@ -14,13 +14,10 @@ class Mjml < Formula
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
-
-    node_modules = libexec/"lib/node_modules/mjml/node_modules"
-    deuniversalize_machos node_modules/"fsevents/fsevents.node" if OS.mac?
   end
 
   test do
-    (testpath/"input.mjml").write <<~EOS
+    (testpath/"input.mjml").write <<~HTML
       <mjml>
         <mj-body>
           <mj-section>
@@ -32,7 +29,7 @@ class Mjml < Formula
           </mj-section>
         </mj-body>
       </mjml>
-    EOS
+    HTML
     compiled_html = shell_output("#{bin}/mjml input.mjml")
     assert_match "Hello Homebrew!", compiled_html
 
