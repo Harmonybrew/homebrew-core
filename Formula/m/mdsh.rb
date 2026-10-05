@@ -7,7 +7,8 @@ class Mdsh < Formula
   head "https://github.com/zimbatm/mdsh.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0f4554c39e777582621ecb75c4bdd09525ca1782aa7dbd0c284fdffd59d7d2e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ca4907255b9a5c44384504187b4ffd7e5aa2da64f92df0683120ccf8c428fd2"
   end
 
   depends_on "rust" => :build
