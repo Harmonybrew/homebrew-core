@@ -13,9 +13,14 @@ class Revive < Formula
 
   depends_on "go" => [:build, :test]
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/mgechev/revive/cli.commit=#{Utils.git_head}
       -X github.com/mgechev/revive/cli.date=#{time.iso8601}
       -X github.com/mgechev/revive/cli.builtBy=#{tap.user}
