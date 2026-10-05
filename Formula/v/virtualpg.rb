@@ -11,7 +11,8 @@ class Virtualpg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "395238cbe5f4ae054ea898f3ea61444aef37146a5125d95214143dd59d38d61a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "769737e9b8a56d50b76c06323171754665e917dae335595a480c6f4c674f2cf9"
   end
 
   depends_on "libpq"
@@ -27,13 +28,13 @@ class Virtualpg < Formula
               "shrext_cmds='.dylib'"
 
     system "./configure", "--disable-silent-rules",
-                          "--with-pgconfig=#{Formula["libpq"].opt_bin}/pg_config",
+                          "--with-pgconfig=#{formula_opt_bin("libpq")}/pg_config",
                           *std_configure_args
     system "make", "install"
   end
 
   test do
     # Verify mod_virtualpg extension can be loaded using Homebrew's SQLite
-    system "echo", "\" SELECT load_extension('#{opt_lib}/mod_virtualpg');\" | #{Formula["sqlite"].opt_bin}/sqlite3"
+    system "echo", "\" SELECT load_extension('#{opt_lib}/mod_virtualpg');\" | #{formula_opt_bin("sqlite")}/sqlite3"
   end
 end
