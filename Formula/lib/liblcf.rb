@@ -8,7 +8,8 @@ class Liblcf < Formula
   head "https://github.com/EasyRPG/liblcf.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c09dfbd9bb54f1b75e32b20fe5f986e33be9d77034bbd54643155ca82fd07c4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c64c18114eba8fe8be2e2e4463feea55d7ddbc3a5c45f5264231b2e747787df4"
   end
 
   depends_on "cmake" => :build
@@ -16,6 +17,8 @@ class Liblcf < Formula
   depends_on "inih"
 
   uses_from_macos "expat"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build",
