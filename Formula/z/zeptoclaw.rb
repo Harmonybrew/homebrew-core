@@ -7,14 +7,20 @@ class Zeptoclaw < Formula
   head "https://github.com/qhkm/zeptoclaw.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cb0302137d84cdc20ce1d95e40a8d457b8b35e2ac4e0fe2034f3c210f989b17b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c538dc10b6a1937054ddfc79fb75ad0c430ef26c5a1c38a454aa92407a0224e"
   end
 
   depends_on "rust" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
-    # upstream bug report on the build target issue, https://github.com/qhkm/zeptoclaw/issues/119
-    system "cargo", "install", "--bin", "zeptoclaw", *std_cargo_args
+    system "cargo", "install", *std_cargo_args
   end
 
   service do
