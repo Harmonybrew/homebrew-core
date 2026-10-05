@@ -6,11 +6,13 @@ class Libjuice < Formula
   license "MPL-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "36a62b8b72e55ca854d65921b80612158a95958165baf2cf20874db7eaaebceb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "93d999aa629da805a3b2dcfd62fa216d28357b0c22a651680c2e715539509e7a"
   end
 
   depends_on "cmake" => :build
 
+  deny_network_access!
   def install
     system "cmake", "-S", ".", "-B", "build", "-DNO_TESTS=1", *std_cmake_args
     system "cmake", "--build", "build"
@@ -20,10 +22,12 @@ class Libjuice < Formula
   test do
     (testpath/"test.c").write <<~C
       #include <stdio.h>
+      #include <string.h>
       #include "juice/juice.h"
 
       int main() {
           juice_config_t config;
+          memset(&config, 0, sizeof(config));
 
           config.stun_server_host = "stun.l.google.com";
           config.stun_server_port = 19302;
@@ -36,6 +40,8 @@ class Libjuice < Formula
           config.cb_recv = NULL;
 
           juice_agent_t *agent = juice_create(&config);
+          if (agent == NULL)
+              return 1;
           printf("Successfully created a juice agent\\n");
 
           juice_destroy(agent);
