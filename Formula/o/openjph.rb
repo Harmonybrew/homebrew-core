@@ -4,15 +4,18 @@ class Openjph < Formula
   url "https://github.com/aous72/OpenJPH/archive/refs/tags/0.32.0.tar.gz"
   sha256 "5cb1ebe18e5ee1322d23ff2130b37562d447d1ad5586c3d16cf84be3ae30f719"
   license "BSD-2-Clause"
-  compatibility_version 2
+  compatibility_version 7
   head "https://github.com/aous72/OpenJPH.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b1de2c3a4a3e6b02024bdc77016bdd4371a76afa18883e12b4060965809cd7c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d2d6975cb70126a6b819555ba0743d921767a2a389980fc8e1ad448c35db230"
   end
 
   depends_on "cmake" => :build
   depends_on "libtiff"
+
+  allow_network_access! :test
 
   def install
     ENV["DYLD_LIBRARY_PATH"] = lib.to_s
