@@ -6,7 +6,8 @@ class MbedtlsAT2 < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9743a186024538a11d67c8af4af4f3a132f65523d133899ac522a734669ac415"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ce6bb6235cbbb697456379be841d2a7705705d66159c515b58fed59d041bb43"
   end
 
   keg_only :versioned_formula
