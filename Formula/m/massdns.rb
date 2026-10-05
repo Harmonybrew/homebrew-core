@@ -6,7 +6,8 @@ class Massdns < Formula
   license "GPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f074be8bb71995b3c4849b0d0e70bc82b7c94e698643190f32775e2cdf09bbcf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "056409894fcfc8d3f24ac154049fe9ff2f530cc664f0fc1f8d6f26270276a9c1"
   end
 
   depends_on "cmake" => :build
