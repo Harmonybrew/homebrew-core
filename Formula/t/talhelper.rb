@@ -7,13 +7,17 @@ class Talhelper < Formula
   head "https://github.com/budimanjojo/talhelper.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4781c8b17d9dccacc55d361174106b122bce45a5b4b9f81b3212ebc9d321627a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad49ab622d6647fd3c11e6bca88b039920fa345332dff4114c3444fc76c36260"
   end
+
+  deprecate! date: "2026-08-26", because: :repo_archived
+  disable! date: "2027-08-26", because: :repo_archived
 
   depends_on "go" => :build
 
   def install
-    ldflags = "-s -w -X github.com/budimanjojo/talhelper/v#{version.major}/cmd.version=#{version}"
+    ldflags = "-X github.com/budimanjojo/talhelper/v#{version.major}/cmd.version=#{version}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"talhelper", shell_parameter_format: :cobra)
