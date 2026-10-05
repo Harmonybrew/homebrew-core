@@ -13,8 +13,15 @@ class Trufflehog < Formula
 
   depends_on "go" => :build
 
+  # `test do` block scans a GitHub repository
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/trufflesecurity/trufflehog/v3/pkg/version.BuildVersion=#{version}"
+    ldflags = "-X github.com/trufflesecurity/trufflehog/v3/pkg/version.BuildVersion=#{version}"
     system "go", "build", *std_go_args(ldflags:)
     man1.install "docs/man/trufflehog.1"
   end
