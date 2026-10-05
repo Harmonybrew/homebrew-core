@@ -13,7 +13,10 @@ class Committed < Formula
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "zlib"
+    # Harmonybrew: OHOS builds keep zlib so the evaluated dependencies and the
+    # existing bottle stay unchanged; upstream uses zlib-ng-compat elsewhere.
+    depends_on "zlib" if OS.ohos?
+    depends_on "zlib-ng-compat" unless OS.ohos?
   end
 
   def install
