@@ -4,6 +4,7 @@ class Secp256k1 < Formula
   url "https://github.com/bitcoin-core/secp256k1/archive/refs/tags/v0.8.0.tar.gz"
   sha256 "eb52b0e9239dff7dc26be5f9623567141b8720ec47da29eb3c1e0a660d17c8bb"
   license "MIT"
+  compatibility_version 1
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "0951ba81fda8166e1028c56c4fbaeda4111305ac080fe496ab8f16519c06d7b4"
