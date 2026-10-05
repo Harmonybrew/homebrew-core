@@ -20,6 +20,12 @@ class Xqilla < Formula
   def install
     ENV.cxx11
 
+    # error: no matching function for call to object of type 'const UniqueNodesResult::uniqueLessThanCompareFn'
+    # Submitted upstream at https://sourceforge.net/p/xqilla/bugs/57/
+    inreplace "include/xqilla/ast/XQDocumentOrder.hpp",
+              "bool operator()(const Node::Ptr &first, const Node::Ptr &second)",
+              "bool operator()(const Node::Ptr &first, const Node::Ptr &second) const"
+
     args = []
     # Help old config scripts identify arm64 linux
     args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
@@ -46,9 +52,9 @@ class Xqilla < Formula
       }
     CPP
     system ENV.cxx, "-std=c++11", testpath/"test.cpp", "-o", testpath/"test",
-                    "-I#{include}", "-I#{Formula["xerces-c"].opt_include}",
+                    "-I#{include}", "-I#{formula_opt_include("xerces-c")}",
                     "-L#{lib}", "-lxqilla",
-                    "-L#{Formula["xerces-c"].opt_lib}", "-lxerces-c"
+                    "-L#{formula_opt_lib("xerces-c")}", "-lxerces-c"
     system testpath/"test"
   end
 end
