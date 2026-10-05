@@ -4,7 +4,7 @@ class Mujs < Formula
   url "https://mujs.com/downloads/mujs-1.3.10.tar.gz"
   sha256 "6e36c15dbb84ff859320297c900852f241b131a7b6ddaea669ac9a65bd75571c"
   license "ISC"
-  compatibility_version 1
+  compatibility_version 2
   head "https://codeberg.org/ccxvii/mujs.git", branch: "master"
 
   livecheck do
@@ -13,7 +13,8 @@ class Mujs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5572de1ae80e38e02a02ce3a77142b87c9693327da94e7e7d4708a964160abd8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2f2d13610dd212ad2fd1d21e03eff2d04463e0a8837d4b56e679f93b0e1d238"
   end
 
   depends_on "pkgconf" => :test
@@ -22,10 +23,12 @@ class Mujs < Formula
     depends_on "readline"
   end
 
-  # update build for `utfdata.h`, upstream pr ref, https://github.com/ccxvii/mujs/pull/203
+  # update build for `utfdata.h`
   patch do
     url "https://github.com/ccxvii/mujs/commit/e21c6bfdce374e19800f2455f45828a90fce39da.patch?full_index=1"
     sha256 "e10de8b9c3a62ffe121b61fe60b67ba8faa68eaace9a3b17a13f46a2cc795a11"
+    type :unofficial
+    resolves "https://github.com/ccxvii/mujs/pull/203"
   end
 
   def install
