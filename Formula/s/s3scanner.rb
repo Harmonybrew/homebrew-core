@@ -6,14 +6,20 @@ class S3scanner < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e95b18324e4cb968019f5f8ede5edd98388b6719af6d79849c55f9e8339906ae"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd95c2df5be371992054c4585e99826e73d33c1f4b7fddc4d8843e821216c848"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=v#{version}"
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags: "-X main.version=v#{version}")
   end
 
   test do
