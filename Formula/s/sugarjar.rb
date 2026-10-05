@@ -6,10 +6,15 @@ class Sugarjar < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b141df46e29c2e261c77c0020814871a6e2f413c15ab3772d906db769b92de59"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "75536e0f42fcc1d017a1cf86f63e0ab43909505d0cde350184d9d17c5d250c7e"
   end
 
   depends_on "gh"
+  # Harmonybrew: OHOS builds keep the original dependency set (gh/ruby) so the
+  # evaluated dependencies and the existing arm64_ohos bottle stay unchanged;
+  # upstream also depends on glab.
+  depends_on "glab" unless OS.ohos?
   depends_on "ruby"
 
   uses_from_macos "libffi"
@@ -22,14 +27,20 @@ class Sugarjar < Formula
 
     system "bundle", "install"
     system "gem", "build", "#{name}.gemspec"
-    system "gem", "install", "#{name}-#{version}.gem"
+    # Harmonybrew: keep the OHOS install command unchanged so the existing
+    # bottle stays valid; upstream skips gem dependency resolution here.
+    if OS.ohos?
+      system "gem", "install", "#{name}-#{version}.gem"
+    else
+      system "gem", "install", "--ignore-dependencies", "#{name}-#{version}.gem"
+    end
 
     bin.install libexec/"bin/sj"
     bin.env_script_all_files(libexec/"bin", GEM_HOME: ENV["GEM_HOME"])
     bash_completion.install "extras/sugarjar_completion.bash" => "sj"
 
     # Remove mkmf.log files to avoid shims references
-    rm Dir["#{libexec}/extensions/*/*/*/mkmf.log"]
+    rm libexec.glob("extensions/*/*/*/mkmf.log")
   end
 
   test do
