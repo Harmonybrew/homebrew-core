@@ -1,6 +1,6 @@
 class Periscope < Formula
   desc "Organize and de-duplicate your files without losing data"
-  homepage "https://github.com/anishathalye/periscope"
+  homepage "https://anishathalye.com/periscope/"
   url "https://github.com/anishathalye/periscope.git",
       tag:      "v1.0.1",
       revision: "a279bfd38e6ff8f4730e52fc670d8e24b98eda7a"
@@ -8,20 +8,22 @@ class Periscope < Formula
   head "https://github.com/anishathalye/periscope.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a686e5780d16e5641d42a2471201fc5e90d46ead093717213a274d31e057dbad"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1499ab0c271bf1bcbc03fcc7f9d5406bda2ef531897bdadeda856ad13580fee"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
-    ldflags = %W[
-      -s -w
-      -X main.version=#{version}
-      -X main.commit=#{Utils.git_head}
-    ]
-    system "go", "build", *std_go_args(output: bin/"psc", ldflags:), "./cmd/psc"
+    system "go", "build", *std_go_args(output: bin/"psc", ldflags: :goreleaser), "./cmd/psc"
 
     generate_completions_from_executable(bin/"psc", shell_parameter_format: :cobra)
   end
