@@ -7,7 +7,8 @@ class Difi < Formula
   head "https://github.com/xguot/difi.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c3f1810ac65bdcf961b3fad23afffcfe4862774680fb53b0dab41daa73c5721"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f7c331f5971273b010613973eb7a715fe1a62cb80ac243c4e87b7870cb1a887d"
   end
 
   depends_on "go" => :build
