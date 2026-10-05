@@ -7,13 +7,20 @@ class Kubectx < Formula
   head "https://github.com/ahmetb/kubectx.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "34c43d5221479d67eac39843b33f74d00d566258234c2f8ecf25ebf51e525dcb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "38de2a351016bd213b7d7f89d9f986076b75ff5b806b8ddeec2979c9735646d3"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=v#{version}"
+    ldflags = "-X main.version=v#{version}"
     system "go", "build", *std_go_args(ldflags:, output: bin/"kubectx"), "./cmd/kubectx"
     system "go", "build", *std_go_args(ldflags:, output: bin/"kubens"), "./cmd/kubens"
 
