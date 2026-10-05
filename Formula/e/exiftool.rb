@@ -9,6 +9,7 @@ class Exiftool < Formula
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
   revision 1
   compatibility_version 1
+  head "https://git.code.sf.net/p/exiftool/code.git", branch: "master"
 
   livecheck do
     url "https://exiftool.org/history.html"
@@ -78,6 +79,8 @@ class Exiftool < Formula
     url "https://cpan.metacpan.org/authors/id/T/TI/TIMLEGGE/IO-Compress-Brotli-0.019.tar.gz"
     sha256 "37f40dd7cee44acea26f2f763a773e61d4ec223305ddeeca4612443cbf288fbf"
   end
+
+  allow_network_access! :test
 
   def install
     perl_lib = libexec/"lib/perl5"
