@@ -7,7 +7,8 @@ class Pget < Formula
   head "https://github.com/Code-Hex/pget.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f652ee1e9ef5fa2916ffdef3048f752f8c36e93a65b08d403aaf892a3313bf6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "830e993d4b49cc70732f794f402c0b3c65cfaf5b6548e8d6bb83f0b4ae639372"
   end
 
   deprecate! date: "2026-08-23", because: :unmaintained
