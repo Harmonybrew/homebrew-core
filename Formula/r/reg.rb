@@ -10,7 +10,15 @@ class Reg < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "fd451e73dd50a6e027344788e4fab1d96f7815e9db3331ff87133d124c87c500"
   end
 
+  deprecate! date: "2026-08-23", because: :unmaintained
+  disable! date: "2027-08-23", because: :unmaintained
+
   depends_on "go" => :build
+
+  # Failing on Intel macOS with Go 1.27 due to outdated golang.org/x/sys dependency
+  on_macos do
+    depends_on arch: :arm64
+  end
 
   def install
     system "go", "build", *std_go_args
