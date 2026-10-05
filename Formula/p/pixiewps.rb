@@ -7,10 +7,13 @@ class Pixiewps < Formula
   head "https://github.com/wiire-a/pixiewps.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b191d84f2f11b246e7128c3a4f5dab0d5dec103b6ee229d574a6aa4a6677d75c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "93f3bd66b7c14a0dc534ea0622de9de6bc0fd01590d1aacbef91fe750ad06c21"
   end
 
   depends_on "openssl@3"
+
+  deny_network_access!
 
   def install
     system "make", "PREFIX=#{prefix}", "OPENSSL=1", "install"
