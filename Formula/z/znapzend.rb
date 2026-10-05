@@ -15,7 +15,8 @@ class Znapzend < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "92226921d3ae37c01bd0a974cdf1ea925ebf87ebaac25389a24fc8f1003cf6bc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e358f37cab88e8fa089f3f258e8b6593d7503f24e4a881a9b56b1fa7fb2caf7"
   end
 
   uses_from_macos "perl", since: :big_sur
@@ -24,7 +25,6 @@ class Znapzend < Formula
     system "./configure", "--disable-silent-rules", *std_configure_args
     system "make", "install"
     (var/"log/znapzend").mkpath
-    (var/"run/znapzend").mkpath
   end
 
   service do
