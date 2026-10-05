@@ -6,22 +6,28 @@ class Pedump < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6eaf92ef39b946600b0c03f992da5d5e931d29b880b16b1b0b24910baf106121"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8be16ab7895217e34547f5d5cb77db66ae11c61ff47dcad00ba83e1c3920ee5"
   end
 
   depends_on "ruby"
 
   conflicts_with "mono", because: "both install `pedump` binaries"
 
+  allow_network_access! :test
+
+  def fetch
+    ENV["BUNDLE_PATH"] = ".bundle"
+
+    system "bundle", "cache", "--no-install"
+  end
+
   def install
-    ENV["BUNDLE_FORCE_RUBY_PLATFORM"] = "1"
-    ENV["BUNDLE_VERSION"] = "system" # Avoid installing Bundler into the keg
-    ENV["BUNDLE_WITHOUT"] = "development test"
     ENV["GEM_HOME"] = libexec
 
-    system "bundle", "install"
+    system "bundle", "install", "--local"
     system "gem", "build", "#{name}.gemspec"
-    system "gem", "install", "#{name}-#{version}.gem"
+    system "gem", "install", "--ignore-dependencies", "#{name}-#{version}.gem"
 
     bin.install libexec/"bin/#{name}"
     bin.env_script_all_files(libexec/"bin", GEM_HOME: ENV["GEM_HOME"])
