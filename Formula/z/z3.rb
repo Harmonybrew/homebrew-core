@@ -5,7 +5,7 @@ class Z3 < Formula
   sha256 "dae526252cb0585c8c863292ebec84cace4901a014b190a73f14087dd08d252b"
   license "MIT"
   revision 1
-  compatibility_version 1
+  compatibility_version 4
   head "https://github.com/Z3Prover/z3.git", branch: "master"
 
   livecheck do
@@ -25,9 +25,7 @@ class Z3 < Formula
   # which does not need Python.
   depends_on "python@3.14" => [:build, :test]
 
-  def python3
-    which("python3.14")
-  end
+  deny_network_access!
 
   def install
     args = %W[
