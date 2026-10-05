@@ -7,10 +7,17 @@ class Kubecfg < Formula
   head "https://github.com/kubecfg/kubecfg.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "749566cad6227253a6afcae51e4498ea2b422539eb774d0c6537d2d3cd303b81"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b380a3ee0de8bb236dce43dfc8c7219f9bf71453a3cec9a6ecae8409b53655e2"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "make", "VERSION=v#{version}"
