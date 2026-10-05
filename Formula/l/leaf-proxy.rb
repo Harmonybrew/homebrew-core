@@ -7,13 +7,14 @@ class LeafProxy < Formula
   head "https://github.com/eycorsican/leaf.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "19eb6a3c126eac08c703c7c3ed5c1df8f7ea2a4da64826ff0d300c5f9deaa33e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3429fe5b597f3d9d7c0f9134ecba6d2abc4d7d65f0e4a35a5a09f2cfcaa3b554"
   end
 
   depends_on "rust" => :build
 
   conflicts_with "leaf", because: "both install a `leaf` binary"
-  conflicts_with "leaf-md", because: "both install `leaf` binaries"
+  conflicts_with "leaf-markdown-viewer", because: "both install `leaf` binaries"
 
   def install
     system "cargo", "install", *std_cargo_args(path: "leaf-cli")
