@@ -12,7 +12,8 @@ class Snow < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8dcadf8e6952ae17045eb1901df5901464ef4cc0e2ecc18f14cabbef702adde3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "484138c85c958fb682e96d23e4a005dc90ddf73daee6057f05ee9910880955ff"
   end
 
   conflicts_with "snowflake-cli", because: "both install `snow` binaries"
