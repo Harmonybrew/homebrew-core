@@ -13,7 +13,8 @@ class Libsvg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce7c9f165338ffb94c0f973625032445c9be4ee5c487e60c330298fde0da0881"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc80c9005626d8d40fddfd3d3bdf6e826bd02397bc81ef641f75c446580a6a06"
   end
 
   depends_on "autoconf" => :build
