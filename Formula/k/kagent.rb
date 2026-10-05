@@ -13,6 +13,12 @@ class Kagent < Formula
   depends_on "go" => :build
   depends_on "kubernetes-cli" => :test
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download", "-C", "go"
+  end
+
   def install
     cd "go" do
       ldflags = %W[
