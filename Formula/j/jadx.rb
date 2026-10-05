@@ -9,7 +9,8 @@ class Jadx < Formula
   head "https://github.com/skylot/jadx.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1b6c85e8ab4e8921661e4ac047c6277b74fd16c6fc128510bc7f29901afea24"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "899fd38ca531b117f1c01663a8aa58f9effd31190352552a8d0d0b2980d001e1"
   end
 
   depends_on "gradle" => :build
