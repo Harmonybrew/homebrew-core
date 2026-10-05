@@ -7,6 +7,7 @@ class SphinxDoc < Formula
   sha256 "7741722357dd75f8190766926071fed3bdc211c74dd2d7d4df5404da95930ddb"
   license "BSD-2-Clause"
   revision 4
+  head "https://github.com/sphinx-doc/sphinx.git", branch: "master"
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "1d8b03f71b815091ae0638cce11f21c764a7ac9d14c11800e4fffba8a20bacad"
