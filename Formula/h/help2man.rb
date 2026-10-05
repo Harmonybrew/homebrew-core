@@ -8,7 +8,8 @@ class Help2man < Formula
   revision 6
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c31b5053ff0a46f9642dc9aad80b9929aef3b9fba5e237be44ab765e939a91f9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf0c2fa1bbadb9e4e95d62ca6100c59be086ce9f93781eaf7636f84dcf5ad65c"
   end
 
   depends_on "gettext"
@@ -29,7 +30,7 @@ class Help2man < Formula
     resource("Locale::gettext").stage do
       # Workaround for macOS perl as MakeMaker can only search libraries in perl compile-time paths
       # Issue ref: https://github.com/Perl-Toolchain-Gang/ExtUtils-MakeMaker/issues/277
-      inreplace "Makefile.PL", '$libs = "-lintl"', "$libs = \"-L#{Formula["gettext"].opt_lib} -lintl\"" if OS.mac?
+      inreplace "Makefile.PL", '$libs = "-lintl"', "$libs = \"-L#{formula_opt_lib("gettext")} -lintl\"" if OS.mac?
 
       system "perl", "Makefile.PL", "INSTALL_BASE=#{libexec}", "NO_MYMETA=1"
       system "make", "install"
