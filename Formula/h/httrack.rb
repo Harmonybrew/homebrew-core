@@ -14,7 +14,8 @@ class Httrack < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "947b82f55c2e2b3eaf6987eafaa4527863db73ac57ee2231525db59c347ec9f5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d45accdd4077b9fb1c042e70967c7296d61b524a1c2ec82464e6aeff4be48be4"
   end
 
   depends_on "openssl@4"
@@ -28,6 +29,8 @@ class Httrack < Formula
     url "https://raw.githubusercontent.com/Homebrew/homebrew-core/1cf441a0/Patches/libtool/configure-pre-0.4.2.418-big_sur.diff"
     sha256 "83af02f2aa2b746bb7225872cab29a253264be49db0ecebb12f841562d9a2923"
   end
+
+  allow_network_access! :test
 
   def install
     ENV.deparallelize
