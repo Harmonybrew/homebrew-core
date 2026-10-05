@@ -14,17 +14,33 @@ class Systemc < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "ed1fee4b946b2e5ed2c92977df2540b297c802ccf9603c4c5ac824af532df3f2"
   end
 
-  depends_on "autoconf" => :build
-  depends_on "autoconf-archive" => :build
-  depends_on "automake" => :build
-  depends_on "doxygen" => :build
-  depends_on "libtool" => :build
+  # HarmonyOS keeps the autotools toolchain it was packaged with; upstream
+  # migrated this formula to CMake at the same 3.0.2 version.
+  if OS.ohos?
+    depends_on "autoconf" => :build
+    depends_on "autoconf-archive" => :build
+    depends_on "automake" => :build
+    depends_on "doxygen" => :build
+    depends_on "libtool" => :build
+  else
+    depends_on "cmake" => :build
+  end
+
+  deny_network_access!
 
   def install
-    ENV.append "CXXFLAGS", "-std=gnu++17"
-    system "autoreconf", "--force", "--install", "--verbose"
-    system "./configure", "--with-unix-layout", *std_configure_args
-    system "make", "install"
+    if OS.ohos?
+      # Keep the autotools build so the HarmonyOS build is byte-for-byte the
+      # same as before the upstream CMake migration.
+      ENV.append "CXXFLAGS", "-std=gnu++17"
+      system "autoreconf", "--force", "--install", "--verbose"
+      system "./configure", "--with-unix-layout", *std_configure_args
+      system "make", "install"
+    else
+      system "cmake", "-S", ".", "-B", "build", *std_cmake_args
+      system "cmake", "--build", "build"
+      system "cmake", "--install", "build"
+    end
   end
 
   test do
