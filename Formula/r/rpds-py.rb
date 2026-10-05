@@ -10,7 +10,8 @@ class RpdsPy < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a305152feb029843eff53dfb58aa8cf68e6b56088a32f771db9082ad09bf02da"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4fa8cb929023f71fcfbca3371f38ff254e76bcb28402e857b177da73b3b689f"
   end
 
   depends_on "maturin" => :build
@@ -31,7 +32,7 @@ class RpdsPy < Formula
   end
 
   test do
-    (testpath/"test.py").write <<~EOS
+    (testpath/"test.py").write <<~PYTHON
       from rpds import HashTrieMap, HashTrieSet, List
 
       m = HashTrieMap({"foo": "bar", "baz": "quux"})
@@ -45,7 +46,7 @@ class RpdsPy < Formula
       L = List([1, 3, 5])
       assert L.push_front(-1) == List([-1, 1, 3, 5])
       assert L.rest == List([3, 5])
-    EOS
+    PYTHON
 
     pythons.each do |python3|
       system python3, "test.py"
