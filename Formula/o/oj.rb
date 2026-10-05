@@ -7,13 +7,16 @@ class Oj < Formula
   head "https://github.com/ohler55/ojg.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e47b7681e240e0fc431591d81b7c004c8988d1a36a302241798f03be317daf7e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d86e75f8480b1910fd4b602c2e65ebd1680d47981f26e480a381e422241d2b5"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=v#{version}"), "./cmd/oj"
+    system "go", "build", *std_go_args(ldflags: "-X main.version=v#{version}"), "./cmd/oj"
   end
 
   test do
