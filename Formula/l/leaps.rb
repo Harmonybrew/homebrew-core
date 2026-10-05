@@ -7,13 +7,17 @@ class Leaps < Formula
   head "https://github.com/jeffail/leaps.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6be6d5340d876c4ac76ee008e35b59015b1c047603ac1e0299c98db072aa7734"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d100ab3ee33589d6f20fc28a5421d6e718c9abe06940a679c8e600d4b50435d6"
   end
+
+  deprecate! date: "2026-07-17", because: :unmaintained
+  disable! date: "2027-01-17", because: :unmaintained
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/leaps"
+    system "go", "build", *std_go_args, "./cmd/leaps"
   end
 
   test do
