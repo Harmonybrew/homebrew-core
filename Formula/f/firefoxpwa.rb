@@ -7,7 +7,8 @@ class Firefoxpwa < Formula
   head "https://github.com/filips123/PWAsForFirefox.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "597f4e9916fbd3880952ab946281660e63c6474db0b88b564bc709fac30a52b3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "874763c08f7ae302491a24745e7b5ee9f4312efcb0a991db01e49c584474026f"
   end
 
   depends_on "pkgconf" => :build
