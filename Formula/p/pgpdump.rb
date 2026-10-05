@@ -7,7 +7,8 @@ class Pgpdump < Formula
   head "https://github.com/kazu-yamamoto/pgpdump.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c60e996a8f553da935067446722c43f5d95fd0ee7f2eafa04984f66d11f38cf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "75614e7f39cf21208e4999c89621ec34ed97a76327d6e98e565784384403dd6f"
   end
 
   depends_on "autoconf" => :build
