@@ -7,7 +7,8 @@ class Helix < Formula
   head "https://github.com/helix-editor/helix.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1de95e2c6b0ca932adcde33ffcdacb4830e1fba58fc272bd086bb456ce84e11"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0fae44a2837421df32e44c3e2aa23512324261dcf0d9c14668f5db2f4f6bfd85"
   end
 
   depends_on "rust" => :build
@@ -15,11 +16,26 @@ class Helix < Formula
   conflicts_with "evil-helix", because: "both install `hx` binaries"
   conflicts_with "hex", because: "both install `hx` binaries"
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+
+    # HEAD builds need to fetch grammar sources bundled in release tarballs.
+    system "cargo", "run", "--locked", "--package", "helix-loader", "--bin", "hx-loader" if build.head?
+  end
+
   def install
-    ENV["HELIX_DEFAULT_RUNTIME"] = libexec/"runtime"
+    if build.head?
+      # Build the fetched grammars explicitly without trying to fetch them again.
+      ENV["HELIX_DISABLE_AUTO_GRAMMAR_BUILD"] = "1"
+      ENV["CARGO_MANIFEST_DIR"] = buildpath/"helix-term"
+    end
     system "cargo", "install", "-vv", *std_cargo_args(path: "helix-term")
+    system bin/"hx", "--grammar", "build", "--strict" if build.head?
     rm_r "runtime/grammars/sources/"
     libexec.install "runtime"
+    bin.env_script_all_files libexec/"bin", HELIX_RUNTIME: "${HELIX_RUNTIME:-#{libexec}/runtime}"
 
     bash_completion.install "contrib/completion/hx.bash" => "hx"
     fish_completion.install "contrib/completion/hx.fish"
