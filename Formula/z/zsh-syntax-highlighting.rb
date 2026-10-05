@@ -7,7 +7,8 @@ class ZshSyntaxHighlighting < Formula
   head "https://github.com/zsh-users/zsh-syntax-highlighting.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "edaec4ecd558fd28140f20ff7d8747b58315af9cec2b7681a863243bdd922e8e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91f875d6068cbd400a85531ae20b4261b6f35706671ac81bd456d2f0871bb235"
   end
 
   uses_from_macos "zsh" => [:build, :test]
