@@ -7,7 +7,8 @@ class RubyLsp < Formula
   head "https://github.com/Shopify/ruby-lsp.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "59667ca01612fbde3bc22725c9fc47d940b5cb6f0219cf2a10a544be72ebf074"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "04a61e57ba2f00f1fe7ea28b0771e239e10845dd9667d4ae99f9a1e8ec787da6"
   end
 
   depends_on "ruby"
