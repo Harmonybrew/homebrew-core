@@ -8,7 +8,8 @@ class Libid3tag < Formula
   head "https://codeberg.org/tenacityteam/libid3tag.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "875089aa1e15097953a1970fba63775f182c31dc59b542786927d8752775f96e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1caf9569b12a2a3a999d5129449a8bfc990991d11c0f9ab7a9018c8e9c3c4eff"
   end
 
   depends_on "cmake" => :build
