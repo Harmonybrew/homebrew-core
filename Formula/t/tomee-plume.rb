@@ -8,7 +8,8 @@ class TomeePlume < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee603e9dcda618a73fd5c22fd979ed9cee4781c23201e19baace35388e197df6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec37960902a5fb5c6f2acdc8c6f13040a718c5332578ef7c5cf90e28ac6e0cee"
   end
 
   depends_on "openjdk"
@@ -23,7 +24,7 @@ class TomeePlume < Formula
     prefix.install %w[NOTICE LICENSE RELEASE-NOTES RUNNING.txt]
     libexec.install Dir["*"]
     bin.install Dir["#{libexec}/bin/*.sh"]
-    bin.env_script_all_files libexec/"bin", JAVA_HOME: Formula["openjdk"].opt_prefix
+    bin.env_script_all_files libexec/"bin", JAVA_HOME: formula_opt_prefix("openjdk")
   end
 
   def caveats
