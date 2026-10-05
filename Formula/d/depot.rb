@@ -14,7 +14,8 @@ class Depot < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef8fa4435a0a816d5383b8e4683d4cf465e8b0cfd79c6512db584d52a67ae6ba"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f6eefc7fd1e29ba9ad08e25f343c58f23c5699a752662c393a8ec020a4add84"
   end
 
   depends_on "go" => :build
@@ -25,6 +26,12 @@ class Depot < Formula
     sha256 "bffa3eaea34bebeeb3c27fb9ed326137b8824a1ded170eeeb2cdd91c30dd48ac"
     type :unofficial
     resolves "https://github.com/depot/cli/pull/570"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
   end
 
   def install
