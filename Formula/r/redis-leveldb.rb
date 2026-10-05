@@ -8,7 +8,8 @@ class RedisLeveldb < Formula
   head "https://github.com/KDr2/redis-leveldb.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "23e60e223690e843035f36fd29f4efd8624d9cfc6fa678e7a3a2f492d8cbf0ba"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "68fe634f358693b1cc942d8ddd223ee9519e1f2fd3c07936226953579e60a203"
   end
 
   depends_on "gmp"
@@ -17,7 +18,7 @@ class RedisLeveldb < Formula
   depends_on "snappy"
 
   def install
-    inreplace "src/Makefile", "../vendor/libleveldb.a", Formula["leveldb"].opt_lib/"libleveldb.a"
+    inreplace "src/Makefile", "../vendor/libleveldb.a", formula_opt_lib("leveldb")/"libleveldb.a"
     ENV.prepend "LDFLAGS", "-lsnappy"
     system "make"
     bin.install "redis-leveldb"
