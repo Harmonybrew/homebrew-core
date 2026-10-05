@@ -7,7 +7,8 @@ class Lstr < Formula
   head "https://github.com/bgreenwell/lstr.git", branch: "devel"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7797acac5b369e2f40a435be99fd2d11d6929020f9758855453e56d1b1fb070d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ffa7745ca398c94f7c9ee2adace608e191757b0d6833bafc81abedf45045a36"
   end
 
   depends_on "rust" => :build
