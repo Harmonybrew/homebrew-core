@@ -6,14 +6,13 @@ class Vstr < Formula
   sha256 "d33bcdd48504ddd21c0d53e4c2ac187ff6f0190d04305e5fe32f685cee6db640"
   license "LGPL-2.1-or-later"
 
-  livecheck do
-    url "http://www.and.org/vstr/latest/"
-    regex(/href=.*?vstr[._-]v?(\d+(?:\.\d+)+)\.t/i)
-  end
-
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "528cca71b65b3505ae163322be2f24e6b35dfdda5c33aff37ea92c9a2e36430e"
   end
+
+  # Last release on 2006-03-06
+  deprecate! date: "2026-07-17", because: :unmaintained
+  disable! date: "2027-01-17", because: :unmaintained
 
   depends_on "pkgconf" => :build
 
