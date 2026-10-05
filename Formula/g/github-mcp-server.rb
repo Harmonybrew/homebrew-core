@@ -12,14 +12,20 @@ class GithubMcpServer < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "913fbf82c071b81e3584fc8edb011f88ad310e13a413c4829d32a285156d2bb1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "313953a92b481812f63b3f015e956e5170112b43a277ac54959fcb7c60dcbd42"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601}"
-    system "go", "build", *std_go_args(ldflags:), "./cmd/github-mcp-server"
+    system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/github-mcp-server"
 
     generate_completions_from_executable(bin/"github-mcp-server", shell_parameter_format: :cobra)
   end
