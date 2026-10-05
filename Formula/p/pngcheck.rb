@@ -6,7 +6,8 @@ class Pngcheck < Formula
   license "HPND"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b75106a3b2ed8394b0dd2be1caf33509fe1cd59de26288ad75bcee90e4eafaa8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb7780797d9c765318048fcf128778eb3a1a005917b3fce3774537c9fd98aef6"
   end
 
   depends_on "cmake" => :build
