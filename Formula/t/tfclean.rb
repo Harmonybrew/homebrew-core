@@ -7,7 +7,8 @@ class Tfclean < Formula
   head "https://github.com/takaishi/tfclean.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "201ae062289698de3481248f52dbe800522022074fcdb134e7c245876067244a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4928914b72f5a6458abbe9790804b61ecdf1658952fa900150ff6573c82fad1"
   end
 
   depends_on "go" => :build
