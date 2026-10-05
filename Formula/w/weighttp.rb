@@ -7,7 +7,8 @@ class Weighttp < Formula
   head "https://git.lighttpd.net/lighttpd/weighttp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dcd951fe3996e2984441248314291a4a28ce456640136952bba72f8a7968f965"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea0c6554b6d20edcaa9dfd9b384959d3f26b6ff019ba4f26fe24a7a7df523096"
   end
 
   depends_on "meson" => :build
