@@ -7,7 +7,8 @@ class Xmlstarlet < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "10e9da4069cbfe3bf1694055e31ee2379ee52ab2d532664e23b8d6c5f82c47bf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b4a2d21e784d206c729bf7564499b3cc9f2c5fb65d0adf49d46d2a9b0867f48"
   end
 
   uses_from_macos "libxml2"
