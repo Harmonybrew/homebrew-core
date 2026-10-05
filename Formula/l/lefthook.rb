@@ -9,7 +9,8 @@ class Lefthook < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "49c678a4e26fb4a8e5e059e2a4d55bba33c586278a4ad9c9f95e46984931d0b0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "386a5f8bef08da6944fa06ebd73d15f4c7c3ab67462415aa2a39b7ee58e6eb78"
   end
 
   depends_on "go" => :build
