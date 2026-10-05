@@ -7,7 +7,8 @@ class Mlc < Formula
   head "https://github.com/becheran/mlc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "74bf44f1e60721461e52733e18e985b69902359d3a81695553ea0f233f73189f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "267c96daea4af4d612d6779c8b2a8c421a25af36fe1da2bd41fe870d666532f0"
   end
 
   # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
