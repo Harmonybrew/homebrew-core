@@ -8,7 +8,8 @@ class Openslide < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d3b3f92f24378d0955dd746a1e2b253d351004bda76cbc62462a2462b9111b4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6bd5b3efbf3ce968b3f5d5d40b14e5a4b5a5825830045116af195cfb7324de8"
   end
 
   depends_on "meson" => :build
