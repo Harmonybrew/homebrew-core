@@ -6,14 +6,20 @@ class Pop < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "91061c367ce220f625db9981f21b6c8f2f9b03385d11bd5119dc51e438b2c6f7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c87869bff0d8afbc623f130ac8b98e856e0f11f44abae94007cb87b0a5269e5"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.Version=#{version}"
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}")
 
     generate_completions_from_executable(bin/"pop", shell_parameter_format: :cobra)
     (man1/"pop.1").write Utils.safe_popen_read(bin/"pop", "man")
