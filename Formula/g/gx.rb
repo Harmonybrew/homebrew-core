@@ -7,7 +7,8 @@ class Gx < Formula
   head "https://github.com/whyrusleeping/gx.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba836fde5147e2815faefde3e5b1c21602e83d07bd42c5116b96984a4e39163e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ecd5439be332911412599726c5cd2ff904b0cdfe73e8f86f483983d5678033a"
   end
 
   # project is no longer maintained as people should be
@@ -19,7 +20,7 @@ class Gx < Formula
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
