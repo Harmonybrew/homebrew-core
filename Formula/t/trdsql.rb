@@ -1,6 +1,6 @@
 class Trdsql < Formula
   desc "CLI tool that can execute SQL queries on CSV, LTSV, JSON, YAML and TBLN"
-  homepage "https://github.com/noborus/trdsql"
+  homepage "https://noborus.github.io/trdsql/"
   url "https://github.com/noborus/trdsql/archive/refs/tags/v1.2.3.tar.gz"
   sha256 "23a80d1c7cf44f458440ad9b6ffc5dc9305e98f191fbce102f47bf6be2c4fb17"
   license "MIT"
@@ -12,8 +12,14 @@ class Trdsql < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/noborus/trdsql.Version=#{version}"
+    ldflags = "-X github.com/noborus/trdsql.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/trdsql"
   end
 
