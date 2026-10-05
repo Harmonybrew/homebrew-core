@@ -1,19 +1,20 @@
 class Dos2unix < Formula
   desc "Convert text between DOS, UNIX, and Mac formats"
-  homepage "https://waterlan.home.xs4all.nl/dos2unix.html"
-  url "https://waterlan.home.xs4all.nl/dos2unix/dos2unix-7.5.5.tar.gz"
-  mirror "https://fossies.org/linux/misc/dos2unix-7.5.5.tar.gz"
-  sha256 "75f692b8484c8c24579a2ffd87df16b9c9428ed95497e3393a21d1ba0697ac33"
+  homepage "https://waterlander.net/dos2unix/"
+  url "https://waterlander.net/dos2unix/files/dos2unix-7.5.7.tar.gz"
+  sha256 "669ee27120ae71589f638fe3a167d6ea54f8633f5ab1b282551bd7a7c9510dfa"
   license "BSD-2-Clause"
 
   livecheck do
-    url "https://waterlan.home.xs4all.nl/dos2unix/"
+    url :homepage
     regex(/href=.*?dos2unix[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "fe71ea628aa13502ea7a5f5781b448a97438242de4015b7521ee36fa9378dfad"
   end
+
+  deny_network_access!
 
   def install
     args = %W[
