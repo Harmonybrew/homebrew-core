@@ -7,13 +7,20 @@ class Mkbrr < Formula
   head "https://github.com/autobrr/mkbrr.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "970b5f4d971b9a238207813f78450edacf4f0701cbaee6c9c557773440c94274"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8372ede2570d5f001436955c61174c6a81fbe247d45b1da2ba34bc5faa5e4c7"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version} -X main.buildTime=#{time.iso8601}")
+    system "go", "build", *std_go_args(ldflags: :goreleaser)
   end
 
   test do
