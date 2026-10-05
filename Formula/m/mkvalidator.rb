@@ -11,10 +11,13 @@ class Mkvalidator < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4bca5eda3325ab9cf0d89366b9efa77f50ba8ba69133b4d5b68b4b6807c02125"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a58d18881166f3ed7e6e44d4d27376ae8a6ceacf6aecd4f594cf0ed850665edc"
   end
 
   depends_on "cmake" => :build
+
+  allow_network_access! :test
 
   def install
     # Workaround for CMake 4 compatibility
