@@ -12,9 +12,14 @@ class Qbec < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/splunk/qbec/internal/commands.version=#{version}
       -X github.com/splunk/qbec/internal/commands.commit=#{tap.user}
       -X github.com/splunk/qbec/internal/commands.goVersion=#{Formula["go"].version}
