@@ -12,7 +12,8 @@ class Talosctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "460dd3edfa9114c95b3c7ae50b012b912e23d5729ca6c4f1690fa719829c1f3d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f654105e8d7adc322af769cfad4667279475eb71744a72e4cf129c65c54e5cb"
   end
 
   depends_on "go" => :build
