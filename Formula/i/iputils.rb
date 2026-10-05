@@ -16,8 +16,12 @@ class Iputils < Formula
   depends_on :linux
 
   def install
-    inreplace "iputils_common.c", "program_invocation_short_name", '"iputils"'
-    inreplace "clockdiff.c", "program_invocation_short_name", '"iputils"'
+    # OHOS's musl-based libc doesn't provide glibc's program_invocation_short_name,
+    # which iputils_common.c's fallback error() and clockdiff.c reference.
+    if OS.ohos?
+      inreplace "iputils_common.c", "program_invocation_short_name", '"iputils"'
+      inreplace "clockdiff.c", "program_invocation_short_name", '"iputils"'
+    end
 
     args = %w[
       -DBUILD_MANS=true
