@@ -7,6 +7,11 @@ class Ktlint < Formula
   license "MIT"
   revision 1
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "fb04f7a8e6cbee73ee4c0e5a0c0d32fbe4c57bd96375c17592136e2200d03d98"
   end
