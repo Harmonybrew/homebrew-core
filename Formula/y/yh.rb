@@ -7,7 +7,8 @@ class Yh < Formula
   head "https://github.com/andreazorzetto/yh.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb76d8977ce5bf95ed8805b051420aa6df666e4339277f31bbbe0e86fc2b0c43"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "83939ec3bb0682cc4ea52508549df6d537182b00ed7080091838c43cf09ec8e2"
   end
 
   depends_on "go" => :build
