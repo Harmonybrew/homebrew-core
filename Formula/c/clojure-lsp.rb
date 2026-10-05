@@ -1,6 +1,6 @@
 class ClojureLsp < Formula
   desc "Language Server (LSP) for Clojure"
-  homepage "https://github.com/clojure-lsp/clojure-lsp"
+  homepage "https://clojure-lsp.io"
   url "https://github.com/clojure-lsp/clojure-lsp/releases/download/2026.07.06-14.34.19/clojure-lsp-standalone.jar"
   version "2026.07.06-14.34.19"
   sha256 "194f7639e2b32a6e36432fba7cc4a9b128f45889d2ad05725551523f164d6846"
@@ -14,7 +14,8 @@ class ClojureLsp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa18395c6b7f6a6d255987d22e17c42d3ea9a51bb5a263e3c4a40c271781d860"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dc51519a84fa960c76e26e1830b9c6bbbd081b2d18ac35a94a3b3e1ece1fe76a"
   end
 
   depends_on "openjdk"
