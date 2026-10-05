@@ -11,7 +11,8 @@ class Cvsync < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa8734ea0b5df2013f7bb47d61dc6a1fcd5167ffb549a66f82b3e5b088bcad15"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ce5e8484f03c75ee0465667e44e95f1ce3aa2dffb8446270fcce9966e08faff"
   end
 
   # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
