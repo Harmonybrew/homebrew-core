@@ -13,11 +13,14 @@ class Srtp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d07b40f6647873b9728cc4368b8d8f1458e198c2677ea4c652109c3d1c2b1fc4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b7cfd70fbed7116548315483d85ad89ee92e36c3ed9fdee70880edb480c841f0"
   end
 
   depends_on "pkgconf" => :build
   depends_on "openssl@3"
+
+  deny_network_access!
 
   def install
     system "./configure", "--enable-openssl", *std_configure_args
