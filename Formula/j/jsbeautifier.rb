@@ -9,7 +9,8 @@ class Jsbeautifier < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0c32fe8df75896ec197df037aefad6a6d1acd0e3c75da494c7293bc492c9efb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "caabf9d71dacf4e3628f11ea0ef7d97ba70cedf8a8b82ccc132a096fc588583a"
   end
 
   depends_on "python@3.14"
