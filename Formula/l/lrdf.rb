@@ -6,7 +6,8 @@ class Lrdf < Formula
   license "GPL-2.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dae87c99e91112b53d932db96c8a385f6343342c4294169859fa4d8389991aca"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3cf06be416bf21dd799a12d6244167a77974b805bdfa8bb7e6142dd313f605e"
   end
 
   depends_on "autoconf" => :build
