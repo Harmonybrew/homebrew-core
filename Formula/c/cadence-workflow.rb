@@ -16,12 +16,20 @@ class CadenceWorkflow < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a04512675207770ee56b54f9776901e5c767131fe5f40f912491156fb17fb4a5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b7aaaf6fe3305d28856d665d02639c6090436e94fc271425a24ca89d1f58096"
   end
 
   depends_on "go" => :build
 
   conflicts_with "cadence", because: "both install an `cadence` executable"
+
+  # `test do` block binds a local port
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "make", ".just-build"
