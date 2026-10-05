@@ -22,6 +22,8 @@ class Libwebsockets < Formula
   depends_on "libuv"
   depends_on "openssl@3"
 
+  deny_network_access!
+
   def install
     # HTTP/3 forces the GnuTLS backend from 5.0.0 onwards, which ttyd cannot build against.
     system "cmake", "-S", ".", "-B", "build",
@@ -32,6 +34,7 @@ class Libwebsockets < Formula
                     "-DLWS_WITH_LIBUV=ON",
                     "-DLWS_WITHOUT_TESTAPPS=ON",
                     "-DLWS_UNIX_SOCK=ON",
+                    "-DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@3")}",
                     *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
