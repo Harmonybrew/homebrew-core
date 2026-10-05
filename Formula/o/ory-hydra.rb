@@ -12,7 +12,8 @@ class OryHydra < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f63dda03011d561c3e70b6a626ba7b58b2768fccec40129ec20b6fa11a24f1b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "94ab1bf96e81f7d56cdb259261daea290c60ff691616ef8f762fd9c79f9d6d17"
   end
 
   depends_on "go" => :build
