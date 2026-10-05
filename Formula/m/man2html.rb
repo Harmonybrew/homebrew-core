@@ -15,6 +15,8 @@ class Man2html < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "b7786fd9461a3a94eaebc3967dd40f81ff10cfaed5bade3a389f5b707ef514fe"
   end
 
+  deny_network_access!
+
   def install
     bin.mkpath
     man1.mkpath
