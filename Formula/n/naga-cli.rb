@@ -7,12 +7,19 @@ class NagaCli < Formula
   head "https://github.com/gfx-rs/wgpu.git", branch: "trunk"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f049e8982f81b3b43ad100b2c46190cbb82bbad857cfd03d59ba0f1cc76fa9d0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5999fc17d22737b3a3ba8ae9bf8e026f260f01ee09a7559ee41eed5fcd9863c0"
   end
 
   depends_on "rust" => :build
 
   conflicts_with "naga", because: "both install `naga` binary"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
