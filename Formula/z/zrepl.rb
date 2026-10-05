@@ -7,7 +7,8 @@ class Zrepl < Formula
   head "https://github.com/zrepl/zrepl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "00b5b140d62af27105100ad1b0ef6f3cddaed018cabc24f02aa3add2e32e190c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd16044db298a4664eca95f610a6934423a1e6778255c34b58915112f412bfa8"
   end
 
   depends_on "go" => :build
@@ -17,10 +18,14 @@ class Zrepl < Formula
     sha256 "f27b21716e6efdc208481a8f7399f35fd041183783e00c57f62b3a5520470c05"
   end
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/zrepl/zrepl/version.zreplVersion=#{version}")
-    (var/"log/zrepl").mkpath
-    (var/"run/zrepl").mkpath
+    system "go", "build", *std_go_args(ldflags: "-X github.com/zrepl/zrepl/version.zreplVersion=#{version}")
     (etc/"zrepl").mkpath
 
     generate_completions_from_executable(bin/"zrepl", shell_parameter_format: :cobra)
