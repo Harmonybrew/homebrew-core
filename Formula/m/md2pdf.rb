@@ -7,13 +7,20 @@ class Md2pdf < Formula
   head "https://github.com/solworktech/md2pdf.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ad98bc35f4c0b6e954cb1bf744cf2c6273e7ee36ea24d49d2c82afeee3b2017"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbffc9355ae924d0a20b7db03b9833fb82b34b6814b8e0429559e032279ac028"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/md2pdf"
+    system "go", "build", *std_go_args, "./cmd/md2pdf"
   end
 
   test do
