@@ -7,7 +7,8 @@ class Zbctl < Formula
   head "https://github.com/camunda-community-hub/zeebe-client-go.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "172b5996b9580dceec7c92793944ba36943c28ed98f062204ba3a59cb15b8f48"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b8070fec4a0806aefc4b77009d20b0f3a3f545f9511dbbdfae22389e5d128e1"
   end
 
   depends_on "go" => :build
