@@ -1,13 +1,14 @@
 class Libnet < Formula
   desc "C library for creating IP packets"
-  homepage "https://github.com/libnet/libnet"
+  homepage "https://codedocs.xyz/libnet/libnet/"
   url "https://github.com/libnet/libnet/releases/download/v1.3/libnet-1.3.tar.gz"
   sha256 "ad1e2dd9b500c58ee462acd839d0a0ea9a2b9248a1287840bc601e774fb6b28f"
   license "BSD-2-Clause"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3335a738979f470e1232cf6ffd593a02e142f4b61cbf550532c2e31f82ac1e95"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e884888d6b52f75a29972cb4d1e6c3279205fa55eb1d166c90c89b3aad865997"
   end
 
   depends_on "doxygen" => :build
