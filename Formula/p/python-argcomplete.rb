@@ -9,7 +9,8 @@ class PythonArgcomplete < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ff0a0f823780e3d858bf29213848fc052df5cb1c9fda2f293fb2ed5ed9b4c36"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "787cd0e10ef2cc1804e72813238144d185c2337b52c38da58d2707e3ea69ebb2"
   end
 
   deprecate! date: "2026-02-13", because: "does not meet homebrew/core's requirements for Python library formulae"
@@ -18,7 +19,7 @@ class PythonArgcomplete < Formula
   depends_on "python@3.14"
 
   def install
-    virtualenv_install_with_resources
+    venv = virtualenv_install_with_resources
 
     # Bash completions are not compatible with Bash 3 so don't use v1 directory.
     # Ref: https://kislyuk.github.io/argcomplete/#global-completion
@@ -27,8 +28,7 @@ class PythonArgcomplete < Formula
     zsh_completion.install_symlink bash_completion/"python-argcomplete" => "_python-argcomplete"
 
     # Build an `:all` bottle by replacing comments
-    site_packages = libexec/Language::Python.site_packages("python3")
-    inreplace site_packages/"argcomplete-#{version}.dist-info/METADATA",
+    inreplace venv.site_packages/"argcomplete-#{version}.dist-info/METADATA",
               "/opt/homebrew/bin/bash",
               "$HOMEBREW_PREFIX/bin/bash"
   end
