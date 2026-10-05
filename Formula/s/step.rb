@@ -6,7 +6,8 @@ class Step < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e94012776b05847b2b35afe671a17f43d2d3774df00475204d1bae3a5efef66"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ac0fd22f85bca0b9a72052513a8416287c98cab7aa54db60ac74192bb6545c8"
   end
 
   depends_on "go" => :build
@@ -17,14 +18,24 @@ class Step < Formula
     sha256 "944b205d5ba89f393cbdc09d68ab7ce485f5b44f44c28025d30508af956c1cba"
   end
 
+  # `test do` block runs a local step-ca server
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+    resource("certificates").stage do
+      system "go", "mod", "download"
+    end
+  end
+
   def install
     ENV["CGO_ENABLED"] = "0" if OS.linux?
-    ldflags = %W[-s -w -X main.Version=#{version} -X main.BuildTime=#{time.iso8601}]
+    ldflags = %W[-X main.Version=#{version} -X main.BuildTime=#{time.iso8601}]
     system "go", "build", *std_go_args(ldflags:), "./cmd/step"
     generate_completions_from_executable(bin/"step", "completion")
 
     resource("certificates").stage do |r|
-      ldflags = %W[-s -w -X main.Version=#{r.version} -X main.BuildTime=#{time.iso8601}]
+      ldflags = %W[-X main.Version=#{r.version} -X main.BuildTime=#{time.iso8601}]
       system "go", "build", *std_go_args(ldflags:, output: bin/"step-ca"), "./cmd/step-ca"
     end
   end
