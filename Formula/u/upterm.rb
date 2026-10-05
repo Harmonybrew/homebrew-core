@@ -1,6 +1,6 @@
 class Upterm < Formula
   desc "Instant terminal sharing"
-  homepage "https://github.com/owenthereal/upterm"
+  homepage "https://upterm.dev"
   url "https://github.com/owenthereal/upterm/archive/refs/tags/v0.33.0.tar.gz"
   sha256 "c85d427063ccb5fc5fa7e676c104c5bdc64c56a6f03ccbe7ef8d46ccd05d6827"
   license "Apache-2.0"
@@ -12,9 +12,14 @@ class Upterm < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/owenthereal/upterm/internal/version.Version=#{version}
       -X github.com/owenthereal/upterm/internal/version.Date=#{time.iso8601}
     ]
