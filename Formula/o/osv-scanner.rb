@@ -7,7 +7,8 @@ class OsvScanner < Formula
   head "https://github.com/google/osv-scanner.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c592b85b0aabf4a74fbbb39194517a0ec45bc74053d34e19fff896080ead0d6b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ccaa00de1c0f51a379323c950f4299a1dbb0360ac9d240a4fe4d1f3a740e9a9"
   end
 
   depends_on "go" => [:build, :test]
