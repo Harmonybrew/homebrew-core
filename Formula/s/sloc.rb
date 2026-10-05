@@ -6,7 +6,8 @@ class Sloc < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "988909c31310bd8ec7c8d7df7368a707ae1a87d16483bbc1cd5f54de5e10be1c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "50a05fdf131aab5fcc7110e972ffba5676724f1e7e8e24260774f7924ac9d5a3"
   end
 
   depends_on "node"
