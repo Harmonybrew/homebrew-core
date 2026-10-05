@@ -13,7 +13,8 @@ class Mujs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5572de1ae80e38e02a02ce3a77142b87c9693327da94e7e7d4708a964160abd8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2f2d13610dd212ad2fd1d21e03eff2d04463e0a8837d4b56e679f93b0e1d238"
   end
 
   depends_on "pkgconf" => :test
