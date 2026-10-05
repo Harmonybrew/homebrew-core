@@ -11,8 +11,15 @@ class Tsshd < Formula
 
   depends_on "go" => :build
 
+  # `test do` block binds a local port
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/tsshd"
+    system "go", "build", *std_go_args, "./cmd/tsshd"
   end
 
   test do
