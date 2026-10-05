@@ -12,13 +12,20 @@ class Obfs4proxy < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3249c7b7c49c7aa5f6a8a85b8f04151d7d9929f98922dcae409b870a2299407"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "95e72c788f31e6514c734e4068656bf3b4cd6a4ac70ec1246ac7a6b343f480dc"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./obfs4proxy"
+    system "go", "build", *std_go_args, "./obfs4proxy"
   end
 
   test do
