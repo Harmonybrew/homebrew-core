@@ -10,7 +10,8 @@ class Licensefinder < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1747b032598fc447ad679ace92cefdac825a212aa6ad2b8e6904ff05da34d65e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf6d5b286342e237657d3ee382db62632fc77fcb3d2dcd6a15605d414ea679e0"
   end
 
   depends_on "ruby"
@@ -21,6 +22,8 @@ class Licensefinder < Formula
   patch do
     url "https://github.com/pivotal/LicenseFinder/commit/4cac18e5c7a48f72700b8de4db97d3150637a20d.patch?full_index=1"
     sha256 "7a7a9b201cd34a5f868901841ba5f144f0e75580664c8ec024792449348f5875"
+    type :unofficial
+    resolves "https://github.com/pivotal/LicenseFinder/pull/1013"
   end
 
   # The logger gem was removed from the stdlib in Ruby 4.0.0.
@@ -37,13 +40,13 @@ class Licensefinder < Formula
 
   test do
     ENV["GEM_PATH"] = ENV["GEM_HOME"] = testpath
-    ENV.prepend_path "PATH", Formula["ruby"].opt_bin
+    ENV.prepend_path "PATH", formula_opt_bin("ruby")
 
-    (testpath/"Gemfile").write <<~EOS
+    (testpath/"Gemfile").write <<~RUBY
       source 'https://rubygems.org'
       gem 'license_finder', '#{version}'
       gem 'racc'
-    EOS
+    RUBY
 
     system "bundle", "install"
     assert_match "license_finder, #{version}, #{license}",
