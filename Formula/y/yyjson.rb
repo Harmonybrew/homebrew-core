@@ -8,7 +8,8 @@ class Yyjson < Formula
   head "https://github.com/ibireme/yyjson.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f39fd42cd2081236f316f5c0c2a6481d28f840989790a2bef4c9cffed84bf54"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "30bfef24f53a70f1bf914e21dfe8ac3a53a154d106e4d7846e161848708da892"
   end
 
   depends_on "cmake" => :build
