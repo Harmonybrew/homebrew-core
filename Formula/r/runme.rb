@@ -7,7 +7,8 @@ class Runme < Formula
   head "https://github.com/runmedev/runme.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a2f717f023a4f0dc95f37fab3d06b4f3c9c6008c38e2df611f501c3fad669c4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e28840c7eb0505f28d63be0826073a692136654695567298c2af8f293025ec9"
   end
 
   depends_on "go" => :build
