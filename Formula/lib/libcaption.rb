@@ -7,10 +7,13 @@ class Libcaption < Formula
   head "https://github.com/szatmary/libcaption.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e06cb0fcc39462f6ddaa2838d55b8ad9be9fc348db8e8d45d87b7fb6e27a518c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d58b05e7c6de0ac7da185d87677b4e218e7a82f6a8440d3a463843afb5dbbc1"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     ENV["CMAKE_POLICY_VERSION_MINIMUM"] = "3.5"
@@ -24,14 +27,14 @@ class Libcaption < Formula
   end
 
   test do
-    (testpath/"test.c").write <<~EOS
+    (testpath/"test.c").write <<~C
       #include <caption/cea708.h>
       int main(void) {
         caption_frame_t ccframe;
         caption_frame_init(&ccframe);
         return 0;
       }
-    EOS
+    C
     system ENV.cc, "test.c", "-I#{include}", "-L#{lib}", "-lcaption", "-o", "test"
     system "./test"
   end
