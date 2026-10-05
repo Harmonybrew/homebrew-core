@@ -6,7 +6,8 @@ class Faad2 < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "29b5a3d11c10691b171cc7578be4d1f0df7e379636448c03897a1fdc006c1082"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9596f7e6fffb4e115b644ef309de8e12b2989769e5df7c25c2f0efdda050b7dc"
   end
 
   depends_on "cmake" => :build
