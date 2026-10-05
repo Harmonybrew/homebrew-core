@@ -6,10 +6,13 @@ class Yacas < Formula
   license "LGPL-2.1-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9f81ba97fc54a6c0df47a8637d911af4189a30020e2da856f03b1863ac851f4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd827a525156cb538c78dbaf7e89b903c92730b2fd842dcf4fb7fb750c37dccb"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     cmake_args = [
