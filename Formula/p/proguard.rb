@@ -12,7 +12,8 @@ class Proguard < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b24e1e35e6a30c50ee95111c286fe379d7dc3a6aeba15aede921db386e1945e2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "156cef35706dfc2650ae39951a5ee5bd40d86ada31d53c259b1142304ec39cfa"
   end
 
   depends_on "openjdk"
