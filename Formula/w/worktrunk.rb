@@ -7,12 +7,23 @@ class Worktrunk < Formula
   head "https://github.com/max-sixty/worktrunk.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0540e1c822ea738e53397223e028f6b791b2ce5bc8a837c8dae974dc3c4f9fb1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b4374864787344cabafb01b46fac489d103bca1e3812e742f4a38d96086020e"
   end
 
   depends_on "rust" => :build
+  # Harmonybrew: keep the OHOS dependency set unchanged (the existing arm64_ohos
+  # bottle predates this), so the git test dependency is only declared off-OHOS;
+  # upstream needs git 2.43+ for the `test do` block.
+  depends_on "git" => :test unless OS.ohos?
 
   conflicts_with "wiredtiger", because: "both install `wt` binaries"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     ENV["VERGEN_GIT_DESCRIBE"] = "v#{version}"
