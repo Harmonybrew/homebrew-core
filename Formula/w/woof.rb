@@ -11,7 +11,8 @@ class Woof < Formula
   head "https://codeberg.org/nomis/woof.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d043e18c6a033687811edf058adecd6580632f4d828244c480ccaf9f2378a9c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "28cc4b9de4cd4f693b72f07d15693c97e46cee696fa73f79731330126bb705f0"
   end
 
   uses_from_macos "python"
