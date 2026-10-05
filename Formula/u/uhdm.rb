@@ -10,7 +10,8 @@ class Uhdm < Formula
   head "https://github.com/chipsalliance/UHDM.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3fbb6172b55bf698655c8a47faba97d8e470e701cf3ab8aed3629505834ac448"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc81cb1ecc37e13397765073a5966a49a4994ae35caf9f1ae9964fd8b1152cd2"
   end
 
   depends_on "cmake" => :build
@@ -29,10 +30,6 @@ class Uhdm < Formula
   resource "six" do
     url "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz"
     sha256 "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81"
-  end
-
-  def python3
-    which("python3.14")
   end
 
   def install
