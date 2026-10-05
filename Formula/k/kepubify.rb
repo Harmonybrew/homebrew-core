@@ -7,7 +7,8 @@ class Kepubify < Formula
   head "https://github.com/pgaskin/kepubify.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "709d6dbec01202ea0901e6f837844932db90863442b09308ae351f5b37c9b848"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6ceb8193cfe4d3a82bde4c72bdf9c5a8c8aeae484dc70e40b1f16554a5e10ee"
   end
 
   depends_on "go" => :build
