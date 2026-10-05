@@ -7,17 +7,24 @@ class Naabu < Formula
   head "https://github.com/projectdiscovery/naabu.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "19dae2532f11f0917a49619169e5fdf57b9f3ddff6ff94f33d4b81582952471e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "15c7614c0bad76edfb55494ab5db4c698165b1ffe7fe599ae4e2f92ffe741161"
   end
 
   depends_on "go" => :build
 
   uses_from_macos "libpcap"
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/naabu"
+    system "go", "build", *std_go_args, "./cmd/naabu"
   end
 
   test do
