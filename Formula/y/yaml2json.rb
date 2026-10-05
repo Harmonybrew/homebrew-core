@@ -14,14 +14,20 @@ class Yaml2json < Formula
 
   conflicts_with "remarshal", because: "both install `yaml2json` binaries"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/yaml2json --version 2>&1", 1)
 
-    (testpath/"test.yaml").write <<~YAML
+    yaml = <<~YAML
       firstname: John
       lastname: Doe
       age: 25
@@ -34,7 +40,7 @@ class Yaml2json < Formula
           color: brown
     YAML
 
-    (testpath/"expected.json").write <<~JSON
+    json = <<~JSON
       {
         "age": 25,
         "firstname": "John",
@@ -52,7 +58,6 @@ class Yaml2json < Formula
       }
     JSON
 
-    assert_equal JSON.parse((testpath/"expected.json").read),
-      JSON.parse(shell_output("#{bin}/yaml2json < #{testpath}/test.yaml"))
+    assert_equal JSON.parse(json), JSON.parse(pipe_output(bin/"yaml2json", yaml, 0))
   end
 end
