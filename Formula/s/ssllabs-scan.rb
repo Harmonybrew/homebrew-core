@@ -6,13 +6,14 @@ class SsllabsScan < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dced4f95b12c3df425970fbbe57b1eb5eb29900528607e8ab62185822b3ea7b0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac54a9897aa63aa881cb4bc4562baa43d5d83b278354f92d4c2b7a18770a9e85"
   end
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "ssllabs-scan-v3.go"
+    system "go", "build", *std_go_args, "ssllabs-scan-v3.go"
   end
 
   def caveats
