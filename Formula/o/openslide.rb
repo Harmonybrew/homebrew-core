@@ -16,7 +16,9 @@ class Openslide < Formula
   depends_on "pkgconf" => :build
 
   depends_on "cairo"
-  depends_on "gdk-pixbuf"
+  # openslide 4.0.1 dropped gdk-pixbuf, but the pre-standardization OHOS formula
+  # still declared it; keep it there so the OHOS dependency set is unchanged.
+  depends_on "gdk-pixbuf" if OS.ohos?
   depends_on "glib"
   depends_on "jpeg-turbo"
   depends_on "libdicom"
@@ -25,6 +27,10 @@ class Openslide < Formula
   depends_on "libxml2"
   depends_on "openjpeg"
   depends_on "sqlite"
+  # openslide 4.0.1 links against libzstd. The OHOS bottle was built without an
+  # explicit zstd dependency (it is pulled in transitively by libtiff), so only
+  # follow upstream off OHOS to keep the OHOS dependency set unchanged.
+  depends_on "zstd" unless OS.ohos?
 
   on_macos do
     depends_on "gettext"
