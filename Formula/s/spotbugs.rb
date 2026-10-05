@@ -12,7 +12,8 @@ class Spotbugs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c2ac924287fac52fd4e5d61d2c1d463467ae26d148bc4bb8e63074fe4ddcbae"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab8979b62c0a235e8bd98c0f3a4864a5f33a7b08a0edca0dc887b1aea25b4147"
   end
 
   head do
