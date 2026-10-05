@@ -11,7 +11,8 @@ class OilsForUnix < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c319911cc804245e3afc3332c8a7888858847515befa7631089f435b704eb36b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d3f886f7a98e18ff0e9b64db0dd7d323e550e2d75b8977ca8e07b0719bada0c"
   end
 
   depends_on "readline"
