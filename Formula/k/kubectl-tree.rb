@@ -7,14 +7,21 @@ class KubectlTree < Formula
   head "https://github.com/ahmetb/kubectl-tree.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdb7a30b5f2c6040217d0ad921f89aabd73f4a69b6308db145a60a8008565794"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a667845b472fd5d1a54515b968a90016142f1493417a984bbe01368438fc80cd"
   end
 
   depends_on "go" => :build
   depends_on "kubernetes-cli"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/kubectl-tree"
+    system "go", "build", *std_go_args, "./cmd/kubectl-tree"
   end
 
   test do
