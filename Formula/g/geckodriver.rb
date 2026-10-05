@@ -1,6 +1,6 @@
 class Geckodriver < Formula
   desc "WebDriver <-> Marionette proxy"
-  homepage "https://github.com/mozilla/geckodriver"
+  homepage "https://firefox-source-docs.mozilla.org/testing/geckodriver/"
   license "MPL-2.0"
   head "https://hg.mozilla.org/mozilla-central/", using: :hg
 
@@ -37,12 +37,16 @@ class Geckodriver < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ead0f74b101ef08d75726dd836aaf4dc008e97faa911e04712ecc4e6946c6ef"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff2e8fd35494f92c71b65fbd60c0151ca1bdeac5d8b01a5bff26f7a67a846b92"
   end
 
   depends_on "rust" => :build
 
   uses_from_macos "unzip"
+
+  # Test binds and drives a local geckodriver server
+  allow_network_access! :test
 
   def install
     if build.stable?
