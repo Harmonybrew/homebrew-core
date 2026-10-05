@@ -7,13 +7,20 @@ class Sequin < Formula
   head "https://github.com/charmbracelet/sequin.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ea1edc632db6a0deeb1d3d024f4d14966759648545debc824b24aba0435d567"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ba07e8f5dcedd130efb4a13f9a167bc98bc2213e9b3c850a30520ae6cf206ea"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.Version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}")
   end
 
   test do
