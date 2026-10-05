@@ -11,7 +11,8 @@ class StanfordNer < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e0b65a4e948604b1045a9764d3fabc30b2235c639c47615e0cc7cd2c3ad164e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e67cdffeb6f16fe9fc170a447c9bfd12a84dc6f95a3b0b9d2626a42e54e16f7"
   end
 
   depends_on "openjdk"
@@ -19,7 +20,7 @@ class StanfordNer < Formula
   def install
     libexec.install Dir["*"]
     bin.install Dir["#{libexec}/*.sh"]
-    bin.env_script_all_files libexec, JAVA_HOME: Formula["openjdk"].opt_prefix
+    bin.env_script_all_files libexec, JAVA_HOME: formula_opt_prefix("openjdk")
   end
 
   test do
