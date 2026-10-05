@@ -13,7 +13,8 @@ class Pngcrush < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbe47d3ea88dff640f8236d9861a42621d7c09edcd1254fe7bfa1a7d47628311"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b329b91b17976fc17d4d0a0c35e9ff5a4de1f4d621501c53652b03da91332c2"
   end
 
   depends_on "libpng"
