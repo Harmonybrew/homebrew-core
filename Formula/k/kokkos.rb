@@ -13,7 +13,8 @@ class Kokkos < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "243032f2ebade136a085ec7cfc15ae0638327776c15f9915d07ca87c693bd5c3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf14122021cacbcd63717a6eb7183cd1b6864340396efb46501795710a334177"
   end
 
   depends_on "cmake" => :build
