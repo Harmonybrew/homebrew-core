@@ -6,8 +6,12 @@ class McpGet < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dda506a5dace1bb33259826dd06a55e08280495ddb4b4baf422288a7ae971f2e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb31481225db29880b7a4cf0f26ec03cc7d7eb708aa7ac6f4d7f883fa2825ff8"
   end
+
+  deprecate! date: "2026-07-08", because: :repo_archived, replacement_formula: "smithery-cli"
+  disable! date: "2026-07-08", because: :repo_archived, replacement_formula: "smithery-cli"
 
   depends_on "node"
 
