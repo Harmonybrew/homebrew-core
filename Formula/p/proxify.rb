@@ -1,19 +1,26 @@
 class Proxify < Formula
   desc "Portable proxy for capturing, manipulating, and replaying HTTP/HTTPS traffic"
-  homepage "https://github.com/projectdiscovery/proxify"
+  homepage "https://projectdiscovery.io"
   url "https://github.com/projectdiscovery/proxify/archive/refs/tags/v0.0.16.tar.gz"
   sha256 "a156d8094ac5a31bc92029c1a9e02300caa5e2f189dc13949410d792e9f4e63c"
   license "MIT"
   head "https://github.com/projectdiscovery/proxify.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b0e1e73ef54a7c9bb8edbc60ae52c055de6c4b998441574fefd895bcce681ec"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b78805768c771a5b55d9df5e15076cb7389cc6f0f4ccac400c7562da5e1520d9"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/proxify"
+    system "go", "build", *std_go_args, "./cmd/proxify"
   end
 
   test do
