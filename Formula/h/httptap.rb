@@ -2,14 +2,15 @@ class Httptap < Formula
   include Language::Python::Virtualenv
 
   desc "HTTP request visualizer with phase-by-phase timing breakdown"
-  homepage "https://httptap.dev"
+  homepage "https://docs.httptap.dev/"
   url "https://files.pythonhosted.org/packages/ea/8c/50c975c1a20509c54c02843f52267bf6efec1c769514e005502c1b4f90f5/httptap-0.6.1.tar.gz"
   sha256 "17b38b9b5a3adc6ee419809cd01e4ff4e07939fa38dd73253e00a3a639a00402"
   license "Apache-2.0"
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cb1a3b051d32b383531ab1e21351dc9ce59e463c572888b7a4912609925c8d37"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ad650e731a024a328a343a0b199e6eaf37ae05953d2b6f8c3a814deebd86811"
   end
 
   depends_on "rust" => :build
