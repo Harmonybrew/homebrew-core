@@ -12,7 +12,8 @@ class Moco < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b60393b105e599ee7cbea53dbfeaefed67683595292582b4ad71056474815541"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0a429f51f54df5f3d3d6e01f1a5d933b509eb1384dc4e21c08a5069a96a6c67"
   end
 
   depends_on "openjdk"
