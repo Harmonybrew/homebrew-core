@@ -6,8 +6,14 @@ class Mpfrcx < Formula
   license "GPL-3.0-or-later"
   head "https://gitlab.inria.fr/enge/mpfrcx.git", branch: "master"
 
+  livecheck do
+    url "https://www.multiprecision.org/mpfrcx/download.html"
+    regex(/href=.*?mpfrcx[._-]v?(\d+(?:\.\d+)+)\.t/i)
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b53a81bbb8f50829fd06b470f22ce1d87b810be5c1cf5299bb16efc29a5e3291"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "250d9f71c5af50ba452d67acfe2b75977771315d0813d94ce7579f3bcc552925"
   end
 
   depends_on "autoconf" => :build
@@ -31,7 +37,7 @@ class Mpfrcx < Formula
     Dir[pkgshare/"tests/*"].each do |src|
       testname = File.basename(src, ".c")
       system ENV.cc, src, "-I#{include}", "-L#{lib}",
-             "-L#{Formula["gmp"].opt_lib}", "-L#{Formula["libmpc"].opt_lib}", "-L#{Formula["mpfr"].opt_lib}",
+             "-L#{formula_opt_lib("gmp")}", "-L#{formula_opt_lib("libmpc")}", "-L#{formula_opt_lib("mpfr")}",
              "-lmpfrcx", "-lgmp", "-lmpc", "-lmpfr",
              "-o", testname
       system testpath/testname
