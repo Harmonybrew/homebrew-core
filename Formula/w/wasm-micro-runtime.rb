@@ -15,10 +15,13 @@ class WasmMicroRuntime < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "71c5188e98725ff6370b5a6a2681bebb2bd92a60cc02bcd6a4da4c51c0e69501"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e2614874f4db16e79fe49743eda07b846fb495572252f6fb5652faa53743046"
   end
 
   depends_on "cmake" => :build
+
+  allow_network_access! :test
 
   def install
     # Prevent CMake from downloading and building things on its own.
