@@ -13,13 +13,19 @@ class Tfschema < Formula
   depends_on "go" => :build
   depends_on "opentofu" => :test
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
     (testpath/"provider.tf").write "provider \"aws\" {}"
-    system Formula["opentofu"].bin/"tofu", "init"
+    system formula_opt_bin("opentofu")/"tofu", "init"
     assert_match "permissions_boundary", shell_output("#{bin}/tfschema resource show aws_iam_user")
 
     assert_match version.to_s, shell_output("#{bin}/tfschema --version")
