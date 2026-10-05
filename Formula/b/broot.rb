@@ -7,7 +7,8 @@ class Broot < Formula
   head "https://github.com/Canop/broot.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e9bc195753fc675a6876c82b7d92e1a20003f166188cc9a51a8d344874df0b8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4e571ee3bb303ee11bd6f867979c41599a7940ee57a632b3d664e8d1a5b8640"
   end
 
   depends_on "rust" => :build
