@@ -9,6 +9,9 @@ class McpGet < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "dda506a5dace1bb33259826dd06a55e08280495ddb4b4baf422288a7ae971f2e"
   end
 
+  deprecate! date: "2026-07-08", because: :repo_archived, replacement_formula: "smithery-cli"
+  disable! date: "2026-07-08", because: :repo_archived, replacement_formula: "smithery-cli"
+
   depends_on "node"
 
   def install
