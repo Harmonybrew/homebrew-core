@@ -7,14 +7,14 @@ class MultiGitter < Formula
   head "https://github.com/lindell/multi-gitter.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c60b268506144bf83646bff2b41ecbcd5c0cb29058f4c27d7c8c285c5608017"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9a19d0013d57fad4a02726d6cd8b7afbca418e18b92e1e1e4aec8ed2fa283e9"
   end
 
   depends_on "go" => :build
 
   def install
-    ldflags = "-s -w -X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601}"
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags: :goreleaser)
 
     generate_completions_from_executable(bin/"multi-gitter", shell_parameter_format: :cobra)
   end
