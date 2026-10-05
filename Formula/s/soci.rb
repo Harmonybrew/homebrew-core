@@ -11,11 +11,14 @@ class Soci < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eda9570e0b8e7017038cbd411509acce7c2666209fdfc3b2299d01c0312b1f6b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "532e9c03e1df0765c1bd52f2704ecdbf277f4bd5bb3b1ad5e4640836863a08b4"
   end
 
   depends_on "cmake" => :build
   depends_on "sqlite"
+
+  deny_network_access!
 
   def install
     args = %W[
