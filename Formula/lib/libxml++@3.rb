@@ -11,7 +11,8 @@ class LibxmlxxAT3 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "55ac713980504c7fa6b96724369dfe7e045f1d7ad8bc66d86d961589bede27d7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "83a315fe7b18972e5228387de48411e3d8ba4f58a0b76c75188ebed79fd41e01"
   end
 
   depends_on "meson" => :build
@@ -39,7 +40,7 @@ class LibxmlxxAT3 < Formula
          return 0;
       }
     CPP
-    command = "#{Formula["pkgconf"].opt_bin}/pkgconf --cflags --libs libxml++-3.0"
+    command = "#{formula_opt_bin("pkgconf")}/pkgconf --cflags --libs libxml++-3.0"
     flags = shell_output(command).strip.split
     system ENV.cxx, "-std=c++11", "test.cpp", "-o", "test", *flags
     system "./test"
