@@ -18,13 +18,19 @@ class LtexLsPlus < Formula
   def install
     # Fix build with `openjdk` 20.
     # Reported upstream at https://github.com/valentjn/ltex-ls/issues/244.
-    inreplace "pom.xml", "<arg>-Werror</arg>", ""
+    # Upstream dropped this workaround when it switched the stable source to the
+    # release `-src` tarball. Our stable `url` is still the GitHub tag archive
+    # (hard constraint: keep `url`/`sha256` unchanged), so keep the workaround on
+    # OHOS to preserve the existing OHOS build behaviour.
+    if OS.ohos?
+      inreplace "pom.xml", "<arg>-Werror</arg>", ""
+    end
 
-    ENV.prepend_path "PATH", Formula["python@3.14"].opt_libexec/"bin"
+    ENV.prepend_path "PATH", formula_opt_libexec("python@3.14")/"bin"
     ENV["JAVA_HOME"] = Language::Java.java_home
     ENV["TMPDIR"] = buildpath
 
-    system "python3.14", "-u", "tools/createCompletionLists.py"
+    system python3, "-u", "tools/createCompletionLists.py"
 
     system "mvn", "-B", "-e", "-DskipTests", "package"
 
