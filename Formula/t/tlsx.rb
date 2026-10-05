@@ -12,13 +12,20 @@ class Tlsx < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6cd9ddfb2120436b473d9215c80866d74b87200df68373165fafd71df7ae1f34"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0b17a3e7a775d1fa22ce573142929fb936b2658555af4fac15cd22f47143592"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/tlsx"
+    system "go", "build", *std_go_args, "./cmd/tlsx"
   end
 
   test do
