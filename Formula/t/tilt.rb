@@ -10,22 +10,35 @@ class Tilt < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9cac9dbb4361a547879b014daa889a937f7e5ab4fb129a5f12f608c13bf86cd5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a6f8da6fb99c8d9165ca831b2be856e6ee33a7324d766576f02920cce57c85f"
   end
 
+  depends_on "corepack" => :build unless OS.ohos? # for newer yarn
   depends_on "go" => :build
   depends_on "node" => :build
-  depends_on "yarn" => :build
+  # Harmonybrew: OHOS builds keep classic yarn because corepack is not packaged in
+  # this tap; this preserves the existing evaluated dependencies and build behavior.
+  depends_on "yarn" => :build if OS.ohos?
+
+  deny_network_access!
+
+  def fetch
+    if OS.ohos?
+      # Harmonybrew uses classic yarn rather than corepack; allow our newer node.
+      system "yarn", "config", "set", "ignore-engines", "true"
+    else
+      ENV["COREPACK_ENABLE_DOWNLOAD_PROMPT"] = "0"
+    end
+
+    # Go dependencies are vendored, so only the frontend assets need
+    # downloading; bundling them downloads yarn and npm packages.
+    system "make", "build-js"
+  end
 
   def install
-    # bundling the frontend assets first will allow them to be embedded into
-    # the final build
-    system "yarn", "config", "set", "ignore-engines", "true" # allow our newer node
-    system "make", "build-js"
-
     ENV["CGO_ENABLED"] = "1"
     ldflags = %W[
-      -s -w
       -X main.version=#{version}
       -X main.commit=#{Utils.git_head}
       -X main.date=#{time.iso8601}
