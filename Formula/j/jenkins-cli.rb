@@ -7,7 +7,8 @@ class JenkinsCli < Formula
   head "https://github.com/jenkins-zh/jenkins-cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "68efe472f3fe1013ff9a50ed10b379c48181d25fcd1a75dcd600061ca1136555"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "283093dd7e3a68ecd3b39bfc692718743e2c28a54bf5d6e8ff626a029263a813"
   end
 
   depends_on "go" => :build
