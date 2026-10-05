@@ -12,7 +12,8 @@ class Ssocr < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "01914c3b549ad1eebb9877cff4c0da64025979e8e913f44a1058c173bebb7999"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f2a15a742562f3efcdaa4fe77e000a8064c4be6e6e191c3dc2674a20f680abc3"
   end
 
   depends_on "pkgconf" => :build
@@ -23,12 +24,30 @@ class Ssocr < Formula
   end
 
   test do
-    resource "homebrew-test-image" do
-      url "https://www.unix-ag.uni-kl.de/~auerswal/ssocr/six_digits.png"
-      sha256 "72b416cca7e98f97be56221e7d1a1129fc08d8ab15ec95884a5db6f00b2184f5"
-    end
+    # A seven-segment "431432"; drawn here because fetching a sample image hangs on some runners
+    display = <<~DIGITS
+      ..............#######..........................#######....#######...
+      ..#.......#..........#..........#..#.......#..........#..........#..
+      ..#.......#..........#..........#..#.......#..........#..........#..
+      ..#.......#..........#..........#..#.......#..........#..........#..
+      ..#.......#..........#..........#..#.......#..........#..........#..
+      ..#.......#..........#..........#..#.......#..........#..........#..
+      ...#######....#######...............#######....#######....#######...
+      ..........#..........#..........#..........#..........#..#..........
+      ..........#..........#..........#..........#..........#..#..........
+      ..........#..........#..........#..........#..........#..#..........
+      ..........#..........#..........#..........#..........#..#..........
+      ..........#..........#..........#..........#..........#..#..........
+      ..............#######..........................#######....#######...
+    DIGITS
 
-    resource("homebrew-test-image").stage testpath
-    assert_equal "431432", shell_output("#{bin}/ssocr -T #{testpath}/six_digits.png").chomp
+    rows = display.lines.map(&:chomp)
+    (testpath/"digits.pbm").write <<~PBM
+      P1
+      #{rows.first.length} #{rows.length}
+      #{rows.join("\n").tr(".#", "01")}
+    PBM
+
+    assert_equal "431432", shell_output("#{bin}/ssocr -T #{testpath}/digits.pbm").chomp
   end
 end
