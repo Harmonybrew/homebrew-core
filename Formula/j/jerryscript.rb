@@ -7,7 +7,8 @@ class Jerryscript < Formula
   head "https://github.com/jerryscript-project/jerryscript.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2f7a424cf15e6797f4b300352e52b21568e96e9f3fe90297566827e49be11d4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc5f0e5c97386698c9e362364dd5a0ee2e62c6e689c0b9e719f2924ff3130541"
   end
 
   depends_on "cmake" => :build
