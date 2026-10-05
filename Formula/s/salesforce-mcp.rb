@@ -6,7 +6,8 @@ class SalesforceMcp < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d7bbb088e9c4a90167dc6b0235a69dca4ae137684e423350e287c794159e91db"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "42aa8957ca15e599efb47c22108bd4223a5aa5afc3f2c95c688759762b910935"
   end
 
   depends_on "node"
