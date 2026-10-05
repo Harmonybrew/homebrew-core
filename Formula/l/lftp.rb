@@ -6,7 +6,8 @@ class Lftp < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8712f419b0c5828bd6913a056b6481209f5933651713055bbb421ab1a088d90d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff2ec111a69e56bdc7dd2f64daadd3007b0aed450889ff7039fcdf2bec195112"
   end
 
   depends_on "libidn2"
