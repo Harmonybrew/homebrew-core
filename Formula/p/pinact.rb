@@ -19,14 +19,14 @@ class Pinact < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X main.version=#{version}
-      -X main.commit=#{tap.user}
-      -X main.date=#{time.iso8601}
-    ]
-    system "go", "build", *std_go_args(ldflags:), "./cmd/pinact"
+    system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/pinact"
   end
 
   test do
