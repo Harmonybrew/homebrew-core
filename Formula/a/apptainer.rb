@@ -7,7 +7,8 @@ class Apptainer < Formula
   head "https://github.com/apptainer/apptainer.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0a96e372db8d6f44f67f954c758ff8b2f3806e8cfbc56da4b1a67b63eda7f28"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d44d26084dfd69998496768d2d2468b44cefe9bce25efa0f9060873feca2d6d8"
   end
 
   # No relocation, the localstatedir to find configs etc is compiled into the program
