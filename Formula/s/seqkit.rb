@@ -7,7 +7,8 @@ class Seqkit < Formula
   head "https://github.com/shenwei356/seqkit.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab6e8021bed9ac59b2a4cda227d2f6016b37cad888da159b58dec68ad086d6f0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f6cf70100facc8ba06d2c725d03258e874666cc3b633d0cab5bff047ef1aaa4"
   end
 
   depends_on "go" => :build
