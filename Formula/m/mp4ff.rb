@@ -6,7 +6,8 @@ class Mp4ff < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "995a1b03f44de075e701a9a7f672289c21176b20191dc0e03654c5769f0ff048"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e250e90a81cd800b5fa6611624017d0443ceb0029d4ad43c1bb4142cf2e69df2"
   end
 
   depends_on "go" => :build
@@ -15,9 +16,15 @@ class Mp4ff < Formula
     %w[mp4ff-crop mp4ff-decrypt mp4ff-encrypt mp4ff-info mp4ff-nallister mp4ff-pslister mp4ff-subslister]
   end
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     tools.each do |tool|
-      system "go", "build", *std_go_args(ldflags: "-s -w", output: bin/tool), "./cmd/#{tool}"
+      system "go", "build", *std_go_args(output: bin/tool), "./cmd/#{tool}"
     end
   end
 
