@@ -6,7 +6,8 @@ class Re2c < Formula
   license :public_domain
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f734ab1c1fae6e83645ff63b375b971378abafd7c28e6e5ea097b2110dd45868"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "55ba487b0657617af8393a33a8a3407e04f69b4802cdf43d8147b7ee3db134aa"
   end
 
   uses_from_macos "python" => :build
