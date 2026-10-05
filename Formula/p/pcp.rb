@@ -8,7 +8,8 @@ class Pcp < Formula
   head "https://github.com/dennis-tra/pcp.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "814dca45bb95cd8f1de0d5861b6c0c5056062eca77c6737ccb766724e4e91889"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee6bbd34eb33e9ab0be97721e2871357c20b4ff016b518c624d1386e27aff223"
   end
 
   deprecate! date: "2025-05-17", because: :repo_archived
@@ -20,7 +21,6 @@ class Pcp < Formula
     # TODO: remove `-checklinkname=0` workaround when fixed
     # https://github.com/dennis-tra/pcp/issues/30
     ldflags = %W[
-      -s -w
       -X main.RawVersion=#{version}
       -X main.ShortCommit=#{Utils.git_short_head(length: 7)}
       -checklinkname=0
