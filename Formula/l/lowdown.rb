@@ -13,7 +13,8 @@ class Lowdown < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cea16e1ac8f5e2a177c1e7ce07503bd954db8694241e5af0da154310e596ff2a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c321631a1029841141bb38c837b5c218e8039b443dd71cd15555d3648c48a622"
   end
 
   depends_on "bmake" => :build
