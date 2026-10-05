@@ -11,7 +11,8 @@ class Aerleon < Formula
   revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "da3b6aade13047c5f2464a86424da5a3c64072d97ffe3d5927a28336ee50ebfe"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a78d62732f9259074104e09ee42aba21514ef6c5e713dc35250e07b8f325e293"
   end
 
   depends_on "libyaml"
@@ -34,9 +35,17 @@ class Aerleon < Formula
     sha256 "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
   end
 
-  patch do
-    file "Patches/aerleon/0001-use-abstract-namespace-socket.patch"
+  if OS.ohos?
+    # HarmonyOS uses an abstract-namespace socket for the multiprocessing Manager,
+    # which also needs the explicit fork context.
+    patch do
+      file "Patches/aerleon/0001-use-abstract-namespace-socket.patch"
+    end
   end
+
+  # Although the virtualenv_install_with_resources uses the package resources listed above,
+  # pip still needs to fetch the project's chosen build system via the network.
+  deny_network_access! [:postinstall]
 
   def install
     virtualenv_install_with_resources
