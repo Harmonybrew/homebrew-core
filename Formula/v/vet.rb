@@ -6,7 +6,8 @@ class Vet < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b88376bbfeb40c238f906e064b68e5de95cc7244476ddf68babfe217786abcb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6aa3bdc95bfdf22ed49f5dad56c37d0047fc9a82e26727bdb1e82d8813f4e61"
   end
 
   depends_on "go"
