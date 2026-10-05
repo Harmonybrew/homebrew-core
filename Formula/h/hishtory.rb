@@ -12,7 +12,8 @@ class Hishtory < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "88a9213c4a6b397d1576a20dec87d1bfa977f0dd05e8f6a438358eea174bf620"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c9eb54f4f9be42e0b3d9203722c5bab438cd85362efaa04bf637087adda29c88"
   end
 
   depends_on "go" => :build
