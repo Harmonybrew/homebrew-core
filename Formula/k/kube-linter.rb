@@ -7,7 +7,8 @@ class KubeLinter < Formula
   head "https://github.com/stackrox/kube-linter.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c058c3ee6e58724a4c682aa7f3adbc3b9ef10d1160983c2a7df0217d69cd7196"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c594e22c9e4ae2b8658a9d09a86a315fa5b47e31e1a2b6e95e50465e4fc82a4"
   end
 
   depends_on "go" => :build
