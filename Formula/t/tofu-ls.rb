@@ -12,7 +12,8 @@ class TofuLs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "566ebb21e361673f57d75a4795683aebdd5b8eb1f2a04118b8101440b98f9bc6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "949cfb188f70d16a1fb5f7c4c3d3d2646e3ad373ecaef49741f801ae6f1222ad"
   end
 
   depends_on "go" => :build
