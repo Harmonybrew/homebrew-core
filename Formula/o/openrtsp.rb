@@ -14,10 +14,13 @@ class Openrtsp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "53022f4ba01c03d1008e8939c88e82a62fe5d38d08f4ad329ae12ceb4a81ac77"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5b07edc16c049921e71a2edb7b6bf1e4c5f33c5d0e3bb8d37cd726907316069"
   end
 
   depends_on "openssl@3"
+
+  deny_network_access!
 
   def install
     # "test" was added to std::atomic_flag in C++20
