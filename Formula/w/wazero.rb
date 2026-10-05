@@ -17,18 +17,21 @@ class Wazero < Formula
   depends_on "go" => :build
   depends_on "wabt" => :test
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/tetratelabs/wazero/internal/version.version=#{version}
-    ]
+    ldflags = %W[-X github.com/tetratelabs/wazero/internal/version.version=#{version}]
     system "go", "build", *std_go_args(ldflags:), "./cmd/wazero"
   end
 
   test do
     assert_equal version.to_s, shell_output("#{bin}/wazero version").chomp
 
-    (testpath/"mount.wat").write <<~EOS
+    (testpath/"mount.wat").write <<~WASM
       ;; print the preopen directory path (guest side of the mount).
       (module
         (import "wasi_snapshot_preview1" "fd_prestat_get"
@@ -68,7 +71,7 @@ class Wazero < Formula
           (drop) ;; ignore the errno returned
         )
       )
-    EOS
+    WASM
 
     system "wat2wasm", testpath/"mount.wat", "-o", testpath/"mount.wasm"
 
