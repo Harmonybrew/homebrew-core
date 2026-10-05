@@ -21,9 +21,15 @@ class Yq < Formula
 
   conflicts_with "python-yq", because: "both install `yq` executables"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
 
     # Install shell completions
     generate_completions_from_executable(bin/"yq", "shell-completion")
