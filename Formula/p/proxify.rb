@@ -7,7 +7,8 @@ class Proxify < Formula
   head "https://github.com/projectdiscovery/proxify.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b0e1e73ef54a7c9bb8edbc60ae52c055de6c4b998441574fefd895bcce681ec"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b78805768c771a5b55d9df5e15076cb7389cc6f0f4ccac400c7562da5e1520d9"
   end
 
   depends_on "go" => :build
