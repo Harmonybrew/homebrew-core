@@ -7,13 +7,20 @@ class Stuffbin < Formula
   head "https://github.com/knadh/stuffbin.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba5912fa30ba4c4d2f562d833193855eae7d4d55e6d5622e7301759d654ccd73"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "18878c0458f44ae62b2926f6dc916ed7b102c97e20f24224c9510729860b7944"
   end
 
   depends_on "go" => [:build, :test]
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./stuffbin"
+    system "go", "build", *std_go_args, "./stuffbin"
   end
 
   test do
