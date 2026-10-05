@@ -17,7 +17,8 @@ class SquirrelLang < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cd652aa5a358af045bec9f89f37726db17fba8a7a3ac33c322208826d37cd4f5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5fc8fd17d53d3f87bbe5cec5d2774f3a21374627ead018df72d95a9632dda1e9"
   end
 
   conflicts_with "sequoia-sq", "sq", because: "both install `sq` binaries"
@@ -41,7 +42,7 @@ class SquirrelLang < Formula
   end
 
   def pc_file
-    <<~EOS
+    <<~PC
       prefix=#{opt_prefix}
       exec_prefix=${prefix}
       libdir=/${exec_prefix}/lib
@@ -56,13 +57,13 @@ class SquirrelLang < Formula
       Requires:
       Libs: -L${libdir} -lsquirrel -lsqstdlib
       Cflags: -I${includedir}
-    EOS
+    PC
   end
 
   test do
-    (testpath/"hello.nut").write <<~EOS
+    (testpath/"hello.nut").write <<~NUT
       print("hello");
-    EOS
+    NUT
     assert_equal "hello", shell_output("#{bin}/sq #{testpath}/hello.nut").chomp
   end
 end
