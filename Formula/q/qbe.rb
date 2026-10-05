@@ -12,7 +12,8 @@ class Qbe < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3625bb3aeca28f529f0a5576d0c6711959e3726e7580566ba80fd5d7071cdb9a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3637b269f25987b9bba11b7de34e090ff1144556b58c2ea28b565d3374dc904"
   end
 
   def install
