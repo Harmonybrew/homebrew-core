@@ -7,7 +7,8 @@ class Libmps < Formula
   head "https://github.com/Ravenbrook/mps.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a8143e41a35e13db417b843b24cf92d59388e8c8365a9807541ea74c8ca7579"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd8eeec7933b810c32ab77da5b5607221dcd3efcb346a3186ba50f33c1df5923"
   end
 
   on_macos do
