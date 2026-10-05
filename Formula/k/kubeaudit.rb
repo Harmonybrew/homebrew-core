@@ -7,7 +7,8 @@ class Kubeaudit < Formula
   head "https://github.com/Shopify/kubeaudit.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ebf7cb46c34d41a2c21d5ad95476268eca86bcb0865d61056e75069ab9dab7d8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6f8b7d08f83938308253e3adc12585fc22be91dc0a04b8156babba0ebd72270"
   end
 
   # https://github.com/Shopify/kubeaudit/pull/594
@@ -18,7 +19,6 @@ class Kubeaudit < Formula
 
   def install
     ldflags = %W[
-      -s -w
       -X github.com/Shopify/kubeaudit/cmd.Version=#{version}
       -X github.com/Shopify/kubeaudit/cmd.BuildDate=#{time.strftime("%F")}
     ]
