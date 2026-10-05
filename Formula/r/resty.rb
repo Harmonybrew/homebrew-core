@@ -10,7 +10,8 @@ class Resty < Formula
   head "https://github.com/micha/resty.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "375462c8e670f192d91ebbd7c12ea326ba9b02e3aeb2a9bebead3557a40ddb33"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0eb392164ad673c3e1d542e010e9f95ea118bc8bb00df88734a5f0f5189cf014"
   end
 
   uses_from_macos "perl"
@@ -52,6 +53,10 @@ class Resty < Formula
   end
 
   test do
+    # `resty` uses `XDG_DATA_HOME` whenever `XDG_CONFIG_HOME` is set, but only creates the latter.
+    ENV["XDG_DATA_HOME"] = testpath/"share"
+    (testpath/"share/resty").mkpath
+
     cmd = "bash -c '. #{pkgshare}/resty && resty https://api.github.com' 2>&1"
     assert_equal "https://api.github.com*", shell_output(cmd).chomp
     json_pretty_pypp=<<~EOS
