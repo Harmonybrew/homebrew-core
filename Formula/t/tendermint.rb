@@ -12,10 +12,17 @@ class Tendermint < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0257eac608a9e0eea0de204f21c4628c31118fa230e1438c8b822159a276c4e2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed0eabb1437c3182b37f18e247f9b1794d96bb5acccb8354e5aef485a7cd2c62"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "make", "build", "VERSION=#{version}"
