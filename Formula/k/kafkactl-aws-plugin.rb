@@ -6,7 +6,8 @@ class KafkactlAwsPlugin < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ccf56b26ec8cfcf6c0c8dc7518815f8f0d125a9baa1b7fff19bf0da8a6ef7cc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e78627100202c0ca3e0c163290b713fa06c071cdf66342df51e842ab037fb3d"
   end
 
   depends_on "go" => :build
