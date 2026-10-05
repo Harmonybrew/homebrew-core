@@ -6,7 +6,8 @@ class Wiki < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "da8cbc61f89a743306016d8b0743439f5f5a9d8a97721b1da580d06da65b7d99"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f88d7af21b533abefce4e4a6c30aeddf7707d94fe771b8cc9755d00baa866d40"
   end
 
   deprecate! date: "2025-09-12", because: :unmaintained
@@ -18,7 +19,7 @@ class Wiki < Formula
   patch :DATA
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/wiki"
+    system "go", "build", *std_go_args, "./cmd/wiki"
   end
 
   test do
