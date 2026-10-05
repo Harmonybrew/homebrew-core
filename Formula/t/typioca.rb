@@ -7,7 +7,8 @@ class Typioca < Formula
   head "https://github.com/bloznelis/typioca.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f51bedeb003edea0bec1851a1e7e315e10dcb3046b6e880dea3e2335b7495757"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "200ee3249e5d84cd52438524d187278e4bd347189a2aa991e4e7a6da4d284b6f"
   end
 
   depends_on "go" => :build
