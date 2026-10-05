@@ -6,7 +6,8 @@ class Liblouis < Formula
   license all_of: ["GPL-3.0-or-later", "LGPL-2.1-or-later"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "efe2ee08b21e4bb6def5ff2efcceb92007b49ff018174e4af2af9dca1f43d4d4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "40937de00c561f203229ca7fb29731d1cd2143778cf99a29b24dae2a10fc4478"
   end
 
   head do
