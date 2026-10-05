@@ -1,6 +1,6 @@
 class Mmctl < Formula
   desc "Remote CLI tool for Mattermost server"
-  homepage "https://github.com/mattermost/mattermost"
+  homepage "https://mattermost.com"
   url "https://github.com/mattermost/mattermost/archive/refs/tags/v11.11.1.tar.gz"
   sha256 "1a7702e82e82aa3035037687070cae7b5debfba37401be02ea61985e51c01b99"
   license all_of: ["AGPL-3.0-only", "Apache-2.0"]
@@ -12,7 +12,8 @@ class Mmctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "138cd8f7515ac7a4df5a7ed5ca4bceb4ade67320008401cddff138e1e8696030"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a5ff53487f73cc0212e28c583f2970411f4f8574c45b461c73c8167bc76c7a0"
   end
 
   depends_on "go" => :build
@@ -22,7 +23,7 @@ class Mmctl < Formula
     rm_r("server/enterprise")
     rm Dir["server/cmd/mmctl/commands/compliance_export*"]
 
-    ldflags = "-s -w -X github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands.buildDate=#{time.iso8601}"
+    ldflags = "-X github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands.buildDate=#{time.iso8601}"
     system "make", "-C", "server", "setup-go-work"
     system "go", "build", "-C", "server", *std_go_args(ldflags:), "./cmd/mmctl"
 
