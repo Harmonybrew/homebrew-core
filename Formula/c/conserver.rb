@@ -11,10 +11,14 @@ class Conserver < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ac4f36a1f187d86e87ea0ce1336da6caa9a1039e63bb185a52bf7b26c7e48f9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e36e02a42d01b0a114019d1a4c64a86175af95b30e543102568ccd1f523ef828"
   end
 
-  depends_on "openssl@3"
+  # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
+  # dependencies/build behavior of the existing formula and bottle.
+  depends_on "openssl@3" if OS.ohos?
+  depends_on "openssl@4" unless OS.ohos?
 
   uses_from_macos "krb5"
   uses_from_macos "libxcrypt"
