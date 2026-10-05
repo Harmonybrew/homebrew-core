@@ -32,8 +32,13 @@ class Wv < Formula
   end
 
   def install
-    # Work around build errors
-    ENV.append_to_cflags "-Wno-incompatible-function-pointer-types -Wno-int-conversion"
+    # Work around build errors with newer Clang
+    # OHOS SDK clang reports a plain version (15.x), for which the Apple-style
+    # `clang_build_version >= 1500` check is false, so keep the workaround on OHOS
+    # (this was intentional in the Harmonybrew "wv: rebuild" change).
+    if OS.ohos? || DevelopmentTools.clang_build_version >= 1500
+      ENV.append_to_cflags "-Wno-incompatible-function-pointer-types -Wno-int-conversion"
+    end
 
     args = ["--mandir=#{man}"]
     # Help old config scripts identify arm64 linux
