@@ -7,7 +7,8 @@ class Trdsql < Formula
   head "https://github.com/noborus/trdsql.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "33b9b1360d43d8fe382daa0ff20c3f832026744e3ac20c0ba679aa172d0366ee"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "63378bb075298170737f794525f34f7f67a6817b82c86e54e204d07717cf0bb5"
   end
 
   depends_on "go" => :build
