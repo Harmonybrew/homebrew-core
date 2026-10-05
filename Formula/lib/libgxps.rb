@@ -13,7 +13,8 @@ class Libgxps < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "35c6f3e5c8b59dda6018267ccd8b34738449d5236418ae29cd244d8a19fc95ba"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e5f510af52af900513ec02bd0d4ec51c82ad2b4f7e95659c48981ac803807c11"
   end
 
   keg_only "it conflicts with `ghostscript`"
@@ -45,7 +46,7 @@ class Libgxps < Formula
   def install
     # Tell meson to search for brewed zlib before host zlib on Linux.
     # This is not the same variable as setting LD_LIBRARY_PATH!
-    ENV.append "LIBRARY_PATH", Formula["zlib-ng-compat"].opt_lib unless OS.mac?
+    ENV.append "LIBRARY_PATH", formula_opt_lib("zlib-ng-compat") unless OS.mac?
 
     system "meson", "setup", "build", "-Denable-test=false", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
@@ -65,35 +66,35 @@ class Libgxps < Formula
       (testpath/"_rels/"),
     ]
 
-    (testpath/"FixedDocumentSequence.fdseq").write <<~EOS
+    (testpath/"FixedDocumentSequence.fdseq").write <<~XML
       <FixedDocumentSequence>
       <DocumentReference Source="/Documents/1/FixedDocument.fdoc"/>
       </FixedDocumentSequence>
-    EOS
-    (testpath/"Documents/1/FixedDocument.fdoc").write <<~EOS
+    XML
+    (testpath/"Documents/1/FixedDocument.fdoc").write <<~XML
       <FixedDocument>
       <PageContent Source="/Documents/1/Pages/1.fpage"/>
       </FixedDocument>
-    EOS
-    (testpath/"Documents/1/Pages/1.fpage").write <<~EOS
+    XML
+    (testpath/"Documents/1/Pages/1.fpage").write <<~XML
       <FixedPage Width="1" Height="1" xml:lang="und" />
-    EOS
-    (testpath/"_rels/.rels").write <<~EOS
+    XML
+    (testpath/"_rels/.rels").write <<~XML
       <Relationships>
       <Relationship Target="/FixedDocumentSequence.fdseq" Type="http://schemas.microsoft.com/xps/2005/06/fixedrepresentation"/>
       </Relationships>
-    EOS
+    XML
     [
       "_rels/FixedDocumentSequence.fdseq.rels",
       "Documents/1/_rels/FixedDocument.fdoc.rels",
       "Documents/1/Pages/_rels/1.fpage.rels",
     ].each do |f|
-      (testpath/f).write <<~EOS
+      (testpath/f).write <<~XML
         <Relationships />
-      EOS
+      XML
     end
 
-    zip = OS.mac? ? "/usr/bin/zip" : Formula["zip"].opt_bin/"zip"
+    zip = OS.mac? ? "/usr/bin/zip" : formula_opt_bin("zip")/"zip"
     Dir.chdir(testpath) do
       system zip, "-qr", (testpath/"test.xps"), "_rels", "Documents", "FixedDocumentSequence.fdseq"
     end
