@@ -7,7 +7,8 @@ class SequoiaSqv < Formula
   head "https://gitlab.com/sequoia-pgp/sequoia-sqv.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ba9cfa151b48c6404f86d33dc4e2a8ffc52af11fad4208e0add9357e82c3891"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "51c70c6c975b133d1c4e79549db96e7bb43acf4ba27ce94cb569a030a3ba7617"
   end
 
   depends_on "pkgconf" => :build
@@ -15,8 +16,19 @@ class SequoiaSqv < Formula
 
   depends_on "openssl@3"
 
+  # Upstream pulls the macOS-provided LLVM for libclang. Our OHOS build has never
+  # needed it, so keep it off the OHOS dependency set.
+  uses_from_macos "llvm" => :build unless OS.ohos? # for libclang (bindgen)
+
+  # Test needs to fetch stable tarball
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
-    ENV["OPENSSL_DIR"] = Formula["openssl@3"].opt_prefix
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
     ENV["ASSET_OUT_DIR"] = buildpath
     system "cargo", "install", "--no-default-features", *std_cargo_args(features: "crypto-openssl")
 
