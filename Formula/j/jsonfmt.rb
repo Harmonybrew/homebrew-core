@@ -7,13 +7,17 @@ class Jsonfmt < Formula
   head "https://github.com/caarlos0/jsonfmt.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "278e54b79cb977b808b238ea1bbb4cf0bd42ec6d4fdf58c4e59331f8ff67bd3a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b175ad5bdeb02d3e6af037ff545fe70dde7ad9279b717813308da4510035bb4"
   end
+
+  deprecate! date: "2026-07-17", because: :repo_archived
+  disable! date: "2027-01-17", because: :repo_archived
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
   end
 
   test do
