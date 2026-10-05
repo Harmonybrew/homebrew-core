@@ -9,7 +9,8 @@ class Uvwasi < Formula
   head "https://github.com/nodejs/uvwasi.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "003424b2b223124fbc1f0de71ac6c427fc5d30202536fe302c7b134469353483"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "425cbdc9174df7eeef88dcac9c76c958fbf7790e9fa1ea0aff89acb6681f33b2"
   end
 
   depends_on "cmake" => :build
