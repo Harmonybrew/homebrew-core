@@ -11,16 +11,26 @@ class Zola < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "cmake"
+  # Harmonybrew: OHOS builds need cmake to build the bundled aws-lc-sys; upstream does not depend on it.
+  depends_on "cmake" if OS.ohos?
   depends_on "oniguruma" # for onig_sys
 
   on_linux do
-    depends_on "openssl@3" # Uses Secure Transport on macOS
+    # Harmonybrew: OHOS keeps openssl@3 to avoid changing the evaluated
+    # dependencies/build behavior of the existing formula and bottle.
+    depends_on "openssl@3" if OS.ohos? # Uses Secure Transport on macOS
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
+    # Harmonybrew: OHOS keeps this aws-lc-sys workaround; upstream does not set it.
     # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
-    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
 
     ENV["RUSTONIG_SYSTEM_LIBONIG"] = "1"
     system "cargo", "install", *std_cargo_args
