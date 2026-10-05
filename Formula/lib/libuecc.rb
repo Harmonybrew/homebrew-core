@@ -7,7 +7,8 @@ class Libuecc < Formula
   head "https://git.universe-factory.net/fastd/libuecc.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0db7c4acad1f42d878e7f1c5ddd105d3ea486b4ab374d1555e6c2688e4e42ee8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "69e914aa77844e34dd0ad64e9ba8b907e0eba069718b1958ff1e59e2876913c3"
   end
 
   depends_on "cmake" => :build
