@@ -7,14 +7,21 @@ class Reckoner < Formula
   head "https://github.com/FairwindsOps/reckoner.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dbea1ec6bd96bcbc561f38af6c80370a8fe388f01072f81e1b719779518580ad"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c53b262ee2e1535eba39e749f745b07642d0b14a9fdb0f09c509c8bb72ba66f1"
   end
 
   depends_on "go" => :build
   depends_on "helm"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version} -X main.commit=#{tap.user}"
+    ldflags = "-X main.version=#{version} -X main.commit=#{tap.user}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"reckoner", shell_parameter_format: :cobra)
