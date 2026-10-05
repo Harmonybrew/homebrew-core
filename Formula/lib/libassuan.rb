@@ -17,7 +17,8 @@ class Libassuan < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "369f81db2ec55d396845dc0cc8569a4d25ab8e8c2ca64a889ff75880bc0a5ca4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "16b5d7be4fb90a39c6149b14e1b934a700a4c139314eca7e08c733dda1d9c672"
   end
 
   depends_on "libgpg-error"
