@@ -15,13 +15,20 @@ class RancherCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c77c8e0d958bfee5063dca91635622319f0bd1549ec76c2bfa162ee80434219c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a909552efcae0ff953ed3fc43567b64827fe7d930a9a3cf28429d86001436ae4"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.VERSION=#{version}", output: bin/"rancher")
+    system "go", "build", *std_go_args(ldflags: "-X main.VERSION=#{version}", output: bin/"rancher")
   end
 
   test do
