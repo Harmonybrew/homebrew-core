@@ -15,13 +15,20 @@ class Kubergrunt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6551061cdae00588dc4a9818502fefd221a63fedc4fa0028890557c8a07e5ab4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26fccd484f20abcf1eb39fa2d0737618461db1e088a94ce1c156c4758b30f362"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.VERSION=v#{version}"), "./cmd"
+    system "go", "build", *std_go_args(ldflags: "-X main.VERSION=v#{version}"), "./cmd"
   end
 
   test do
