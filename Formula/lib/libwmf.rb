@@ -10,7 +10,8 @@ class Libwmf < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "272acc294f56bf48413d0cf327e5613a63a1365dbe9a38d0a91f2265cddd182e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb086622db4c0c08341f32001e39bc7512b46142fb4cea7183dcd921a3b84f6f"
   end
 
   depends_on "pkgconf" => :build
