@@ -7,13 +7,20 @@ class TftpNow < Formula
   head "https://github.com/puhitaku/tftp-now.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "48dde91325c3ef96e7295d1245d53edad03b2aed83c69066819feece37d46938"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d5c97c470e05d3094320d49d0f434609cd196d0aa4fbd88e809736ee75953a6"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w", tags: "netgo")
+    system "go", "build", *std_go_args(tags: "netgo")
   end
 
   test do
