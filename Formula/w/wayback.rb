@@ -11,7 +11,8 @@ class Wayback < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "38d65d8c0489adc7a9470507cb7fe58c84748d100ee8642d484c87b6f926d4cd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ea4e5bb2c57aa6bca6a71ff49b9acf4a66816163ff5c3cf19aa812169101ef6"
   end
 
   depends_on "go" => :build
