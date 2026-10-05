@@ -11,7 +11,8 @@ class Shapelib < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3595baf05be15a0318e5881ae6464dd75ee18a9e6809c99cbd78a9091101c755"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2adc149c42a60eb15cae0096022902daf511bf39acf602896f8db046a01125dd"
   end
 
   depends_on "cmake" => :build
