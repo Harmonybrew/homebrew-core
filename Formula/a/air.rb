@@ -1,6 +1,6 @@
 class Air < Formula
   desc "Fast and opinionated formatter for R code"
-  homepage "https://github.com/posit-dev/air"
+  homepage "https://posit-dev.github.io/air/"
   url "https://github.com/posit-dev/air/archive/refs/tags/0.11.0.tar.gz"
   sha256 "07ce82c3200296afca23efdbc9aae1943c4d0b6dfd5aa3fa47353dd709dff648"
   license "MIT"
@@ -12,6 +12,12 @@ class Air < Formula
   depends_on "rust" => :build
 
   conflicts_with "go-air", because: "both install binaries with the same name"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/air")
@@ -27,7 +33,7 @@ class Air < Formula
       print(x+y)
     R
 
-    assert_match "air #{version}", shell_output("#{bin}/air --version")
+    assert_match version.to_s, shell_output("#{bin}/air --version")
 
     system bin/"air", "format", testpath/"test.R"
 
