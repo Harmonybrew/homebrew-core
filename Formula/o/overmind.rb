@@ -7,7 +7,8 @@ class Overmind < Formula
   head "https://github.com/DarthSim/overmind.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8b86f8772069bff581b26c5e8b0616956aef22835c1b6423b052b5087f4ab3b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7cf0931dad1b2d3a3037d2b23b04f5ba6aabbb3c68fe7f0a82dfa9bf46f6f18d"
   end
 
   depends_on "go" => :build
