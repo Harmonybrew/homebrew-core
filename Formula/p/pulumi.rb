@@ -2,8 +2,8 @@ class Pulumi < Formula
   desc "Cloud native development platform"
   homepage "https://www.pulumi.com/"
   url "https://github.com/pulumi/pulumi.git",
-      tag:      "v3.242.0",
-      revision: "f4db8b5f55f132b62f70dbadcc45ea3492104af8"
+      tag:      "v3.268.0",
+      revision: "128d3f2ec94e147915a6a928fdf7449d561d560e"
   license "Apache-2.0"
   head "https://github.com/pulumi/pulumi.git", branch: "master"
 
@@ -35,8 +35,18 @@ class Pulumi < Formula
   test do
     ENV["PULUMI_ACCESS_TOKEN"] = "local://"
     ENV["PULUMI_HOME"] = testpath
-    ENV["PULUMI_TEMPLATE_PATH"] = testpath/"templates"
+
+    (testpath/"template/Pulumi.yaml").write <<~YAML
+      name: ${PROJECT}
+      description: ${DESCRIPTION}
+      runtime: nodejs
+      template:
+        description: minimal test template
+    YAML
+    (testpath/"template/index.ts").write "console.log(\"hi\");\n"
+
     assert_match "Your new project is ready to go!",
-                 shell_output("#{bin}/pulumi new aws-typescript --generate-only --force --yes")
+                 shell_output("#{bin}/pulumi new #{testpath}/template --generate-only --force --yes")
+    assert_path_exists testpath/"index.ts"
   end
 end
