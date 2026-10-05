@@ -12,7 +12,8 @@ class Lynx < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6adb1871b2a9b24acc6a531ee83adac72c334aa7f8aa8c35ca2771f4cb452852"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a88d3505dae2943d2019044991bd2d7ecb6915813f13d104b0a5a3df698d04cb"
   end
 
   # Move to brew ncurses to fix screen related bugs
@@ -22,6 +23,8 @@ class Lynx < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  allow_network_access! :test
 
   def install
     # Fix compile with newer Clang
@@ -36,10 +39,10 @@ class Lynx < Formula
                           "--enable-default-colors",
                           "--with-zlib",
                           "--with-bzlib",
-                          "--with-ssl=#{Formula["openssl@4"].opt_prefix}",
+                          "--with-ssl=#{formula_opt_prefix("openssl@4")}",
                           "--enable-ipv6",
                           "--with-screen=ncurses",
-                          "--with-curses-dir=#{Formula["ncurses"].opt_prefix}",
+                          "--with-curses-dir=#{formula_opt_prefix("ncurses")}",
                           "--enable-externs",
                           "--disable-config-info"
     system "make", "install"
