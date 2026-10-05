@@ -19,17 +19,20 @@ class Zshdb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "02b6c781390193c61185d0480f6b0b6baaccc9d2aff77db2e283a46135e6ecaa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8abfbf6f84a85adae6c4ccef3d17543eefdf5984be264a294ca29bd4390274c"
   end
 
   head do
-    url "https://github.com/rocky/zshdb.git", branch: "master"
+    url "https://github.com/Trepan-Debuggers/zshdb.git", branch: "master"
 
     depends_on "autoconf" => :build
     depends_on "automake" => :build
   end
 
   depends_on "zsh"
+
+  deny_network_access!
 
   def install
     system "./autogen.sh" if build.head?
