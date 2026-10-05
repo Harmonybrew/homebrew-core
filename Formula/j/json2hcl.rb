@@ -7,7 +7,8 @@ class Json2hcl < Formula
   head "https://github.com/kvz/json2hcl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "18dea6d5742197d86e6a632cdfff45ee795bf80b8739290c6fe48f4f42bd6d1d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "004cf9968e6d775375a7aec89225f04939c23a0eff651c0bbe4683f18ce253a9"
   end
 
   deprecate! date: "2025-10-26", because: :repo_archived
