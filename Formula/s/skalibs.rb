@@ -2,9 +2,9 @@ class Skalibs < Formula
   desc "Skarnet's library collection"
   homepage "https://skarnet.org/software/skalibs/"
   url "https://skarnet.org/software/skalibs/skalibs-2.15.1.0.tar.gz"
+  mirror "https://distfiles.alpinelinux.org/distfiles/edge/skalibs-2.15.1.0.tar.gz" if OS.ohos?
   sha256 "f9c905e74935c6fe911c7e344e3e89d5fbd2014c1a04650b524b15ce9b5635d1"
   license "ISC"
-  compatibility_version 1
   head "git://git.skarnet.org/skalibs.git", branch: "main"
 
   bottle do
