@@ -1,8 +1,8 @@
 class Nanoflann < Formula
   desc "Header-only library for Nearest Neighbor search with KD-trees"
   homepage "https://github.com/jlblancoc/nanoflann"
-  url "https://github.com/jlblancoc/nanoflann/archive/refs/tags/v1.10.0.tar.gz"
-  sha256 "b8ce3d4d4051a62a5ab68e0b1da54fde466f655c3e8d52ead5c470812c45f202"
+  url "https://github.com/jlblancoc/nanoflann/archive/refs/tags/1.14.0.tar.gz"
+  sha256 "62f0979556713e7c70cce21ead27aad78317111cb95b02dad2b7a0b8bfdf9f5f"
   license "BSD-3-Clause"
   head "https://github.com/jlblancoc/nanoflann.git", branch: "master"
 
@@ -17,17 +17,10 @@ class Nanoflann < Formula
 
   depends_on "cmake" => :build
 
-  on_macos do
-    depends_on "gcc" => [:build, :test] if DevelopmentTools.clang_build_version <= 1200
-  end
-
-  fails_with :clang do
-    build 1200
-    cause "https://bugs.llvm.org/show_bug.cgi?id=23029"
-  end
+  deny_network_access!
 
   def install
-    system "cmake", "-S", ".", "-B", "build", *std_cmake_args, "-DNANOFLANN_BUILD_EXAMPLES=OFF"
+    system "cmake", "-S", ".", "-B", "build", "-DNANOFLANN_BUILD_EXAMPLES=OFF", *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end
