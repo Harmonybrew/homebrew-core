@@ -6,7 +6,8 @@ class Shelltestrunner < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6a5f96131623493afe000b344fc3e5f0963fcc15d29f738c2cd1f1d31d9ae21"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cd6e6a492dd2043605ef6cb67db9da9ef574ce731ce81dcd229603e052b57577"
   end
 
   depends_on "cabal-install" => :build
@@ -15,8 +16,14 @@ class Shelltestrunner < Formula
 
   uses_from_macos "libffi"
 
-  def install
+  deny_network_access!
+
+  def fetch
     system "cabal", "v2-update"
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
+  end
+
+  def install
     system "cabal", "v2-install", *std_cabal_v2_args
   end
 
