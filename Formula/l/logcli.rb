@@ -1,6 +1,6 @@
 class Logcli < Formula
   desc "Run LogQL queries against a Loki server"
-  homepage "https://grafana.com/loki"
+  homepage "https://grafana.com/oss/loki"
   url "https://github.com/grafana/loki/archive/refs/tags/v3.7.8.tar.gz"
   sha256 "313a9c2de71ca7ffca1189f6ac2916073df36f498f2d6f77130d07bcd6fc5724"
   license "AGPL-3.0-only"
@@ -11,15 +11,22 @@ class Logcli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f80b7d8afee3ca415bc2a8ccc6562ccc61d0347aebf4ef0686c283527ae71e6d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa36860aec424511a61174ea1bf8bb1df8ba6c64ea06d65403e9e63b2363a6ac"
   end
 
   depends_on "go" => :build
   depends_on "loki" => :test
 
+  # `test do` block runs a local loki server
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/grafana/loki/pkg/util/build.Branch=main
       -X github.com/grafana/loki/pkg/util/build.Version=#{version}
       -X github.com/grafana/loki/pkg/util/build.BuildUser=#{tap.user}
@@ -48,7 +55,7 @@ class Logcli < Formula
       s.gsub! "/tmp", testpath
     end
 
-    spawn Formula["loki"].bin/"loki", "-config.file=loki-local-config.yaml"
+    spawn formula_opt_bin("loki")/"loki", "-config.file=loki-local-config.yaml"
     sleep 3
 
     assert_empty shell_output("#{bin}/logcli --addr=http://localhost:#{port} labels")
