@@ -6,7 +6,8 @@ class Topfew < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "432303bfce136d97af2d8cd0c044061ed5e12bdca5357d145c522cc1b77bf5e8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbb5cdab76cada4effbe9c5db2e07810231843b952da596976c6d0e606dd59d1"
   end
 
   depends_on "go" => :build
