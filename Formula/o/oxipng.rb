@@ -6,10 +6,20 @@ class Oxipng < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f55041f3a3ac33e9b951499e187bc53227e690937fd0337ccd83f4ee98ba180"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26aa95960a70b6449f760e7ee94bbe9898a90fc2c0a7a15885306e85f7a2d916"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+    # `xtask` (used for man page generation) is a standalone manifest with its
+    # own lockfile, outside the root workspace.
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", "xtask/Cargo.toml"
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
