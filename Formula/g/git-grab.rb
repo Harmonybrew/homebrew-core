@@ -1,12 +1,13 @@
 class GitGrab < Formula
   desc "Clone a git repository into a standard location organised by domain and path"
-  homepage "https://github.com/wezm/git-grab"
+  homepage "https://codeberg.org/wezm/git-grab"
   url "https://github.com/wezm/git-grab/archive/refs/tags/4.0.1.tar.gz"
   sha256 "63c080d78dd1d5213b59ae0b98418b9f374c59ccfaa444c55e99b7004fd4fe13"
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b70350dbf8ba5ec9bd1012fbfbc90e28aa2257c472a7fa5baa0466fd15953682"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e6a5d82d430667b063e3d71736a5762a2f410663c5fc854c73ace66e938a6e1"
   end
 
   depends_on "rust" => :build
