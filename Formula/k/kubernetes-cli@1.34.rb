@@ -12,7 +12,8 @@ class KubernetesCliAT134 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b84206c75fefc486a7f9e737830ebef74d127e5bc838f9852252249bc02ab76"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0eec0aada38ca36c1590dee67b0c9426cb3d528a1991b1375c01dede3c6cd29a"
   end
 
   keg_only :versioned_formula
@@ -30,7 +31,7 @@ class KubernetesCliAT134 < Formula
   end
 
   def install
-    ENV.prepend_path "PATH", Formula["coreutils"].libexec/"gnubin" if OS.mac? # needs GNU date
+    ENV.prepend_path "PATH", formula_opt_libexec("coreutils")/"gnubin" if OS.mac? # needs GNU date
     ENV["FORCE_HOST_GO"] = "1"
     system "make", "WHAT=cmd/kubectl"
     bin.install "_output/bin/kubectl"
