@@ -7,7 +7,8 @@ class Sqlc < Formula
   head "https://github.com/sqlc-dev/sqlc.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "51cdae926dea18e809d103c9b1f993021b1cca55017d0a4b1e67821cce377a4d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "85fac2b792dded0039bd27a6b7dfc1a53dac0b3e609154a8b88fcae4362de681"
   end
 
   depends_on "go" => :build
