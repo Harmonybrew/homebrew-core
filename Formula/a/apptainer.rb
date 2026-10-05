@@ -13,7 +13,12 @@ class Apptainer < Formula
   # No relocation, the localstatedir to find configs etc is compiled into the program
   pour_bottle? only_if: :default_prefix
 
-  depends_on "go" => :build
+  # TODO: unpin go@1.26 when apptainer release supports go 1.27
+  # ref: https://github.com/apptainer/apptainer/pull/3563
+  depends_on "go@1.26" => :build unless OS.ohos?
+  # Harmonybrew: OHOS builds keep the generic go toolchain to avoid changing the
+  # evaluated dependencies/build behavior of the existing formula and bottle.
+  depends_on "go" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "libseccomp"
   depends_on :linux
