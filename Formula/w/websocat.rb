@@ -11,14 +11,24 @@ class Websocat < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef77768ec19440704b6c3b162d2b9ca40ced6408b160a844a4313e8823b75ac0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7901ddd09acd2d0380c11b4869372d1922006517f7f339b339c85258edcb4c11"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
+    # dependencies/build behavior of the existing formula and bottle.
+    depends_on "openssl@3" if OS.ohos?
+    depends_on "openssl@4" unless OS.ohos?
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
