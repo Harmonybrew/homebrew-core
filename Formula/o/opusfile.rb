@@ -13,7 +13,8 @@ class Opusfile < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "19a150f331b2b637f7b91d2595cfddb206a9aa1478e2d96d01835e0e5feb5552"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "be4edc8e672f20b4fdcca48ae46a7feb4a3c3817a636e1508b12c700b64fef9a"
   end
 
   head do
