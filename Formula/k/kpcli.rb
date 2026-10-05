@@ -12,7 +12,8 @@ class Kpcli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b630e179b9aea2dfefb6d7d2f5258e014e8ec56c2c7f13637d941c6f8c08b7e7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ace40e2f2576d928c85f0f609b2ecdae546aef91fdd1d2180cc6a4ed1462fb17"
   end
 
   depends_on "readline"
@@ -109,8 +110,8 @@ class Kpcli < Formula
       ENV.refurbish_args
 
       system "perl", "Makefile.PL", "INSTALL_BASE=#{libexec}",
-                     "--includedir=#{Formula["readline"].opt_include}",
-                     "--libdir=#{Formula["readline"].opt_lib}"
+                     "--includedir=#{formula_opt_include("readline")}",
+                     "--libdir=#{formula_opt_lib("readline")}"
       system "make", "install"
     end
 
