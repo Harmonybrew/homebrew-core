@@ -13,16 +13,18 @@ class Vgo < Formula
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
 
     generate_completions_from_executable(bin/"vgo", shell_parameter_format: :cobra)
   end
 
   test do
-    expected = if OS.mac?
-      "Failed to build the vgo tool"
-    else
+    # Harmonybrew: on OHOS `vgo build` succeeds and prints build/install status,
+    # while upstream expects it to fail.
+    expected = if OS.ohos?
       "┃ ✔ Built vgo\n┃ ✔ Installed vgo"
+    else
+      "Failed to build the vgo tool"
     end
     assert_match expected, shell_output("#{bin}/vgo build 2>&1")
   end
