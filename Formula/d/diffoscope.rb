@@ -9,7 +9,8 @@ class Diffoscope < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "68e1f9a8beb136f1fa3bd2b1e2f54ea6145250b023f898810dcc047e92560512"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f94e626a9fab7dfc764a192f7dd0ce34b5e1af03c53877bd9d1971d8a30077e"
   end
 
   depends_on "libarchive"
