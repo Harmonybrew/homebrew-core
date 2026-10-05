@@ -10,6 +10,10 @@ class Sugarjar < Formula
   end
 
   depends_on "gh"
+  # Harmonybrew: OHOS builds keep the original dependency set (gh/ruby) so the
+  # evaluated dependencies and the existing arm64_ohos bottle stay unchanged;
+  # upstream also depends on glab.
+  depends_on "glab" unless OS.ohos?
   depends_on "ruby"
 
   uses_from_macos "libffi"
@@ -22,14 +26,20 @@ class Sugarjar < Formula
 
     system "bundle", "install"
     system "gem", "build", "#{name}.gemspec"
-    system "gem", "install", "#{name}-#{version}.gem"
+    # Harmonybrew: keep the OHOS install command unchanged so the existing
+    # bottle stays valid; upstream skips gem dependency resolution here.
+    if OS.ohos?
+      system "gem", "install", "#{name}-#{version}.gem"
+    else
+      system "gem", "install", "--ignore-dependencies", "#{name}-#{version}.gem"
+    end
 
     bin.install libexec/"bin/sj"
     bin.env_script_all_files(libexec/"bin", GEM_HOME: ENV["GEM_HOME"])
     bash_completion.install "extras/sugarjar_completion.bash" => "sj"
 
     # Remove mkmf.log files to avoid shims references
-    rm Dir["#{libexec}/extensions/*/*/*/mkmf.log"]
+    rm libexec.glob("extensions/*/*/*/mkmf.log")
   end
 
   test do
