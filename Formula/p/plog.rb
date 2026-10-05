@@ -6,7 +6,8 @@ class Plog < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "79b25e0e56e09f3349eb9dfab491fcca46e434496551c41e4ace17c77fd21b27"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b49dc99c055913fb76719f564b08688c88ad810cc59aa935ce8e52251295f12"
   end
 
   depends_on "cmake" => [:build, :test]
