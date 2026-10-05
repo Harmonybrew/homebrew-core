@@ -7,7 +7,8 @@ class Libgsf < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "22f41c3ffad4f475cbab03ef0db2ce8cfa8cfd26aa6c1ffc9a2d4bdbb17eb14e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f41e7437d99f0661bf23e1ef008f7d7698c2032005305d5dcb7c72ef23b3d5ed"
   end
 
   head do
@@ -52,8 +53,8 @@ class Libgsf < Formula
     C
     system ENV.cc, "test.c", "-o", "test",
            "-I#{include}/libgsf-1",
-           "-I#{Formula["glib"].opt_include}/glib-2.0",
-           "-I#{Formula["glib"].opt_lib}/glib-2.0/include"
+           "-I#{formula_opt_include("glib")}/glib-2.0",
+           "-I#{formula_opt_lib("glib")}/glib-2.0/include"
     system "./test"
   end
 end
