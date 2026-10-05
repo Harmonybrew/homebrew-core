@@ -1,6 +1,6 @@
 class Tuios < Formula
   desc "Terminal UI OS (Terminal Multiplexer)"
-  homepage "https://github.com/Gaurav-Gosain/tuios"
+  homepage "https://tuios.dev/"
   url "https://github.com/Gaurav-Gosain/tuios/archive/refs/tags/v0.8.1.tar.gz"
   sha256 "7c3640d22c3c460f843a8deb75c7c85ba1bd568a80390d5879868d79b8222181"
   license "MIT"
@@ -12,9 +12,14 @@ class Tuios < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601} -X main.builtBy=#{tap.user}"
-    system "go", "build", *std_go_args(ldflags:), "./cmd/tuios"
+    system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/tuios"
 
     generate_completions_from_executable(bin/"tuios", shell_parameter_format: :cobra)
   end
