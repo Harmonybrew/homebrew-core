@@ -7,7 +7,8 @@ class DiffSoFancy < Formula
   head "https://github.com/so-fancy/diff-so-fancy.git", branch: "next"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c07e9cbe5dd2ca6bd648eaf4ce7a2b72cecee3fd5e5e807a1327dd816b2d2fa3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "444823075bea32d56a37b1350ea681b38a95003c64e3ef20d4e910ab8e429c93"
   end
 
   def install
@@ -16,7 +17,7 @@ class DiffSoFancy < Formula
   end
 
   test do
-    diff = <<~EOS
+    diff = <<~DIFF
       diff --git a/hello.c b/hello.c
       index 8c15c31..0a9c78f 100644
       --- a/hello.c
@@ -28,7 +29,7 @@ class DiffSoFancy < Formula
       -    printf("Hello, world!\n");
       +    printf("Hello, Homebrew!\n");
        }
-    EOS
+    DIFF
     assert_match "modified: hello.c", pipe_output(bin/"diff-so-fancy", diff, 0)
   end
 end
