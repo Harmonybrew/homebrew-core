@@ -22,8 +22,12 @@ class Screen < Formula
     depends_on "linux-pam"
   end
 
-  patch do
-    file "Patches/screen/0001-fix-harmonyos.patch"
+  # HarmonyOS: TIOCPKT is unsupported and poll/getpwuid behave differently on OHOS,
+  # so screen needs this harmony-specific patch. Not applied on other platforms.
+  if OS.ohos?
+    patch do
+      file "Patches/screen/0001-fix-harmonyos.patch"
+    end
   end
 
   def install
