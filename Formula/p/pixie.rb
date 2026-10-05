@@ -13,7 +13,8 @@ class Pixie < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc95742ae8b2844f153e0417d3f82f47eaae5ad52fb5f8685d09c88cb1b07fd5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eafc1040c2e47e91767b97484fc7508ef1f2c0a388d7b27cc65a89bda15f6ee5"
   end
 
   depends_on "go" => :build
@@ -23,7 +24,6 @@ class Pixie < Formula
   def install
     semver = build.head? ? "0.0.0-dev" : version
     ldflags = %W[
-      -s -w
       -X px.dev/pixie/src/shared/goversion.buildSCMRevision=#{Utils.git_short_head}
       -X px.dev/pixie/src/shared/goversion.buildSCMStatus=Distribution
       -X px.dev/pixie/src/shared/goversion.buildSemver=#{semver}
