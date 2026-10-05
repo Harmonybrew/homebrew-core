@@ -11,15 +11,18 @@ class Mockserver < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e258621a4003d60d36ddf8f200e22d51750f5121780606d39fade10dc99546e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "552936b947074631f21d3e08112216d1518b9591ee31ca806476973ab6645c3a"
   end
 
   depends_on "openjdk"
 
+  allow_network_access! :test
+
   def install
     inreplace "bin/run_mockserver.sh", "/usr/local", HOMEBREW_PREFIX
     libexec.install Dir["*"]
-    (bin/"mockserver").write_env_script libexec/"bin/run_mockserver.sh", JAVA_HOME: Formula["openjdk"].opt_prefix
+    (bin/"mockserver").write_env_script libexec/"bin/run_mockserver.sh", JAVA_HOME: formula_opt_prefix("openjdk")
 
     lib.install_symlink "#{libexec}/lib" => "mockserver"
 
