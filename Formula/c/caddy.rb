@@ -7,7 +7,8 @@ class Caddy < Formula
   head "https://github.com/caddyserver/caddy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "15563a9d5e17db5260cd2ec0b2df8b4ce78c94871f60a44d712945656ff28c53"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a94d03e1840bec152de49bf08b7f08ff565a3f0f75142d0edc47e5ce7e10a185"
   end
 
   depends_on "go" => :build
@@ -15,9 +16,34 @@ class Caddy < Formula
   resource "xcaddy" do
     url "https://github.com/caddyserver/xcaddy/archive/refs/tags/v0.4.5.tar.gz"
     sha256 "53c6a9e29965aaf19210ac6470935537040e782101057a199098feb33c2674f8"
+
+    livecheck do
+      url :url
+      strategy :github_latest
+    end
+  end
+
+  # `test do` block runs a local server
+  allow_network_access! :test
+
+  def fetch
+    # caddy's own modules, for the `go run cmd/caddy/main.go` completions step
+    # and as the dependencies of the tagged caddy module xcaddy builds
+    system "go", "mod", "download", "all"
+    # the tagged caddy module itself, resolved by xcaddy at build time
+    system "go", "mod", "download", "github.com/caddyserver/caddy/v2@v#{version}" unless build.head?
+    # xcaddy's own modules
+    resource("xcaddy").stage do
+      system "go", "mod", "download"
+    end
   end
 
   def install
+    # modules were downloaded and sumdb-verified in `fetch`; the temp module
+    # xcaddy creates has no go.sum, so serve it from the local cache only
+    ENV["GOPROXY"] = "off"
+    ENV["GOSUMDB"] = "off"
+
     revision = build.head? ? version.commit : "v#{version}"
 
     resource("xcaddy").stage do
