@@ -1,18 +1,14 @@
 class Orientdb < Formula
   desc "Graph database"
-  homepage "https://github.com/orientechnologies/orientdb/"
+  homepage "https://orientdb.dev"
   url "https://search.maven.org/remotecontent?filepath=com/orientechnologies/orientdb-community/3.2.56/orientdb-community-3.2.56.zip"
   sha256 "d8695bfdd830504561d2e7ac0905cd6d4fbdfb25521d81c1691ef3bb14107e97"
   license "Apache-2.0"
   revision 1
 
-  # The GitHub release description contains links to files on Maven.
   livecheck do
-    url :homepage
-    regex(/orientdb-community[._-]v?(\d+(?:\.\d+)+)\.zip/i)
-    strategy :github_latest do |json, regex|
-      json["body"]&.scan(regex)&.map { |match| match[0] }
-    end
+    url "https://orientdb.dev/downloads/"
+    regex(/href=.*?orientdb-community[._-]v?(\d+(?:\.\d+)+)\.zip/i)
   end
 
   bottle do
@@ -29,10 +25,10 @@ class Orientdb < Formula
     libexec.install Dir["*"]
 
     inreplace "#{libexec}/config/orientdb-server-config.xml", "</properties>",
-       <<~EOS
+       <<~XML
          <entry name="server.database.path" value="#{var}/db/orientdb" />
          </properties>
-       EOS
+       XML
     inreplace "#{libexec}/config/orientdb-server-log.properties", "../log", "#{var}/log/orientdb"
     inreplace "#{libexec}/bin/orientdb.sh", "../log", "#{var}/log/orientdb"
     inreplace "#{libexec}/bin/server.sh", "ORIENTDB_PID=$ORIENTDB_HOME/bin", "ORIENTDB_PID=#{var}/run/orientdb"
@@ -41,25 +37,34 @@ class Orientdb < Formula
     inreplace "#{libexec}/bin/orientdb.sh", 'su $ORIENTDB_USER -c "cd \"$ORIENTDB_DIR/bin\";', ""
     inreplace "#{libexec}/bin/orientdb.sh", '&"', "&"
 
-    (bin/"orientdb").write_env_script "#{libexec}/bin/orientdb.sh", JAVA_HOME: Formula["openjdk"].opt_prefix
-    (bin/"orientdb-console").write_env_script "#{libexec}/bin/console.sh", JAVA_HOME: Formula["openjdk"].opt_prefix
-    (bin/"orientdb-gremlin").write_env_script "#{libexec}/bin/gremlin.sh", JAVA_HOME: Formula["openjdk"].opt_prefix
-  end
+    (bin/"orientdb").write_env_script "#{libexec}/bin/orientdb.sh", JAVA_HOME: formula_opt_prefix("openjdk")
+    (bin/"orientdb-console").write_env_script "#{libexec}/bin/console.sh", JAVA_HOME: formula_opt_prefix("openjdk")
+    (bin/"orientdb-gremlin").write_env_script "#{libexec}/bin/gremlin.sh", JAVA_HOME: formula_opt_prefix("openjdk")
 
-  def post_install
+    (libexec/"post-install").write <<~SH
+      #!/bin/sh
+      set -e
+      orientdb="#{opt_bin}/orientdb"
+      cleanup() { ORIENTDB_ROOT_PASSWORD=orientdb "$orientdb" stop; }
+      trap cleanup EXIT
+      ORIENTDB_ROOT_PASSWORD=orientdb "$orientdb" stop
+      sleep 3
+      ORIENTDB_ROOT_PASSWORD=orientdb "$orientdb" start
+      sleep 3
+      trap - EXIT
+      cleanup
+    SH
+    chmod 0755, libexec/"post-install"
+
     (var/"db/orientdb").mkpath
     (var/"run/orientdb").mkpath
     (var/"log/orientdb").mkpath
-    touch "#{var}/log/orientdb/orientdb.err"
-    touch "#{var}/log/orientdb/orientdb.log"
+  end
 
-    ENV["ORIENTDB_ROOT_PASSWORD"] = "orientdb"
-    system bin/"orientdb", "stop"
-    sleep 3
-    system bin/"orientdb", "start"
-    sleep 3
-  ensure
-    system bin/"orientdb", "stop"
+  post_install_steps do
+    touch "{{var}}/log/orientdb/orientdb.err"
+    touch "{{var}}/log/orientdb/orientdb.log"
+    run "post-install", base: :libexec
   end
 
   def caveats
