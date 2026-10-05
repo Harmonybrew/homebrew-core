@@ -7,14 +7,20 @@ class Gtrash < Formula
   head "https://github.com/umlx5h/gtrash.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bfa86bc07bf9a8727d0247b0556441f4e26e5fd43ada791338c328cef104809d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "790945a80bb160ad1baa5067409898984e2c18e8d8f3538028734a9c988b8b65"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601} -X main.builtBy=#{tap.user}"
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags: :goreleaser)
 
     generate_completions_from_executable(bin/"gtrash", shell_parameter_format: :cobra)
   end
