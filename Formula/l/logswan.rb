@@ -6,12 +6,15 @@ class Logswan < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "be97166b6b68e8bd62a5d8c804e8463865feb2f12e39033a74ff22b29e080f4c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "54e3171e346c8ff91157e66de10ad305cd7d98aec6471d081df93e41425cc200"
   end
 
   depends_on "cmake" => :build
   depends_on "jansson"
   depends_on "libmaxminddb"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
