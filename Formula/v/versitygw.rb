@@ -7,13 +7,20 @@ class Versitygw < Formula
   head "https://github.com/versity/versitygw.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "98c4ad6e55e682efc763674f6be811ef32215ac6cd4ccfd01b0713b3e3482c19"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "13e0a56956d20e4d9b3960ce58a131b476e8f66a96f446e3b582f27ec5ab04b9"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.Version=#{version} -X main.BuildTime=#{time.iso8601} -X main.Build=#{tap.user}"
+    ldflags = "-X main.Version=#{version} -X main.BuildTime=#{time.iso8601} -X main.Build=#{tap.user}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/versitygw"
   end
 
