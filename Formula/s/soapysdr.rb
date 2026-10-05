@@ -15,21 +15,20 @@ class Soapysdr < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "88f78172e0107d9655b143ae7af3236928def72e2f89c3acae22da193ff60490"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1951e0e2797bc510bea2c2df1cfa3ed23992c0520b03410b9b8c51ecb392f498"
   end
 
   depends_on "cmake" => :build
   depends_on "swig" => :build
   depends_on "python@3.14"
 
-  def python3
-    "python3.14"
-  end
+  deny_network_access!
 
   def install
     args = %W[
-      -DPYTHON_EXECUTABLE=#{which(python3)}
-      -DPYTHON3_EXECUTABLE=#{which(python3)}
+      -DPYTHON_EXECUTABLE=#{python3}
+      -DPYTHON3_EXECUTABLE=#{python3}
       -DSOAPY_SDR_ROOT=#{HOMEBREW_PREFIX}
     ]
     args << "-DSOAPY_SDR_EXTVER=release" if build.stable?
