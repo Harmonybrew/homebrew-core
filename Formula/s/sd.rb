@@ -6,7 +6,8 @@ class Sd < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9679771372ca6b2f7d79dcc3c4bdd4df6bb188bcf60751063f32281c17bfa6a7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "87c2587b4768f633702ddcc8ff7aa39b4703848603b00910bf0ac55e8498f7c6"
   end
 
   depends_on "rust" => :build
