@@ -27,6 +27,8 @@ class Gitea < Formula
 
   uses_from_macos "sqlite"
 
+  allow_network_access! :test
+
   def install
     ENV["TAGS"] = "bindata sqlite sqlite_unlock_notify"
     system "make", "build"
@@ -46,7 +48,7 @@ class Gitea < Formula
   test do
     # The ci-runner container runs as root; gitea refuses to start as root
     # unless this upstream-provided escape hatch is set.
-    ENV["GITEA_I_AM_BEING_UNSAFE_RUNNING_AS_ROOT"] = "true"
+    ENV["GITEA_I_AM_BEING_UNSAFE_RUNNING_AS_ROOT"] = "true" if OS.ohos?
     ENV["GITEA_WORK_DIR"] = testpath
     port = free_port
 
