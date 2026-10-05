@@ -6,7 +6,8 @@ class Toxiproxy < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "38f59201f5568ebaa8e9835b807af6672cfc3a11759aa3fda86f69a9483ba58a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a41a6c2051a5f5c71cd1219ef64085c4e32e1849dfe98521dd40278b99b839d"
   end
 
   depends_on "go" => :build
