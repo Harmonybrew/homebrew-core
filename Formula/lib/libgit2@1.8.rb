@@ -11,8 +11,8 @@ class Libgit2AT18 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5161c3dda5197d9d686926cec76a4fd0a3ffc1feaf2214689cc507aa49b27102"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae4c4626b9f9432909fc7a1405c895c372c6fe4cd1df1c106f50a8d2664cfcf3"
   end
 
   keg_only :versioned_formula
@@ -26,6 +26,7 @@ class Libgit2AT18 < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
   def install
     args = %w[-DBUILD_EXAMPLES=OFF -DBUILD_TESTS=OFF -DUSE_SSH=ON -DUSE_BUNDLED_ZLIB=OFF]
 
