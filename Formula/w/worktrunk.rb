@@ -11,8 +11,18 @@ class Worktrunk < Formula
   end
 
   depends_on "rust" => :build
+  # Harmonybrew: keep the OHOS dependency set unchanged (the existing arm64_ohos
+  # bottle predates this), so the git test dependency is only declared off-OHOS;
+  # upstream needs git 2.43+ for the `test do` block.
+  depends_on "git" => :test unless OS.ohos?
 
   conflicts_with "wiredtiger", because: "both install `wt` binaries"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     ENV["VERGEN_GIT_DESCRIBE"] = "v#{version}"
