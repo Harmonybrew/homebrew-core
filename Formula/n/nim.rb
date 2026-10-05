@@ -13,7 +13,8 @@ class Nim < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e2361669e9a3a2683ab720a793e8f889ed6d9b5e0c6e532b4f1e943084c1cc7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b397673fd38fa1071e7053204857b2c1531e45ab6736698c71196da32cc9198"
   end
 
   depends_on "help2man" => :build
