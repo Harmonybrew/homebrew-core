@@ -12,14 +12,21 @@ class NodeExporter < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "508513bffa636b5ed3c49157310dad3d077ec1ae5a0e6f9c4d7da2322b498378"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4937c3602ef4a18a08f2e0387b403902cfa62064fc30e2cbf4cce60db3fe1297"
   end
 
   depends_on "go" => :build
 
+  # `test do` block runs a local exporter server
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/prometheus/common/version.Version=#{version}
       -X github.com/prometheus/common/version.BuildUser=#{tap.user}
     ]
