@@ -11,7 +11,8 @@ class Toml11 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6cf715a0489fd0cc835e14f83d8e28a1d41103d829eb98a1026bc886a7a0dc61"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "353c5cc13e919cccaee380490dcbc7f89a6c15dd45920f217d28ae51c8f33cf1"
   end
 
   depends_on "cmake" => :build
