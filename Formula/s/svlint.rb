@@ -7,7 +7,8 @@ class Svlint < Formula
   head "https://github.com/dalance/svlint.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f925a8a1033cb149ad33f72962f54bbf17916bbee4b1de1a278fe27ebfa58204"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a07f82d9f72c6433f134bf173479a09e2a73f286eb2afe6b5a660bb48e733c48"
   end
 
   depends_on "rust" => :build
