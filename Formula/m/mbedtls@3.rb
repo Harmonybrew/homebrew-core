@@ -1,6 +1,6 @@
 class MbedtlsAT3 < Formula
   desc "Cryptographic & SSL/TLS library"
-  homepage "https://tls.mbed.org/"
+  homepage "https://www.trustedfirmware.org/projects/mbed-tls/"
   url "https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7.tar.bz2"
   sha256 "a7e8bcbec0e6f761b4af24f25677626b35f762f68eef79c08677a363212d11f6"
   license "Apache-2.0"
@@ -24,6 +24,8 @@ class MbedtlsAT3 < Formula
   depends_on "cmake" => :build
 
   uses_from_macos "python" => :build
+
+  deny_network_access!
 
   def install
     inreplace "include/mbedtls/mbedtls_config.h" do |s|
