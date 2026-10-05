@@ -7,15 +7,22 @@ class SqlMigrate < Formula
   head "https://github.com/rubenv/sql-migrate.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ee2e7970ca2505784e99cf51a8e02f714c5e410817b6e76a4073ab6eb071c5f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "89083403ca8618f1351034be07fde14e0b903f6afa2916327c85cff2f084053d"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
-    system "go", "build", *std_go_args(ldflags: "-s -w -X Main.Version=#{version}"), "./sql-migrate"
+    system "go", "build", *std_go_args(ldflags: "-X Main.Version=#{version}"), "./sql-migrate"
   end
 
   test do
