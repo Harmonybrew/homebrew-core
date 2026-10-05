@@ -18,13 +18,16 @@ class Ircii < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3be1f32cfbb48e6fd35a3067db3445cdc10fd1c86d6fff4f1e281564ff009b5c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "99b4289ac9a974209b653ffd01bb29644a20ad7e1cfc5179e7fc12be6456dd5b"
   end
 
   depends_on "openssl@3"
 
   uses_from_macos "libxcrypt"
   uses_from_macos "ncurses"
+
+  deny_network_access!
 
   def install
     ENV.append "LIBS", "-liconv" if OS.mac?
