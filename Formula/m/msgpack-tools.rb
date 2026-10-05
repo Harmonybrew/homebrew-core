@@ -6,7 +6,8 @@ class MsgpackTools < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "83bffc6bc7127a0437d3255ee1f76bd2dc4ab75bfe5acf6851326c94d3a72767"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8dddbdddb3ca0dab98de4ed38c6d04d9d4b97f4951bb7ca3693fc11726fff228"
   end
 
   depends_on "cmake" => :build
