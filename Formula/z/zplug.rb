@@ -7,7 +7,8 @@ class Zplug < Formula
   head "https://github.com/zplug/zplug.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85e622b7f6d1263acf0261ee430cb83da796a3ace6fc56b5bfdf7fbe57be7f1b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ddf8a5bb26bc4d78d53433c47008269f9de15844d09105d94113d43af48d18ff"
   end
 
   uses_from_macos "zsh"
