@@ -7,22 +7,30 @@ class ThePlatinumSearcher < Formula
   head "https://github.com/monochromegane/the_platinum_searcher.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a3096d74ce03dd79d8c99d91cbcbaf16528f061dcf3c6c940a24f525459403d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b73e523c3122e2e5c10c3d77653bbd8dd7e9ea7e2d92f9fb55b7461ed446e4e"
   end
 
   depends_on "go" => :build
 
   conflicts_with "tcl-tk", because: "both install `pt` binaries"
 
-  # Patch to remove godep dependency. Remove when this is merged into release:
-  # https://github.com/monochromegane/the_platinum_searcher/pull/211
+  # Patch to remove godep dependency. Remove when this is merged into a release.
   patch do
     url "https://github.com/monochromegane/the_platinum_searcher/commit/763f368fe26fa44a12e1a37598185322aa30ba8f.patch?full_index=1"
     sha256 "2ee0f53065663f22f3c44b30c5804e37b8cb49200a30c4513b9ef668441dd543"
+    type :unofficial
+    resolves "https://github.com/monochromegane/the_platinum_searcher/pull/211"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
   end
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w", output: bin/"pt"), "./cmd/pt"
+    system "go", "build", *std_go_args(output: bin/"pt"), "./cmd/pt"
   end
 
   test do
