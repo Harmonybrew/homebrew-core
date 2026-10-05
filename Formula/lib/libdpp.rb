@@ -1,12 +1,13 @@
 class Libdpp < Formula
   desc "C++ Discord API Bot Library"
-  homepage "https://github.com/brainboxdotcc/DPP"
+  homepage "https://dpp.dev/"
   url "https://github.com/brainboxdotcc/DPP/archive/refs/tags/v10.1.6.tar.gz"
   sha256 "65cf9e5fbc7b40e3fadaf742fa87da9cdede46651e35007c7b45cb765bfc17ba"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2943e20801a163805215e9a5fdac418822f9e360ee927f55cc2d7597e1f312c7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "81e51e76349f2e26cf680611084934185bcf156c0f8f2443a37af916af9bccc7"
   end
 
   depends_on "cmake" => :build
