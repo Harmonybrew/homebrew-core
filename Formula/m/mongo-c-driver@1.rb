@@ -11,7 +11,8 @@ class MongoCDriverAT1 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "38d0076cebdda94476a3cf0b20a7bb04616822b03c2dc1798e70227e495aa7f4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b8573da85cf401ce436fe8e257d761a8564189a6a2805c1ab4001a47027d677"
   end
 
   keg_only :versioned_formula
@@ -22,10 +23,13 @@ class MongoCDriverAT1 < Formula
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "sphinx-doc" => :build
-  depends_on "openssl@3"
   depends_on "zstd"
 
   on_linux do
+    # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
+    # dependency graph/build behavior of the existing formula and bottle.
+    depends_on "openssl@3" if OS.ohos?
+    depends_on "openssl@4" unless OS.ohos?
     depends_on "zlib-ng-compat"
   end
 
