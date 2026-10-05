@@ -8,7 +8,8 @@ class Tygo < Formula
   head "https://github.com/gzuidhof/tygo.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "36c14844f8757544ceb25ca8553914f57ab577a2d222b6e705acbf4073f5b8f3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "472838f306612ccd08445c408971af30d6383c149e585f8e4572107a5e7bf0b9"
   end
 
   depends_on "go" => [:build, :test]
