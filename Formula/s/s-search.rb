@@ -7,7 +7,8 @@ class SSearch < Formula
   head "https://github.com/zquestz/s.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d5b2ce999f701364a7b983b25cca459a36d71f55d02ffec0e6fb548068bfa16"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "665e17d90fe59892881db0f69ca46b20f4a367ce5b6f6cd3e6b65bc66a599a27"
   end
 
   depends_on "go" => :build
