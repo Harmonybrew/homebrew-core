@@ -11,10 +11,13 @@ class Pugixml < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb3b77c48ae75cb492fe1b293f19b4245574d5c7793fe21bf1636b0ec08fba90"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "06a5016ed4cc8f23f4dd5221a40a2229c01096f7a0670b7dc6cc6490f61459bd"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = %w[
