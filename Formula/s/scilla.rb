@@ -7,7 +7,8 @@ class Scilla < Formula
   head "https://github.com/edoardottt/scilla.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b45a9e46a1bfedd8e0767101a464581bad62cf9aa29a2b07175d268225d6fcd0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "312ab8a018dfd19627a5518203976750b422d7340befbf52deedece67900aca7"
   end
 
   depends_on "go" => :build
