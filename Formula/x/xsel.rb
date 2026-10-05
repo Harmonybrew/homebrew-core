@@ -3,12 +3,13 @@ class Xsel < Formula
   homepage "https://www.vergenet.net/~conrad/software/xsel/"
   url "https://github.com/kfish/xsel/archive/refs/tags/1.2.1.tar.gz"
   sha256 "18487761f5ca626a036d65ef2db8ad9923bf61685e06e7533676c56d7d60eb14"
-  license "MIT"
+  license "HPND-sell-variant"
   revision 1
   head "https://github.com/kfish/xsel.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2003407b88464361733fa60bd0f1e225aee5f01190e4da11fd93c51e4abca078"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e8a81d2a6f6d0456916bdf59d1eeda77a9090cf07abba5516b88c626089ee72"
   end
 
   depends_on "autoconf" => :build
