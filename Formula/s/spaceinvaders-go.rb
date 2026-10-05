@@ -6,13 +6,20 @@ class SpaceinvadersGo < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "296f51c60e41804a8a5511d01877963fcb134c8bdcf51edf19ade57e173907fa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae8f6df5b2ba06f388253cb3f79f4c352f004a89aa096394b7c056fd5931ea4c"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w", output: bin/"spaceinvaders")
+    system "go", "build", *std_go_args(output: bin/"spaceinvaders")
   end
 
   test do
