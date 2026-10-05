@@ -12,8 +12,15 @@ class Govulncheck < Formula
 
   depends_on "go" => [:build, :test]
 
+  # `test do` block queries the Go vulnerability database
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/govulncheck"
+    system "go", "build", *std_go_args, "./cmd/govulncheck"
   end
 
   test do
