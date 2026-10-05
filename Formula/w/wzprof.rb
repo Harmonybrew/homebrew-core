@@ -7,7 +7,8 @@ class Wzprof < Formula
   head "https://github.com/dispatchrun/wzprof.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e9a85062588d95eb9f56e46c128649645a6c06f8126a03f9a1a970aa6dfb57f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ecd5a57e197ffcd3e88a6be11315bef24c812fede0fa4543f07ac28819351817"
   end
 
   depends_on "go" => :build
