@@ -7,7 +7,8 @@ class Xsimd < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "783511cf71c368795b271dc2b456299814a68f3083d22834676a24f0072e068c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "54723878497af6731e96b1ea72c9d8508986d48eef55acd47ed3cabd1a069d51"
   end
 
   depends_on "cmake" => :build
