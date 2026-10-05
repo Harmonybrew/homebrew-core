@@ -11,8 +11,8 @@ class SwaggerCodegenAT2 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "174e45b30928444673c213111550eb00090949ee14722105a50ccf2c5166f48f"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dc6b52cdc56a0c7a71ea70526a87fe12be184576374ca17ab577ef06dc4aca03"
   end
 
   keg_only :versioned_formula
@@ -25,7 +25,9 @@ class SwaggerCodegenAT2 < Formula
     java_version = "21"
     ENV["JAVA_HOME"] = Language::Java.java_home(java_version)
 
-    system "mvn", "clean", "package"
+    # Only build the CLI: the `swagger-generator` webapp fetches a since-renamed `swagger-ui` branch at build
+    # time, and the tests need a JVM attach socket that the build sandbox denies
+    system "mvn", "clean", "package", "-DskipTests", "-pl", "modules/swagger-codegen-cli", "-am"
     libexec.install "modules/swagger-codegen-cli/target/swagger-codegen-cli.jar"
     bin.write_jar_script(libexec/"swagger-codegen-cli.jar", "swagger-codegen", java_version:)
   end
