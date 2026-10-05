@@ -11,7 +11,8 @@ class MdaLv2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "134df32355539de5e57dc719cbba47a9c4a8a1d8e7c1c28686dbb66927c8f03d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2008adb42561a86f1f12a2c0e2eefad6063b09c192b44d1b9d5df3e213e552b8"
   end
 
   depends_on "meson" => :build
@@ -30,8 +31,8 @@ class MdaLv2 < Formula
 
   test do
     # Validate mda.lv2 plugin metadata (needs definitions included from lv2)
-    system Formula["sord"].opt_bin/"sord_validate",
-           *Dir[Formula["lv2"].opt_lib/"**/*.ttl"],
+    system formula_opt_bin("sord")/"sord_validate",
+           *Dir[formula_opt_lib("lv2")/"**/*.ttl"],
            *Dir[lib/"lv2/mda.lv2/*.ttl"]
   end
 end
