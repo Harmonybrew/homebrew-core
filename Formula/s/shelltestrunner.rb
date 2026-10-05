@@ -6,7 +6,8 @@ class Shelltestrunner < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6a5f96131623493afe000b344fc3e5f0963fcc15d29f738c2cd1f1d31d9ae21"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cd6e6a492dd2043605ef6cb67db9da9ef574ce731ce81dcd229603e052b57577"
   end
 
   depends_on "cabal-install" => :build
