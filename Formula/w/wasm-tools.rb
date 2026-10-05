@@ -3,7 +3,11 @@ class WasmTools < Formula
   homepage "https://github.com/bytecodealliance/wasm-tools"
   url "https://github.com/bytecodealliance/wasm-tools/archive/refs/tags/v1.259.0.tar.gz"
   sha256 "c3ee7f0757d1220bd4b46260c4fad4549ceea211f91d706649c1ba24ca7fdc17"
-  license "Apache-2.0" => { with: "LLVM-exception" }
+  license any_of: [
+    { "Apache-2.0" => { with: "LLVM-exception" } },
+    "Apache-2.0",
+    "MIT",
+  ]
   head "https://github.com/bytecodealliance/wasm-tools.git", branch: "main"
 
   livecheck do
@@ -17,6 +21,12 @@ class WasmTools < Formula
 
   depends_on "rust" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     system "cargo", "install", *std_cargo_args
 
@@ -28,7 +38,7 @@ class WasmTools < Formula
     (testpath/"sum.wasm").write(wasm)
     system bin/"wasm-tools", "validate", testpath/"sum.wasm"
 
-    expected = <<~EOS
+    expected = <<~WASM
       (module
         (type (;0;) (func (param i32 i32) (result i32)))
         (export "sum" (func 0))
@@ -38,7 +48,7 @@ class WasmTools < Formula
           i32.add
         )
       )
-    EOS
+    WASM
     assert_equal expected, shell_output("#{bin}/wasm-tools print #{testpath}/sum.wasm")
   end
 end
