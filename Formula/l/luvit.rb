@@ -8,7 +8,8 @@ class Luvit < Formula
   head "https://github.com/luvit/luvit.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "451bf70def17cb77753808a6c878243cebeb565cb96e188cd5019df18ce059a1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6633f4737765329af3f4de1e604e93c6483476f6b666e0156b939a2ba6ae59c0"
   end
 
   depends_on "cmake" => :build
@@ -16,7 +17,10 @@ class Luvit < Formula
   depends_on "libuv"
   depends_on "luajit"
   # TODO: depends_on "luv"
-  depends_on "openssl@3"
+  # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
+  # dependencies/build behavior of the existing formula and bottle.
+  depends_on "openssl@3" if OS.ohos?
+  depends_on "openssl@4" unless OS.ohos?
   depends_on "pcre2"
 
   conflicts_with "lit", because: "both install `lit` binaries"
