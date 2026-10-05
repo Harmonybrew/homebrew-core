@@ -7,7 +7,8 @@ class Torsocks < Formula
   head "https://gitlab.torproject.org/tpo/core/torsocks.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8018d72f9a46afb13a9155fc988dc768c18190c7d5ba10163a773f400ade186c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "22922a523b0907ad9b5619cc3848c35d4daca94f3e21b5a9c40e738805ec2189"
   end
 
   depends_on "autoconf" => :build
