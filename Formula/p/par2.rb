@@ -11,7 +11,8 @@ class Par2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7b214fe0a00017798a305dbe06ad57b218185606ff68d25bf4ec2f912de1b49"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2322c74337c64ce08707ff112777b778bcaba4a17df63540db5146bebf47e732"
   end
 
   on_macos do
