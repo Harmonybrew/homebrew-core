@@ -7,7 +7,8 @@ class Wails < Formula
   head "https://github.com/wailsapp/wails.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f17082613c1be01d40812ef73fd3cb6b291dfd7e01a3252c225f7568bc28811"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27ca07ff2ba330a01e6b11155ee358c07ac009a97bd2590e9123327e07688db4"
   end
 
   depends_on "go"
@@ -16,7 +17,7 @@ class Wails < Formula
     # The top-level go.work only lists v3, so disable workspace mode to build v2.
     ENV["GOWORK"] = "off"
     cd "v2" do
-      system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/wails"
+      system "go", "build", *std_go_args, "./cmd/wails"
     end
   end
 
