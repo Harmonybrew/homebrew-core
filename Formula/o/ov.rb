@@ -12,13 +12,20 @@ class Ov < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad2663412c45c2666720bad666e2715428b133a8efec9bf81d924b205f51342c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "62f3c0dfe12c05aba91d06dd41885658acff674d8b57e11d5b6de6ee810cfd32"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.Version=#{version} -X main.Revision=#{tap.user}"
+    ldflags = "-X main.Version=#{version} -X main.Revision=#{tap.user}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"ov", shell_parameter_format: :cobra)
