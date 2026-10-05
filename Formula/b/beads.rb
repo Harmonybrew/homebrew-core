@@ -1,6 +1,6 @@
 class Beads < Formula
   desc "Memory upgrade for your coding agent"
-  homepage "https://github.com/steveyegge/beads"
+  homepage "https://github.com/gastownhall/beads"
   url "https://github.com/steveyegge/beads/archive/refs/tags/v1.3.0.tar.gz"
   sha256 "849f8b3c8d4e80d170ddef052b732baceb6f28c378edb106dcb097245367849c"
   license "MIT"
@@ -8,12 +8,19 @@ class Beads < Formula
   head "https://github.com/gastownhall/beads.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3872a441c157592627718d0b84e2d6bb153d015f750e265ed5cbf0c0049b13d1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ffbf6b56e51a2a4418ef1a891022dbd72790392f79e7f411e28d28027434544"
   end
 
   depends_on "go" => :build
   depends_on "dolt"
   depends_on "icu4c@78"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     if OS.linux? && Hardware::CPU.arm64?
@@ -23,7 +30,6 @@ class Beads < Formula
     end
 
     ldflags = %W[
-      -s -w
       -X main.Version=#{version}
       -X main.Build=#{tap.user}
       -X main.Branch=#{build.head? ? "HEAD" : "v#{version}"}
