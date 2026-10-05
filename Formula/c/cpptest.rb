@@ -10,7 +10,21 @@ class Cpptest < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "10f541bb2768f5a3e6e3d1bee91df4f5be642b7e3b2911255811e2e9457dc3e8"
   end
 
+  head do
+    url "https://github.com/cpptest/cpptest.git", branch: "master"
+
+    depends_on "autoconf" => :build
+    depends_on "automake" => :build
+    depends_on "libtool" => :build
+  end
+
+  deprecate! date: "2026-09-28", because: :repo_archived
+  disable! date: "2027-09-28", because: :repo_archived
+
+  deny_network_access!
+
   def install
+    system "./autogen.sh" if build.head?
     system "./configure", *std_configure_args
     system "make", "install"
   end
