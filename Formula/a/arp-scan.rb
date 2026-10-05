@@ -10,7 +10,8 @@ class ArpScan < Formula
   ]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2740940864ab05673f5315198d20a54c113e8394beb53defd9d1586342b39158"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c1abc2a77d9838860f0557bab75e1a30b4123ebc38abef59b06c28adf198f17c"
   end
 
   head do
