@@ -1,10 +1,10 @@
 class Faac < Formula
   desc "ISO AAC audio encoder"
-  homepage "https://sourceforge.net/projects/faac/"
+  homepage "https://freewareadvancedaudio.github.io"
   url "https://github.com/knik0/faac/archive/refs/tags/faac-2.2.tar.gz"
   sha256 "a93963573907c83e26e8cfabbf80d3a9c360f06ea4ecf1ea6cb74a202494d8d9"
   license "LGPL-2.1-or-later"
-  compatibility_version 1
+  compatibility_version 3
   head "https://github.com/knik0/faac.git", branch: "master"
 
   bottle do
