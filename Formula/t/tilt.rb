@@ -10,7 +10,8 @@ class Tilt < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9cac9dbb4361a547879b014daa889a937f7e5ab4fb129a5f12f608c13bf86cd5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a6f8da6fb99c8d9165ca831b2be856e6ee33a7324d766576f02920cce57c85f"
   end
 
   depends_on "corepack" => :build unless OS.ohos? # for newer yarn
