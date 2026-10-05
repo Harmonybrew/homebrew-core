@@ -7,7 +7,8 @@ class SpringLoaded < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8fb379bbe9ae0d6cc6c72aa252f9bd4a0fab45b5417a36f216f5099da1e465c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a0f9d00355e39487e57573718aabe3aeb23f0e22ee75058e193d50dda26773f"
   end
 
   depends_on "openjdk" => :test
@@ -17,6 +18,6 @@ class SpringLoaded < Formula
   end
 
   test do
-    system "#{Formula["openjdk"].bin}/java", "-javaagent:#{share}/java/springloaded.jar", "-version"
+    system formula_opt_bin("openjdk")/"java", "-javaagent:#{share}/java/springloaded.jar", "-version"
   end
 end
