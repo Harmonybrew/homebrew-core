@@ -6,7 +6,8 @@ class Lwtools < Formula
   license "GPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c9abd15663c1dd71dbe965d46dc7858186e4f6a4b6c1718bf984598c9d021d6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "adb79b1569c3f5033a756111317e75892923e19c6bc2a56ac3c5a8f6c7bd5e41"
   end
 
   # TODO: Can be considered for undeprecation if upstream verifies checksum change
