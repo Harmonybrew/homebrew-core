@@ -19,8 +19,14 @@ class Libssh < Formula
     depends_on "zlib-ng-compat"
   end
 
-  patch do
-    file "Patches/libssh/getpass_fix.patch"
+  deny_network_access!
+
+  # Harmonybrew-specific: OpenHarmony has no usable getpass(3), so the X11
+  # example must use libssh's own ssh_getpass() instead.
+  if OS.ohos?
+    patch do
+      file "Patches/libssh/getpass_fix.patch"
+    end
   end
 
   def install
