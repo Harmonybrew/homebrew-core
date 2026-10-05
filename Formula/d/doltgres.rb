@@ -22,11 +22,17 @@ class Doltgres < Formula
   depends_on "libpq" => :test
   depends_on "icu4c@78"
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
     system "./postgres/parser/build.sh"
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/doltgres"
+    system "go", "build", *std_go_args, "./cmd/doltgres"
   end
 
   test do
@@ -50,7 +56,7 @@ class Doltgres < Formula
     spawn bin/"doltgres", "--config", testpath/"config.yaml"
     sleep 5
 
-    psql = Formula["libpq"].opt_bin/"psql"
+    psql = formula_opt_bin("libpq")/"psql"
     connection_string = "postgresql://postgres:password@localhost:#{port}"
     output = shell_output("#{psql} #{connection_string} -c 'SELECT DATABASE()' 2>&1")
     assert_match "database \n----------\n postgres\n(1 row)", output
