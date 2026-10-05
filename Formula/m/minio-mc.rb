@@ -16,7 +16,8 @@ class MinioMc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b67e976fe48a226c6357f27f294a0a8aafb85bbde39844f9968d2d5252652466"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "54c15282bb6eb86fa42829aff4f2e7287e12bf3ef9d6ac54327d7b1cbe09db05"
   end
 
   deprecate! date: "2026-07-17", because: :repo_archived
