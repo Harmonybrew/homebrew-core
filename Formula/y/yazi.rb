@@ -16,7 +16,8 @@ class Yazi < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "13ca293e94c27b68cbcc0c09d36ef28f7bc4d296cd46908a33d3d93aec3a598b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5fea6662749a0892540efbf0c5a3cd148b56905a0a46e213bb8d4cb0ff81ac58"
   end
 
   depends_on "rust" => :build
