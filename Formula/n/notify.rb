@@ -7,7 +7,8 @@ class Notify < Formula
   head "https://github.com/projectdiscovery/notify.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0925d33c0982bdfee5319ab2ce57bf41737a64f6fd947a2e5d564a822275ca4e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d7a7491650065e9ec4342aa845dc8e8ff9987d9d4afaf3c1d032cdb029c1690c"
   end
 
   depends_on "go" => :build
