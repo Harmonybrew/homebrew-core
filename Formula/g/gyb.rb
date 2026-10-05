@@ -19,7 +19,8 @@ class Gyb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "354963af68f8c86d87f528aee57de0da49aa526335d071cc729a5fb105269f18"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e071d182a26b809b184210c852b7c5a5012370a8459fed0de940f8de3179c176"
   end
 
   depends_on "certifi"
