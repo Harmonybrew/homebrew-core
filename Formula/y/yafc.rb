@@ -7,7 +7,8 @@ class Yafc < Formula
   revision 5
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e3a06cb7df8d23be7c54db357c0f3324046daeee1d7b67d0fc7abf9dab6eb12"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a4be9b6570f6a3c1b5f9028f5c5e1cf2a858d437eb3a4cd7a3eaba375a3bf7f"
   end
 
   depends_on "pkgconf" => :build
@@ -22,7 +23,7 @@ class Yafc < Formula
   def install
     args = %W[
       --prefix=#{prefix}
-      --with-readline=#{Formula["readline"].opt_prefix}
+      --with-readline=#{formula_opt_prefix("readline")}
     ]
 
     system "./configure", *args
