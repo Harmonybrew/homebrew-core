@@ -7,7 +7,8 @@ class Terrahelp < Formula
   head "https://github.com/opencredo/terrahelp.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d637b35f2dd93827b474085c11e7a5e8026e254ac69068847a1745805c70861"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f217e1c8866283dc142f0af1fbde3ed0624a6c3d4d6b0828bfdcde14d9e2659b"
   end
 
   depends_on "go" => :build
