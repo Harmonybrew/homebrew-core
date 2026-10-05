@@ -6,12 +6,15 @@ class Xtl < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3ae7b481bd95f4502df1cd5b7949a71c3f15363d90f3aa52a495bbef6e2aa6a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "15a1b1ea25d6774572598e06a88d318ff3a3de71e30e893b773167c0e97e2f96"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "nlohmann-json"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
