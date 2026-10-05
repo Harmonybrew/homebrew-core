@@ -10,7 +10,8 @@ class SpoofMac < Formula
   head "https://github.com/feross/SpoofMAC.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ca49f19ae77e9dc2d0a53d26655fcf240c4ac500cd78f68e64721f960c05005"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0beea86e2044d76be11e96d3b6f9ec5c2a309c8172b0964899b01dd9755a8813"
   end
 
   depends_on "python@3.14"
