@@ -8,7 +8,8 @@ class AwsCrtCpp < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a53d32f3ced6551caef1bdfa2b58f347f63b9c51a6a8ee2d7696ea5af7db9d89"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a3a98e8e231bd617dfce8c250bd2bed6e33ab28f46a8c8466072e23b8cb9c01"
   end
 
   depends_on "cmake" => :build
@@ -23,11 +24,13 @@ class AwsCrtCpp < Formula
   depends_on "aws-c-sdkutils"
   depends_on "aws-checksums"
 
+  deny_network_access!
+
   def install
     args = %W[
       -DBUILD_DEPS=OFF
       -DBUILD_SHARED_LIBS=ON
-      -DCMAKE_MODULE_PATH=#{Formula["aws-c-common"].opt_lib}/cmake
+      -DCMAKE_MODULE_PATH=#{formula_opt_lib("aws-c-common")}/cmake
     ]
     # Avoid linkage to `aws-c-compression`
     args << "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac?
