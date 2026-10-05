@@ -7,7 +7,8 @@ class TodoistCliGo < Formula
   head "https://github.com/sachaos/todoist.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "911b8d64e790be84da218474b6196521f42d2689c775c5a0bcbb57ebfddb8185"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "342c952c5b8bd6c54f65475cf64d11a07774590f99167e21d854cb7ab25aab46"
   end
 
   depends_on "go" => :build
