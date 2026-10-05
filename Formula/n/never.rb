@@ -12,7 +12,8 @@ class Never < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1355b4ee28ac2fd1984243c9fcb496d37610e14aea3bc22075d31dbacd370bf3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "50b48aec4af808000772c0f735683cfe6869de8e789f86c1ccf3a07025e02dd8"
   end
 
   depends_on "bison" => :build
@@ -21,8 +22,10 @@ class Never < Formula
   uses_from_macos "flex" => :build
   uses_from_macos "libffi"
 
+  deny_network_access!
+
   def install
-    ENV.append_to_cflags "-I#{MacOS.sdk_path_if_needed}/usr/include/ffi" if OS.mac?
+    ENV.append_to_cflags "-I#{MacOS.sdk_path}/usr/include/ffi" if OS.mac?
 
     # Workaround for CMake 4 compatibility
     args = %w[-DCMAKE_POLICY_VERSION_MINIMUM=3.5]
@@ -34,13 +37,13 @@ class Never < Formula
   end
 
   test do
-    (testpath/"hello.nev").write <<~EOS
+    (testpath/"hello.nev").write <<~NEV
       func main() -> int
       {
         prints("Hello World!\\n");
         0
       }
-    EOS
+    NEV
     assert_match "Hello World!", shell_output("#{bin}/never -f hello.nev")
 
     (testpath/"test.c").write <<~C
