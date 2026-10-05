@@ -6,7 +6,8 @@ class Qnm < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d9cb16b928372a42e89ca4c37d4943a190c087b9a01b8c4df5edc12ac1ac8ab"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa5dc0d3bd8b9f6f7255dfdcfc76735a5f17814d8f8693c84904037e5192e8bf"
   end
 
   depends_on "node"
