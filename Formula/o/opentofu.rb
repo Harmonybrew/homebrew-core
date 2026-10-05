@@ -11,9 +11,19 @@ class Opentofu < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "17d7ce88f72a17c8f799d4b3c70eaa251cb3cbbd755da6ae1dd48b51aae271eb"
   end
 
-  depends_on "go@1.26" => :build
+  # Harmonybrew: OHOS builds keep go@1.26 to avoid changing the evaluated
+  # dependencies/build behavior of the existing formula and bottle.
+  depends_on "go@1.26" => :build if OS.ohos?
+  depends_on "go" => :build unless OS.ohos?
 
   conflicts_with "tenv", "tofuenv", because: "both install tofu binary"
+
+  # `test do` block downloads a provider from the OpenTofu registry
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"
