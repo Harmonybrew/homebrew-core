@@ -7,7 +7,8 @@ class ImessageRuby < Formula
   head "https://github.com/linjunpop/imessage.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c613ab55e71b9939d1e4187935296aadc429716fc9f57fcdcb077f03aebdc5e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3da467a49e6fcd0ec8e26e7414430b5c377d44785382d90874c77a077125dda7"
   end
 
   # OHOS keeps the pre-change `uses_from_macos "ruby"` so the OHOS dependency object
