@@ -12,9 +12,14 @@ class TerraformMcpServer < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/hashicorp/terraform-mcp-server/version.GitCommit=#{tap.user}
       -X github.com/hashicorp/terraform-mcp-server/version.BuildDate=#{time.iso8601}
       -X github.com/hashicorp/terraform-mcp-server/version.Version=#{version}
