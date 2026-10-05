@@ -6,7 +6,8 @@ class Saml2aws < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "15a3ac50f75f07c143749f9cbd59faac517f06fd6e119d1764fa4d58085adf37"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9044b52121ae185e8ce7b50b0838ec750840a317b8c7d855145dc7afe7331ccd"
   end
 
   depends_on "go" => :build
