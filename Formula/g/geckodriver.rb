@@ -37,7 +37,8 @@ class Geckodriver < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ead0f74b101ef08d75726dd836aaf4dc008e97faa911e04712ecc4e6946c6ef"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff2e8fd35494f92c71b65fbd60c0151ca1bdeac5d8b01a5bff26f7a67a846b92"
   end
 
   depends_on "rust" => :build
