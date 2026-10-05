@@ -7,7 +7,8 @@ class Zns < Formula
   head "https://github.com/znscli/zns.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4f2927f86e6f670aa552c90814f7d965a6520e3e89a03adc9376d3b6bf3b198"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "946a0bc5035bd56a94915f01f731153be2e4088622c715b94c6b35a84aebcf82"
   end
 
   depends_on "go" => :build
