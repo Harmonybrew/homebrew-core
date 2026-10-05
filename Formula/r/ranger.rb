@@ -10,7 +10,8 @@ class Ranger < Formula
   head "https://github.com/ranger/ranger.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab367b33a5ddbeff32d107da850f31b5e4e47b28d1c1039040c5ed02937eb13e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c59a8fec648f0e1562841b161808b344fed13faaa8d89cac51eeb6f802fc9ec"
   end
 
   depends_on "python@3.14"
