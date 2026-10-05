@@ -14,6 +14,8 @@ class Z80asm < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "ad2628720156a96a1fd0293ba5c50c41be83a3f76d6d5e77a1bb41fd8a03dc48"
   end
 
+  deny_network_access!
+
   def install
     system "make"
 
