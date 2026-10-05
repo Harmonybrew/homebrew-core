@@ -23,6 +23,8 @@ class Rocksdb < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     args = %W[
       -DPORTABLE=ON
@@ -35,7 +37,7 @@ class Rocksdb < Formula
       -DWITH_ZSTD=ON
       -DROCKSDB_BUILD_SHARED=ON
       -DCMAKE_EXE_LINKER_FLAGS=-Wl,-rpath,#{rpath}
-      -DZSTD_INCLUDE_DIRS=#{Formula["zstd"].include}
+      -DZSTD_INCLUDE_DIRS=#{formula_opt_include("zstd")}
     ]
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
@@ -75,9 +77,9 @@ class Rocksdb < Formula
                                 *extra_args,
                                 "-lz", "-lbz2",
                                 "-L#{lib}", "-lrocksdb",
-                                "-L#{Formula["snappy"].opt_lib}", "-lsnappy",
-                                "-L#{Formula["lz4"].opt_lib}", "-llz4",
-                                "-L#{Formula["zstd"].opt_lib}", "-lzstd"
+                                "-L#{formula_opt_lib("snappy")}", "-lsnappy",
+                                "-L#{formula_opt_lib("lz4")}", "-llz4",
+                                "-L#{formula_opt_lib("zstd")}", "-lzstd"
     system "./db_test"
 
     assert_match "sst_dump <db_dirs_OR_sst_files...>", shell_output("#{bin}/rocksdb_sst_dump --help 2>&1")
