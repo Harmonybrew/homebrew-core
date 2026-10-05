@@ -7,13 +7,20 @@ class McpPublisher < Formula
   head "https://github.com/modelcontextprotocol/registry.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e87c4c8ca5bf2f6daaf6ab0e34c0a49fa0ea8b99834b61a28be8976e9412cf44"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ec697a48bb1857f67cf66511fae66f5eb5ee7ec3acaf625aa05b6e1117be4b0"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.Version=#{version} -X main.GitCommit=#{tap.user} -X main.BuildTime=#{time.iso8601}"
+    ldflags = "-X main.Version=#{version} -X main.GitCommit=#{tap.user} -X main.BuildTime=#{time.iso8601}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/publisher"
   end
 
