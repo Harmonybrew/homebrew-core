@@ -6,7 +6,8 @@ class Savana < Formula
   license "LGPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "07a5d9cae59dab6b80c5374e7e900f44f2d8b46acd39c29abe160254bd3ed034"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a92c83714bb37128c373de32bc08cd0e51645446bebb3b7f26947377a75ad28c"
   end
 
   depends_on "openjdk"
@@ -20,7 +21,7 @@ class Savana < Formula
     # lib/* and logging.properties are loaded relative to bin
     prefix.install "bin"
     libexec.install %w[lib logging.properties]
-    bin.env_script_all_files libexec/"bin", JAVA_HOME: Formula["openjdk"].opt_prefix
+    bin.env_script_all_files libexec/"bin", JAVA_HOME: formula_opt_prefix("openjdk")
 
     bash_completion.install "etc/bash_completion" => "sav"
   end
