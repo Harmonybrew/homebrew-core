@@ -13,8 +13,6 @@ class NodeBuild < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
-  no_autobump! because: :bumped_by_upstream
-
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "25079d98a7334216725eb1a57b45eb4415c5b13655461f6044985fd295a608c0"
   end
