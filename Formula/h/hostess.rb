@@ -7,13 +7,16 @@ class Hostess < Formula
   head "https://github.com/cbednarski/hostess.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aec5e9000c5aa91c15fd0015857248324129792bb67043ebe93ca75f0d45f3be"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "95b0f99353a526f759c5296895c2d43c3249dcf1b38c164a96e185292a97fc8e"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
   end
 
   test do
