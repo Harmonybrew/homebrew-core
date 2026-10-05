@@ -7,7 +7,8 @@ class Ctl < Formula
   head "https://github.com/aces-aswf/CTL.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab3f38ef82456fdc2ea30d4c210cc8b7f1b391f3d44b90c4419c57f72927f76a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a8fb096222c9e0fd7822e715affbbca41ac52f0eaa3286a730093158d2e2e1f9"
   end
 
   depends_on "cmake" => :build
