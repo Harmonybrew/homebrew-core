@@ -10,7 +10,9 @@ class Mlc < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "74bf44f1e60721461e52733e18e985b69902359d3a81695553ea0f233f73189f"
   end
 
-  depends_on "cmake" => :build
+  # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
+  # aws-lc-sys build path requires (upstream images have it preinstalled).
+  depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
@@ -26,7 +28,8 @@ class Mlc < Formula
     # reqwest 0.13 pulls in rustls, whose default crypto provider is aws-lc-rs.
     # aws-lc-sys builds only through CMake, and its vendored jitterentropy
     # requires -O0, which the compiler shim overrides; opt out instead.
-    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
+    # HarmonyOS: only the OHOS superenv shim overrides `-O0`.
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
 
     ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
 
