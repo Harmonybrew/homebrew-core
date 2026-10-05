@@ -27,14 +27,16 @@ class MariadbConnectorOdbc < Formula
   depends_on "openssl@3"
   depends_on "unixodbc"
 
+  deny_network_access!
+
   def install
-    ENV.append_to_cflags "-I#{Formula["mariadb-connector-c"].opt_include}/mariadb"
-    ENV.append "LDFLAGS", "-L#{Formula["mariadb-connector-c"].opt_lib}/mariadb"
-    ENV.append "LDFLAGS", "-Wl,-rpath,#{Formula["mariadb-connector-c"].opt_lib}/mariadb" if OS.linux?
+    ENV.append_to_cflags "-I#{formula_opt_include("mariadb-connector-c")}/mariadb"
+    ENV.append "LDFLAGS", "-L#{formula_opt_lib("mariadb-connector-c")}/mariadb"
+    ENV.append "LDFLAGS", "-Wl,-rpath,#{formula_opt_lib("mariadb-connector-c")}/mariadb" if OS.linux?
     args = [
       "-DMARIADB_LINK_DYNAMIC=1",
       "-DWITH_SSL=OPENSSL",
-      "-DOPENSSL_ROOT_DIR=#{Formula["openssl@3"].opt_prefix}",
+      "-DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@3")}",
       "-DWITH_IODBC=0",
       "-DICONV_INCLUDE_DIR=/usr/include",
     ]
@@ -45,17 +47,17 @@ class MariadbConnectorOdbc < Formula
       args << "-DICONV_LIBRARIES=#{MacOS.sdk_path}/usr/lib/libiconv.tbd"
     end
 
-    system "cmake", ".", *args, *std_cmake_args
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
 
     # By default, the installer pkg is built - we don't want that.
     # maodbc limits the build to just the connector itself.
     # install/fast prevents an "all" build being invoked that a regular "install" would do.
-    system "make", "maodbc"
-    system "make", "install/fast"
+    system "cmake", "--build", "build", "--target", "maodbc"
+    system "cmake", "--build", "build", "--target", "install/fast"
   end
 
   test do
-    output = shell_output("#{Formula["unixodbc"].opt_bin}/dltest #{lib}/mariadb/#{shared_library("libmaodbc")}")
+    output = shell_output("#{formula_opt_bin("unixodbc")}/dltest #{lib}/mariadb/#{shared_library("libmaodbc")}")
     assert_equal "SUCCESS: Loaded #{lib}/mariadb/#{shared_library("libmaodbc")}", output.chomp
   end
 end
