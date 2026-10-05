@@ -12,9 +12,14 @@ class Gomi < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X main.version=v#{version}
       -X main.revision=#{tap.user}
       -X main.buildDate=#{time.iso8601}
@@ -23,6 +28,8 @@ class Gomi < Formula
   end
 
   test do
+    ENV["TMPDIR"] = testpath
+
     # Create a trash directory
     mkdir ".gomi"
 
