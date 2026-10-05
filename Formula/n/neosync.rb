@@ -7,7 +7,8 @@ class Neosync < Formula
   head "https://github.com/nucleuscloud/neosync.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ece8a8032195d77475d73e1da22df80c4e6bbe2ddbd539a04155afe889127989"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "458ec56a33f839d68d7cbff78171ed18998369abe591f381eacdaeed72f953d3"
   end
 
   deprecate! date: "2025-10-02", because: :repo_archived
