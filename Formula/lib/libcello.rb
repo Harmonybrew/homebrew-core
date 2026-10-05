@@ -12,7 +12,8 @@ class Libcello < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85b8cc39c6a3b5439b0e70f97720d20390618f46c6e18f53b1d474a195a87930"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "21e6b50c0b302359f728c723072db418c8faabded229507531279322d163e7da"
   end
 
   def install
