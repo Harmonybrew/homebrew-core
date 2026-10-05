@@ -4,7 +4,7 @@ class Highs < Formula
   url "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.15.1.tar.gz"
   sha256 "a840d269dff2fafb371dd247df13ad5e026d7ce3b35ad3dc1eedd59bf0c2fb16"
   license "MIT"
-  compatibility_version 3
+  compatibility_version 4
 
   # Upstream appears to use GitHub releases to indicate that a version is
   # released (and some tagged versions don't end up as a release), so it's
@@ -15,7 +15,8 @@ class Highs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a415ec6198793e52b02e3a20ba6954b31642279d655a8a46327a1a60621f4953"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "752cd6a4fc1fee5bf335c83c15121e62e345fa1c776dd38d142aa7683b01372f"
   end
 
   depends_on "cmake" => :build
