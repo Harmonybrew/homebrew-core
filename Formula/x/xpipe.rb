@@ -11,7 +11,8 @@ class Xpipe < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4acfbf6502e96950868121361a4666fdb06cb6f00f06634318e673b860d91c4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c9c1dd06de5954b970060212fb444c5e06a41976e6c4c39b8f8f10568fae7015"
   end
 
   on_linux do
@@ -19,7 +20,7 @@ class Xpipe < Formula
   end
 
   def install
-    inreplace "Makefile", "${PREFIX}/include/bsd", "#{Formula["libbsd"].opt_include}/bsd"
+    inreplace "Makefile", "${PREFIX}/include/bsd", "#{formula_opt_include("libbsd")}/bsd"
     system "make", "PREFIX=#{prefix}", "install"
   end
 
