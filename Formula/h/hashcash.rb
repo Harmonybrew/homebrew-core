@@ -13,7 +13,8 @@ class Hashcash < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c994f23f823717f9aab02becbfb4ccbc41385fc4394d2da55ad65827c653665f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a16c51463a50c6da4c60639d5749b17822b35996e509f92dd893dfdecefcb40f"
   end
 
   depends_on "openssl@4"
@@ -22,7 +23,7 @@ class Hashcash < Formula
     ENV.append_to_cflags "-Dunix"
     platform = Hardware::CPU.intel? ? "x86" : "generic"
     system "make", "#{platform}-openssl",
-                   "LIBCRYPTO=#{Formula["openssl@4"].opt_lib}/#{shared_library("libcrypto")}"
+                   "LIBCRYPTO=#{formula_opt_lib("openssl@4")}/#{shared_library("libcrypto")}"
     system "make", "install",
                    "PACKAGER=HOMEBREW",
                    "INSTALL_PATH=#{bin}",
