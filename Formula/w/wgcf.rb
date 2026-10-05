@@ -7,13 +7,20 @@ class Wgcf < Formula
   head "https://github.com/ViRb3/wgcf.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "33ea82e92dd7a55bfb22cfe82e9ef1c2e72ad50691958bc26ebd7c177b162959"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "941d176d8b4b500f3c4f1cd71cd5470de35ebeafca90198e45ce0a0d52ded9cb"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
 
     generate_completions_from_executable(bin/"wgcf", shell_parameter_format: :cobra)
   end
