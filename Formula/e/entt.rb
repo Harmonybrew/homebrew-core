@@ -4,7 +4,7 @@ class Entt < Formula
   url "https://github.com/skypjack/entt/archive/refs/tags/v3.16.0.tar.gz"
   sha256 "7d7b4037b737992342049ffab14f22fa10243e01664f8c3a0657aa247ac52f71"
   license "MIT"
-  head "https://github.com/skypjack/entt.git", branch: "master"
+  head "https://github.com/skypjack/entt.git", branch: "main"
 
   livecheck do
     url :stable
@@ -21,6 +21,8 @@ class Entt < Formula
   depends_on "cmake" => :build
   depends_on "doxygen" => :build
   depends_on "pkgconf" => :test
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DENTT_INSTALL=ON", "-DENTT_BUILD_DOCS=ON", *std_cmake_args
