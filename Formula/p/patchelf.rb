@@ -26,6 +26,10 @@ class Patchelf < Formula
     if OS.linux?
       # Fix ld.so path and rpath
       # see https://github.com/Homebrew/linuxbrew-core/pull/20548#issuecomment-672061606
+      # HarmonyOS/musl keeps the dynamic linker that brew's superenv already detects, so skip
+      # this Linuxbrew-only `lib/ld.so` override there (it is a no-op or fails if the symlink
+      # is absent).
+      ENV["HOMEBREW_DYNAMIC_LINKER"] = File.readlink("#{HOMEBREW_PREFIX}/lib/ld.so") unless OS.ohos?
       ENV["HOMEBREW_RPATH_PATHS"] = nil
     end
 
