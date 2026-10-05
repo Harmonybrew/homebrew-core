@@ -6,7 +6,8 @@ class KubectlExplore < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2c99ea70da414bff73fab5402174e07c3119f4dac5e306f9a9cf7983f846b0e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b7f3bac2d042a6b9b6690c248fce46aa7b1125089985adfe92c326430d14a67"
   end
 
   depends_on "go" => :build
