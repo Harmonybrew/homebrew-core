@@ -7,7 +7,8 @@ class Rename < Formula
   head "https://github.com/ap/rename.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b26c494af612350f5641b6ba3d8f408b6c6d74332031d95b088f9690f5431b64"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4aa057f62f360fef8cd6b454e8313a3f11af5a22435900320d62109e8b35973b"
   end
 
   depends_on "pod2man" => :build
