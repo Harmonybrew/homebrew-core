@@ -6,7 +6,8 @@ class Skylighting < Formula
   license "GPL-2.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9246c60efd7344baee27f9dbee4f29b5267139c450f2b46c8a65a1bfebd418b1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "77790315e8be11c620687beadddba29b70510d88858577f21b4f2d5fcd869ac5"
   end
 
   depends_on "cabal-install" => :build
@@ -19,8 +20,14 @@ class Skylighting < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
+  deny_network_access!
+
+  def fetch
     system "cabal", "v2-update"
+    system "cabal", "v2-install", "--only-download", "--flags=executable", *std_cabal_v2_args
+  end
+
+  def install
     system "cabal", "v2-install", "--flags=executable", *std_cabal_v2_args
   end
 
