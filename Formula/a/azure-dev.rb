@@ -7,10 +7,17 @@ class AzureDev < Formula
   head "https://github.com/Azure/azure-dev.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bbb8ac527b1cc65b68359e9b2f0de356f3524e874187194c672245ba60aca79b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0cbea99eef42a42f039575fcbf222d78f6c9a49cbbccf138fcc4dfe99b6bd256"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download", "-C", "cli/azd"
+  end
 
   def install
     # install file to be used to determine if azd was installed by brew
@@ -20,11 +27,12 @@ class AzureDev < Formula
               'Join(exeDir, "..", "libexec", ".installed-by.txt")'
 
     # Version should be in the format "<version> (commit <commit_hash>)"
-    azd_version = "#{version} (commit 0000000000000000000000000000000000000000)"
-    ldflags = %W[
-      -s -w
-      -X "github.com/azure/azure-dev/cli/azd/internal.Version=#{azd_version}"
-    ]
+    azd_version = if build.stable?
+      "#{version} (commit 0000000000000000000000000000000000000000)"
+    else
+      "#{File.read("cli/version.txt").strip} (commit #{Utils.git_head})"
+    end
+    ldflags = %W[-X "github.com/azure/azure-dev/cli/azd/internal.Version=#{azd_version}"]
     system "go", "build", "-C", "cli/azd", *std_go_args(ldflags:, output: bin/"azd")
 
     generate_completions_from_executable(bin/"azd", shell_parameter_format: :cobra)
