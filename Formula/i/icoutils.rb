@@ -11,7 +11,8 @@ class Icoutils < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4ca2e6a98568b846b8995e0ce9811ca0f2d7a6f84127c1b737c86213d1ec26a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "376a6fd59bd105103091b1a4dbfd54b9d50ae7826e00a2639cd158900621f304"
   end
 
   depends_on "libpng"
