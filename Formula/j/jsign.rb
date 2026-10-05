@@ -7,7 +7,8 @@ class Jsign < Formula
   head "https://github.com/ebourg/jsign.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b33954d98f55c0ec279aee7b5a8d02232344aab60d83675e07f1924ecfe36d32"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5fbf5ff47c9998df4bcc97ddd0c678dc2cf3a778763ec7ec7e738f07df33ae91"
   end
 
   depends_on "maven" => :build
@@ -33,7 +34,7 @@ class Jsign < Formula
       -Dbasename=jsign
       -Dlog4j2.loggerContextFactory=net.jsign.log4j.simple.SimpleLoggerContextFactory
     ]
-    bin.write_jar_script libexec/"jsign-#{version}.jar", "jsign", args.join(" ")
+    bin.write_jar_script libexec/"jsign-#{version}.jar", "jsign", args.join(" "), java_version: "21"
     bash_completion.install "jsign/src/deb/data/usr/share/bash-completion/completions/jsign"
     man1.install "jsign/src/deb/data/usr/share/man/man1/jsign.1"
   end
