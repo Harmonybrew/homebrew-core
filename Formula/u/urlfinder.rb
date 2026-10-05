@@ -7,7 +7,8 @@ class Urlfinder < Formula
   head "https://github.com/pingc0y/URLFinder.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "768f7ab41a0cb87d4b9c0bc703b8f4be7bf4b582a4c36aef4edaa7ddaf4eb9dd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e0e5239da4fe378b1a744ed52ee2444ade4277d83885810b3a202f0dc11d0ea"
   end
 
   depends_on "go" => :build
