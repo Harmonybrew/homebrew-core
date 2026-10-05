@@ -7,7 +7,8 @@ class Xkcd < Formula
   license "AGPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b18da6d906b64a6a50640283cc3eae6b036ab9f24d60b5b65d2a695f725c5e0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e4ded9338291461ecfa1095c9bf88b73fb72044307be02f81cb68b8a4b0e809"
   end
 
   depends_on "go" => :build
