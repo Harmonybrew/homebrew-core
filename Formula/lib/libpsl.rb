@@ -9,7 +9,8 @@ class Libpsl < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9339fc8aecd8e1f0111c726cb7b5d168e70eb17aa37fafbb1d8cb1473d7c3796"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "778e9a2380f9902159c212218811ee5fc32cb30d82db02ac12e2840142eb61c9"
   end
 
   depends_on "meson" => :build
