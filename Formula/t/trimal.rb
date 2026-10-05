@@ -7,7 +7,8 @@ class Trimal < Formula
   head "https://github.com/inab/trimal.git", branch: "trimAl"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85fc16377e68ad75c98ed91e5fa8fe2cd78c280dd489f54a89ff4e4f1bae6d56"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2008e5f00318712da63065503b43963929bc77873c9eb64f8476272acea75bd4"
   end
 
   def install
