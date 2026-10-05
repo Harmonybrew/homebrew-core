@@ -6,16 +6,22 @@ class Rootlesskit < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d0344af605e32db4c85ea1453d4bc47eca376153416400315aa140b4cd7ef5b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c197b16b601f38e9d0df21e3e2fce6763f3ada8d3000b82183b14611d10fe37b"
   end
 
   depends_on "go" => :build
   depends_on :linux
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w"
-    system "go", "build", *std_go_args(ldflags:), "./cmd/rootlesskit"
-    system "go", "build", *std_go_args(ldflags:, output: bin/"rootlessctl"), "./cmd/rootlessctl"
+    system "go", "build", *std_go_args, "./cmd/rootlesskit"
+    system "go", "build", *std_go_args(output: bin/"rootlessctl"), "./cmd/rootlessctl"
     # cmd/rootlesskit-docker-proxy is not installed here, because it has been deprecated
     # since the feature was merged into Docker v28.
     doc.install Dir["docs/*"]
