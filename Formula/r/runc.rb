@@ -7,6 +7,11 @@ class Runc < Formula
   revision 1
   head "https://github.com/opencontainers/runc.git", branch: "main"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "c093d7b37d2a0a16423bb46a27d160679c14266cbabe8333175d2d0555b2be0c"
   end
