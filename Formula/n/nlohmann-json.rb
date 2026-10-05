@@ -8,17 +8,21 @@ class NlohmannJson < Formula
   head "https://github.com/nlohmann/json.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c92d69a5a5d5bb9b8eafeb07d3bd1b16914fe07d856001f8855e5ce05eb8356"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea3c1778280e13ef3e8b4ead47423b49ee09a679f12cb7f9d0458bc4478a31fe"
   end
 
   depends_on "cmake" => :build
 
   # Fix to error: unknown type name 'char8_t' for clang, remove in next release
-  # PR ref: https://github.com/nlohmann/json/pull/4736
   patch do
     url "https://github.com/nlohmann/json/commit/34868f90149de02432ea758a29227a6ad74f098c.patch?full_index=1"
     sha256 "fb4db3640ce333b145b53acc64c78eb3011f57012dc4b9c6689d5d485d2434cd"
+    type :backport
+    resolves "https://github.com/nlohmann/json/pull/4736"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build",
