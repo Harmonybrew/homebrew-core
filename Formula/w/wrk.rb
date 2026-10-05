@@ -15,7 +15,8 @@ class Wrk < Formula
   head "https://github.com/wg/wrk.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d647c19cc3c41855788ca2631b77fb7b863f90e534e24f61459e97ebc32976e2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "06af06592728a607b86e77798b7c698eeb6db35d9f63e720883a20fba059a99f"
   end
 
   depends_on "luajit"
