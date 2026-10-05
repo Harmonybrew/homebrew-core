@@ -7,14 +7,24 @@ class Himalaya < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdc2acb2175912bcfaeb6ec453b38aa594c5bc3dfa620d377c4f253c507dae57"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "66029fa9fae55faba94822a1ab383e5703472ffbd728721153cb22b0d6c6c439"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
+    # dependencies/build behavior of the existing formula and bottle.
+    depends_on "openssl@3" if OS.ohos?
+    depends_on "openssl@4" unless OS.ohos?
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
