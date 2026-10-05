@@ -7,8 +7,11 @@ class Smartmontools < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "09bee911d2e8dd7382facdd410e410bb84b29f6a512726d917771d97b1237b6a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e4ccc4ca6c756bdcf77f0fd6328d38468f250887e848ee4303fe12b1b7b37a8"
   end
+
+  deny_network_access!
 
   def install
     (var/"run").mkpath
