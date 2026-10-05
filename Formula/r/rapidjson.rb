@@ -18,7 +18,8 @@ class Rapidjson < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1470239caed617c81ba6d17ef3d63cd97ec66e0473a6f36497baa86c26d5fef1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b9c30b847f2ae108b80a0960f74647a787098060772267d0e8de7c6325defa93"
   end
 
   depends_on "cmake" => :build
