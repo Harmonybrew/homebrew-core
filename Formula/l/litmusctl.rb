@@ -7,7 +7,8 @@ class Litmusctl < Formula
   head "https://github.com/litmuschaos/litmusctl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4902b9d6612eae21a4c43c0bfdb886394a2cb2d4b91a6d1a4b88251fd4d4f1f0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0f1447ba299edb7bd4d06f36230bfa12a505033554b1235d46fafd0a38312a8"
   end
 
   depends_on "go" => :build
