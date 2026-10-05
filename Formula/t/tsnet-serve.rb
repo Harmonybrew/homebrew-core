@@ -10,10 +10,13 @@ class TsnetServe < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "8929b4d99eb2b16c957a454e9a03f4bb1ae653aa000438dd8232de3c024730f3"
   end
 
+  deprecate! date: "2026-07-17", because: :repo_archived
+  disable! date: "2027-01-17", because: :repo_archived
+
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
   end
 
   test do
