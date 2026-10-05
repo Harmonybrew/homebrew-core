@@ -6,7 +6,8 @@ class Lzfse < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba303d4de2a558a5fcb99dc904f5c5558224f1d682557ab9cf539613e4539894"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a542e2012c25271425f2ba1dbfbdb524fdcf705817776e27a95a1388dc804d1b"
   end
 
   depends_on "cmake" => :build
