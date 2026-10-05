@@ -20,9 +20,14 @@ class Massdriver < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/massdriver-cloud/mass/internal/version.version=#{version}
       -X github.com/massdriver-cloud/mass/internal/version.gitSHA=#{tap.user}
     ]
