@@ -7,7 +7,8 @@ class YamlCpp < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4931f3f142f586f013bddb4fe60953df91bf180dcde3dc198fa5eba7e89c8bf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "350bf5eb7d50db653f894853005f7571b931be02c96826287575e1ff3268b8f4"
   end
 
   depends_on "cmake" => :build
