@@ -8,7 +8,8 @@ class KubeScore < Formula
   head "https://github.com/zegl/kube-score.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bbbd2807ffadd16f8f38bf2c5ff8e3e1b2ad04ddf453102d25dba8c044d42618"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "75c48171acfe87d871e0a94ffbeaff48f170c6ceb71fb80f5ab8364d34d92a3d"
   end
 
   depends_on "go" => :build
