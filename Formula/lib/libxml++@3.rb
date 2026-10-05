@@ -11,7 +11,8 @@ class LibxmlxxAT3 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "55ac713980504c7fa6b96724369dfe7e045f1d7ad8bc66d86d961589bede27d7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "83a315fe7b18972e5228387de48411e3d8ba4f58a0b76c75188ebed79fd41e01"
   end
 
   depends_on "meson" => :build
