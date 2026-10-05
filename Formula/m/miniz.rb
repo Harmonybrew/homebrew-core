@@ -12,7 +12,8 @@ class Miniz < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "63fb260500080ada7747103c4da9498377aad38c395bc8ad38066ac0173bad28"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d4cb57455aeadad64f636c17146ca1460b0170914091589b115ffd9f5e73ecd"
   end
 
   depends_on "cmake" => :build
