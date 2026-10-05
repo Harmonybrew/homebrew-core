@@ -7,24 +7,24 @@ class Whalebrew < Formula
   head "https://github.com/whalebrew/whalebrew.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "017a70da5495045ec20d8e2ef9bfc99af1acd5d1ebd06ae34692a4d70621bfbb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "da3c45f79f961078a401eb0fd4b9bae3b3fab386804fe5403a44576c4493af29"
   end
 
   depends_on "go" => :build
   depends_on "docker" => :test
 
-  # Run "go mod tidy": https://github.com/whalebrew/whalebrew/pull/299
+  # Run "go mod tidy"
   patch do
     url "https://github.com/whalebrew/whalebrew/commit/f64b9db9a5f1c91571a622a58eb93233f8c59642.patch?full_index=1"
     sha256 "62d5cb208d60ed123a5be234a1c3d48aeead703a83eb262408a101aec66bd0d6"
+    type :backport
+    resolves "https://github.com/whalebrew/whalebrew/pull/299"
   end
 
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"
-    ldflags = %W[
-      -s -w
-      -X github.com/whalebrew/whalebrew/version.Version=#{version}+homebrew
-    ]
+    ldflags = %W[-X github.com/whalebrew/whalebrew/version.Version=#{version}+homebrew]
     system "go", "build", *std_go_args(ldflags:)
     generate_completions_from_executable(bin/"whalebrew", shell_parameter_format: :cobra)
   end
