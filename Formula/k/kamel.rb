@@ -8,13 +8,20 @@ class Kamel < Formula
   head "https://github.com/apache/camel-k.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "29365fe43fa495556e1f4d81e34032744af09e03410c6b5c3f96ce2b475de3e2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "10fec2242f3755e0488dd6f89f7ca6134f77ce49c66d522efd0e85d4d47c1827"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/apache/camel-k/v#{version.major}/pkg/util/defaults.GitCommit=#{tap.user}-#{version}"
+    ldflags = "-X github.com/apache/camel-k/v#{version.major}/pkg/util/defaults.GitCommit=#{tap.user}-#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/kamel"
   end
 
