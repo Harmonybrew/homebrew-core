@@ -7,7 +7,8 @@ class Sendemail < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "474d4def87fb7f96366960e534f591d5ecb529bd3ef01e8c93898ad11015dbef"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6a8d3610cd4723ceb04cc902f74cd52da1dd5401236a24258b9ee5e11d2663f"
   end
 
   # Upstream homepage is gone
