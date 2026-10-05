@@ -12,11 +12,17 @@ class Rad < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
-    system "go", "build", *std_go_args(ldflags: "-s -w")
-    system "go", "build", *std_go_args(ldflags: "-s -w", output: bin/"radls"), "./radls"
+    system "go", "build", *std_go_args
+    system "go", "build", *std_go_args(output: bin/"radls"), "./radls"
   end
 
   test do
