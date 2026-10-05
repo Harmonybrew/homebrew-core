@@ -7,7 +7,8 @@ class Television < Formula
   head "https://github.com/alexpasmantier/television.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "afb6da4ea8c6d4eb53930dd8e45385f3950c1a2784e9bc63ae6fcd05638c1250"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d835f67ac396ab3d5a95377f6394db1f9f292574d75a04b08e260d76210ec384"
   end
 
   depends_on "rust" => :build
