@@ -16,7 +16,8 @@ class Minio < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "191f988cd73c704a0b47705abdd9fee6e2e5e85e2298f24b1c87ff20843638d5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a7ceeba2c90ae6520656e2276e4f2fd914e452631b949313f0d5e9b259d1f2a3"
   end
 
   deprecate! date: "2026-02-17", because: :repo_archived
