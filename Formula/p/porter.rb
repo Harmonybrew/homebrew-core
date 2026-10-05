@@ -12,7 +12,8 @@ class Porter < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8976c927b72e03c7c8c3c60e4bcae4357960f01949c7f04212f247e96e35e78d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c89be778afa696b047110b7ce25b31f28bef787b5ff98351c64f1257dd3b18b7"
   end
 
   depends_on "go" => :build
