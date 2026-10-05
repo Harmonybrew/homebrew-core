@@ -11,13 +11,20 @@ class Scw < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0ec8161d123740b13d8875f56d0c49a1a6c4dcf8a4841003143db2aa7cbcd88"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "33fe59aa7556cea387f9240cf086df53b6ced7a7b750c7383d4a555de81c61c9"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.Version=#{version}"), "./cmd/scw"
+    system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}"), "./cmd/scw"
 
     generate_completions_from_executable(bin/"scw", "autocomplete", "script", shell_parameter_format: :none)
   end
