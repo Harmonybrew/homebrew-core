@@ -7,13 +7,20 @@ class Conftest < Formula
   head "https://github.com/open-policy-agent/conftest.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "53e2b67c220bf4085be9c3fbaf51a2b9643f9d0fa9e6732bcda881513a633427"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4a27283e31d9da67809b999ca2ceb3bfd596ef4d7d3009862d436c44dab487f"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/open-policy-agent/conftest/internal/commands.version=#{version}"
+    ldflags = "-X github.com/open-policy-agent/conftest/internal/commands.version=#{version}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"conftest", shell_parameter_format: :cobra)
