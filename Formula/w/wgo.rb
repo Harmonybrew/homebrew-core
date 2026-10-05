@@ -6,7 +6,8 @@ class Wgo < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ee7e1082e3cf7fde1ab7828cf38cc1c684d93e07c04f19352fdcb791c422fc7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "136fdb65a0a037b2764ac9a880ec2ee00f5412d3e5292b7f5ce3b9950f562bd6"
   end
 
   depends_on "go" => :build
