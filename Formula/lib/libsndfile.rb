@@ -12,7 +12,8 @@ class Libsndfile < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "592112eb7f264b6a14b11523d32c82166a3ad4cf6f320184221c5e55bcc8d308"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4609584a0936f3f22a5a9ed02bb366c13d067efc8b00722b85cdf9cb33871dc"
   end
 
   depends_on "cmake" => :build
@@ -24,6 +25,8 @@ class Libsndfile < Formula
   depends_on "opus"
 
   uses_from_macos "python" => :build
+
+  deny_network_access!
 
   def install
     args = %W[
