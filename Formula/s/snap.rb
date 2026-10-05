@@ -11,11 +11,19 @@ class Snap < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "66b44223a49e9559fe98a85558bbb35f7864b8fd3682d1013a682b3f10e877cb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "db9b7097da73b07c275b6380d66ffcbe45572c5595e03b393dccf0f0b9f45af3"
   end
 
   depends_on "go" => :build
   depends_on "squashfs"
+
+  deny_network_access!
+
+  def fetch
+    work_dir = File.directory?("snapd-#{version}") ? "snapd-#{version}" : "."
+    system "go", "mod", "download", "-C", work_dir
+  end
 
   def install
     # 2.77's vendor tarball wraps the source in an extra directory, unlike the packing scripts
