@@ -8,7 +8,8 @@ class Mallet < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "04ae9defa170f73bab699abaeb4279c0e215974f6dfa53eca0dc6e87ce7f8c40"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "180efc0cb0b89637b93d304902f30ed40d91b7d74db067ea3c1fe64425d00429"
   end
 
   depends_on "openjdk"
