@@ -15,6 +15,8 @@ class H2 < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     # Remove windows files
     rm(Dir["bin/*.bat"])
