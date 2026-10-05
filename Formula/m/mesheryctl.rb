@@ -10,7 +10,8 @@ class Mesheryctl < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7fad1ddeffc0a66bc434a4968ec843c7d50cf776879916a8711894eabcb909c0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "265d0510b9f354589fa83d5431ced4f49e7cadcb72afa3097ac88f16fd62ca9d"
   end
 
   depends_on "go" => :build
@@ -19,7 +20,6 @@ class Mesheryctl < Formula
     ENV["CGO_ENABLED"] = "0" if OS.linux?
 
     ldflags = %W[
-      -s -w
       -X github.com/meshery/meshery/mesheryctl/internal/cli/root/constants.version=v#{version}
       -X github.com/meshery/meshery/mesheryctl/internal/cli/root/constants.commitsha=#{Utils.git_short_head}
       -X github.com/meshery/meshery/mesheryctl/internal/cli/root/constants.releasechannel=stable
