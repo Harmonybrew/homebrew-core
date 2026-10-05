@@ -12,7 +12,8 @@ class Never < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1355b4ee28ac2fd1984243c9fcb496d37610e14aea3bc22075d31dbacd370bf3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "50b48aec4af808000772c0f735683cfe6869de8e789f86c1ccf3a07025e02dd8"
   end
 
   depends_on "bison" => :build
