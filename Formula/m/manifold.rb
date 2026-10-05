@@ -6,12 +6,15 @@ class Manifold < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "95410754a14e1b44ba5d7fa22944d6bb5f73d40b8b4eca53facb644ffa07d01e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2d201624831d6ca9b0b9aff7ccf910be75f54cb46bf82a6ec077c09daff6529"
   end
 
   depends_on "cmake" => :build
   depends_on "clipper2"
   depends_on "tbb"
+
+  deny_network_access!
 
   def install
     args = %w[
