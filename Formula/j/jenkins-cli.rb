@@ -7,14 +7,20 @@ class JenkinsCli < Formula
   head "https://github.com/jenkins-zh/jenkins-cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "68efe472f3fe1013ff9a50ed10b379c48181d25fcd1a75dcd600061ca1136555"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "283093dd7e3a68ecd3b39bfc692718743e2c28a54bf5d6e8ff626a029263a813"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/linuxsuren/cobra-extension/version.version=#{version}
       -X github.com/linuxsuren/cobra-extension/version.commit=#{tap.user}
       -X github.com/linuxsuren/cobra-extension/version.date=#{time.iso8601}
@@ -27,14 +33,14 @@ class JenkinsCli < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/jcli version")
 
-    (testpath/".jenkins-cli.yaml").write <<~EOS
+    (testpath/".jenkins-cli.yaml").write <<~YAML
       current: default
       configurations:
         default:
           url: http://localhost:8080
           username: admin
           token: admin
-    EOS
+    YAML
 
     assert_equal "Name URL Description", shell_output("#{bin}/jcli config list").chomp
     assert_match "Cannot found Jenkins", shell_output("#{bin}/jcli plugin list 2>&1", 1)
