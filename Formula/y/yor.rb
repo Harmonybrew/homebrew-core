@@ -7,7 +7,8 @@ class Yor < Formula
   head "https://github.com/bridgecrewio/yor.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a80939068fe49ac63b139f9562b93abf0754367204e58b2fc2c624a61c7bb087"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "191998d6a0a7cfa673382f0488c08b7b63808c1453d3e3bf6752c46edb2a8c7b"
   end
 
   depends_on "go" => :build
