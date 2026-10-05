@@ -17,7 +17,8 @@ class ZshCompletions < Formula
   head "https://github.com/zsh-users/zsh-completions.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "689a15004b955a8fe397afd2cabf813732fbca59004fba0102dafbf351ff6ace"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0b9886bbca9459fbcd2ad482efbfad69db1dd2ff01ea5a0b318aeaf580dd880"
   end
 
   uses_from_macos "zsh" => :test
