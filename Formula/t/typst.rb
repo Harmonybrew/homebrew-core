@@ -13,14 +13,24 @@ class Typst < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "89c9a5e8f1e033611ed394e5adbff3ce3c0a9c22ffde724779de0b7b66db818b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "335d7ab28d6cf44d7ef50064a7cf1ab9b02975eb4a1721b06a05bb58f702adbc"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
+    # dependencies/build behavior of the existing formula and bottle.
+    depends_on "openssl@3" if OS.ohos?
+    depends_on "openssl@4" unless OS.ohos?
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
