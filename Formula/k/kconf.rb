@@ -7,7 +7,8 @@ class Kconf < Formula
   head "https://github.com/particledecay/kconf.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d7cbe6639c46de46c3679650bbd830e434399f29106a65d96a87d2ca2997871"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d865322fd1652dc51179a30ad1e4d3f6edec72bd568a53122ce97419c73fecc"
   end
 
   depends_on "go" => :build
