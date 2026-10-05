@@ -13,7 +13,8 @@ class Cliproxyapi < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8997f68c9ccdaf1821abdb15284e24d2c06629d51e0e1368ecc128e85235f943"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "17f55b8ccb3051749790f295b4cdbffb6007ea9f1887dba723e3537c3e4a289a"
   end
 
   depends_on "go" => :build
