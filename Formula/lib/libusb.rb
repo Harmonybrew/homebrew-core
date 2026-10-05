@@ -24,8 +24,17 @@ class Libusb < Formula
     depends_on "libtool" => :build
   end
 
+  on_linux do
+    # OHOS has no systemd/libudev; udev support is disabled in `install` instead.
+    depends_on "systemd" unless OS.ohos?
+  end
+
+  deny_network_access!
+
   def install
-    args = %W[--disable-dependency-tracking --prefix=#{prefix} --disable-udev]
+    args = %W[--disable-dependency-tracking --prefix=#{prefix}]
+    # OHOS has no systemd/libudev, so build libusb without udev support.
+    args << "--disable-udev" if OS.ohos?
 
     system "./autogen.sh" if build.head?
     system "./configure", *args
