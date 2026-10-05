@@ -7,7 +7,8 @@ class Otree < Formula
   head "https://github.com/fioncat/otree.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c65fbcea8ca5ad6e3801f9bd135e602dd2b870f2f9c008a05b0f5c644faf7393"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c22a0ae3dcc3667c3b5efdd02aa62757323fedf7b1b1f21c9b248437e44abd8a"
   end
 
   depends_on "rust" => :build
