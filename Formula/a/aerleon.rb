@@ -11,7 +11,8 @@ class Aerleon < Formula
   revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "da3b6aade13047c5f2464a86424da5a3c64072d97ffe3d5927a28336ee50ebfe"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a78d62732f9259074104e09ee42aba21514ef6c5e713dc35250e07b8f325e293"
   end
 
   depends_on "libyaml"
