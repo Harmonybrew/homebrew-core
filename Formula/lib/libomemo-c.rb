@@ -6,12 +6,15 @@ class LibomemoC < Formula
   license "GPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1163254c3ef75e1640e69e1eb52dd5d8bcf11097cc66bf4ab49620a4e43726e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee02527c5ac4f9635a7d4d738fb3d137cad7e0218c797ac55a211ee7d0f2e472"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :test
   depends_on "protobuf-c"
+
+  deny_network_access!
 
   def install
     args = %w[-DBUILD_SHARED_LIBS=TRUE]
