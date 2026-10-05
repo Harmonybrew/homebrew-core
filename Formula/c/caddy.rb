@@ -7,7 +7,8 @@ class Caddy < Formula
   head "https://github.com/caddyserver/caddy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "15563a9d5e17db5260cd2ec0b2df8b4ce78c94871f60a44d712945656ff28c53"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a94d03e1840bec152de49bf08b7f08ff565a3f0f75142d0edc47e5ce7e10a185"
   end
 
   depends_on "go" => :build
