@@ -7,7 +7,8 @@ class Zug < Formula
   head "https://github.com/arximboldi/zug.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "567f2fb871e8194414c60b616bbd7c255e15c7fad0512e30b4d412ae2331cfe2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0a84eef644ed92a218f70bedc2a4f92a44b6735bd72a7b1c7799256f698cf59"
   end
 
   depends_on "cmake" => :build
