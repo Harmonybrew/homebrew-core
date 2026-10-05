@@ -7,14 +7,20 @@ class Lab < Formula
   head "https://github.com/zaquestion/lab.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ebd3b44d7f8a861a7c675f0a5a3c3c62b4532cf755e7c522a617e337da473d4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ac47ab55fddc96dae056042bdc6245fdf957fb24684e78e5dab4fb09b323991"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-X main.version=#{version} -s -w"
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
 
     generate_completions_from_executable(bin/"lab", shell_parameter_format: :cobra)
   end
