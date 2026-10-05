@@ -6,7 +6,8 @@ class Synchrony < Formula
   license "GPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "74fddd742d5646dc489019d156dc68bfdef803c41fd96f9321d64f8bd71870d0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eba6ef4f57bd4b0f388c200733073d6ff9e527883957f5230d7a0564324b462e"
   end
 
   depends_on "node"
@@ -18,7 +19,7 @@ class Synchrony < Formula
 
   test do
     resource "test-file" do
-      url "https://gist.github.com/relative/79e392bced4b9bed8fd076f834e06dee/raw/obfuscated.js"
+      url "https://gist.githubusercontent.com/relative/79e392bced4b9bed8fd076f834e06dee/raw/obfuscated.js"
       sha256 "01058a548c9beb1df0586ddb30ca88256b15dba4bd5b95ddf90541dbaceef0b0"
     end
 
