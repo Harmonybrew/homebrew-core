@@ -3,7 +3,6 @@ class Tartufo < Formula
 
   desc "Searches through git repositories for high entropy strings and secrets"
   homepage "https://tartufo.readthedocs.io/en/stable/"
-  # TODO: Switch to PyPI when upstream fixes workflow for 2FA
   url "https://github.com/godaddy/tartufo/archive/refs/tags/v6.0.1.tar.gz"
   sha256 "d718aae7de80dcf933d0088329e55dc0751d5e14ecfc954880f4de15494bcb28"
   license "GPL-2.0-only"
@@ -12,6 +11,9 @@ class Tartufo < Formula
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "25f011497e8eca34404c6b8858dc06ed1a155c16f6c91c2d929b919190fd9865"
   end
+
+  deprecate! date: "2026-09-30", because: :repo_archived
+  disable! date: "2027-09-30", because: :repo_archived
 
   depends_on "pygit2" => :no_linkage
   depends_on "python@3.14"
