@@ -13,7 +13,8 @@ class Libusb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3e0d892da50f00a336bf41bb576efe1bcca84dd55a382216e0f6ef72899886d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7e0f82b2d69baca0064a1d371c6aad02bab045c94d9597ef67bddf3bd1787d87"
   end
 
   head do
