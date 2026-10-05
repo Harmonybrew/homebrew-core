@@ -7,7 +7,8 @@ class Megacmd < Formula
   head "https://github.com/t3rm1n4l/megacmd.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5fb75a43f6ec3ee02db46dd3d78cec3840a6161250e0f49bd9b98d63ba0f08ee"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b93082e1e60f93eb3a7f10e5c59bd39024889bab320bb4ffef8d4312e2c184b"
   end
 
   depends_on "go" => :build
