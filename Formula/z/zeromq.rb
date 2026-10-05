@@ -13,7 +13,8 @@ class Zeromq < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c1c0a3c3a2b81a38bf4edc53fe72ceac47f92f79b70a0b0355d0fbde66993d5d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ddf1a2800b8a0deadf967168942db24c1ec858ed40bf515737ba5ca72d1b5705"
   end
 
   head do
@@ -29,6 +30,8 @@ class Zeromq < Formula
   depends_on "xmlto" => :build
 
   depends_on "libsodium"
+
+  deny_network_access!
 
   def install
     ENV["XML_CATALOG_FILES"] = "#{etc}/xml/catalog"
