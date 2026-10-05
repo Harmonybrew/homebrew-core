@@ -5,11 +5,23 @@ class DuaCli < Formula
   sha256 "68a37e947aa19d2aeed3f24180e6c52017a7c185677456acabcde38ce10cbb9e"
   license "MIT"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "03b91b6b1446738af99c717784969ff179bcfae155459a37bd960f8481297f05"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef59a743008d3d32b701cc93129eeadc6822ca7ae498dc58c78a10e402a63d9c"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
