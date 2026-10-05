@@ -7,7 +7,8 @@ class Lsd < Formula
   head "https://github.com/lsd-rs/lsd.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b4cdb975c0b3282247877e15489f1d2e0bfae2adb3d08c01dfecc6c57914750"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "879cf608a24a79aedd66e4e490a5da4112e3521318b48de24992bc8c0438c9a9"
   end
 
   depends_on "pandoc" => :build
