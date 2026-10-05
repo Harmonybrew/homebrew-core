@@ -6,7 +6,8 @@ class Ngrep < Formula
   license "ngrep"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "613da36053bc274ac1a9c183c989256b0384a03f98e6112a17c2a541e4d10471"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "83a42061417851ff2b69db40a487080fa05b1f639b06883f3bf5c9b135bbf3a6"
   end
 
   depends_on "libpcap"
@@ -17,7 +18,7 @@ class Ngrep < Formula
       --enable-ipv6
       --enable-pcre2
     ]
-    args << "--with-pcap-includes=#{Formula["libpcap"].opt_include}"
+    args << "--with-pcap-includes=#{formula_opt_include("libpcap")}"
 
     system "./configure", *args, *std_configure_args
     system "make", "install"
