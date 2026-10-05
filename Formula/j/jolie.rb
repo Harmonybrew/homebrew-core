@@ -6,7 +6,8 @@ class Jolie < Formula
   license "LGPL-2.1-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e10594b207a7faf8ca90b092ca75019c4b82e1ea19c33e91f1f6faab600c49bc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "500672d640e337b6d40d97889d9e3e06c885f7b2d6e16425856001feaaff5804"
   end
 
   depends_on "openjdk"
