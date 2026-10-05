@@ -18,7 +18,8 @@ class SpirvCross < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2712214ede49e30183f905e330c06d4ef3c01b21b2adf30272c291908c95b60"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "707085427e8f087c47918d16fec4cefe438b80d141823262608b791653a6e330"
   end
 
   depends_on "cmake" => :build
