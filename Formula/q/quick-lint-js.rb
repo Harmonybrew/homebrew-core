@@ -8,7 +8,8 @@ class QuickLintJs < Formula
   head "https://github.com/quick-lint/quick-lint-js.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "41c5670daefe46d5d83a31fa7dd9d3dbb40d17e8ff9ab6440fe9eb7f63b020ce"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b4e2db96aa64602b82c192aa18dcb5b1a816a5810fd2fbd650c5ad0eb1c6dd1"
   end
 
   depends_on "cmake" => :build
