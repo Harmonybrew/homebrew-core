@@ -6,7 +6,8 @@ class TreeSitterRuby < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f39bc074b9019b5473256fa91ab0f65a2ba1c08fc8412794288f416305f160b3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ff3eb98e8fca1aaaf9867ab0b6a9e6cc0ed351b890fab4284264c657c2302ef"
   end
 
   depends_on "tree-sitter" => :test
