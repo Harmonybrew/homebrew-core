@@ -8,17 +8,17 @@ class Kubebuilder < Formula
   head "https://github.com/kubernetes-sigs/kubebuilder.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "100e6f8d2fb8b70900ac63c49b1f74489868b7f995a19b1762e94282856fd746"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "595963bd864a7b7a3d59a8c7af2bc6de52b438fbbf2f376ba57471579e014644"
   end
 
   depends_on "go"
 
   def install
-    goos = Utils.safe_popen_read("#{Formula["go"].bin}/go", "env", "GOOS").chomp
-    goarch = Utils.safe_popen_read("#{Formula["go"].bin}/go", "env", "GOARCH").chomp
+    goos = Utils.safe_popen_read("#{formula_opt_bin("go")}/go", "env", "GOOS").chomp
+    goarch = Utils.safe_popen_read("#{formula_opt_bin("go")}/go", "env", "GOARCH").chomp
 
     ldflags = %W[
-      -s -w
       -X sigs.k8s.io/kubebuilder/v4/cmd.kubeBuilderVersion=#{version}
       -X sigs.k8s.io/kubebuilder/v4/cmd.goos=#{goos}
       -X sigs.k8s.io/kubebuilder/v4/cmd.goarch=#{goarch}
