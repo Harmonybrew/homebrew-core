@@ -6,13 +6,20 @@ class Jqp < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "22a996c3652e3b6b2a9ce8bbfb34de81b2cfe0c4a738afa0ae1b793529b35a0c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ecd97080be9208c69d9fdb707487468e9cd66d6d1f81df2c2d2a3934caa7b1c"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
     generate_completions_from_executable(bin/"jqp", shell_parameter_format: :cobra)
   end
 
