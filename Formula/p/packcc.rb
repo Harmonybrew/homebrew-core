@@ -12,7 +12,8 @@ class Packcc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1041b5c7f84fab06833c934e5609d09f650e239dcec7650b4ea08742f60bf80"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7174d1afe9b5248a0e507cfc51d116e05fd2ab889fd41f4b6ed08041c5103cb2"
   end
 
   depends_on "cmake" => :build
