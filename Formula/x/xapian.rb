@@ -36,14 +36,10 @@ class Xapian < Formula
     end
   end
 
-  def python3
-    "python3.14"
-  end
-
   def install
     odie "bindings resource needs to be updated" if version != resource("bindings").version
 
-    ENV["PYTHON"] = which(python3)
+    ENV["PYTHON"] = python3
     system "./configure", *std_configure_args, "--disable-silent-rules"
     system "make", "install"
 
@@ -54,8 +50,8 @@ class Xapian < Formula
       site_packages = Language::Python.site_packages(python3)
       ENV.prepend_create_path "PYTHON3_LIB", prefix/site_packages
 
-      ENV.append_path "PYTHONPATH", Formula["sphinx-doc"].opt_libexec/site_packages
-      ENV.append_path "PYTHONPATH", Formula["sphinx-doc"].opt_libexec/"vendor"/site_packages
+      ENV.append_path "PYTHONPATH", formula_opt_libexec("sphinx-doc")/site_packages
+      ENV.append_path "PYTHONPATH", formula_opt_libexec("sphinx-doc")/"vendor"/site_packages
 
       system "./configure", *std_configure_args, "--disable-silent-rules", "--with-python3"
       system "make", "install"
