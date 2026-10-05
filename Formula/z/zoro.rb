@@ -1,6 +1,6 @@
 class Zoro < Formula
   desc "Expose local server to external network"
-  homepage "https://github.com/txthinking/zoro"
+  homepage "https://www.txthinking.com"
   url "https://github.com/txthinking/zoro/archive/refs/tags/v20240828.tar.gz"
   sha256 "8b41550a1d42fa2c0a67d7115978efff126ab6fff30d774ce902febd0b682c5c"
   license "GPL-3.0-only"
@@ -11,8 +11,14 @@ class Zoro < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cli/zoro"
+    system "go", "build", *std_go_args, "./cli/zoro"
   end
 
   test do
