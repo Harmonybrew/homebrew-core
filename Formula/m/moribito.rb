@@ -12,9 +12,14 @@ class Moribito < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/ericschmar/moribito/internal/version.Version=#{version}
       -X github.com/ericschmar/moribito/internal/version.Commit=#{tap.user}
       -X github.com/ericschmar/moribito/internal/version.Date=#{time.iso8601}
