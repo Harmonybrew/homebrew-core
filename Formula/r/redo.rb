@@ -9,7 +9,8 @@ class Redo < Formula
   revision 3
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b74307cf56b89de11d723a9c3ceec85a811eb7b3933e4cbb52cb26fdff5e09a6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "359adb39cd4c589f6ffae47c00d93a820ffcd2151abac98a09f7d1953dea1940"
   end
 
   depends_on "python@3.14"
