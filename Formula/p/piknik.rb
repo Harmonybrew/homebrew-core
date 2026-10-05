@@ -7,7 +7,8 @@ class Piknik < Formula
   head "https://github.com/jedisct1/piknik.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0292242b687783228f9b879bf1a40e8f8cca97a02dd1f2d681c6af45ca069a0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8e1bde713edd207ee6abfd378dc68bd859e4e3c7e22d033de0fc5a1f7af11a8"
   end
 
   depends_on "go" => :build
