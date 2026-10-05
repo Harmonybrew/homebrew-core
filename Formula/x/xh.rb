@@ -11,10 +11,18 @@ class Xh < Formula
   end
 
   depends_on "rust" => :build
-  depends_on "cmake" => :build
+  # cmake is needed to build the bundled aws-lc-sys on OHOS.
+  depends_on "cmake" => :build if OS.ohos?
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
-    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
+    # aws-lc-sys jitter entropy is not available on OHOS.
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
 
     system "cargo", "install", *std_cargo_args
     bin.install_symlink bin/"xh" => "xhs"
