@@ -7,7 +7,8 @@ class Planus < Formula
   head "https://github.com/planus-org/planus.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a48320b9a328de3710cf411108474b63d398fc423a0c456fc71011993560e1d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "75cebe8a4a2c78e2d0a2f12cc77755787238ef8a68aeda8dbd7f57a5d5c9c0a6"
   end
 
   depends_on "rust" => :build
