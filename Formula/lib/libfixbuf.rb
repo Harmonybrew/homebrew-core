@@ -14,7 +14,8 @@ class Libfixbuf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f42da72cf031bb80ed9bc431adf6ecfc31abed0d47614fd1070b386563a21d0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7babb202daff04853c54ab01fdadf8140dd85ffe525f54cfbc72e694c6dc658f"
   end
 
   depends_on "pkgconf" => [:build, :test]
@@ -25,6 +26,8 @@ class Libfixbuf < Formula
   on_macos do
     depends_on "gettext"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", "--with-openssl=#{Formula["openssl@3"].opt_prefix}",
