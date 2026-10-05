@@ -15,13 +15,21 @@ class Livekit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6fd97c92d8c5686804561ab52b24595ac0de727fd2f9c5200305196eb5df0ef"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c48d75cb2dddae3a8c04b4390c30d0879cf7557ff16b684e99c91d46b2c0824"
   end
 
   depends_on "go" => :build
 
+  # `test do` block runs a local server
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w", output: bin/"livekit-server"), "./cmd/server"
+    system "go", "build", *std_go_args(output: bin/"livekit-server"), "./cmd/server"
   end
 
   test do
