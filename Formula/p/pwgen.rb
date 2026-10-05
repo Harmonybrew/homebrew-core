@@ -6,7 +6,8 @@ class Pwgen < Formula
   license "GPL-2.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa4ba983e15fc1e9e313a416f0dc77229603ad6f7244e6f78a98b7eb31bf2633"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f83d76035a33f4c91819e610a6ced0b061356763776627ec7d36a1bb07b34826"
   end
 
   deny_network_access!
