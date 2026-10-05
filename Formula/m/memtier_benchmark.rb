@@ -1,6 +1,6 @@
 class MemtierBenchmark < Formula
   desc "Redis and Memcache traffic generation and benchmarking tool"
-  homepage "https://github.com/RedisLabs/memtier_benchmark"
+  homepage "https://github.com/redis/memtier_benchmark"
   url "https://github.com/RedisLabs/memtier_benchmark/archive/refs/tags/2.5.1.tar.gz"
   sha256 "9b34e17a0d1d7e70b152eb442c6362161b5b764ce2ea98e97b7c74815bdd90b7"
   # https://github.com/redis/memtier_benchmark/blob/master/debian/copyright
