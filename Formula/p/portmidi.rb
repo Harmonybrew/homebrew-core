@@ -8,7 +8,8 @@ class Portmidi < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4cdbf278e6892a7d5e7b761caa7aa108445c1b01d53a57d7fc8fa74645162d4a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ce822c42a421941a1297e99412fdfa0f9adcf84b217a6d8c5ec6f3a55637ea4"
   end
 
   depends_on "cmake" => :build
