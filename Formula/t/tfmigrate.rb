@@ -7,7 +7,8 @@ class Tfmigrate < Formula
   head "https://github.com/minamijoyo/tfmigrate.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "12b0b5246e5c756799344fb97fa708da4fa1c03eb5c2d56079e578d97f1d1c46"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed47a1a589354d3e153e45b9e4140e5cdf04c032266beb43a65af5777e6822a5"
   end
 
   depends_on "go" => :build
