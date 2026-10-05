@@ -7,7 +7,8 @@ class IamPolicyJsonToTerraform < Formula
   head "https://github.com/flosell/iam-policy-json-to-terraform.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a8f5e8d68eac87902fbed29c3007ce7b6a91b090dfff7b0cf268a7de1e7018cf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9eec45b3d845c3990613c9a478b863f2c21bd26b8edae1ac179bf03213aa1762"
   end
 
   depends_on "go" => :build
