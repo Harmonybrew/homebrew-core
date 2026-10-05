@@ -11,7 +11,8 @@ class Mhash < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1bc5aae32725c2ea08a5b4af42a172d7e1a69b3a9c7716079ddc3379d57dbeb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ff8d29e87e751560f1aebc97563ca83c5550e991d35a72ad8756d1b51feb849"
   end
 
   depends_on "autoconf" => :build
