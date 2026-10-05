@@ -7,7 +7,8 @@ class Lf < Formula
   head "https://github.com/gokcehan/lf.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "15581af571f54c50d6bb3dfb6bf41d0b1323c077a5806e9f19b77ab35d3c89a3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c470315ffb55dd7fb4f138df54d3746b55e600ddec6df69e57d097a3534813d2"
   end
 
   depends_on "go" => :build
