@@ -12,8 +12,11 @@ class Entr < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6faeeeebc83e688c45f8d7cff81c6c74a4293bed844ea5f8f6b06bbb42ee35e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "914c466b40bb4059db566078078f55f163dbe9394b8f28ad9e729cd82417636f"
   end
+
+  deny_network_access!
 
   def install
     ENV["PREFIX"] = prefix
