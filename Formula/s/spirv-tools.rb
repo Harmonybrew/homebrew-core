@@ -14,7 +14,8 @@ class SpirvTools < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef842637270f3ea472b757af3ccf4c4579310c48c53ef180859bad6fffc06b25"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "122a93c6ec73afaf59f5c76f577cf630e7796eca46cdbb1f7f0811f428249af3"
   end
 
   depends_on "cmake" => :build
@@ -27,7 +28,7 @@ class SpirvTools < Formula
                     "-DCMAKE_INSTALL_RPATH=#{rpath}",
                     "-DBUILD_SHARED_LIBS=ON",
                     "-DPython3_EXECUTABLE=#{which("python3")}",
-                    "-DSPIRV-Headers_SOURCE_DIR=#{Formula["spirv-headers"].opt_prefix}",
+                    "-DSPIRV-Headers_SOURCE_DIR=#{formula_opt_prefix("spirv-headers")}",
                     "-DSPIRV_SKIP_TESTS=ON",
                     "-DSPIRV_TOOLS_BUILD_STATIC=OFF",
                     *std_cmake_args
