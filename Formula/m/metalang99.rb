@@ -7,7 +7,8 @@ class Metalang99 < Formula
   head "https://github.com/Hirrolot/metalang99.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bff4a41e76123989c1c2541b6afd7726e296051f5073554953be5117670d8cb0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a1ba35b1fe03d2cf3486ad4acd0126f5bd9e1cc97ef35207d4b8ee1de6d98116"
   end
 
   def install
