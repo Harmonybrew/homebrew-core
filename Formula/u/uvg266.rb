@@ -7,7 +7,8 @@ class Uvg266 < Formula
   head "https://github.com/ultravideo/uvg266.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "405abe6adfda0796b9d59c27d12b5c3f8ec403ef6a5c16092477454c20d6a9ad"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9bc2fd2d31d9483d3d854ed7248ca49988260bc0e498eefb4c8bb7df33b0a70"
   end
 
   depends_on "cmake" => :build
