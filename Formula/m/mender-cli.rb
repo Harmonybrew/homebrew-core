@@ -19,10 +19,16 @@ class MenderCli < Formula
   depends_on "openssl@3"
   depends_on "xz"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
-    ldflags = "-s -w -X github.com/mendersoftware/mender-cli/cmd.Version=#{version}"
+    ldflags = "-X github.com/mendersoftware/mender-cli/cmd.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"mender-cli", shell_parameter_format: :cobra)
@@ -32,13 +38,13 @@ class MenderCli < Formula
     assert_match version.to_s, shell_output("#{bin}/mender-cli --version")
 
     # Try to log in with a fake config
-    (testpath/".mender-clirc").write <<~EOS
+    (testpath/".mender-clirc").write <<~JSON
       {
         "server": "https://nosuch.example.com",
         "username": "foo",
         "password": "bar"
       }
-    EOS
+    JSON
     output = shell_output("#{bin}/mender-cli login 2>&1", 1)
     assert_match "Using configuration file: " + (testpath/".mender-clirc"), output
     assert_match "FAILURE: POST /auth/login request failed", output
