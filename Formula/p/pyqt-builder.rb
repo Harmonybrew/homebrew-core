@@ -10,7 +10,8 @@ class PyqtBuilder < Formula
   head "https://github.com/Python-PyQt/PyQt-builder.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e02a0d9a27b7e782d743f643cc8d0f44312c8e356c0face48d5c7405e98470d5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "683e529ebb756097e86d43f2401e28b3fcc216d86c79a7bc6cf28a8ce273fe3c"
   end
 
   depends_on "python@3.14"
@@ -30,16 +31,12 @@ class PyqtBuilder < Formula
     sha256 "dc2e58c1798a74e1b31c28e837339822fe8fa55288ae30e8986eb28100ebca5a"
   end
 
-  def python3
-    "python3.14"
-  end
-
   def install
     venv = virtualenv_install_with_resources
 
     # Modify the path sip-install writes in scripts as we install into a
     # virtualenv but expect dependents to run with path to Python formula
-    inreplace venv.site_packages/"sipbuild/builder.py", /\bsys\.executable\b/, "\"#{which(python3)}\""
+    inreplace venv.site_packages/"sipbuild/builder.py", /\bsys\.executable\b/, "\"#{python3}\""
   end
 
   test do
