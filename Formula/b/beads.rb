@@ -8,7 +8,8 @@ class Beads < Formula
   head "https://github.com/gastownhall/beads.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3872a441c157592627718d0b84e2d6bb153d015f750e265ed5cbf0c0049b13d1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ffbf6b56e51a2a4418ef1a891022dbd72790392f79e7f411e28d28027434544"
   end
 
   depends_on "go" => :build
