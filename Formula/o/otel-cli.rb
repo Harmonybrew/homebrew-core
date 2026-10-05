@@ -7,7 +7,8 @@ class OtelCli < Formula
   head "https://github.com/equinix-labs/otel-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f2c1b610037fecd98017ab50f0b4abab393929ad9ce4f98a75f53ebfe59d610"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "61efa4b92e7e870253d11e3aaebc5105030d915363ab73c36f301931ecea4f12"
   end
 
   depends_on "go" => :build
