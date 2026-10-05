@@ -1,6 +1,6 @@
 class ContentfulCli < Formula
   desc "Contentful command-line tools"
-  homepage "https://github.com/contentful/contentful-cli"
+  homepage "https://www.contentful.com/developers/docs/tutorials/cli/"
   url "https://registry.npmjs.org/contentful-cli/-/contentful-cli-4.0.10.tgz"
   sha256 "5943c8645e5b1edd2cc2599cddf19cb1097a4230373ef67c71764ece042712b8"
   license "MIT"
