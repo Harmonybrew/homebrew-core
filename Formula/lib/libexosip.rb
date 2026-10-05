@@ -12,7 +12,8 @@ class Libexosip < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a37fc133e19d5d3f1069bbfc910c1a18c57f599f4e8a2f2d748708b6ef32cb4e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a4c50def426ad2633c65545f6bbc941bf372e17a43565c31d964654e5d561cf"
   end
 
   depends_on "pkgconf" => :build
