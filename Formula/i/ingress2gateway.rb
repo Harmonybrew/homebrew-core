@@ -7,7 +7,8 @@ class Ingress2gateway < Formula
   head "https://github.com/kubernetes-sigs/ingress2gateway.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ea7c20b5a29a3680a09a7d92de09557213dce8afbc80de0828386170418c066"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "df906a9d9ce4f67c3bc3f3fdafb184ad0e035c566abadbeb1d3428dbc0281d17"
   end
 
   depends_on "go" => :build
