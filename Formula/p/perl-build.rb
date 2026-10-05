@@ -7,7 +7,8 @@ class PerlBuild < Formula
   head "https://github.com/tokuhirom/perl-build.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dda320b6c0ab6c604ccf1f4f9a77c855da087a6a83ff0c7a7de3da5a32021d43"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "de14f8b3c80098f65fe40c3eb25c30b3e76a86d2ebe416af339b1c29577963b1"
   end
 
   uses_from_macos "perl"
@@ -119,7 +120,7 @@ class PerlBuild < Formula
     # Replace cellar path to perl with opt path.
     if OS.linux?
       inreplace_files = [libexec/"bin/perl-build", libexec/"bin/config_data"]
-      inreplace inreplace_files, Formula["perl"].bin.realpath, Formula["perl"].opt_bin, global: false
+      inreplace inreplace_files, Formula["perl"].bin.realpath, formula_opt_bin("perl"), global: false
     end
   end
 
