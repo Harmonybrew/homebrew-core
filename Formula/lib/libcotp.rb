@@ -7,7 +7,8 @@ class Libcotp < Formula
   head "https://github.com/paolostivanin/libcotp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6de127b78cb8690f50b9e2b566d5a52117d7ad828fc4bc9737b464fe04760eb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "081f90449ffb64e379d0f96b472aed45cfba2cc6e3c37ce736d1a18ec9062bca"
   end
 
   depends_on "cmake" => :build
