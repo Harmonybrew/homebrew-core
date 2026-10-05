@@ -12,7 +12,8 @@ class K3d < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c29b2b91f571cca07257e4f695fb27b3b9445ae213c0901fa5e99715a8958e38"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9a83f837f123784d84614daa9454522dce4787a0f3002c5b6bace0e57819787"
   end
 
   depends_on "go" => :build
@@ -26,7 +27,6 @@ class K3d < Formula
     raise "Invalid k3s version" unless k3s_version.match?(/\Av\d+\.\d+\.\d+-k3s\d+\z/)
 
     ldflags = %W[
-      -s -w
       -X github.com/k3d-io/k3d/v#{version.major}/version.Version=v#{version}
       -X github.com/k3d-io/k3d/v#{version.major}/version.K3sVersion=#{k3s_version}
     ]
