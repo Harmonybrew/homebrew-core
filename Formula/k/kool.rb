@@ -7,13 +7,14 @@ class Kool < Formula
   head "https://github.com/kool-dev/kool.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2374d1f2cd9b3f3513f95ba21258c54a0382ecfc95d81b01fd51503fbece3e4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a52a91eeea1cbec5e1494a4421f97d404a52f5bfe9bb5a1c21f1e9a2d0724991"
   end
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X kool-dev/kool/commands.version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X kool-dev/kool/commands.version=#{version}")
 
     generate_completions_from_executable(bin/"kool", shell_parameter_format: :cobra)
   end
