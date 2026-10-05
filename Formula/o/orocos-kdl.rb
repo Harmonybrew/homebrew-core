@@ -6,7 +6,8 @@ class OrocosKdl < Formula
   license "LGPL-2.1-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f19318b6b42f4d592d1b224a13bff9a10f1aa438be5f1b775eb7ff66f3a7866"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c306efa5b6529894928bc2a4c8f98e15cadad46b291a6520e80580f4a6b9de71"
   end
 
   depends_on "cmake" => :build
