@@ -7,10 +7,13 @@ class Libcbor < Formula
   compatibility_version 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8aedfbc3bbe728800d05f65484e35b8d55559163c1efb8af01d4c71c0b8b3855"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ba18cad3667106575538aed406218cc35a446dc78d893c003da2475253964d7"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = %w[
