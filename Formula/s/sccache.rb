@@ -15,7 +15,9 @@ class Sccache < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "f29f610364c63aa7e91be948a207ca507b518cb3dda7b2f4fd3d258ba51a99c0"
   end
 
-  depends_on "cmake" => :build
+  # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
+  # aws-lc-sys build path requires (upstream images have it preinstalled).
+  depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
@@ -27,12 +29,12 @@ class Sccache < Formula
   allow_network_access! :test
 
   def fetch
-    system "cargo", "fetch", "--locked", "--target", "host-tuple"
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
     # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
-    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
 
     system "cargo", "install", *std_cargo_args(features: "all")
   end
