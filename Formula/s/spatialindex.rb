@@ -11,10 +11,13 @@ class Spatialindex < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f77198722a45bf5ed989eee28a1400229a37af84ff9961ba211cfe979f04d0c2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "80315517c047678934ca01a11aa04e337fcead176166a4c194c50a748e9ead9f"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build",
