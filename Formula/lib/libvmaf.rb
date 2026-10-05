@@ -19,11 +19,15 @@ class Libvmaf < Formula
   end
 
   def install
-    # Fix race condition: test_feature_collector.c includes libvmaf.c
-    # which needs vcs_version.h, but meson doesn't declare this dependency.
-    inreplace "libvmaf/test/meson.build",
-              "['test.c', 'test_feature_collector.c', '../src/log.c', '../src/predict.c', '../src/metadata_handler.c'],",
-              "['test.c', 'test_feature_collector.c', '../src/log.c', '../src/predict.c', '../src/metadata_handler.c', rev_target],"
+    if OS.ohos?
+      # OHOS meson/ninja builds hit this race, so the tap-only fix stays scoped
+      # here; other platforms keep upstream's unmodified meson files.
+      # Fix race condition: test_feature_collector.c includes libvmaf.c
+      # which needs vcs_version.h, but meson doesn't declare this dependency.
+      inreplace "libvmaf/test/meson.build",
+                "['test.c', 'test_feature_collector.c', '../src/log.c', '../src/predict.c', '../src/metadata_handler.c'],",
+                "['test.c', 'test_feature_collector.c', '../src/log.c', '../src/predict.c', '../src/metadata_handler.c', rev_target],"
+    end
     system "meson", "setup", "build", "libvmaf", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
     system "meson", "install", "-C", "build"
