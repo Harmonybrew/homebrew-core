@@ -10,7 +10,8 @@ class YelpTools < Formula
   revision 4
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ff9f10de2ffd2db8587d80e8314b7f5f8b78bc16b580ed5bdeb1ced25425c66"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6bfb14f39e8e0c43f47d10fe6601a9059778a02959e048f9334867d1205235f1"
   end
 
   depends_on "meson" => :build
@@ -48,7 +49,7 @@ class YelpTools < Formula
       system "make", "install"
     end
 
-    venv = virtualenv_create(libexec, "python3.14")
+    venv = virtualenv_create(libexec, python3)
     venv.pip_install resources.reject { |r| r.name == "mallard-rng" }
     ENV.prepend_path "PATH", venv.root/"bin"
 
