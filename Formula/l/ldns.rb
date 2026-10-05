@@ -14,7 +14,8 @@ class Ldns < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "92fb54c839bf671534d4b6eb678dd515993692803c92008246e67c56ae3ba2a9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6205e6ddf0404c023dfccb8bc2909cdcc08700d5e59d913c65ddf02277de3d21"
   end
 
   depends_on "swig" => :build
