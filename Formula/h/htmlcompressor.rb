@@ -6,8 +6,8 @@ class Htmlcompressor < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d379a203ca821f197e80c51662e1f124c02b9a00fe189d1cb12b438050f5aa84"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2207bd637d82c939b797cf464373d6c74ac57cc8222b4f75e0e00a582fc98488"
   end
 
   depends_on "openjdk"
@@ -19,11 +19,11 @@ class Htmlcompressor < Formula
 
   test do
     path = testpath/"index.xml"
-    path.write <<~EOS
+    path.write <<~HTML
       <foo>
         <bar /> <!-- -->
       </foo>
-    EOS
+    HTML
 
     output = shell_output("#{bin}/htmlcompressor #{path}").strip
     assert_equal "<foo><bar/></foo>", output
