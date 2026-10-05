@@ -6,10 +6,13 @@ class ZshHistorySubstringSearch < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "82fb36632e43bcfe508b869f332224e476aa91b3026963a4fb5f09e5f19ab303"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6a45558764d0f3bf6a342604715fc72ed044f87bf707ff2572237bc40fa2c89"
   end
 
   uses_from_macos "zsh"
+
+  deny_network_access!
 
   def install
     pkgshare.install "zsh-history-substring-search.zsh"
