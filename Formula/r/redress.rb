@@ -12,17 +12,23 @@ class Redress < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "47142ab31455ce3277cedd31384cac5bfd4dd2d0b5a6628120c738d8f1e39605"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "baab88772752dc86efb8f9b78558ded05baee2f9295c58ea9d3e1c83029ad93f"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     # https://github.com/goretk/redress/blob/develop/Makefile#L11-L14
     gore_version = File.read(buildpath/"go.mod").scan(%r{goretk/gore v(\S+)}).flatten.first
 
     ldflags = %W[
-      -s -w
       -X main.redressVersion=#{version}
       -X main.goreVersion=#{gore_version}
       -X main.compilerVersion=#{Formula["go"].version}
