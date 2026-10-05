@@ -7,10 +7,17 @@ class Hyperfine < Formula
   head "https://github.com/sharkdp/hyperfine.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dfc7e839996c1a2d9704a6f561dc9e7c67fb7efe62d95e9bc517729db783ed7a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c80b914f97951af7f6184fd4eb5034e7b67bf8d2c15f01b2649f8ca19e35a9ac"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     ENV["SHELL_COMPLETIONS_DIR"] = buildpath
