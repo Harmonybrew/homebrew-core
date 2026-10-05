@@ -6,10 +6,17 @@ class Tut < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e55e9ba957b522a933f22882d07a6a2efac2884e9b40d27706571b29ecd9c85a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb3c2ffbbd423f3ae237d0e428e9ae94ce0315c531e3aedce2818c392f0dff66"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args
