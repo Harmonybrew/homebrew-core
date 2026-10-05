@@ -12,16 +12,22 @@ class Ipsw < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "38ddb164c55489793df01691e5bc7970c6040f2c0114b9df5496e0113c895276"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "95d037f827f5681a037bad441ecbf611efe4d022b0775a08e848a88b5304008e"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
     ldflags = %W[
-      -s -w
       -X github.com/blacktop/ipsw/cmd/ipsw/cmd.AppVersion=#{version}
       -X github.com/blacktop/ipsw/cmd/ipsw/cmd.AppBuildCommit=#{tap.user}
     ]
