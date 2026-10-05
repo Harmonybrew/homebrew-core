@@ -6,12 +6,15 @@ class Valijson < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d7666403305d21f1193997704804ef421fdd7f6276db5c93696a50c9ab6a7aef"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d96b128150e5484f45318c8083fc1a984ff8f335bfa720022ee89635079645e6"
   end
 
   depends_on "cmake" => :build
+
   depends_on "jsoncpp" => :test
 
+  deny_network_access!
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"
