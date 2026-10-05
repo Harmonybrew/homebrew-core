@@ -7,13 +7,20 @@ class Sqlbench < Formula
   head "https://github.com/felixge/sqlbench.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe2c955f6a64271ebb24667ec53349a0448dc2674a9e94a4948a1ccdd1bfa62a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4339c83d4c79c84873fea2910c6aa97071cd547f4064c99b0a4b4ae1e22a36f"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
     pkgshare.install "examples"
   end
 
