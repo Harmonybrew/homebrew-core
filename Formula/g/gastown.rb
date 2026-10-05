@@ -16,8 +16,15 @@ class Gastown < Formula
 
   conflicts_with "genometools", "libslax", because: "both install `gt` binaries"
 
-  patch do
-    file "Patches/gastown/0001-reconcile-dolt-working-set-before-bd-init.patch"
+  if OS.ohos?
+    # Harmonybrew-only tap patch (upstream homebrew-core carries no patch here):
+    # gastown 1.2.1 seeds the town schema through the embedded beads SDK, which
+    # leaves tables in Dolt's working set; the bd shipped in this tap then
+    # refuses to run schema migrations over dirty tables and aborts `bd init`.
+    # Reconcile the working set before `bd init`.
+    patch do
+      file "Patches/gastown/0001-reconcile-dolt-working-set-before-bd-init.patch"
+    end
   end
 
   def install
