@@ -12,10 +12,13 @@ class Zipkin < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "63fc926c77712a498086ee03929bc65e7f075207d5109e7be755ef8bd48c8dd5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ad609045d38cd65eee889f314a5d7f45612c81404c2c40138cca49e3b1308ae"
   end
 
   depends_on "openjdk"
+
+  allow_network_access! :test
 
   def install
     (libexec/"bin").install "zipkin-server-#{version}-exec.jar"
