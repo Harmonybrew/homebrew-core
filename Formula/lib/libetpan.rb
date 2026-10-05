@@ -4,11 +4,12 @@ class Libetpan < Formula
   url "https://github.com/dinhvh/libetpan/archive/refs/tags/1.10.1.tar.gz"
   sha256 "87bacdc62661a2a7aa5fe9f1f28d2f7c7a53256633ac5129903916c59f80c4c2"
   license "BSD-3-Clause"
-  compatibility_version 1
+  compatibility_version 2
   head "https://github.com/dinhvh/libetpan.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ebad4a08dbabcb50dfe3b536458c12d131dc920172a6024dae9cdd721708a45"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d10e4320dd16611c4a15185191f715baa2b79fe6d775b374b4472fc482594aff"
   end
 
   depends_on "autoconf" => :build
