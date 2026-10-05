@@ -7,7 +7,8 @@ class Shuffledns < Formula
   head "https://github.com/projectdiscovery/shuffledns.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "24fe09565eae1ec320851cd3471d9aea277606dac1ef2214afb1f35c0f84012e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "813d4bc50f2aa9c8cd6c9114bcc4e1e6c3d1ed9a425623f97651532c77691e40"
   end
 
   depends_on "go" => :build
