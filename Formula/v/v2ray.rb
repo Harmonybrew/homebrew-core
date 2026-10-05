@@ -12,7 +12,8 @@ class V2ray < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2e1935fdde22efdd127bfe205943f7636fe5bc038d1e6f8e23efd6682670c6e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "44b8198c019078f31431f1b6a374dfc2904b97dcd05a1cc079b5f3e2a9cea770"
   end
 
   depends_on "go" => :build
