@@ -17,10 +17,15 @@ class Stackql < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ENV["CGO_ENABLED"] = "1"
+    ENV["CGO_ENABLED"] = "0"
     ldflags = %W[
-      -s -w
       -X github.com/stackql/stackql/internal/stackql/cmd.BuildMajorVersion=#{version.major}
       -X github.com/stackql/stackql/internal/stackql/cmd.BuildMinorVersion=#{version.minor}
       -X github.com/stackql/stackql/internal/stackql/cmd.BuildPatchVersion=#{version.patch}
@@ -29,9 +34,7 @@ class Stackql < Formula
       -X github.com/stackql/stackql/internal/stackql/cmd.BuildDate=#{time.iso8601}
       -X stackql/internal/stackql/planbuilder.PlanCacheEnabled=true
     ]
-    tags = %w[json1 sqleanall]
-
-    system "go", "build", *std_go_args(ldflags:, tags:), "./stackql"
+    system "go", "build", *std_go_args(ldflags:), "./stackql"
   end
 
   test do
