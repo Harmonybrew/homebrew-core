@@ -12,7 +12,8 @@ class HaskellStack < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d968b1d5228fac472db0977debe1d5f4f09cab55983d6ba0679dac3937663d4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "475e8caab3f3887a7c8eb557b6ca44004289648d6454148f52d9d295877280f1"
   end
 
   depends_on "cabal-install" => :build
