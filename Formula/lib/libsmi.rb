@@ -12,7 +12,8 @@ class Libsmi < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c489862c9f59041f1681a304c56861aafeac399472f21a2ac1b9fb2dd6e9356a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d80f19be30b0fb9207760bbaa1935143220c1d9f5eb99e72f519c45a3a67023"
   end
 
   # Regenerate `configure` to avoid `-flat_namespace` bug.
