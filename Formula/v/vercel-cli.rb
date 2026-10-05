@@ -20,10 +20,13 @@ class VercelCli < Formula
 
     deuniversalize_machos node_modules/"fsevents/fsevents.node" if OS.mac?
 
-    (node_modules/"@vercel/go/bin").glob("**/proxy-*").each do |f|
-      next if OS.linux? && f.arch == Hardware::CPU.arch
+    proxy_arch = Hardware::CPU.intel? ? "amd64" : "arm64"
+    ["@vercel/go", "@vercel/rust"].each do |package|
+      (node_modules/package/"bin").glob("**/proxy-*").each do |f|
+        next if OS.linux? && f.basename.to_s == "proxy-linux-#{proxy_arch}"
 
-      rm f
+        rm f
+      end
     end
 
     bin.install_symlink libexec.glob("bin/*")
