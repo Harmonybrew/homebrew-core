@@ -12,10 +12,17 @@ class Lutgen < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "28864feee7359542faad5ced5d0325ac59756b385db69e3861cefb4b32a01655"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e76b05660dd5642b71ee0cba4002abd6483bc30bc271dc89d1cad4d73584d38"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/cli")
