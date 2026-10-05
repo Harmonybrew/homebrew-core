@@ -7,8 +7,8 @@ class Libultrahdr < Formula
   compatibility_version 2
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4bb6b5c4e1e7d0beb03945f818599ab7cf931bb3cc4953ee0da3eba3d35013e8"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "70a5d23adf3caea663051d18d5f8b53cc897e920452b997b3b87d6aee48be438"
   end
 
   depends_on "cmake" => :build
