@@ -14,11 +14,16 @@ class TronbytServer < Formula
   depends_on "pkgconf" => :build
   depends_on "webp"
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
     ldflags = %W[
-      -s -w
       -X tronbyt-server/internal/version.Version=#{version}
       -X tronbyt-server/internal/version.BuildDate=#{time.iso8601}
     ]
@@ -26,14 +31,15 @@ class TronbytServer < Formula
     system "go", "build", *std_go_args(ldflags:), "./cmd/server"
   end
 
-  def post_install
-    (var/"tronbyt-server").mkpath
-    dot_env = var/"tronbyt-server/.env"
-    dot_env.write <<~EOS unless dot_env.exist?
-      # Add application configuration here.
-      # For example:
-      # LOG_LEVEL=INFO
-    EOS
+  post_install_steps do
+    mkdir_p "tronbyt-server", base: :var
+    unless_path_exists "tronbyt-server/.env", base: :var do
+      write_file "tronbyt-server/.env", <<~EOS, base: :var
+        # Add application configuration here.
+        # For example:
+        # LOG_LEVEL=INFO
+      EOS
+    end
   end
 
   def caveats
