@@ -8,7 +8,8 @@ class Krew < Formula
   head "https://github.com/kubernetes-sigs/krew.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4becf5af9896372bd4223c80d6411213bf87e395319ac9cc0aa952cca08cdb2c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6e40ed2d970e115dfa165355d2207b1e13648fb4550ad6a74a1e1d66fa756a0"
   end
 
   depends_on "go" => :build
