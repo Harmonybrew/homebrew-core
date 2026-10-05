@@ -13,21 +13,22 @@ class Seaweedfs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7657fd0812e476b18b95512410f2e3cc3839daa618f6f5180188fc716c6530d3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1fe2c5b9c0bd96b79773eab459091d138afec7f89b4cc9fb72041f7fdc490aa2"
   end
 
   depends_on "go" => :build
 
-  def install
-    ldflags = %W[
-      -s -w
-      -X github.com/seaweedfs/seaweedfs/weed/util.COMMIT=#{Utils.git_head}
-    ]
-    system "go", "build", *std_go_args(ldflags:, output: bin/"weed"), "./weed"
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
   end
 
-  post_install_steps do
-    mkdir_p "seaweedfs"
+  def install
+    ldflags = %W[-X github.com/seaweedfs/seaweedfs/weed/util.COMMIT=#{Utils.git_head}]
+    system "go", "build", *std_go_args(ldflags:, output: bin/"weed"), "./weed"
+    (var/"seaweedfs").mkpath
   end
 
   service do
@@ -39,15 +40,16 @@ class Seaweedfs < Formula
   end
 
   test do
-    # Start SeaweedFS master server/volume server
+    # Start master and volume servers separately as `weed server` links them via `/tmp` sockets the sandbox denies
     master_port = free_port
     volume_port = free_port
     master_grpc_port = free_port
     volume_grpc_port = free_port
 
-    spawn bin/"weed", "server", "-dir=#{testpath}", "-ip.bind=0.0.0.0",
-          "-master.port=#{master_port}", "-volume.port=#{volume_port}",
-          "-master.port.grpc=#{master_grpc_port}", "-volume.port.grpc=#{volume_grpc_port}"
+    spawn bin/"weed", "master", "-ip=127.0.0.1", "-port=#{master_port}", "-port.grpc=#{master_grpc_port}",
+          "-mdir=#{testpath}"
+    spawn bin/"weed", "volume", "-ip=127.0.0.1", "-port=#{volume_port}", "-port.grpc=#{volume_grpc_port}",
+          "-dir=#{testpath}", "-master=127.0.0.1:#{master_port}.#{master_grpc_port}"
     sleep 30
 
     # Upload a test file. Volumes are created lazily, so grow one first.
