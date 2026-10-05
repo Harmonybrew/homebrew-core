@@ -11,9 +11,15 @@ class Findutils < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "4e5e89c16942153c54a4d66bff08256aa8b5bd5df43d980b4c926b68faf4d458"
   end
 
-  patch do
-    file "Patches/findutils/0001-port-gnulib-to-ohos.patch"
+  if OS.ohos?
+    # gnulib's freadahead has no implementation for the OHOS C library; this
+    # adds the missing __OHOS__ branch so findutils' stdio wrappers work.
+    patch do
+      file "Patches/findutils/0001-port-gnulib-to-ohos.patch"
+    end
   end
+
+  deny_network_access!
 
   def install
     args = %W[
