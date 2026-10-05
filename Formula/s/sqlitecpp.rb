@@ -6,11 +6,14 @@ class Sqlitecpp < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d86fb4ccfcbb253566c1b649e835808ec484edd5f0f906b2ee36e3385f8c786f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4106ebbe6ab94d68f70c0cccc11d4ca4445ed3e0df5ffc28b8d8ccb1932dccd"
   end
 
   depends_on "cmake" => :build
   depends_on "sqlite" # needs sqlite3_load_extension
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build",
