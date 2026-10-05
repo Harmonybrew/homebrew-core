@@ -8,7 +8,8 @@ class Jena < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a70be913efd3813a7c3ad3aad6406f78183072fd6f4d4e8297799f700c10a65"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "876e0d294f760b9067102d35aef4848bf696c375e46e9ea03c868648d7a6f792"
   end
 
   depends_on "openjdk"
