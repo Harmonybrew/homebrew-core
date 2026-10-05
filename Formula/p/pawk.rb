@@ -9,7 +9,8 @@ class Pawk < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "49490344cc8b3a46d1495e57e8c194b6acd862a87a4a679a65d1a2dce2622183"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b41aca4b4cd9986e08bd3751c8ece3c5e6fac3989f9ea57d878fc29973ff387"
   end
 
   uses_from_macos "python"
@@ -20,13 +21,13 @@ class Pawk < Formula
   end
 
   test do
-    (testpath/"elements.txt").write <<~EOS
+    elements = <<~EOS
       # Name Symbol
       Hydrogen  H
       Helium    He
       Lithium   Li
     EOS
-    output = shell_output("#{bin}/pawk -B 'd={}' -E 'json.dumps(d)' '!/^#/ d[f[1]] = f[0]' < elements.txt")
+    output = pipe_output("#{bin}/pawk -B 'd={}' -E 'json.dumps(d)' '!/^#/ d[f[1]] = f[0]'", elements, 0)
     assert_equal '{"H": "Hydrogen", "He": "Helium", "Li": "Lithium"}', output.strip
   end
 end
