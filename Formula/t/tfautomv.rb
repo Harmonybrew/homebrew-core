@@ -7,7 +7,8 @@ class Tfautomv < Formula
   head "https://github.com/busser/tfautomv.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd4c9d0a8f7a506dcef28b2cfbc15da3a0855e3f02e6c57e1987d2bab46853a8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "83aaedebedf36029506cfad02ec67290420479a96f5a694855c9cd6a88238ea0"
   end
 
   depends_on "go" => :build
