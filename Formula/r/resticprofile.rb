@@ -7,23 +7,21 @@ class Resticprofile < Formula
   head "https://github.com/creativeprojects/resticprofile.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aeea4a6733c933cbc744a30ef22737f34386eeae99b8c33e8fefad5b30a5b6e6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e5fc03275fb9cc0ffa134821040dea10409e518b272ec7d6e7911ffe990a197"
   end
 
   depends_on "go" => :build
   depends_on "restic"
 
-  def install
-    commit = build.head? ? Utils.git_short_head : tap.user
-    ldflags = %W[
-      -s -w
-      -X 'main.version=#{version}'
-      -X 'main.commit=#{commit}'
-      -X 'main.date=#{time.iso8601}'
-      -X 'main.builtBy=#{tap.user}'
-    ]
+  deny_network_access!
 
-    system "go", "build", *std_go_args(ldflags:, tags: "no_self_update")
+  def fetch
+    system "go", "mod", "download"
+  end
+
+  def install
+    system "go", "build", *std_go_args(ldflags: :goreleaser, tags: "no_self_update")
 
     bash_completion.install "contrib/completion/bash-completion.sh" => "resticprofile"
     fish_completion.install "contrib/completion/fish-completion.fish" => "resticprofile.fish"
@@ -33,11 +31,11 @@ class Resticprofile < Formula
   test do
     (testpath/"repository").mkpath
     (testpath/"password.txt").write shell_output("#{bin}/resticprofile generate --random-key").strip
-    (testpath/"profiles.toml").write <<~EOS
+    (testpath/"profiles.toml").write <<~TOML
       [default]
       repository = "local:#{testpath}/repository"
       password-file = "#{testpath}/password.txt"
-    EOS
+    TOML
 
     (testpath/"file.txt").write "Hello, Homebrew!"
 
