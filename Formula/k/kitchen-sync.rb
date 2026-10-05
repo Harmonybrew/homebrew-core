@@ -12,19 +12,22 @@ class KitchenSync < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "638272e9256c110b01090a7077990f6190278c62fe1317cbabaa1c1c3ebb2872"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c05c79b8ba2cbb0e92d4e9a3efadb9b9b644a8dc5b8c400ad57484c03d43ff6f"
   end
 
   depends_on "cmake" => :build
   depends_on "libpq"
   depends_on "mariadb-connector-c"
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build",
-                    "-DMySQL_INCLUDE_DIR=#{Formula["mariadb-connector-c"].opt_include}/mariadb",
-                    "-DMySQL_LIBRARY_DIR=#{Formula["mariadb-connector-c"].opt_lib}",
-                    "-DPostgreSQL_INCLUDE_DIR=#{Formula["libpq"].opt_include}",
-                    "-DPostgreSQL_LIBRARY_DIR=#{Formula["libpq"].opt_lib}",
+                    "-DMySQL_INCLUDE_DIR=#{formula_opt_include("mariadb-connector-c")}/mariadb",
+                    "-DMySQL_LIBRARY_DIR=#{formula_opt_lib("mariadb-connector-c")}",
+                    "-DPostgreSQL_INCLUDE_DIR=#{formula_opt_include("libpq")}",
+                    "-DPostgreSQL_LIBRARY_DIR=#{formula_opt_lib("libpq")}",
                     *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
