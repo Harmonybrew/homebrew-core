@@ -6,10 +6,13 @@ class Nsync < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "92056c260d3147c97c8bb26e51972e1b2abb7edfec9013696ba6ae0a0dc5fc33"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4099c44046e76a9691f01f777101f9d454e80f80b3361982eb37e9f42150bc1a"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = %w[
