@@ -6,7 +6,8 @@ class Rootlesskit < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d0344af605e32db4c85ea1453d4bc47eca376153416400315aa140b4cd7ef5b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c197b16b601f38e9d0df21e3e2fce6763f3ada8d3000b82183b14611d10fe37b"
   end
 
   depends_on "go" => :build
