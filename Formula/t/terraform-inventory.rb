@@ -7,7 +7,8 @@ class TerraformInventory < Formula
   head "https://github.com/adammck/terraform-inventory.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7fa87ffbc024a706e09f7e1d7ae59541db9afff1b5a5d7c62a9ec0885195ff79"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0cfb55399f0e477b104202ca24014fe5e6c406ae2d2ff8caa71e28a1fb2af8d"
   end
 
   depends_on "go" => :build
