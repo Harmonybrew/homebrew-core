@@ -6,7 +6,8 @@ class Zoro < Formula
   license "GPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab89614eda6095d0362abd4f15044575a9c01a10de5a4410b49b3823a94da9ce"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c503b8c6ec856cc37f4818f17659159afc5dc8f24472e65e9661989483bbd3e0"
   end
 
   depends_on "go" => :build
