@@ -7,13 +7,20 @@ class Thriftgo < Formula
   head "https://github.com/cloudwego/thriftgo.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "702443e31e7b759b3bc41d7f0b09116d2d11a16d540dd6bd6999971e41e965d5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d40a9ab803b1693095c9ae69b91222e7d69306113179f4968b956e1548cd4e7"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
