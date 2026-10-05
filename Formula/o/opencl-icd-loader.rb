@@ -7,7 +7,8 @@ class OpenclIcdLoader < Formula
   head "https://github.com/KhronosGroup/OpenCL-ICD-Loader.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "385e9e54368014dcee110639262cb4e4e72ad35bb7ea0e590d0fdcc546c975d5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d197bfc975e80694d6fd44d551a6db94ed360b34ffa99d991d67f6f1b03c1b06"
   end
 
   keg_only :shadowed_by_macos, "macOS provides OpenCL.framework"
@@ -16,6 +17,8 @@ class OpenclIcdLoader < Formula
   depends_on "opencl-headers" => [:build, :test]
 
   conflicts_with "ocl-icd", because: "both install `lib/libOpenCL.so` library"
+
+  deny_network_access!
 
   def install
     inreplace "loader/icd_platform.h", "\"/etc/", "\"#{etc}/"
