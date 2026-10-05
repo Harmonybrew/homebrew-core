@@ -8,12 +8,15 @@ class Zix < Formula
   head "https://gitlab.com/drobilla/zix.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8493edafc47114a20907257571d6b61583bcdde1dc3f9fc40ce56b0f215ac5c6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fb205ada7a21bc2e3aeea98371f7a85365d31b23ccbef3a09f102f197b0fc78"
   end
 
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "glib"
+
+  deny_network_access!
 
   def install
     args = %w[
