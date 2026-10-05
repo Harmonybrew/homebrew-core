@@ -7,7 +7,8 @@ class Scalaenv < Formula
   head "https://github.com/scalaenv/scalaenv.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "38b2b5c8d43b5f197147ab53c25c1296d38942b07dec88d5a7ba19629ffa11f1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1bd36fba7ec235f234cc65bfff07732dafd6946f4b264f24f537d7deffaebf67"
   end
 
   def install
@@ -18,17 +19,13 @@ class Scalaenv < Formula
     %w[scalaenv-install scalaenv-uninstall scala-build].each do |cmd|
       bin.install_symlink "#{prefix}/default-plugins/scala-install/bin/#{cmd}"
     end
+
+    prefix.install_symlink (var/"lib/scalaenv/plugins").mkpath
+    prefix.install_symlink (var/"lib/scalaenv/versions").mkpath
   end
 
-  def post_install
-    var_lib = HOMEBREW_PREFIX/"var/lib/scalaenv"
-    %w[plugins versions].each do |dir|
-      var_dir = "#{var_lib}/#{dir}"
-      mkdir_p var_dir
-      ln_sf var_dir, "#{prefix}/#{dir}"
-    end
-
-    (var_lib/"plugins").install_symlink "#{prefix}/default-plugins/scala-install"
+  post_install_steps do
+    symlink "{{prefix}}/default-plugins/scala-install", "{{var}}/lib/scalaenv/plugins/scala-install", overwrite: true
   end
 
   test do
