@@ -4,16 +4,19 @@ class Qrencode < Formula
   url "https://github.com/fukuchi/libqrencode/archive/refs/tags/v4.1.1.tar.gz"
   sha256 "5385bc1b8c2f20f3b91d258bf8ccc8cf62023935df2d2676b5b67049f31a049c"
   license "LGPL-2.1-or-later"
-  compatibility_version 1
+  compatibility_version 2
   head "https://github.com/fukuchi/libqrencode.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d2660e29d100b3477393c3e4aa8d495d0dc2b4c14c9ff255015747b30e6aacc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6d8d64a8815591bd73db438821e204c2355f6a3b64a2c082ec001adc19beac7"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "libpng"
+
+  deny_network_access!
 
   def install
     args = %w[-DCMAKE_POLICY_VERSION_MINIMUM=3.5]
