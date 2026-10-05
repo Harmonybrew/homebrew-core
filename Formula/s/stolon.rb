@@ -1,21 +1,28 @@
 class Stolon < Formula
   desc "Cloud native PostgreSQL manager for high availability"
-  homepage "https://github.com/sorintlab/stolon"
+  homepage "https://talk.stolon.io"
   url "https://github.com/sorintlab/stolon/archive/refs/tags/v0.17.0.tar.gz"
   sha256 "dad967378e7d0c5ee1df53a543e4f377af2c4fea37e59f3d518d67274cff5b34"
   license "Apache-2.0"
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c43f6e97b04135164a0f694db76ec1ba9ca1afbd9326e680a1624b4a726cdb62"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "67bfa9a9ddff4867b86d944492d42f5718308de87b2f09bf3c08a03a5e0c6f78"
   end
 
   depends_on "go" => :build
   depends_on "etcd" => :test
   depends_on "libpq"
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/sorintlab/stolon/cmd.Version=#{version}"
+    ldflags = "-X github.com/sorintlab/stolon/cmd.Version=#{version}"
 
     %w[
       stolonctl ./cmd/stolonctl
