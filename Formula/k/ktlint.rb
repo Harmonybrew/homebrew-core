@@ -13,7 +13,8 @@ class Ktlint < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb04f7a8e6cbee73ee4c0e5a0c0d32fbe4c57bd96375c17592136e2200d03d98"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "db7ce8c2efeb3284d09e9b41c014ac891ffeaf1827854abd4c5855b22acdfac8"
   end
 
   depends_on "openjdk"
