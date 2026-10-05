@@ -7,7 +7,8 @@ class Zsv < Formula
   head "https://github.com/liquidaty/zsv.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d16baa131388da1adfda0022c0c3a990941ccdd1386f1dc66748cbd86eb222c3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f7bf178c7b50d2d410bf0cb082f17f752a92954bbe470d4d808483e1d0b6e35"
   end
 
   depends_on "jq"
@@ -15,12 +16,14 @@ class Zsv < Formula
 
   uses_from_macos "ncurses"
 
+  deny_network_access!
+
   def install
     rm(Dir["app/external/{jq,pcre}*"])
 
     args = %W[
-      --jq-prefix=#{Formula["jq"].opt_prefix}
-      --pcre2-8-prefix=#{Formula["pcre2"].opt_prefix}
+      --jq-prefix=#{formula_opt_prefix("jq")}
+      --pcre2-8-prefix=#{formula_opt_prefix("pcre2")}
       --ncurses-dynamic
     ]
 
