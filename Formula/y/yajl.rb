@@ -7,7 +7,8 @@ class Yajl < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7913e818c9246ef9887b62fc52ba52a8060e6a3bf822c37fc4f0ac9c26722459"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e863dd36f9da4127a2458bbd6d27afa35dd4a90ce7c299280fed10e064b2a74d"
   end
 
   depends_on "cmake" => :build
