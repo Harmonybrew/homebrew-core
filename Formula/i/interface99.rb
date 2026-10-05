@@ -7,7 +7,8 @@ class Interface99 < Formula
   head "https://github.com/Hirrolot/interface99.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a09392510059ec657132e99951bb4bd8758162c71094ebb2960ed3cc19f3ed1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4494b77725f91d644c3bbf7a75048f8bdb9c078930e988a71b2a743945a9ccbf"
   end
 
   depends_on "metalang99"
