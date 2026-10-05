@@ -13,7 +13,8 @@ class Kubent < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a5e650d8fcb1319575d6944665e85147429a6bea16a8c5c13058ed9c6f207f0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6847f64ebaa4d42eaaa08831acd522c45812843156ddb3481280a8bb79c2d6a"
   end
 
   depends_on "go" => :build
