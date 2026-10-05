@@ -7,10 +7,17 @@ class Katana < Formula
   head "https://github.com/projectdiscovery/katana.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "24cf37133c7b3ac2b51cc9063aa22cbb23c026749ea5eab50167f816efe6468b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8cee6719ba03e18859d1da8e6e2d55773abfecba3279b5080343e46d22146c37"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "0"
@@ -23,10 +30,7 @@ class Katana < Formula
               'gologger.Info().Msgf("Run `brew upgrade katana` to update.")'
     end
 
-    ldflags = %W[
-      -s -w
-      -X github.com/projectdiscovery/katana/internal/runner.version=v#{version}
-    ]
+    ldflags = %W[-X github.com/projectdiscovery/katana/internal/runner.version=v#{version}]
     system "go", "build", *std_go_args(ldflags: ldflags), "./cmd/katana"
   end
 
