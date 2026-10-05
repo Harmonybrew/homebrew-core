@@ -7,13 +7,20 @@ class Marcli < Formula
   head "https://github.com/hectorcorrea/marcli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc7e34ebc2cc32643533568ab7e42ae4517f56529e926ea67bc6cba78be1679a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe49a2a40cf7815bbbf65ee30de0014b8b6d606b195f90041d6dc3385782579c"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/marcli"
+    system "go", "build", *std_go_args, "./cmd/marcli"
   end
 
   test do
