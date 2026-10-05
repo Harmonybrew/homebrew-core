@@ -7,7 +7,8 @@ class Hpack < Formula
   head "https://github.com/sol/hpack.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c866995b31f18d1875e2b73ca76aaa84e9ce819c2b4ce6fe635ebf3f06cffc8a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "19dabba98d5eebc9d55961deab45be8e35f13e114bddf28ebd8efd06d73e5c20"
   end
 
   depends_on "cabal-install" => :build
@@ -37,7 +38,7 @@ class Hpack < Formula
       library:
         exposed-modules: Homebrew
     YAML
-    expected = <<~EOS
+    expected = <<~CABAL
       name:           homebrew
       version:        0.0.0
       build-type:     Simple
@@ -50,7 +51,7 @@ class Hpack < Formula
         build-depends:
             base
         default-language: Haskell2010
-    EOS
+    CABAL
 
     system bin/"hpack"
 
