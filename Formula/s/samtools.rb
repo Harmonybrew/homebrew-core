@@ -7,7 +7,8 @@ class Samtools < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4e10f8548d7074d37b636078c007632223fee0dbf420c26ab382ab1d3e1eb7e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f495a24e2b8ea6d28be757bdd6d8d391d61bc8e43245c3f40864013861478117"
   end
 
   depends_on "htslib"
@@ -20,15 +21,15 @@ class Samtools < Formula
 
   def install
     system "./configure", "--prefix=#{prefix}",
-                          "--with-htslib=#{Formula["htslib"].opt_prefix}"
+                          "--with-htslib=#{formula_opt_prefix("htslib")}"
     system "make", "install"
   end
 
   test do
-    (testpath/"test.fasta").write <<~EOS
+    (testpath/"test.fasta").write <<~FASTA
       >U00096.2:1-70
       AGCTTTTCATTCTGACTGCAACGGGCAATATGTCTCTGTGTGGATTAAAAAAAGAGTGTCTGATAGCAGC
-    EOS
+    FASTA
     system bin/"samtools", "faidx", "test.fasta"
     assert_equal "U00096.2:1-70\t70\t15\t70\t71\n", (testpath/"test.fasta.fai").read
   end
