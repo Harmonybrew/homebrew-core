@@ -11,7 +11,8 @@ class Lunzip < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "79a037ae7b4f3a50f5af28b1a35095112b626d144c680f837cb5bd1ba7271b09"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6bb74793a8817cabe91e59bb166eaca47335639ef556032c504dadbb72259dc5"
   end
 
   depends_on "lzip" => :test
