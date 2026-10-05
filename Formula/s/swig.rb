@@ -13,7 +13,8 @@ class Swig < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "34e085234c13d169d306c5e1307657914548913e71a1c3c44fa154738ecc55f0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d187acfabb3371b489fbdc38a639eb4680839eae59d53242b5d7dc518e4cb477"
   end
 
   head do
