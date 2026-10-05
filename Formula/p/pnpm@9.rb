@@ -6,7 +6,8 @@ class PnpmAT9 < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2717f740d0ca6e7293aadd57069815bd4cf1fdf7f03f6696fcca954a51829306"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "06332eea737c62893bcc6bcbb9dc17505656ebd59bc1b26156b85e13ea708085"
   end
 
   keg_only :versioned_formula
