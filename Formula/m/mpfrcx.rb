@@ -12,7 +12,8 @@ class Mpfrcx < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b53a81bbb8f50829fd06b470f22ce1d87b810be5c1cf5299bb16efc29a5e3291"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "250d9f71c5af50ba452d67acfe2b75977771315d0813d94ce7579f3bcc552925"
   end
 
   depends_on "autoconf" => :build
