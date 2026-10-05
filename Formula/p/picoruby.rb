@@ -14,6 +14,8 @@ class Picoruby < Formula
   depends_on "ruby" => :build # for numbered block parameter `_1'
   depends_on "openssl@3"
 
+  deny_network_access!
+
   def install
     ENV["MRUBY_CONFIG"] = buildpath/"build_config/default.rb"
     system "rake"
