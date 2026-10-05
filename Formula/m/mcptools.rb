@@ -7,13 +7,20 @@ class Mcptools < Formula
   head "https://github.com/f/mcptools.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "79ca2d4c3f8c5bb608c0db8f51bda1c4badaa6e9d7d3c642ec0b48bbd4dfc12f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4336c8d81460474f7c656b4458b3d23629c88085bbd028cde2e31931d84d9bb"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.Version=#{version}"), "./cmd/mcptools"
+    system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}"), "./cmd/mcptools"
 
     generate_completions_from_executable(bin/"mcptools", shell_parameter_format: :cobra)
   end
