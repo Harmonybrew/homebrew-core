@@ -20,21 +20,38 @@ class V2ray < Formula
   resource "geoip" do
     url "https://github.com/v2fly/geoip/releases/download/202607050337/geoip.dat"
     sha256 "b71d1999439dde2de2d2b6844a2befa50c50211ff739785c005ca7c230a17d6a"
+
+    livecheck do
+      url :url
+    end
   end
 
   resource "geoip-only-cn-private" do
     url "https://github.com/v2fly/geoip/releases/download/202607050337/geoip-only-cn-private.dat"
     sha256 "dff2733e43dbbdae88b2a59f908572eb5d9267d4afdb4c456a17f4a49d36747f"
+
+    livecheck do
+      url :url
+    end
   end
 
   resource "geosite" do
     url "https://github.com/v2fly/domain-list-community/releases/download/20260706034657/dlc.dat"
     sha256 "79259090bb43e906a74fcb59b7e4b4afc83e8238a0d75f15f55f5f71e62671e9"
+
+    livecheck do
+      url :url
+    end
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
   end
 
   def install
-    ldflags = "-s -w -buildid="
-    system "go", "build", *std_go_args(ldflags:, output: libexec/"v2ray"), "./main"
+    system "go", "build", *std_go_args(ldflags: "-buildid=", output: libexec/"v2ray"), "./main"
 
     (bin/"v2ray").write_env_script libexec/"v2ray",
       V2RAY_LOCATION_ASSET: "${V2RAY_LOCATION_ASSET:-#{pkgshare}}"
