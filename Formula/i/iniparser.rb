@@ -7,11 +7,17 @@ class Iniparser < Formula
   head "https://gitlab.com/iniparser/iniparser.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d83b50097fea7cb925d0070e67aa69abda66d9cb506a2f425d5ed355271fa761"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eac4d5d867f0ef84edc7524ce7e1004a4aac34b4f1f4a0e023e90a4543576f4b"
   end
 
   depends_on "cmake" => :build
-  depends_on "doxygen" => :build
+  # Harmonybrew: OHOS builds have always carried the doxygen build dependency
+  # (upstream no longer declares it); keep the OHOS dependency set and the
+  # existing bottle's build behaviour unchanged while following upstream elsewhere.
+  depends_on "doxygen" => :build if OS.ohos?
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
