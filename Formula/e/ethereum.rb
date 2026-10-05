@@ -17,6 +17,12 @@ class Ethereum < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     # Force superenv to use -O0 to fix "cgo-dwarf-inference:2:8: error:
     # enumerator value for '__cgo_enum__0' is not an integer constant".
@@ -24,7 +30,6 @@ class Ethereum < Formula
     ENV.O0 if OS.linux?
 
     ldflags = %W[
-      -s -w
       -X github.com/ethereum/go-ethereum/internal/build/env.GitCommitFlag=#{tap.user}
       -X github.com/ethereum/go-ethereum/internal/build/env.GitTagFlag=v#{version}
       -X github.com/ethereum/go-ethereum/internal/build/env.BuildnumFlag=#{tap.user}
