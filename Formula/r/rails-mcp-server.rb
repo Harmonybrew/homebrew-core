@@ -6,7 +6,8 @@ class RailsMcpServer < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "93b90c68ebd2ab4bc3a7fc76c6af79c73763bdc3f708d7719fffd9649d0b80e3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e207119b7866d2599e13cb1481f39b3b7f99266692516ce38faccc57813cc09a"
   end
 
   depends_on "openssl@3"
