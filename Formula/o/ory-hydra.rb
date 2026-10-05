@@ -12,18 +12,24 @@ class OryHydra < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f63dda03011d561c3e70b6a626ba7b58b2768fccec40129ec20b6fa11a24f1b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "94ab1bf96e81f7d56cdb259261daea290c60ff691616ef8f762fd9c79f9d6d17"
   end
 
   depends_on "go" => :build
 
   conflicts_with "hydra", because: "both install `hydra` binaries"
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
     ldflags = %W[
-      -s -w
       -X github.com/ory/hydra/v2/driver/config.Version=v#{version}
       -X github.com/ory/hydra/v2/driver/config.Date=#{time.iso8601}
       -X github.com/ory/hydra/v2/driver/config.Commit=#{Utils.git_head}
