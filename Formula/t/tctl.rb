@@ -6,7 +6,8 @@ class Tctl < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7128e18e6abdcfa680889ff8ec1a5b2ede4847d1ec03c6e498d1680b0066b99e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c608f2d01f44df13557ec2adc21797653b420d8ebbaba20237ec8efbf54dfb5b"
   end
 
   deprecate! date: "2024-12-04", because: :unmaintained, replacement_formula: "temporal"
