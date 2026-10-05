@@ -6,7 +6,8 @@ class Nuraft < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "300d3284b7f4323e0a5365d98bdd8338f06424e94e31ebfb169e4ebe58d3f9e3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "787b3c3c4daafbc91ac5e90ecf64abf9e9df1ae24cccc29fe407444dba185809"
   end
 
   depends_on "cmake" => :build
@@ -17,6 +18,8 @@ class Nuraft < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  allow_network_access! :test
 
   def install
     # We override OPENSSL_LIBRARY_PATH to avoid statically linking to OpenSSL
@@ -31,9 +34,9 @@ class Nuraft < Formula
     system ENV.cxx, "-std=c++11", "-o", "test",
                     "quick_start.cxx", "logger.cc", "in_memory_log_store.cxx",
                     "-I#{include}/libnuraft", "-I#{testpath}/echo",
-                    "-I#{Formula["openssl@3"].opt_include}",
+                    "-I#{formula_opt_include("openssl@3")}",
                     "-L#{lib}", "-lnuraft",
-                    "-L#{Formula["openssl@3"].opt_lib}", "-lcrypto", "-lssl"
+                    "-L#{formula_opt_lib("openssl@3")}", "-lcrypto", "-lssl"
     assert_match "hello world", shell_output("./test")
   end
 end
