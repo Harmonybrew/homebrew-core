@@ -6,7 +6,8 @@ class Semver < Formula
   license "ISC"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b38e1749ca66827fd99230ff131c404625ef90380baeaa0aabaee7ac3009d670"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0653a739833c3827730fd685d45346e995f8dcf360cecdf043b153efc045a95e"
   end
   depends_on "node"
 
