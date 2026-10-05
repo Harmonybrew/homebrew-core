@@ -7,17 +7,20 @@ class Opkssh < Formula
   head "https://github.com/openpubkey/opkssh.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2fa0337c2bdaf02825e0ce1a0b6f6ff22353f1f55ddb1e7a1ea148f96e34260e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "715fd6e251a448c1fe8cbd2940935a05eee6699c35aec03263aa83eaf7a5396d"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X main.Version=#{version}
-    ]
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}")
   end
 
   test do
