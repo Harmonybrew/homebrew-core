@@ -12,7 +12,8 @@ class Synscan < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca0683d6e872215675a180570dfd491b55d1958909236889868b8c4be7aae205"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb13c724f31eb72a93bbc78bf44e8ab950512f82da288ac7b7ef7efe2e57ef91"
   end
 
   depends_on "libpcap"
