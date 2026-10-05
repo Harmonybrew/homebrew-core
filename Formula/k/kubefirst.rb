@@ -14,13 +14,20 @@ class Kubefirst < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f256362489cbee147969f74adbf9ae99a84476a44203f334a601a999c0028111"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1af72620391061834e47908cbcffad4c904c6b1afd26499382c33f3b13a7cfcc"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/konstructio/kubefirst-api/configs.K1Version=v#{version}"
+    ldflags = "-X github.com/konstructio/kubefirst-api/configs.K1Version=v#{version}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"kubefirst", shell_parameter_format: :cobra)
