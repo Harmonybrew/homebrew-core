@@ -14,7 +14,8 @@ class Xapian < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "93be8522920b85a813df26bb582f39512e543dcfd35ae31cbf8df1c2980c16d1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a3255c03c3dc8db1af065daa765d1684e29ea3e4e8a477a746f244049b71282"
   end
 
   depends_on "python@3.14" => [:build, :test]
@@ -36,14 +37,10 @@ class Xapian < Formula
     end
   end
 
-  def python3
-    "python3.14"
-  end
-
   def install
     odie "bindings resource needs to be updated" if version != resource("bindings").version
 
-    ENV["PYTHON"] = which(python3)
+    ENV["PYTHON"] = python3
     system "./configure", *std_configure_args, "--disable-silent-rules"
     system "make", "install"
 
@@ -54,8 +51,8 @@ class Xapian < Formula
       site_packages = Language::Python.site_packages(python3)
       ENV.prepend_create_path "PYTHON3_LIB", prefix/site_packages
 
-      ENV.append_path "PYTHONPATH", Formula["sphinx-doc"].opt_libexec/site_packages
-      ENV.append_path "PYTHONPATH", Formula["sphinx-doc"].opt_libexec/"vendor"/site_packages
+      ENV.append_path "PYTHONPATH", formula_opt_libexec("sphinx-doc")/site_packages
+      ENV.append_path "PYTHONPATH", formula_opt_libexec("sphinx-doc")/"vendor"/site_packages
 
       system "./configure", *std_configure_args, "--disable-silent-rules", "--with-python3"
       system "make", "install"
