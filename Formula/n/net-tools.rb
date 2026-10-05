@@ -14,8 +14,11 @@ class NetTools < Formula
   depends_on :linux
 
   def install
-    inreplace "hostname.c", "rindex", "strrchr"
-    inreplace "netstat.c", "rindex", "strrchr"
+    # OHOS uses musl, which does not provide the legacy rindex(3); use strrchr instead.
+    if OS.ohos?
+      inreplace "hostname.c", "rindex", "strrchr"
+      inreplace "netstat.c", "rindex", "strrchr"
+    end
 
     # Support non-interactive configuration
     inreplace "configure.sh", "IFS='@' read ans || exit 1", ""
