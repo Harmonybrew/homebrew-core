@@ -6,13 +6,20 @@ class Testscript < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc9b1fd4c6689bdbd55e84ff4d27c0ca98d1e11d55b9edb18a9f8cb660b85885"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c46d13d43f97381b22cbb57f82a87aef97f31935b798fc8313a84c07c19ff05"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/testscript"
+    system "go", "build", *std_go_args, "./cmd/testscript"
   end
 
   test do
