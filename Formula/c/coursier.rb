@@ -23,8 +23,8 @@ class Coursier < Formula
   no_autobump! because: "upstream issue" if OS.ohos?
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "450c23f6a0be8c00f83177c5842c6d6cd828b34e3e768adcfe604f164b8a15a0"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "835c811685417534107d2c5cc5ad2302c37a5906a0e4ae666e9b87e72a0ad6f7"
   end
 
   depends_on "openjdk"
