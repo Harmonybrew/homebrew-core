@@ -11,7 +11,8 @@ class Rgf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c4cbe3cd43b7fc95248d1962c6cfda8f067c39faad96929fac860c30a05a0fb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "362b8ed6207042678e58a4b39ec57ac2f64396418141cdb836e1b86351ceaf45"
   end
 
   depends_on "cmake" => :build
