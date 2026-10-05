@@ -6,7 +6,8 @@ class Run < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "48c359bc81a9f84ab8b336e31245683bd48dc42dbfd983a21b19706013868ba3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "11494d8467008c56e8460cb0c6ae872e803a3a185ee3d755236e91c59eeaa7e7"
   end
 
   depends_on "go" => :build
