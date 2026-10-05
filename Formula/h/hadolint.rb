@@ -6,7 +6,8 @@ class Hadolint < Formula
   license "GPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b560a756b24da8c24bc722f0eba5b9810441f6b812ee94ce4645db796030bbfa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "180d0921c897ab5663cd1d9db15c8bface3e528b58aac451ca855744b4ccf623"
   end
 
   depends_on "cabal-install" => :build
@@ -24,7 +25,12 @@ class Hadolint < Formula
     # Workaround for GHC 9.12 until https://github.com/phadej/puresat/pull/7
     # and base is updated in https://github.com/phadej/spdx
     # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    args = ["--allow-newer=base,containers,template-haskell"]
+    # Harmonybrew: OHOS keeps this previously-imported, wider `--allow-newer` set so the
+    # dependency resolution and the existing arm64_ohos bottle build unchanged.
+    args = ["--allow-newer=base,containers,template-haskell"] if OS.ohos?
+
+    # Workaround for GHC 9.14 until hadolint allows parallel >= 3.3
+    args = ["--allow-newer=base,time"] unless OS.ohos?
 
     system "cabal", "v2-update"
     system "cabal", "v2-install", *args, *std_cabal_v2_args
