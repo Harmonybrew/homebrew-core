@@ -6,7 +6,8 @@ class Lnk < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "92c1a48da40fa114cfc187d9c5ebd0461d0d851c9aeca7e56bfc4b954906fb5f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a34ec3fc8553be0f8aaf8f174366b35bf07691e55f2e9a997d0a199e8705f3ad"
   end
 
   depends_on "go" => :build
