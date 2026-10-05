@@ -7,13 +7,20 @@ class Speedbump < Formula
   head "https://github.com/kffl/speedbump.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ea6641828ac76507fa54264aff292e3bd3c8bd06bd8740fc181c9b14dfe18c3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb4133f9fa26887757dcdf7298db1eb0c55c163aedcb5dcbda370ec34e6dae14"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
