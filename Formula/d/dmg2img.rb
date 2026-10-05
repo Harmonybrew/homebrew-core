@@ -17,7 +17,8 @@ class Dmg2img < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "095cd0d434a9dc208dc6654698ec368cbc742b6be28b4893d6e87f0c1b1613cf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2bb8c0ef61e014a9bd02c93cef9ad6baf6fbe70760cbd90922714215b635ca5"
   end
 
   # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
