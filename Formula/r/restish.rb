@@ -12,10 +12,17 @@ class Restish < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "96403ec2ea364c702bffe83f69d1a19c9c871ff0f64248445758c515b3b6f2ad"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "29791dd1d85d3fc507e52ee00256f1cd0d25f6ca86529e223c525489aefa903b"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     # Workaround to avoid patchelf corruption when cgo is required (for crypto11)
@@ -25,7 +32,7 @@ class Restish < Formula
       ENV.append "GOFLAGS", "-buildmode=pie"
     end
 
-    ldflags = "-s -w -X github.com/rest-sh/restish/v2/internal/cli.Version=#{version}"
+    ldflags = "-X github.com/rest-sh/restish/v2/internal/cli.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/restish"
 
     generate_completions_from_executable(bin/"restish", shell_parameter_format: :cobra)
