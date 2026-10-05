@@ -6,7 +6,8 @@ class Libversion < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "167ff767b4dad3017d0419487f6ad2cdc35428565fd3c64faf1caf1206eeb2d0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "71355e3dee6dd85b1abd48661410c8ce65d5a823f0c67f2c18cc6545f3cf2ecf"
   end
 
   depends_on "cmake" => :build
