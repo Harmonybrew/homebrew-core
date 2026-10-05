@@ -7,7 +7,8 @@ class Nap < Formula
   head "https://github.com/maaslalani/nap.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "590a081006c77c56c4e6267758f856421bc1a277cde4005b805e7011197bf5f6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a42befac9b1ad28c7f1815b649d45f3fe889a2fb328a8b1b9b626b370a961bff"
   end
 
   depends_on "go" => :build
