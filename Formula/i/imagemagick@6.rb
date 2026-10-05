@@ -13,7 +13,8 @@ class ImagemagickAT6 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fda55aca77591318cd95f0b396826fb705b6f0da744244dc9f7f12339cbd600"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "46bda3a232a95f370ac046c699d07683fa2a6261998c02dbb689f7cbef2b122f"
   end
 
   keg_only :versioned_formula
@@ -45,7 +46,7 @@ class ImagemagickAT6 < Formula
 
   def install
     # Avoid references to shim
-    inreplace Dir["**/*-config.in"], "@PKG_CONFIG@", Formula["pkg-config"].opt_bin/"pkg-config"
+    inreplace Dir["**/*-config.in"], "@PKG_CONFIG@", formula_opt_bin("pkg-config")/"pkg-config"
     # versioned stuff in main tree is pointless for us
     inreplace "configure", "${PACKAGE_NAME}-${PACKAGE_BASE_VERSION}", "${PACKAGE_NAME}"
 
