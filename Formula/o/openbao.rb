@@ -13,7 +13,8 @@ class Openbao < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8feec072bc4f6120997f9b3f26a03aa9591e0ee023f569b3d17ea11a771df91d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dbf8ec37f0196dddb80e35eabb21ffe739f660068e2282457bee54ff15ca96a0"
   end
 
   depends_on "go" => :build
