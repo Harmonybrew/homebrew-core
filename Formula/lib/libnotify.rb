@@ -7,7 +7,8 @@ class Libnotify < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "52e08373b3fd243bca233c3ac422b0e1da96bfce488259e728c905ff67d4e503"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "80d95d345f6ca6793e721ba0d05e8539784ec6e60220832e40b3729484e1d12a"
   end
 
   depends_on "docbook-xsl" => :build
