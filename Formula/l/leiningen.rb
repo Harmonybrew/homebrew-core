@@ -7,7 +7,8 @@ class Leiningen < Formula
   head "https://github.com/technomancy/leiningen.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa94100d4fe85e3edbc7b0854269cff11721c36ac0c81c6619030acf8a863474"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ecb680a76389553709b9346793c17505e97d74c98864bc13b36d6b953a480da1"
   end
 
   depends_on "openjdk"
