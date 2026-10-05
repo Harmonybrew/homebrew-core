@@ -19,12 +19,21 @@ class Reasonix < Formula
 
   depends_on "go" => :build
 
-  patch do
-    file "Patches/reasonix/0001-disable-self-upgrade.patch"
-  end
+  # Harmonybrew-only tap patches (upstream homebrew-core carries no patches for
+  # this formula); guard them to OHOS so non-OHOS evaluation stays untouched.
+  if OS.ohos?
+    # Disable the CLI's built-in `reasonix upgrade`/`update` command so a
+    # Homebrew-managed install can only be upgraded through `brew upgrade reasonix`.
+    patch do
+      file "Patches/reasonix/0001-disable-self-upgrade.patch"
+    end
 
-  patch do
-    file "Patches/reasonix/0002-use-tmpdir-for-config-locks.patch"
+    # OpenHarmony has no writable OS-wide /tmp, so resolve the config-lock
+    # directory through os.TempDir() (per-user TMPDIR / app cache dir) instead
+    # of the hardcoded /tmp path.
+    patch do
+      file "Patches/reasonix/0002-use-tmpdir-for-config-locks.patch"
+    end
   end
 
   def install
