@@ -6,17 +6,24 @@ class TrzszGo < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a49256275693200754034393c5289ae90dc7e61d1d2479a5c8251aff47e905e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cb023e9a4a352c7cf608c629cbe011f973ec8d8631c6ab931a366d6099f1773f"
   end
 
   depends_on "go" => :build
 
   conflicts_with "trzsz", because: "both install `trz`, `tsz` binaries"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w", output: bin/"trz"), "./cmd/trz"
-    system "go", "build", *std_go_args(ldflags: "-s -w", output: bin/"tsz"), "./cmd/tsz"
-    system "go", "build", *std_go_args(ldflags: "-s -w", output: bin/"trzsz"), "./cmd/trzsz"
+    system "go", "build", *std_go_args(output: bin/"trz"), "./cmd/trz"
+    system "go", "build", *std_go_args(output: bin/"tsz"), "./cmd/tsz"
+    system "go", "build", *std_go_args(output: bin/"trzsz"), "./cmd/trzsz"
   end
 
   test do
