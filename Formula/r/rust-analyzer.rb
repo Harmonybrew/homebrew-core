@@ -9,7 +9,8 @@ class RustAnalyzer < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5678f10ce4cfe9b9eee73b67c0f868220748d8ccbf5a4e79ae6fc8bb1d97f9c9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c4ddf4bcabffcf5dc3f6c8006ecb177a6ed3ef103352989a04b4d2551469c99"
   end
 
   depends_on "rust" => :build
