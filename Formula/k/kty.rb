@@ -7,7 +7,8 @@ class Kty < Formula
   head "https://github.com/grampelberg/kty.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bbfcb359c1a5fcd6b24c5058160572fbf96e4c33a3c06c6f74b1b9d024805864"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa6437ccf1d26b1803eb983b038257a68ed26549d7f34df23bba993b5eb8c10d"
   end
 
   depends_on "pkgconf" => :build
@@ -15,6 +16,12 @@ class Kty < Formula
 
   on_linux do
     depends_on "openssl@3"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
