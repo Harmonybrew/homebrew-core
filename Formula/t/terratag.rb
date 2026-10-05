@@ -12,12 +12,18 @@ class Terratag < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/terratag"
+    system "go", "build", *std_go_args, "./cmd/terratag"
   end
 
   test do
-    (testpath/"main.tf").write <<~EOS
+    (testpath/"main.tf").write <<~HCL
       provider "aws" {
         region = "us-east-1"
       }
@@ -26,7 +32,7 @@ class Terratag < Formula
         ami           = "ami-12345678"
         instance_type = "t2.micro"
       }
-    EOS
+    HCL
 
     output = shell_output("#{bin}/terratag -dir #{testpath} " \
                           "-tags '{\"environment\":\"test\",\"owner\":\"brew\"}' -rename=false 2>&1", 1)
