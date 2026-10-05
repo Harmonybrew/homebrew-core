@@ -7,14 +7,20 @@ class OtelCli < Formula
   head "https://github.com/equinix-labs/otel-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f2c1b610037fecd98017ab50f0b4abab393929ad9ce4f98a75f53ebfe59d610"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "61efa4b92e7e870253d11e3aaebc5105030d915363ab73c36f301931ecea4f12"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601}"
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags: :goreleaser)
 
     generate_completions_from_executable(bin/"otel-cli", shell_parameter_format: :cobra)
   end
