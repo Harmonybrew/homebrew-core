@@ -12,7 +12,8 @@ class LibsvgCairo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7c02b387f439c53f1473518ee94f12e8416ca8395e672989613ce9ddec8e984"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "538315a2e42290e2bdc8465629d840b8c798cc72eefc5752f441f54292ad3099"
   end
 
   depends_on "autoconf" => :build
