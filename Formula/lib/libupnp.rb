@@ -16,10 +16,18 @@ class Libupnp < Formula
 
   depends_on "cmake" => :build
 
+  allow_network_access! :test
+
   def install
     # https://github.com/llvm/llvm-project/issues/65557
-    inreplace "upnp/src/genlib/miniserver/miniserver.c", "switch (gMServState)",
-                                                         "switch ((MiniServerState)gMServState)"
+    if OS.ohos?
+      # OHOS clang hits the same enum misuse as old Apple clang; keep this workaround on HarmonyOS.
+      inreplace "upnp/src/genlib/miniserver/miniserver.c", "switch (gMServState)",
+                                                           "switch ((MiniServerState)gMServState)"
+    elsif OS.mac? && DevelopmentTools.clang_build_version < 1700
+      inreplace "upnp/src/genlib/miniserver/miniserver.c", "switch (gMServState)",
+                                                           "switch ((MiniServerState)gMServState)"
+    end
 
     system "cmake", "-S", ".", "-B", "build",
                     "-DUPNP_BUILD_SAMPLES=OFF",
