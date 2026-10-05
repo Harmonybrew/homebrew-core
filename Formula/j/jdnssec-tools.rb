@@ -12,7 +12,8 @@ class JdnssecTools < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c98803317d55076448534d4b04f599d528ca7d54b5ac4498222f3c4b4b80de2e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e00369a461c201e64a23925eed06f4fb178bd7477f313e73a005986fd2bea537"
   end
 
   depends_on "openjdk"
