@@ -7,7 +7,8 @@ class Unshield < Formula
   head "https://github.com/twogood/unshield.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d164bd2891a0ec6b6d94a25287f5c9e78e1acba83cb8d4c2ea378ddd71b8b217"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e3a90394ff215bc542a3dff347dcd458e5a27837696170205878078a61f8f67"
   end
 
   depends_on "cmake" => :build
