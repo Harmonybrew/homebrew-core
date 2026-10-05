@@ -7,7 +7,8 @@ class Htmltest < Formula
   head "https://github.com/wjdp/htmltest.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a23d2424066d7163cc18ac2e6ef24f67ea18f7f8bd12c726b48d68ecdc9d32d4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c69cd2707050c10ba97d6b239608a29710615b331053c600360f199b678f64c1"
   end
 
   depends_on "go" => :build
