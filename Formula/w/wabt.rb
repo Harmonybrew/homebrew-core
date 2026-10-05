@@ -11,7 +11,8 @@ class Wabt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3a118c5fa004c0917cd66f50eafc560dbce57d25d2cc7bd6ae1596a1aa598cc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e77a736875e23968b28fc680f2911be53d258906af3d2e7daa1bd3a766ca3cf2"
   end
 
   depends_on "cmake" => :build
