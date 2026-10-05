@@ -7,7 +7,8 @@ class CloudProviderKind < Formula
   head "https://github.com/kubernetes-sigs/cloud-provider-kind.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae5a9e74296b8e48e37d40e6d7660ef5786c53a6a38d6c5914e5494d5639840a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5fb1bfe1d731e517f89c4d068161cd59c6420000699eaeec2a22874658987654"
   end
 
   depends_on "go" => :build
