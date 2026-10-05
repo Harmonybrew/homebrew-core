@@ -16,13 +16,20 @@ class HelmDocs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4fd2c90a92a81bd5a52e6c58fb1a75f6a8f47c144d6375dd127cbf740e89b44"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c95dc7245abb4f79142c355d43646891feb768da9c388396bbd05eb86e7baac"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}"), "./cmd/helm-docs"
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/helm-docs"
   end
 
   test do
