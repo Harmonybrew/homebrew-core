@@ -6,7 +6,8 @@ class Ppss < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a94c79f47c383f7683538f9b4f4652a37aa325885412abba756a4ba2b298c9f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0bea3074a412211f3b3a607b612e1977962a84a14e3bc8396364cf5914515a1b"
   end
 
   deprecate! date: "2026-07-17", because: :deprecated_upstream
