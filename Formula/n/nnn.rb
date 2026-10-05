@@ -7,7 +7,8 @@ class Nnn < Formula
   head "https://github.com/jarun/nnn.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "019c2eccfcca8f6ce1af73173c0ff06bfb5e2755c80972cea8604d4462614d77"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe405fd2aa05ff301df6345c7a1c910e65fe0017f82454401bd07ed83dfcea88"
   end
 
   depends_on "gnu-sed"
