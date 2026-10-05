@@ -14,8 +14,14 @@ class Yoke < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/yoke"
+    system "go", "build", *std_go_args, "./cmd/yoke"
   end
 
   test do
