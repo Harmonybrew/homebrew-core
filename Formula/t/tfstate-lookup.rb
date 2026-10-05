@@ -6,23 +6,30 @@ class TfstateLookup < Formula
   license "MPL-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "edec617c02eb20d0e2beee592637b7934ffa2350ca529e6952b1c659ee0d46c3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff30dd28329bdd3ee6440400913e9184d5e015520080ff47dfcc48c5cd336228"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/tfstate-lookup"
+    system "go", "build", *std_go_args, "./cmd/tfstate-lookup"
   end
 
   test do
-    (testpath/"terraform.tfstate").write <<~EOS
+    (testpath/"terraform.tfstate").write <<~JSON
       {
         "version": 4,
         "terraform_version": "1.7.2",
         "resources": []
       }
-    EOS
+    JSON
 
     output = shell_output("#{bin}/tfstate-lookup -dump")
     assert_match "{}", output
