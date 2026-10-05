@@ -12,15 +12,22 @@ class Lisette < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "141dbd9a112264b4e19ccb25de44c7445cb4735a6ebbfec4831dbc31c074e694"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "80af7c9350c78d3c0c2a1233a129df34130668b95da03b9bf704fe8552b8205f"
   end
 
   depends_on "rust" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/cli")
 
-    generate_completions_from_executable(bin/"lis", "complete", shells: [:bash, :zsh, :fish])
+    generate_completions_from_executable(bin/"lis", "complete")
   end
 
   test do
