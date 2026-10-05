@@ -8,7 +8,8 @@ class Ttyd < Formula
   head "https://github.com/tsl0922/ttyd.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4baf25558c4edbb21a736c50827947213bcf6219b4a13658291ace20d5dc2f98"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d009f70e2c3ccae5ebb848f300fd77b6f2209ecd6764867cffdc12da0bf04c6"
   end
 
   depends_on "cmake" => :build
