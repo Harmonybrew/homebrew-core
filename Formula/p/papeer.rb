@@ -6,8 +6,8 @@ class Papeer < Formula
   license "GPL-3.0-only"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f6714ccff1ab97307f7c2602102b2361bee243894557eceac163d3f383c718f"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f24498247a65edd8471c9f86d07711bf241c6fea3375682056581ed7bd2b8e5c"
   end
 
   depends_on "go" => :build
