@@ -2,7 +2,6 @@ class ScalaAT213 < Formula
   desc "JVM-based programming language"
   homepage "https://www.scala-lang.org/"
   url "https://github.com/scala/scala/releases/download/v2.13.18/scala-2.13.18.tgz"
-  mirror "https://www.scala-lang.org/files/archive/scala-2.13.18.tgz"
   sha256 "1834d09fd5c78ec77e9a933ab76c724280a8ec9595a332a6112823787a9ac3e6"
   license "Apache-2.0"
   revision 1
@@ -13,7 +12,8 @@ class ScalaAT213 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "323cdc373807f582291349339a6d2d7929460c8df8c3ad4bcbee6a734da08bfb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "57c0797b9e486387035a2c7222a82721bf4c092933ecb3dfd5676bf1ed4b6b55"
   end
 
   keg_only :versioned_formula
