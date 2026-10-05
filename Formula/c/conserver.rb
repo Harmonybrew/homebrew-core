@@ -11,7 +11,8 @@ class Conserver < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ac4f36a1f187d86e87ea0ce1336da6caa9a1039e63bb185a52bf7b26c7e48f9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e36e02a42d01b0a114019d1a4c64a86175af95b30e543102568ccd1f523ef828"
   end
 
   # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
