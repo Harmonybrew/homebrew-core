@@ -17,6 +17,12 @@ class NewrelicCli < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["PROJECT_VER"] = version
     system "make", "compile-only"
