@@ -16,7 +16,8 @@ class IcarusVerilog < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6181affd7e96c128fc7d38ff5bf3455416bc582464348e6a84565d08c51917b2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "007528974c71fdf69d23aecde70ca7d9af6c2f38fc5bf0e626ca2f7257c4724f"
   end
 
   depends_on "autoconf" => :build
@@ -35,7 +36,7 @@ class IcarusVerilog < Formula
   def install
     system "autoconf"
     system "./configure", "--prefix=#{prefix}"
-    system "make", "install", "BISON=#{Formula["bison"].opt_bin}/bison"
+    system "make", "install", "BISON=#{formula_opt_bin("bison")}/bison"
   end
 
   test do
