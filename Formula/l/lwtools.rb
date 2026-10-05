@@ -5,14 +5,13 @@ class Lwtools < Formula
   sha256 "9bb97e987d486d7abd85d04cb98a53f666f02785c108647b795c4a111c5eb09f"
   license "GPL-3.0-only"
 
-  livecheck do
-    url "https://www.lwtools.ca/releases/lwtools/"
-    regex(/href=.*?lwtools[._-]v?(\d+(?:\.\d+)+)\.t/i)
-  end
-
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "4c9abd15663c1dd71dbe965d46dc7858186e4f6a4b6c1718bf984598c9d021d6"
   end
+
+  # TODO: Can be considered for undeprecation if upstream verifies checksum change
+  deprecate! date: "2026-09-18", because: :checksum_mismatch
+  disable! date: "2027-09-18", because: :checksum_mismatch
 
   def install
     system "make"
