@@ -1,19 +1,26 @@
 class Scilla < Formula
   desc "DNS, subdomain, port, directory enumeration tool"
-  homepage "https://github.com/edoardottt/scilla"
+  homepage "https://edoardottt.com/"
   url "https://github.com/edoardottt/scilla/archive/refs/tags/v1.3.4.tar.gz"
   sha256 "f1a738745a2b45aa1dd37e1754a186bc08fb186f01e241257c7ae5a176eb7d44"
   license "GPL-3.0-or-later"
   head "https://github.com/edoardottt/scilla.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b45a9e46a1bfedd8e0767101a464581bad62cf9aa29a2b07175d268225d6fcd0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "312ab8a018dfd19627a5518203976750b422d7340befbf52deedece67900aca7"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/scilla"
+    system "go", "build", *std_go_args, "./cmd/scilla"
   end
 
   test do
