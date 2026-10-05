@@ -16,9 +16,14 @@ class Qrcp < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/claudiodangelis/qrcp/version.version=#{version}
       -X github.com/claudiodangelis/qrcp/version.date=#{time.iso8601}
     ]
