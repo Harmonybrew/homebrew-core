@@ -7,7 +7,8 @@ class Yj < Formula
   head "https://github.com/sclevine/yj.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b03fc4d6fcae4283ef3fc509bcb422c91e818277e9910b2bb98c1c487dc5d04f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a1f2ab020119aec583f8e9077697d8531e151f30806568c3b5d93c39d74fa95"
   end
 
   depends_on "go" => :build
