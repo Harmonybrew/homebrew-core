@@ -1,6 +1,6 @@
 class Dolt < Formula
   desc "Git for Data"
-  homepage "https://github.com/dolthub/dolt"
+  homepage "https://www.dolthub.com"
   url "https://github.com/dolthub/dolt/archive/refs/tags/v2.3.5.tar.gz"
   sha256 "30b0d853c87a1c7c2a1959b448fd41dadc1c0f4d2c458ebd22893a5fc68bda27"
   license "Apache-2.0"
@@ -19,13 +19,17 @@ class Dolt < Formula
   depends_on "go" => :build
   depends_on "icu4c@78"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download", "-C", "go"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "1"
 
-    system "go", "build", "-C", "go", *std_go_args(ldflags: "-s -w"), "./cmd/dolt"
+    system "go", "build", "-C", "go", *std_go_args, "./cmd/dolt"
 
-    (var/"log").mkpath
-    (var/"dolt").mkpath
     (etc/"dolt").mkpath
     touch etc/"dolt/config.yaml"
   end
