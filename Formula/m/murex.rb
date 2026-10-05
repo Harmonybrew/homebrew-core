@@ -12,13 +12,20 @@ class Murex < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "95d4f9e5992fa670a3b10c2628a132600bdb954e5005da3e8b8ecab9f10e0139"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2155c8e12286b6c476be421078adc168f8afd0f5c2e5e27c48de7088ff188472"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
