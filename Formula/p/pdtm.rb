@@ -7,7 +7,8 @@ class Pdtm < Formula
   head "https://github.com/projectdiscovery/pdtm.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0f81640a3c96b7998e64c0e9a27b9b6e5534461f1965ad6a232abb36136a37c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b585e20f1dccc5a14ebf30c05737730f235f4ed8cc719f7aaf40684bffc1575"
   end
 
   depends_on "go" => :build
