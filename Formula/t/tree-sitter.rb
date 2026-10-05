@@ -14,7 +14,8 @@ class TreeSitter < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "13fdeaa31b7b525af252310119aaabf7f7485f293c686d3aa787e7cc98c48d84"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "af4510fba6e9e4956175e7cca756433df3f4b9329716a53a23fa1cc7cee5c0ab"
   end
 
   deny_network_access!
