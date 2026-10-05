@@ -1,19 +1,26 @@
 class Tproxy < Formula
   desc "CLI tool to proxy and analyze TCP connections"
-  homepage "https://github.com/kevwan/tproxy"
+  homepage "https://go-zero.dev"
   url "https://github.com/kevwan/tproxy/archive/refs/tags/v0.9.2.tar.gz"
   sha256 "5376816b6f5d7765b401f74d3feb78fbf307cb6b725627b2e953ff9d02e8dc53"
   license "MIT"
   head "https://github.com/kevwan/tproxy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a790ee963ff5946414868f55fb1db5e0c7b239347b4caa51873035dee14567b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "61d76e641c3e77ea04902dc593961dc344b9f0adbe2b6b8a53e1605603cca767"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
