@@ -16,7 +16,8 @@ class GtkDoc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6977001d15268c8bdb98bd952567fec2d8330bc943c765d79359e1ce1e3aff1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a51983cc7c369b9665dd1d0a3c6e1963b0b74083cf55dd7593e7adb4008ae7bf"
   end
 
   depends_on "meson" => :build
@@ -44,9 +45,9 @@ class GtkDoc < Formula
 
   def install
     # To avoid recording pkg-config shims path
-    ENV.prepend_path "PATH", Formula["pkgconf"].bin
+    ENV.prepend_path "PATH", formula_opt_bin("pkgconf")
 
-    venv = virtualenv_create(libexec, "python3.14")
+    venv = virtualenv_create(libexec, python3)
     venv.pip_install resources
     ENV.prepend_path "PATH", libexec/"bin"
 
