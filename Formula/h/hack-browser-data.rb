@@ -7,7 +7,8 @@ class HackBrowserData < Formula
   head "https://github.com/moonD4rk/HackBrowserData.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b27f3c75e6d0bab3c505a838d8df409b455f99334cdfec567914b5f3b84413cc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "754e3978d94f9479c363b52ed7a2e31de325e675fd3428ceae7c1aa48805e04d"
   end
 
   depends_on "go" => :build
