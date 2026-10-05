@@ -7,14 +7,21 @@ class Terrahash < Formula
   head "https://github.com/ned1313/terrahash.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6bcd1bb3c645f988a62a450b350b6ca01b9719df97be3dd04bcbf510c4f7a6fb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1647baa4f01dc6a4a161442742bec0ca32b3ee6a0319a3dbf299c5933efb9137"
   end
 
   depends_on "go" => :build
   depends_on "opentofu" => :test
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
 
     generate_completions_from_executable(bin/"terrahash", shell_parameter_format: :cobra)
   end
