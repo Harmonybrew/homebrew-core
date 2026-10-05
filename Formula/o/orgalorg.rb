@@ -12,7 +12,8 @@ class Orgalorg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "922efa24115be4ea9bca9b8a8dfd1fa128c2b74fd6bffc370aec7e80cb546c1d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fe34a1b7a9e3b05c21e48371d407c0338c95db9569704e3eb28bab25bcf8e46"
   end
 
   depends_on "go" => :build
