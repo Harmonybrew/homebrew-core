@@ -11,6 +11,9 @@ class RbenvChefdk < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "65c2794382e8112350e536940748f89e0a97cd8b66fb9d1add3918ddae626f58"
   end
 
+  deprecate! date: "2026-07-17", because: :deprecated_upstream
+  disable! date: "2027-01-17", because: :deprecated_upstream
+
   depends_on "rbenv"
 
   def install
