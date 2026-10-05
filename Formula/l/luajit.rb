@@ -32,7 +32,8 @@ class Luajit < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "930c025270577b8da3b6937fd64c828e37ae29258790c05b1e169fd04774c77e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1358550bd65e8c03534d8d6d88047df77a4f065c7a688267040a186f6690d4b2"
   end
 
   def install
