@@ -4,6 +4,7 @@ class Ndpi < Formula
   url "https://github.com/ntop/nDPI/archive/refs/tags/6.0.tar.gz"
   sha256 "21fc40cab5505942c0b21d9bbaf73e9adf8162ddfe782e4cd072cab855a2eda9"
   license "LGPL-3.0-or-later"
+  compatibility_version 1
   head "https://github.com/ntop/nDPI.git", branch: "dev"
 
   bottle do
