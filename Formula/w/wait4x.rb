@@ -6,10 +6,17 @@ class Wait4x < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e10bf6321a87804587718abe97bb248c47b124073871e02933755f20c0bb8db4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27ee6217ead17a2679d07c676c2581e5ebe78b18decd05cff3a9dbb6edd09073"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "make", "build"
