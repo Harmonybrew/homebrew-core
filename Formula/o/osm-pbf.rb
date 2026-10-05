@@ -6,7 +6,8 @@ class OsmPbf < Formula
   license "LGPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ab37a06c6f93505a046f3ebdc04427e48bc06068e1bc3749f2e18eff0de02a1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb6f01cc8ca87dbece587e773ed9162e32b23c608b5f4108f1046502f9a46f39"
   end
 
   depends_on "cmake" => :build
@@ -16,6 +17,8 @@ class OsmPbf < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
