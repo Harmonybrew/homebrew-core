@@ -6,7 +6,8 @@ class Tmx < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "539ec6ecb21f77e022b990fc775abd23de649a1d6a0b7ef6e4aac38733e44b69"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a6be627d98884d93b269259ab4dab3bba0044fbb0353c564f7d318cab93503d"
   end
 
   depends_on "cmake" => :build
@@ -16,6 +17,8 @@ class Tmx < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args
