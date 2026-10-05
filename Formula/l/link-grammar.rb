@@ -7,7 +7,8 @@ class LinkGrammar < Formula
   head "https://github.com/opencog/link-grammar.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "da0008159c6cf2d23315407450fd335a6bda7e9bfaeb6862d806deed7ac866ec"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "582c7a22be9ef05d354a3a12efba9e8b2c501640c174bd09380b220061bf7828"
   end
 
   depends_on "ant" => :build
@@ -35,7 +36,7 @@ class LinkGrammar < Formula
 
     # Work around error due to install using detected path inside Python formula.
     # install: .../site-packages/linkgrammar.pth: Operation not permitted
-    site_packages = prefix/Language::Python.site_packages("python3.14")
+    site_packages = prefix/Language::Python.site_packages(python3)
     system "make", "install", "pythondir=#{site_packages}",
                               "pyexecdir=#{site_packages}"
   end
