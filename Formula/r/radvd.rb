@@ -6,7 +6,8 @@ class Radvd < Formula
   license "radvd"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d609a44da947a265ea71cf7206491ab007e3fdce852167c7797047dd5f66370"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "667947301f3a3fac0bc585d21e3cc8bf678c1224014826164c513985c4c6fc81"
   end
 
   head do
@@ -29,7 +30,7 @@ class Radvd < Formula
   end
 
   test do
-    (testpath/"radvd.conf").write <<~EOS
+    (testpath/"radvd.conf").write <<~CONF
       # Example config
       interface lo
       {
@@ -68,7 +69,7 @@ class Radvd < Formula
               AdvDNSSLLifetime 30;
           };
       };
-    EOS
+    CONF
     system sbin/"radvd", "-cC", testpath/"radvd.conf"
   end
 end
