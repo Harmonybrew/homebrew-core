@@ -7,7 +7,8 @@ class RapidfuzzCpp < Formula
   head "https://github.com/rapidfuzz/rapidfuzz-cpp.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "98e8eb85ffbd00d6a72fcfecc6a4fd8a6f5308e1879b6dfa769066a8014489bf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "082dcd30f4cbfa4a2033c5f503436a387a7fa8034c38e2d249cd3171ed3dbe09"
   end
 
   depends_on "cmake" => :build
