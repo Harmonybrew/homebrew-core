@@ -11,6 +11,10 @@ class PegMarkdown < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "72529ed0a2374185387f331810b5192bf9d06eae1deecac36f650ec3c08e89a2"
   end
 
+  # https://github.com/jgm/peg-markdown/commit/0e0e9e5d7b5e133bd28849e1d72e9636a3b49109
+  deprecate! date: "2026-07-16", because: :unmaintained
+  disable! date: "2026-10-16", because: :unmaintained
+
   depends_on "pkgconf" => :build
   depends_on "glib"
 
