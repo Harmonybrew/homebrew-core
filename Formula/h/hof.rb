@@ -14,7 +14,8 @@ class Hof < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a85d4873203db3a9d51e663c28aa92e49bf0c91ceada63dac5eb38bc91f7bbf8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f71b2b004347784d4d206dd717cf6557d7c847d95752ad943edc27955f2e1e6"
   end
 
   depends_on "go" => :build
