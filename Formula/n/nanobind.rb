@@ -7,7 +7,8 @@ class Nanobind < Formula
   head "https://github.com/wjakob/nanobind.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "74fdc5c1621c66e3dd046abf646c26f512927868a38dbc5f681ad2eccd2d8617"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "63236cb218facefd4ecea17fdd342e8e3ea0664e8c0278a4bb34269dac88974d"
   end
 
   depends_on "cmake" => [:build, :test]
