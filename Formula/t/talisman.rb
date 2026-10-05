@@ -13,13 +13,20 @@ class Talisman < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a16c1c9553ab76a19f5d52166a571d6cd8a1b61bd5fb8d997528abc024a7213"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4a12f5f51a054505ab65b1a91c95ee52b9f5ca4f77af204f87655bc700011c2"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.Version=#{version}"), "./cmd"
+    system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}"), "./cmd"
   end
 
   test do
