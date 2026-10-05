@@ -7,7 +7,8 @@ class Mox < Formula
   head "https://github.com/mjl-/mox.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c906edce6e7837dc5176a730987ebe8e08f320fb566877a3e5493e987bf7e6c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "76c8e3091984d3b084e750b9f462b604727584e6079c0c40cd67eb7213a0d29a"
   end
 
   depends_on "go" => :build
