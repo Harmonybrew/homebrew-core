@@ -6,10 +6,13 @@ class Libaegis < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5bc87294693fba188f47d4bfc2f00f12f0aca42883170a9de5c3fbcbed5512e7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0ef18d8d45e92d6d9f9f51c274115eaf6b648474547c0ae682c9be40c1bfe80"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     # The library contains multiple implementations, from which the most optimal is
