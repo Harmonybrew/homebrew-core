@@ -15,16 +15,14 @@ class KymaCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6113f18de9d5b12e8e3b23c88fa94953485414b1a8dc34223a70a5ea0f342eba"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26abebfe7e40ec4dc7a220befaad2d8ac6aa6574ce75ad67940b88a3fae86623"
   end
 
   depends_on "go" => :build
 
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/kyma-project/cli.v#{version.major}/internal/cmd/version.version=#{version}
-    ]
+    ldflags = %W[-X github.com/kyma-project/cli.v#{version.major}/internal/cmd/version.version=#{version}]
 
     system "go", "build", *std_go_args(output: bin/"kyma", ldflags:)
 
