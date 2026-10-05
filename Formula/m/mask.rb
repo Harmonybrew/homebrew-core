@@ -6,7 +6,8 @@ class Mask < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "be5bf25d26b6feef0962d5696e77840da573e4111c53b50ac4602dbc8705ee27"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "248f65e1bf638bede35b66bdd3f6d450e166f6f3964ef0c58af926e4751c1a44"
   end
 
   depends_on "rust" => :build
