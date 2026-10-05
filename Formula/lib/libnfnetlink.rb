@@ -12,7 +12,8 @@ class Libnfnetlink < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ca278e6761d216d7316c1f59169a71bf54ea5d11735b09aefba35422ecd0671"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "42657b0d4e6301cb7026272559d002c25e98776ceb51139c8e79759e3156c92f"
   end
 
   depends_on :linux
@@ -34,6 +35,11 @@ class Libnfnetlink < Formula
       }
     C
 
-    system ENV.cc, "-D__MUSL__", "test.c", "-I#{include}", "-L#{lib}", "-lnfnetlink", "-o", "test"
+    # Harmonybrew: musl-based OHOS needs __MUSL__ defined explicitly (upstream glibc does not).
+    if OS.ohos?
+      system ENV.cc, "-D__MUSL__", "test.c", "-I#{include}", "-L#{lib}", "-lnfnetlink", "-o", "test"
+    else
+      system ENV.cc, "test.c", "-I#{include}", "-L#{lib}", "-lnfnetlink", "-o", "test"
+    end
   end
 end
