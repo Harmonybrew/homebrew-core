@@ -8,12 +8,19 @@ class Minikube < Formula
   head "https://github.com/kubernetes/minikube.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4af141ee204d27d9fbb1c8fd4444eb670095e6c0a09274a9ef4c9a327a392251"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "305e8f7d9bd6620f4a5f112f1e56150245ba51a48e5a8b8fdc282a55e823010e"
   end
 
   depends_on "go" => :build
   depends_on "go-bindata" => :build
   depends_on "kubernetes-cli"
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
@@ -25,7 +32,8 @@ class Minikube < Formula
       ENV.append "GOFLAGS", "-buildmode=pie"
     end
 
-    system "make"
+    # override the Makefile's pinned toolchain to build with brew's `go`
+    system "make", "GOTOOLCHAIN=local"
     bin.install "out/minikube"
 
     generate_completions_from_executable(bin/"minikube", shell_parameter_format: :cobra)
