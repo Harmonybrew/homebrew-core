@@ -6,7 +6,8 @@ class Overarch < Formula
   license "EPL-1.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d9123cc0790f10a5013cedf0887013f495db4812541cd10d81d8dd539e1153a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a080b87e7bdc60de11403e0df66819d4c756741066ecae494866ebae8045f11d"
   end
 
   head do
