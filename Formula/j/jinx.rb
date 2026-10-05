@@ -1,16 +1,19 @@
 class Jinx < Formula
   desc "Embeddable scripting language for real-time applications"
-  homepage "https://github.com/JamesBoer/Jinx"
+  homepage "https://jamesboer.github.io/Jinx/"
   url "https://github.com/JamesBoer/Jinx/archive/refs/tags/v1.3.11.tar.gz"
   sha256 "58ca494e965b799e7296c4dc98936230fdc97f0072e78d6f658c976c0cfaa6f5"
   license "MIT"
   head "https://github.com/JamesBoer/Jinx.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a1ae27b5da77eb0099d60ec27a40eb603f0f5c941813094c8ba212eba13c6ca6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "23c61aa1c2d46d4c643bb3e7fe3c69e8f19a11812b01e4766637d1b5dddba09e"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     # disable building tests
