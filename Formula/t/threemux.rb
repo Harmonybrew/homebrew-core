@@ -7,7 +7,8 @@ class Threemux < Formula
   head "https://github.com/aaronjanse/3mux.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c10dc10fad2f3f1c1ba614bbb03166da6586f08c9a576670c6741944572429a0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "735eb0a8abf394ea1c1877049aad5c749a8376e69d3feea80dae0046aa1e377a"
   end
 
   depends_on "go" => :build
