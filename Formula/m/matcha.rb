@@ -12,6 +12,13 @@ class Matcha < Formula
 
   depends_on "go" => :build
 
+  # `test do` fetches live RSS feeds, so tests need network access.
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     system "go", "build", *std_go_args(ldflags: "-s -w")
   end
