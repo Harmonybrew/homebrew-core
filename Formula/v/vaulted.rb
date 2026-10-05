@@ -7,13 +7,20 @@ class Vaulted < Formula
   head "https://github.com/miquella/vaulted.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "97f6e889ca7e1235d854df41b467f55f3c93ffc5222042c917a64eff74404cfe"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3bcd7415c47a8ab7bc8854d08af1d04f1326b36f11a3ac45d8e90c7325960766"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
     man1.install Dir["doc/man/vaulted*.1"]
   end
 
