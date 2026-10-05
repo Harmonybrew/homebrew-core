@@ -11,7 +11,8 @@ class Qdbm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c9782aa9ac9a0266971342663df668c3207b43560bf629ed3778b50c9f70bed"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "50159331d60a5732acaa84d7e4e2d7f70fdd531e40e18ba166a401b902416281"
   end
 
   # Last release on 2007-12-22. Succeeded by tokyo-cabinet -> kyoto-cabinet -> tkrzw
