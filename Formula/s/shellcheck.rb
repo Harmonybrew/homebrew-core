@@ -9,7 +9,8 @@ class Shellcheck < Formula
   head "https://github.com/koalaman/shellcheck.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f057fd641cd857f6e0ab36ccc6f002e4bd449a1d43ea41b834c7acc383325b8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "19ce5d11a0cabe35e61d1d03cae9ca6ffd2fb8594a2a8225160eac973f6babab"
   end
 
   depends_on "cabal-install" => :build
