@@ -7,7 +7,8 @@ class Tscriptify < Formula
   head "https://github.com/tkrajina/typescriptify-golang-structs.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6bc3a6554bee7323f23734af18eb01b81746eb622e953e95ede4a1f1fc657b39"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "008d0bf251440942eeb761fefa7bd4d276409190ba0ae61602798cbdcb69237e"
   end
 
   depends_on "go" => [:build, :test]
