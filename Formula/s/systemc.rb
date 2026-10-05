@@ -11,7 +11,8 @@ class Systemc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed1fee4b946b2e5ed2c92977df2540b297c802ccf9603c4c5ac824af532df3f2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4390b53012310806304804d5d4485f1ecf3b855723f4999615b04f83241903c"
   end
 
   # HarmonyOS keeps the autotools toolchain it was packaged with; upstream
