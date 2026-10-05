@@ -6,7 +6,8 @@ class MagicEnum < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7117adb9f59ff7c3c60a3659205d5a6e10f35a755205541c50c3b5060554c8e3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "94fdf8534df25b9c41a2dc34fd7aae9a9456f6081ae553011f07c0218ad47967"
   end
 
   depends_on "cmake" => :build
