@@ -6,21 +6,27 @@ class RailsMcpServer < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "93b90c68ebd2ab4bc3a7fc76c6af79c73763bdc3f708d7719fffd9649d0b80e3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e207119b7866d2599e13cb1481f39b3b7f99266692516ce38faccc57813cc09a"
   end
 
   depends_on "openssl@3"
   depends_on "ruby"
 
+  deny_network_access!
+
+  def fetch
+    ENV["BUNDLE_PATH"] = ".bundle"
+
+    system "bundle", "cache", "--no-install"
+  end
+
   def install
-    ENV["BUNDLE_FORCE_RUBY_PLATFORM"] = "1"
-    ENV["BUNDLE_VERSION"] = "system" # Avoid installing Bundler into the keg
-    ENV["BUNDLE_WITHOUT"] = "development test"
     ENV["GEM_HOME"] = libexec
 
-    system "bundle", "install"
+    system "bundle", "install", "--local"
     system "gem", "build", "#{name}.gemspec"
-    system "gem", "install", "#{name}-#{version}.gem"
+    system "gem", "install", "--ignore-dependencies", "#{name}-#{version}.gem"
 
     bin.install libexec/"bin/rails-mcp-server"
     bin.env_script_all_files(libexec/"bin", GEM_HOME: ENV["GEM_HOME"])
