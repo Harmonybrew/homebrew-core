@@ -13,9 +13,14 @@ class Tygo < Formula
 
   depends_on "go" => [:build, :test]
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/gzuidhof/tygo/cmd.version=#{version}
       -X github.com/gzuidhof/tygo/cmd.commit=#{Utils.git_head}
       -X github.com/gzuidhof/tygo/cmd.commitDate=#{time.iso8601}
