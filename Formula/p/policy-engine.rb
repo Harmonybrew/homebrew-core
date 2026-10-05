@@ -7,13 +7,20 @@ class PolicyEngine < Formula
   head "https://github.com/snyk/policy-engine.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2001b0497820b39ed4aef1113e514b7de83aa7697b7762c516496ef32b381654"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7904c5be7406052011ae00a1e2f54c1bf4ead14c3d78071a37fb65241b5e4da"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/snyk/policy-engine/pkg/version.Version=#{version}"
+    ldflags = "-X github.com/snyk/policy-engine/pkg/version.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"policy-engine", shell_parameter_format: :cobra)
