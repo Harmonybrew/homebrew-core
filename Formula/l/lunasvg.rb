@@ -6,11 +6,14 @@ class Lunasvg < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ebbbff61a88ffaa3ebd217eff6ed1aef1d16f65420788f0f1b270edccbab8d75"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b36441416bfc7d8e58b28b0df5dc66918e49753c7ceb35bf87bf8f6c8b465399"
   end
 
   depends_on "cmake" => :build
   depends_on "plutovg"
+
+  deny_network_access!
 
   def install
     args = %w[
@@ -29,9 +32,9 @@ class Lunasvg < Formula
     args = %W[
       -std=c++11
       -I#{include}/lunasvg
-      -I#{Formula["plutovg"].opt_include}/plutovg
+      -I#{formula_opt_include("plutovg")}/plutovg
       -L#{lib}
-      -L#{Formula["plutovg"].opt_lib}
+      -L#{formula_opt_lib("plutovg")}
       -llunasvg
       -lplutovg
     ]
