@@ -7,7 +7,8 @@ class ContentfulCli < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f0cca1939257348d87d3dc59192b86b6d713df153d8085c5ae4052522bad996"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "31f16e579eaffffd2b05fa5c7a6b7664db9536c60a18743fb2536590c0348dc3"
   end
 
   depends_on "node"
