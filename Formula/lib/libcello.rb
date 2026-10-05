@@ -4,7 +4,7 @@ class Libcello < Formula
   url "https://libcello.org/static/libCello-2.1.0.tar.gz"
   sha256 "49acf6525ac6808c49f2125ecdc101626801cffe87da16736afb80684b172b28"
   license "BSD-2-Clause"
-  head "https://github.com/orangeduck/libCello.git", branch: "master"
+  head "https://github.com/orangeduck/Cello.git", branch: "master"
 
   livecheck do
     url :homepage
@@ -12,7 +12,8 @@ class Libcello < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85b8cc39c6a3b5439b0e70f97720d20390618f46c6e18f53b1d474a195a87930"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "21e6b50c0b302359f728c723072db418c8faabded229507531279322d163e7da"
   end
 
   def install
