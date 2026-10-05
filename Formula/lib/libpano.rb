@@ -12,7 +12,8 @@ class Libpano < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "34c39b15ab33db6fbb8d063efb250e0a46dd19042ac741c1b7bdef0a8f08faa7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "20b5b21a0ddf632d0a16645a0e731afc7a11a73d95026aaf51cea5bd76ebf3e5"
   end
 
   depends_on "cmake" => :build
