@@ -7,7 +7,8 @@ class Lux < Formula
   head "https://github.com/iawia002/lux.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7870590ddc5aa6e570643adc5f8f8f1e6561ffdbd4a0b4abc6c0332205646a2b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec2f40caeb6d1a2dd768b37dd1dcfb1afbb252cfe5367d9d6b205b32ed80cb6c"
   end
 
   depends_on "go" => :build
