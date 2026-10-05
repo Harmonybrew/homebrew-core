@@ -12,13 +12,20 @@ class ImmichGo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2af999a93d0d9c6108f3f565a3386d21587c1468ebef9819e04b37f963e8eea5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fec10fb1ba6e1a82ef5e870fc80a0ed209ba5343a0df61a4db86e7439781b149"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/simulot/immich-go/app.Version=#{version}"
+    ldflags = "-X github.com/simulot/immich-go/app.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"immich-go", shell_parameter_format: :cobra)
