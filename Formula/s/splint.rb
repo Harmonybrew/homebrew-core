@@ -21,7 +21,8 @@ class Splint < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8dacfc9e36a92d7a67cb0d82d5666da4ff80f8670acf99d0a2461f28bb98122"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "77ed399e0d48dfb299f1ff4f754027022065baaac27b024f099efe2f3e80368a"
   end
 
   head do
@@ -43,7 +44,7 @@ class Splint < Formula
       system "./bootstrap"
     else
       args = ["--mandir=#{man}"]
-      args << "LEXLIB=#{Formula["flex"].opt_lib}/libfl.so" if OS.linux?
+      args << "LEXLIB=#{formula_opt_lib("flex")}/libfl.so" if OS.linux?
       # Help old config scripts identify arm64 linux
       args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm64?
     end
