@@ -9,7 +9,8 @@ class Opendoor < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "12cb5f20bf9c0c2e109437b3687f274c975ba75a527c294385a126e833a1757b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8b5cf7bbb67ff02989cde1e78ad5e09b8330463f309b62dfcef10cc26b0e11c"
   end
 
   depends_on "python@3.14"
