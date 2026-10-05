@@ -11,6 +11,13 @@ class ClaudeCodeTemplates < Formula
 
   depends_on "node"
 
+  # The 1.29.6 npm tarball still declares 1.29.4 in cli-tool/package.json,
+  # which makes `cct --version` report a stale version. Sync the bundled
+  # metadata with the formula version before `npm pack` repacks the package.
+  patch do
+    file "Patches/claude-code-templates/0001-sync-cli-tool-package-version.patch"
+  end
+
   def install
     system "npm", "install", *std_npm_args(ignore_scripts: false)
     bin.install_symlink libexec.glob("bin/*")
@@ -23,8 +30,7 @@ class ClaudeCodeTemplates < Formula
   end
 
   test do
-    # TODO: recover version test in next release
-    # assert_match version.to_s, shell_output("#{bin}/cct --version")
+    assert_match version.to_s, shell_output("#{bin}/cct --version")
 
     output = shell_output("#{bin}/cct --command testing/generate-tests --yes")
     assert_match "Successfully installed 1 components", output
