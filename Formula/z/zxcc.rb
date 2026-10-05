@@ -11,15 +11,18 @@ class Zxcc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5d033c1ce8fb9d2498b75e66f371537c212114fd721788bf71a85268b1c2088"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "79d113c726c3b659041cd0768efb4ff6cdbf0d98a7dcc56b26ca80d2542e87c1"
   end
 
   uses_from_macos "ncurses"
 
+  deny_network_access!
+
   def install
     args = []
     # Help old config scripts identify arm64 linux
-    args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+    args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm64?
 
     system "./configure", *args, *std_configure_args
     system "make", "install"
