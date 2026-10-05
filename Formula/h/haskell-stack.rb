@@ -12,7 +12,8 @@ class HaskellStack < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d968b1d5228fac472db0977debe1d5f4f09cab55983d6ba0679dac3937663d4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "475e8caab3f3887a7c8eb557b6ca44004289648d6454148f52d9d295877280f1"
   end
 
   depends_on "cabal-install" => :build
@@ -29,12 +30,12 @@ class HaskellStack < Formula
     # Remove locked dependencies which only work with a single patch version of GHC.
     # If there are issues resolving dependencies, then can consider bootstrapping with stack instead.
     (buildpath/"cabal.project").unlink
-    (buildpath/"cabal.project").write <<~EOS
+    (buildpath/"cabal.project").write <<~CABAL
       packages: .
-    EOS
+    CABAL
 
-    # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    args = ["--allow-newer=base,containers,template-haskell"]
+    # Workaround to build persistent with GHC 9.14, https://github.com/yesodweb/persistent/issues/1619
+    args = ["--allow-newer=template-haskell"]
 
     system "cabal", "v2-update"
     system "cabal", "v2-install", *args, *std_cabal_v2_args
