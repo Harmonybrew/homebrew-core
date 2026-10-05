@@ -7,7 +7,8 @@ class Oxker < Formula
   head "https://github.com/mrjackwills/oxker.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee4de15c42ed274c91606550094800d42022f8e5f318e3c112417d93a399930b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "31def365e2311b9ff0419ff54ddedbf859e54046656cde3fc8a546cfa55ddd36"
   end
 
   depends_on "rust" => :build
