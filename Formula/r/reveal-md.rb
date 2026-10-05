@@ -6,7 +6,8 @@ class RevealMd < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "408105e50b81e323636bcb29acc2f0e183325d8378825994ba936c37a9f805de"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3e875da0c33381198d4f69d06e1cbd9ec0339b68d378248c418c0dbbb5c8046"
   end
 
   depends_on "node"
