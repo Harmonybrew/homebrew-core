@@ -7,13 +7,20 @@ class Svu < Formula
   head "https://github.com/caarlos0/svu.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "653494dd729d6320be2f92fb0810e94be9fca22359ebf437e8f7e6952c64cf83"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0b15dc3169cb79c1e6db08a21e1ac63ff4636cb6f9a081a3d18249db0e42720"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601} -X main.builtBy=#{tap.user} -X main.treeState=clean"
+    ldflags = "-X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601} -X main.builtBy=#{tap.user} -X main.treeState=clean"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"svu", shell_parameter_format: :cobra)
