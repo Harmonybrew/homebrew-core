@@ -16,7 +16,8 @@ class OpenAdventure < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "53863332dd3a6531c5aeaf2248a7d53df10c626b355228bf2e9403f8342a59e9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4af45a0cc6d0bed02cf6b2b17cafb289393f19c9cc002eecd8052000744ca84"
   end
 
   depends_on "asciidoctor" => :build
@@ -35,7 +36,7 @@ class OpenAdventure < Formula
   end
 
   def install
-    venv = virtualenv_create(buildpath, "python3.14")
+    venv = virtualenv_create(buildpath, python3)
     venv.pip_install resources
     system venv.root/"bin/python", "./make_dungeon.py"
     system "make", "advent", "advent.6"
