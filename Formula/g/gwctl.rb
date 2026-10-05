@@ -7,14 +7,20 @@ class Gwctl < Formula
   head "https://github.com/kubernetes-sigs/gwctl.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c334be829a666e7f3e0d02efe58b7689500714033fcda2a0f3934ede746adc46"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "04a1431c1dc6df4b4d07e78692bed9422a31db6c8517227ad92174d1300bef87"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X sigs.k8s.io/gwctl/pkg/version.version=#{version}
       -X sigs.k8s.io/gwctl/pkg/version.gitCommit=#{tap.user}
       -X sigs.k8s.io/gwctl/pkg/version.buildDate=#{time.iso8601}
