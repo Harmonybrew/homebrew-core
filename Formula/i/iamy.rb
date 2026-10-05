@@ -8,7 +8,8 @@ class Iamy < Formula
   head "https://github.com/99designs/iamy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8257f51d7e4c5eb2508969a4e3662af365abe60da83455cbff1c8036bf0aa88e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c0b14dc79c2132cb1edf065302e311471083e93ed8ee9b0b550fd686921ea2e"
   end
 
   depends_on "go" => :build
