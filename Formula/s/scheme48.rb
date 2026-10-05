@@ -11,7 +11,8 @@ class Scheme48 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "229b43f2e357d20a39618c8acefb0811bb4adce54849769b49429ba8fb00a912"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "56e1679787839b5ab5b2aace738de55af5379c667eb85b7b4f6fc6bb6a3d24f3"
   end
 
   conflicts_with "gambit-scheme", because: "both install `scheme-r5rs` binaries"
@@ -33,7 +34,7 @@ class Scheme48 < Formula
   end
 
   test do
-    (testpath/"hello.scm").write <<~SCHEME
+    hello_scm = <<~SCHEME
       (display "Hello, World!") (newline)
     SCHEME
 
@@ -44,7 +45,7 @@ class Scheme48 < Formula
 
     EOS
 
-    assert_equal expected, shell_output("#{bin}/scheme48 -a batch < hello.scm")
+    assert_equal expected, pipe_output("#{bin}/scheme48 -a batch", hello_scm, 0)
   end
 end
 
