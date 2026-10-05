@@ -1,18 +1,19 @@
 class TerragruntAtlantisConfig < Formula
   desc "Generate Atlantis config for Terragrunt projects"
-  homepage "https://github.com/transcend-io/terragrunt-atlantis-config"
+  homepage "https://transcend.io/blog/why-we-use-terragrunt"
   url "https://github.com/transcend-io/terragrunt-atlantis-config/archive/refs/tags/v1.21.1.tar.gz"
   sha256 "eefc48f2bedc11c154c6c7e088bb10316d811b2d6b851b11d37d80f18a28e517"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ac23c19a20910464578b6d45bffa64f15e5d080bed1bb68824328b2e6be3419"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7963577aaafefd5a96175b173722d5aab179bb1bd46033589498393f3c434007"
   end
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
     generate_completions_from_executable(bin/"terragrunt-atlantis-config", shell_parameter_format: :cobra)
   end
 
