@@ -7,13 +7,20 @@ class Tracetest < Formula
   head "https://github.com/kubeshop/tracetest.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9414cd4f41aa507aa4080c73b51d1c8cc6a93db0c257b38bc5ae0b8c24f138f4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "90c2e8ece1e5484883c240921c9ed2d017cd59124bf71472865472e016dfc7f1"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/kubeshop/tracetest/cli/config.Version=#{version}"
+    ldflags = "-X github.com/kubeshop/tracetest/cli/config.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cli"
 
     generate_completions_from_executable(bin/"tracetest", shell_parameter_format: :cobra)
