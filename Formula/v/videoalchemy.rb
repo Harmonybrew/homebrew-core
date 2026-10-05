@@ -7,13 +7,20 @@ class Videoalchemy < Formula
   head "https://github.com/viddotech/videoalchemy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "98d4e9d098f5c78a003ad957c0c8dc927172751e8697d7d6928993bd1d0c8952"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ae03d46b9b332d517aec326d59298d755cee49c610077c481e0cc05f3ca8d60"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version} -X main.date=#{time.iso8601}"
+    ldflags = "-X main.version=#{version} -X main.date=#{time.iso8601}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/compose"
 
     generate_completions_from_executable(bin/"videoalchemy", shell_parameter_format: :cobra)
