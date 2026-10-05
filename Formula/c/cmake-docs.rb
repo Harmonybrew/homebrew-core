@@ -14,11 +14,14 @@ class CmakeDocs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd5ba0967bcbc383ce41f5c8114879d2be9c8ec99946e15c3128366304302602"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0942eab67e6b17399f41944196147f133991dd1d6ea562150ba007830c339640"
   end
 
   depends_on "cmake" => :build
   depends_on "sphinx-doc" => :build
+
+  deny_network_access!
 
   def install
     args = %w[
