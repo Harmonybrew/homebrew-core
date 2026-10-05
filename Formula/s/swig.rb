@@ -69,7 +69,8 @@ class Swig < Formula
     ENV.remove_from_cflags(/-march=\S*/)
     system bin/"swig", "-python", "test.i"
     system "python3", "-m", "venv", ".venv"
-    system testpath/".venv/bin/pip", "install", *std_pip_args(prefix: false, build_isolation: true), "."
+    # Avoid `std_pip_args`: the macOS system pip is too old for its cooldown flag
+    system testpath/".venv/bin/pip", "install", "--verbose", "--no-deps", "."
     assert_equal "2", shell_output("#{testpath}/.venv/bin/python3 ./run.py").strip
   end
 end
