@@ -15,8 +15,19 @@ class SequoiaSqv < Formula
 
   depends_on "openssl@3"
 
+  # Upstream pulls the macOS-provided LLVM for libclang. Our OHOS build has never
+  # needed it, so keep it off the OHOS dependency set.
+  uses_from_macos "llvm" => :build unless OS.ohos? # for libclang (bindgen)
+
+  # Test needs to fetch stable tarball
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
-    ENV["OPENSSL_DIR"] = Formula["openssl@3"].opt_prefix
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
     ENV["ASSET_OUT_DIR"] = buildpath
     system "cargo", "install", "--no-default-features", *std_cargo_args(features: "crypto-openssl")
 
