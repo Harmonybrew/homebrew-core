@@ -1,6 +1,6 @@
 class Beads < Formula
   desc "Memory upgrade for your coding agent"
-  homepage "https://github.com/steveyegge/beads"
+  homepage "https://github.com/gastownhall/beads"
   url "https://github.com/steveyegge/beads/archive/refs/tags/v1.3.0.tar.gz"
   sha256 "849f8b3c8d4e80d170ddef052b732baceb6f28c378edb106dcb097245367849c"
   license "MIT"
@@ -15,6 +15,12 @@ class Beads < Formula
   depends_on "dolt"
   depends_on "icu4c@78"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     if OS.linux? && Hardware::CPU.arm64?
       ENV["CGO_ENABLED"] = "1"
@@ -23,7 +29,6 @@ class Beads < Formula
     end
 
     ldflags = %W[
-      -s -w
       -X main.Version=#{version}
       -X main.Build=#{tap.user}
       -X main.Branch=#{build.head? ? "HEAD" : "v#{version}"}
