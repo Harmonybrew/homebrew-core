@@ -1,6 +1,6 @@
 class Pygit2 < Formula
   desc "Bindings to the libgit2 shared library"
-  homepage "https://github.com/libgit2/pygit2"
+  homepage "https://www.pygit2.org/"
   url "https://files.pythonhosted.org/packages/9c/11/592cc7854795830a7257ab6025a1fc803b58b0e7bf7d31f619bc7288ed4d/pygit2-1.20.1.tar.gz"
   sha256 "36dff84d237f2b8f18b0b146d6e7c3f99a7bce2da98cc4103a14387f53319f95"
   license "GPL-2.0-only" => { with: "GCC-exception-2.0" }
@@ -8,7 +8,8 @@ class Pygit2 < Formula
   head "https://github.com/libgit2/pygit2.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7fecd157635e8d115490d379ff43402298b28f2fe5c3833436c6e258f83771b6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0dbe5ff74a2798a3c10304b5b2a35c48a089bf3bbb77ed6c08a20fb1100ebe2a"
   end
 
   depends_on "python@3.13" => [:build, :test]
