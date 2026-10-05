@@ -22,7 +22,7 @@ class Nim < Formula
     depends_on "openssl@3"
     # Tools using `re`/`nre` (e.g. nimgrep) dlopen libpcre2-8.so.0 at runtime
     # once the pcre2 patches below are applied.
-    depends_on "pcre2"
+    depends_on "pcre2" if OS.ohos?
   end
 
   conflicts_with "atlas", "mongodb-atlas-cli", because: "both install `atlas` executable"
@@ -78,11 +78,13 @@ class Nim < Formula
     # OpenHarmony, so any program using std/httpclient / std/net fails
     # with "No SSL/TLS CA certificates found". Prepend the Homebrew
     # ca-certificates bundle and the OHos system bundle to the scan list.
-    inreplace "lib/pure/ssl_certs.nim",
-              '"/etc/ssl/certs/ca-certificates.crt",',
-              "\"#{HOMEBREW_PREFIX}/etc/ca-certificates/cert.pem\", " \
-              "\"/etc/ssl/certs/cacert.pem\", " \
-              '"/etc/ssl/certs/ca-certificates.crt",'
+    if OS.ohos?
+      inreplace "lib/pure/ssl_certs.nim",
+                '"/etc/ssl/certs/ca-certificates.crt",',
+                "\"#{HOMEBREW_PREFIX}/etc/ca-certificates/cert.pem\", " \
+                "\"/etc/ssl/certs/cacert.pem\", " \
+                '"/etc/ssl/certs/ca-certificates.crt",'
+    end
 
     if build.head?
       # this will clone https://github.com/nim-lang/csources_v1
