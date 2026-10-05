@@ -13,7 +13,8 @@ class Libvncserver < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8be6cc2bbc25649ab7a54bd70c4aa8aa046c087451a67c9e79c533bb609c7ea4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "21a44d38400c6d67c06d61b465366900358bf4aba81c90e6b7270ee335ebbfed"
   end
 
   depends_on "cmake" => :build
@@ -25,11 +26,13 @@ class Libvncserver < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     args = %W[
-      -DJPEG_INCLUDE_DIR=#{Formula["jpeg-turbo"].opt_include}
-      -DJPEG_LIBRARY=#{Formula["jpeg-turbo"].opt_lib/shared_library("libjpeg")}
-      -DOPENSSL_ROOT_DIR=#{Formula["openssl@4"].opt_prefix}
+      -DJPEG_INCLUDE_DIR=#{formula_opt_include("jpeg-turbo")}
+      -DJPEG_LIBRARY=#{formula_opt_lib("jpeg-turbo")/shared_library("libjpeg")}
+      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@4")}
       -DWITH_EXAMPLES=OFF
       -DWITH_GCRYPT=OFF
       -DWITH_GNUTLS=OFF
