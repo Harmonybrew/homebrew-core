@@ -7,7 +7,8 @@ class Nuls < Formula
   head "https://github.com/cesarferreira/nuls.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fbf21a24e048a1cd66d11be8b517449531c8bfa278cbeaaa274452b6a9d563c4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c1ece5f99852a22d16ce0d24563d59ab9d76d57124ef0c41911fa3370168a98"
   end
 
   depends_on "rust" => :build
