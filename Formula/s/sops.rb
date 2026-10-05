@@ -7,7 +7,8 @@ class Sops < Formula
   head "https://github.com/getsops/sops.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "43a90de53e963d6f86b29eff41c369350c1be1161c3d5e09624746e867f1619e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "63eb70197442580d1c1882b7badafe6d69794b63aec2430af87d0b2f20a49ac0"
   end
 
   depends_on "go" => :build
