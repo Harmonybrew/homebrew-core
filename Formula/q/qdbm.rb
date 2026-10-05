@@ -34,11 +34,14 @@ class Qdbm < Formula
       # Does not want to build on Linux
       args << "--enable-bzip"
     else
-      ENV.append "LDFLAGS", "-L#{Formula["zlib-ng-compat"].opt_lib}"
+      ENV.append "LDFLAGS", "-L#{formula_opt_lib("zlib-ng-compat")}"
     end
 
+    # The hash functions rely on signed integer overflow wrapping, which Clang 21 optimises away
+    ENV.append "CPPFLAGS", "-fwrapv"
+
     # GCC < 13 with -O2 or higher can cause segmentation faults from loop optimisation bug
-    if ENV.compiler.to_s.start_with?("gcc") && DevelopmentTools.gcc_version("gcc") < 13
+    if ENV.compiler.to_s.start_with?("gcc") && DevelopmentTools.gcc_version(ENV.compiler) < 13
       ENV.append "CPPFLAGS", "-fno-tree-vrp"
     end
 
