@@ -10,16 +10,34 @@ class Pms < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "c6862fc84166677a14426d17793ce90e117f7c40b11888929173806f768dd80b"
   end
 
+  depends_on "gettext" => :build unless OS.ohos?
   depends_on "pkgconf" => :build
 
-  depends_on "gettext"
+  # HarmonyOS uses musl libc, which does not provide libintl, so gettext is still
+  # needed at runtime there; upstream only declares the runtime dependency on macOS.
+  depends_on "gettext" if OS.ohos?
   depends_on "glib"
 
   uses_from_macos "ncurses"
 
+  on_macos do
+    depends_on "gettext"
+  end
+
+  head do
+    url "https://github.com/kimtore/pms.git", branch: "master"
+
+    depends_on "go" => :build
+  end
+
   def install
-    system "./configure", *std_configure_args
-    system "make", "install"
+    if build.head?
+      system "go", "build", *std_go_args(ldflags: "-X main.buildVersion=#{version}")
+    else
+      ENV.append "CXXFLAGS", "-include ctime" # workaround for old C++ code. Upstream switched to Go
+      system "./configure", *std_configure_args
+      system "make", "install"
+    end
   end
 
   test do
