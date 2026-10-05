@@ -34,6 +34,8 @@ class Virtualenv < Formula
     sha256 "6393b4eae1be8b2182670635e7baff89ac21cb9f8e86fd1ff40c7b1144febb4c"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
