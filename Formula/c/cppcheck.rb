@@ -15,7 +15,8 @@ class Cppcheck < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce0a8d9693977603f558cbf10cd990e8d4bce0d59e8a6304512caabf10abd364"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "904b226e7406f427244e15f6f046a30a248f3259a094aceb6bdfb3d7e51c149f"
   end
 
   depends_on "cmake" => :build
