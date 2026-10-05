@@ -6,7 +6,8 @@ class Wush < Formula
   license "CC0-1.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bca3d3dc0059da6d2f0778f6c4367e25e5ca096d4f0f97d14bc07c30fce33f53"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bdfae1fcc93a68e0c44879faf994ad6f298b873ea54cd67a33600a92e18b32fd"
   end
 
   depends_on "go" => :build
