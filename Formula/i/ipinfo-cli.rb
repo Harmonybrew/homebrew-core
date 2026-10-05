@@ -12,12 +12,15 @@ class IpinfoCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "81f6be7a2bd23403ee9906501a73a4b7e88959358f4d8f8e778666b81d745246"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "57bd71c2e377bb06b8f1546bcee0b284060896d4c451e5c1649ca70aadb4c52c"
   end
 
   depends_on "go" => :build
 
   conflicts_with "ipinfo", because: "ipinfo and ipinfo-cli install the same binaries"
+
+  deny_network_access!
 
   def install
     system "./ipinfo/build.sh"
