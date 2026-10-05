@@ -6,7 +6,8 @@ class Spoa < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b9be803ad9e9020fe9480585d9cac836ec421e85cee4f1d8dcf2d9585c9780a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f35960878cccdc962125d17d10f3469dea9906a3ebf980c675bb1b3463d97217"
   end
 
   depends_on "cmake" => :build
