@@ -15,7 +15,8 @@ class Basex < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9303fc17adf897a0d50149f9f21313e88425ed0077781edf485a3e44ad1d9a6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5aa967a76bf666bc5e2994eaad4df4c1ac61df8c1c1395ea63d62b72d850f0ad"
   end
 
   depends_on "openjdk"
@@ -28,7 +29,7 @@ class Basex < Formula
 
     libexec.install Dir["*"]
     bin.install libexec.glob("bin/*")
-    bin.env_script_all_files libexec/"bin", JAVA_HOME: Formula["openjdk"].opt_prefix
+    bin.env_script_all_files libexec/"bin", JAVA_HOME: formula_opt_prefix("openjdk")
   end
 
   test do
