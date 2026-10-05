@@ -15,7 +15,10 @@ class Nopoll < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "5498cb2b122d168cf917b3e8898343152c4c1190c27075a847bd655dbdbbb367"
   end
 
-  depends_on "openssl@3"
+  # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
+  # dependencies/build behavior of the existing formula and bottle.
+  depends_on "openssl@3" if OS.ohos?
+  depends_on "openssl@4" unless OS.ohos?
 
   def install
     system "./configure", *std_configure_args, "--disable-silent-rules"
