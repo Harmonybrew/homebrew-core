@@ -11,7 +11,8 @@ class ProtocGenGoGrpc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f15c9e263f2542ae5c98db1aa645029d0e5bed819e73f25f70edfa355427bf32"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8709edcd8c0e1a97e302d8c00ff3d2c87298e4d2e360d49db9973b5abec3f5a"
   end
 
   depends_on "go" => :build
