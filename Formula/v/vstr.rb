@@ -7,7 +7,8 @@ class Vstr < Formula
   license "LGPL-2.1-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "528cca71b65b3505ae163322be2f24e6b35dfdda5c33aff37ea92c9a2e36430e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd1090b7d64e0843d4c189cc270db5befe4873b8dfd56c75126951a7c8e16f35"
   end
 
   # Last release on 2006-03-06
