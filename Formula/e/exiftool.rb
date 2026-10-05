@@ -17,7 +17,8 @@ class Exiftool < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "431db4a7c79f7a4e28c05b33be92da721084b6d44e012f6d715a0fbe1db66cd3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e196c84dd47a838748ae44850e8ff1624213cdc342b91955fe2bc37c0d219419"
   end
 
   depends_on "cmake" => :build
