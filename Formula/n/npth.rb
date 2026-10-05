@@ -12,7 +12,8 @@ class Npth < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4454f41905bd78cca73282a3b8885fa00fb8a7d11e71d4dcc97ec034f77c2aa9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e49cb574e41b11115ea6d9415db163207ee663bcb70d7032e5f1bf8cf88a1a69"
   end
 
   def install
