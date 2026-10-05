@@ -12,7 +12,8 @@ class Libp11 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "775df0cb64277963a1fe0ed722267c68f03f8d8789e58f99fbdbb21d6d82425f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c8bc05764ac81ed7d1a5f60e8cc45110af6f0c118ea0c1cd5a33262a54589f7"
   end
 
   head do
@@ -25,6 +26,8 @@ class Libp11 < Formula
   depends_on "pkgconf" => :build
   depends_on "libtool"
   depends_on "openssl@3"
+
+  deny_network_access!
 
   def install
     openssl = deps.find { |d| d.name.match?(/^openssl/) }
@@ -45,8 +48,9 @@ class Libp11 < Formula
   end
 
   test do
-    system ENV.cc, pkgshare/"auth.c", "-I#{Formula["openssl@3"].include}",
-                   "-L#{lib}", "-L#{Formula["openssl@3"].lib}",
+    openssl = "openssl@3"
+    system ENV.cc, pkgshare/"auth.c", "-I#{formula_opt_include(openssl)}",
+                   "-L#{lib}", "-L#{formula_opt_lib(openssl)}",
                    "-lp11", "-lcrypto", "-o", "test"
   end
 end
