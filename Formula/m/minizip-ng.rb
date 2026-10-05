@@ -7,7 +7,8 @@ class MinizipNg < Formula
   head "https://github.com/zlib-ng/minizip-ng.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "88a6b3284f1442ea12960e531d7840335b77c42e50a624a161cd43c4acd0d167"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0718b176a066d07d7332e97575c0c9819754835d033ba331ce7a09ef54ab8e3"
   end
 
   depends_on "cmake" => :build
@@ -21,6 +22,8 @@ class MinizipNg < Formula
     depends_on "openssl@4"
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     args = %w[
