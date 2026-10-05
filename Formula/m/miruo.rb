@@ -7,7 +7,8 @@ class Miruo < Formula
   license "GPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f8b409252d3ada14fca05558f0a56f528c623776ad2d590a3c00bbb25075f9a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "129d0161b9f878f7352e575c0ed5da169d180f44f66611457a40e16e4ea29d00"
   end
 
   uses_from_macos "libpcap"
