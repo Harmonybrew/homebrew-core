@@ -12,6 +12,9 @@ class OscCli < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "c7401c9d9c0342c06aff4e2acb93666482ebce8024de811710572299dbc7b225"
   end
 
+  deprecate! date: "2026-07-17", because: :deprecated_upstream, replacement_formula: "octl"
+  disable! date: "2027-01-17", because: :deprecated_upstream, replacement_formula: "octl"
+
   depends_on "certifi" => :no_linkage
   depends_on "python@3.14"
 
