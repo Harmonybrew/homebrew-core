@@ -7,14 +7,20 @@ class Kubeone < Formula
   head "https://github.com/kubermatic/kubeone.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "de4a49ed86170e559131ca1a15e58b15df96b0787bea4269ff0084d3e82b86fc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "59b7863b669784be43c3b978eba85b1652d156516eb733b6e825419ff5f4c5cb"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X k8c.io/kubeone/pkg/cmd.version=#{version}
       -X k8c.io/kubeone/pkg/cmd.date=#{time.iso8601}
     ]
