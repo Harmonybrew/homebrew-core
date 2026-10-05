@@ -10,7 +10,8 @@ class SpeedtestCli < Formula
   head "https://github.com/sivel/speedtest-cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f5c27f56429cc3b48871d271e931cffd7f1b23d36af473dcaa91de6903ff414"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8264abe524dae957f3ae9d30fda8d8d132ef284b33aee466641730744b5d544"
   end
 
   # see issue in https://github.com/sivel/speedtest-cli/pull/796
