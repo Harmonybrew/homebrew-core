@@ -6,7 +6,8 @@ class Hey < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4a6a09dbb488b2cc670e751b5332092a79404bc96b95d0d095b7d2b4ba947b6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5222323ac7c89c769f4a27e6a2b4a7ca12c92d63cdf7f06c0bb957fda6410e1a"
   end
 
   depends_on "go" => :build
