@@ -11,7 +11,8 @@ class Libswiftnav < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1825ca60f4132c29ff88b6719cf76ce5330d2563a7add1ba802ec094f8093ab0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "baddf529666831bf42f9feb220666c2da81b2c4f130aecac00624632fb26bcd6"
   end
 
   depends_on "cmake" => :build
