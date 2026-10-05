@@ -12,7 +12,8 @@ class SlothCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3d173c1bf30f3abc48d12f52a4badc58e5953e02a3433992e26e887044c4767"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1556ef1533520c7a55c3cabcf846a7d4e69d835f15b044886b81d6eb8466251b"
   end
 
   depends_on "go" => :build
