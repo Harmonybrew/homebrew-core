@@ -3,7 +3,7 @@ class Yices2 < Formula
   homepage "https://yices.csl.sri.com/"
   url "https://github.com/SRI-CSL/yices2/archive/refs/tags/yices-2.7.0.tar.gz"
   sha256 "584db72abf6643927b2c3ba98ff793f602216b452b8ff2f34a8851d35904804a"
-  license "GPL-3.0-only"
+  license "GPL-3.0-or-later"
   head "https://github.com/SRI-CSL/yices2.git", branch: "master"
 
   livecheck do
@@ -16,7 +16,9 @@ class Yices2 < Formula
   end
 
   depends_on "autoconf" => :build
-  depends_on "gperf" => :build
+  # On OHOS (Linux), `uses_from_macos` behaves like `depends_on`, so gperf is
+  # still installed as a build dependency there.
+  uses_from_macos "gperf" => :build
   depends_on "gmp"
 
   def install
