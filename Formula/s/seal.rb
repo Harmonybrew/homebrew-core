@@ -6,7 +6,8 @@ class Seal < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "00f31c8765e01e51e7c2a0e8ac2e624659380940c7e03528924916eb875399e1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c18cfcc946446ace4aac796d6abc32bbe815b3fea37648a01c3a596029dcdebe"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -21,6 +22,8 @@ class Seal < Formula
     url "https://github.com/IntelLabs/hexl/archive/refs/tags/v1.2.6.tar.gz"
     sha256 "5035cedff6984060c10e2ce7587dab83483787ea2010e1b60d18d19bb3538f3b"
   end
+
+  deny_network_access!
 
   def install
     # Support Microsoft GSL 5.x, which upstream has not widened its version request to yet
