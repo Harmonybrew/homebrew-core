@@ -14,7 +14,10 @@ class Cvsync < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "fa8734ea0b5df2013f7bb47d61dc6a1fcd5167ffb549a66f82b3e5b088bcad15"
   end
 
-  depends_on "openssl@3"
+  # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
+  # dependencies/build behavior of the existing formula and bottle.
+  depends_on "openssl@3" if OS.ohos?
+  depends_on "openssl@4" unless OS.ohos?
 
   on_linux do
     depends_on "zlib-ng-compat"
