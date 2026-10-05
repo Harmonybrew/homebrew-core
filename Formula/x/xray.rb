@@ -37,10 +37,15 @@ class Xray < Formula
     end
   end
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -buildid="
     execpath = libexec/name
-    system "go", "build", *std_go_args(output: execpath, ldflags:), "./main"
+    system "go", "build", *std_go_args(output: execpath, ldflags: "-buildid="), "./main"
     (bin/"xray").write_env_script execpath,
       XRAY_LOCATION_ASSET: "${XRAY_LOCATION_ASSET:-#{pkgshare}}"
 
