@@ -7,13 +7,20 @@ class Harsh < Formula
   head "https://github.com/wakatara/harsh.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3749ecb270ce61f52eda8b61c23ad6c77c39567246ee4cd40ba93e589c8b14f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8820ed996e14e2e2d1f53ee7dc32b5409a9424cbd7b4bb00a96425f22816c846"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/wakatara/harsh/cmd.version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X github.com/wakatara/harsh/cmd.version=#{version}")
     generate_completions_from_executable(bin/"harsh", shell_parameter_format: :cobra)
   end
 
