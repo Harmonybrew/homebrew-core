@@ -15,7 +15,8 @@ class Libcouchbase < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "015910a62c75086a0964f0b51f3b5da0f94ff7757aa839ffdb7e0be35c2c8823"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0cc798b5f77d774f38eba890bc74b773ad75b6ca64f1dc3047b76c6507a788b6"
   end
 
   depends_on "cmake" => :build
