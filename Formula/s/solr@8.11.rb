@@ -35,9 +35,9 @@ class SolrAT811 < Formula
     inreplace libexec/"solr", "/usr/local/share/solr", pkgshare
   end
 
-  def post_install
-    (var/"run/solr").mkpath
-    (var/"log/solr").mkpath
+  post_install_steps do
+    mkdir_p "run/solr", base: :var
+    mkdir_p "log/solr", base: :var
   end
 
   service do
