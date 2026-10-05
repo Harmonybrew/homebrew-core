@@ -12,7 +12,8 @@ class Dagger < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c53fd1166670ea36e283837df80057c1fe38ebcaabebea6c97939ccb7fe33a20"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6473016fcf0053cae3409d3dd4a589d61e47265c5ec7f8cbd6f55a7fc65386e"
   end
 
   # TODO: switch back to `go` when x/net is bumped past v0.54.0 (broken with Go 1.27)
