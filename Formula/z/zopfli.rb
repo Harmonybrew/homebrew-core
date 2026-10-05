@@ -8,19 +8,24 @@ class Zopfli < Formula
   head "https://github.com/google/zopfli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "164bf42fdb2134c50de5b33694a7e95c5f08a83fedffa48cd1ba708c576eda94"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a4ff953fd2cd36062df435ad6fc2a92238854c164f9613fcb1dc3f0c8f3743d"
   end
 
   deprecate! date: "2025-11-13", because: :repo_archived
+  disable! date: "2026-11-13", because: :repo_archived
 
   depends_on "cmake" => :build
 
-  # Backport fix for CMake 4 compatibility
-  # PR ref: https://github.com/google/zopfli/pull/207
+  # Fix for CMake 4 compatibility
   patch do
     url "https://github.com/google/zopfli/commit/8ef44ffde0fd2bb2a658f75887e65b31c9e44985.patch?full_index=1"
     sha256 "4a6f0b3dc53ea6de1af245231b821a94389e91eab5bd3056f5735c3de29b0402"
+    type :unofficial
+    resolves "https://github.com/google/zopfli/pull/207"
   end
+
+  deny_network_access!
 
   def install
     args = %W[
