@@ -10,6 +10,8 @@ class Ddrescue < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "60ca696af3c0b899680e0973670b3df8565e67b3764e1e86437edb5ce21f2b06"
   end
 
+  deny_network_access!
+
   def install
     system "./configure", "--prefix=#{prefix}",
                           "CXX=#{ENV.cxx}"
