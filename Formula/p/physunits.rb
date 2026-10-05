@@ -7,7 +7,8 @@ class Physunits < Formula
   head "https://github.com/martinmoene/PhysUnits-CT-Cpp11.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "36dce5d212c0b15481328cd76f31eb82cedc007791b7d1c8e214eda2277fc973"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ead22525d228b3c9adac4880e4a060dacc05ebb4447dff7ee85edc505bde64d0"
   end
 
   depends_on "cmake" => :build
