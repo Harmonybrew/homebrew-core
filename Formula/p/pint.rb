@@ -11,13 +11,14 @@ class Pint < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X main.version=#{version}
-      -X main.commit=#{tap.user}
-    ]
-    system "go", "build", *std_go_args(ldflags:), "./cmd/pint"
+    system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/pint"
 
     pkgshare.install "docs/examples"
   end
@@ -41,6 +42,7 @@ class Pint < Formula
     output = shell_output("#{bin}/pint -n lint #{testpath}/test.yaml 2>&1")
     assert_match "level=INFO msg=\"Loading configuration file\" path=.pint.hcl", output
     assert_match "level=INFO msg=\"Problems found\" Warning=7", output
+
     assert_match version.to_s, shell_output("#{bin}/pint version")
   end
 end
