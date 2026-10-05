@@ -7,20 +7,28 @@ class Hotbuild < Formula
   head "https://github.com/wandercn/hotbuild.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e0684718e2770f644d5d55f1572d40621e1a9ff284e05ff98732f558805315a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e1091f9548a4c82a13eba5e62d52891a9964accc9a700af9d75ca9f12961c15"
   end
 
   depends_on "go" => :build
 
   # Bump version
-  # https://github.com/wandercn/hotbuild/pull/15
   patch do
     url "https://github.com/wandercn/hotbuild/commit/1b04ea4e9e1327ef4d462256072d72f4f37040cb.patch?full_index=1"
     sha256 "b0bbcdf106914307265b4ac81d73667a8b2d4c2fd688cc76dd1e303f690b4021"
+    type :unofficial
+    resolves "https://github.com/wandercn/hotbuild/pull/15"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
   end
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
