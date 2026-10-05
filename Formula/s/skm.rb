@@ -7,14 +7,14 @@ class Skm < Formula
   head "https://github.com/TimothyYe/skm.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab07d69675488cbe976c1d98d8e001fe4dd609d1f7690cceb5b50ed6dd22bbc4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "638de1dd396b01b88e82273ba66caac21e695c9e8be56fc60d92d2bfb04595ad"
   end
 
   depends_on "go" => :build
 
   def install
-    ldflags = "-s -w -X main.Version=#{version}"
-    system "go", "build", *std_go_args(ldflags: ldflags), "./cmd/skm"
+    system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}"), "./cmd/skm"
     bash_completion.install "completions/skm.bash"
   end
 
