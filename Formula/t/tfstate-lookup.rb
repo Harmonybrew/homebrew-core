@@ -11,18 +11,24 @@ class TfstateLookup < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/tfstate-lookup"
+    system "go", "build", *std_go_args, "./cmd/tfstate-lookup"
   end
 
   test do
-    (testpath/"terraform.tfstate").write <<~EOS
+    (testpath/"terraform.tfstate").write <<~JSON
       {
         "version": 4,
         "terraform_version": "1.7.2",
         "resources": []
       }
-    EOS
+    JSON
 
     output = shell_output("#{bin}/tfstate-lookup -dump")
     assert_match "{}", output
