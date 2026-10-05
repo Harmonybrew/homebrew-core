@@ -12,7 +12,8 @@ class Lilv < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b6a3cacdfd8dd713da508daf244d5ced03ccbe096a40a1f4820029c01b07ff1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8c07da1890a1b1b0e6bef4019d6e39008cea6d0d12de18e4a33b5fc59857746"
   end
 
   depends_on "meson" => :build
