@@ -13,7 +13,8 @@ class Javacc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "00925bbde32546362c39d7f5288fd1a5b0411e6b42410e6b419f0cf7a464ba9d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff170ba401839ed0743ad1618393ffe9028a14865e2f5fe54bb4fb37d61ec4c0"
   end
 
   depends_on "ant" => :build
@@ -27,7 +28,7 @@ class Javacc < Formula
     %w[javacc jjdoc jjtree].each do |script|
       (bin/script).write <<~SH
         #!/bin/bash
-        export JAVA_HOME="${JAVA_HOME:-#{Formula["openjdk"].opt_prefix}}"
+        export JAVA_HOME="${JAVA_HOME:-#{formula_opt_prefix("openjdk")}}"
         exec "${JAVA_HOME}/bin/java" -classpath '#{libexec}/javacc.jar' #{script} "$@"
       SH
     end
