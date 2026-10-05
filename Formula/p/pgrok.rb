@@ -11,20 +11,20 @@ class Pgrok < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8bacfd561d7777ca04424038a4024cb74ad4547368a8f22e12710897d1c76dfc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "edf8eda7e6b066b36bb665503c54f4f7909ce5960543074a9a4b449172d03198"
   end
 
   depends_on "go" => :build
 
-  def install
-    ldflags = %W[
-      -s -w
-      -X main.version=#{version}
-      -X main.commit=#{tap.user}
-      -X main.date=#{time.iso8601}
-    ]
+  deny_network_access!
 
-    system "go", "build", *std_go_args(ldflags:), "./pgrok/cli"
+  def fetch
+    system "go", "mod", "download"
+  end
+
+  def install
+    system "go", "build", *std_go_args(ldflags: :goreleaser), "./pgrok/cli"
 
     etc.install "pgrok.example.yml"
   end
