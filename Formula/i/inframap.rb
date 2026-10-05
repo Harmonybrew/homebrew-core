@@ -12,13 +12,20 @@ class Inframap < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d7cc1250811abfa508769c9bb5789b63a1837e2173f3af747fc94347231b2f62"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a861f5aab9e18bca9dc6c11fa806c134e6a616d4ca724cd8ccc781bb8429d608"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/cycloidio/inframap/cmd.Version=v#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X github.com/cycloidio/inframap/cmd.Version=v#{version}")
 
     generate_completions_from_executable(bin/"inframap", shell_parameter_format: :cobra)
   end
