@@ -7,7 +7,8 @@ class Bombadillo < Formula
   head "https://tildegit.org/sloum/bombadillo.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "20f8431cd801897a53aad7153e15f96bc3816700eb9be56c0522b6120747ebd4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "17cc13a68a7f8812c70255f4b2e4f1fa698429582d47659ed8e515020f2048b3"
   end
 
   depends_on "go" => :build
