@@ -8,7 +8,8 @@ class OpenBabel < Formula
   head "https://github.com/openbabel/openbabel.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b2ecd649f721412c1670e501fe011db912a0d285486749b9e38477b647aada7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86763f774050e7b77199b44b4c5a20647add673386a19853af86b145a7003aa3"
   end
 
   depends_on "cmake" => :build
@@ -27,11 +28,9 @@ class OpenBabel < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def python3
-    "python3.14"
-  end
-
   conflicts_with "surelog", because: "both install `roundtrip` binaries"
+
+  deny_network_access!
 
   def install
     args = %W[
@@ -39,7 +38,7 @@ class OpenBabel < Formula
       -DOPENBABEL_USE_SYSTEM_INCHI=ON
       -DRUN_SWIG=ON
       -DPYTHON_BINDINGS=ON
-      -DPYTHON_EXECUTABLE=#{which(python3)}
+      -DPYTHON_EXECUTABLE=#{python3}
       -DPYTHON_INSTDIR=#{prefix/Language::Python.site_packages(python3)}
     ]
 
