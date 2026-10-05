@@ -11,7 +11,8 @@ class Libswiftnav < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1825ca60f4132c29ff88b6719cf76ce5330d2563a7add1ba802ec094f8093ab0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "baddf529666831bf42f9feb220666c2da81b2c4f130aecac00624632fb26bcd6"
   end
 
   depends_on "cmake" => :build
@@ -23,6 +24,8 @@ class Libswiftnav < Formula
     url "https://github.com/swift-nav/cmake/archive/fd8c86b87d2b18261691ef8db1f6fd9906911b82.tar.gz"
     sha256 "7b6995bcc97d001cfe5c4741a8fa3637bc4dc2c3460b908585aef5e7af268798"
   end
+
+  deny_network_access!
 
   def install
     (buildpath/"cmake/common").install resource("swift-nav/cmake")
