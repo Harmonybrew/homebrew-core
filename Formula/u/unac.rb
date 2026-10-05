@@ -28,14 +28,19 @@ class Unac < Formula
   patch do
     url "https://sources.debian.org/data/main/u/unac/1.8.0-8/debian/patches/gcc-4-fix-bug-556379.patch"
     sha256 "f91d2c376826ff05eba7a13ee37b8152851f2c24ced29ee88afdf9b42b6a2fc8"
+    type :unofficial
+    resolves "https://bugs.debian.org/556379"
   end
 
   patch do
     url "https://sources.debian.org/data/main/u/unac/1.8.0-8/debian/patches/update-autotools.diff"
     sha256 "8310103e199edf477e3f3fd961a2ecb09bf361ba1602871b8a223b1ee65cc11a"
+    type :unofficial
   end
 
   def install
+    # C23 makes `()` mean `(void)`, so the bundled getopt.h conflicts with unistd.h
+    ENV.append_to_cflags "-std=gnu17"
     ENV.append_path "ACLOCAL_PATH", Formula["gettext"].pkgshare/"m4"
 
     touch "config.rpath"
