@@ -6,7 +6,8 @@ class ZshAutopair < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "951bbc2df7365dd23ecb60f8a62a6837004cb70b404d22f39036489767215f38"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "35554d3e4c4fc768402d6c2ac051174a5f5a2c04fda3885453d6efbed2318b79"
   end
 
   uses_from_macos "zsh" => :test
