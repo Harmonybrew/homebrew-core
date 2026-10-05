@@ -7,7 +7,8 @@ class JpegArchive < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2041da173fe92b1f6de87f3b4819ddf2aeddc8b6638eac54489e72937c41da0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4c647cbc194d447db900a42365b817edfd3d50d185640b574deb6f4d09508bf"
   end
 
   depends_on "mozjpeg"
