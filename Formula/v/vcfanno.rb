@@ -6,13 +6,20 @@ class Vcfanno < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4871716fcbf3fe3b134d206d7cd7f837c9202a2b0abef988a21ad0d6581f82a5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d1bdf9c59bd5bade204b4dc02b5bfbe289233d13da81339731284e5adf64d01"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
     pkgshare.install "example"
   end
 
