@@ -9,7 +9,8 @@ class PythonArgcomplete < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ff0a0f823780e3d858bf29213848fc052df5cb1c9fda2f293fb2ed5ed9b4c36"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "787cd0e10ef2cc1804e72813238144d185c2337b52c38da58d2707e3ea69ebb2"
   end
 
   deprecate! date: "2026-02-13", because: "does not meet homebrew/core's requirements for Python library formulae"
