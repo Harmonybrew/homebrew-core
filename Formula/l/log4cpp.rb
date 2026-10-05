@@ -11,7 +11,8 @@ class Log4cpp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c59c8cbde4803b267a2caec54fd063f3b2668655de5c0bdd48e704057fee374a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "82b3d1b76e42cd9ee879413372b284ce3965059941db8f688f39d2c5cddac597"
   end
 
   depends_on "autoconf" => :build
