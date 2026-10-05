@@ -7,13 +7,20 @@ class Jd < Formula
   head "https://github.com/josephburnett/jd.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1d50a5c87e7d681dc95ae920fd56cafb0b3392f70c9f249a1339bacee966eb6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0dde095eb79b2b14441bca39c6da4da71e0e848d2aaf97fb05600c76d22df619"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./v2/jd/main.go"
+    system "go", "build", *std_go_args, "./v2/jd/main.go"
   end
 
   test do
