@@ -6,10 +6,13 @@ class UniAlgo < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e10680bcc96b1eef69ed4e83770e509c582f22b400427eafca64a652e8ab416e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d248e5a1a002be766249a76b8731f22515ce33ee78b8d1738b58940d48b57176"
   end
 
   depends_on "cmake" => [:build, :test]
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args
