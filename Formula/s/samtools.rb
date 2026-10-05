@@ -20,15 +20,15 @@ class Samtools < Formula
 
   def install
     system "./configure", "--prefix=#{prefix}",
-                          "--with-htslib=#{Formula["htslib"].opt_prefix}"
+                          "--with-htslib=#{formula_opt_prefix("htslib")}"
     system "make", "install"
   end
 
   test do
-    (testpath/"test.fasta").write <<~EOS
+    (testpath/"test.fasta").write <<~FASTA
       >U00096.2:1-70
       AGCTTTTCATTCTGACTGCAACGGGCAATATGTCTCTGTGTGGATTAAAAAAAGAGTGTCTGATAGCAGC
-    EOS
+    FASTA
     system bin/"samtools", "faidx", "test.fasta"
     assert_equal "U00096.2:1-70\t70\t15\t70\t71\n", (testpath/"test.fasta.fai").read
   end
