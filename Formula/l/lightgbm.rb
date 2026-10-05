@@ -7,7 +7,8 @@ class Lightgbm < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9563d41216dd4d3904643539d050c98ea502c77d71f6c2dbb086d01c75f65411"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5fdc1f27974a9c9fb4e84e23942d1e2b721a043a48ccf50989c7d22634790ce5"
   end
 
   depends_on "cmake" => :build
