@@ -12,7 +12,8 @@ class Restish < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "96403ec2ea364c702bffe83f69d1a19c9c871ff0f64248445758c515b3b6f2ad"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "29791dd1d85d3fc507e52ee00256f1cd0d25f6ca86529e223c525489aefa903b"
   end
 
   depends_on "go" => :build
