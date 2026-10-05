@@ -7,7 +7,8 @@ class Vibecheck < Formula
   head "https://github.com/rshdhere/vibecheck.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "43ba87a12329fddea300e8e69b41ffe63e3bb55198eac074806ed140d0013bcb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5afe854e388a8773f0efa68446dddf5339de93e12f15f0820e4cf75c5753644d"
   end
 
   depends_on "go" => :build
