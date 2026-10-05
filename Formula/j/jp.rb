@@ -7,7 +7,8 @@ class Jp < Formula
   head "https://github.com/sgreben/jp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "32a61a1cec271d106b60743550e35e0ad57f157b22918d89f18befd12eb4ec21"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "db751d4c0d460c4e3874215582cf96e3ee89b78a59cb29d6b5a77ae89c58aaee"
   end
 
   depends_on "go" => :build
