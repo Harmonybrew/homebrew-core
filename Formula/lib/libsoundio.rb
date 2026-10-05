@@ -6,10 +6,13 @@ class Libsoundio < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ab332a451381dc664656fa070d6d0cbc80dfc6aab4c103888dda9ccb335e620"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "75825c11393827414237ab19e066bed17356034c9406f64d16d4da2ea22f23b2"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = %W[
