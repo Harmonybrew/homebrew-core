@@ -7,7 +7,8 @@ class Xan < Formula
   head "https://github.com/medialab/xan.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "39b2f96014d6811970822a1269c0d3cdb0d1370487e6d49c0062c83e70a02a3d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3110bfd2b572b6eacabfc49a1c995c414f869bf224c55f42c4d59d7506b6645"
   end
 
   depends_on "rust" => :build
