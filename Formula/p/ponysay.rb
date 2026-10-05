@@ -13,11 +13,14 @@ class Ponysay < Formula
     patch do
       url "https://github.com/erkin/ponysay/commit/69c23e3a.patch?full_index=1"
       sha256 "2c58d5785186d1f891474258ee87450a88f799408e3039a1dc4a62784de91b63"
+      type :backport
+      resolves "https://github.com/erkin/ponysay/pull/299"
     end
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e53fa80de64abed920520118d11391192e4ba4577065bdec5a287fc2bb2a3b4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cfa3d3bc23ad5ef9089f9633ad5603c59df872e30f7448238faaa2417ab57623"
   end
 
   depends_on "gzip" => :build
@@ -34,7 +37,7 @@ class Ponysay < Formula
            "--prefix=#{prefix}",
            "--cache-dir=#{prefix}/var/cache",
            "--sysconf-dir=#{prefix}/etc",
-           "--with-custom-env-python=#{Formula["python@3.14"].opt_bin}/python3.14",
+           "--with-custom-env-python=#{python3}",
            "install"
   end
 
