@@ -27,13 +27,13 @@ class Psqlodbc < Formula
   def install
     system "./bootstrap"
     system "./configure", "--prefix=#{prefix}",
-                          "--with-unixodbc=#{Formula["unixodbc"].opt_prefix}"
+                          "--with-unixodbc=#{formula_opt_prefix("unixodbc")}"
     system "make"
     system "make", "install"
   end
 
   test do
-    output = shell_output("#{Formula["unixodbc"].bin}/dltest #{lib}/psqlodbcw.so")
+    output = shell_output("#{formula_opt_bin("unixodbc")}/dltest #{lib}/psqlodbcw.so")
     assert_equal "SUCCESS: Loaded #{lib}/psqlodbcw.so\n", output
   end
 end
