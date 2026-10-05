@@ -18,7 +18,8 @@ class AzureCli < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6ff1d7a78c1dd8bae3f4f581c6b880262abe81e170acfbf4ce30bb101905448"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "db182f5b4f21edbc28a99894bdbba98cfc18b2d11dc3dee695258b8155ecbd69"
   end
 
   # `pkgconf`, `rust`, and `openssl@3` are for bcrypt and cryptography.
@@ -761,11 +762,13 @@ class AzureCli < Formula
     sha256 "50d8c638ed7ecb88d90561beedbf720c9b4e851a9fa6c47ebd64e99d166d8a21"
   end
 
+  deny_network_access! :postinstall
+
   def install
     # Ensure that the `openssl` crate picks up the intended library.
-    ENV["OPENSSL_DIR"] = Formula["openssl@3"].opt_prefix
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
 
-    venv = virtualenv_create(libexec, "python3.13", system_site_packages: false)
+    venv = virtualenv_create(libexec, python3, system_site_packages: false)
     venv.pip_install resources
 
     # Get the CLI components we'll install
