@@ -6,7 +6,8 @@ class Mjml < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b1220b838b35816c9075ac3955249e4ecc9044b2a9e90fc2c3d7605681d2c89"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cd85d9ca4a6363d738f2617fdd516d087576af4a86638491f5b912965c380b4f"
   end
 
   depends_on "node"
@@ -14,13 +15,10 @@ class Mjml < Formula
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
-
-    node_modules = libexec/"lib/node_modules/mjml/node_modules"
-    deuniversalize_machos node_modules/"fsevents/fsevents.node" if OS.mac?
   end
 
   test do
-    (testpath/"input.mjml").write <<~EOS
+    (testpath/"input.mjml").write <<~HTML
       <mjml>
         <mj-body>
           <mj-section>
@@ -32,7 +30,7 @@ class Mjml < Formula
           </mj-section>
         </mj-body>
       </mjml>
-    EOS
+    HTML
     compiled_html = shell_output("#{bin}/mjml input.mjml")
     assert_match "Hello Homebrew!", compiled_html
 
