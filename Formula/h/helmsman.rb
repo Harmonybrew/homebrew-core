@@ -7,18 +7,22 @@ class Helmsman < Formula
   head "https://github.com/mkubaczyk/helmsman.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a65e21eadfd5caf51c16892c77f32343b680d043fa383e54a9f1869c1567321"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "81292e17acf196d2a8a0e5b6c6378d45043fc5f1e300703a99e374ba34f55536"
   end
 
   depends_on "go" => :build
   depends_on "helm"
   depends_on "kubernetes-cli"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/mkubaczyk/helmsman/internal/app.appVersion=#{version}
-    ]
+    ldflags = %W[-X github.com/mkubaczyk/helmsman/internal/app.appVersion=#{version}]
     system "go", "build", *std_go_args(ldflags:), "./cmd/helmsman"
     pkgshare.install "examples/example.yaml", "examples/job.yaml"
   end
