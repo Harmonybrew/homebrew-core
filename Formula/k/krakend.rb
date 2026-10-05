@@ -12,9 +12,14 @@ class Krakend < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/krakendio/krakend-ce/v2/pkg.Version=#{version}
       -X github.com/luraproject/lura/v2/core.KrakendVersion=#{version}
     ]
