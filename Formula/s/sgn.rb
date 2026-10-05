@@ -7,15 +7,22 @@ class Sgn < Formula
   head "https://github.com/EgeBalci/sgn.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e658412e5061958fa54b37ad8b9466f9b124f36eee199970b4980df82347b8dd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5175d58b95eab1d00c1c319b822aef0b1de500b419aa434ca73aaadfff380c40"
   end
 
   depends_on "go" => :build
   depends_on "keystone"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux?
-    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/EgeBalci/sgn/config.Version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X github.com/EgeBalci/sgn/config.Version=#{version}")
   end
 
   test do
