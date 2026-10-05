@@ -11,7 +11,8 @@ class AzureStorageBlobsCpp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d17b4094ddc179c3a38737bd9ee61519edef24d4af0c6430b4117638fa90a91f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "73bfd620c52e6ccadf3666e9a940f735549b46f2f59b6c3228a76306a6f5e031"
   end
 
   depends_on "cmake" => :build
