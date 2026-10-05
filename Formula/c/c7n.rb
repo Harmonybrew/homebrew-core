@@ -14,7 +14,8 @@ class C7n < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "484d064c51e29be9e3a41cb85337673ce6a9999562e1985d31a7f4f3c910de55"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "10578a80b7353899d1db5124e5e5c7cd57255e43af641fae13db258399c9a75e"
   end
 
   depends_on "cryptography" => :no_linkage
