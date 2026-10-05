@@ -6,7 +6,8 @@ class VulsioGost < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c705a93a797374561f20bd4f2c5d1a4f2c3d7e464c0075ac4654324430d8394"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e69c1558363017f944d7b3cf2ef8e79878e054886753f79884ccc1fb3ea768b9"
   end
 
   depends_on "go" => :build
