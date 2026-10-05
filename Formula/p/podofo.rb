@@ -23,7 +23,8 @@ class Podofo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b8f242d2d5ea7b28f4335f8bbf793dbe9c92430b785a805c97939b185ea10d9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "57090be6330e20558c02f09f9dc9f853722c3d0b22896ad6c333c74dba9fa2f1"
   end
 
   depends_on "cmake" => :build
