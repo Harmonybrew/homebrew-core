@@ -13,7 +13,8 @@ class Druid < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3b02f53856d0ab1cfa30a12ea8fe343cfd3d6e1a3cad6e28934bca3d90ecc09"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0340faec183ba31c5b2f03df12716086007e0a516e94212707c9b9b4c482912f"
   end
 
   depends_on "zookeeper" => :test
@@ -93,14 +94,14 @@ class Druid < Formula
     ENV["DRUID_PID_DIR"] = testpath
     ENV["ZOO_LOG_DIR"] = testpath
 
-    system Formula["zookeeper"].opt_bin/"zkServer", "start"
+    system formula_opt_bin("zookeeper")/"zkServer", "start"
     begin
       pid = spawn bin/"druid-broker.sh", "start"
       sleep 40
     ensure
       system bin/"druid-broker.sh", "stop"
       # force zookeeper stop since it is sometimes still alive after druid-broker.sh finishes
-      system Formula["zookeeper"].opt_bin/"zkServer", "stop"
+      system formula_opt_bin("zookeeper")/"zkServer", "stop"
       Process.wait pid
     end
 
