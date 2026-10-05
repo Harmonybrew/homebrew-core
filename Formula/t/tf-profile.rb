@@ -7,13 +7,20 @@ class TfProfile < Formula
   head "https://github.com/datarootsio/tf-profile.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "016d1091a276167ad17cfef9922aa14b68dd11e9593380247816b13b6ac19e89"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8001ab0e144dd5bdcfe9a9da4e6f16d6ba780d85fa83aff5f520e70d8f66d8e"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w", tags: "netgo")
+    system "go", "build", *std_go_args(tags: "netgo")
     pkgshare.install "test"
 
     generate_completions_from_executable(bin/"tf-profile", shell_parameter_format: :cobra)
