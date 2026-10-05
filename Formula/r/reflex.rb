@@ -7,7 +7,8 @@ class Reflex < Formula
   head "https://github.com/cespare/reflex.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f2fc868aad938e3782a67b57ae260fc06d0b792b7eb32868431644dc9c6410f3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e5a74d453d4007bce74aa473d97d0d3e4ced8908fe2dbfd0d146afa934844dd"
   end
 
   depends_on "go" => :build
