@@ -11,8 +11,10 @@ class Triangle < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
   def install
-    system "go", "build", "-mod=vendor", *std_go_args(ldflags: "-s -w"), "./cmd/triangle"
+    system "go", "build", "-mod=vendor", *std_go_args, "./cmd/triangle"
   end
 
   test do
