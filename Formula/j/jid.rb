@@ -7,13 +7,20 @@ class Jid < Formula
   head "https://github.com/simeji/jid.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "94e0cc47d3a931691918b62d3a947b906cb5fb258353cf54c51b1bd92e302e61"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b5d6bee1de76e18db0e12e6ca7256c819c32646c692906724abea5b4a461b1f"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "cmd/jid/jid.go"
+    system "go", "build", *std_go_args, "cmd/jid/jid.go"
   end
 
   test do
