@@ -8,7 +8,8 @@ class Teem < Formula
   head "https://svn.code.sf.net/p/teem/code/teem/trunk"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e7ef6ab2115e5194cb5b469fd958f2d3fff3d1335bf936d750d62cfa3fc3943"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e48c413ea03a99e43f0cdc7e2c9c14aedaf18a870d51967db40aa65aff6d01a6"
   end
 
   depends_on "cmake" => :build
@@ -20,6 +21,8 @@ class Teem < Formula
 
   # Fixes build with CMake 4.0+.
   patch :DATA
+
+  deny_network_access!
 
   def install
     # Installs CMake archive files directly into lib, which we discourage.
