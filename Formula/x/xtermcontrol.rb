@@ -11,7 +11,8 @@ class Xtermcontrol < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3e7a93a9477ce5c6361e5e64fa5e3b618b02a068187851c8a7ee12816f089b2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c34cf9a5274cf9a996c81dde7323ca8b6514906d550220cf7f1fb78a4316af38"
   end
 
   def install
