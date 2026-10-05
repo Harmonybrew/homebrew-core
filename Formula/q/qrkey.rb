@@ -6,13 +6,20 @@ class Qrkey < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c807804fc15e84d6d8b82978af93cef0fb13230de8b6e0e806f6da1091fd02ed"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4fc3055098240ff6b06f60bf4cdfcc1600ae1edb51383ed5c182047fad2e891"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
     generate_completions_from_executable(bin/"qrkey", shell_parameter_format: :cobra)
   end
 
