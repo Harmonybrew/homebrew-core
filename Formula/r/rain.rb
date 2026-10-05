@@ -9,10 +9,13 @@ class Rain < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "0c4487b7ddc15f1535ca83d087fed3f4c5abfd5484ac014c7f52f1312f61dd11"
   end
 
+  deprecate! date: "2026-08-08", because: :repo_archived
+  disable! date: "2027-02-08", because: :repo_archived
+
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/rain"
+    system "go", "build", *std_go_args, "./cmd/rain"
 
     bash_completion.install "docs/bash_completion.sh" => "rain"
     zsh_completion.install "docs/zsh_completion.sh" => "_rain"
