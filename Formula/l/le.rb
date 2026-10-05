@@ -11,7 +11,8 @@ class Le < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2741e0297d71eaf5a142ec3a90a2653291b84c88aaa69ac58534bd27ae3b2afa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6d19a2f07d3d0846babe87dfcc6f4f33ba4594c4eeaae5d39c82415adddd7dc"
   end
 
   uses_from_macos "ncurses"
@@ -21,13 +22,15 @@ class Le < Formula
   patch do
     url "https://github.com/lavv17/le/commit/f5582ae199e4c4b80d32e4764715d630203b44f6.patch?full_index=1"
     sha256 "aa7ce012a03b86a5e3e7724fcd1c4d3cd304a92193510905eb71e614473c66ef"
+    type :backport
+    resolves "https://github.com/lavv17/le/pull/39"
   end
 
   def install
     # Configure script makes bad assumptions about curses locations.
     # Future versions allow this to be manually specified:
     # https://github.com/lavv17/le/commit/d921a3cdb3e1a0b50624d17e5efeb5a76d64f29d
-    ncurses = OS.mac? ? MacOS.sdk_path/"usr/include" : Formula["ncurses"].include
+    ncurses = OS.mac? ? MacOS.sdk_path/"usr/include" : formula_opt_include("ncurses")
     inreplace "configure", "/usr/local/include/ncurses", ncurses
 
     ENV.deparallelize
