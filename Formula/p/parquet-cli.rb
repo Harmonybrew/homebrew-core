@@ -8,7 +8,8 @@ class ParquetCli < Formula
   head "https://github.com/apache/parquet-java.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d583485daaff2a3c723932b76c489c794b86ddd39576913018871fcae9947314"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "51da6a993a69cae67adac9607f0b2e96b9683205f395afbc40b7e8c89cf416c0"
   end
 
   depends_on "maven" => :build
