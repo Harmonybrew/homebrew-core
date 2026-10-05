@@ -6,7 +6,8 @@ class Taskline < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e19a0996a42ff6ea0b116d1fef07d0e58a9f2c1351da36e9e89b4444e0a33d74"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4031ea200357e3fc8e45fcee32b36a2d1ea2ecba6a954f893341f9205df6cb74"
   end
 
   depends_on "node"
