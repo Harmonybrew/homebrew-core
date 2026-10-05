@@ -16,7 +16,8 @@ class OdoDev < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9b4737caeb810cd081fa60aeb1d9f02535d42de041f4d640d38e240c8390ca3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "da2cb0ce7de4e0e98886a15b2b69ac5f43968a1eb1b143cf8ca97a025a52f884"
   end
 
   deprecate! date: "2026-07-17", because: :repo_archived
