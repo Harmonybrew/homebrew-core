@@ -1,19 +1,26 @@
 class Permify < Formula
   desc "Open-source authorization service & policy engine based on Google Zanzibar"
-  homepage "https://github.com/Permify/permify"
+  homepage "https://permify.co/"
   url "https://github.com/Permify/permify/archive/refs/tags/v1.7.4.tar.gz"
   sha256 "6aa4638a282a62b9f7be1531309a093350047b35aeb06d0b923d9ceaed6f1543"
   license "AGPL-3.0-only"
   head "https://github.com/Permify/permify.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fadbf1d0e5de4fc607d6e94d41f0b3613fb5aaebe0e3690f0bdb300e05de65fb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "383aa72fa3021be97f1e86b7bb154f46d2b2e3be79b0f91f9c3880d548d4b006"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/permify"
+    system "go", "build", *std_go_args, "./cmd/permify"
 
     generate_completions_from_executable(bin/"permify", shell_parameter_format: :cobra)
   end
