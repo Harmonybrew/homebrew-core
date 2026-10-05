@@ -16,6 +16,8 @@ class Forgit < Formula
 
   depends_on "fzf"
 
+  deny_network_access!
+
   def install
     bin.install "bin/git-forgit"
     bash_completion.install "completions/git-forgit.bash" => "git-forgit"
