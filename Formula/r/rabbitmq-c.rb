@@ -11,14 +11,18 @@ class RabbitmqC < Formula
   end
 
   depends_on "cmake" => :build
-  depends_on "gnu-getopt" => :build
+  # HarmonyOS: xmlto calls getopt(1), which needs GNU long-option support on OHOS.
+  depends_on "gnu-getopt" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "xmlto" => :build
   depends_on "openssl@3"
   depends_on "popt"
 
+  deny_network_access!
+
   def install
-    ENV.prepend_path "PATH", Formula["gnu-getopt"].opt_bin
+    # HarmonyOS: expose GNU getopt to xmlto (invoked during the tools docs build).
+    ENV.prepend_path "PATH", Formula["gnu-getopt"].opt_bin if OS.ohos?
     ENV["XML_CATALOG_FILES"] = etc/"xml/catalog"
     system "cmake", "-S", ".", "-B", "build",
                     "-DBUILD_API_DOCS=OFF",
