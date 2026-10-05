@@ -6,14 +6,20 @@ class Popeye < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e11892247aaa9d9d82b656ad3ce6d195faed5e93de1b0e02cca2727339ea70af"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed82d00ca3c1f6021274dc7207e2d2cb4162f4f7d0ab234ee6b62f574690f667"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/derailed/popeye/cmd.version=#{version}
       -X github.com/derailed/popeye/cmd.commit=#{tap.user}
       -X github.com/derailed/popeye/cmd.date=#{time.iso8601}
