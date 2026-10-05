@@ -15,13 +15,20 @@ class Roxctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e14af9abe23877c9fb193973bddd8a22b3550063decd11bcb6ae519b5d13dfda"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b15be4782bfce19c926e66b0c81941436597fb37110050bacd43fce3c5d21269"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./roxctl"
+    system "go", "build", *std_go_args, "./roxctl"
 
     generate_completions_from_executable(bin/"roxctl", shell_parameter_format: :cobra)
   end
