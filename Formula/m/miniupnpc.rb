@@ -1,6 +1,6 @@
 class Miniupnpc < Formula
   desc "UPnP IGD client library and daemon"
-  homepage "https://miniupnp.tuxfamily.org"
+  homepage "http://miniupnp.free.fr/"
   url "https://miniupnp.tuxfamily.org/files/download.php?file=miniupnpc-2.3.3.tar.gz"
   mirror "http://miniupnp.free.fr/files/miniupnpc-2.3.3.tar.gz"
   sha256 "d52a0afa614ad6c088cc9ddff1ae7d29c8c595ac5fdd321170a05f41e634bd1a"
@@ -19,13 +19,13 @@ class Miniupnpc < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "3dd8291bddd6d683b5157393bb2857bfb6e2dd2eef3bc500568a1b9797b5d721"
   end
 
+  deny_network_access!
+
   def install
     # When building from head we have to cd into the miniupnpc directory
     build_dir = build.head? ? "miniupnpc" : "."
 
-    cd build_dir do
-      system "make", "INSTALLPREFIX=#{prefix}", "install"
-    end
+    system "make", "-C", build_dir, "INSTALLPREFIX=#{prefix}", "install"
   end
 
   test do
