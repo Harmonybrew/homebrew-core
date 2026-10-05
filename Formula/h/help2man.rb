@@ -8,7 +8,8 @@ class Help2man < Formula
   revision 6
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c31b5053ff0a46f9642dc9aad80b9929aef3b9fba5e237be44ab765e939a91f9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf0c2fa1bbadb9e4e95d62ca6100c59be086ce9f93781eaf7636f84dcf5ad65c"
   end
 
   depends_on "gettext"
