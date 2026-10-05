@@ -7,7 +7,8 @@ class Mox < Formula
   head "https://github.com/mjl-/mox.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c906edce6e7837dc5176a730987ebe8e08f320fb566877a3e5493e987bf7e6c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "76c8e3091984d3b084e750b9f462b604727584e6079c0c40cd67eb7213a0d29a"
   end
 
   depends_on "go" => :build
@@ -16,11 +17,17 @@ class Mox < Formula
   patch do
     url "https://raw.githubusercontent.com/NixOS/nixpkgs/1ac75001649e3822e9caffaad85d7f1db76e9482/pkgs/by-name/mo/mox/version.patch"
     sha256 "5c35e348e27a235fad80f6a8f68c89fb37d95c9152360619795f2fdd5dc7403f"
+    type :unofficial
+  end
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
   end
 
   def install
     ldflags = %W[
-      -s -w
       -X github.com/mjl-/mox/moxvar.Version=#{version}
       -X github.com/mjl-/mox/moxvar.VersionBare=#{version}
       -X main.changelogURL=none
