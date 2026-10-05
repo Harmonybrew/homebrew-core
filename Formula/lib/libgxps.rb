@@ -13,7 +13,8 @@ class Libgxps < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "35c6f3e5c8b59dda6018267ccd8b34738449d5236418ae29cd244d8a19fc95ba"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e5f510af52af900513ec02bd0d4ec51c82ad2b4f7e95659c48981ac803807c11"
   end
 
   keg_only "it conflicts with `ghostscript`"
