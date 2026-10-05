@@ -7,13 +7,20 @@ class Jump < Formula
   head "https://github.com/gsamokovarov/jump.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2657318147baa737e81ea6615439d7fee6f78a59fb273fb193cba1fae03e3e31"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "31321f8b434de5bcab44bc6d136a0e1999e3599685eab3e84c30b040198f39f3"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
 
     generate_completions_from_executable(bin/"jump", "shell")
     man1.install "man/jump.1"
