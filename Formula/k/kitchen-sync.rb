@@ -12,7 +12,8 @@ class KitchenSync < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "638272e9256c110b01090a7077990f6190278c62fe1317cbabaa1c1c3ebb2872"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c05c79b8ba2cbb0e92d4e9a3efadb9b9b644a8dc5b8c400ad57484c03d43ff6f"
   end
 
   depends_on "cmake" => :build
