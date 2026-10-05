@@ -10,7 +10,8 @@ class Global < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b7f0119b0e92841495d71f979cc644c7e1f59098510dae6fa99b31cae8382876"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc9f28894530de3449f5989a385b0f759f1571af4f8dc5dfe4d0d1a45c722efb"
   end
 
   head do
@@ -37,10 +38,6 @@ class Global < Formula
     sha256 "786ff802f32e91311bff3889f6e9a86e81505fe99f2735bb6d60ae0c5004f199"
   end
 
-  def python3
-    "python3.14"
-  end
-
   def install
     system "sh", "reconf.sh" if build.head?
 
@@ -50,9 +47,9 @@ class Global < Formula
     args = %W[
       --disable-dependency-tracking
       --sysconfdir=#{etc}
-      --with-sqlite3=#{Formula["sqlite"].opt_prefix}
+      --with-sqlite3=#{formula_opt_prefix("sqlite")}
       --with-python-interpreter=#{venv.root}/bin/python
-      --with-universal-ctags=#{Formula["universal-ctags"].opt_bin}/ctags
+      --with-universal-ctags=#{formula_opt_bin("universal-ctags")}/ctags
     ]
 
     system "./configure", *args, *std_configure_args
