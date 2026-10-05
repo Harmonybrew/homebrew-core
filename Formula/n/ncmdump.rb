@@ -13,6 +13,8 @@ class Ncmdump < Formula
   depends_on "cmake" => :build
   depends_on "taglib"
 
+  allow_network_access! :test
+
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"
