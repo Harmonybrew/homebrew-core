@@ -6,7 +6,8 @@ class Tlx < Formula
   license "BSL-1.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c0afb5003f891bfdbce1fac7033545cb72c62388e162e39cb184199a5733b96"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "440700af0b637a7abd26d1569e647c46011df2f850b5fea497e63e8ebd12d82c"
   end
 
   depends_on "cmake" => :build
