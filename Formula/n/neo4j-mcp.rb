@@ -7,14 +7,20 @@ class Neo4jMcp < Formula
   head "https://github.com/neo4j/mcp.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e0a30f70b1e90f62d24ef151fde7511d0645dff050b4096954e54b634c54ea0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "160c789116f2054e1abd5f53783f4257a7a3c50e272bf021e164d58ef7d774b4"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.Version=v#{version}"
-    system "go", "build", *std_go_args(ldflags:), "./cmd/neo4j-mcp"
+    system "go", "build", *std_go_args(ldflags: "-X main.Version=v#{version}"), "./cmd/neo4j-mcp"
   end
 
   test do
