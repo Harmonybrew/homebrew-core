@@ -6,7 +6,8 @@ class Vsh < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b9066a8d26d900f079229c680912b36e5ad4b5dc6c90246e0083d5efd8c7e002"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a16105490287691413b98de4e87746b4009da41c5b7760860fd6370ef5b43e1"
   end
 
   depends_on "go" => :build
