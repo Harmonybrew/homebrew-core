@@ -7,6 +7,7 @@ class Dotdrop < Formula
   url "https://github.com/deadc0de6/dotdrop/archive/refs/tags/v1.17.0.tar.gz"
   sha256 "e4716796eb8a8605d37a92fd7c9056f9faabaab45b3407f9fff034b50093af2a"
   license "GPL-3.0-or-later"
+  head "https://github.com/deadc0de6/dotdrop.git", branch: "master"
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "21fdf22e3cd18132f6856303bd3b3af60dbab39f8e2f6b23faeca36f63c3d6eb"
