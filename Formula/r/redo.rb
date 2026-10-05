@@ -41,7 +41,6 @@ class Redo < Formula
   end
 
   def install
-    python3 = "python3.14"
     # Prevent system Python 2 from being detected
     inreplace "redo/whichpython.do", " python python3 python2 python2.7;", " #{python3};"
 
@@ -50,7 +49,7 @@ class Redo < Formula
     venv.pip_install resources
 
     # Set PYTHONPATH rather than prepending PATH with venv as shebangs are set to detected python.
-    ENV.prepend_path "PYTHONPATH", buildpath/"venv"/Language::Python.site_packages(python3)
+    ENV.prepend_path "PYTHONPATH", venv.site_packages
 
     ENV["DESTDIR"] = ""
     ENV["PREFIX"] = prefix
