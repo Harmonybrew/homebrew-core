@@ -13,7 +13,8 @@ class Pike < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "96419d25dfcdc4b72c44dc2927c25636c0ae22d210121d599fa67779f12fdfa8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b8a5d58d5d77ec8f0fff24d61c279bb795a0de3fb81946739bff93ba18c7ebdf"
   end
 
   depends_on "gmp"
@@ -43,7 +44,7 @@ class Pike < Formula
     # Use GNU sed on macOS to avoid this build failure:
     # sed: RE error: illegal byte sequence
     # Reported upstream here: https://git.lysator.liu.se/pikelang/pike/-/issues/10082.
-    ENV.prepend_path "PATH", Formula["gnu-sed"].libexec/"gnubin" if OS.mac?
+    ENV.prepend_path "PATH", formula_opt_libexec("gnu-sed")/"gnubin" if OS.mac?
 
     # clang: error: unsupported option '-mrdrnd' for target 'arm64-apple-darwin25.0.0'
     ENV["pike_cv_option_opt_rdrnd"] = "no" if Hardware::CPU.arm?
@@ -67,12 +68,12 @@ class Pike < Formula
 
   test do
     path = testpath/"test.pike"
-    path.write <<~EOS
+    path.write <<~PIKE
       int main() {
         for (int i=0; i<10; i++) { write("%d", i); }
         return 0;
       }
-    EOS
+    PIKE
 
     assert_equal "0123456789", shell_output("#{bin}/pike #{path}").strip
   end
