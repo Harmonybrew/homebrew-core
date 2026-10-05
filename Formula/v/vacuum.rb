@@ -7,21 +7,21 @@ class Vacuum < Formula
   head "https://github.com/daveshanley/vacuum.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5743e3177767e944059c7def8a4bab90e63ec3ebf93074a47b455b74f003bb86"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "11463987eb717c33b9f4d9dcb3ed02ef09a0c0f2ee2ec1579d5212383beaca4a"
   end
 
   depends_on "go" => :build
   depends_on "node" => :build
-  depends_on "yarn" => :build
 
   def install
     cd "html-report/ui" do
-      system "yarn", "install", "--frozen-lockfile"
-      system "yarn", "build"
+      system "npm", "install", *std_npm_args(prefix: false)
+      system "npm", "run", "build"
     end
 
-    ldflags = "-s -w -X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601}"
-    system "go", "build", *std_go_args(ldflags:)
+    ldflags = "-X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601}"
+    system "go", "build", *std_go_args(ldflags:, tags: "html_report_ui")
 
     generate_completions_from_executable(bin/"vacuum", shell_parameter_format: :cobra)
   end
@@ -44,5 +44,10 @@ class Vacuum < Formula
 
     output = shell_output("#{bin}/vacuum lint #{testpath}/test-openapi.yml 2>&1", 1)
     assert_match "Failed with 2 errors, 3 warnings and 0 informs.", output
+
+    output = shell_output("#{bin}/vacuum html-report 2>&1", 2)
+    assert_match "please supply an OpenAPI", output
+    assert_match "generate an HTML Report", output
+    refute_match "html-report support is not included in this build", output
   end
 end
