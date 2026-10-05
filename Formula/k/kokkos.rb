@@ -4,6 +4,7 @@ class Kokkos < Formula
   url "https://github.com/kokkos/kokkos/releases/download/5.2.2/kokkos-5.2.2.tar.gz"
   sha256 "d6557aaef39302282a15f9c770433d1fcdf4e961dfd6d9ed726b9d0d0f546b9f"
   license "Apache-2.0"
+  compatibility_version 1
   head "https://github.com/kokkos/kokkos.git", branch: "develop"
 
   livecheck do
@@ -12,7 +13,8 @@ class Kokkos < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "243032f2ebade136a085ec7cfc15ae0638327776c15f9915d07ca87c693bd5c3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf14122021cacbcd63717a6eb7183cd1b6864340396efb46501795710a334177"
   end
 
   depends_on "cmake" => :build
@@ -20,6 +22,8 @@ class Kokkos < Formula
   on_macos do
     depends_on "libomp"
   end
+
+  deny_network_access!
 
   def install
     args = %W[
@@ -52,7 +56,7 @@ class Kokkos < Formula
 
     # Platform-specific OpenMP linking flags
     extra_args = if OS.mac?
-      %W[-Xpreprocessor -fopenmp -I#{Formula["libomp"].opt_include} -L#{Formula["libomp"].opt_lib} -lomp]
+      %W[-Xpreprocessor -fopenmp -I#{formula_opt_include("libomp")} -L#{formula_opt_lib("libomp")} -lomp]
     else
       # Linux - use GCC's built-in OpenMP
       %w[-fopenmp]
