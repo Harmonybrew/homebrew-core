@@ -9,7 +9,8 @@ class McpGoogleSheets < Formula
   revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f6b7d8b99280294e3260101108a6384408de89f9386f8928b7543500ce8075c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "32aa25ea5cb942277d1f74db936a818b3a9c29ce9078873be40a90211e528067"
   end
 
   depends_on "certifi" => :no_linkage
