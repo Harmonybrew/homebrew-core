@@ -7,13 +7,20 @@ class Okteto < Formula
   head "https://github.com/okteto/okteto.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f2aa4e512b880ca4c2a557772c3de2fa9320988043976d608fa1ce9f9d23715a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "44cd8183f61ffdc9f627b90d06c4fc19b7a15ad6ef50f622ec4c18a02232da89"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/okteto/okteto/pkg/config.VersionString=#{version}"
+    ldflags = "-X github.com/okteto/okteto/pkg/config.VersionString=#{version}"
     tags = "osusergo netgo static_build"
     system "go", "build", *std_go_args(ldflags:, tags:)
 
