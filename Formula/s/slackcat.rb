@@ -6,13 +6,20 @@ class Slackcat < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2db6d22212da92c9f83382ca9caa6d9b2ef95dd2628ba48aaa89349d49286e92"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6698e85d333a55baaf0e944a18dc8c847628aca2daf0a4a4e20357e17d2ecd28"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
   end
 
   test do
