@@ -16,7 +16,8 @@ class Unbound < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "10fa60c8897fb72ce34b8472b52dd8837567216fd536ecd2226dca1bad1dfbb1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9499b50c038dc2a69eb19d38829df530d684f288cbdf21f86699d55e4e1606ea"
   end
 
   depends_on "libevent"
@@ -25,18 +26,20 @@ class Unbound < Formula
 
   uses_from_macos "expat"
 
+  deny_network_access!
+
   def install
-    expat_prefix = OS.mac? ? "#{MacOS.sdk_for_formula(self).path}/usr" : Formula["expat"].opt_prefix
+    expat_prefix = OS.mac? ? "#{MacOS.sdk_for_formula(self).path}/usr" : formula_opt_prefix("expat")
     args = %W[
       --prefix=#{prefix}
       --sysconfdir=#{etc}
       --enable-event-api
       --enable-tfo-client
       --enable-tfo-server
-      --with-libevent=#{Formula["libevent"].opt_prefix}
+      --with-libevent=#{formula_opt_prefix("libevent")}
       --with-libexpat=#{expat_prefix}
-      --with-libnghttp2=#{Formula["libnghttp2"].opt_prefix}
-      --with-ssl=#{Formula["openssl@3"].opt_prefix}
+      --with-libnghttp2=#{formula_opt_prefix("libnghttp2")}
+      --with-ssl=#{formula_opt_prefix("openssl@3")}
     ]
 
     system "./configure", *args
@@ -46,13 +49,11 @@ class Unbound < Formula
     system "make", "install"
   end
 
-  def post_install
-    conf = etc/"unbound/unbound.conf"
-    return unless conf.exist?
-    return unless conf.read.include?('username: "@@HOMEBREW-UNBOUND-USER@@"')
-
-    inreplace conf, 'username: "@@HOMEBREW-UNBOUND-USER@@"',
-                    "username: \"#{ENV["USER"]}\""
+  post_install_steps do
+    if_path_exists "{{etc}}/unbound/unbound.conf" do
+      inreplace "unbound/unbound.conf", 'username: "@@HOMEBREW-UNBOUND-USER@@"', 'username: "{{user}}"',
+                base: :etc, audit_result: false
+    end
   end
 
   service do
