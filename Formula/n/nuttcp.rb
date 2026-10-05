@@ -1,7 +1,8 @@
 class Nuttcp < Formula
   desc "Network performance measurement tool"
-  homepage "https://www.nuttcp.net/nuttcp/"
+  homepage "http://www.nuttcp.net/nuttcp/"
   url "https://www.nuttcp.net/nuttcp/nuttcp-8.2.2.tar.bz2"
+  mirror "https://src.fedoraproject.org/repo/pkgs/nuttcp/nuttcp-8.2.2.tar.bz2/sha512/46cc979f034d68f8a4c8a8ad9f3d35ce9e5180b8677b967b182acbc1d98bb3c23dd6fc77e2277922ae0c9b15a50a2e9c84048c694520e99c77492ceed97fda06/nuttcp-8.2.2.tar.bz2"
   sha256 "7ead7a89e7aaa059d20e34042c58a198c2981cad729550d1388ddfc9036d3983"
   license "GPL-2.0-only"
 
@@ -13,6 +14,10 @@ class Nuttcp < Formula
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "9d4f6414ff84e6731c1fe4bf7ec4e44c3c765883e31f6a360e45bec3f8c0012d"
   end
+
+  # Last release on 2020-05-11 and homepage certificate was invalid on deprecation date
+  deprecate! date: "2026-09-16", because: :unmaintained
+  disable! date: "2027-03-16", because: :unmaintained
 
   def install
     system "make", "APP=nuttcp",
