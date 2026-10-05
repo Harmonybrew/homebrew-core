@@ -7,14 +7,15 @@ class PowermanDockerize < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "34f4b950d9d33799aa6bceec36b70fb67d1635c317c3740169f588703e52a037"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9935bb5e572f5936239725a614328c6ca2899fbf95f5240f75b99f86f2de47f1"
   end
 
   depends_on "go" => :build
   conflicts_with "dockerize", because: "powerman-dockerize and dockerize install conflicting executables"
 
   def install
-    system "go", "build", *std_go_args(output: bin/"dockerize", ldflags: "-s -w")
+    system "go", "build", *std_go_args(output: bin/"dockerize")
   end
 
   test do
