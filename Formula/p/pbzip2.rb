@@ -6,7 +6,8 @@ class Pbzip2 < Formula
   license "bzip2-1.0.6"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2163a632c919c239245a853244be1dfe5463bc9d29081723bbc4e0600c6fdcbf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "00728a1d20a0df6d8f44bf103e220a943564b6e8e23c7bb7de54e25eb53c9703"
   end
 
   uses_from_macos "bzip2"
