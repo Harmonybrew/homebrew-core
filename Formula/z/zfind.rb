@@ -7,14 +7,20 @@ class Zfind < Formula
   head "https://github.com/laktak/zfind.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "328eaf66482c3cb7cfa3a5c51ba251f0866fe950eeb84261f3dafaa03643ff3f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "59f7bff306c7927dfae59f02b19f4a2ff3427d7703a9c7a3969479fbedb7a910"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.appVersion=#{version}"
-    system "go", "build", *std_go_args(ldflags:), "./cmd/zfind"
+    system "go", "build", *std_go_args(ldflags: "-X main.appVersion=#{version}"), "./cmd/zfind"
   end
 
   test do
