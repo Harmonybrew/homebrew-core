@@ -18,10 +18,13 @@ class Qhull < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "44eaf6bcc8498be2616c24e78a720c084d4b89b5264148c4f0b43a1a37ffab22"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e98f82968b0e3fb48c8f0eb97daa60badcef9ae8727c9f589950f2ef7e56ba69"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     # Workaround for CMake 4.0+
