@@ -6,7 +6,8 @@ class Libansilove < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "00a4009cc2a9c8f428cc2637e4d7c1df70b653e0b355d76cfe774bf46dabef8c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e99e4d222d9b8418e1923c1c0f4da32e3c28cd3e8d99e5039c6af31ee4fe029e"
   end
 
   depends_on "cmake" => :build
