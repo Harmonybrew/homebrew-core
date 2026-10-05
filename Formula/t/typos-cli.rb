@@ -11,10 +11,17 @@ class TyposCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6133b03350c3b2d8dd2f25d9968731b40b08400572aba090df4bcce6dbe96f8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "20ec082029df4f002d1fda83d0db1c4ba4d31bbbd98e1da885a16984a6fdebe7"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/typos-cli")
