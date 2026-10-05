@@ -11,7 +11,8 @@ class Zssh < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "967dbfd262a2bffa9e99afe5db7fb1deb1a6ba98a3d12e0fa6adbf257b78bccd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b590cc6ba6b3bbfd1a6766110625fd61e0ec22084d26cd0c86a6388afa7e30fd"
   end
 
   depends_on "autoconf" => :build
@@ -19,9 +20,14 @@ class Zssh < Formula
   depends_on "libtool"  => :build
   depends_on "lrzsz"
 
+  deny_network_access!
+
   def install
     # Workaround for Xcode 15
     ENV.append_to_cflags "-Wno-incompatible-function-pointer-types" if DevelopmentTools.clang_build_version >= 1500
+
+    # C23 breaks K&R-style function definitions
+    ENV.append_to_cflags "-std=gnu17" if DevelopmentTools.clang_build_version >= 1700
 
     rm_r "lrzsz-0.12.20"
 
