@@ -7,13 +7,21 @@ class Kubeconform < Formula
   head "https://github.com/yannh/kubeconform.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "69bb9a32c2667ceedc6f243fbf8039ac1903b03fcb888651aaf6b3c9b18e654a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "693fffd60ba38cb3391cbfc60fdf2bce752ef16052add9d9a5cc632a7a66a848"
   end
 
   depends_on "go" => :build
 
+  # `test do` block downloads Kubernetes JSON schemas
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=v#{version}"), "./cmd/kubeconform"
+    system "go", "build", *std_go_args(ldflags: "-X main.version=v#{version}"), "./cmd/kubeconform"
 
     (pkgshare/"examples").install Dir["fixtures/*"]
   end
