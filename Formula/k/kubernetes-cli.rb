@@ -13,7 +13,8 @@ class KubernetesCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b3bd2284b71f7cf4b81fd790e19ba566772a75083030b7cb8ea521ae54ad4b8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "75b94698a8546c6bfd5010c45fe7b84382d3218d314542fb8116eb81100f93af"
   end
 
   depends_on "go" => :build
@@ -23,8 +24,11 @@ class KubernetesCli < Formula
     depends_on "coreutils" => :build
   end
 
+  # Go dependencies are vendored
+  deny_network_access!
+
   def install
-    ENV.prepend_path "PATH", Formula["coreutils"].libexec/"gnubin" if OS.mac? # needs GNU date
+    ENV.prepend_path "PATH", formula_opt_libexec("coreutils")/"gnubin" if OS.mac? # needs GNU date
     ENV["FORCE_HOST_GO"] = "1"
     system "make", "WHAT=cmd/kubectl"
     bin.install "_output/bin/kubectl"
