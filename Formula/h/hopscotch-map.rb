@@ -6,7 +6,8 @@ class HopscotchMap < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6f455d0ee8fe26f83149dc5b20282b1f303c75ac7ffa88c0e3294f98c92b29b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e1d63580d993aa61f9cc7282360173b03ceaf82a2591940c3f443669ed5f5ff"
   end
 
   depends_on "cmake" => :build
