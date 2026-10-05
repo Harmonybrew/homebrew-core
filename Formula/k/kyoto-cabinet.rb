@@ -11,7 +11,8 @@ class KyotoCabinet < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1df31bd92051785efec606308f053e9a693ed448dc797e280c097379c9ecf1d2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b8260f06c94c93757b666aa710fa80acdf19e9b1c252528d389dc466e7df4b38"
   end
 
   on_linux do
@@ -22,8 +23,8 @@ class KyotoCabinet < Formula
 
   def install
     if OS.linux?
-      ENV.append_to_cflags "-I#{Formula["zlib-ng-compat"].opt_include}"
-      ENV.append "LDFLAGS", "-L#{Formula["zlib-ng-compat"].opt_lib}"
+      ENV.append_to_cflags "-I#{formula_opt_include("zlib-ng-compat")}"
+      ENV.append "LDFLAGS", "-L#{formula_opt_lib("zlib-ng-compat")}"
     end
     ENV.cxx11
     system "./configure", *std_configure_args
