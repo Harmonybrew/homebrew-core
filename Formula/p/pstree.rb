@@ -12,6 +12,8 @@ class Pstree < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "36ce02a1a926e4a35f8344b01fbad84f7f88ee8f33da75929e5992e11fc6a39f"
   end
 
+  deny_network_access!
+
   def install
     system "make", "pstree"
     bin.install "pstree"
