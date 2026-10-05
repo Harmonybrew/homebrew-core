@@ -8,10 +8,17 @@ class Usage < Formula
   head "https://github.com/jdx/usage.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7928b291b90ebb68d8602cfed9bd499c1514cb9b6714f5fa21fe7a5e92a9598c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d7b43b8a4c7ae6e7f8eeb664e8fac559ec02589cf198045ac56eea8320f41cf4"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "cli")
