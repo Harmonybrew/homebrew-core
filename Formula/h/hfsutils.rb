@@ -13,11 +13,16 @@ class Hfsutils < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f16f4939e6a669d83cd68db7d49df8150b55790f787cefd90836c2a6fe243d7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea30310f02a273e5ed51070e66d064d9f14a75ae390409284d4a4088c1bb752b"
   end
 
-  patch do
-    file "Patches/hfsutils/0001-skip-setreuid-setregid.patch"
+  if OS.ohos?
+    # HarmonyOS/musl: setreuid/setregid are not implemented, so suid.c must skip
+    # them. Upstream has no such patch, so guard it to OHOS only.
+    patch do
+      file "Patches/hfsutils/0001-skip-setreuid-setregid.patch"
+    end
   end
 
   def install
