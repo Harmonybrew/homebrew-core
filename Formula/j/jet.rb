@@ -7,13 +7,20 @@ class Jet < Formula
   head "https://github.com/go-jet/jet.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "549d893a0a16b5bcb653cb379b37631b087d64d455ffad0f9200a51f75e3005b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8046a328fb1a4184743495826002e41e6badfa5e0eef20002071bd95eb21e4ee"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/jet"
+    system "go", "build", *std_go_args, "./cmd/jet"
   end
 
   test do
