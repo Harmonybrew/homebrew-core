@@ -13,7 +13,8 @@ class Jpeg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9447c20052656afea01f90156a49179cc76b089b498353e43c9845f697265eb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0086f715a14fc911c82e5f97614a46d21a240626a0b525c5dac2ca0313f8d9e"
   end
 
   keg_only "it conflicts with `jpeg-turbo`"
