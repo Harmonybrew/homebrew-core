@@ -7,10 +7,17 @@ class Mdq < Formula
   head "https://github.com/yshavit/mdq.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4fbad06de3af0079d69006c0470666a2ef1e4f37f13df8cf2858450bdec3c3a7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "faab7885aee362d4882d7dbb8817d4948ddb7afd3d7c239709ed86535d8e46d9"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
