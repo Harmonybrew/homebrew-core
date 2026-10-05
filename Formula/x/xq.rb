@@ -7,17 +7,23 @@ class Xq < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7814b74be35c0ace744470a4cc88f2b939e2ae0b2b881abdce7aefc540ca7393"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ccd92420383de1c6031054725de4a9121499fabadf4579d7a2600a6d785b25e9"
   end
 
   depends_on "go" => :build
 
   conflicts_with "python-yq", because: "both install `xq` binaries"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "0"
     ldflags = %W[
-      -s -w
       -X main.commit=#{Utils.git_head}
       -X main.version=#{version}
       -X main.date=#{time.iso8601}
