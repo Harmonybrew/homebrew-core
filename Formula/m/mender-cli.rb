@@ -11,7 +11,8 @@ class MenderCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "36833f85b927e2d3258cc732f4604791b1351520d81bc57612e2af054f2b4336"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a74e089368fb0e45a2b927dc4d1314ea18c43d233fd0588e5c18602e5a251578"
   end
 
   depends_on "go" => :build
