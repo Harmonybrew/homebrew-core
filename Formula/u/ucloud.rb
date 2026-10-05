@@ -6,13 +6,14 @@ class Ucloud < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e37d87c0efacb067f9efe3b130025a936fc61061bc7e662211f5802c5259ae50"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "264cd4cdc35b9a5ae9ba336285649ea9c4878578ea637deb53afa5831ed2a9dd"
   end
 
   depends_on "go" => :build
 
   def install
-    ldflags = "-s -w -X github.com/ucloud/ucloud-cli/cmd/internal/version.Version=#{version}"
+    ldflags = "-X github.com/ucloud/ucloud-cli/cmd/internal/version.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:)
   end
 
