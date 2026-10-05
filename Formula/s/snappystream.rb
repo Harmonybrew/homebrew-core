@@ -8,7 +8,8 @@ class Snappystream < Formula
   head "https://github.com/hoxnox/snappystream.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "22b0310927552f8bcb8e7bd87b12979ebdb5b40713298ef1fc55693f8d45b3a8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c21283cac9ae6016f3fd55b7d449eacdfd333d0a1c4e51682c5f4ca95265c02"
   end
 
   depends_on "cmake" => :build
