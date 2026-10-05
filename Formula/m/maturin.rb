@@ -8,7 +8,8 @@ class Maturin < Formula
   head "https://github.com/PyO3/maturin.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ccff6557710459b09e2d13105e675459e7e9a739947f963b6ee714ec4a9944f2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1306941d0bbd2a911dac143d1626a526360e6cc6d38fd3f4d57cf744face36e6"
   end
 
   depends_on "pkgconf" => :build
