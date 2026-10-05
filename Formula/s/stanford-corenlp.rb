@@ -15,7 +15,8 @@ class StanfordCorenlp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "89c0d8d5dce431167496b90bae3468eb737773eb153fbd551ab5c63b0832d47c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fee84c66ce4fd5f32fdd27b8b25a1ee61f10ed002553b1bb8d1369595a4dbda2"
   end
 
   depends_on "openjdk"
@@ -23,7 +24,7 @@ class StanfordCorenlp < Formula
   def install
     libexec.install Dir["*"]
     bin.install Dir["#{libexec}/*.sh"]
-    bin.env_script_all_files libexec, JAVA_HOME: Formula["openjdk"].opt_prefix
+    bin.env_script_all_files libexec, JAVA_HOME: formula_opt_prefix("openjdk")
   end
 
   test do
