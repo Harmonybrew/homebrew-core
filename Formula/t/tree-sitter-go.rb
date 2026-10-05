@@ -6,7 +6,8 @@ class TreeSitterGo < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0155aaf12a56f1f34e013197313c9d0d0b4fbd45471c173abcb7a36a4f9d417"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "642ea5fb0031eb43dbf1b6559ff3157d1dd177b4a17d54bfd14c2de276318acb"
   end
 
   depends_on "tree-sitter" => :test
