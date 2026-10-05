@@ -7,7 +7,8 @@ class Kind < Formula
   head "https://github.com/kubernetes-sigs/kind.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5bc3586d64ef078021842947a65340a7cdd0c78e761d122025d8b7b824ebe25e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "57eaee70f7ab231f1f21e0d678c94a13920ff9ab67c7dcf68496c325f26385be"
   end
 
   depends_on "go" => :build
