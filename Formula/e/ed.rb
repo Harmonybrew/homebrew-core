@@ -7,13 +7,19 @@ class Ed < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "343f1c41556c6c93e1abc169d17091f18a5271575ac3e9a252c340ba37ece99a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd5af9ac82ef5a604685b7f14d85db10be599ebd835df66d15cf730d0e2a190f"
   end
 
   keg_only :provided_by_macos
 
-  patch do
-    file "Patches/ed/0001-Use-TMPDIR-aware-mkstemp-instead-of-tmpfile.patch"
+  if OS.ohos?
+    # OpenHarmony has no /tmp and tmpfile() fails there; this tap patch makes
+    # buffer.c fall back to a TMPDIR-aware mkstemp() (e.g. the app cache dir).
+    # Upstream homebrew-core does not carry this patch.
+    patch do
+      file "Patches/ed/0001-Use-TMPDIR-aware-mkstemp-instead-of-tmpfile.patch"
+    end
   end
 
   def install
