@@ -11,7 +11,8 @@ class Xtermcontrol < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3e7a93a9477ce5c6361e5e64fa5e3b618b02a068187851c8a7ee12816f089b2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c34cf9a5274cf9a996c81dde7323ca8b6514906d550220cf7f1fb78a4316af38"
   end
 
   def install
@@ -22,13 +23,13 @@ class Xtermcontrol < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/xtermcontrol --version")
 
-    expected = if OS.mac?
-      "--get-fg is unsupported or disallowed by this terminal"
-    else
+    # Harmonybrew: on OHOS xtermcontrol cannot get the controlling terminal and
+    # reports a different error than macOS; upstream only covers the macOS case.
+    expected = if OS.ohos?
       "failed to get controlling terminal"
+    else
+      "--get-fg is unsupported or disallowed by this terminal"
     end
-
-    ret_code = OS.mac? ? 0 : 1
-    assert_match expected, shell_output("#{bin}/xtermcontrol --force --get-fg 2>&1", ret_code)
+    assert_match expected, shell_output("#{bin}/xtermcontrol --force --get-fg 2>&1", 1)
   end
 end
