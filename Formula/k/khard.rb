@@ -9,7 +9,8 @@ class Khard < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7eba1eff71821def41a9bd8fca526fa39a0b78272223b1d135c3b9f15dee62d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2691e4a7ea30acd537f707f119ebdfe8b511b2eec069398ced499cab6b18c06"
   end
 
   depends_on "python@3.14"
