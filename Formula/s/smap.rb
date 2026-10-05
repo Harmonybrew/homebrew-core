@@ -12,13 +12,20 @@ class Smap < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e105a8379965c929d0f21dfbd06b9f2edc6d608ee5dd951b61375799ca9051bb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe29d1d5ea5bdead27a308cb08a96f839644535ec482933832a2282f46154e85"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/smap"
+    system "go", "build", *std_go_args, "./cmd/smap"
   end
 
   test do
