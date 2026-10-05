@@ -7,16 +7,20 @@ class Zlint < Formula
   head "https://github.com/zmap/zlint.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c776edf8f10595af53a519fe1b2de96e20e131d8721062a274fad9d3ae0d73f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8e90095743bceffb9e6052b2f0b4ce4af55fef8be1b7b4cc252ecdb0cb9fd71"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download", "-C", "v3"
+  end
+
   def install
-    cd "v3" do
-      ldflags = "-s -w -X main.version=#{version}"
-      system "go", "build", *std_go_args(ldflags:), "./cmd/zlint"
-    end
+    system "go", "build", "-C", "v3", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/zlint"
   end
 
   test do
