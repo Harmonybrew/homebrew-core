@@ -8,7 +8,8 @@ class OpenBabel < Formula
   head "https://github.com/openbabel/openbabel.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b2ecd649f721412c1670e501fe011db912a0d285486749b9e38477b647aada7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86763f774050e7b77199b44b4c5a20647add673386a19853af86b145a7003aa3"
   end
 
   depends_on "cmake" => :build
