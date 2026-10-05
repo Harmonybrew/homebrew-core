@@ -12,11 +12,14 @@ class Zint < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f67589ea3a245663f5b523d1c3b5cecf55491fabbc53cfa333d81e9e432360f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "23b008d2ff5977ea867621ad2e8e0e867d5983705313d786de129736e0a00b21"
   end
 
   depends_on "cmake" => :build
   depends_on "libpng"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DCMAKE_INSTALL_RPATH=#{rpath}", *std_cmake_args
