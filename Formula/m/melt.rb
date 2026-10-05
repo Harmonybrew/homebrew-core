@@ -7,7 +7,8 @@ class Melt < Formula
   head "https://github.com/charmbracelet/melt.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bfe211a91cac18d14093e52c0ce4c596ce516cf2d5f171fef3855ae633d70a1a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7177ae9c92274cf7a2b32591259d94bc3df84bcd47ab1cd77995826f138cc15d"
   end
 
   depends_on "go" => :build
