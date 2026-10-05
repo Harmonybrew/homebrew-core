@@ -12,11 +12,23 @@ class Vvdec < Formula
 
   depends_on "cmake" => :build
 
+  allow_network_access! :test
+
   def install
+    if OS.ohos?
+      # HarmonyOS: per-source `-march` runtime CPU detection is not usable, so disable
+      # the ARM SIMD RDM path explicitly (unchanged tap behaviour on OHOS).
+      extra_cmake_args = ["-DVVDEC_ENABLE_ARM_SIMD_RDM=OFF"]
+    else
+      # SIMD implementations behind the per-source `-march` flags are chosen at runtime.
+      ENV.runtime_cpu_detection
+      extra_cmake_args = []
+    end
+
     system "cmake", "-S", ".", "-B", "build",
            "-DBUILD_SHARED_LIBS=1",
            "-DVVDEC_INSTALL_VVDECAPP=1",
-           "-DVVDEC_ENABLE_ARM_SIMD_RDM=OFF",
+           *extra_cmake_args,
            *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
