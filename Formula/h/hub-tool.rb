@@ -7,7 +7,8 @@ class HubTool < Formula
   head "https://github.com/docker/hub-tool.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b72a091533e83360eb951260b772a788a440f322470c10f0f365663efd1daaa1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5993a6701d81f62686320505e108682b5999e3fc06be466927fd27985836fbb1"
   end
 
   deprecate! date: "2026-07-08", because: :repo_archived
