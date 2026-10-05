@@ -11,7 +11,8 @@ class ProtobufAT33 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "83c7492296f9820456d064092953023974a6d7b3b3d6fc992c491da01f70a730"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef3af2a65007e0770c7a4d5dbc76ce3c3151e0c4747665a3226158b028cb4e83"
   end
 
   keg_only :versioned_formula
@@ -19,6 +20,7 @@ class ProtobufAT33 < Formula
   # Support for protoc 33.x (protobuf C++ 6.33.x) will end on 2027-03-31
   # Ref: https://protobuf.dev/support/version-support/#cpp
   deprecate! date: "2027-03-31", because: :versioned_formula
+  disable! date: "2028-03-31", because: :versioned_formula
 
   depends_on "cmake" => :build
   depends_on "googletest" => :build
