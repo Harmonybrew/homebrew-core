@@ -6,7 +6,8 @@ class Loc < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f32a90fb022e1c7f423765cd01d8bbf7cd4972c231488f0720b963ad21ac1960"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d57211e0197be6aeebf63e626010bba1fbc870141918c82f1767f878ed4e11c5"
   end
 
   depends_on "rust" => :build
