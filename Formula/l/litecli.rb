@@ -2,14 +2,15 @@ class Litecli < Formula
   include Language::Python::Virtualenv
 
   desc "CLI for SQLite Databases with auto-completion and syntax highlighting"
-  homepage "https://github.com/dbcli/litecli"
+  homepage "https://litecli.com"
   url "https://files.pythonhosted.org/packages/e3/d5/afec99cc3eaba96214d77e76438d7fe5e6ea54704b0e47dd97d9696ccd6c/litecli-1.17.1.tar.gz"
   sha256 "e2f7191eaba830b24dbbfc9171a495c62562df923ba1cc3b2db2652547c1bac8"
   license "BSD-3-Clause"
   revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d1d638fea01c60dc56de3a8654ed0ddb9167d8fe6ee1249096d22e19eaad830"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "beea1a74a22d429e4a10d2f00245a03878c2c22ae68e92c1582e2f8621fd9947"
   end
 
   depends_on "rust" => :build # for jiter
