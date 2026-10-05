@@ -7,7 +7,8 @@ class Ftxui < Formula
   head "https://github.com/ArthurSonzogni/FTXUI.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2cedf694242e314024e5da8649ce7e3b4407dda7a4ec4acaef65c4cecc64f573"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "06a4b159311e412137ec25ea0662ea6fc8ce5e6619b0b45412966a28a1bcaf5f"
   end
 
   depends_on "cmake" => :build
