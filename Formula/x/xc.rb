@@ -7,7 +7,8 @@ class Xc < Formula
   head "https://github.com/joerdav/xc.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec8e7697b03859fffadc170a01abf8bebdf54e07aebc71fbb0f660f5ae17f201"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc7c2c3048ebe922c94285bf13b6fa6ddbc7ced5605ca759c7896aa3ed39eac2"
   end
 
   depends_on "go" => :build
