@@ -12,9 +12,14 @@ class MinioWarp < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/minio/warp/pkg.ReleaseTag=v#{version}
       -X github.com/minio/warp/pkg.CommitID=#{tap.user}
       -X github.com/minio/warp/pkg.Version=#{version}
@@ -25,7 +30,7 @@ class MinioWarp < Formula
   end
 
   test do
-    output = shell_output("#{bin}/warp list --no-color 2>&1", 1)
+    output = shell_output("#{bin}/warp list --no-color --quiet 2>&1", 1)
     assert_match "warp: <ERROR> Error preparing server", output
 
     assert_match version.to_s, shell_output("#{bin}/warp --version")
