@@ -7,14 +7,21 @@ class TfplugingenOpenapi < Formula
   head "https://github.com/hashicorp/terraform-plugin-codegen-openapi.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4824719e5a875b1e7f01ea1f4ccefe5efd32318b8f195386fa300e5c8a6a0547"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "48e264273021024d3c49815778341768cd134879d998ada76fc92955204f7395"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     commit = build.head? ? Utils.git_short_head : tap.user
-    ldflags = "-s -w -X main.commit=#{commit} -X main.version=#{version}"
+    ldflags = "-X main.commit=#{commit} -X main.version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/tfplugingen-openapi"
   end
 
