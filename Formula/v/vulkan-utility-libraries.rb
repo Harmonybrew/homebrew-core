@@ -13,12 +13,15 @@ class VulkanUtilityLibraries < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f9e35c4fffebd4b46e7af6c6b023d434834207eced14907d14fab34f061d8ac4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f9860e5ad76a2758d4602b2190abdf1f43bacec64019cb503a8424852b14814"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "vulkan-headers"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
