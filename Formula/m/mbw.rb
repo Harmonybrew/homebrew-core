@@ -6,7 +6,8 @@ class Mbw < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6db67f87b46cc20e1413f36fcc47679e1c0dfaa17728f4fe2153da8b139c53af"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a20a52579908ed2c751411f3e4e12b19f51b065826c6e831c4409837ab5bd549"
   end
 
   depends_on "cmake" => :build
