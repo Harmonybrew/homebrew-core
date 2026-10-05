@@ -19,7 +19,8 @@ class Gor < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d13c2ee53091d105bec95301340dd92203fb79f7db915be027657cf08b3f7655"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "14456caf75d478d2d4d3a2f2734cf27319c4d85fd6dc220ef9a0996ba038bfc8"
   end
 
   depends_on "go" => :build
