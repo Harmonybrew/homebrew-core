@@ -9,7 +9,8 @@ class McpGoogleSheets < Formula
   revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f6b7d8b99280294e3260101108a6384408de89f9386f8928b7543500ce8075c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "32aa25ea5cb942277d1f74db936a818b3a9c29ce9078873be40a90211e528067"
   end
 
   depends_on "certifi" => :no_linkage
@@ -18,7 +19,9 @@ class McpGoogleSheets < Formula
   depends_on "python@3.14"
   depends_on "rpds-py" => :no_linkage
 
-  pypi_packages exclude_packages: %w[certifi cryptography pydantic rpds-py]
+  # TODO: Remove the MCP 1.x pin when upstream supports MCP 2.x: https://github.com/xing5/mcp-google-sheets/issues/86
+  pypi_packages extra_packages:   "mcp<2",
+                exclude_packages: %w[certifi cryptography pydantic rpds-py]
 
   resource "anyio" do
     url "https://files.pythonhosted.org/packages/19/14/2c5dd9f512b66549ae92767a9c7b330ae88e1932ca57876909410251fe13/anyio-4.13.0.tar.gz"
