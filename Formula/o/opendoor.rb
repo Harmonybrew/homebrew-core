@@ -50,12 +50,11 @@ class Opendoor < Formula
     wordlist.write ["opendoor-health.txt", "missing-opendoor.txt", ""].join(10.chr)
     (testpath/"opendoor-health.txt").write "ok"
 
-    server_pid = spawn Formula["python@3.14"].opt_bin/"python3.14",
-                       "-m", "http.server", port.to_s,
-                       "--bind", "127.0.0.1",
-                       "--directory", testpath.to_s
+    server_pid = spawn python3, "-m", "http.server", port.to_s,
+                                "--bind", "127.0.0.1",
+                                "--directory", testpath.to_s
 
-    sleep 2
+    sleep 4
 
     output = shell_output(
       "#{bin}/opendoor --host 127.0.0.1 --port #{port} --scheme http:// " \
