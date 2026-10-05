@@ -6,14 +6,26 @@ class Ghalint < Formula
   license "MIT"
   head "https://github.com/suzuki-shunsuke/ghalint.git", branch: "main"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e3dc2214e1e1a8b9dbf3b54bf4b38e290eb5f01f28996f0a4423ed2f85f1cd4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f480ff67a47ee68f9a60c9155cb20978e0207dad8b1097a42dbf5f2d818ef9b5"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601}"
+    ldflags = "-X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/ghalint"
 
     generate_completions_from_executable(bin/"ghalint", "completion")
