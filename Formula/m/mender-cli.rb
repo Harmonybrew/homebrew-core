@@ -11,7 +11,8 @@ class MenderCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "36833f85b927e2d3258cc732f4604791b1351520d81bc57612e2af054f2b4336"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a74e089368fb0e45a2b927dc4d1314ea18c43d233fd0588e5c18602e5a251578"
   end
 
   depends_on "go" => :build
@@ -19,10 +20,16 @@ class MenderCli < Formula
   depends_on "openssl@3"
   depends_on "xz"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
-    ldflags = "-s -w -X github.com/mendersoftware/mender-cli/cmd.Version=#{version}"
+    ldflags = "-X github.com/mendersoftware/mender-cli/cmd.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"mender-cli", shell_parameter_format: :cobra)
@@ -32,13 +39,13 @@ class MenderCli < Formula
     assert_match version.to_s, shell_output("#{bin}/mender-cli --version")
 
     # Try to log in with a fake config
-    (testpath/".mender-clirc").write <<~EOS
+    (testpath/".mender-clirc").write <<~JSON
       {
         "server": "https://nosuch.example.com",
         "username": "foo",
         "password": "bar"
       }
-    EOS
+    JSON
     output = shell_output("#{bin}/mender-cli login 2>&1", 1)
     assert_match "Using configuration file: " + (testpath/".mender-clirc"), output
     assert_match "FAILURE: POST /auth/login request failed", output
