@@ -1,15 +1,22 @@
 class Jscpd < Formula
   desc "Copy/paste detector for programming source code"
-  homepage "https://github.com/kucherenko/jscpd"
+  homepage "https://jscpd.dev/"
   url "https://github.com/kucherenko/jscpd/archive/refs/tags/v5.3.3.tar.gz"
   sha256 "79eb83d76b56e5cd2ce21f1cc30d96fb4b7d084981716a124491f3eb09e89bef"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "617e51903ca48f68cce224161d4e3650f5a3f217820111ec0a4885c73d98ed3b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a8a6b157f336665f754f07b756f6a0e923eb7e95121efba1867c164dae086c4f"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", "rust/Cargo.toml"
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "rust/crates/cpd")
