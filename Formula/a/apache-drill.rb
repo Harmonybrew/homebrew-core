@@ -2,7 +2,7 @@ class ApacheDrill < Formula
   desc "Schema-free SQL Query Engine for Hadoop, NoSQL and Cloud Storage"
   homepage "https://drill.apache.org"
   url "https://www.apache.org/dyn/closer.lua?path=drill/1.22.0/apache-drill-1.22.0.tar.gz"
-  mirror "https://dlcdn.apache.org/drill/1.22.0/apache-drill-1.22.0.tar.gz"
+  mirror "https://archive.apache.org/dist/drill/1.22.0/apache-drill-1.22.0.tar.gz"
   sha256 "21bb0087ead2487f31ef04dd1cd2f41eaacb147b4f9880f81737b4894a3db4e4"
   license "Apache-2.0"
   revision 1
@@ -13,7 +13,8 @@ class ApacheDrill < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fc00babd34a3b61364d053304c2fd0de8af470ff98d24d946fd108064f214c97"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6bdfb8ee6ac0c6546c3019f47b7ca9901c72aea54ce8f37365a8c67100de1973"
   end
 
   depends_on "openjdk@21"
