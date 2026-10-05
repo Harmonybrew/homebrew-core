@@ -7,7 +7,8 @@ class Tfcmt < Formula
   head "https://github.com/suzuki-shunsuke/tfcmt.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a3159f091b06d6eca568cfeea2a3a41258850bb69ded80283b5e88113721d01"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3f92f273395da17d2cfd2b9d185b4721c48f17830a7c7e42a0681aa578b29d2"
   end
 
   depends_on "go" => :build
