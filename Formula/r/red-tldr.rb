@@ -7,13 +7,20 @@ class RedTldr < Formula
   head "https://github.com/Rvn0xsy/red-tldr.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca0679e652d79ee52286276792803cf0dba9fe5201fb7a49804de05e55a2fff5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b969a714bdb498a4e4a12d63630062516300e16c8d6111404cc6949b621d41b"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
 
     generate_completions_from_executable(bin/"red-tldr", shell_parameter_format: :cobra)
   end
