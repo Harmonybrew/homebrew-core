@@ -12,7 +12,8 @@ class GithubMcpServer < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "913fbf82c071b81e3584fc8edb011f88ad310e13a413c4829d32a285156d2bb1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "313953a92b481812f63b3f015e956e5170112b43a277ac54959fcb7c60dcbd42"
   end
 
   depends_on "go" => :build
