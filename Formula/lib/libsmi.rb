@@ -12,7 +12,8 @@ class Libsmi < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c489862c9f59041f1681a304c56861aafeac399472f21a2ac1b9fb2dd6e9356a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d80f19be30b0fb9207760bbaa1935143220c1d9f5eb99e72f519c45a3a67023"
   end
 
   # Regenerate `configure` to avoid `-flat_namespace` bug.
@@ -24,6 +25,8 @@ class Libsmi < Formula
   def install
     # Fix compile with newer Clang
     ENV.append_to_cflags "-Wno-implicit-function-declaration" if DevelopmentTools.clang_build_version >= 1403
+    # C23 makes `()` mean `(void)`, breaking the K&R-style parser prototypes
+    ENV.append_to_cflags "-std=gnu17"
 
     system "autoreconf", "--force", "--install", "--verbose"
     system "./configure", "--disable-debug", "--disable-dependency-tracking",
