@@ -6,7 +6,8 @@ class Hstr < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c92379b0de2149e81c7224a25f99c71bc66dcc841749b24e58bc0ae792f7968"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ffcaba066130f25a38c0b9b71a20d7057e73b52686ecf974e65ab7fed6a36a9b"
   end
 
   # OHOS builds from the GitHub source archive, which does not ship a generated
