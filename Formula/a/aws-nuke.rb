@@ -1,22 +1,26 @@
 class AwsNuke < Formula
   desc "Nuke a whole AWS account and delete all its resources"
-  homepage "https://github.com/ekristen/aws-nuke"
+  homepage "https://aws-nuke.ekristen.dev"
   url "https://github.com/ekristen/aws-nuke/archive/refs/tags/v3.68.2.tar.gz"
   sha256 "d50b29d6b2f0a90f093b67dc426251576e985405fe0b7468a3fbfcffea5d50ef"
   license "MIT"
   head "https://github.com/ekristen/aws-nuke.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3214977430287e28a58348d348b2af9b2ea70c7ae71e7e0224fe97eab4d0c2b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cfa84f8c9c09c404620735970cdd7565fbd29408e0edeb688f4b7b01d0cf6101"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/ekristen/aws-nuke/v#{version.major}/pkg/common.SUMMARY=#{version}
-    ]
+    ldflags = %W[-X github.com/ekristen/aws-nuke/v#{version.major}/pkg/common.SUMMARY=#{version}]
     ENV["CGO_ENABLED"] = "0"
     system "go", "build", *std_go_args(ldflags:)
 
