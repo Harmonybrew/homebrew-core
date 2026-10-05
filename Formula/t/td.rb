@@ -6,13 +6,20 @@ class Td < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1737e319638e484385f1930b3f81cbd9d8451a9836aad5566531fa9843c5f8f9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "38d62de4950464e74d854e86989573a11be032755fa2dccb363f874b559740e7"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
