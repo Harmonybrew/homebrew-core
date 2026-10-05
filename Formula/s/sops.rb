@@ -12,9 +12,16 @@ class Sops < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/getsops/sops/v3/version.Version=#{version}"
+    ldflags = "-X github.com/getsops/sops/v3/version.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/sops"
+
     pkgshare.install "example.yaml"
 
     generate_completions_from_executable(bin/"sops", shell_parameter_format: :cobra, shells: [:bash, :zsh])
@@ -23,7 +30,7 @@ class Sops < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/sops --version")
 
-    assert_match "Recovery failed because no master key was able to decrypt the file.",
-      shell_output("#{bin}/sops #{pkgshare}/example.yaml 2>&1", 128)
+    expected = "Recovery failed because no master key was able to decrypt the file."
+    assert_match expected, shell_output("#{bin}/sops #{pkgshare}/example.yaml 2>&1", 128)
   end
 end
