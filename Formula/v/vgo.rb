@@ -7,7 +7,8 @@ class Vgo < Formula
   head "https://github.com/vg006/vgo.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2672cc7ebaf88b05536d39bf3407ba1f1360a443f6f5712c634d1c53e168a5ae"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b41d987b7d92e83cf3ef1ff29e0142c19168a2f21a117292d2a3dffa62fd198"
   end
 
   depends_on "go" => :build
