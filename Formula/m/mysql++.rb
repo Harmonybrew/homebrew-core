@@ -12,7 +12,8 @@ class Mysqlxx < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "01d261c5a1c1a78609d50a60fba647f2f0bbc53d168837903b796c12e6464eff"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "99a6c63b6f5b9fe22d6a1b28b433634a96b327665caf5fcffeabc84e0c13c5c0"
   end
 
   depends_on "mariadb-connector-c"
@@ -42,7 +43,7 @@ class Mysqlxx < Formula
         return 0;
       }
     CPP
-    system ENV.cxx, "test.cpp", "-I#{Formula["mariadb-connector-c"].opt_include}/mariadb",
+    system ENV.cxx, "test.cpp", "-I#{formula_opt_include("mariadb-connector-c")}/mariadb",
                     "-L#{lib}", "-lmysqlpp", "-o", "test"
     system "./test", "-u", "foo", "-p", "bar"
   end
