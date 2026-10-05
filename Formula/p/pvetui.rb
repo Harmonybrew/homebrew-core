@@ -12,9 +12,14 @@ class Pvetui < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/devnullvoid/pvetui/internal/version.version=#{version}
       -X github.com/devnullvoid/pvetui/internal/version.commit=#{tap.user}
       -X github.com/devnullvoid/pvetui/internal/version.buildDate=#{time.iso8601}
