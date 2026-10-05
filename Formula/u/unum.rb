@@ -12,7 +12,8 @@ class Unum < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f707bd5384e2133ef54d2e500aab4001273b33afd1272dbacea52d821cc49f65"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b95248edbe0c2ed56e823ea3fe5cd947b72e1524427382101388c12c4466ee85"
   end
 
   depends_on "pod2man" => :build
