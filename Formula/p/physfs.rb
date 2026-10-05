@@ -7,7 +7,8 @@ class Physfs < Formula
   head "https://github.com/icculus/physfs.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1263e7f129906d4eca348b5ec0f234b83ee8cab10d015cfe7263e5dd8d61d29"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "33f231ecfb0f5880010383e01ea148daca18bc32b5d73081ebff705e3ab0f1cd"
   end
 
   depends_on "cmake" => :build
