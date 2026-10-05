@@ -15,7 +15,8 @@ class Mercurial < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "35d165ebc4b1f9c09fdb42cc251a38037560cccae05bdc617a09e76170563a35"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "69b99466d7021ee4e8c6ffc0320940735c31c84c8652cbdc7e1dbaa3330e41b7"
   end
 
   depends_on "python@3.14"
