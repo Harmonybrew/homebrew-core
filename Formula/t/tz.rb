@@ -7,13 +7,20 @@ class Tz < Formula
   head "https://github.com/oz/tz.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d528be546e6133028fcbbb59507993c208c9c6a0ccebcdd5ec5b872181d02b61"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "22a1806d12218e3205f7a83399b8647c9089980ede60de40749a67a12a2d5f98"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
