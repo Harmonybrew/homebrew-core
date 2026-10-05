@@ -6,7 +6,8 @@ class Shellz < Formula
   license "GPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "724f49d628f0ff6ed2bcc90e450f8527fd9d4b5b25d2dd478a80bd9281bbfe37"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "610a449c6d53a7f8f0fac84bb613c3466ebdb03f65899c03e012424625b72fbe"
   end
 
   depends_on "go" => :build
