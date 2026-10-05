@@ -8,11 +8,14 @@ class Spdlog < Formula
   head "https://github.com/gabime/spdlog.git", branch: "v1.x"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8bbe903697e9a1280a49d5052e31a0761a3d5636c7791a9cd85d413222f005a5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4dd59a9c77610e44835ae655eb89fdb5ce0c4162639a9afa95df5cbfa7774059"
   end
 
   depends_on "cmake" => :build
   depends_on "fmt"
+
+  deny_network_access!
 
   def install
     ENV.cxx11
@@ -46,7 +49,7 @@ class Spdlog < Formula
       int main()
       {
         try {
-          auto console = spdlog::basic_logger_mt("basic_logger", "#{testpath/"basic-log.txt"}");
+          auto console = spdlog::basic_logger_mt("basic_logger", "#{testpath}/basic-log.txt");
           console->info("Test");
         }
         catch (const spdlog::spdlog_ex &ex)
@@ -57,7 +60,7 @@ class Spdlog < Formula
       }
     CPP
 
-    system ENV.cxx, "-std=c++11", "test.cpp", "-I#{include}", "-L#{Formula["fmt"].opt_lib}", "-lfmt", "-o", "test"
+    system ENV.cxx, "-std=c++11", "test.cpp", "-I#{include}", "-L#{formula_opt_lib("fmt")}", "-lfmt", "-o", "test"
     system "./test"
     assert_path_exists testpath/"basic-log.txt"
     assert_match "Test", (testpath/"basic-log.txt").read
