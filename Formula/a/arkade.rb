@@ -13,14 +13,14 @@ class Arkade < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8df510bf440506ec331d61bd02d9d990b68118de77a4a6f22aa2ddee84e669d7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "14a99a80f01ed218c2bdc6724ac4789b9e1ee53b6f4fbe0abdb0d904fa337d1d"
   end
 
   depends_on "go" => :build
 
   def install
     ldflags = %W[
-      -s -w
       -X github.com/alexellis/arkade/pkg.Version=#{version}
       -X github.com/alexellis/arkade/pkg.GitCommit=#{tap.user}
     ]
