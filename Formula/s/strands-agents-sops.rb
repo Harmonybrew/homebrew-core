@@ -10,7 +10,8 @@ class StrandsAgentsSops < Formula
   head "https://github.com/strands-agents/agent-sop.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "441017a3eed8f6e8ee33f2573ea76b50b5c550ae7a9b4ed3ddaa083d68f82455"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d939a446ac6f7ca9039522d017dd7bff634f7807f7f1364f4ff69553b26ad4f"
   end
 
   depends_on "certifi" => :no_linkage
