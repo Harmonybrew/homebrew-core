@@ -1,5 +1,5 @@
 class HtmlToMarkdown < Formula
-  desc "Transforms HTML (even entire websites) into clean, readable Markdown"
+  desc "Convert HTML to Markdown"
   homepage "https://html-to-markdown.com"
   url "https://github.com/JohannesKaufmann/html-to-markdown/archive/refs/tags/v2.5.2.tar.gz"
   sha256 "1086b066a17bf49d8bec8fa493e07a54580924ad866ed7e8052692accba706dc"
@@ -12,9 +12,14 @@ class HtmlToMarkdown < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X main.version=#{version}
       -X main.commit=#{tap.user}
       -X main.date=#{time.iso8601}
@@ -25,7 +30,6 @@ class HtmlToMarkdown < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/html2markdown --version")
 
-    output = shell_output("echo \"<strong>important</strong>\" | #{bin}/html2markdown")
-    assert_match "**important**", output
+    assert_match "**important**", pipe_output(bin/"html2markdown", "<strong>important</strong>", 0)
   end
 end
