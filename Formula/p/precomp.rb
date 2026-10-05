@@ -12,6 +12,8 @@ class Precomp < Formula
 
   depends_on "cmake" => :build
 
+  deny_network_access!
+
   def install
     # https://github.com/schnaader/precomp-cpp/pull/146
     inreplace "contrib/liblzma/rangecoder/range_encoder.h", "#include \"price.h\"",
