@@ -6,13 +6,20 @@ class Sidekick < Formula
   license "GPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "89f5562e687bdba038e77b262b62409dc7ca10245d0735b2dd90f132c4915f19"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "39115cf34df8399eb3e6b85533f77f49a682e883541ba48e41f9d08c57e1d64d"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X 'github.com/mightymoud/sidekick/cmd.version=v#{version}'"
+    ldflags = "-X 'github.com/mightymoud/sidekick/cmd.version=v#{version}'"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"sidekick", shell_parameter_format: :cobra)
