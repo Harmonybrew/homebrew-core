@@ -7,13 +7,19 @@ class Apptainer < Formula
   head "https://github.com/apptainer/apptainer.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0a96e372db8d6f44f67f954c758ff8b2f3806e8cfbc56da4b1a67b63eda7f28"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d44d26084dfd69998496768d2d2468b44cefe9bce25efa0f9060873feca2d6d8"
   end
 
   # No relocation, the localstatedir to find configs etc is compiled into the program
   pour_bottle? only_if: :default_prefix
 
-  depends_on "go" => :build
+  # TODO: unpin go@1.26 when apptainer release supports go 1.27
+  # ref: https://github.com/apptainer/apptainer/pull/3563
+  depends_on "go@1.26" => :build unless OS.ohos?
+  # Harmonybrew: OHOS builds keep the generic go toolchain to avoid changing the
+  # evaluated dependencies/build behavior of the existing formula and bottle.
+  depends_on "go" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "libseccomp"
   depends_on :linux
