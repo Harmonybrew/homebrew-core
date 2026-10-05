@@ -7,10 +7,13 @@ class ManifestTool < Formula
   head "https://github.com/estesp/manifest-tool.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "82b39ba8955a5b63e510c3f461ee2a6fc55c3b6114a62efa8f657aa7c482a77a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c554972df1155421b090ea351ee566fa9e452f966220fe1be824f884376e41b3"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
 
   def install
     system "make", "all"
