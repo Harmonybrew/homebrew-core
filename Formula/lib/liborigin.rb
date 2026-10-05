@@ -11,7 +11,8 @@ class Liborigin < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5ad10f0fee5d2043122f64f1a50576181c0ecccb7053b7f62019426c13eabe7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "41b412b23fe4184cef9a2a1698ce5cb80c8f73926339ed67bab5d5510448920f"
   end
 
   depends_on "cmake" => :build
