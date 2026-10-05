@@ -10,6 +10,8 @@ class Sshpass < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "7c675113d785a5a938827befcc32c5479437b06e3575b08644d3f5f6d3a7283c"
   end
 
+  deny_network_access!
+
   def install
     system "./configure", *std_configure_args
     system "make", "install"
