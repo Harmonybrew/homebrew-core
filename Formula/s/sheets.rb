@@ -7,10 +7,17 @@ class Sheets < Formula
   head "https://github.com/maaslalani/sheets.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d44058ee8b21356b7a201e386d7f802e70c1f516ec3ebf0df1f239de89310ca5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2336eef1fd2635bb5c37a29e736abd01d869cb2c788b69b273613131dea88843"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args
