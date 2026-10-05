@@ -34,44 +34,49 @@ class Codex < Formula
     sha256 "7727826ae479bdb645e807239fb12d1f8e2e23de7a6cf16f5ee592690d1d8506"
   end
 
-  # ═══════════════════════════════════════════════════════════════════
-  # OpenHarmony patches
-  #
-  #   0001: Default daemon_auto_start back to false. The default home
-  #         directory /storage/Users/currentUser is backed by hmdfs, which
-  #         does not support unix domain socket files, so the shared
-  #         app-server daemon cannot create its control socket under
-  #         CODEX_HOME (upstream flipped it to true in 0.157.0).
-  #   0002: Select no platform sandbox. The HongMeng kernel syscall-filters
-  #         unshare() and landlock_* with SIGSYS kills, so neither the
-  #         bubblewrap nor the Landlock sandbox backend can run;
-  #         SandboxManager then falls back to SandboxType::None, upstream's
-  #         own unsandboxed path for platforms without a backend.
-  #   0003: codex-utils-pty (new in 0.158.0) binds
-  #         posix_spawn_file_actions_addchdir_np directly on musl and looks
-  #         it up with dlsym on glibc; the ohos env matches neither cfg, so
-  #         `addchdir` is undefined (E0425). OHOS libc does not export the
-  #         symbol at all, so use the dlsym lookup here too: dlsym returns
-  #         null and the crate falls back to its compatible spawn helper.
-  #   0004: Disable upstream's thin LTO. Codex is a CLI tool, not a
-  #         high-performance application; thin LTO adds 60+ minutes to
-  #         link time.
-  # ═══════════════════════════════════════════════════════════════════
+  # The four patches below only make sense on OpenHarmony; they are applied
+  # from the tap's Patches/ directory and are guarded so non-OHOS platforms
+  # keep upstream's unpatched source.
+  if OS.ohos?
+    # ═══════════════════════════════════════════════════════════════════
+    # OpenHarmony patches
+    #
+    #   0001: Default daemon_auto_start back to false. The default home
+    #         directory /storage/Users/currentUser is backed by hmdfs, which
+    #         does not support unix domain socket files, so the shared
+    #         app-server daemon cannot create its control socket under
+    #         CODEX_HOME (upstream flipped it to true in 0.157.0).
+    #   0002: Select no platform sandbox. The HongMeng kernel syscall-filters
+    #         unshare() and landlock_* with SIGSYS kills, so neither the
+    #         bubblewrap nor the Landlock sandbox backend can run;
+    #         SandboxManager then falls back to SandboxType::None, upstream's
+    #         own unsandboxed path for platforms without a backend.
+    #   0003: codex-utils-pty (new in 0.158.0) binds
+    #         posix_spawn_file_actions_addchdir_np directly on musl and looks
+    #         it up with dlsym on glibc; the ohos env matches neither cfg, so
+    #         `addchdir` is undefined (E0425). OHOS libc does not export the
+    #         symbol at all, so use the dlsym lookup here too: dlsym returns
+    #         null and the crate falls back to its compatible spawn helper.
+    #   0004: Disable upstream's thin LTO. Codex is a CLI tool, not a
+    #         high-performance application; thin LTO adds 60+ minutes to
+    #         link time.
+    # ═══════════════════════════════════════════════════════════════════
 
-  patch do
-    file "Patches/codex/0001-disable-daemon-auto-start.patch"
-  end
+    patch do
+      file "Patches/codex/0001-disable-daemon-auto-start.patch"
+    end
 
-  patch do
-    file "Patches/codex/0002-disable-sandbox-on-ohos.patch"
-  end
+    patch do
+      file "Patches/codex/0002-disable-sandbox-on-ohos.patch"
+    end
 
-  patch do
-    file "Patches/codex/0003-pty-addchdir-dlsym-on-ohos.patch"
-  end
+    patch do
+      file "Patches/codex/0003-pty-addchdir-dlsym-on-ohos.patch"
+    end
 
-  patch do
-    file "Patches/codex/0004-disable-thin-lto.patch"
+    patch do
+      file "Patches/codex/0004-disable-thin-lto.patch"
+    end
   end
 
   def install
@@ -80,38 +85,42 @@ class Codex < Formula
       ENV["OPENSSL_NO_VENDOR"] = "1"
       ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
 
-      # Clean cargo cache to ensure fresh patches. rm_rf (force) so that
-      # partially-deleted dirs left by an interrupted build do not abort the
-      # install with Errno::ENOENT (e.g. a half-removed v8-150.4.0 tree).
-      cache_dir = "#{HOMEBREW_CACHE}/cargo_cache/registry/src/**"
-      rm_rf(Dir.glob("#{cache_dir}/nix-0.29.0"))
-      rm_rf(Dir.glob("#{cache_dir}/rustyline-14.0.0"))
-      rm_rf(Dir.glob("#{cache_dir}/v8-*"))
+      if OS.ohos?
+        # Clean cargo cache to ensure fresh patches. rm_rf (force) so that
+        # partially-deleted dirs left by an interrupted build do not abort the
+        # install with Errno::ENOENT (e.g. a half-removed v8-150.4.0 tree).
+        cache_dir = "#{HOMEBREW_CACHE}/cargo_cache/registry/src/**"
+        rm_rf(Dir.glob("#{cache_dir}/nix-0.29.0"))
+        rm_rf(Dir.glob("#{cache_dir}/rustyline-14.0.0"))
+        rm_rf(Dir.glob("#{cache_dir}/v8-*"))
+      end
 
       system "cargo", "fetch"
 
-      # The inreplace calls below cannot be patch files under Patches/:
-      # nix/rustyline patch dependency crates in the cargo cache (only
-      # present after cargo fetch), and the recursion_limit injection
-      # covers a set of workspace crate roots that changes every release.
-      #
-      # Patch nix crate: its cfg condition excludes target_env="musl" but not "ohos",
-      # causing cmsg_len() to return usize while the struct field is socklen_t (u32).
-      nix_mod = Pathname.glob("#{HOMEBREW_CACHE}/cargo_cache/registry/src/**/nix-0.29.0/src/sys/socket/mod.rs").first
-      inreplace nix_mod,
-        "not(target_env = \"musl\")",
-        "not(any(target_env = \"musl\", target_env = \"ohos\"))"
+      if OS.ohos?
+        # The inreplace calls below cannot be patch files under Patches/:
+        # nix/rustyline patch dependency crates in the cargo cache (only
+        # present after cargo fetch), and the recursion_limit injection
+        # covers a set of workspace crate roots that changes every release.
+        #
+        # Patch nix crate: its cfg condition excludes target_env="musl" but not "ohos",
+        # causing cmsg_len() to return usize while the struct field is socklen_t (u32).
+        nix_mod = Pathname.glob("#{HOMEBREW_CACHE}/cargo_cache/registry/src/**/nix-0.29.0/src/sys/socket/mod.rs").first
+        inreplace nix_mod,
+          "not(target_env = \"musl\")",
+          "not(any(target_env = \"musl\", target_env = \"ohos\"))"
 
-      # Patch rustyline: ioctl_read_bad! casts TIOCGWINSZ to ioctl_num_type (c_ulong)
-      # but libc::ioctl() expects i32. Replace with a direct call.
-      rustyline_mod = Pathname.glob(
-        "#{HOMEBREW_CACHE}/cargo_cache/registry/src/**/rustyline-14.0.0/src/tty/unix.rs",
-      ).first
-      inreplace rustyline_mod,
-        "nix::ioctl_read_bad!(win_size, libc::TIOCGWINSZ, libc::winsize);",
-        "unsafe fn win_size(fd: libc::c_int, data: *mut libc::winsize) -> nix::Result<libc::c_int> {
+        # Patch rustyline: ioctl_read_bad! casts TIOCGWINSZ to ioctl_num_type (c_ulong)
+        # but libc::ioctl() expects i32. Replace with a direct call.
+        rustyline_mod = Pathname.glob(
+          "#{HOMEBREW_CACHE}/cargo_cache/registry/src/**/rustyline-14.0.0/src/tty/unix.rs",
+        ).first
+        inreplace rustyline_mod,
+          "nix::ioctl_read_bad!(win_size, libc::TIOCGWINSZ, libc::winsize);",
+          "unsafe fn win_size(fd: libc::c_int, data: *mut libc::winsize) -> nix::Result<libc::c_int> {
     nix::errno::Errno::result(libc::ioctl(fd, libc::TIOCGWINSZ as i32, data))
 }"
+      end
 
       # Deep async nesting + tracing::instrument (exec, cli, app-server, ...)
       # exceeds rustc's default recursion limit (128) on brew's newer rustc
@@ -125,12 +134,14 @@ class Codex < Formula
         inreplace crate_root, /\A/, "#![recursion_limit = \"256\"]\n"
       end
 
-      ENV["RUSTY_V8_ARCHIVE"] = resource("v8-archive").cached_download
-      ENV["RUSTY_V8_SRC_BINDING_PATH"] = resource("v8-binding").cached_download
+      if OS.ohos?
+        ENV["RUSTY_V8_ARCHIVE"] = resource("v8-archive").cached_download
+        ENV["RUSTY_V8_SRC_BINDING_PATH"] = resource("v8-binding").cached_download
 
-      # Link clang's builtins library (provides __clear_cache needed by V8)
-      builtins = Utils.safe_popen_read("clang", "--print-libgcc-file-name").strip
-      ENV.append "RUSTFLAGS", "-L #{File.dirname(builtins)} -C link-arg=-l:libclang_rt.builtins.a"
+        # Link clang's builtins library (provides __clear_cache needed by V8)
+        builtins = Utils.safe_popen_read("clang", "--print-libgcc-file-name").strip
+        ENV.append "RUSTFLAGS", "-L #{File.dirname(builtins)} -C link-arg=-l:libclang_rt.builtins.a"
+      end
 
       # Limit build parallelism to half of available CPU cores to prevent OOM errors
       jobs = [(ENV.make_jobs.to_i / 2), 1].max
@@ -179,8 +190,8 @@ class Codex < Formula
     refute_empty models.fetch("models")
 
     # Patch 0001 disables the app-server daemon; verify the flag actually
-    # evaluates to false at runtime.
-    assert_match(/^daemon_auto_start\s+stable\s+false$/, shell_output("#{bin}/codex features list"))
+    # evaluates to false at runtime. Only meaningful where that patch applies.
+    assert_match(/^daemon_auto_start\s+stable\s+false$/, shell_output("#{bin}/codex features list")) if OS.ohos?
 
     # Boot the main TUI process in a pty: without credentials it must reach
     # the login prompt. Catches runtime breakage (bad linking, missing
