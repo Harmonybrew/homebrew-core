@@ -1,6 +1,6 @@
 class Tfautomv < Formula
   desc "Generate Terraform moved blocks automatically for painless refactoring"
-  homepage "https://tfautomv.dev/"
+  homepage "https://github.com/busser/tfautomv"
   url "https://github.com/busser/tfautomv/archive/refs/tags/v0.7.0.tar.gz"
   sha256 "0a00bfb9b4a236640cc4ad0efd9d1982c14f93d5379a5adcd35b1691e0846044"
   license "Apache-2.0"
@@ -13,12 +13,18 @@ class Tfautomv < Formula
   depends_on "go" => :build
   depends_on "opentofu" => :test
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
-    tofu = Formula["opentofu"].opt_bin/"tofu"
+    tofu = formula_opt_bin("opentofu")/"tofu"
     output = shell_output("#{bin}/tfautomv --terraform-bin #{tofu} 2>&1", 1)
     assert_match "No configuration files", output
 
