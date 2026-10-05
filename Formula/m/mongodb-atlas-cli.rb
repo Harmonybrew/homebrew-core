@@ -12,13 +12,21 @@ class MongodbAtlasCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3c23f22770e4763bff4ff955b52852aeeb4c40354c082f6816936961500125a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "85f528c9219f197746ffae710a575c640edc280fe7bccaf6cf5ffbff43014c7f"
   end
 
   depends_on "go" => :build
   depends_on "mongosh"
 
   conflicts_with "atlas", "nim", because: "both install `atlas` executable"
+
+  # `test do` block expects an `unauthorized` error from cloud.mongodb.com
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["ATLAS_VERSION"] = version.to_s
