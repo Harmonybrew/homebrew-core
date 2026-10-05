@@ -7,7 +7,8 @@ class Yaml2json < Formula
   head "https://github.com/bronze1man/yaml2json.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c43d84596df652d56b69831710b5c632c6efb709eb39ee7f586cbe58579323b7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "104f6280c585f3641e5495e206c61c6ffd2d7c2b4e54ccd234c2cb7eb9fe39e2"
   end
 
   depends_on "go" => :build
