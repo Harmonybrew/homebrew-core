@@ -8,7 +8,8 @@ class Softhsm < Formula
   head "https://github.com/softhsm/SoftHSMv2.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "61d0158c75c2bcc413277f1207d767ac6cb1b936353a08332b1e6da184cfddf7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "319ae65683fbfcb8faddce49e74255048cdac078825ff70626b32efa5340c3fd"
   end
 
   depends_on "autoconf" => :build
