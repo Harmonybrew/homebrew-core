@@ -8,7 +8,8 @@ class Sleef < Formula
   head "https://github.com/shibatch/sleef.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e68ff7ce06c349a667f9f16a08908db503d4817a26d6cbfc57ca61f692497a7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d241a57538a6649fca42e144f842c58c92d20b82b87e1ee08541f42977bfe364"
   end
 
   depends_on "cmake" => :build
