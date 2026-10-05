@@ -17,8 +17,14 @@ class SlothCli < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/slok/sloth/internal/info.Version=#{version}"
+    ldflags = "-X github.com/slok/sloth/internal/info.Version=#{version}"
     system "go", "build", *std_go_args(output: bin/"sloth", ldflags:), "./cmd/sloth"
 
     pkgshare.install "examples"
