@@ -20,21 +20,20 @@ class Bombadillo < Formula
     require "pty"
     require "io/console"
 
-    cmd = "#{bin}/bombadillo gopher://bombadillo.colorfield.space"
-    r, w, pid = PTY.spawn({ "XDG_CONFIG_HOME" => testpath/".config" }, cmd)
-    r.winsize = [80, 43]
+    output_log = testpath/"output.log"
+    r, w, pid = PTY.spawn(bin/"bombadillo", "gopher://bombadillo.colorfield.space", [:out, :err] => output_log.to_s)
+    r.winsize = [43, 80]
     sleep 1
     w.write "q"
-    output = ""
     begin
-      r.each_line { |line| output += line }
+      r.read
     rescue Errno::EIO
       # GNU/Linux raises EIO when read is done on closed pty
     end
-    assert_match "Bombadillo is a non-web browser", output
 
     status = PTY.check(pid)
     refute_nil status
     assert status.success?
+    assert_match "Bombadillo is a non-web browser", output_log.read
   end
 end
