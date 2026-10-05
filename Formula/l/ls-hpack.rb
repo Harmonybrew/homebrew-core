@@ -6,10 +6,13 @@ class LsHpack < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b8379fd3cf9c8d57ae5b592d779638f8a297a5e9ae0e0ed4385e73d14d6f596"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b5a7819c34f714cf1b18130b2228f85d6cbf67e892ce30c662cea88feaac28c"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     # Upstream has no install() rules in CMakeLists, so install artifacts manually.
