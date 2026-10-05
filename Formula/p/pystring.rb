@@ -7,10 +7,13 @@ class Pystring < Formula
   head "https://github.com/imageworks/pystring.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "59b2f84bd285eeb0c833d740141abb6b41ebb4a86ce8724cc0f37d5f038a45ca"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d081ff76fb5789a3f08ee0788b8614f5ea994ba9705c1bd9e0056fa874029d2"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
