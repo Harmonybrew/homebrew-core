@@ -8,7 +8,8 @@ class Lbfgspp < Formula
   head "https://github.com/yixuan/LBFGSpp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "294fc54f78a49e3aae411c2d8252f4ca0b368c4288f8e4fcfb964789b435baa5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e5e5bd25380887bf88277cfb0d73b3d2b5b5696facb6d61924866e3868dc242c"
   end
 
   depends_on "cmake" => :build
