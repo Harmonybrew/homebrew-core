@@ -7,7 +7,8 @@ class Vvenc < Formula
   head "https://github.com/fraunhoferhhi/vvenc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "367aabd82f320c9c9b05f8c9798bfd6a943d2ea44ac7568356fca41b00ea8f62"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4313031ad3cc6219437ca6c911aedcb0d73d992a07f02848004e68fc1f93abb"
   end
 
   depends_on "cmake" => :build
