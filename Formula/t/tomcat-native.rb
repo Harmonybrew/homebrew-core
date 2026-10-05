@@ -16,11 +16,13 @@ class TomcatNative < Formula
   depends_on "openjdk"
   depends_on "openssl@3"
 
+  allow_network_access! :test
+
   def install
     cd "native" do
-      system "./configure", "--with-apr=#{Formula["apr"].opt_prefix}",
-                            "--with-java-home=#{Formula["openjdk"].opt_prefix}",
-                            "--with-ssl=#{Formula["openssl@3"].opt_prefix}",
+      system "./configure", "--with-apr=#{formula_opt_prefix("apr")}",
+                            "--with-java-home=#{formula_opt_prefix("openjdk")}",
+                            "--with-ssl=#{formula_opt_prefix("openssl@3")}",
                             *std_configure_args
       system "make"
       system "make", "install"
@@ -50,7 +52,6 @@ class TomcatNative < Formula
 
     pid = spawn(tomcat.bin/"catalina", "start")
     sleep 10
-    sleep 10 if OS.mac? && Hardware::CPU.intel?
     begin
       system tomcat.bin/"catalina", "stop"
     ensure
