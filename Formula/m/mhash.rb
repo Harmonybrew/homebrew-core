@@ -11,7 +11,8 @@ class Mhash < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1bc5aae32725c2ea08a5b4af42a172d7e1a69b3a9c7716079ddc3379d57dbeb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ff8d29e87e751560f1aebc97563ca83c5550e991d35a72ad8756d1b51feb849"
   end
 
   depends_on "autoconf" => :build
@@ -19,6 +20,9 @@ class Mhash < Formula
   depends_on "libtool" => :build
 
   def install
+    # keygen.c:29:16: error: conflicting types for 'mhash_keygen_uses_hash_algorithm'
+    ENV.append "CFLAGS", "-std=gnu17" if DevelopmentTools.clang_build_version >= 1700
+
     # Regenerate the very old configure script that isn't suitable for modern macOS.
     system "autoreconf", "--force", "--install", "--verbose"
     system "./configure", "--disable-debug", "--disable-dependency-tracking",
