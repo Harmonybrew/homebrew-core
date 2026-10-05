@@ -19,6 +19,8 @@ class Openrtsp < Formula
 
   depends_on "openssl@3"
 
+  deny_network_access!
+
   def install
     # "test" was added to std::atomic_flag in C++20
     # See https://github.com/rgaufman/live555/issues/45
