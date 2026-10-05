@@ -8,7 +8,8 @@ class QpidProton < Formula
   head "https://gitbox.apache.org/repos/asf/qpid-proton.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "017bcc997839a0c55583939d816a91b4dd73354b8e310c110937b1be8db21feb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "edd7d67e9e5f826219ab6708ea81402598ceeec65722f60061f2f188a88ed14e"
   end
 
   depends_on "cmake" => :build
