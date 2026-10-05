@@ -7,13 +7,14 @@ class Pulumictl < Formula
   head "https://github.com/pulumi/pulumictl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dea1ce93f1ed30f42a4765dfe3e6daf416521b9babf5f654d93dec98b58f8974"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b023074e161c0a8cce4e3b3fa3fe42beb3e7a6d8a75230e941afce23ed09870d"
   end
 
   depends_on "go" => :build
 
   def install
-    ldflags = "-s -w -X github.com/pulumi/pulumictl/pkg/version.Version=#{version}"
+    ldflags = "-X github.com/pulumi/pulumictl/pkg/version.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/pulumictl"
 
     generate_completions_from_executable(bin/"pulumictl", shell_parameter_format: :cobra)
