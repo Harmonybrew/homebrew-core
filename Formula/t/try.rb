@@ -7,7 +7,8 @@ class Try < Formula
   head "https://github.com/tobi/try.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf108bcec2fae92efe9a35772ac942751f8ba95ba116a4a021637e9aaf0a990a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "327df6a2c2a9d7bc7ddc77408f1c2f8a0b317eb9205fc1d86c042a4aca9f5f25"
   end
 
   depends_on "ruby"
