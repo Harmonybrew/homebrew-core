@@ -12,7 +12,8 @@ class Picoclaw < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c448d447829e7fbe1c8caa33e4175b6d70e76266a6d0ab6872ab52f6880c0367"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1323b404c9482c7096bdb8575ec3b40a289061ae45302cac263cf95f7c38c51b"
   end
 
   depends_on "go" => :build
