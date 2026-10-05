@@ -11,7 +11,8 @@ class Ddclient < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "13882e1b2123ff2697191818b5cbad23b064b859e18a287b691a1866718b3769"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "58ffe84a66c9a48fe8ce6b2169fffcd483ad7c50d954604ed6af3a1fca719f27"
   end
 
   head do
