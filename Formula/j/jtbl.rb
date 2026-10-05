@@ -9,7 +9,8 @@ class Jtbl < Formula
   head "https://github.com/kellyjonbrazil/jtbl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "51851684333bb4b80bd272a3da5c64002d1fdcd86718d7be05dcc7ac5e629d63"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "955318335a25a0037a2913fa1e9e48b8baadbeb71a1c95492d2dd9386ba6baae"
   end
 
   depends_on "python@3.14"
