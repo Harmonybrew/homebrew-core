@@ -9,7 +9,8 @@ class Httptap < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cb1a3b051d32b383531ab1e21351dc9ce59e463c572888b7a4912609925c8d37"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ad650e731a024a328a343a0b199e6eaf37ae05953d2b6f8c3a814deebd86811"
   end
 
   depends_on "rust" => :build
