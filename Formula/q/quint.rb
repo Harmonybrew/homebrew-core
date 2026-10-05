@@ -1,12 +1,13 @@
 class Quint < Formula
   desc "Core tool for the Quint specification language"
-  homepage "https://github.com/informalsystems/quint"
+  homepage "https://quint-lang.org"
   url "https://registry.npmjs.org/@informalsystems/quint/-/quint-0.33.0.tgz"
   sha256 "530a8d6bc25533387a5aaab6023de2b4505abe06639d681260eeab6b5aa1b646"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "93ce044ea7fb04ad94e23ab7b4af7f44df302cd3864174ac4cde977e1bd7a776"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8765ae28489ea1e7c2c386062487f7890f18109b2c881e45bb9936811c5ebe5"
   end
 
   depends_on "node"
