@@ -7,13 +7,20 @@ class Tml < Formula
   head "https://github.com/liamg/tml.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "18772555ed5d9f027c387ebdaf7fe748605447af15f7e84f1c1efc3694712290"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "21d2c508b0ce209ebb2dbdada952d032e27930b6325d17db7df6b87db3e13968"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./tml"
+    system "go", "build", *std_go_args, "./tml"
   end
 
   test do
