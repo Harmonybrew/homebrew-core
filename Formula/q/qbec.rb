@@ -7,7 +7,8 @@ class Qbec < Formula
   head "https://github.com/splunk/qbec.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce12359102314f7a00aa5b34905d7aeb64fa242c05424c102d78c1e25a38958a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7e1a039c704c6fd33ea95a1595a74499967b4b2e0b940c640b38458aec217e4f"
   end
 
   depends_on "go" => :build
