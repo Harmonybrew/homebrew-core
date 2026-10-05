@@ -8,7 +8,8 @@ class Pygit2 < Formula
   head "https://github.com/libgit2/pygit2.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7fecd157635e8d115490d379ff43402298b28f2fe5c3833436c6e258f83771b6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0dbe5ff74a2798a3c10304b5b2a35c48a089bf3bbb77ed6c08a20fb1100ebe2a"
   end
 
   depends_on "python@3.13" => [:build, :test]
