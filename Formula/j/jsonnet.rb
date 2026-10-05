@@ -12,13 +12,15 @@ class Jsonnet < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b8b88f2cec228b9f022fb7b8646682bb566a7f5a2ed533cab6988a2d1822a61"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "888e9c94789e09db303f61a33b569e92ec9cc8000630e7ec16ee880a0ba443fe"
   end
 
   conflicts_with "go-jsonnet", because: "both install binaries with the same name"
 
+  deny_network_access!
+
   def install
-    ENV.cxx11
     system "make"
     bin.install "jsonnet"
     bin.install "jsonnetfmt"
