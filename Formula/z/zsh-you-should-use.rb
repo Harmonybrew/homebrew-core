@@ -6,7 +6,8 @@ class ZshYouShouldUse < Formula
   license "GPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8fb064813f2e1ab822751503cf6307fc0fe387cb57fa47a44677740fdfe247ee"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "809448e4a8693c8956cd22af74c509841e78bfef10c0799c01281044dfe051b9"
   end
 
   uses_from_macos "zsh"
