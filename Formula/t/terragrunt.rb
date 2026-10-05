@@ -4,7 +4,7 @@ class Terragrunt < Formula
   url "https://github.com/gruntwork-io/terragrunt/archive/refs/tags/v1.1.6.tar.gz"
   sha256 "13d96feff7d0cbd47d3bb875ff4ca4f27f871dee98bf7ac32acb8d766cd33dc3"
   license "MIT"
-
+  head "https://github.com/gruntwork-io/terragrunt.git", branch: "main"
   # Upstream creates releases that use a stable tag (e.g., `v1.2.3`) but are
   # labeled as "pre-release" on GitHub before the version is released, so it's
   # necessary to use the `GithubLatest` strategy.
@@ -14,7 +14,8 @@ class Terragrunt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "126879547c704a86dacce3135438aba1997c333b4bcd7854d1491deb7160efc8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd7c2925c126fdbf91fda756f058cd25ca8e43d7ec092bad0f68ddf4882b33c7"
   end
 
   depends_on "go" => :build
@@ -22,11 +23,14 @@ class Terragrunt < Formula
   conflicts_with "tenv", because: "both install terragrunt binary"
   conflicts_with "tgenv", because: "tgenv symlinks terragrunt binaries"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/gruntwork-io/terragrunt/internal/version.Version=#{version}
-    ]
+    ldflags = %W[-X github.com/gruntwork-io/terragrunt/internal/version.Version=#{version}]
     system "go", "build", *std_go_args(ldflags:)
   end
 
