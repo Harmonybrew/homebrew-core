@@ -19,7 +19,13 @@ class Openh264 < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "ebfa5b6dab057a2804ff3a771665d2af4f7032881ec1f2cb5941636e381fde88"
   end
 
-  depends_on "nasm" => :build
+  # OHOS build recipe keeps nasm so the evaluated OHOS dependency set is unchanged.
+  # Upstream now declares nasm only for Intel; skip it there on OHOS to avoid a duplicate.
+  depends_on "nasm" => :build if OS.ohos?
+
+  on_intel do
+    depends_on "nasm" => :build unless OS.ohos?
+  end
 
   def install
     system "make", "install-shared", "PREFIX=#{prefix}"
