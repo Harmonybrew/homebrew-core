@@ -14,7 +14,8 @@ class Httrack < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "947b82f55c2e2b3eaf6987eafaa4527863db73ac57ee2231525db59c347ec9f5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d45accdd4077b9fb1c042e70967c7296d61b524a1c2ec82464e6aeff4be48be4"
   end
 
   depends_on "openssl@4"
