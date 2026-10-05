@@ -12,8 +12,14 @@ class Spicedb < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/jzelinskie/cobrautil/v2.Version=#{version}"
+    ldflags = "-X github.com/jzelinskie/cobrautil/v2.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/spicedb"
 
     generate_completions_from_executable(bin/"spicedb", shell_parameter_format: :cobra)
