@@ -1,6 +1,6 @@
 class Subfinder < Formula
   desc "Subdomain discovery tool"
-  homepage "https://github.com/projectdiscovery/subfinder"
+  homepage "https://projectdiscovery.io"
   url "https://github.com/projectdiscovery/subfinder/archive/refs/tags/v2.16.0.tar.gz"
   sha256 "12b1f287b56a38773d83f995a648f2609eeb289e773583c53b6dc841d6d52d9f"
   license "MIT"
@@ -12,8 +12,15 @@ class Subfinder < Formula
 
   depends_on "go" => :build
 
+  # `test do` block performs DNS enumeration
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/subfinder"
+    system "go", "build", *std_go_args, "./cmd/subfinder"
   end
 
   test do
