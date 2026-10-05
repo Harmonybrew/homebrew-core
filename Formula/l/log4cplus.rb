@@ -12,7 +12,8 @@ class Log4cplus < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b31b5f5949d7071143c0e5df9ae920652e7b648a88a7a3fa598adda77c947a0d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27a3534529bcaf90d0ab251c8934ddca8dc30178f6e4f9b650fefaab80876cdf"
   end
 
   depends_on "pkgconf" => [:build, :test]
