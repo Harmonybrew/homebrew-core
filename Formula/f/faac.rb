@@ -8,7 +8,8 @@ class Faac < Formula
   head "https://github.com/knik0/faac.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2c7b9aae668ccbb298374ce67dbb736b246db13922ae2c8d80001cb1e515b15"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86c994e6f65a3921acc4d47328572698787ae6ac8b7d895dc69f1054679c3bf7"
   end
 
   depends_on "meson" => :build
