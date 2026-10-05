@@ -6,7 +6,8 @@ class Thanos < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9538e13abd250b4e3a5bbee05910926b2dabf9d1b52ff4ff577c33ce0d8ca67f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "01d462b3321474d679a4dda1956d46f7901f483afe6541c2a8bc3b549761a3ef"
   end
 
   depends_on "go" => :build
