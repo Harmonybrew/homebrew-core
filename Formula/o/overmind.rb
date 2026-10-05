@@ -13,8 +13,15 @@ class Overmind < Formula
   depends_on "go" => :build
   depends_on "tmux"
 
+  # `test do` block runs tmux, which needs local sockets
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
