@@ -15,16 +15,26 @@ class TinyRemapper < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "2a67feef894f0a6c0376c50245a01806ae2719fa4d32de886fdb2b0016acfdca"
   end
 
-  depends_on "openjdk@21"
+  # Harmonybrew: OHOS builds keep openjdk@21 to avoid changing the evaluated
+  # dependencies/build behavior of the existing formula and bottle.
+  depends_on "openjdk@21" if OS.ohos?
+  # TODO: Switch back to `openjdk` once a release bundles an ASM that supports
+  # class file major version 71 (JDK 27); 0.14.1 fails with
+  # "Unsupported class file major version 71".
+  depends_on "openjdk@25" unless OS.ohos?
 
   def openjdk
-    Formula["openjdk@21"]
+    if OS.ohos?
+      Formula["openjdk@21"]
+    else
+      Formula["openjdk@25"]
+    end
   end
 
   def install
     libexec.install "tiny-remapper-#{version}-fat.jar"
     bin.write_jar_script libexec/"tiny-remapper-#{version}-fat.jar", "tiny-remapper",
-                         java_version: "21"
+                         java_version: OS.ohos? ? "21" : "25"
   end
 
   test do
