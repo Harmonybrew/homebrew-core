@@ -12,7 +12,8 @@ class Itstool < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b70c1fc6aa9a7779d4e061f63290dd92cbee83365b741c53117d27627e21ba2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "94de8f1539d0f4065ccacf14d22026a91bf65e61bcdedcae51fee26a661d5873"
   end
 
   head do
