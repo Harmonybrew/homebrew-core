@@ -11,6 +11,8 @@ class RangeV3 < Formula
 
   depends_on "cmake" => :build
 
+  deny_network_access!
+
   def install
     args = %w[
       -DRANGE_V3_TESTS=OFF
