@@ -6,7 +6,8 @@ class WalG < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e6fe1845794092c21e09d9c1aafb302ef1daffc68ae27a819b99d74ecd8f5d2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86ca275cec6684e40bb560b42fe70fa1c833f01dce16aeaa88dd43b4cadef896"
   end
 
   depends_on "go" => :build
@@ -15,13 +16,18 @@ class WalG < Formula
   depends_on "libsodium"
   depends_on "lzo"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["GOEXPERIMENT"] = "jsonv2"
     ENV["CGO_ENABLED"] = "1"
 
     %w[etcd fdb gp mongo mysql pg redis sqlserver].each do |db|
       ldflags = %W[
-        -s -w
         -X github.com/wal-g/wal-g/cmd/#{db}.buildDate=#{time.iso8601}
         -X github.com/wal-g/wal-g/cmd/#{db}.gitRevision=#{tap.user}
         -X github.com/wal-g/wal-g/cmd/#{db}.walgVersion=#{version}
