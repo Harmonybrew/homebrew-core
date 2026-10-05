@@ -6,7 +6,8 @@ class Zola < Formula
   license "EUPL-1.2"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "833c88a10d1f448313017d987fc006638967376e3870364133360fe887f8f693"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e518adfb4e3e150e15709fd5bd282e17e1ac0a462c27b171bfe0979cc225918"
   end
 
   depends_on "pkgconf" => :build
