@@ -6,7 +6,8 @@ class Httpyac < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ee6bd24e6ad32da99d10bf10ab7baad1ac33de56e50b543a77b675ab66e1538"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "df6116acb76b3b5a6a4fdd1c6095abf2aabba56de717f389039ab74252aa1b33"
   end
 
   depends_on "node"
@@ -25,11 +26,15 @@ class Httpyac < Formula
       linux_dir = clipboardy_fallbacks_dir/"linux"
       linux_dir.mkpath
       # Replace the vendored pre-built xsel with one we build ourselves
-      ln_sf (Formula["xsel"].opt_bin/"xsel").relative_path_from(linux_dir), linux_dir
+      ln_sf (formula_opt_bin("xsel")/"xsel").relative_path_from(linux_dir), linux_dir
     end
   end
 
   test do
+    # Without both of these, httpyac searches for them up to "/", which is unreadable in the sandbox.
+    (testpath/".httpyac.json").write "{}"
+    (testpath/"package.json").write "{}"
+
     (testpath/"test_cases").write <<~EOS
       GET https://httpbin.org/anything HTTP/1.1
       Content-Type: text/html
