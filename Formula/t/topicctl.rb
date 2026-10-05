@@ -7,7 +7,8 @@ class Topicctl < Formula
   head "https://github.com/segmentio/topicctl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab6c7e2a13e3cf5a28dad408b64c207d0444e87df3bced3ac1b0a62f3be9ae5f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1430a677281e9babf4aa67737fbd7298b95e427126cc2f663258880894ea2893"
   end
 
   depends_on "go" => :build
