@@ -12,18 +12,22 @@ class Tanka < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2e2344419af747176809e31da73dc2c99bcff1750ca73800ff7e2dbb261865c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef31d5186e42e8df208b87d7adc381a176a29ddea7d272d26d33ffbc08ca527a"
   end
 
   depends_on "go" => :build
   depends_on "kubernetes-cli"
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "0"
-    ldflags = %W[
-      -s -w
-      -X github.com/grafana/tanka/pkg/tanka.CurrentVersion=#{version}
-    ]
+    ldflags = %W[-X github.com/grafana/tanka/pkg/tanka.CurrentVersion=#{version}]
     system "go", "build", *std_go_args(ldflags:, output: bin/"tk"), "./cmd/tk"
   end
 
