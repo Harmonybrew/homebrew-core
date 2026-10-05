@@ -6,7 +6,8 @@ class Bzip3 < Formula
   license "LGPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7465913c39d1a5049897caa79d29ca1a907767a9ea61aaf309907093f709f897"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac1238e361bf1f88f300b978b6e4299c07955386c02e16edb69822f19bc2c86d"
   end
 
   def install
