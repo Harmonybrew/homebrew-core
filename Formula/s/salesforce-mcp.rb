@@ -6,7 +6,8 @@ class SalesforceMcp < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d7bbb088e9c4a90167dc6b0235a69dca4ae137684e423350e287c794159e91db"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "42aa8957ca15e599efb47c22108bd4223a5aa5afc3f2c95c688759762b910935"
   end
 
   depends_on "node"
@@ -20,7 +21,7 @@ class SalesforceMcp < Formula
     # TODO: check formula works with nock@14 and then recover npm install.
     system "npm", "ci", "--omit=dev", "--ignore-scripts"
     libexec.install Dir["*"]
-    (bin/"sf-mcp-server").write_env_script libexec/"bin/run.js", PATH: "#{Formula["node"].opt_bin}:$PATH"
+    (bin/"sf-mcp-server").write_env_script libexec/"bin/run.js", PATH: "#{formula_opt_bin("node")}:$PATH"
   end
 
   test do
