@@ -6,7 +6,8 @@ class Protozero < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f124155555613ae919eae576dcf9a8ce00349a3946732227ee19ce0144d1478c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1fe91ffb55305bfceed6a72ef39d5bb03923ead12f63958571761c62f5648efe"
   end
 
   depends_on "cmake" => :build
