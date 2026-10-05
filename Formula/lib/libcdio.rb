@@ -13,7 +13,8 @@ class Libcdio < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4a8ab6ccce8a9795704caef86196b9f9b141f8a408186b6f9e29c8fe329dbc3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f7e0f9b0016a2da37135e08b79ed3e86efa2257de5e554571cffb1a855e77d97"
   end
 
   depends_on "pkgconf" => :build
