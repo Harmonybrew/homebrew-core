@@ -12,11 +12,14 @@ class Libmatroska < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "939d3a57ed549ce8ce07cb6621ae4a0d09c924b975f25efad3c62a3e9329ec31"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ca0def0cf2928e92e27743439dc9df1cc838857ad963e92cadc098a061e7e67"
   end
 
   depends_on "cmake" => :build
   depends_on "libebml"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args
