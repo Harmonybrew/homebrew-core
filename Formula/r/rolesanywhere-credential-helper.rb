@@ -7,15 +7,22 @@ class RolesanywhereCredentialHelper < Formula
   head "https://github.com/aws/rolesanywhere-credential-helper.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f96d368ba76ceeb3156860ae1120a95bf20bd87593e12c82b9c85710a619c6b9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f2b07671c02d03f345f2a2ea7310363fa69c7d70fdf13f53d6133c15d0f97fe"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
-    ldflags = "-s -w -X github.com/aws/rolesanywhere-credential-helper/cmd.Version=#{version}"
+    ldflags = "-X github.com/aws/rolesanywhere-credential-helper/cmd.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:, output: bin/"aws_signing_helper")
 
     generate_completions_from_executable(bin/"aws_signing_helper", shell_parameter_format: :cobra)
