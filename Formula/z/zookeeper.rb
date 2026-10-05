@@ -19,16 +19,30 @@ class Zookeeper < Formula
   depends_on "pkgconf" => :build
 
   depends_on "openjdk"
-  depends_on "openssl@3"
+
+  # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
+  # dependencies/build behavior of the existing formula and bottle.
+  depends_on "openssl@3" if OS.ohos?
+  depends_on "openssl@4" unless OS.ohos?
+
+  deny_network_access!
 
   def default_zk_env
-    <<~EOS
+    <<~ZSH
       [ -z "$ZOOCFGDIR" ] && export ZOOCFGDIR="#{pkgetc}"
-    EOS
+    ZSH
+  end
+
+  def fetch
+    # Maven downloads its plugins/dependencies here, where network access is
+    # still allowed; install then runs offline (see `deny_network_access!`).
+    system "mvn", "dependency:go-offline", "-Pfull-build"
   end
 
   def install
-    system "mvn", "install", "-Pfull-build", "-DskipTests"
+    # Harmonybrew: OHOS builds link against the existing openssl@3 (see depends_on).
+    openssl = OS.ohos? ? "openssl@3" : "openssl@4"
+    system "mvn", "install", "-Pfull-build", "-DskipTests", "-Dc-client-openssl=#{formula_opt_prefix(openssl)}"
 
     system "tar", "-xf", "zookeeper-assembly/target/apache-zookeeper-#{version}-bin.tar.gz"
     binpfx = "apache-zookeeper-#{version}-bin"
@@ -43,17 +57,17 @@ class Zookeeper < Formula
     (var/"log/zookeeper").mkpath
     (var/"run/zookeeper/data").mkpath
 
-    Pathname.glob("#{libexec}/bin/*.sh") do |path|
+    libexec.glob("bin/*.sh") do |path|
       next if path == libexec/"bin/zkEnv.sh"
 
       script_name = path.basename
       bin_name    = path.basename ".sh"
-      (bin+bin_name).write <<~EOS
+      (bin/bin_name).write <<~BASH
         #!/bin/bash
-        export JAVA_HOME="${JAVA_HOME:-#{Formula["openjdk"].opt_prefix}}"
+        export JAVA_HOME="${JAVA_HOME:-#{formula_opt_prefix("openjdk")}}"
         . "#{pkgetc}/defaults"
         exec "#{libexec}/bin/#{script_name}" "$@"
-      EOS
+      BASH
     end
 
     (buildpath/"defaults").write(default_zk_env)
