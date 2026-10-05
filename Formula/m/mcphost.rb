@@ -7,7 +7,8 @@ class Mcphost < Formula
   head "https://github.com/mark3labs/mcphost.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e3aeeaefa8ae66e0f4ee2f022124370811fa1bb908b33512088b1536d3c2998b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5bafaa06a4e96674fa2b19d5a0f86ff90abacc117cbd83721b094b10698d6f4"
   end
 
   deprecate! date: "2026-07-17", because: :repo_archived
