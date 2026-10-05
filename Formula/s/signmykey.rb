@@ -7,16 +7,20 @@ class Signmykey < Formula
   head "https://github.com/signmykeyio/signmykey.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ffac78964f9020cb524620f25626c01d47c2f25f46965d9ba96b633e0063244"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "30531a547a5e117392edc4309dd2fdeb247978faa9a227fb091006b44f448d1b"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/signmykeyio/signmykey/cmd.versionString=#{version}
-    ]
+    ldflags = %W[-X github.com/signmykeyio/signmykey/cmd.versionString=#{version}]
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"signmykey", shell_parameter_format: :cobra)
