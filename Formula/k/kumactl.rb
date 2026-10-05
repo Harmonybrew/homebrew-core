@@ -12,14 +12,20 @@ class Kumactl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2872d80ebceb0864771c43e6ea91f4dfc243a80d904cfe47edbc972459c79c3a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c46aebc8e27735ebad61fac084e1555671b7a9ab58ecbc6ea73e3e23380b134"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/kumahq/kuma/v2/pkg/version.version=#{version}
       -X github.com/kumahq/kuma/v2/pkg/version.gitTag=#{version}
       -X github.com/kumahq/kuma/v2/pkg/version.buildDate=#{time.strftime("%F")}
