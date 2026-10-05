@@ -15,7 +15,8 @@ class Peg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c122ad366969f7da635c8dc8b37cfc3d54ae1a5c1d1cddd7baffe9b68c1ab0f2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f50faf2fc00aee1014e86231f22a2922bedde6e2d8dc4e997abae15a2bad18a"
   end
 
   def install
@@ -25,9 +26,9 @@ class Peg < Formula
   end
 
   test do
-    (testpath/"username.peg").write <<~EOS
+    (testpath/"username.peg").write <<~PEG
       start <- "username"
-    EOS
+    PEG
 
     system bin/"peg", "-o", "username.c", "username.peg"
 
