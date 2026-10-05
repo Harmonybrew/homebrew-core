@@ -7,7 +7,8 @@ class Libfyaml < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dfd648ba520adfe3ebbfe4f7853170c5be84fe041d8406a3fd2ee26c21a316ac"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27a056ec2230f4269b5632ae2739d73ee059fb7c6643b42ecad35c66852855b0"
   end
 
   uses_from_macos "m4" => :build
