@@ -7,15 +7,20 @@ class Nsq < Formula
   head "https://github.com/nsqio/nsq.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "749208e52a619bd9e4308604183c140a24229081d1c8cf5babfb0d9b3c9b3efa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "35f2e4dce5d675332fe263a99fd64a09fd09c4ae4cc11f9ba94b5b593c588230"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     system "make", "DESTDIR=#{prefix}", "PREFIX=", "install"
-    (var/"log").mkpath
-    (var/"nsq").mkpath
   end
 
   service do
