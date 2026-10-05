@@ -19,7 +19,8 @@ class ProxychainsNg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "57919fbac627035882e39318994f8cf234a70f7951f6ecafbc08014f0e13c821"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "66203a1bd18059b92549b716c31102ccd5ba202665355047177ae06436e60f69"
   end
 
   deny_network_access!
