@@ -7,15 +7,21 @@ class DockerBuildx < Formula
   head "https://github.com/docker/buildx.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2639f646f8a5d65fb75c3e7bcb5f62d616bacd8126448f97aa24d3abdd2185b9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5618b7cae900be4d654b37eb968e1713886ae273c29592d9ad7c27dc5bf1742"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"
     ldflags = %W[
-      -s -w
       -X github.com/docker/buildx/version.Version=v#{version}
       -X github.com/docker/buildx/version.Revision=#{tap.user}
     ]
