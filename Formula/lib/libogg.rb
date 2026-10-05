@@ -15,10 +15,13 @@ class Libogg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "740a51770552905dcb3011bcef969d1663306c07865714400d4afaf463e1c9a0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e98a0f2f366b8aac9f0775c13a275948fca22753d3fef9f92c6dcce1e0c275c"
   end
 
   depends_on "cmake" => :build
+
+  allow_network_access! :test
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=TRUE", *std_cmake_args
