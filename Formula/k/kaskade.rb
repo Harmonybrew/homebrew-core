@@ -19,7 +19,9 @@ class Kaskade < Formula
   depends_on "python@3.14"
   depends_on "rpds-py" => :no_linkage
 
-  pypi_packages exclude_packages: %w[certifi cryptography rpds-py]
+  pypi_packages exclude_packages: %w[certifi cryptography rpds-py],
+                # `confluent-kafka` uses Authlib's deprecated `httpx` API, which warns from 1.8.0
+                extra_packages:   "authlib==1.7.2"
 
   resource "anyio" do
     url "https://files.pythonhosted.org/packages/a9/d2/f4d173e22df740bc37b1db102b386ba719b66e95b0f0d751f556b387e6d2/anyio-4.15.1.tar.gz"
@@ -95,8 +97,12 @@ class Kaskade < Formula
     url "https://files.pythonhosted.org/packages/e2/b1/46539f5050d7c316a13396d185451f95084a74ddc68b12d818595bef0377/grpcio-1.83.1.tar.gz"
     sha256 "9cee6fcbf2eb57c4b49451787bfa87be8efc1ca02a0b327dd4b54d44502e362b"
 
-    patch do
-      file "Patches/kaskade/0001-ohos-no-pthread-cancel.patch"
+    # OHOS libc does not implement pthread_cancel, so disable grpc's
+    # pthread-based thread cancellation.
+    if OS.ohos?
+      patch do
+        file "Patches/kaskade/0001-ohos-no-pthread-cancel.patch"
+      end
     end
   end
 
@@ -104,8 +110,12 @@ class Kaskade < Formula
     url "https://files.pythonhosted.org/packages/8b/79/8b4131bcb94f09c2cac4919e627f20c09ba9b22320a307697d72b1f881d4/grpcio_tools-1.83.1.tar.gz"
     sha256 "a8148eece396f8a349097958bc00f14882003331f3b7c2ae8079c1c632d17d6f"
 
-    patch do
-      file "Patches/kaskade/0002-ohos-grpcio-tools.patch"
+    # OHOS lacks posix_close and trips a clang inlining issue in the vendored
+    # protobuf, so apply the OHOS fixes to grpcio-tools' bundled protobuf.
+    if OS.ohos?
+      patch do
+        file "Patches/kaskade/0002-ohos-grpcio-tools.patch"
+      end
     end
   end
 
