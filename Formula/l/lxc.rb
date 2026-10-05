@@ -12,8 +12,8 @@ class Lxc < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "209fe0f9c4e597edac679ca0c4b91ea14d74fbe403fa4f2b5f9a03a3e55d31e7"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3684c6977209d6acfce94e53dd3185f33978f6a11bb3793e57d8d265de37102e"
   end
 
   depends_on "go" => :build
