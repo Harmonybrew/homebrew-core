@@ -6,10 +6,13 @@ class Libilbc < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2eef82a7c3c9c1ed75a118b2ca6ca177d34cb6745cf537b9436e6086662ad742"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "900f29aa57f960e8906c71a5b8c64a69a0d33605d72bfb4a77c17d3af0fd7dc4"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args
