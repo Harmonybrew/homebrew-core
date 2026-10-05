@@ -6,7 +6,8 @@ class RobinMap < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e9436a0606ebde178d822807584574fd30d6673e4d4efd7bb28f66207aa85a6d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f8f24b174ac9c8b4899b102c8376f96a06854c23993d067c4e286fa6770e295"
   end
 
   depends_on "cmake" => [:build, :test]
