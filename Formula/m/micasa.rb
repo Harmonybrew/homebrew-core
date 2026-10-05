@@ -6,13 +6,20 @@ class Micasa < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e58441c38c4c9ed449c2b166a805540dc9ffce2cc2ec262ead28b8c50f498615"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "29dae7d66946706428a24666df8bd0132c3344deb61e63bc65539bb5f386e95d"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}"), "./cmd/micasa"
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/micasa"
   end
 
   test do
