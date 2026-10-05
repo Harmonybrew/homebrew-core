@@ -7,7 +7,8 @@ class Portal < Formula
   head "https://github.com/SpatiumPortae/portal.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c41af489a23db6103aeb324d5e99c012281312df75105730b88df9afa673fb66"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "52dd29dbd150dcf792c17fff4c7f898bcae6e800d35aabe7414acc272971d69c"
   end
 
   depends_on "go" => :build
