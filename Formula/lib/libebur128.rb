@@ -6,12 +6,15 @@ class Libebur128 < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eedeb418399a9ab4da5bd2c01066ea3bea45362a5b9b721d03a7f97307de6a9f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f42078c04170683a2219e951a3821da0090ac3e1fd8d1da2d086c0678f430c5"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "speex"
+
+  deny_network_access!
 
   def install
     # Upstream issue for CMake 4 workaround: https://github.com/jiixyj/libebur128/issues/134
