@@ -6,7 +6,8 @@ class Xeol < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a37ffa3520e462cc5663c7bb7e1f69b6713abdf6356bacd0c3e1733e76c12fa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e321919b239c7f298c8d2c32ef0c98dca9ad0a25cdc4a3b2ad38aef24f44618"
   end
 
   depends_on "go" => :build
