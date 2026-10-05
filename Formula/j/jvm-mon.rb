@@ -1,6 +1,6 @@
 class JvmMon < Formula
   desc "Console-based JVM monitoring"
-  homepage "https://github.com/ajermakovics/jvm-mon"
+  homepage "https://ajermakovics.github.io/jvm-mon/"
   url "https://github.com/ajermakovics/jvm-mon/archive/refs/tags/1.3.tar.gz"
   sha256 "71f27098bc130525c837ce5821481d795be1b315464f327dbe9d828a221338dd"
   license "Apache-2.0"
@@ -12,7 +12,8 @@ class JvmMon < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7609fe783568d6788b248285615060a49364868310afe90d823bd12406b9f0b2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d8a141712a572f064736268f9993ac15e2db22b86bb489473304e60a9c505ea"
   end
 
   depends_on "go" => :build
@@ -21,7 +22,7 @@ class JvmMon < Formula
   def install
     cd "jvm-mon-go" do
       system "./make-agent.sh"
-      system "go", "build", *std_go_args(ldflags: "-s -w")
+      system "go", "build", *std_go_args
     end
   end
 
