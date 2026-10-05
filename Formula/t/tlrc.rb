@@ -7,7 +7,8 @@ class Tlrc < Formula
   head "https://github.com/tldr-pages/tlrc.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ce60a833455c7d2a3ec66b1009f878d94b4ca2c4ae5d5df7d97074a389dc7a9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8cc3234dcc743adfeaeac0f39c457dcbb078f7a7e3e784578f5d3b6a0e3c4487"
   end
 
   depends_on "rust" => :build
