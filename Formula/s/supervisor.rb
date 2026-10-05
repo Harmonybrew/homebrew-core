@@ -2,14 +2,15 @@ class Supervisor < Formula
   include Language::Python::Virtualenv
 
   desc "Process Control System"
-  homepage "http://supervisord.org/"
+  homepage "https://supervisord.org/"
   url "https://files.pythonhosted.org/packages/a9/b5/37e7a3706de436a8a2d75334711dad1afb4ddffab09f25e31d89e467542f/supervisor-4.3.0.tar.gz"
   sha256 "4a2bf149adf42997e1bb44b70c43b613275ec9852c3edacca86a9166b27e945e"
   license "BSD-3-Clause-Modification"
   head "https://github.com/Supervisor/supervisor.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "05aae2e2b096bf559a36f786658aadbef62d811ef057a279324e8fc733478dbd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6398b9adfd5e71e14f42823d0baaae498eee5f89adad73375f3b94b2682b21a"
   end
 
   depends_on "python@3.14"
@@ -53,7 +54,6 @@ class Supervisor < Formula
     begin
       pid = spawn bin/"supervisord", "--nodaemon", "-c", "sd.ini"
       sleep 3
-      sleep 9 if OS.mac? && Hardware::CPU.intel?
       output = shell_output("#{bin}/supervisorctl -c sd.ini version")
       assert_match version.to_s, output
     ensure
