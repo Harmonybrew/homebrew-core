@@ -8,7 +8,8 @@ class Keystone < Formula
   head "https://github.com/keystone-engine/keystone.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c26b2ffa6a10b81cf7bfae76139a44aba034f6b177cd73abb98b3373fbb936f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7df09a7f81def38b9700da38e7f166b67cffd8f06889547450687167d5a551c"
   end
 
   depends_on "cmake" => :build
