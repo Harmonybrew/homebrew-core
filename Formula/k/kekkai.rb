@@ -7,13 +7,20 @@ class Kekkai < Formula
   head "https://github.com/catatsuy/kekkai.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9647f89fa0a439fb8d5a4c8b112f4d70b9ee572ca11f0274bfa0917e57acd8e4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4817ac16b2f5fb6b94e728fecb81e50f74bdd2e3ecbd43d7af72896ab0a96ac8"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/catatsuy/kekkai/internal/cli.Version=#{version}"
+    ldflags = "-X github.com/catatsuy/kekkai/internal/cli.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/kekkai"
   end
 
