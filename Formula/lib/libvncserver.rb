@@ -13,7 +13,8 @@ class Libvncserver < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8be6cc2bbc25649ab7a54bd70c4aa8aa046c087451a67c9e79c533bb609c7ea4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "21a44d38400c6d67c06d61b465366900358bf4aba81c90e6b7270ee335ebbfed"
   end
 
   depends_on "cmake" => :build
