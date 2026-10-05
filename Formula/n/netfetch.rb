@@ -12,13 +12,20 @@ class Netfetch < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8eb0c9cb634ce5fbdb4dbb94222969c99e79d386e4091f8c6f187ba371af614c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e4c7c957320c12e85ef5b2681379e50060c42e6cb51dc2fa5e0c695dccc5735"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/deggja/netfetch/backend/cmd.Version=#{version}"
+    ldflags = "-X github.com/deggja/netfetch/backend/cmd.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./backend"
 
     generate_completions_from_executable(bin/"netfetch", shell_parameter_format: :cobra)
