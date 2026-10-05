@@ -12,17 +12,24 @@ class Picoclaw < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c448d447829e7fbe1c8caa33e4175b6d70e76266a6d0ab6872ab52f6880c0367"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1323b404c9482c7096bdb8575ec3b40a289061ae45302cac263cf95f7c38c51b"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "0"
 
     system "go", "generate", "./cmd/picoclaw/internal/onboard"
 
-    ldflags = "-s -w -X github.com/sipeed/picoclaw/pkg/config.Version=#{version}"
+    ldflags = "-X github.com/sipeed/picoclaw/pkg/config.Version=#{version}"
     tags = "goolm,stdjson"
     system "go", "build", *std_go_args(ldflags:, tags:), "./cmd/picoclaw"
   end
