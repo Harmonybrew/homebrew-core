@@ -12,7 +12,8 @@ class OpenMesh < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d47a0acd03d6c014372e900aaff5f724859c27bb1c485d5b01f972bfda215111"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "843b3b3cc139d09511aa5063a9086e8d796b5d5bb4acbb5daeef422865287f79"
   end
 
   depends_on "cmake" => :build
