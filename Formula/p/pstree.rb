@@ -9,7 +9,8 @@ class Pstree < Formula
   license "GPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "36ce02a1a926e4a35f8344b01fbad84f7f88ee8f33da75929e5992e11fc6a39f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e3d03713d243bdd7299f2df6bc0f36d42c2b87781d42474c29e213e679aa29d"
   end
 
   deny_network_access!
