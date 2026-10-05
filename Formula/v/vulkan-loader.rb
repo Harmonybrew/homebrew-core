@@ -13,7 +13,8 @@ class VulkanLoader < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ea033d397c4685ca2adca43ff39a4ab7d4810acd626771b91d0b292d21bef3c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "615d6f61dbb8f2a1786c676f71bb05ee2a18d55afdbb614dc6faca081108b46c"
   end
 
   depends_on "cmake" => :build
@@ -27,10 +28,12 @@ class VulkanLoader < Formula
     depends_on "wayland"
   end
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build",
-                    "-DVULKAN_HEADERS_INSTALL_DIR=#{Formula["vulkan-headers"].prefix}",
-                    "-DCMAKE_INSTALL_INCLUDEDIR=#{Formula["vulkan-headers"].include}",
+                    "-DVULKAN_HEADERS_INSTALL_DIR=#{formula_opt_prefix("vulkan-headers")}",
+                    "-DCMAKE_INSTALL_INCLUDEDIR=#{formula_opt_include("vulkan-headers")}",
                     "-DCMAKE_INSTALL_SYSCONFDIR=#{etc}",
                     "-DFALLBACK_CONFIG_DIRS=#{etc}/xdg:/etc/xdg",
                     "-DFALLBACK_DATA_DIRS=#{HOMEBREW_PREFIX}/share:/usr/local/share:/usr/share",
@@ -48,7 +51,7 @@ class VulkanLoader < Formula
         return (version >= VK_API_VERSION_1_1) ? 0 : 1;
       }
     C
-    system ENV.cc, "-o", "test", "test.c", "-I#{Formula["vulkan-headers"].opt_include}",
+    system ENV.cc, "-o", "test", "test.c", "-I#{formula_opt_include("vulkan-headers")}",
                    "-L#{lib}", "-lvulkan"
     system "./test"
   end
