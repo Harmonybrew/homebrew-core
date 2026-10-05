@@ -2,6 +2,7 @@ class S6Rc < Formula
   desc "Process supervision suite"
   homepage "https://skarnet.org/software/s6-rc/"
   url "https://skarnet.org/software/s6-rc/s6-rc-0.7.0.0.tar.gz"
+  mirror "https://distfiles.alpinelinux.org/distfiles/edge/s6-rc-0.7.0.0.tar.gz" if OS.ohos?
   sha256 "bf5b8ce0da5a4ee70d642b818b61d9916a7a9b64a457595f388113e54a188688"
   license "ISC"
   head "git://git.skarnet.org/s6-rc.git", branch: "main"
@@ -21,8 +22,8 @@ class S6Rc < Formula
       --disable-silent-rules
       --disable-shared
       --enable-pkgconfig
-      --with-pkgconfig=#{Formula["pkgconf"].opt_bin}/pkg-config
-      --with-sysdeps=#{Formula["skalibs"].opt_lib}/skalibs/sysdeps
+      --with-pkgconfig=#{formula_opt_bin("pkgconf")}/pkg-config
+      --with-sysdeps=#{formula_opt_lib("skalibs")}/skalibs/sysdeps
     ]
     system "./configure", *args, *std_configure_args
     system "make", "install"
