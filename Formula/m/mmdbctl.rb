@@ -7,13 +7,20 @@ class Mmdbctl < Formula
   head "https://github.com/ipinfo/mmdbctl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c10fa7a49b56275e5d35d2125d6e671c80d62c128bde0ba436b199eebe9fbb6d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0d5c7d7e1afd284f70a047fe9e02913fe6377a683061f68f8f329df5452d74c"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
 
     generate_completions_from_executable(bin/"mmdbctl", shell_parameter_format: :cobra)
   end
