@@ -11,7 +11,8 @@ class Ucl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dfa42c0c242f02e72400b78d5c7c24967a997338e4e56e478b79aaa8bb5b1399"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a666fa6973a5cf79e79d534d9bfd48a77a9e231fc086769adcff02436236f7f8"
   end
 
   depends_on "automake" => :build
