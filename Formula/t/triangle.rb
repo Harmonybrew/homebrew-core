@@ -6,7 +6,8 @@ class Triangle < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a849c84f317ee8d84957ec90a6934ee22c3b9c583827777d7be140ad103e057c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "79e99a3d448ed39e22a834fc70902b929979855d5c80bcf1c41fe0edf52df295"
   end
 
   depends_on "go" => :build
