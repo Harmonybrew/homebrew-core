@@ -7,11 +7,14 @@ class Libvidstab < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "773bba163aac0de88c4112905232216a5cf9e6c67a3224721c447b0f015a26b3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e93c4507886996e84858bad85c5260e37a4001465bb5634e21e960d8ea44ed9"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :test
+
+  deny_network_access!
 
   def install
     args = %w[
