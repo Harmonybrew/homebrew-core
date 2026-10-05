@@ -7,16 +7,22 @@ class ShuttleCli < Formula
   head "https://github.com/lunarway/shuttle.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dec35b3a817df8ee5e751cbce213defc64188f3c949dd491efcee2c38a07539e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d55843de11a01b875025dc75be8060f0a47372d2053f9badae18f37ad21c8829"
   end
 
   depends_on "go" => :build
 
   conflicts_with "cargo-shuttle", because: "both install `shuttle` binaries"
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/lunarway/shuttle/cmd.version=#{version}
       -X github.com/lunarway/shuttle/cmd.commit=#{tap.user}
     ]
