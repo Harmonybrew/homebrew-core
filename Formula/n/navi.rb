@@ -6,7 +6,8 @@ class Navi < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ecf4e99242a250b73601ed8b158d5293244ad8e29d9aabfe1e145af4cd68daf3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b47c081daccb07bd8fa10396fdbe7b2acd4886674325a97a17114f0f944d6507"
   end
 
   depends_on "rust" => :build
@@ -14,6 +15,12 @@ class Navi < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
