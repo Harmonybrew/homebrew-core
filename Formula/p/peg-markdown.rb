@@ -8,7 +8,8 @@ class PegMarkdown < Formula
   head "https://github.com/jgm/peg-markdown.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "72529ed0a2374185387f331810b5192bf9d06eae1deecac36f650ec3c08e89a2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c886326f53bdf206425f99e49b49d687a65700284017ec7a8b6ba8a9728db4c5"
   end
 
   # https://github.com/jgm/peg-markdown/commit/0e0e9e5d7b5e133bd28849e1d72e9636a3b49109
