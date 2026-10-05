@@ -12,7 +12,8 @@ class Man2html < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b7786fd9461a3a94eaebc3967dd40f81ff10cfaed5bade3a389f5b707ef514fe"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "edf07472c50c71d6e1c352ff83435cdecfc874504aaefc19f073d66a73fe1684"
   end
 
   deny_network_access!
