@@ -6,7 +6,8 @@ class ProcyonDecompiler < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c054f87127d1123b8ff454a8ea341ee8872c834d32cbb54fa4b5f471d14a806"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86f70770b5e43e550fbb3a8cf1b044fb357814595a309fa9beb6ec7f8f45744c"
   end
 
   depends_on "openjdk@21"
