@@ -5,7 +5,7 @@ class ParquetCli < Formula
   sha256 "8c93ac92bd76f2167154ededcdb79b32d4725d9d940f9fedc84bef5103912546"
   license "Apache-2.0"
   revision 1
-  head "https://github.com/apache/parquet-mr.git", branch: "master"
+  head "https://github.com/apache/parquet-java.git", branch: "master"
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "d583485daaff2a3c723932b76c489c794b86ddd39576913018871fcae9947314"
@@ -23,11 +23,11 @@ class ParquetCli < Formula
       system "mvn", "dependency:copy-dependencies"
       libexec.install "target/parquet-cli-#{version}.jar"
       libexec.install Dir["target/dependency/*"]
-      (bin/"parquet").write <<~EOS
+      (bin/"parquet").write <<~SH
         #!/bin/sh
         set -e
-        exec "#{Formula["openjdk@21"].opt_bin}/java" -cp "#{libexec}/*" org.apache.parquet.cli.Main "$@"
-      EOS
+        exec "#{formula_opt_bin("openjdk@21")}/java" -cp "#{libexec}/*" org.apache.parquet.cli.Main "$@"
+      SH
     end
 
     (pkgshare/"test").install "parquet-avro/src/test/avro/stringBehavior.avsc"
