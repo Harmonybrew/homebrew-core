@@ -12,20 +12,26 @@ class Lazysql < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "20d30f435e22a23be409ee0dabec7ac322f310502740e51841a1d2eab9a708dd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "433b309ad50cb05983d3978f68549c8884b9d4d759dd45b04cf0c1d1e658fccb"
   end
 
   depends_on "go" => :build
   uses_from_macos "sqlite" => :test
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
   end
 
   test do
-    path = testpath/"school.sql"
-    path.write <<~SQL
+    school = <<~SQL
       create table students (name text, age integer);
       insert into students (name, age) values ('Bob', 14);
       insert into students (name, age) values ('Sue', 12);
@@ -33,7 +39,7 @@ class Lazysql < Formula
       select name from students order by age asc;
     SQL
 
-    names = shell_output("sqlite3 test.db < #{path}").strip.split("\n")
+    names = pipe_output("sqlite3 test.db", school, 0).strip.split("\n")
     assert_equal %w[Sue Tim Bob], names
 
     assert_match "terminal not cursor addressable", shell_output("#{bin}/lazysql test.db 2>&1", 1)
