@@ -7,14 +7,20 @@ class Shell2http < Formula
   head "https://github.com/msoap/shell2http.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fff12dfd68e30e0482244e71f11d02812f75680c6cecb707f815a54afffae2ba"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f75239bcf314c8c38c0807bf5927c8f88d48388b8cefb46cd8de673d46aef6e4"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version}"
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
 
     man1.install "shell2http.1"
   end
