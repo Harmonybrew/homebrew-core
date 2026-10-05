@@ -8,22 +8,17 @@ class OpeniothubServer < Formula
   head "https://github.com/OpenIoTHub/server-go.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f64b8581f5295257c92848e942a9f8bf0fae938c0d7d5955ba3d0b3e7b5948e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cd704ee0f534968192aebcc866762ca77c0eaa763647a1b53bd2b64183baf17b"
   end
 
   depends_on "go" => :build
 
-  def install
-    ldflags = %W[
-      -s -w
-      -X main.version=#{version}
-      -X main.commit=#{Utils.git_head}
-      -X main.date=#{time.iso8601}
-      -X main.builtBy=#{tap.user}
-    ]
+  deny_network_access!
 
+  def install
     (etc/"server-go").mkpath
-    system "go", "build", "-mod=vendor", *std_go_args(ldflags:)
+    system "go", "build", "-mod=vendor", *std_go_args(ldflags: :goreleaser)
     bin.install_symlink bin/"openiothub-server" => "server-go"
     etc.install "server-go.yaml" => "server-go/server-go.yaml"
   end
