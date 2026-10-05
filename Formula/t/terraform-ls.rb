@@ -17,11 +17,15 @@ class TerraformLs < Formula
 
   depends_on "go" => :build
 
+  # `test do` block binds a local port
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X main.rawVersion=#{version}+#{tap.user}
-    ]
+    ldflags = %W[-X main.rawVersion=#{version}+#{tap.user}]
     system "go", "build", *std_go_args(ldflags:)
   end
 
