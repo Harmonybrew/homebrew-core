@@ -7,14 +7,14 @@ class Kaf < Formula
   head "https://github.com/birdayz/kaf.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "222feb3b607c92253d466513920f07fc45b06ab465fc74b7619fd579671025ba"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "677045f3d085ccbf5afc2dd514f2674e145b39eb0a77cabf10cdfebed0b4d422"
   end
 
   depends_on "go" => :build
 
   def install
-    ldflags = "-s -w -X main.version=#{version} -X main.commit=Homebrew"
-    system "go", "build", *std_go_args(ldflags:), "./cmd/kaf"
+    system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/kaf"
 
     generate_completions_from_executable(bin/"kaf", shell_parameter_format: :cobra)
   end
