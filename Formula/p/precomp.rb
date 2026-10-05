@@ -7,10 +7,13 @@ class Precomp < Formula
   head "https://github.com/schnaader/precomp-cpp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e750e8b97a81e701bc25d436f50fdb31ad53873f39547d3009e9fdf7cbd4e936"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "54193b1ff6ff27bab1b8f44f2fa27eb64c0f0606f66dbfa168b709b1d90805c3"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     # https://github.com/schnaader/precomp-cpp/pull/146
