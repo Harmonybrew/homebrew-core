@@ -13,14 +13,20 @@ class K9s < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d55764d81112164017cb1314ea8c1ce1d7d7d175e3fd4ebb4b6c8d8bbd339de6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8cec5ea37cfba4211e2057696760c971f1011a330915f6bccae3398b87abbb43"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/derailed/k9s/cmd.version=#{version}
       -X github.com/derailed/k9s/cmd.commit=#{Utils.git_head}
     ]
