@@ -17,14 +17,24 @@ class Step < Formula
     sha256 "944b205d5ba89f393cbdc09d68ab7ce485f5b44f44c28025d30508af956c1cba"
   end
 
+  # `test do` block runs a local step-ca server
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+    resource("certificates").stage do
+      system "go", "mod", "download"
+    end
+  end
+
   def install
     ENV["CGO_ENABLED"] = "0" if OS.linux?
-    ldflags = %W[-s -w -X main.Version=#{version} -X main.BuildTime=#{time.iso8601}]
+    ldflags = %W[-X main.Version=#{version} -X main.BuildTime=#{time.iso8601}]
     system "go", "build", *std_go_args(ldflags:), "./cmd/step"
     generate_completions_from_executable(bin/"step", "completion")
 
     resource("certificates").stage do |r|
-      ldflags = %W[-s -w -X main.Version=#{r.version} -X main.BuildTime=#{time.iso8601}]
+      ldflags = %W[-X main.Version=#{r.version} -X main.BuildTime=#{time.iso8601}]
       system "go", "build", *std_go_args(ldflags:, output: bin/"step-ca"), "./cmd/step-ca"
     end
   end
