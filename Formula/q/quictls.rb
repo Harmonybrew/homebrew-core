@@ -12,7 +12,8 @@ class Quictls < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "06ef77b6d5425f4ef89f0de20aaf9a57bd67682db2d9460971f5467d21d6e931"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27c3b5e02e7dc100a4db78c245fec04c1bf078258faaaf005ee4e0d7ae2a4530"
   end
 
   keg_only "it conflicts with OpenSSL"
