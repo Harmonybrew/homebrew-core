@@ -6,7 +6,8 @@ class Modsecurity < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dc117784f1252850f1f83c3df3dbdc70a36115104476d981496a3eeb2de5014d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8dfa8d2cd0e6e237e0480cd98b2754d5c012893aa1315bc6d17df76613efffa9"
   end
 
   depends_on "autoconf" => :build
@@ -24,7 +25,7 @@ class Modsecurity < Formula
   def install
     system "autoreconf", "--force", "--install", "--verbose"
 
-    libxml2 = OS.mac? ? "#{MacOS.sdk_path_if_needed}/usr" : Formula["libxml2"].opt_prefix
+    libxml2 = OS.mac? ? "#{MacOS.sdk_path}/usr" : formula_opt_prefix("libxml2")
 
     args = [
       "--disable-debug-logs",
@@ -32,9 +33,9 @@ class Modsecurity < Formula
       "--disable-examples",
       "--disable-silent-rules",
       "--with-libxml=#{libxml2}",
-      "--with-lua=#{Formula["lua@5.4"].opt_prefix}",
-      "--with-pcre2=#{Formula["pcre2"].opt_prefix}",
-      "--with-yajl=#{Formula["yajl"].opt_prefix}",
+      "--with-lua=#{formula_opt_prefix("lua@5.4")}",
+      "--with-pcre2=#{formula_opt_prefix("pcre2")}",
+      "--with-yajl=#{formula_opt_prefix("yajl")}",
       "--without-geoip",
     ]
 
