@@ -8,7 +8,8 @@ class Heksa < Formula
   head "https://github.com/raspi/heksa.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a05833c509e0abda4f0a8f3559459acc45ab02fc9cfabc6b2ebb12ef06e6a1d2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb609243cee36bb5e52047156fb2e598b5b8b4e636a1e6c0addf05604b817447"
   end
 
   depends_on "go" => :build
