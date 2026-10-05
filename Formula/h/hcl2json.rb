@@ -7,13 +7,20 @@ class Hcl2json < Formula
   head "https://github.com/tmccombs/hcl2json.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4adf1854dc7c7c3554255142bd35aedbae08bd2bb2a6767389134a3403696375"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "424e4b889221787d61f920ed4abaf4116e317cfd3a4fe491d48378ca1b517449"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
