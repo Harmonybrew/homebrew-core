@@ -9,15 +9,15 @@ class Diffoscope < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "68e1f9a8beb136f1fa3bd2b1e2f54ea6145250b023f898810dcc047e92560512"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f94e626a9fab7dfc764a192f7dd0ce34b5e1af03c53877bd9d1971d8a30077e"
   end
 
   depends_on "libarchive"
   depends_on "libmagic" => :no_linkage
   depends_on "python@3.14"
 
-  # pypi_packages package_name: "diffoscope[cmdline]"
-  pypi_packages extra_packages: %w[argcomplete progressbar]
+  pypi_packages package_name: "diffoscope[cmdline]"
 
   resource "argcomplete" do
     url "https://files.pythonhosted.org/packages/87/6f/5a73f04007ca950701765949209f068da628bd11f9c2da287278ce91e0ee/argcomplete-3.7.2.tar.gz"
@@ -40,12 +40,12 @@ class Diffoscope < Formula
   end
 
   def install
-    venv = virtualenv_create(libexec, "python3.14")
+    venv = virtualenv_create(libexec, python3)
     venv.pip_install resources
     venv.pip_install buildpath
 
     bin.install libexec/"bin/diffoscope"
-    libarchive = Formula["libarchive"].opt_lib/shared_library("libarchive")
+    libarchive = formula_opt_lib("libarchive")/shared_library("libarchive")
     bin.env_script_all_files(libexec/"bin", LIBARCHIVE: libarchive)
   end
 
