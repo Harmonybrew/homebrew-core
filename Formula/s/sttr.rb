@@ -7,7 +7,8 @@ class Sttr < Formula
   head "https://github.com/abhimanyu003/sttr.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "97e51dc9b584e291d8677761f669cb633b4f8c5600aa12954e5ba6663dffb596"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "519637f812c664c68ba153e51c92c2c56efbae389151eeae8d1bd7ba433fcf0f"
   end
 
   depends_on "go" => :build
