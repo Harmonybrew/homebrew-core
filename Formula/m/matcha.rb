@@ -7,10 +7,18 @@ class Matcha < Formula
   head "https://github.com/piqoni/matcha.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "67f3294d1d3522aa55ee1a141324541dd813a244c00ee546b8b3fe38a0633c47"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "35a1a80804b7315b7dcaa2b58b0d7d0a477a44128414439eb6817cd177c50d59"
   end
 
   depends_on "go" => :build
+
+  # `test do` fetches live RSS feeds, so tests need network access.
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-s -w")
