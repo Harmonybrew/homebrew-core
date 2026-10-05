@@ -6,7 +6,8 @@ class Rospo < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa376ae753f18fdbaa1bef35b36b09b7e709a5761db76972e1a2779ac3df7a2a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "931c4cb2e4ec13b7247ba2b111b4945d99bbdb940d9496996ea8e2b351844a97"
   end
 
   depends_on "go" => :build
