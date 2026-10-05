@@ -9,9 +9,17 @@ class Zlog < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "92c62791ae6460b4bd92b7a2cad64068643d25d10b7a37f28db2db0c8b8fba5d"
   end
 
+  on_macos do
+    depends_on "make" => :build
+  end
+
+  deny_network_access!
+
   def install
-    system "make", "PREFIX=#{prefix}"
-    system "make", "PREFIX=#{prefix}", "install"
+    make = OS.mac? ? "gmake" : "make"
+
+    system make, "PREFIX=#{prefix}"
+    system make, "PREFIX=#{prefix}", "install"
   end
 
   test do
