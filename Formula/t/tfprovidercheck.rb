@@ -13,8 +13,15 @@ class Tfprovidercheck < Formula
   depends_on "go" => :build
   depends_on "opentofu" => :test
 
+  # `tofu init` in the test block downloads providers from the network
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}"), "./cmd/tfprovidercheck"
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/tfprovidercheck"
   end
 
   test do
