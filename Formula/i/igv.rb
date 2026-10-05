@@ -11,7 +11,8 @@ class Igv < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "35c9a90a739d0c18ec224f12296286a6d3d63dbd8e9320a863827ab9aeeeec89"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "38b27a3e203d942b30e85e9d2d71d3d89eed2e72bc2e9329a9ac34c44395aeaa"
   end
 
   depends_on "openjdk"
@@ -26,7 +27,8 @@ class Igv < Formula
 
   test do
     assert_match "Usage:", shell_output("#{bin}/igvtools")
-    assert_match "org/broad/igv/ui/IGV.class", shell_output("#{Formula["openjdk"].bin}/jar tf #{libexec}/lib/igv.jar")
+    assert_match "org/broad/igv/ui/IGV.class",
+      shell_output("#{formula_opt_bin("openjdk")}/jar tf #{libexec}/lib/igv.jar")
 
     ENV.append "_JAVA_OPTIONS", "-Duser.home=#{testpath}"
     (testpath/"script").write "exit"
