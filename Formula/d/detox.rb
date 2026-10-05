@@ -6,8 +6,11 @@ class Detox < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "230e8a8eaac7661ffd2f763352c1518e93b1b3375dce4fc694559775687add1e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ff425c711d1e1b9b57504bb1b5eb1e132ac4260b1b958f1a8baa6a480b07c92"
   end
+
+  deprecate! date: "2026-07-28", because: :unmaintained
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
