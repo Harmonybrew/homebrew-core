@@ -6,15 +6,22 @@ class Tssh < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "de48bc94a74b6919751f07db6ebbf5acdee771835dd523fb0987d440749b8973"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0c0f297cb44c302fd79f9ab8929acf63a4212d2fa1ed8d8644a93716b33b5e7"
   end
 
   depends_on "go" => :build
 
   conflicts_with "trzsz-ssh", because: "both install `tssh` binaries"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
   end
 
   test do
