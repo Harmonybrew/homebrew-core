@@ -12,7 +12,8 @@ class Mscgen < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dcbacd23ebec25fa3def2c29fb0e2408489ca246732181b74c9bbe109e72149a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8cb81cf91ed1f4a771f185cf71967834e098c590fdb15b9abdbf85e1450a8f8"
   end
 
   depends_on "pkgconf" => :build
