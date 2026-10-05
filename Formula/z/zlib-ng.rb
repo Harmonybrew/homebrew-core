@@ -14,7 +14,8 @@ class ZlibNg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "952cea824e80b4a8356df561ddf99fe12def8a9a2ca9a374a4a94965730e7b0b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aff3c94e3a21946ba5bcd055d0b4e3bc8e58b3cb9dc302c802178a25c719c1de"
   end
 
   depends_on "cmake" => :build
