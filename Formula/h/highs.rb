@@ -15,7 +15,8 @@ class Highs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a415ec6198793e52b02e3a20ba6954b31642279d655a8a46327a1a60621f4953"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "752cd6a4fc1fee5bf335c83c15121e62e345fa1c776dd38d142aa7683b01372f"
   end
 
   depends_on "cmake" => :build
