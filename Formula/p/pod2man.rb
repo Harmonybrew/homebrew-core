@@ -11,7 +11,8 @@ class Pod2man < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f85f42e18874be5083358f1477d035501152723f3efe65765f2c32398f6ee97c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b409bceabc1b12dd9c294a6a0a92493e11e1d03e46da1ccf1b07108f3fa793f"
   end
 
   keg_only "it conflicts with the pod2man that ships with Perl"
