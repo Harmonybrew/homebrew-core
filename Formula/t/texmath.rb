@@ -7,7 +7,8 @@ class Texmath < Formula
   head "https://github.com/jgm/texmath.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "548e5fbfb13e5c82dad8406bfa5df22e67fe8e9ca25be2d949a3f6cb6cca990b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac4ee659537036b463d3cefc3c44ea1000f8bfffa8103df60bdeb2893219d595"
   end
 
   depends_on "cabal-install" => :build
