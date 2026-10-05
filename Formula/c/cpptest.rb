@@ -7,7 +7,8 @@ class Cpptest < Formula
   license "LGPL-2.1-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "10f541bb2768f5a3e6e3d1bee91df4f5be642b7e3b2911255811e2e9457dc3e8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ccca846b667e0a9a3808cfe7e1234a4664e4a99b527bd32c20ed596e95bf05a9"
   end
 
   head do
