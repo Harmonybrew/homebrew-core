@@ -11,8 +11,11 @@ class Z80asm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad2628720156a96a1fd0293ba5c50c41be83a3f76d6d5e77a1bb41fd8a03dc48"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "35ac2b2dc39eff34fe52b50352534aeea6e08577336f383755bb86b8bc67cfa5"
   end
+
+  deny_network_access!
 
   def install
     system "make"
