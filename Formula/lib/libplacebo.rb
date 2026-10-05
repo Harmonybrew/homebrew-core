@@ -10,7 +10,8 @@ class Libplacebo < Formula
   head "https://code.videolan.org/videolan/libplacebo.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9734b71eae0539e9cebbc6eb1d19048c0838cc31c43b8c6c9755930b4ec3921f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b811b3816855c33902b9fb456b1dfe5ba03774f10f5356d7a798e8a81e053001"
   end
 
   depends_on "fast_float" => :build
@@ -53,7 +54,7 @@ class Libplacebo < Formula
     end
 
     # Use Homebrew `fast_float`.
-    inreplace "src/meson.build", "../3rdparty/fast_float/include", Formula["fast_float"].opt_include
+    inreplace "src/meson.build", "../3rdparty/fast_float/include", formula_opt_include("fast_float")
 
     args = %W[
       -Dlcms=enabled
