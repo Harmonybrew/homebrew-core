@@ -15,9 +15,9 @@ class Miruo < Formula
   def install
     # https://github.com/KLab/miruo/pull/19
     inreplace "miruo.h", "#include<stdlib.h>", "#include<stdlib.h>\n#include<ctype.h>"
-    args = [
-      "--prefix=#{prefix}",
-      "--disable-dependency-tracking",
+    args = %W[
+      --prefix=#{prefix}
+      --disable-dependency-tracking
     ]
     args << "--with-libpcap=#{MacOS.sdk_path}/usr" if OS.mac?
     system "./configure", *args
