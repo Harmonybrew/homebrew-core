@@ -9,7 +9,8 @@ class Tartufo < Formula
   head "https://github.com/godaddy/tartufo.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "25f011497e8eca34404c6b8858dc06ed1a155c16f6c91c2d929b919190fd9865"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a91702652295f9f040126b2d47fa5a8800954713ff85136efe224b013858b2e2"
   end
 
   deprecate! date: "2026-09-30", because: :repo_archived
