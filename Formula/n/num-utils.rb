@@ -12,7 +12,8 @@ class NumUtils < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b799622e8fe28dd5883a0bce706378cbf5a46005c10f5be712c261429bf85b8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "35a3b13b3cc0c1c13ca7028a362f22ac8f859fa32edd0a64b46fe2f6914004b2"
   end
 
   depends_on "pod2man" => :build
