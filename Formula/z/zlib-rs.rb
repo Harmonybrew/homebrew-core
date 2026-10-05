@@ -17,6 +17,14 @@ class ZlibRs < Formula
     depends_on "zlib-ng-compat" => :test
   end
 
+  # FIXME: needs to download a test resource. Brew changes are needed to
+  # allow `brew fetch` to handle this properly so it works in dependent tests
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", "libz-rs-sys-cdylib/Cargo.toml"
+  end
+
   def install
     # https://github.com/trifectatechfoundation/zlib-rs/tree/main/libz-rs-sys-cdylib#-cllvm-args-enable-dfa-jump-thread
     ENV.append_to_rustflags "-Cllvm-args=-enable-dfa-jump-thread"
@@ -33,7 +41,7 @@ class ZlibRs < Formula
     end
 
     testpath.install resource("zpipe.c")
-    ENV.append_to_cflags "-I#{Formula["zlib-ng-compat"].opt_include}" if OS.linux?
+    ENV.append_to_cflags "-I#{formula_opt_include("zlib-ng-compat")}" if OS.linux?
     system ENV.cc, "zpipe.c", *ENV.cflags.to_s.split, "-L#{lib}", "-lz_rs", "-o", "zpipe"
 
     text = "Hello, Homebrew!"
