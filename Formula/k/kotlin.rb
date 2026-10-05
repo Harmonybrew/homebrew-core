@@ -15,12 +15,11 @@ class Kotlin < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a53119a4d53db87fb6a711f5a272e650fbd8467c476e6d7ebf36bd26971009a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7bb6f2f2d618086150227f84ab4ce9e3aaa5d19f4e4688ce3085f65eaeb33516"
   end
 
   depends_on "openjdk"
-
-  conflicts_with cask: "kotlin-native"
 
   def install
     libexec.install "bin", "build.txt", "lib"
