@@ -2,7 +2,7 @@ class C7n < Formula
   include Language::Python::Virtualenv
 
   desc "Rules engine for cloud security, cost optimization, and governance"
-  homepage "https://github.com/cloud-custodian/cloud-custodian"
+  homepage "https://cloudcustodian.io"
   url "https://github.com/cloud-custodian/cloud-custodian/archive/refs/tags/0.9.52.0.tar.gz"
   sha256 "0994149695058bf9ebfcd345ee8e9d9261de9366856696c582611690e89912be"
   license "Apache-2.0"
