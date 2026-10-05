@@ -10,10 +10,13 @@ class Mcphost < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "e3aeeaefa8ae66e0f4ee2f022124370811fa1bb908b33512088b1536d3c2998b"
   end
 
+  deprecate! date: "2026-07-17", because: :repo_archived
+  disable! date: "2027-01-17", because: :repo_archived
+
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
 
     generate_completions_from_executable(bin/"mcphost", shell_parameter_format: :cobra)
   end
