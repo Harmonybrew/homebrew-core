@@ -8,21 +8,31 @@ class ArpScan < Formula
     "BSD-3-Clause", # mt19937ar.c
     "ISC", # strlcpy.c (Linux)
   ]
-  head "https://github.com/royhills/arp-scan.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2740940864ab05673f5315198d20a54c113e8394beb53defd9d1586342b39158"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c1abc2a77d9838860f0557bab75e1a30b4123ebc38abef59b06c28adf198f17c"
   end
 
-  depends_on "autoconf" => :build
-  depends_on "automake" => :build
+  head do
+    url "https://github.com/royhills/arp-scan.git", branch: "master"
+
+    depends_on "autoconf" => :build unless OS.ohos?
+    depends_on "automake" => :build unless OS.ohos?
+  end
+
+  # OHOS builds from the GitHub source archive, which has no generated
+  # `configure`, so the autotools are needed for stable builds too (upstream's
+  # release tarball ships `configure` and only needs them for HEAD).
+  depends_on "autoconf" => :build if OS.ohos?
+  depends_on "automake" => :build if OS.ohos?
 
   uses_from_macos "libpcap"
 
   conflicts_with "arp-scan-rs", because: "both install `arp-scan` binaries"
 
   def install
-    system "autoreconf", "--force", "--install", "--verbose"
+    system "autoreconf", "--force", "--install", "--verbose" if build.head? || OS.ohos?
     system "./configure", "--disable-silent-rules", *std_configure_args
     system "make", "install"
   end
