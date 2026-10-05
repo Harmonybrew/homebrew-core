@@ -12,8 +12,14 @@ class Seqkit < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./seqkit"
+    system "go", "build", *std_go_args, "./seqkit"
 
     # generate_completions_from_executable(bin/"seqkit", "genautocomplete", "--shell")
     # We do this because the command to generate completions doesn't print them
