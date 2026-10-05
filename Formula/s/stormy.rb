@@ -7,7 +7,8 @@ class Stormy < Formula
   head "https://github.com/ashish0kumar/stormy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cff64a91842828163dd8a9b384a5563af00b2179252ae2b101d7241ad0a02c63"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "17f06485464b7637f6538fa4365eac8d83bc4444163443d7a6f55fbcf7f66384"
   end
 
   depends_on "go" => :build
