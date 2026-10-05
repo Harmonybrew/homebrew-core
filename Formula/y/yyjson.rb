@@ -1,6 +1,6 @@
 class Yyjson < Formula
   desc "High performance JSON library written in ANSI C"
-  homepage "https://github.com/ibireme/yyjson"
+  homepage "https://ibireme.github.io/yyjson/doc/doxygen/html/"
   url "https://github.com/ibireme/yyjson/archive/refs/tags/0.13.0.tar.gz"
   sha256 "34e0f62a2bc11ab20d601e8ca1cc2b2079503aa45119a19133d89d19b94a0fae"
   license "MIT"
@@ -12,6 +12,8 @@ class Yyjson < Formula
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args
