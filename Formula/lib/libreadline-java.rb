@@ -1,6 +1,6 @@
 class LibreadlineJava < Formula
   desc "Port of GNU readline for Java"
-  homepage "https://github.com/aclemons/java-readline"
+  homepage "https://sourceforge.net/projects/java-readline/"
   url "https://github.com/aclemons/java-readline/releases/download/v0.8.4/libreadline-java-0.8.4-src.tar.gz"
   sha256 "8767f1e5ba01c5bece9401871b318e9a28607d199a14def7a7bcb495059c2958"
   license "LGPL-2.1-or-later"
@@ -11,7 +11,8 @@ class LibreadlineJava < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c8991e35e1964868150abb060e0125c8e8fece3ef50e6b49b75dc748b041b5b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c70bd21f0ddb13c0f5cd9e9688d763a8db6e0bc78235443f77b0073e22a03622"
   end
 
   depends_on "openjdk"
@@ -70,7 +71,7 @@ class LibreadlineJava < Formula
 
   # Testing libreadline-java (can we execute and exit libreadline without exceptions?)
   test do
-    java_path = Formula["openjdk"].opt_bin/"java"
+    java_path = formula_opt_bin("openjdk")/"java"
     assert(/Exception/ !~ pipe_output(
       "#{java_path} -Djava.library.path=#{lib} -cp #{pkgshare}/libreadline-java.jar test.ReadlineTest",
       "exit",
