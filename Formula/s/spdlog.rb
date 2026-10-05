@@ -8,7 +8,8 @@ class Spdlog < Formula
   head "https://github.com/gabime/spdlog.git", branch: "v1.x"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8bbe903697e9a1280a49d5052e31a0761a3d5636c7791a9cd85d413222f005a5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4dd59a9c77610e44835ae655eb89fdb5ce0c4162639a9afa95df5cbfa7774059"
   end
 
   depends_on "cmake" => :build
