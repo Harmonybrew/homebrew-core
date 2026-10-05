@@ -7,7 +7,8 @@ class Iputils < Formula
   head "https://github.com/iputils/iputils.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "445cced107fbe559a7b3177b59fd246a2a0da2d68ccf3568f4bda4b479e70160"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "81ce4a05ca4c28dec7c0e4c8d8a19c22c51d7df7df8339e0a40647a9043075b1"
   end
 
   depends_on "meson" => :build
@@ -16,8 +17,12 @@ class Iputils < Formula
   depends_on :linux
 
   def install
-    inreplace "iputils_common.c", "program_invocation_short_name", '"iputils"'
-    inreplace "clockdiff.c", "program_invocation_short_name", '"iputils"'
+    # OHOS's musl-based libc doesn't provide glibc's program_invocation_short_name,
+    # which iputils_common.c's fallback error() and clockdiff.c reference.
+    if OS.ohos?
+      inreplace "iputils_common.c", "program_invocation_short_name", '"iputils"'
+      inreplace "clockdiff.c", "program_invocation_short_name", '"iputils"'
+    end
 
     args = %w[
       -DBUILD_MANS=true
