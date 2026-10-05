@@ -15,7 +15,8 @@ class Soapysdr < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "88f78172e0107d9655b143ae7af3236928def72e2f89c3acae22da193ff60490"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1951e0e2797bc510bea2c2df1cfa3ed23992c0520b03410b9b8c51ecb392f498"
   end
 
   depends_on "cmake" => :build
