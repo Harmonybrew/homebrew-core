@@ -8,8 +8,12 @@ class RbenvChefdk < Formula
   head "https://github.com/docwhat/rbenv-chefdk.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "65c2794382e8112350e536940748f89e0a97cd8b66fb9d1add3918ddae626f58"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2404f3d0ae7789b6328bcb31f81bd0a596fdce3589ed02bec97e968e08acdc12"
   end
+
+  deprecate! date: "2026-07-17", because: :deprecated_upstream
+  disable! date: "2027-01-17", because: :deprecated_upstream
 
   depends_on "rbenv"
 
