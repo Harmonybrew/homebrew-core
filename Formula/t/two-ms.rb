@@ -12,7 +12,8 @@ class TwoMs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c3eb5d54289ec25c5e6ca5d296c58d7a1d5fab0a3dd0cc5d72fe227ffd6da9e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a046fdce3e2919a9d5ebb767b80db1bf523ba210bbd5bc07558b84901e196979"
   end
 
   depends_on "go" => :build
