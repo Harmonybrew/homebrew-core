@@ -13,12 +13,18 @@ class Coursier < Formula
     strategy :github_latest
   end
 
+  # Harmonybrew must not autobump past 2.1.24: coursier 2.1.25's released
+  # artifacts are built against an unpublished cats version, so every resolution
+  # command (`fetch`, `resolve`, `launch`, `search`, ...) fails during argument
+  # parsing (upstream bug coursier#3865; Homebrew's bump
+  # Homebrew/homebrew-core#311841 is still blocked). Keep the pin OHOS-only so
+  # upstream's autobump behaviour is preserved on other platforms.
   # ref: https://github.com/Homebrew/homebrew-core/pull/311841
-  no_autobump! because: "upstream issue"
+  no_autobump! because: "upstream issue" if OS.ohos?
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "450c23f6a0be8c00f83177c5842c6d6cd828b34e3e768adcfe604f164b8a15a0"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "835c811685417534107d2c5cc5ad2302c37a5906a0e4ae666e9b87e72a0ad6f7"
   end
 
   depends_on "openjdk"
