@@ -12,7 +12,8 @@ class ScalaAT213 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "323cdc373807f582291349339a6d2d7929460c8df8c3ad4bcbee6a734da08bfb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "57c0797b9e486387035a2c7222a82721bf4c092933ecb3dfd5676bf1ed4b6b55"
   end
 
   keg_only :versioned_formula
