@@ -15,13 +15,20 @@ class Virtctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3137a4167cd11a540c62302d117add1b7ad5a97cd14d12a5cdac318dd309808e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f20eac220afe0ef03b33a20ccc9987fdd7c5e70347d1184f01f89ab5a1df496"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X kubevirt.io/client-go/version.gitVersion=#{version}"
+    ldflags = "-X kubevirt.io/client-go/version.gitVersion=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/virtctl"
 
     generate_completions_from_executable(bin/"virtctl", shell_parameter_format: :cobra)
