@@ -1,15 +1,19 @@
 class ZshNavigationTools < Formula
   desc "Zsh curses-based tools, e.g. multi-word history searcher"
-  homepage "https://wiki.zshell.dev/ecosystem/plugins/zsh-navigation-tools"
+  # Original homepage wiki.zshell.dev is down
+  homepage "https://github.com/z-shell/zsh-navigation-tools"
   url "https://github.com/z-shell/zsh-navigation-tools/archive/refs/tags/v2.2.7.tar.gz"
   sha256 "ee832b81ce678a247b998675111c66aa1873d72aa33c2593a65626296ca685fc"
   license any_of: ["GPL-3.0-only", "MIT"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "533afb6416f98d240d3bd5b10f9ba28915173809cd1216735a5e7a33cd68b02e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d83c2999648118ee88841fa3f8eff13de2a9c34e66b39c1aba1f4e504da5b30d"
   end
 
   uses_from_macos "zsh"
+
+  deny_network_access!
 
   def install
     # Make the bottles uniform
