@@ -13,7 +13,8 @@ class PortableLibffi < PortableFormula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc36c13e091389a6984fdfe971f48db0c146d8ddac42deba9af2357f8f9bf1c3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "29c14725b84bb01b34196042d0618ec662d5bee735a7b073dfc46ab3527bd957"
   end
 
   def install
@@ -26,7 +27,7 @@ class PortableLibffi < PortableFormula
   end
 
   test do
-    (testpath/"closure.c").write <<~EOS
+    (testpath/"closure.c").write <<~C
       #include <stdio.h>
       #include <ffi.h>
       /* Acts like puts with the file given at time of enclosure. */
@@ -65,7 +66,7 @@ class PortableLibffi < PortableFormula
         ffi_closure_free(closure);
         return 0;
       }
-    EOS
+    C
 
     flags = ["-L#{lib}", "-lffi", "-I#{include}"]
     system ENV.cc, "-o", "closure", "closure.c", *(flags + ENV.cflags.to_s.split)
