@@ -12,7 +12,8 @@ class Libmnl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9a8d79cf9641a2260d80e8a16bb39a4acf221769d5264a3dd5b7f90c56aa839"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d307eb92b4dafdeb3a502dddad09bf6b4aca2003791a473f1c5574bbf5b4e18a"
   end
 
   depends_on :linux
@@ -42,6 +43,12 @@ class Libmnl < Formula
       }
     C
 
-    system ENV.cc, "-D__MUSL__", "test.c", "-I#{include}", "-L#{lib}", "-lmnl", "-o", "test"
+    if OS.ohos?
+      # -D__MUSL__ makes the OHOS SDK's sys/socket.h skip sockaddr_storage,
+      # avoiding a redefinition conflict with linux/socket.h.
+      system ENV.cc, "-D__MUSL__", "test.c", "-I#{include}", "-L#{lib}", "-lmnl", "-o", "test"
+    else
+      system ENV.cc, "test.c", "-I#{include}", "-L#{lib}", "-lmnl", "-o", "test"
+    end
   end
 end
