@@ -14,15 +14,24 @@ class Hof < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a85d4873203db3a9d51e663c28aa92e49bf0c91ceada63dac5eb38bc91f7bbf8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f71b2b004347784d4d206dd717cf6557d7c847d95752ad943edc27955f2e1e6"
   end
 
   depends_on "go" => :build
 
-  # patch to add Go 1.26 testDeps ModulePath, upstream pr ref, https://github.com/hofstadter-io/hof/pull/410
+  # patch to add Go 1.26 testDeps ModulePath
   patch do
     url "https://github.com/hofstadter-io/hof/commit/7d0389788a67be9bed36ab4d9ac8768b6890aff3.patch?full_index=1"
     sha256 "662ef04018e749a0772ad099af209fc4e0caefba4ee0e7633be33182e0741dae"
+    type :backport
+    resolves "https://github.com/hofstadter-io/hof/pull/410"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
   end
 
   def install
@@ -30,7 +39,6 @@ class Hof < Formula
     os = OS.kernel_name.downcase
 
     ldflags = %W[
-      -s -w
       -X github.com/hofstadter-io/hof/cmd/hof/verinfo.Version=#{version}
       -X github.com/hofstadter-io/hof/cmd/hof/verinfo.Commit=#{tap.user}
       -X github.com/hofstadter-io/hof/cmd/hof/verinfo.BuildDate=#{time.iso8601}
