@@ -12,8 +12,12 @@ class Sproxy < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ecbd8259fa59d21d2a20d418cb0ea7d2762733a93b3c6b2c388838b798ffc0f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f93cc2277fb25726cf59401f86ab67f7a03488e83be1efda6c37a667a268fcd"
   end
+
+  deprecate! date: "2026-07-09", because: :repo_removed
+  disable! date: "2027-01-09", because: :repo_removed
 
   # Only needed due to the change to "Makefile.am"
   depends_on "autoconf" => :build
@@ -92,7 +96,7 @@ class Sproxy < Formula
       ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
       ENV.prepend_create_path "PERL5LIB", lib/"sproxy"
       ENV["PERL_MM_USE_DEFAULT"] = "1"
-      ENV["OPENSSL_PREFIX"] = Formula["openssl@3"].opt_prefix
+      ENV["OPENSSL_PREFIX"] = formula_opt_prefix("openssl@3")
 
       resources.each do |r|
         r.stage do
