@@ -7,7 +7,8 @@ class Jobber < Formula
   head "https://github.com/dshearer/jobber.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e7cd52ea7f6b91ce1869efbe20b6d14f929ee1684ecffb4ea74ea97466a5309"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "538df5e686f9c5afef332a474f58d3056479a7bee1dedc4887b300e846821a7e"
   end
 
   depends_on "go" => :build
