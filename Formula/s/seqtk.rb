@@ -6,7 +6,8 @@ class Seqtk < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "83fc81a3cda669be587b1938df4a813ce8056ea095f212baf9329566c113e0cb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8aa8854a1ae48af2a010828302111000ca28469c16969489d5112771f6647682"
   end
 
   on_linux do
@@ -19,11 +20,11 @@ class Seqtk < Formula
   end
 
   test do
-    (testpath/"test.fasta").write <<~EOS
+    (testpath/"test.fasta").write <<~FASTA
       >U00096.2:1-70
       AGCTTTTCATTCTGACTGCAACGGGCAATATGTCT
       CTGTGTGGATTAAAAAAAGAGTGTCTGATAGCAGC
-    EOS
+    FASTA
     assert_match "TCTCTG", shell_output("#{bin}/seqtk seq test.fasta")
   end
 end
