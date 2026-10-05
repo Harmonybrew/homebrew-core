@@ -6,7 +6,8 @@ class Libcec < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "36e0e16601a593f77105a15b0a3aeaf9aa562de18436bbf641d82acf0217e181"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed96c4e82546bf578a708071513e4a55afdab1982bef7060c15e21b94b76b264"
   end
 
   depends_on "cmake" => :build
