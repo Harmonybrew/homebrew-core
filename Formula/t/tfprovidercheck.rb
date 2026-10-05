@@ -7,14 +7,22 @@ class Tfprovidercheck < Formula
   head "https://github.com/suzuki-shunsuke/tfprovidercheck.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dcdc2d0e19b33ada1f63326ea71c70ba713246070696d1541890d15ce22b9e96"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b6b5ed73e06f5c6bb6ff4aa135e0d78c625c25d5e33e8413c27f414effc6a4e"
   end
 
   depends_on "go" => :build
   depends_on "opentofu" => :test
 
+  # `tofu init` in the test block downloads providers from the network
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}"), "./cmd/tfprovidercheck"
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/tfprovidercheck"
   end
 
   test do
