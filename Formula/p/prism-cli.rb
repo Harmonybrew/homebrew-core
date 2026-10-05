@@ -6,7 +6,8 @@ class PrismCli < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0b6b853a79a78d0ca196b07cca091e87660a36ecf951353b8264587c939e94a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cb6320de6870e20ee6bcdcb1d943ba460bae52d0fbfcf0b7e9d20ea3df0354b3"
   end
 
   depends_on "node"
