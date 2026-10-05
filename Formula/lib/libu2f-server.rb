@@ -7,7 +7,8 @@ class Libu2fServer < Formula
   revision 3
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4bb63b1706d1198108afcef90a25251429752824ff1a232e50ad62b029bb2814"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4fc4c4813d250ab722a678695a79e01f1122966dfc436f99046a17fdb395c3ea"
   end
 
   # https://www.yubico.com/support/terms-conditions/yubico-end-of-life-policy/eol-products/
