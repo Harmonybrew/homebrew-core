@@ -11,7 +11,11 @@ class Spoa < Formula
 
   depends_on "cmake" => :build
 
-  uses_from_macos "zlib"
+  on_linux do
+    # HarmonyOS keeps `zlib`; upstream now uses `zlib-ng-compat` on Linux.
+    uses_from_macos "zlib" if OS.ohos?
+    depends_on "zlib-ng-compat" unless OS.ohos?
+  end
 
   def install
     args = %w[
