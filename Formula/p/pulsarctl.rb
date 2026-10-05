@@ -19,14 +19,20 @@ class Pulsarctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a29c67debce5b6169fd85866e984cc84f55a40123c2085b34d8a09dcfd3e5abd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e7bb425bf8762e51c0e6c2b85bcc1374177e30794bfdd08f3dfbb3c54fa5f32"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/streamnative/pulsarctl/pkg/cmdutils.ReleaseVersion=v#{version}
       -X github.com/streamnative/pulsarctl/pkg/cmdutils.BuildTS=#{time.iso8601}
       -X github.com/streamnative/pulsarctl/pkg/cmdutils.GitHash=#{tap.user}
