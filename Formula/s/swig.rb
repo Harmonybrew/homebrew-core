@@ -13,7 +13,8 @@ class Swig < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "34e085234c13d169d306c5e1307657914548913e71a1c3c44fa154738ecc55f0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d187acfabb3371b489fbdc38a639eb4680839eae59d53242b5d7dc518e4cb477"
   end
 
   head do
@@ -69,7 +70,8 @@ class Swig < Formula
     ENV.remove_from_cflags(/-march=\S*/)
     system bin/"swig", "-python", "test.i"
     system "python3", "-m", "venv", ".venv"
-    system testpath/".venv/bin/pip", "install", *std_pip_args(prefix: false, build_isolation: true), "."
+    # Avoid `std_pip_args`: the macOS system pip is too old for its cooldown flag
+    system testpath/".venv/bin/pip", "install", "--verbose", "--no-deps", "."
     assert_equal "2", shell_output("#{testpath}/.venv/bin/python3 ./run.py").strip
   end
 end
