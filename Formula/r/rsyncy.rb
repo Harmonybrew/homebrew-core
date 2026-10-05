@@ -7,7 +7,8 @@ class Rsyncy < Formula
   head "https://github.com/laktak/rsyncy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "62269cd6e99b7ce43187c59db2ba8abc35df898dd30f0ab92311c37cbd52b184"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7675a39720e0cde8eb2fdfb5b0fa85edc617ed1aa822d90cfad7a5bd537cd605"
   end
 
   depends_on "go" => :build
