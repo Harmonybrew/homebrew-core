@@ -6,7 +6,8 @@ class Plutosvg < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8d99290fd1df9c78701fbe0422fccca0ec42591d7fd14cb4e36ec2bf482c5a7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8947119a7be09b21c14b89180d0d3a4d78e0e08f2e7335c85a40874637514325"
   end
 
   depends_on "cmake" => :build
