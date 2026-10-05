@@ -14,14 +14,21 @@ class Kubescape < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e79fe59b877a7dc652dee16e7720aa68bc0d5f72bc19c617c35520a940417751"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a213f7aa1a525274ef6971c86135d9ca316f7e15afdd48e2fdb7830c6a28070e"
   end
 
   depends_on "go" => :build
 
+  # `test do` block downloads framework artifacts and scans a remote URL
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601}"
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags: :goreleaser)
 
     generate_completions_from_executable(bin/"kubescape", shell_parameter_format: :cobra)
   end
