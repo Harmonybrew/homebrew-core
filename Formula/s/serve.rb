@@ -7,10 +7,17 @@ class Serve < Formula
   head "https://github.com/syntaqx/serve.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "33b5f920795afe100105a935b81f457dc1df00bb0e4c011264907ee30c7460f9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "da8ad1e2c180bec693b9c62bcb5a6e8eba4ca6cb0c5858892df46f7bafe58f0b"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/serve"
