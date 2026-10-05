@@ -21,7 +21,7 @@ class OilsForUnix < Formula
   def install
     system "./configure", "--prefix=#{prefix}",
                           "--datarootdir=#{share}",
-                          "--readline=#{Formula["readline"].opt_prefix}",
+                          "--readline=#{formula_opt_prefix("readline")}",
                           "--with-readline"
     system "_build/oils.sh"
     system "./install"
@@ -29,6 +29,7 @@ class OilsForUnix < Formula
 
   test do
     system bin/"osh", "-c", "shopt -q lastpipe"
+    # Oils initialises readline on a TTY stdin, which stops shell_output's background process group with SIGTTOU
     assert_equal testpath.to_s, shell_output("#{bin}/osh -c 'echo `pwd -P`'").strip
 
     system bin/"ysh", "-c", "shopt -u parse_equals"
