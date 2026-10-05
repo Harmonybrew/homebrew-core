@@ -11,7 +11,8 @@ class LibreadlineJava < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c8991e35e1964868150abb060e0125c8e8fece3ef50e6b49b75dc748b041b5b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c70bd21f0ddb13c0f5cd9e9688d763a8db6e0bc78235443f77b0073e22a03622"
   end
 
   depends_on "openjdk"
