@@ -12,7 +12,12 @@ class Rsync < Formula
 
   depends_on "libidn2"
   depends_on "lz4"
-  depends_on "openssl@3"
+
+  # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
+  # dependencies/build behavior of the existing formula and bottle.
+  depends_on "openssl@3" if OS.ohos?
+  depends_on "openssl@4" unless OS.ohos?
+
   depends_on "popt"
   depends_on "xxhash"
   depends_on "zstd"
