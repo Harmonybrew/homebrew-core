@@ -7,7 +7,8 @@ class Presenterm < Formula
   head "https://github.com/mfontanini/presenterm.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d7901194b2aaebac5c72c0f2bd4bc6d3ba7e5fc18dcb7bf4421566189c07fdf5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "318111f42e7ec938ec1e53e0f784820a703cb98574278d0a8219f62855c65470"
   end
 
   depends_on "rust" => :build
