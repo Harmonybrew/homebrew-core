@@ -13,7 +13,8 @@ class Kawa < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fa0f9283d8407db2e12fdab49435e00941367e21f0ab03b2fd1d9b029947b76"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c975f6e6c39bf25b0a83ac4d66298189c2a72942593990bcdea2061bb41aa24"
   end
 
   depends_on "openjdk"
