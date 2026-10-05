@@ -6,14 +6,20 @@ class Websocketd < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6cb38313af6c5c381b848ea770109c0d3e922851965065b0760c4d53dc29e7ef"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d734356c7002aee0f39bd407c4bf33aa24da7a146f04653d3587d6862823658c"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version}"
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
     man1.install "release/websocketd.man" => "websocketd.1"
   end
 
