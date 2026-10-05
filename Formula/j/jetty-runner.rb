@@ -12,7 +12,8 @@ class JettyRunner < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a88df253debd9fa3d0182d8ad9a6e2d4df61f6175e205f0d83a8364b7d5e3d42"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f7f513c6737dd2ad4352f1b2e9e4d931b41d1a7cdf355776b65207d7cea171eb"
   end
 
   # See: https://github.com/jetty/jetty.project/issues/1905#issuecomment-409662335
