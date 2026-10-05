@@ -9,7 +9,8 @@ class Snakeviz < Formula
   revision 3
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ffa1b081eff755240db758ebb23d17f45f2b0e6d5de97cb91d88e9b08d07e20"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "038f7fe856ea1bb13f61eca9ebc816dd3bb4afd6d99a0891b62e42a9af902e69"
   end
 
   depends_on "python@3.14"
