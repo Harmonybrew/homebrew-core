@@ -6,7 +6,8 @@ class Lhasa < Formula
   license "ISC"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "130abe33592087edfb50748df696b32b0284cc1b0bd0d0b6aa48da19c35a9ca6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27fce0101dc720d18eaf62ffd99b19f03949658cca7bd58ff6d0b2fa70d064da"
   end
 
   head do
