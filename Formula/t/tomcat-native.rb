@@ -8,7 +8,8 @@ class TomcatNative < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8976148b8c2f6d0155243367e63f7f81cbb9b0960f2056b113f11c353a586e6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdab1c362e97d6c2df93b470f0aec7bdbda73ea7b3eaa59ec434749449ea9336"
   end
 
   depends_on "tomcat" => :test
