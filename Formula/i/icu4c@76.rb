@@ -8,7 +8,8 @@ class Icu4cAT76 < Formula
   revision 3
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4cb4523a894a490f987f3e705a46d729cb2c3a9de7117513a2731198ea2b6614"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d2c2a8822b4d082c6b7d3fb3e5bf46ea6f14ec42a520ebf31d3abcbf295dafff"
   end
 
   keg_only :versioned_formula
