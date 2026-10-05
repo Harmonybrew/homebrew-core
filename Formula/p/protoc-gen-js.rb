@@ -7,7 +7,8 @@ class ProtocGenJs < Formula
   head "https://github.com/protocolbuffers/protobuf-javascript.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7b9089c4aaebc9557f7ba9310470cc41dfaa6fd0c5b53be3946026662512181"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d701e98261f276d45e531d331f38a65705e4a65b9877e3abadec43a3469ef2c8"
   end
 
   depends_on "pkgconf" => :build
@@ -35,7 +36,7 @@ class ProtocGenJs < Formula
         string name = 2;
       }
     PROTO
-    system Formula["protobuf"].bin/"protoc", "--js_out=import_style=commonjs:.", "person.proto"
+    system formula_opt_bin("protobuf")/"protoc", "--js_out=import_style=commonjs:.", "person.proto"
     assert_path_exists testpath/"person_pb.js"
     refute_predicate (testpath/"person_pb.js").size, :zero?
   end
