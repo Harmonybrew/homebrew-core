@@ -7,13 +7,20 @@ class Octosql < Formula
   head "https://github.com/cube2222/octosql.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c11e621d5af3352726dd9bc173ab41c5f7dc2303ac375608606b48643e2e33c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d8c60d6cafcbc3f7bf37d287f22e06d8ea0eb75431fabeadc9abf1128f488ff"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/cube2222/octosql/cmd.VERSION=#{version}"
+    ldflags = "-X github.com/cube2222/octosql/cmd.VERSION=#{version}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"octosql", shell_parameter_format: :cobra)
