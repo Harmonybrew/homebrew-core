@@ -7,7 +7,8 @@ class Zeptoclaw < Formula
   head "https://github.com/qhkm/zeptoclaw.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cb0302137d84cdc20ce1d95e40a8d457b8b35e2ac4e0fe2034f3c210f989b17b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c538dc10b6a1937054ddfc79fb75ad0c430ef26c5a1c38a454aa92407a0224e"
   end
 
   depends_on "rust" => :build
