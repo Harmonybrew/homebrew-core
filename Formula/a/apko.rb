@@ -15,10 +15,18 @@ class Apko < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "23a4caa577f8dfa2115fafd7a57a19363a4d5a00ee42694322bd1fc3383d18bf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "675822bbc33a11a06990217042c2985277a7f4ea6db12692ddb4027834a9ea61"
   end
 
   depends_on "go" => :build
+
+  # `test do` block queries Alpine package repositories
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[
