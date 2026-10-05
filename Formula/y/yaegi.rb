@@ -7,7 +7,8 @@ class Yaegi < Formula
   head "https://github.com/traefik/yaegi.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed91fb64c3f8a364543cd680abf9d798ef6fb610e3779d4ab2965532e7b542bd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc884eae0b86262eacda909b0b00b190f5eb68d7b09ac95f99d613132ca2827e"
   end
 
   depends_on "go" => :build
