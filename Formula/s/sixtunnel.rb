@@ -6,7 +6,8 @@ class Sixtunnel < Formula
   license "GPL-2.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "14d6d6b9d6b646a24ece0c8bd51e9175f23ef694905b551538f2a03a4daa2e8a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "045e06adb108c7b2035bcd06012b141ed1ac6a43fc7df098d7b0d5ebe837e0fc"
   end
 
   head do
@@ -16,6 +17,8 @@ class Sixtunnel < Formula
     depends_on "automake" => :build
     depends_on "libtool" => :build
   end
+
+  allow_network_access! :test
 
   def install
     system "./autogen.sh" if build.head?
