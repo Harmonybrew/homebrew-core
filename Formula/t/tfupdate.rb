@@ -7,13 +7,20 @@ class Tfupdate < Formula
   head "https://github.com/minamijoyo/tfupdate.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff6d21fb1b96a4663bd6fba710ce26e8ad6fcea84eed27400cb39f5d4379a9ae"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6fd54b62d06b2eeeeeca3ab4226caa27524dcaed80ef543b6670a56f3719fe9"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
