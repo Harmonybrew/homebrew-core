@@ -12,7 +12,8 @@ class AwsVault < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d864240b77cf010255ddfefb88379c6e16f075cd887de441437e35116f635279"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ac2031df166225aa4d7edcc6a49c1e535bad5cd1c0058b5c415ff6b72a78cfb"
   end
 
   depends_on "go" => :build
