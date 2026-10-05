@@ -8,7 +8,8 @@ class Surelog < Formula
   head "https://github.com/chipsalliance/Surelog.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "931969abec730fb1f3fc85292c1025a7de5f1d6a83388e37ce54a441bfa512bf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b821aba0583c942f3fc3edf4ecc72a8a1e4e39e20c8a4e5ff196ddf8c0b3630"
   end
 
   depends_on "antlr" => :build
@@ -27,13 +28,15 @@ class Surelog < Formula
 
   conflicts_with "open-babel", because: "both install `roundtrip` binaries"
 
+  deny_network_access!
+
   def install
     antlr = Formula["antlr"]
     system "cmake", "-S", ".", "-B", "build",
                     "-DANTLR_JAR_LOCATION=#{antlr.opt_prefix}/antlr-#{antlr.version}-complete.jar",
                     "-DBUILD_SHARED_LIBS=ON",
                     "-DCMAKE_INSTALL_RPATH=#{rpath}",
-                    "-DPython3_EXECUTABLE=#{which("python3.14")}",
+                    "-DPython3_EXECUTABLE=#{python3}",
                     "-DSURELOG_BUILD_TESTS=OFF",
                     "-DSURELOG_USE_HOST_ALL=ON",
                     "-DSURELOG_WITH_ZLIB=ON",
