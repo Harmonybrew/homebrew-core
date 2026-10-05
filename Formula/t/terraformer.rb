@@ -7,7 +7,8 @@ class Terraformer < Formula
   head "https://github.com/GoogleCloudPlatform/terraformer.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "78b41680c1df2ad51af773509559f23609e8ba385d862419aabfb8379004ce00"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe7c8f7430cb9de58163bd4237dd163e2276cc16807c9f1abc456e55226e2500"
   end
 
   # https://github.com/GoogleCloudPlatform/terraformer/commit/1807affdde9e392b8b8749932d8cd1daa5e4986e
