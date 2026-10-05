@@ -7,7 +7,8 @@ class Kustomizer < Formula
   head "https://github.com/stefanprodan/kustomizer.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "86cdd71bf7450f49d97e70f416b954b42c25bd5f9d36ab36835ac4d3b14ab652"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b989c84544986525783b4079b59bb701375d8cb9f2d9c47f0f6772334b73841c"
   end
 
   depends_on "go" => :build
