@@ -1,6 +1,6 @@
 class Yara < Formula
   desc "Malware identification and classification tool"
-  homepage "https://github.com/VirusTotal/yara/"
+  homepage "https://virustotal.github.io/yara/"
   url "https://github.com/VirusTotal/yara/archive/refs/tags/v4.5.8.tar.gz"
   sha256 "c322414975ff6f701149856613afdcd92a7e6939c284c798ae3c85618197efaa"
   license "BSD-3-Clause"
