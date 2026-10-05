@@ -7,15 +7,22 @@ class Threatcl < Formula
   head "https://github.com/threatcl/threatcl.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b7fa49ed9599a775f2eb402b50669efb5863acc34fea2c7b5067e11a8562a325"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "18f4da9ceecaa0e96b0ab7821a4a2d0fbfc9d2c560ca75b66898ba73a02d6818"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "0"
 
-    ldflags = "-s -w -X github.com/threatcl/threatcl/version.Version=#{version}"
+    ldflags = "-X github.com/threatcl/threatcl/version.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/threatcl"
 
     pkgshare.install "examples"
