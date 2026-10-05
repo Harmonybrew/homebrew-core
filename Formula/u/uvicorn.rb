@@ -6,7 +6,7 @@ class Uvicorn < Formula
   url "https://files.pythonhosted.org/packages/5d/ad/04bbb797c84fc1f26cb171f7394716f4865ffb8d8c5e1eef42565c2dfa6b/uvicorn-0.53.0.tar.gz"
   sha256 "a9356f0cb89b3b8621529c5d5eebd69bfe154f4c3f68b4cf2de47e45fa855c2e"
   license "BSD-3-Clause"
-  head "https://github.com/encode/uvicorn.git", branch: "main"
+  head "https://github.com/Kludex/uvicorn.git", branch: "main"
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "e22ace26e22026050d566f3c67f643ee13324feec7a214b383840035b6839cf6"
