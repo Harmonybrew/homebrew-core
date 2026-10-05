@@ -19,7 +19,14 @@ class Pbzip2 < Formula
 
   def install
     # Workaround for Xcode 16 (Clang 16) and non-macOS Clang
-    ENV.append "CXXFLAGS", "-Wno-reserved-user-defined-literal"
+    if OS.ohos?
+      # The OHOS SDK clang does not report an Apple-style build number, so the
+      # upstream clang_build_version guard cannot be relied on here.
+      ENV.append "CXXFLAGS", "-Wno-reserved-user-defined-literal"
+    else
+      # Workaround for Xcode 16 (Clang 16)
+      ENV.append "CXXFLAGS", "-Wno-reserved-user-defined-literal" if DevelopmentTools.clang_build_version >= 1600
+    end
 
     # C++20 is required for char8_t in the patch.
     ENV.append "CXXFLAGS", "-std=c++20" if OS.mac?
