@@ -7,10 +7,13 @@ class Libsais < Formula
   head "https://github.com/IlyaGrebnov/libsais.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6fb25d755fc87af6f1a4c0501e45eb083865d026c86a620a2981ea39ae073b9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "17b750a7409d484497ca17a22bcf1868c55c160402089a004c62f1051341d88e"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DLIBSAIS_BUILD_SHARED_LIB=ON", *std_cmake_args
