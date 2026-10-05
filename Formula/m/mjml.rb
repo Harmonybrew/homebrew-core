@@ -6,7 +6,8 @@ class Mjml < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b1220b838b35816c9075ac3955249e4ecc9044b2a9e90fc2c3d7605681d2c89"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cd85d9ca4a6363d738f2617fdd516d087576af4a86638491f5b912965c380b4f"
   end
 
   depends_on "node"
