@@ -7,7 +7,8 @@ class Wemux < Formula
   head "https://github.com/zolrath/wemux.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6bf9eedc50eff5efbf22cd3922af3dded0d1de12167559115bf80f0e75c6afd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e678d7c8f305c1569a144353cd872a1a4899d4bb2908d9c2d450a9556ce953b5"
   end
 
   depends_on "tmux"
