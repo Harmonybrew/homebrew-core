@@ -7,7 +7,8 @@ class TomeePlus < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "da596dab75bebca3a4d1376334980a97d20dc57c549a9b56ef2e380274b1d6ac"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ef55dd40c5f565265b6632f2ccbf4ed2a21a0354f7f3e4e830365297437440b"
   end
 
   depends_on "openjdk"
@@ -35,7 +36,7 @@ class TomeePlus < Formula
   end
 
   test do
-    ENV["JAVA_HOME"] = Formula["openjdk"].opt_prefix
+    ENV["JAVA_HOME"] = formula_opt_prefix("openjdk")
     system "#{opt_libexec}/bin/configtest.sh"
   end
 end
