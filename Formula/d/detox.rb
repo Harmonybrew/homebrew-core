@@ -9,6 +9,8 @@ class Detox < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "230e8a8eaac7661ffd2f763352c1518e93b1b3375dce4fc694559775687add1e"
   end
 
+  deprecate! date: "2026-07-28", because: :unmaintained
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "pkgconf" => :build
