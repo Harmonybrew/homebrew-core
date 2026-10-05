@@ -7,14 +7,23 @@ class Xh < Formula
   head "https://github.com/ducaale/xh.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6cbb44e4e353c1d717f7defdfcc463824d62632e897d3dd20ce41774bd9dd7c5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5733830131c1f5bda61c86dea0ec1dcf6ab65f710446e0a7353c202961335c9"
   end
 
   depends_on "rust" => :build
-  depends_on "cmake" => :build
+  # cmake is needed to build the bundled aws-lc-sys on OHOS.
+  depends_on "cmake" => :build if OS.ohos?
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
-    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
+    # aws-lc-sys jitter entropy is not available on OHOS.
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
 
     system "cargo", "install", *std_cargo_args
     bin.install_symlink bin/"xh" => "xhs"
