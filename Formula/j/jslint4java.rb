@@ -6,7 +6,8 @@ class Jslint4java < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c1d9c1b31aa438a7280d287fc7ff3c29952b9eed7b3d4ac125cd46f66286085"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "437ef09ec0aa81b70195507c82c580512943549685dde4ead9af52c435d54c00"
   end
 
   depends_on "openjdk"
@@ -19,10 +20,10 @@ class Jslint4java < Formula
 
   test do
     path = testpath/"test.js"
-    path.write <<~EOS
+    path.write <<~JAVASCRIPT
       var i = 0;
       var j = 1  // no semicolon
-    EOS
+    JAVASCRIPT
     output = shell_output("#{bin}/jslint4java #{path}", 1)
     assert_match "2:10:Expected ';' and instead saw '(end)'", output
   end
