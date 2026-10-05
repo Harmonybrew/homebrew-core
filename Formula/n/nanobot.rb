@@ -7,14 +7,14 @@ class Nanobot < Formula
   head "https://github.com/obot-platform/nanobot.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "58018d328918ee4962912ae70e53302151c534f7f28e2ef4328a57b40e30da02"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c7442e83584040df14c2f977a492cf51f3965aa3563a1e9c44e5462891554e2"
   end
 
   depends_on "go" => :build
 
   def install
     ldflags = %W[
-      -s -w
       -X github.com/obot-platform/nanobot/pkg/version.Tag=v#{version}
       -X github.com/obot-platform/nanobot/pkg/version.BaseImage=ghcr.io/nanobot-ai/nanobot:v#{version}
     ]
