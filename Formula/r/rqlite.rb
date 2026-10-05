@@ -12,6 +12,12 @@ class Rqlite < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     # Workaround to avoid patchelf corruption when cgo is required (for go-sqlite3)
     if OS.linux? && Hardware::CPU.arch == :arm64
@@ -22,7 +28,6 @@ class Rqlite < Formula
 
     version_ldflag_prefix = "-X github.com/rqlite/rqlite/v#{version.major}"
     ldflags = %W[
-      -s -w
       #{version_ldflag_prefix}/cmd.Commit=unknown
       #{version_ldflag_prefix}/cmd.Branch=master
       #{version_ldflag_prefix}/cmd.Buildtime=#{time.iso8601}
