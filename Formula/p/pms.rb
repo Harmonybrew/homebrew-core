@@ -7,7 +7,8 @@ class Pms < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6862fc84166677a14426d17793ce90e117f7c40b11888929173806f768dd80b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ab3f7af367faeb0e215aed858c0896d61589b0a9727233cbd504d07950e02a6"
   end
 
   depends_on "gettext" => :build unless OS.ohos?
