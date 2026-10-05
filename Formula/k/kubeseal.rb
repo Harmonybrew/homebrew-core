@@ -13,7 +13,8 @@ class Kubeseal < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d98a243f54021976a1a2d3f81886efdf2b477883963bdca6176728d724f8256a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e135f1ad87e72dd299fcda0e3b4873504ec0f8a313230c3664835b060761f453"
   end
 
   depends_on "go" => :build
