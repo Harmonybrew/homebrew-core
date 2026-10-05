@@ -7,12 +7,15 @@ class OpenclHeaders < Formula
   head "https://github.com/KhronosGroup/OpenCL-Headers.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3026225188a97f0f5630c4184025b3dc678b25d53398ad1e84482336eb106e66"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "90cd2fb0113469c0ffcf5188a37fee48005d712bd353e2ac8c18fcc8faf660ca"
   end
 
   keg_only :shadowed_by_macos, "macOS provides OpenCL.framework"
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
