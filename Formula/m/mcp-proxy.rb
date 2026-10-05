@@ -9,7 +9,8 @@ class McpProxy < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aef14a908ce328c8f1ee0c4b791429f153a5e72c3681cff73fa17c39739f6a18"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5bfdafb066717f4ffb3a55f3e2e92f83f7f5c6680fef342780192f903f93bbdd"
   end
 
   depends_on "certifi" => :no_linkage
