@@ -13,7 +13,8 @@ class Neon < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "77d276628e8c000288a76d53134c1428b4f47796f880f706c5849bdb737eab69"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a392a29be557e57093e772c6ee0fab9021192720182ab3fdf718a30cd22027b6"
   end
 
   depends_on "pkgconf" => :build
