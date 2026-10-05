@@ -11,7 +11,8 @@ class Jthread < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b797056e42fa064703ad2dcd93590ed149ed2a12eb02ea0e91e57d19c3935a9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c1e18d341c8ca9d50d31b4db76aa0ade4a48ac3726ef0f24e6af89ba7d6b6e2"
   end
 
   depends_on "cmake" => :build
