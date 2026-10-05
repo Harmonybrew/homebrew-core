@@ -8,7 +8,8 @@ class PerlXmlParser < Formula
   head "https://github.com/cpan-authors/XML-Parser.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8cb237bc123f414fb73d1f033652aaf53fde7dfa17c739eaa07bf41ee72cf748"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e50e04e97fc5b9a0fd48014a595b4d129d9a77a94bb919eaf5c6bbc96c0167e"
   end
 
   depends_on "perl" # macOS Perl already has the XML::Parser module
