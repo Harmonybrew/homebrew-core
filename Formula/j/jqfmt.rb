@@ -7,7 +7,8 @@ class Jqfmt < Formula
   head "https://github.com/noperator/jqfmt.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1282c66a0b064fc2346a304ac62ae0af118d4b11ea1de455aa4c0fe7befc9ee"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cfc28cd0ee1e8b7a6700989807ebf250b6a370e859e7106dfeea383ba06bbbb0"
   end
 
   depends_on "go" => :build
