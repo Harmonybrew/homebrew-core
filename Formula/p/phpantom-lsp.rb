@@ -1,6 +1,6 @@
 class PhpantomLsp < Formula
   desc "Fast PHP language server written in Rust"
-  homepage "https://github.com/AJenbo/phpantom_lsp"
+  homepage "https://github.com/PHPantom-dev/phpantom_lsp"
   url "https://github.com/AJenbo/phpantom_lsp/archive/refs/tags/0.10.0.tar.gz"
   sha256 "20db6d1a0e709ada6beee420323c979a5245ba1949c88824f1cc4d624b31bec7"
   license "MIT"
