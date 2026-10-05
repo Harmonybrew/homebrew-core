@@ -12,13 +12,20 @@ class Incus < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0720fde863bce17dfcb9f50f9507f363a00c64af35046e1e3f42edab8f25e5ec"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3fe065b6077786cfc211a1827462b15cb887a00a811b78362016d47a36c6ebe9"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/incus"
+    system "go", "build", *std_go_args, "./cmd/incus"
 
     generate_completions_from_executable(bin/"incus", shell_parameter_format: :cobra)
   end
