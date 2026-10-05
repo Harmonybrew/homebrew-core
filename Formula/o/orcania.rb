@@ -6,7 +6,8 @@ class Orcania < Formula
   license "LGPL-2.1-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce92092f95876e61fdad71872c42ce2949b7a2e492c5cbb2261a33413e925301"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa73c483c2f38139f00d0f8a703994ee3ef505e135e54227569843b1258acda7"
   end
 
   depends_on "cmake" => :build
