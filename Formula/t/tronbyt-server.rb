@@ -7,18 +7,24 @@ class TronbytServer < Formula
   head "https://github.com/tronbyt/server.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c0664a971e11f023b57d17bb056ac8c35f33b54b5b027e8cc95c43b6d38b2e0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b50deb16d328a51bad41d4998d41c6c639860f2fd296b971abe9c51078794fa8"
   end
 
   depends_on "go" => :build
   depends_on "pkgconf" => :build
   depends_on "webp"
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
     ldflags = %W[
-      -s -w
       -X tronbyt-server/internal/version.Version=#{version}
       -X tronbyt-server/internal/version.BuildDate=#{time.iso8601}
     ]
@@ -26,14 +32,15 @@ class TronbytServer < Formula
     system "go", "build", *std_go_args(ldflags:), "./cmd/server"
   end
 
-  def post_install
-    (var/"tronbyt-server").mkpath
-    dot_env = var/"tronbyt-server/.env"
-    dot_env.write <<~EOS unless dot_env.exist?
-      # Add application configuration here.
-      # For example:
-      # LOG_LEVEL=INFO
-    EOS
+  post_install_steps do
+    mkdir_p "tronbyt-server", base: :var
+    unless_path_exists "tronbyt-server/.env", base: :var do
+      write_file "tronbyt-server/.env", <<~EOS, base: :var
+        # Add application configuration here.
+        # For example:
+        # LOG_LEVEL=INFO
+      EOS
+    end
   end
 
   def caveats
