@@ -12,7 +12,8 @@ class Textidote < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "16f008d3a82cbfe14958843911a3b8543734aa505384f562f63deafc14a663a4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "59cebcf64ce4263461f02c17da565e164ddfc45840b98cf5dceb420465259fba"
   end
 
   depends_on "ant" => :build
