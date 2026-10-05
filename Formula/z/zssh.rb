@@ -11,7 +11,8 @@ class Zssh < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "967dbfd262a2bffa9e99afe5db7fb1deb1a6ba98a3d12e0fa6adbf257b78bccd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b590cc6ba6b3bbfd1a6766110625fd61e0ec22084d26cd0c86a6388afa7e30fd"
   end
 
   depends_on "autoconf" => :build
