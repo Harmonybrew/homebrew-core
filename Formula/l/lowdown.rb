@@ -4,7 +4,7 @@ class Lowdown < Formula
   url "https://kristaps.bsd.lv/lowdown/snapshots/lowdown-3.2.1.tar.gz"
   sha256 "664afc7c00aadbaf16cdcf7dc464e64b529f432eba9dffc950acb0d55d1be90d"
   license "ISC"
-  compatibility_version 1
+  compatibility_version 3
   head "https://github.com/kristapsdz/lowdown.git", branch: "master"
 
   livecheck do
@@ -13,7 +13,8 @@ class Lowdown < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cea16e1ac8f5e2a177c1e7ce07503bd954db8694241e5af0da154310e596ff2a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c321631a1029841141bb38c837b5c218e8039b443dd71cd15555d3648c48a622"
   end
 
   depends_on "bmake" => :build
