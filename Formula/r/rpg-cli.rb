@@ -6,7 +6,8 @@ class RpgCli < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "41469e0c0ad514e9f895b49c16d49a8cc0dbac178e07600546487ee6ca8b0d84"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b206eaa9965e9dfefd67b7c107014052409ff72956235dc537a21035e06dd07d"
   end
 
   depends_on "rust" => :build
