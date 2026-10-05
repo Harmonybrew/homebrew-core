@@ -5,6 +5,7 @@ class Scc < Formula
   sha256 "4f3cf36010c542b10d5582afb91c668b26889160b184deee21b4319347030a7c"
   license any_of: ["MIT", "Unlicense"]
   revision 1
+  head "https://github.com/boyter/scc.git", branch: "master"
 
   livecheck do
     url :homepage
@@ -17,8 +18,14 @@ class Scc < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
     generate_completions_from_executable(bin/"scc", shell_parameter_format: :cobra)
   end
 
@@ -32,10 +39,10 @@ class Scc < Formula
       }
     C
 
-    expected_output = <<~EOS
+    expected_output = <<~CSV
       Language,Lines,Code,Comments,Blanks,Complexity,Bytes,Files,ULOC
       C,4,4,0,0,0,50,1,0
-    EOS
+    CSV
 
     assert_match expected_output, shell_output("#{bin}/scc -fcsv test.c")
   end
