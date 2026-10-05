@@ -7,7 +7,8 @@ class Psgrep < Formula
   head "https://github.com/jvz/psgrep.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "251d3d1c2b9243e7057a63e346c0ce19b29cc6d364ebfeed26963e2fe9dc268a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91e42d1eb00f6eab9838e23385a230a7f07538ca8320ef3bd000b684fa1c0377"
   end
 
   def install
