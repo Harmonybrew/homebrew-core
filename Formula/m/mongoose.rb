@@ -10,6 +10,8 @@ class Mongoose < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "90f3ff06413ff8d92a362ec66e1b97acad69e108c72b447fb4441733349bc69a"
   end
 
+  allow_network_access! :test
+
   def install
     # No Makefile but is an expectation upstream of binary creation
     # https://github.com/cesanta/mongoose/issues/326
@@ -25,6 +27,9 @@ class Mongoose < Formula
     include.install "mongoose.h"
     pkgshare.install "tutorials"
     doc.install Dir["docs/*"]
+
+    # Remove tutorials which have binaries built for a non-native architecture
+    rm_r pkgshare/"tutorials/stm32/nucleo-n657x0-q/" if OS.linux?
   end
 
   test do
