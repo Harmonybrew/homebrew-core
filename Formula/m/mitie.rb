@@ -8,7 +8,8 @@ class Mitie < Formula
   head "https://github.com/mit-nlp/MITIE.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba7143d24c6e8f905ad1899525d69dec52117e5df146715cbe97379947fad7fb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a5b80b43f65cb4e9b792866fb82162e4d2149e3706ef56f7d602e087c914529"
   end
 
   depends_on "python@3.14"
