@@ -10,6 +10,8 @@ class Libffcall < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "1f4cce541e40e4608b035c13b2dffad7edc8dbd9aff1a22b0785ddfe38049eac"
   end
 
+  conflicts_with "epics-base", because: "both install `callback.h` header"
+
   def install
     ENV.deparallelize
     system "./configure", "--disable-silent-rules", *std_configure_args
