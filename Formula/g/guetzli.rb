@@ -7,8 +7,12 @@ class Guetzli < Formula
   head "https://github.com/google/guetzli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8ce0f8465ace9da5117ed6c983ed9e208714696a2bf0a67b04dc91f13579edb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6687b7266e233a5c0fc4c0dbf595fc3e5ba31ef3bc6a765f9338eef5e70755ee"
   end
+
+  deprecate! date: "2026-07-14", because: :repo_archived
+  disable! date: "2027-01-14", because: :repo_archived
 
   depends_on "pkgconf" => :build
   depends_on "libpng"
