@@ -8,14 +8,20 @@ class KubectlCnpg < Formula
   head "https://github.com/cloudnative-pg/cloudnative-pg.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fb8eb03e1953618005a789c4ea2ebc29fdab9ddca6a3aa0de86a9c70af69752"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "67f84e11af86eff89dac94027984f1ee39c6826ee85075005687cd48a8911490"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/cloudnative-pg/cloudnative-pg/pkg/versions.buildVersion=#{version}
       -X github.com/cloudnative-pg/cloudnative-pg/pkg/versions.buildCommit=#{Utils.git_head}
       -X github.com/cloudnative-pg/cloudnative-pg/pkg/versions.buildDate=#{time.iso8601}
@@ -23,11 +29,11 @@ class KubectlCnpg < Formula
     system "go", "build", *std_go_args(ldflags:), "./cmd/kubectl-cnpg"
     generate_completions_from_executable(bin/"kubectl-cnpg", shell_parameter_format: :cobra)
 
-    kubectl_plugin_completion = <<~EOS
+    kubectl_plugin_completion = <<~SH
       #!/usr/bin/env sh
       # Call the __complete command passing it all arguments
       kubectl cnpg __complete "$@"
-    EOS
+    SH
 
     (bin/"kubectl_complete-cnpg").write(kubectl_plugin_completion)
     chmod 0755, bin/"kubectl_complete-cnpg"
