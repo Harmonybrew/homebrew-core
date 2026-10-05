@@ -9,6 +9,9 @@ class Ppss < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "5a94c79f47c383f7683538f9b4f4652a37aa325885412abba756a4ba2b298c9f"
   end
 
+  deprecate! date: "2026-07-17", because: :deprecated_upstream
+  disable! date: "2027-01-17", because: :deprecated_upstream
+
   def install
     bin.install "ppss"
   end
