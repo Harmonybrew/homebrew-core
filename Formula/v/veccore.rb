@@ -7,11 +7,14 @@ class Veccore < Formula
   head "https://github.com/root-project/veccore.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ccb3d0e8d346a1455c9f0a1a57f28673f61ba7f0e7c8e25b80368de3d575dca9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9001073a0367c58d114178cd8c25de4a02d1f0c075fd6fd5b0ceb78b8934cd21"
   end
 
   depends_on "cmake" => :build
   depends_on "vc"
+
+  deny_network_access!
 
   def install
     args = %w[
