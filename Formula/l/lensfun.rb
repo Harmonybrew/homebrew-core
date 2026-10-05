@@ -22,7 +22,8 @@ class Lensfun < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "43b0d0e631c20fb6bbb01b033aaa6d3f61c17694ae38e8f93a8be9aee06a6285"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1addea642a648625342f71086f833465622ace15f665b9ec4a9df67b2b05e358"
   end
 
   depends_on "cmake" => :build
@@ -33,10 +34,6 @@ class Lensfun < Formula
 
   on_macos do
     depends_on "gettext"
-  end
-
-  def python3
-    "python3.14"
   end
 
   def install
