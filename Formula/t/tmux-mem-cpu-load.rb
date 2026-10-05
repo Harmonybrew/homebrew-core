@@ -7,10 +7,13 @@ class TmuxMemCpuLoad < Formula
   head "https://github.com/thewtex/tmux-mem-cpu-load.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "96a43f1966e939479b37cc410b9d8675d197f4a11c9cae24bae54f14f97b492f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6aede9c9d3fab7d27835351193119a70e870d96422e82ebbe5c771840bfe3b6e"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
