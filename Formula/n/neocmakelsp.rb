@@ -7,10 +7,17 @@ class Neocmakelsp < Formula
   head "https://github.com/neocmakelsp/neocmakelsp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b129457cc941519d2acf2084d22099a4c204d952ccf1d2013135857b498785d0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "59d98a9ca0a0253afe418855a3b7b29951fd9e1e305ccfe54344b684315044e8"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
