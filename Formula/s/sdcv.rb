@@ -9,7 +9,8 @@ class Sdcv < Formula
   head "https://github.com/Dushistov/sdcv.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "66a0108f3907505d05dfc34a7f127d27da364c60c40503e49f5962f8779105d5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5828c531f5c57f6aa43f1ba2341dfb7f0f2a35e2e40b854a2fb3e8bcf5e9477a"
   end
 
   depends_on "cmake" => :build
