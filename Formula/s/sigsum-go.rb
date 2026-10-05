@@ -11,6 +11,12 @@ class SigsumGo < Formula
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     %w[
       sigsum-key
@@ -20,7 +26,7 @@ class SigsumGo < Formula
       sigsum-verify
       sigsum-witness
     ].each do |cmd|
-      system "go", "build", *std_go_args(output: bin/cmd, ldflags: "-s -w"), "./cmd/#{cmd}"
+      system "go", "build", *std_go_args(output: bin/cmd), "./cmd/#{cmd}"
     end
   end
 
