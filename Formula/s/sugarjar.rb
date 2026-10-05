@@ -6,7 +6,8 @@ class Sugarjar < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b141df46e29c2e261c77c0020814871a6e2f413c15ab3772d906db769b92de59"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "75536e0f42fcc1d017a1cf86f63e0ab43909505d0cde350184d9d17c5d250c7e"
   end
 
   depends_on "gh"
