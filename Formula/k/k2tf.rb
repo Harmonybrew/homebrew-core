@@ -7,13 +7,20 @@ class K2tf < Formula
   head "https://github.com/sl1pm4t/k2tf.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "846b910a990a39ab0d834cbc11d60d938df893741641013f822c2cf2eab0e4fd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd79a71c023c2ec58d4213bf68b2e1e7a4bd4e62fbf8b7e26c68df5fad875bd7"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
 
     pkgshare.install "test-fixtures"
   end
