@@ -12,7 +12,8 @@ class KaitaiStructCompiler < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "53af257b0235d215df2ca47a6ba05048697f9038c293bf4b62adc68d225c80ef"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a10ae5875d4cb583fa0e8e9b8cea2a834e1e598c8b6eb0d74eaac00bbe8bd5cb"
   end
 
   depends_on "openjdk"
@@ -20,7 +21,7 @@ class KaitaiStructCompiler < Formula
   def install
     libexec.install Dir["*"]
     (bin/"kaitai-struct-compiler").write_env_script libexec/"bin/kaitai-struct-compiler",
-                                                    JAVA_HOME: Formula["openjdk"].opt_prefix
+                                                    JAVA_HOME: formula_opt_prefix("openjdk")
   end
 
   test do
