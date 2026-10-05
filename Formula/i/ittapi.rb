@@ -7,7 +7,8 @@ class Ittapi < Formula
   head "https://github.com/intel/ittapi.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "281df6b375184656f584b8dd848009b803692301cf554f0e904e1d5454884c55"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e3598cc97063ee4e8130fa79119e0425be649a085a0785ef4c8ee6e1bf4abd35"
   end
 
   depends_on "cmake" => :build
