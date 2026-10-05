@@ -7,13 +7,20 @@ class TerrapinScanner < Formula
   head "https://github.com/RUB-NDS/Terrapin-Scanner.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e9be550922b9c0eb6c50b21c4c4a2479e8852c0bc051a83fa97fe243096da57e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "261247da065ae29d9b56273c011862cc377fbea335927d1b6c03d40358692245"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w", output: bin/"Terrapin-Scanner")
+    system "go", "build", *std_go_args(output: bin/"Terrapin-Scanner")
   end
 
   test do
