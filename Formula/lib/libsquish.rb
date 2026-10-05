@@ -7,7 +7,8 @@ class Libsquish < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "69c3a7f6457f6ea6f36f2aec130d4d6c3eb1cb9a5ce85175ccc0355cf5c80132"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "361ae310411182e00fb90f3a035c013f6e6e56c83b07567ed1669ece331f8afa"
   end
 
   depends_on "cmake" => :build
