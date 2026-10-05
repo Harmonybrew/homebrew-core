@@ -6,15 +6,22 @@ class RushParallel < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5458e5a3dc7366ba7023cca1296c77010ca3ceb1a9518834ab7569530eff7e24"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b076f43ac4805d18eca226794588e21a0359de9124f94a26144afce9cb118e68"
   end
 
   depends_on "go" => :build
 
   conflicts_with "rush", because: "both install `rush` binaries"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w", output: bin/"rush")
+    system "go", "build", *std_go_args(output: bin/"rush")
   end
 
   test do
