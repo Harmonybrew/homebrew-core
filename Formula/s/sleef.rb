@@ -8,12 +8,20 @@ class Sleef < Formula
   head "https://github.com/shibatch/sleef.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e68ff7ce06c349a667f9f16a08908db503d4817a26d6cbfc57ca61f692497a7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d241a57538a6649fca42e144f842c58c92d20b82b87e1ee08541f42977bfe364"
   end
 
   depends_on "cmake" => :build
 
   def install
+    # Allow building SVE support for PyTorch.
+    # TODO: Check in SLEEF 4.0 if SVE is disabled by default:
+    # Ref: https://github.com/shibatch/sleef/discussions/673#discussioncomment-12610711
+    # HarmonyOS is arm64 Linux too but keeps its previous build behaviour, so only
+    # enable the upstream runtime CPU detection off OHOS.
+    ENV.runtime_cpu_detection if OS.linux? && Hardware::CPU.arm? && !OS.ohos?
+
     system "cmake", "-S", ".", "-B", "build",
                     "-DSLEEF_BUILD_INLINE_HEADERS=TRUE",
                     "-DSLEEF_BUILD_SHARED_LIBS=ON",
