@@ -6,7 +6,8 @@ class Htmlhint < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5524bf9dbf7cad012071171a9813bb81a5d7687785bc63c1ad274af1549339a9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "10458cd0485a33056e72d6ddfceb2d75a5beb75c3b56bb71405c9c309c589981"
   end
 
   depends_on "node"
