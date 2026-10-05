@@ -7,7 +7,8 @@ class Leetsolv < Formula
   head "https://github.com/eannchen/leetsolv.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f58fbb5776246b79fef953a994e5260be9fd5361ac4ad290ad6929b448ebeb2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b9a36cad99c90917dd659d27bf7695ae71f52790f4ffaf71fd04d992a5db551e"
   end
 
   depends_on "go" => :build
