@@ -7,10 +7,17 @@ class Zoxide < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5603dec348fadac269dc82627779075f99599efd8aaebe568707a0e513a193cd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f3a2d39062af3b2c9a602a097dc568f82192bcfbab59c6ba7449fbe69608351"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
