@@ -7,7 +7,8 @@ class Jasmin < Formula
   revision 3
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "303dc7dea20a4cee569e3eefb91e510b0dde42b8e3368dadf54ec2774dec9bb2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4bb466ffdd3aefc3485712f85911305574ed84255003b220bf4337214a5adb9"
   end
 
   depends_on "openjdk"
@@ -39,6 +40,6 @@ class Jasmin < Formula
       .end method
     EOS
     system bin/"jasmin", testpath/"test.j"
-    assert_equal "Hello Homebrew\n", shell_output("#{Formula["openjdk"].bin}/java HomebrewTest")
+    assert_equal "Hello Homebrew\n", shell_output("#{formula_opt_bin("openjdk")}/java HomebrewTest")
   end
 end
