@@ -7,13 +7,20 @@ class TotpCli < Formula
   head "https://github.com/yitsushi/totp-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4548fec76d9586f73517e602469b07d89d6e28a34216d86d4247da87095001a6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "303a71ecad773c26c5c4c8b4e32ca3c2c6d7b7ed8193df4c3cc53eb233342e75"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
 
     bash_completion.install "autocomplete/bash_autocomplete" => "totp-cli"
     zsh_completion.install "autocomplete/zsh_autocomplete" => "_totp-cli"
