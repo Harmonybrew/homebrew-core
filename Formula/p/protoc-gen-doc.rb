@@ -8,14 +8,21 @@ class ProtocGenDoc < Formula
   head "https://github.com/pseudomuto/protoc-gen-doc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f68752e6ecc851aeb66d980dd42cdcc2c991ad755e967119825fb0198c7628b6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c55b516217dbf51eeebb1313c1e7563e3d226bd457846cb160e4b06ce2a8bf3"
   end
 
   depends_on "go" => :build
-  depends_on "protobuf"
+  depends_on "protobuf" => :no_linkage
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w"), "./cmd/protoc-gen-doc"
+    system "go", "build", *std_go_args, "./cmd/protoc-gen-doc"
   end
 
   test do
