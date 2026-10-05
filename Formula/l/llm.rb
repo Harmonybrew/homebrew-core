@@ -137,7 +137,16 @@ class Llm < Formula
   end
 
   test do
-    assert_match "Usage:", shell_output("#{bin}/llm --help")
+    # Upstream runs a test against a canned-completion HTTP endpoint; the
+    # tap-only local --help smoke check is kept for OHOS instead.
+    if OS.ohos?
+      assert_match "Usage:", shell_output("#{bin}/llm --help")
+    else
+      ENV["OPENAI_API_BASE"] = "https://openai-canned-completion.vercel.app/v1"
+      ENV["OPENAI_API_KEY"] = "x"
+      assert_match "Incorrect API key provided", shell_output("#{bin}/llm hello --no-log 2>&1", 1)
+    end
+
     assert_match "llm, version", shell_output("#{bin}/llm --version")
   end
 end
