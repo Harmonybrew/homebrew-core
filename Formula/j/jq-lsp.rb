@@ -7,13 +7,20 @@ class JqLsp < Formula
   head "https://github.com/wader/jq-lsp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c39a7f3c9c8338fd507d05ad38f30233d2934ddb0875b2fc1ed684dbd756fc8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ddd7472aa2f5572ce7bc884bb727b1caaa90d5d064e75d61fb72385a0dc42ea6"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
   end
 
   test do
