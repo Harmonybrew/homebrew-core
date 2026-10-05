@@ -12,13 +12,20 @@ class Greenmask < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "23eb4c51593e749347fe65715b2c97a3792c058dd45ceb01303aba05b59f08d8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3c5ef53cedfb30a751994db1ce4681fc1acc245b093e62eed38ae66239ea50a"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/greenmaskio/greenmask/cmd/greenmask/cmd.Version=#{version}"
+    ldflags = "-X github.com/greenmaskio/greenmask/cmd/greenmask/cmd.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:, tags: "viper_bind_struct"), "./cmd/greenmask"
 
     generate_completions_from_executable(bin/"greenmask", shell_parameter_format: :cobra)
