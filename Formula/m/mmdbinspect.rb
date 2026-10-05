@@ -7,7 +7,8 @@ class Mmdbinspect < Formula
   head "https://github.com/maxmind/mmdbinspect.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d595bd9797e064f424e3ce8704041be435ee4bc8e54811c247b37417bd566b0a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0350c8887016cc9cb43144700c78247180249eff62a19edb583b3f93257a08fd"
   end
 
   depends_on "go" => :build
