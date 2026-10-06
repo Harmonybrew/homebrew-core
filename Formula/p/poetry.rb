@@ -10,7 +10,8 @@ class Poetry < Formula
   head "https://github.com/python-poetry/poetry.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad582c3f81110092a58bfeae9266b5eda4f37d74ebac8b7178be55174cd26f8f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cff3cf3e3f4bd62a4101a4ac3c998083189baf180358bcc0b024f6209334c889"
   end
 
   depends_on "cmake" => :build # for rapidfuzz
@@ -19,7 +20,9 @@ class Poetry < Formula
   depends_on "certifi" => :no_linkage
   depends_on "cffi"
   depends_on "python@3.14"
-  depends_on "zstd"
+  # Harmonybrew: keep `zstd` for OHOS so the OHOS dependency set (and the existing
+  # arm64_ohos bottle's build environment) is unchanged; upstream dropped it afterwards.
+  depends_on "zstd" if OS.ohos?
 
   uses_from_macos "libffi"
 
