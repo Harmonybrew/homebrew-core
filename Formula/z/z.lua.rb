@@ -7,10 +7,13 @@ class ZLua < Formula
   head "https://github.com/skywind3000/z.lua.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "80a0720b52df3a787634ed84598c71875a8eca4aec5f2a8c0c67b7bb4792bd32"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b0bf68103620a039d05b151174158c3bafa4ab0eae9c8bde370d5edf41646a0"
   end
 
   depends_on "lua"
+
+  deny_network_access!
 
   def install
     # Avoid using Cellar paths at runtime. This breaks when z.lua is upgraded.
