@@ -7,7 +7,8 @@ class Sqlboiler < Formula
   head "https://github.com/aarondl/sqlboiler.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a707f5101dbe11faa2ae89ea0f4923df5c956ac6827847882ca2ccc48c083090"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "828e8212da532116089c3ca29c2b4122f5f0049208fc5e382e3168459a797359"
   end
 
   depends_on "go" => :build
