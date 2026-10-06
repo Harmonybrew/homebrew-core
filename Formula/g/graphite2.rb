@@ -8,7 +8,8 @@ class Graphite2 < Formula
   head "https://github.com/silnrsi/graphite.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "65d295f75be25cc31db67e9201d09cfa9f13d4882da2c8331eddee39ab680791"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "53e0f4b74a1027192c182951489a0e278cb79b3c2aed4e9abef9619eed549b82"
   end
 
   depends_on "cmake" => :build
