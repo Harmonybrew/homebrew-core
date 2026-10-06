@@ -4,7 +4,7 @@ class Protobuf < Formula
   url "https://github.com/protocolbuffers/protobuf/releases/download/v36.2/protobuf-36.2.tar.gz"
   sha256 "3d9642a662d10e68ebae5e53f14dcce5105684212d5078f8e0d47d1ab3ae6b64"
   license "BSD-3-Clause"
-  compatibility_version 4
+  compatibility_version 7
 
   livecheck do
     url :stable
@@ -12,21 +12,20 @@ class Protobuf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5c658425abe6a2c3542a17cf97827265862a6dd76e787732a88f8015de9f13a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd56d187bf4db6a8fb612174a0ae855ede4a66b30d7177e038bbdc40efd57c24"
   end
 
   depends_on "cmake" => :build
   depends_on "abseil"
 
-  patch do
-    file "Patches/protobuf/0001-workaround-clang-ice-and-posix-close-on-ohos.patch"
-  end
-
-  on_macos do
-    # TODO: Try restoring tests on Linux in a future release. Currently they
-    # fail to build as Clang causes an ABI difference in Abseil that impacts
-    # a testcase. Also GCC 13 failed to compile UPB tests in Protobuf 34.0
-    depends_on "googletest" => :build
+  # OHOS is a special Linux: its clang trips an internal compiler error on
+  # `PROTOBUF_ALWAYS_INLINE_CALL` and it has no `posix_close`, so the tap patch
+  # guards both in the protobuf sources.
+  if OS.ohos?
+    patch do
+      file "Patches/protobuf/0001-workaround-clang-ice-and-posix-close-on-ohos.patch"
+    end
   end
 
   on_linux do
@@ -38,6 +37,8 @@ class Protobuf < Formula
     cause "fails handling ABSL_ATTRIBUTE_WARN_UNUSED"
   end
 
+  deny_network_access!
+
   def install
     # Keep `CMAKE_CXX_STANDARD` in sync with the same variable in `abseil.rb`.
     abseil_cxx_standard = 17
@@ -47,7 +48,7 @@ class Protobuf < Formula
       -Dprotobuf_BUILD_LIBPROTOC=ON
       -Dprotobuf_BUILD_SHARED_LIBS=ON
       -Dprotobuf_INSTALL_EXAMPLES=ON
-      -Dprotobuf_BUILD_TESTS=#{OS.mac? ? "ON" : "OFF"}
+      -Dprotobuf_BUILD_TESTS=OFF
       -Dprotobuf_FORCE_FETCH_DEPENDENCIES=OFF
       -Dprotobuf_LOCAL_DEPENDENCIES_ONLY=ON
     ]
