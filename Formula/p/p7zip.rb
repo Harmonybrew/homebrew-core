@@ -7,15 +7,22 @@ class P7zip < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee8035c7887318e9ccb94ded4ac7777465f25559e97f80f48605f49c1a535acf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "54125ee1397ae12cec1e9c064654002976e2cae5c23cf8a15e42de1ad0a3475d"
   end
 
   # Remove non-free RAR sources
   patch :DATA
 
-  patch do
-    file "Patches/p7zip/uint64_t.patch"
+  if OS.ohos?
+    # OHOS/musl's <stdint.h> doesn't define glibc's _UINT32_T_DECLARED/_UINT64_T_DECLARED
+    # guards, so 7-Zip's fallback typedefs clash with the system uint32_t/uint64_t.
+    patch do
+      file "Patches/p7zip/uint64_t.patch"
+    end
   end
+
+  deny_network_access!
 
   def install
     if OS.mac?
@@ -23,9 +30,13 @@ class P7zip < Formula
     else
       mv "makefile.linux_any_cpu", "makefile.machine"
     end
-    inreplace "CPP/myWindows/config.h",
-              "#define ENV_HAVE_GETPASS",
-              "// #define ENV_HAVE_GETPASS"
+    if OS.ohos?
+      # OHOS/musl lacks getpass(3), so build 7-Zip without ENV_HAVE_GETPASS.
+      inreplace "CPP/myWindows/config.h",
+                "#define ENV_HAVE_GETPASS",
+                "// #define ENV_HAVE_GETPASS"
+    end
+
     system "make", "all3",
                    "CC=#{ENV.cc} $(ALLFLAGS)",
                    "CXX=#{ENV.cxx} $(ALLFLAGS)"
