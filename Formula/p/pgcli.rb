@@ -9,7 +9,8 @@ class Pgcli < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "08d910682e07e60dd8b3c007b27db5504c8615d406491020132d210357f2cc06"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e6f9dd5c4362fad055345ad1f02b9c24b77ea3022ebe2716f588e5d3b6dd461"
   end
 
   depends_on "libpq"
