@@ -11,7 +11,8 @@ class BerkeleyDbAT5 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f62e82d92717d2c29582869dc97d77bd35552216faa465fc56233c0b482e8460"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d31bf573f5814a0fbca092a280ac35c55af258d631f35c319de3e536a6152590"
   end
 
   keg_only :versioned_formula
