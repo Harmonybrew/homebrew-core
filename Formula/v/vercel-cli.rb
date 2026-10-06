@@ -6,7 +6,8 @@ class VercelCli < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0328762077f7859cc0dba99d22858f08bc6f1cbed682759d7081666b328e860"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c684b0400e319ab7e8177b048c8d63b9c951754f89bb452babff303c41b233fa"
   end
 
   depends_on "node"
@@ -20,10 +21,13 @@ class VercelCli < Formula
 
     deuniversalize_machos node_modules/"fsevents/fsevents.node" if OS.mac?
 
-    (node_modules/"@vercel/go/bin").glob("**/proxy-*").each do |f|
-      next if OS.linux? && f.arch == Hardware::CPU.arch
+    proxy_arch = Hardware::CPU.intel? ? "amd64" : "arm64"
+    ["@vercel/go", "@vercel/rust"].each do |package|
+      (node_modules/package/"bin").glob("**/proxy-*").each do |f|
+        next if OS.linux? && f.basename.to_s == "proxy-linux-#{proxy_arch}"
 
-      rm f
+        rm f
+      end
     end
 
     bin.install_symlink libexec.glob("bin/*")
