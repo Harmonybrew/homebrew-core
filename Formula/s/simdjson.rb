@@ -8,17 +8,24 @@ class Simdjson < Formula
   head "https://github.com/simdjson/simdjson.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "95c6eda6f7fbc9d14b9fe358f8e7edc05195a9a1ba87f940e0c74a8bb7df699d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ffa5cf542f4b4c15c688a232732e276be7fe99f60a7ea07869a0b842ae24199b"
   end
 
   depends_on "cmake" => :build
 
+  deny_network_access!
+
   def install
-    system "cmake", "-S", ".", "-B", "build",
-                    "-DBUILD_SHARED_LIBS=ON",
-                    "-DSIMDJSON_BUILD_STATIC_LIB=ON",
-                    "-DCMAKE_POSITION_INDEPENDENT_CODE=ON",
-                    *std_cmake_args
+    args = [
+      "-DBUILD_SHARED_LIBS=ON",
+      "-DSIMDJSON_BUILD_STATIC_LIB=ON",
+    ]
+    # Harmonybrew: OHOS builds require position-independent code for the static
+    # library; upstream does not pass this flag.
+    args << "-DCMAKE_POSITION_INDEPENDENT_CODE=ON" if OS.ohos?
+
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end
