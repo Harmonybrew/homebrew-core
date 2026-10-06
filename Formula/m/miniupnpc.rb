@@ -16,7 +16,8 @@ class Miniupnpc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3dd8291bddd6d683b5157393bb2857bfb6e2dd2eef3bc500568a1b9797b5d721"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb77e686428df62427ce3868db56aa4ee4b3db1f5ed158c587ddb19eb3bd6b8e"
   end
 
   deny_network_access!
