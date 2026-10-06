@@ -10,7 +10,8 @@ class Rbtools < Formula
   head "https://github.com/reviewboard/rbtools.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "110375b6fd709bd85165ae28d46d2354d466009cabd9f7a572cbbc0aa2bedd41"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "16cbd28cdd179a5935bc1544c694bb9cd7bc8fe24957be0ee51741749ccf7af9"
   end
 
   depends_on "certifi" => :no_linkage
