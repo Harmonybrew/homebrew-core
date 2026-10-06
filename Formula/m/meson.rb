@@ -7,7 +7,8 @@ class Meson < Formula
   head "https://github.com/mesonbuild/meson.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ef58ba31ae7835165db85251fed293a184b497f16968b4b6ef1530c3da8d985"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a864ff48134f1d6700e793efcee5ab01adf8b0538dd06adb27e59a5835df044"
   end
 
   depends_on "ninja"
