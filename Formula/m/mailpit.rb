@@ -6,17 +6,25 @@ class Mailpit < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "59e528fd854b0095cfe8f21741e52b120f317ac1819e78384764b7a4df648bb0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "08f661e78d4cd357817ce26036937d76383ce5c8393a85cbc89223811f9d28df"
   end
 
   depends_on "go" => :build
   depends_on "node" => :build
 
-  def install
-    system "npm", "install", *std_npm_args(prefix: false)
-    system "npm", "run", "build"
+  # `mailpit version` in the `test do` block checks GitHub for updates
+  allow_network_access! :test
 
-    ldflags = "-s -w -X github.com/axllent/mailpit/config.Version=v#{version}"
+  def fetch
+    system "go", "mod", "download"
+    system "npm", "install", *std_npm_args(prefix: false)
+  end
+
+  def install
+    system "npm", "--offline", "run", "build"
+
+    ldflags = "-X github.com/axllent/mailpit/config.Version=v#{version}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"mailpit", shell_parameter_format: :cobra)
@@ -30,9 +38,9 @@ class Mailpit < Formula
   end
 
   test do
-    (testpath/"test_email.txt").write "wrong format message"
+    test_email = "wrong format message"
 
-    output = shell_output("#{bin}/mailpit sendmail < #{testpath}/test_email.txt 2>&1", 11)
+    output = pipe_output("#{bin}/mailpit sendmail 2>&1", test_email, 11)
     assert_match "error parsing message body: malformed header line", output
 
     assert_match "mailpit v#{version}", shell_output("#{bin}/mailpit version")
