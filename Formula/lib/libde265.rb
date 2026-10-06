@@ -7,10 +7,13 @@ class Libde265 < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "319c80abe311a68948fe20956a64041f542ab4d236b19eaff97f1a5cd865492c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "444d4d7f1d5fd3542adbc20932cbe66f9b9ee568e7e0daece5039c7d6663a9c9"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build",
