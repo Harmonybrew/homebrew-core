@@ -7,10 +7,17 @@ class Skillshare < Formula
   head "https://github.com/runkids/skillshare.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "046e4b2d0b641a6bf28caba72aaba8c21589cc919c5b86a419c28e9cfceebe6d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "14c0010f1d828dc661aa3bf2a1a88882fda4e1a78a2e412759db84033c482bd8"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     # Avoid building web UI
@@ -18,11 +25,7 @@ class Skillshare < Formula
     mkdir_p ui_path
     (buildpath/"#{ui_path}/index.html").write "<!DOCTYPE html><html><body><h1>UI not built</h1></body></html>"
 
-    ldflags = %W[
-      -s -w
-      -X main.version=#{version}
-    ]
-    system "go", "build", *std_go_args(ldflags:), "./cmd/skillshare"
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/skillshare"
   end
 
   test do
