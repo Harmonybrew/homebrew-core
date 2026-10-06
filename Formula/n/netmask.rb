@@ -6,7 +6,8 @@ class Netmask < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "44087c22c068fd6be9437c5e06f79fe050f79913f3d5ba71b07dcb05ba5f4e6f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "43605ae69fcf58abdc832584fbe06725c41a12d3289d61cab436943e4e6d8fde"
   end
 
   # OHOS builds from the GitHub source archive, which has no generated
