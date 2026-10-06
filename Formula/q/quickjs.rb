@@ -12,10 +12,13 @@ class Quickjs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "45ed084b561d6c127fed93233526acd02a0e490cfd7d9b3e3d1d11cd685237b4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b66ee61a0411b48a4751d2749420aeac1054ea27eda93a86b33967f8914b3963"
   end
 
   conflicts_with "quickjs-ng", because: "both install a `qjs` binary"
+
+  deny_network_access!
 
   def install
     system "make", "install", "PREFIX=#{prefix}", "CONFIG_M32="
