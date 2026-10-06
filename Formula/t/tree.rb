@@ -8,7 +8,8 @@ class Tree < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4783c4b2549ed5423cf90f4ec32c7dcee9be855f13efad7a845b631f407c66f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "adc82c6846feb78a313b883c93d42a5eff463ea31e32ff1d09b1b0fe504dfd57"
   end
 
   deny_network_access!
