@@ -7,7 +7,8 @@ class Libxft < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba4d28a90484eb30908af05d85a18f535c073ebd86ccfc4f345f206201835802"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1a7a8a1af6ca7fcc0ee39a4727fae491de6367e574393606b90131ac526fdba"
   end
 
   depends_on "pkgconf" => :build
@@ -37,6 +38,6 @@ class Libxft < Formula
         return 0;
       }
     C
-    system ENV.cc, "-I#{Formula["freetype"].opt_include}/freetype2", "test.c"
+    system ENV.cc, "-I#{formula_opt_include("freetype")}/freetype2", "test.c"
   end
 end
