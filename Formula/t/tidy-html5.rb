@@ -13,7 +13,8 @@ class TidyHtml5 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5570c86ceeb2c13162000d8ebd81cc2ee90675d108dce5be3682c07b79731a98"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2936c3c44e4a82a13e0409585c734c6158555b4f2f89ba99553f3a6e43e21feb"
   end
 
   depends_on "cmake" => :build
