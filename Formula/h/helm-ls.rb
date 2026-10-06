@@ -7,16 +7,22 @@ class HelmLs < Formula
   head "https://github.com/mrjosh/helm-ls.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2561b008ab36c5196074457dadd092b6662004eb5f91cd39a8b3892725dddbbb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9687d2010dfdd5712d92c098dd97da3d8f41b48652864d1760f9e7d25b5145a"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
     ldflags = %W[
-      -s -w
       -X main.Version=#{version}
       -X main.CompiledBy=#{tap.user}
       -X main.GitCommit=#{tap.user}
