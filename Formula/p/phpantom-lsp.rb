@@ -1,12 +1,13 @@
 class PhpantomLsp < Formula
   desc "Fast PHP language server written in Rust"
-  homepage "https://github.com/AJenbo/phpantom_lsp"
+  homepage "https://github.com/PHPantom-dev/phpantom_lsp"
   url "https://github.com/AJenbo/phpantom_lsp/archive/refs/tags/0.10.0.tar.gz"
   sha256 "20db6d1a0e709ada6beee420323c979a5245ba1949c88824f1cc4d624b31bec7"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c80a88c12c53cc0cdba336aa04760ef79e68e732682309911685c147aefacaab"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ffe7793147621e4de7cf4c9bcd71df3852402698557214043dd73050f10b041"
   end
 
   depends_on "rust" => :build
