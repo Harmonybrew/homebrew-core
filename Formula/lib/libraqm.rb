@@ -8,7 +8,8 @@ class Libraqm < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5528e9bdbc2b8acc480231312aa8fd54ab33e8562caf3808a6b1b98856d596e5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b3cf2a424d685ea9a17bc8207a1a5087c688e1358d9824fcd199ed6786f38dc"
   end
 
   depends_on "meson" => :build
@@ -35,7 +36,7 @@ class Libraqm < Formula
 
     system ENV.cc, "test.c",
                    "-I#{include}",
-                   "-I#{Formula["freetype"].include/"freetype2"}",
+                   "-I#{formula_opt_include("freetype")/"freetype2"}",
                    "-o", "test"
     system "./test"
   end
