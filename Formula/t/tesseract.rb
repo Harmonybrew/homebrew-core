@@ -14,7 +14,8 @@ class Tesseract < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f64b7e25875021b1c49bfd10f0ef0d88f48a9a97540a0a57903cfab40c13db28"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6053e2d713ed57f4eea5a644b63a1ec50121f11f0bc1c75c90cff3dcb282245"
   end
 
   depends_on "autoconf" => :build
