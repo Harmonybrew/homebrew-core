@@ -8,7 +8,8 @@ class LtexLsPlus < Formula
   head "https://github.com/ltex-plus/ltex-ls-plus.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3329fa7c965509e72585e6d8a8dfdf773a834c30ab008f04724021983deb7be"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "213f9d8991efaad7015bf121ec416d1d22327cf6366f1ce69f6aca92ef3b3765"
   end
 
   depends_on "maven" => :build
@@ -18,13 +19,19 @@ class LtexLsPlus < Formula
   def install
     # Fix build with `openjdk` 20.
     # Reported upstream at https://github.com/valentjn/ltex-ls/issues/244.
-    inreplace "pom.xml", "<arg>-Werror</arg>", ""
+    # Upstream dropped this workaround when it switched the stable source to the
+    # release `-src` tarball. Our stable `url` is still the GitHub tag archive
+    # (hard constraint: keep `url`/`sha256` unchanged), so keep the workaround on
+    # OHOS to preserve the existing OHOS build behaviour.
+    if OS.ohos?
+      inreplace "pom.xml", "<arg>-Werror</arg>", ""
+    end
 
-    ENV.prepend_path "PATH", Formula["python@3.14"].opt_libexec/"bin"
+    ENV.prepend_path "PATH", formula_opt_libexec("python@3.14")/"bin"
     ENV["JAVA_HOME"] = Language::Java.java_home
     ENV["TMPDIR"] = buildpath
 
-    system "python3.14", "-u", "tools/createCompletionLists.py"
+    system python3, "-u", "tools/createCompletionLists.py"
 
     system "mvn", "-B", "-e", "-DskipTests", "package"
 
