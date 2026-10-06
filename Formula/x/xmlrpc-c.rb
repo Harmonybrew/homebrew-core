@@ -6,7 +6,8 @@ class XmlrpcC < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f323a480912b121d373d5394974b78fd4e51b821c508018c4ffaed7613916db"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8a51a469cdd4d1f795eb4d8b3a22a8e7cb07d2bdad737ab117bd728afef9570"
   end
 
   depends_on "pkgconf" => :build
@@ -21,9 +22,7 @@ class XmlrpcC < Formula
 
     ENV.deparallelize
     # --enable-libxml2-backend to lose some weight and not statically link in expat
-    system "./configure", "--enable-libxml2-backend",
-                          "--prefix=#{prefix}"
-
+    system "./configure", "--enable-libxml2-backend", *std_configure_args
     # xmlrpc-config.h cannot be found if only calling make install
     system "make"
     system "make", "install"
