@@ -6,15 +6,22 @@ class StripeCli < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b999b780357c032da729d6b655bb26043d43b454f461a008ff1a6ff3aa3d1563"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7858f1a31da57e4c63579c77018193b4bc86647437edc93410582f197dec4357"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     # See configuration in `.goreleaser` directory
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"
-    ldflags = %W[-s -w -X github.com/stripe/stripe-cli/pkg/version.Version=#{version}]
+    ldflags = %W[-X github.com/stripe/stripe-cli/pkg/version.Version=#{version}]
     system "go", "build", *std_go_args(ldflags:, output: bin/"stripe"), "cmd/stripe/main.go"
 
     generate_completions_from_executable(bin/"stripe", "completion", "--write-to-stdout", "--shell")
