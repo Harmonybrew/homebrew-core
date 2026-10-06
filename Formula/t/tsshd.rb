@@ -6,7 +6,8 @@ class Tsshd < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "11182d803635f1808ac10c4256cebf366129119ef0b0b7519fc68f3c502f23da"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "972d94847637a7012c70309d3e7ea56d777093879a7411cff0ae796fb1a513a6"
   end
 
   depends_on "go" => :build
