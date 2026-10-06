@@ -14,8 +14,11 @@ class Mpg123 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e741df86b9f76e2c76f14dbe802b7ef6f5dc5ae9f4c985eebc4f05b79bfa308"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a43e11c672a0be955c68fe86c00d713fd223a4e1ac1b29edc867314c2d3e539c"
   end
+
+  deny_network_access!
 
   def install
     args = %w[
