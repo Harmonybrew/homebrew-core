@@ -7,7 +7,8 @@ class Libxmi < Formula
   license "GPL-2.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3430842cc41ac3cc0d05ccc12f802249e76b2e204ce07d76ac824fd842e6e734"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f9cefa791499d4e37b6811a03ad1a5036d0120d66145b617d2744d91adfa3d8"
   end
 
   on_system :linux, macos: :ventura_or_newer do
@@ -17,6 +18,9 @@ class Libxmi < Formula
   end
 
   def install
+    # Workaround to avoid C23
+    ENV["ac_cv_prog_cc_c23"] = "no"
+
     system "autoreconf", "--force", "--install", "--verbose" if OS.linux? || (OS.mac? && MacOS.version >= :ventura)
     system "./configure", "--disable-debug", "--disable-dependency-tracking",
                           "--prefix=#{prefix}", "--infodir=#{info}"
