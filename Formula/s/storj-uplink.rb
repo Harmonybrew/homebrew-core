@@ -18,13 +18,20 @@ class StorjUplink < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "805589c85ba0690d43b5e2ebcbb4be5da14378ca1d0c9b3ce9c6d0a84bc31ae8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c65ef47054743cd0c7c6e475406717f58f8552f6d2c2adac9645a96c0d8d290"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w", output: bin/"uplink"), "./cmd/uplink"
+    system "go", "build", *std_go_args(output: bin/"uplink"), "./cmd/uplink"
   end
 
   test do
