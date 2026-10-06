@@ -9,7 +9,8 @@ class Taglib < Formula
   head "https://github.com/taglib/taglib.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c36a8cfec5f84a542df1302819d631a483a2b696b0bfe6f66706db26a917b7dd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e38cd96c8895802b3b1e6654f48976321e60396700585ddcef341b56d3676534"
   end
 
   depends_on "cmake" => :build
