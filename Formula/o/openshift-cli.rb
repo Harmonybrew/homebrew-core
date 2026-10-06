@@ -13,7 +13,8 @@ class OpenshiftCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d73c7fd6811c680066566c508b2f8cee278bd2b117bc281598696c35bb1f5ec"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a38f54e04095e8b37cab03d8abb5cd12569b902150117ef01262e0bf76c3e0d4"
   end
 
   depends_on "go" => :build
