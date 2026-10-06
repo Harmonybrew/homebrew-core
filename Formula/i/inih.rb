@@ -8,7 +8,8 @@ class Inih < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c514373a058dd5da8568edc9341a41076f5920db8efabd1c65aa69f7e5034ae1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "be5c017c0fdde60e913b62a9791a6df134d84ce362e306526e5153ee80bacb12"
   end
 
   depends_on "meson" => :build
