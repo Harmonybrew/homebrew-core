@@ -9,7 +9,8 @@ class AwsSamCli < Formula
   head "https://github.com/aws/aws-sam-cli.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba9210f0db02a7f92bcbdb034598ed944754a0e0e39c8f301dc3e6262d9706b0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca5de2bba16ae8edba88d8fb6aa2cd9ffd5f706ebf1cd497f700ec558f2fa387"
   end
 
   depends_on "cmake" => :build # for `awscrt`
@@ -399,7 +400,6 @@ class AwsSamCli < Formula
   def install
     ENV["AWS_CRT_BUILD_USE_SYSTEM_LIBCRYPTO"] = "1"
 
-    python3 = "python3.14"
     venv = virtualenv_create(libexec, python3, system_site_packages: false)
     venv.pip_install resources.reject { |r| ["awscrt", "aws-lambda-rie"].include?(r.name) }
     # CPU detection is available in AWS C libraries
@@ -416,7 +416,7 @@ class AwsSamCli < Formula
         with_env(CGO_ENABLED: "0", GOOS: "linux", GOARCH: goarch) do
           output = rapid_dir/"aws-lambda-rie-#{arch}"
           rm(output)
-          system "go", "build", "-buildvcs=false", *std_go_args(ldflags: "-s -w", output:), "./cmd/aws-lambda-rie"
+          system "go", "build", "-buildvcs=false", *std_go_args(output:), "./cmd/aws-lambda-rie"
         end
       end
     end
