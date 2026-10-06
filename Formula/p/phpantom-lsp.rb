@@ -6,7 +6,8 @@ class PhpantomLsp < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c80a88c12c53cc0cdba336aa04760ef79e68e732682309911685c147aefacaab"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ffe7793147621e4de7cf4c9bcd71df3852402698557214043dd73050f10b041"
   end
 
   depends_on "rust" => :build
