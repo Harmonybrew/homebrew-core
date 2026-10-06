@@ -12,25 +12,31 @@ class Codewhale < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "29c43bcbab211fb8d726a696245eb46bc807030c27c5c6dc2860a498eb79e5e6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a643169f205e10d8f8c84218aab1657b460b150b512d22303db56bfa5e7ecf8d"
   end
 
   depends_on "rust" => :build
 
   def install
-    # rquickjs-sys doesn't ship pre-built bindings for aarch64-unknown-linux-ohos.
-    # Enable the bindgen feature so bindings are generated at build time.
-    # The feature propagates: rquickjs/bindgen → rquickjs-core/bindgen → rquickjs-sys/bindgen.
-    inreplace "Cargo.toml",
-              'rquickjs = { version = "0.12", features = ["futures"] }',
-              'rquickjs = { version = "0.12", features = ["futures", "bindgen"] }'
+    if OS.ohos?
+      # rquickjs-sys doesn't ship pre-built bindings for aarch64-unknown-linux-ohos.
+      # Enable the bindgen feature so bindings are generated at build time.
+      # The feature propagates: rquickjs/bindgen → rquickjs-core/bindgen → rquickjs-sys/bindgen.
+      inreplace "Cargo.toml",
+                'rquickjs = { version = "0.12", features = ["futures"] }',
+                'rquickjs = { version = "0.12", features = ["futures", "bindgen"] }'
 
-    # std_cargo_args hardcodes --locked, which would reject the Cargo.toml
-    # change above.  Build args manually without --locked.
-    cargo_args = ["--jobs", ENV.make_jobs.to_s, "--root=#{prefix}"]
+      # std_cargo_args hardcodes --locked, which would reject the Cargo.toml
+      # change above.  Build args manually without --locked.
+      cargo_args = ["--jobs", ENV.make_jobs.to_s, "--root=#{prefix}"]
 
-    system "cargo", "install", *cargo_args, "--path=crates/cli"
-    system "cargo", "install", *cargo_args, "--path=crates/tui"
+      system "cargo", "install", *cargo_args, "--path=crates/cli"
+      system "cargo", "install", *cargo_args, "--path=crates/tui"
+    else
+      system "cargo", "install", *std_cargo_args(path: "crates/cli")
+      system "cargo", "install", *std_cargo_args(path: "crates/tui")
+    end
   end
 
   test do
