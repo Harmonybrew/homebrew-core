@@ -9,13 +9,20 @@ class Bat < Formula
   head "https://github.com/sharkdp/bat.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2910db5804229507999607541de0e46408cae53f08065e61fd2446238a100e00"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca276fa66ae080f235ceeedbc1eecf629729fee566d2868d59c8ec14c342b6db"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "libgit2"
   depends_on "oniguruma"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     ENV["LIBGIT2_NO_VENDOR"] = "1"
@@ -37,8 +44,8 @@ class Bat < Formula
     assert_match "Homebrew test", output
 
     [
-      Formula["libgit2"].opt_lib/shared_library("libgit2"),
-      Formula["oniguruma"].opt_lib/shared_library("libonig"),
+      formula_opt_lib("libgit2")/shared_library("libgit2"),
+      formula_opt_lib("oniguruma")/shared_library("libonig"),
     ].each do |library|
       assert Utils.binary_linked_to_library?(bin/"bat", library),
              "No linkage with #{library.basename}! Cargo is likely using a vendored version."
