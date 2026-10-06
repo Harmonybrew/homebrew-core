@@ -7,7 +7,8 @@ class Libsamplerate < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa43af35609ee75d729b8e1aa1c2a27883dca28ce0d6948673e5504796475e32"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a1342e81c1d03fa43e7f115210426d9d1a669e68cd036ea11b6e8a3822a0f63"
   end
 
   depends_on "cmake" => :build
