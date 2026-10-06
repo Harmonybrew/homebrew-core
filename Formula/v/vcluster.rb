@@ -16,7 +16,8 @@ class Vcluster < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac97350ab207a47ec0b772053b93cde62416aa3e557342c672f92dff7f87a917"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b90f84ba5c1367be0d12d25a99abdb41e72d0c65e2907f8f1a088c88e54680b8"
   end
 
   depends_on "go" => :build
