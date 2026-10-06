@@ -6,7 +6,8 @@ class Libmodbus < Formula
   license "LGPL-2.1-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1130a80aa446e8dc5c714ab4d49da8c8705cefe03760719d1d1570e82496f0d1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "65daefb5d86c908eb3d405b3d02e4bd2cbebd62b78fb883a8b564430fac006a4"
   end
 
   head do
