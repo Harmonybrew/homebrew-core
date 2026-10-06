@@ -7,14 +7,20 @@ class Pscale < Formula
   head "https://github.com/planetscale/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa9a9ded3324b96b5b78eb699a650e25cd37baa3766f37c66c38f233bbd5f483"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0475f4ab2f7382e9e8c2e95ab1a57d55b593cdc127d058beea4dd05fdf9c8e2a"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601}"
-    system "go", "build", *std_go_args(ldflags:), "./cmd/pscale"
+    system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/pscale"
 
     generate_completions_from_executable(bin/"pscale", shell_parameter_format: :cobra)
   end
