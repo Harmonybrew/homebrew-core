@@ -9,7 +9,8 @@ class Libssh < Formula
   head "https://git.libssh.org/projects/libssh.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "37f8b8fff0a11965ec46bf2924782622d78c4d2b1f036dd737af244ada92b033"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9724d963922e58912b3036dd994798adb7db3a76e8bcdbd7b2c231df2a44c5f2"
   end
 
   depends_on "cmake" => :build
@@ -19,8 +20,14 @@ class Libssh < Formula
     depends_on "zlib-ng-compat"
   end
 
-  patch do
-    file "Patches/libssh/getpass_fix.patch"
+  deny_network_access!
+
+  # Harmonybrew-specific: OpenHarmony has no usable getpass(3), so the X11
+  # example must use libssh's own ssh_getpass() instead.
+  if OS.ohos?
+    patch do
+      file "Patches/libssh/getpass_fix.patch"
+    end
   end
 
   def install
