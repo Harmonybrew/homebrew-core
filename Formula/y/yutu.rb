@@ -1,6 +1,6 @@
 class Yutu < Formula
   desc "MCP server and CLI for YouTube"
-  homepage "https://github.com/eat-pray-ai/yutu"
+  homepage "https://yutu.ifor.dev"
   url "https://github.com/eat-pray-ai/yutu/archive/refs/tags/v0.10.10.tar.gz"
   sha256 "1439e051f13b3471000400b714ee801170b68f255806c88fad1b7183dbe39ab7"
   license "Apache-2.0"
@@ -12,15 +12,21 @@ class Yutu < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "afe64ce96cf6ff88cd4f33df005b98e0cc50a6bb416ee4ad023b7d41a562af9c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a1dc83ea79df0cd1fa6497d187c60f646f894c02b953d288773ed214fae4ec6"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     mod = "github.com/eat-pray-ai/yutu/cmd"
     ldflags = %W[
-      -s -w
       -X #{mod}.Os=#{OS.mac? ? "darwin" : "linux"}
       -X #{mod}.Arch=#{Hardware::CPU.arch}
       -X #{mod}.Version=v#{version}
