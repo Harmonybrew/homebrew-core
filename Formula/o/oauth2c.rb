@@ -7,15 +7,20 @@ class Oauth2c < Formula
   head "https://github.com/cloudentity/oauth2c.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "65a8dee5db3d731d4f0d7969e5a256515111528b24182b5094c907e537e71299"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "18f2c6e195c337f7eb4de85fb29d790c388431b9863d9cda2cc10adcba8956a0"
   end
 
   depends_on "go" => :build
 
-  def install
-    ldflags = "-s -w -X main.commit= -X main.version=#{version} -X main.date=#{time.iso8601}"
+  allow_network_access! :test
 
-    system "go", "build", *std_go_args(ldflags:)
+  def fetch
+    system "go", "mod", "download"
+  end
+
+  def install
+    system "go", "build", *std_go_args(ldflags: :goreleaser)
 
     generate_completions_from_executable(bin/"oauth2c", shell_parameter_format: :cobra)
   end
