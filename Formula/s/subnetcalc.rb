@@ -7,13 +7,21 @@ class Subnetcalc < Formula
   head "https://github.com/dreibh/subnetcalc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0bb1149d257a39a4aceaed77dc8ce5dd69ca29f9fdd4802c232c36e417ba67a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "463d6b12baa4171cf8da033fcd5edbbdeceb93826b127e543f48b6c984149a1a"
   end
 
   depends_on "cmake" => :build
-  depends_on "gettext"
+  # OHOS has no system libintl, so gettext must stay a runtime dependency here
+  # (upstream only needs it at build time on Linux and adds it on macOS).
+  depends_on "gettext" if OS.ohos?
+  depends_on "gettext" => :build unless OS.ohos?
   depends_on "libidn2"
   depends_on "libmaxminddb"
+
+  on_macos do
+    depends_on "gettext"
+  end
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
