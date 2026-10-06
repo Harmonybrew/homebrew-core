@@ -7,7 +7,8 @@ class Stow < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "80e80b7d097f97839e6d15a46fc6ef7c52aa828870281f4c519ce605e6a8c5c7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "48915e75e823ad5f4fe02dcf36f618d3fce123add8f017409f754246cd0bb2da"
   end
 
   uses_from_macos "perl"
