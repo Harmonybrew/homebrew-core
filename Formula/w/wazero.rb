@@ -11,7 +11,8 @@ class Wazero < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee50e2f0ae40001b6d2ab589e06b7b82b69246b14121cea7370d178b0b368ed7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eeb423216e935ebeccfb27b8bb476b73a38ee95acb37e7fc9a624c5b240c5dd4"
   end
 
   depends_on "go" => :build
