@@ -7,7 +7,8 @@ class SpanLite < Formula
   head "https://github.com/martinmoene/span-lite.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "550dc4754e245d5cb6d0938fae34c8d84e950b1ca264548e9a3fe521453228a4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "805b3e633a9c2f1d334ba5f0f3e533dce8d5d89d68c6af731d838d1f4d84ad84"
   end
 
   depends_on "cmake" => :build
