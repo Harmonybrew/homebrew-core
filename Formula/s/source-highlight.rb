@@ -14,7 +14,8 @@ class SourceHighlight < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8dfb366b3b73dac764b0a183cb3c44ba94bdede705bf6a0aef0f26eda53cc30f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4fc7dacd1d370eac036195ff5ff9749d044358bd482ea1991d566d298e559307"
   end
 
   depends_on "boost"
