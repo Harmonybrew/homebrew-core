@@ -7,19 +7,24 @@ class Protolint < Formula
   head "https://github.com/yoheimuta/protolint.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b42638ba35681043dfee9e60e484cfb1021162eef51e5f0cd522966e2420a45f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d55507b22ddd0fd7066c3735331607b09f72a0802d47f0e0d9f8e1f7619e78c"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     protolint_ldflags = %W[
-      -s -w
       -X github.com/yoheimuta/protolint/internal/cmd.version=#{version}
       -X github.com/yoheimuta/protolint/internal/cmd.revision=#{tap.user}
     ]
     protocgenprotolint_ldflags = %W[
-      -s -w
       -X github.com/yoheimuta/protolint/internal/cmd/protocgenprotolint.version=#{version}
       -X github.com/yoheimuta/protolint/internal/cmd/protocgenprotolint.revision=#{tap.user}
     ]
