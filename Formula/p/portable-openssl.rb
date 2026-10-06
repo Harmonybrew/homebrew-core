@@ -2,7 +2,7 @@ require File.expand_path("../../Abstract/portable-formula", __dir__)
 
 class PortableOpenssl < PortableFormula
   desc "Cryptography and SSL/TLS Toolkit"
-  homepage "https://openssl.org/"
+  homepage "https://openssl-library.org"
   url "https://github.com/openssl/openssl/releases/download/openssl-3.6.5/openssl-3.6.5.tar.gz"
   mirror "https://www.openssl.org/source/openssl-3.6.5.tar.gz"
   mirror "http://fresh-center.net/linux/misc/openssl-3.6.5.tar.gz"
@@ -15,7 +15,8 @@ class PortableOpenssl < PortableFormula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "25ebfadc3f473d157fb3745e15aa17c18cf312482c09664c6eb9f44384577fec"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0416c87687d472aa52ac22e1548d3cb86376a265b1731f9838d0697f412453c6"
   end
 
   resource "cacert" do
@@ -24,14 +25,8 @@ class PortableOpenssl < PortableFormula
     sha256 "a41b5d356aea97a529fe27e0f7316d2f9d946d75927476cf9cf1b90637d00505"
 
     livecheck do
-      url "https://curl.se/ca/cadate.t"
-      regex(/^#define\s+CA_DATE\s+(.+)$/)
-      strategy :page_match do |page, regex|
-        match = page.match(regex)
-        next if match.blank?
-
-        Date.parse(match[1]).iso8601
-      end
+      url "https://curl.se/docs/caextract.html"
+      regex(/href=.*?cacert[._-](\d{4}-\d{2}-\d{2})\.pem/i)
     end
   end
 
@@ -92,7 +87,7 @@ class PortableOpenssl < PortableFormula
   end
 
   test do
-    (testpath/"test.c").write <<~EOS
+    (testpath/"test.c").write <<~C
       #include <openssl/evp.h>
       #include <stdio.h>
       #include <string.h>
@@ -112,7 +107,7 @@ class PortableOpenssl < PortableFormula
           printf("%02x", md[i]);
         return 0;
       }
-    EOS
+    C
     system ENV.cc, "test.c", "-L#{lib}", "-lcrypto", "-o", "test"
     assert_equal "717ac506950da0ccb6404cdd5e7591f72018a20cbca27c8a423e9c9e5626ac61",
                  shell_output("./test 'This is a test string'")
