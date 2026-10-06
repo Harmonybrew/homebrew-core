@@ -6,16 +6,23 @@ class Utftex < Formula
   license "GPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b07637ae586ce829e5b1d642c62e907ea4efd3c970b42bb8a0941ffb73f232da"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "577c29025674ba3aa566c7f2c00bcd124fa792ef37386062ef744d33143e040e"
   end
 
-  depends_on "autoconf" => :build
-  depends_on "automake" => :build
-  depends_on "libtool" => :build
+  # OHOS builds from the GitHub source archive, which has no generated
+  # `configure`, so the autotools are needed for stable builds too (upstream's
+  # release tarball ships `configure` and does not depend on them).
+  depends_on "autoconf" => :build if OS.ohos?
+  depends_on "automake" => :build if OS.ohos?
+  depends_on "libtool" => :build if OS.ohos?
 
   def install
-    system "./autogen.sh"
-    system "./configure", *std_configure_args, "--disable-silent-rules"
+    # OHOS builds from the source archive and must run `autogen.sh` to generate
+    # the build system; upstream's release tarball already ships the generated
+    # `configure`.
+    system "./autogen.sh" if OS.ohos?
+    system "./configure", "--disable-silent-rules", *std_configure_args
     system "make", "install"
   end
 
