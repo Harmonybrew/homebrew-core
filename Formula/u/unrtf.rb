@@ -8,13 +8,17 @@ class Unrtf < Formula
   head "https://hg.savannah.gnu.org/hgweb/unrtf/", using: :hg
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d690a0bdfed5b640f02a3e9019dfc84cb6562ae6a96625092645654494690f76"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4d8305e733b6fa2b637461daef0b71324c635d16b5e93288c4a6d5fb5c1bdc0"
   end
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
 
   def install
+    # C23 treats the upstream's unprototyped function pointers as zero-argument functions
+    ENV["ac_cv_prog_cc_c23"] = "no"
+
     system "./bootstrap"
     args = %W[--prefix=#{prefix}]
     args << "LIBS=-liconv" if OS.mac?
