@@ -6,7 +6,8 @@ class Nanoarrow < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "db4d5b7004da3674c21f4f9b486f1fbc709eaff91acbc79f0f874a3f054ee571"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a444ed61bfddf3c256c546d62823f6b445681325839ca26f8e2c1aebbcdea2e"
   end
 
   depends_on "cmake" => :build
