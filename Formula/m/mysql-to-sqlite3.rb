@@ -9,7 +9,8 @@ class MysqlToSqlite3 < Formula
   head "https://github.com/techouse/mysql-to-sqlite3.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "18d7d3fb1c89c922bdaf718c938b881171dd829dc6b23dc0bd698453c1382998"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7322c5d4c136eff7d1f3b932335275eb3b21ebd4ee92fa293aff30511dca9a3c"
   end
 
   depends_on "python@3.14"
