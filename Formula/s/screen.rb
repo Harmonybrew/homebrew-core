@@ -9,7 +9,8 @@ class Screen < Formula
   head "https://git.savannah.gnu.org/git/screen.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec4655d52313b56e2ab6c0280b14d96ac121823f1e61cf88da8a1da39a220689"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a17997f6b7403dac7dd486b759d94b1e0504e2c8e4ccdf77ab703b09a92f21d"
   end
 
   depends_on "autoconf" => :build
