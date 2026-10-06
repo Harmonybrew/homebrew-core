@@ -6,15 +6,25 @@ class Rustledger < Formula
   license "GPL-3.0-only"
   head "https://github.com/rustledger/rustledger.git", branch: "main"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "435b03177a8a43887f63acb4d728b205334ff51fe1ab1eeaf1859ded795cffea"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eec8cf59b3d7611e83c21ee912a1a25750b5d79e2f3c705c9af8d896dbadc194"
   end
 
   depends_on "rust" => :build
 
-  def install
-    ENV.append "RUSTFLAGS", "-C link-arg=-Wl,-ld_classic" if OS.mac?
+  deny_network_access!
 
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
+  def install
     system "cargo", "install", *std_cargo_args(path: "crates/rustledger")
     system "cargo", "install", *std_cargo_args(path: "crates/rustledger-lsp")
 
