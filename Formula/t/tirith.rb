@@ -12,7 +12,8 @@ class Tirith < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e3b19287da09a881e519db6f64d74de67f009d7235dcceedadcc4e5b044bc84"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fba1bc079c4a8a3789f21507929b3bcad94a1c98624e790f97b32e60451089c8"
   end
 
   depends_on "rust" => :build
