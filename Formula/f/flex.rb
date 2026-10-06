@@ -16,7 +16,8 @@ class Flex < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "764604e200abceb433be38a8c29df3a7399364e1a61018cb6814680ea3086598"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "78df1c5477d2e213f39bbe8895deeba7dbe5cd773205b2c22b8c95e82485aa38"
   end
 
   head do
