@@ -7,14 +7,20 @@ class McpGrafana < Formula
   head "https://github.com/grafana/mcp-grafana.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b80e9758a522802d1d325099a020777f4776b94bf3b6cd46d29dd13893af183"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e61ccb2c3452f6afc17e90e1c388d154ab190232050718e8d4fc9bd15a4ef11f"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.commit=#{tap.user} -X main.date=#{time.iso8601}"
-    system "go", "build", *std_go_args(ldflags:), "./cmd/mcp-grafana"
+    system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/mcp-grafana"
   end
 
   test do
