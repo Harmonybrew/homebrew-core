@@ -7,14 +7,20 @@ class Tock < Formula
   head "https://github.com/kriuchkov/tock.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4147df88b704512f3109b856ffd23438ff87a7cdc500d1fc2822124f96f320f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d70a0e8001ce94e42d316c588da61e60ebfee43d5616136e17abc06a479796ce"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/kriuchkov/tock/internal/app/commands.version=#{version}
       -X github.com/kriuchkov/tock/internal/app/commands.commit=#{tap.user}
       -X github.com/kriuchkov/tock/internal/app/commands.date=#{Date.today}
