@@ -8,7 +8,8 @@ class GdkPixbuf < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f420ab7a3339bb7e0a5d09564c328b2cda0df11ca706a4b572dcc071a821605"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "991aa274c3cc78c7aec485f74cd11733d6c81637b87371930a776afd15467c20"
   end
 
   depends_on "docutils" => :build # for rst2man
