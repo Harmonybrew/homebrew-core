@@ -14,7 +14,8 @@ class Libgit2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a7a4de5640f3b19153593747370035a3a83a3d014e3cc0bddc9d0ba17c262cb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5abe2591de3346786440921bf549dfc7d88d6a1977dc4ff924ce9d58aec02c97"
   end
 
   depends_on "cmake" => :build
@@ -27,6 +28,8 @@ class Libgit2 < Formula
     depends_on "pcre2" # Uses regcomp_l on macOS which needs xlocale.h
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     # Remove bundled libraries
