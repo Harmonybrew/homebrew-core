@@ -7,14 +7,21 @@ class Syft < Formula
   head "https://github.com/anchore/syft.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8090b15fa1586cc696f62828753fb1587b6a328c7083a6bd1e257c1d12bcc6aa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5331b11cb187c6b3a1323a23a420ebcad929baa487456498f9d9a459d3c3f489"
   end
 
   depends_on "go" => :build
 
+  # `test do` block downloads a test fixture resource
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X main.version=#{version}
       -X main.gitCommit=#{tap.user}
       -X main.buildDate=#{time.iso8601}
@@ -32,7 +39,8 @@ class Syft < Formula
     end
 
     testpath.install resource("homebrew-micronaut.cdx.json")
-    output = shell_output("#{bin}/syft convert #{testpath}/micronaut.json")
+    # Redirect stderr so the progress UI does not engage on the sandbox PTY and hang
+    output = shell_output("#{bin}/syft convert #{testpath}/micronaut.json 2>/dev/null")
     assert_match "netty-codec-http2  4.1.73.Final  UnknownPackage", output
 
     assert_match version.to_s, shell_output("#{bin}/syft --version")
