@@ -19,7 +19,8 @@ class VampPluginSdk < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e22c827404922a16372a7777f06792c3defcad73c96c1acca37b5b7cf8e0daa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f9c73bc5690e03dfed396faed34b532e60735002b3a428d3448e0d499222caef"
   end
 
   depends_on "automake" => :build
