@@ -7,7 +7,8 @@ class Oauth2l < Formula
   head "https://github.com/google/oauth2l.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a8ce837c606177ba2a48ed14c380515a0d3a841fd35976583275535e2abc5cce"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d021b83fd8331148bd34c1719d0304eb46ac306a79dca92d9a5a15d5c5c1539f"
   end
 
   depends_on "go" => :build
