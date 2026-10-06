@@ -13,7 +13,8 @@ class Linkerd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f7437df2498443cecbf6c526d785df492ef5cd243b06cf7bf13e24b3b16d464"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "29d537601c42753a5b65cf5121437b0b696221e0bd1a12f1e4610bd3333fe9a4"
   end
 
   depends_on "go" => :build
@@ -22,6 +23,12 @@ class Linkerd < Formula
   patch do
     url "https://raw.githubusercontent.com/Homebrew/homebrew-core/1cf441a0/Patches/linkerd/stable-2.14.10.patch"
     sha256 "0d634f7ca5036e75435a10318f3e6a7d6a5c40ee0c21689a5f1814dbc5ba6911"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
   end
 
   def install
