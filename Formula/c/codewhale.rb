@@ -12,7 +12,8 @@ class Codewhale < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "29c43bcbab211fb8d726a696245eb46bc807030c27c5c6dc2860a498eb79e5e6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a643169f205e10d8f8c84218aab1657b460b150b512d22303db56bfa5e7ecf8d"
   end
 
   depends_on "rust" => :build
