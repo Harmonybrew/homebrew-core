@@ -24,7 +24,8 @@ class Bind < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba9e25047cc460b772f1256e41f1deed179627f7ce300c84353e92b2b759c32a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "11421d173090ec5adcf0b09db6c96ed7ee941930a10eb81659b92fae38e31c8c"
   end
 
   head do
@@ -39,6 +40,9 @@ class Bind < Formula
 
   depends_on "pkgconf" => :build
 
+  # Upstream requires jemalloc; our OHOS build keeps its dependency set
+  # unchanged and has never linked it, so hide it on OHOS.
+  depends_on "jemalloc" unless OS.ohos?
   depends_on "json-c"
   depends_on "libidn2"
   depends_on "libnghttp2"
@@ -73,8 +77,8 @@ class Bind < Formula
         "--sysconfdir=#{pkgetc}",
         "--localstatedir=#{var}",
         "--with-json-c",
-        "--with-libidn2=#{Formula["libidn2"].opt_prefix}",
-        "--with-openssl=#{Formula["openssl@3"].opt_prefix}",
+        "--with-libidn2=#{formula_opt_prefix("libidn2")}",
+        "--with-openssl=#{formula_opt_prefix("openssl@3")}",
         "--without-lmdb",
       ]
 
