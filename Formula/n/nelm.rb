@@ -14,7 +14,8 @@ class Nelm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8bf7511e0a93c8c1573e1afc6664ae2e1c5e5cfba5f86dcd1ffd6b860d91b297"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5363f2793f0cbfb00b502f72fbb8a32bb2ae0115923aa82870e310c826f9695"
   end
 
   depends_on "go" => :build
