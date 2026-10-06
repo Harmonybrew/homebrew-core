@@ -13,7 +13,8 @@ class AlsaLib < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4204eb1001e98bf8121fcab22bc6c57259f29b5c2ef832f60d925253ccd6b584"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "553296afab474eb05aad3952a4059a3a056518fde705e03ebc952062e9ea2df0"
   end
 
   depends_on :linux
