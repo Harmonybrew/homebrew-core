@@ -8,12 +8,15 @@ class Libnsl < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f21bff6cdd522d90a19fa791b161fa40520b2556f083d01fddc86513e4f5fe39"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b64dd234e153a1cd04ed825ac67cc2b4bee808b0bb0319b047db264d770c0a7b"
   end
 
   depends_on "pkgconf" => :build
   depends_on "libtirpc"
-  depends_on "gettext"
+  # OHOS's musl-based libc has no GNU gettext, so link the libintl shipped by the gettext
+  # formula; glibc (upstream Linux) provides it in libc, so upstream needs no such dependency.
+  depends_on "gettext" if OS.ohos?
   depends_on :linux
 
   link_overwrite "include/rpcsvc"
