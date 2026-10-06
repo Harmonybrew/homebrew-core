@@ -8,7 +8,8 @@ class Pipelight < Formula
   head "https://github.com/crocuda/pipelight.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "81e49f4d52d3df8348dc556a6bf198cdcf56e4187c51d06e6f535b1874081cab"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "507ead77cfc63dce5755d676fe8bc054d26bee80a6d42b44deecbe84c0bc8c4b"
   end
 
   depends_on "rust" => :build
