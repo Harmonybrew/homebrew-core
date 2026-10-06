@@ -8,7 +8,8 @@ class Staticcheck < Formula
   head "https://github.com/dominikh/go-tools.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c1b9e45aecedfa52c53545992a314113ef8f71a45e93651711a7d96cf5a181c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b61c0f73c7d3ce23001a02ec7c5fefd10be50b760fc726adaa31da55a99a3df"
   end
 
   depends_on "go"
