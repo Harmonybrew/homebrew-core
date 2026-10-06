@@ -15,7 +15,8 @@ class Librsvg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "622f2a507247160296e377146a738fe0f8d9de0b551fb01d4d75a3b5de509391"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b8b074c583bd1eb743670a1fd6db6bc9dbe7ab6c7b75e22e9bd34cd0d79cd139"
   end
 
   depends_on "cargo-c" => :build
