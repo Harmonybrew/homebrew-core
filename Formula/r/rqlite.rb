@@ -7,10 +7,17 @@ class Rqlite < Formula
   head "https://github.com/rqlite/rqlite.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0ced5f15e89f3775cf46f65c2e1e78f10bbecb6609e3dd0eb52facf0871db7c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f26540ec89bc935d6b0225736bc618d14ac178038ee3a486d21f06e2461849ea"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     # Workaround to avoid patchelf corruption when cgo is required (for go-sqlite3)
@@ -22,7 +29,6 @@ class Rqlite < Formula
 
     version_ldflag_prefix = "-X github.com/rqlite/rqlite/v#{version.major}"
     ldflags = %W[
-      -s -w
       #{version_ldflag_prefix}/cmd.Commit=unknown
       #{version_ldflag_prefix}/cmd.Branch=master
       #{version_ldflag_prefix}/cmd.Buildtime=#{time.iso8601}
