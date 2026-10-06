@@ -12,7 +12,8 @@ class Patchelf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "62e15560ab8e9b209659f270c2d5982b8ee92a5d70b1dcc47dcf1877cd9143eb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c64923f5199a947e0c0fc453440e286c6c904fc8c1aff9815780d60b6d0f26e3"
   end
 
   head do
@@ -26,6 +27,10 @@ class Patchelf < Formula
     if OS.linux?
       # Fix ld.so path and rpath
       # see https://github.com/Homebrew/linuxbrew-core/pull/20548#issuecomment-672061606
+      # HarmonyOS/musl keeps the dynamic linker that brew's superenv already detects, so skip
+      # this Linuxbrew-only `lib/ld.so` override there (it is a no-op or fails if the symlink
+      # is absent).
+      ENV["HOMEBREW_DYNAMIC_LINKER"] = File.readlink("#{HOMEBREW_PREFIX}/lib/ld.so") unless OS.ohos?
       ENV["HOMEBREW_RPATH_PATHS"] = nil
     end
 
