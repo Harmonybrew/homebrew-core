@@ -15,7 +15,8 @@ class Udptunnel < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "58cc16fe1a2c30c763b9b8fb195fc753bbf64541cba07d5cab8971222aa1ad2b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9731d510f5bbc858df2aafb3f592f981e02975bce03f0886686cdea60e8fa08b"
   end
 
   depends_on "autoconf" => :build
@@ -29,7 +30,7 @@ class Udptunnel < Formula
     # Fix compile with newer Clang
     ENV.append_to_cflags "-Wno-implicit-function-declaration" if DevelopmentTools.clang_build_version >= 1200
 
-    ENV["LIBS"] = "-L#{Formula["libnsl"].opt_lib}" if OS.linux?
+    ENV["LIBS"] = "-L#{formula_opt_lib("libnsl")}" if OS.linux?
 
     system "autoreconf", "--force", "--install", "--verbose"
     system "./configure", "--disable-silent-rules", *std_configure_args
