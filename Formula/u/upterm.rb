@@ -1,20 +1,26 @@
 class Upterm < Formula
   desc "Instant terminal sharing"
-  homepage "https://github.com/owenthereal/upterm"
+  homepage "https://upterm.dev"
   url "https://github.com/owenthereal/upterm/archive/refs/tags/v0.33.0.tar.gz"
   sha256 "c85d427063ccb5fc5fa7e676c104c5bdc64c56a6f03ccbe7ef8d46ccd05d6827"
   license "Apache-2.0"
   head "https://github.com/owenthereal/upterm.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5960438b31c65d9b82acf472034e40be0a642e9b307484eec03952c5f5b9d496"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "041fb17f74e373b2984dbe45c5ef447a2a2cd3de269d5c5aa14ea963ab35c3e9"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/owenthereal/upterm/internal/version.Version=#{version}
       -X github.com/owenthereal/upterm/internal/version.Date=#{time.iso8601}
     ]
