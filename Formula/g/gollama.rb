@@ -7,14 +7,21 @@ class Gollama < Formula
   head "https://github.com/sammcj/gollama.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e81e8d57dbd1934bd314e9d3beeed978623fd21364122b66c6d0b7f576e118f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "521df3576fef9d0bab04e0855e2111e3be30c4c0d8d6e4bd63b2eb78168f76de"
   end
 
   depends_on "go" => :build
   depends_on "ollama" => :test
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.Version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}")
   end
 
   test do
@@ -23,7 +30,7 @@ class Gollama < Formula
     port = free_port
     ENV["OLLAMA_HOST"] = "localhost:#{port}"
 
-    pid = spawn Formula["ollama"].opt_bin/"ollama", "serve"
+    pid = spawn formula_opt_bin("ollama")/"ollama", "serve"
     begin
       sleep 3
       output = shell_output("#{bin}/gollama -h http://localhost:#{port} -s chatgpt")
