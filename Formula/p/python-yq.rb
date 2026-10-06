@@ -10,7 +10,8 @@ class PythonYq < Formula
   head "https://github.com/kislyuk/yq.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c404f796d41b2fb113a9f85ce913d53227e1277f987475baf72a016af078be8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bec50ed6bdae8292b00ab31dd14cb8f8fbb1a990bc0a71cbf8d6bac82d7c2092"
   end
 
   depends_on "libyaml"
