@@ -7,14 +7,22 @@ class Mihomo < Formula
   head "https://github.com/MetaCubeX/mihomo.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4bfc3f5b0c2cc947542c7e777765050c01542ae425f5490d89fad2980b5e2413"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "01eabdaccc259bce11b3d7bbc37af95b8ca56747118d4caeb8d59db4e5f8582f"
   end
 
   depends_on "go" => :build
 
+  # `test do` block binds a local port
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w -buildid=
+      -buildid=
       -X "github.com/metacubex/mihomo/constant.Version=#{version}"
       -X "github.com/metacubex/mihomo/constant.BuildTime=#{time.iso8601}"
     ]
