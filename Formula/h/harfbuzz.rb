@@ -8,7 +8,8 @@ class Harfbuzz < Formula
   head "https://github.com/harfbuzz/harfbuzz.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dc2f06233b6dbd1bd8e42b8b3c44a973fb6f9bc102635941a5e6e5a16e4638b1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "726f452ad39e0d5bcc919a83560aa8802b62ad49e1733f9cd488ee9c2b896d42"
   end
 
   depends_on "gobject-introspection" => :build
@@ -27,6 +28,9 @@ class Harfbuzz < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  # downloads test resources
+  allow_network_access! :test
 
   def install
     args = %w[
@@ -57,6 +61,6 @@ class Harfbuzz < Formula
       shape = pipe_output("#{bin}/hb-shape 270b89df543a7e48e206a2d830c0e10e5265c630.ttf", "സ്റ്റ്").chomp
       assert_equal "[glyph201=0+1183|U0D4D=0+0]", shape
     end
-    system "python3.14", "-c", "from gi.repository import HarfBuzz"
+    system python3, "-c", "from gi.repository import HarfBuzz"
   end
 end
