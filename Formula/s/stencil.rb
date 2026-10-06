@@ -7,15 +7,20 @@ class Stencil < Formula
   head "https://github.com/rgst-io/stencil.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b8b5e0ce8522bb79a8f804496f1cbbdec004b2f22d1394a61cb03df8493a50f"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d71b0cb70def3865022cad79b72d62f6494636ba77d3d51c6dd151c726b6989"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X go.rgst.io/stencil/v2/internal/version.version=#{version}
       -X go.rgst.io/stencil/v2/internal/version.builtBy=#{tap.user}
     ]
