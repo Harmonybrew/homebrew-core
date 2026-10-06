@@ -13,7 +13,8 @@ class Mecab < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c135834979b26b4f6174134145bff7e59937e82138a57f77e1d607208d564807"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dc6db9ce18012faad3281cb6ee5fbdff2fafbb91c883139dd3e108b5cd73bcae"
   end
 
   conflicts_with "mecab-ko", because: "both install mecab binaries"
