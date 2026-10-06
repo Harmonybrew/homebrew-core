@@ -8,7 +8,8 @@ class Libxcb < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "81daab8a2e49b14f132faa99e318d10f4a2a845d839f8262e5f70234f8208a65"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a7780415259ed22b8132b4aa59e0d3fedad84236b4f3d22ac5fe3f4bc020a73"
   end
 
   depends_on "pkgconf" => :build
