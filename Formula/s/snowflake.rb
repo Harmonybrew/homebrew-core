@@ -7,17 +7,23 @@ class Snowflake < Formula
   head "https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d03b56cd1ae929d4fa40fdaa07d93f251bb16078b70d2d13eb573f3fb1aca602"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5215bc5f6ed9b0a5e7c6927a1860c3189afbc306a81801a6d6b8ac8c8f439683"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w"
-    system "go", "build", *std_go_args(ldflags:, output: bin/"snowflake-broker"), "./broker"
-    system "go", "build", *std_go_args(ldflags:, output: bin/"snowflake-client"), "./client"
-    system "go", "build", *std_go_args(ldflags:, output: bin/"snowflake-proxy"), "./proxy"
-    system "go", "build", *std_go_args(ldflags:, output: bin/"snowflake-server"), "./server"
+    system "go", "build", *std_go_args(output: bin/"snowflake-broker"), "./broker"
+    system "go", "build", *std_go_args(output: bin/"snowflake-client"), "./client"
+    system "go", "build", *std_go_args(output: bin/"snowflake-proxy"), "./proxy"
+    system "go", "build", *std_go_args(output: bin/"snowflake-server"), "./server"
 
     man1.install "doc/snowflake-client.1"
     man1.install "doc/snowflake-proxy.1"
