@@ -7,7 +7,8 @@ class Gd < Formula
   revision 7
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3875b4e88da245ce2f613cc1e066cbb708bee3f4cf4563c6e2a51776b22ae8e0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c70cc00527d1b523fac961ea48b793b4b2eb65ec3f06e507d9d86129e479c246"
   end
 
   head do
