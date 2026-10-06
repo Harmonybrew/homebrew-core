@@ -11,8 +11,8 @@ class RRig < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b42d5d8c45570de0e2395553d947baa3f2a6e5fcdba44077fa3408dadf0808bc"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c34be9282571c735a6f0fac6fba1f909386d10f632eb2a476a1ba214dc7b53f7"
   end
 
   depends_on "rust" => :build
