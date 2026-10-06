@@ -1,6 +1,6 @@
 class MemtierBenchmark < Formula
   desc "Redis and Memcache traffic generation and benchmarking tool"
-  homepage "https://github.com/RedisLabs/memtier_benchmark"
+  homepage "https://github.com/redis/memtier_benchmark"
   url "https://github.com/RedisLabs/memtier_benchmark/archive/refs/tags/2.5.1.tar.gz"
   sha256 "9b34e17a0d1d7e70b152eb442c6362161b5b764ce2ea98e97b7c74815bdd90b7"
   # https://github.com/redis/memtier_benchmark/blob/master/debian/copyright
@@ -10,7 +10,8 @@ class MemtierBenchmark < Formula
   ]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0ab31bbd2ab39e5bf9407a3e7852eb0c9e0f5b1d719f637a605d579a26f9986"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ed82f1d81135b5f88c46c77a46bbec30a053bdaa3b4591e15a7b2b5d67362ca"
   end
 
   depends_on "autoconf" => :build
