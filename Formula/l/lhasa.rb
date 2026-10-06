@@ -4,19 +4,34 @@ class Lhasa < Formula
   url "https://github.com/fragglet/lhasa/archive/refs/tags/v0.6.0.tar.gz"
   sha256 "427c47527f11d157380d90e33c86535a3a0e8eb5c7e2cf0278bd6dbfe733fcee"
   license "ISC"
-  head "https://github.com/fragglet/lhasa.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "130abe33592087edfb50748df696b32b0284cc1b0bd0d0b6aa48da19c35a9ca6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27fce0101dc720d18eaf62ffd99b19f03949658cca7bd58ff6d0b2fa70d064da"
   end
 
-  depends_on "autoconf" => :build
-  depends_on "automake" => :build
-  depends_on "libtool" => :build
+  head do
+    url "https://github.com/fragglet/lhasa.git", branch: "master"
+
+    depends_on "autoconf" => :build unless OS.ohos?
+    depends_on "automake" => :build unless OS.ohos?
+    depends_on "libtool" => :build unless OS.ohos?
+  end
+
+  # OHOS builds from the GitHub source archive, which has no generated
+  # `configure`, so the autotools are needed for stable builds too (upstream's
+  # release tarball ships `configure` and only needs them for HEAD).
+  depends_on "autoconf" => :build if OS.ohos?
+  depends_on "automake" => :build if OS.ohos?
+  depends_on "libtool" => :build if OS.ohos?
   depends_on "pkgconf" => :build
 
   def install
-    system "./autogen.sh", "--prefix=#{prefix}"
+    if build.head? || OS.ohos?
+      system "./autogen.sh", "--prefix=#{prefix}"
+    else
+      system "./configure", "--prefix=#{prefix}"
+    end
     system "make", "install"
   end
 
