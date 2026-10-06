@@ -9,7 +9,8 @@ class Virtualenv < Formula
   head "https://github.com/pypa/virtualenv.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "666c2afb57946f4f6675083ce2262c62db225fde52ca3fecfcfbcd40ea1e0fc2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e153cb9ee9c92dc1b70f23308a6c8ffc20813826d67f32217b454b2fb644a32"
   end
 
   depends_on "python@3.14"
@@ -33,6 +34,8 @@ class Virtualenv < Formula
     url "https://files.pythonhosted.org/packages/91/96/0f93e27c9f60a650838f2118159aa115fd5732c0716247917b7ba7ede665/python_discovery-1.6.0.tar.gz"
     sha256 "6393b4eae1be8b2182670635e7baff89ac21cb9f8e86fd1ff40c7b1144febb4c"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources
