@@ -13,7 +13,8 @@ class Jq < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a96de5f2cb3ed74d1241ede0491da7cd445c6ff5ffb77966987ecd3f1c56910"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "82839abe2b74f9122f121bf324d9110e1182a940656316e8cefbd2c00390e09e"
   end
 
   head do
