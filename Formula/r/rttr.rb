@@ -7,7 +7,8 @@ class Rttr < Formula
   head "https://github.com/rttrorg/rttr.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "234fbd672f262b4c1ad8561b04eb97a4623d0eca0a6d2ce4539042f543740662"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eff5fae9cecfc86ce53e38dee3ba69f369612b0e2324407ad56960ee21f92a3e"
   end
 
   depends_on "cmake" => :build
