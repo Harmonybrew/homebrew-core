@@ -11,22 +11,23 @@ class PythonGdbmAT313 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "438e37de2048e314c61bf698e16acb85c8ea94d38327777cca467707f043dd03"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4038bce1a56f192d3d9d75dc5a370859a72bd643be46b368098c73958661405"
   end
+
+  # https://devguide.python.org/versions/#versions
+  deprecate! date: "2029-11-01", because: :deprecated_upstream
+  disable! date: "2030-11-01", because: :deprecated_upstream
 
   depends_on "gdbm"
   depends_on "python@3.13"
-
-  def python3
-    "python3.13"
-  end
 
   def install
     xy = Language::Python.major_minor_version python3
     python_include = if OS.mac?
       Formula["python@#{xy}"].opt_frameworks/"Python.framework/Versions/#{xy}/include/python#{xy}"
     else
-      Formula["python@#{xy}"].opt_include/"python#{xy}"
+      formula_opt_include("python@#{xy}")/"python#{xy}"
     end
 
     (buildpath/"Modules/pyproject.toml").write <<~TOML
@@ -41,18 +42,18 @@ class PythonGdbmAT313 < Formula
       [[tool.setuptools.ext-modules]]
       name = "_gdbm"
       sources = ["_gdbmmodule.c"]
-      include-dirs = ["#{Formula["gdbm"].opt_include}", "#{python_include}/internal"]
+      include-dirs = ["#{formula_opt_include("gdbm")}", "#{python_include}/internal"]
       libraries = ["gdbm"]
-      library-dirs = ["#{Formula["gdbm"].opt_lib}"]
+      library-dirs = ["#{formula_opt_lib("gdbm")}"]
     TOML
 
     (buildpath/"Modules/pyproject.toml").append_lines <<~TOML if OS.linux?
       [[tool.setuptools.ext-modules]]
       name = "_dbm"
       sources = ["_dbmmodule.c"]
-      include-dirs = ["#{Formula["gdbm"].opt_include}", "#{python_include}/internal"]
+      include-dirs = ["#{formula_opt_include("gdbm")}", "#{python_include}/internal"]
       libraries = ["gdbm_compat"]
-      library-dirs = ["#{Formula["gdbm"].opt_lib}"]
+      library-dirs = ["#{formula_opt_lib("gdbm")}"]
       extra-compile-args = ["-DUSE_GDBM_COMPAT", "-DHAVE_GDBM_DASH_NDBM_H"]
     TOML
 
