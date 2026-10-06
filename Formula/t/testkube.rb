@@ -12,15 +12,22 @@ class Testkube < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa13e2e88e88e93040b223dd9327183b17e46d1351a76830592f200dffafe279"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "21e897a71cfdbf11d1adccba3ff40999a8c6dd2e27d34f89e60126041fc5d254"
   end
 
   depends_on "go" => :build
   depends_on "helm"
   depends_on "kubernetes-cli"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version} -X main.builtBy=#{tap.user}"
+    ldflags = "-X main.version=#{version} -X main.builtBy=#{tap.user}"
 
     system "go", "build", *std_go_args(ldflags:, output: bin/"kubectl-testkube"), "./cmd/kubectl-testkube"
     bin.install_symlink "kubectl-testkube" => "testkube"
