@@ -22,7 +22,8 @@ class Zstd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "709be2867d9afa4091f8dd16ad952ddfa1d1913b9ce99bda80b38c1800cd747c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "feb13eeca9cb0791b45a103bc36333016c31d5ee51834646ba615b3fe379794d"
   end
 
   depends_on "cmake" => :build
@@ -33,9 +34,16 @@ class Zstd < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
-    inreplace "lib/common/zstd_deps.h", "!defined(__ANDROID__)", "!defined(__ANDROID__) && !defined(__OHOS__)"
-    inreplace "lib/dictBuilder/cover.c", "!defined(__ANDROID__)", "!defined(__ANDROID__) && !defined(__OHOS__)"
+    # OHOS libc, like the Android NDK, does not expose glibc's qsort_r(),
+    # so mirror the Android NDK guard: skip defining _GNU_SOURCE and let zstd
+    # take its own qsort_r fallback path.
+    if OS.ohos?
+      inreplace "lib/common/zstd_deps.h", "!defined(__ANDROID__)", "!defined(__ANDROID__) && !defined(__OHOS__)"
+      inreplace "lib/dictBuilder/cover.c", "!defined(__ANDROID__)", "!defined(__ANDROID__) && !defined(__OHOS__)"
+    end
 
     # Legacy support is the default after
     # https://github.com/facebook/zstd/commit/db104f6e839cbef94df4df8268b5fecb58471274
