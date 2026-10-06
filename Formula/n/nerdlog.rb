@@ -7,7 +7,8 @@ class Nerdlog < Formula
   head "https://github.com/dimonomid/nerdlog.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc94f34cf2f377b6ccd99b8de210ab2900ef27730aef6f8d6423272d5b215765"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce2a15692fa890fdebf1b4d6a0088ef4995e6dadf5b6df708c78645a217ca5ba"
   end
 
   depends_on "go" => :build
@@ -16,9 +17,14 @@ class Nerdlog < Formula
     depends_on "libx11"
   end
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/dimonomid/nerdlog/version.version=#{version}
       -X github.com/dimonomid/nerdlog/version.commit=#{tap.user}
       -X github.com/dimonomid/nerdlog/version.date=#{time.iso8601}
