@@ -17,7 +17,8 @@ class Sevenzip < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f701b94e2bb4d1dc71e11d8e6e1c929c04fe0242caf3c6882a476cb555e3495a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f76861d121c652571c77328fb96e238249e0a19500a587bc35d77a0f873dda9f"
   end
 
   deny_network_access!
