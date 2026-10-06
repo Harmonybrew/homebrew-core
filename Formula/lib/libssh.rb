@@ -9,7 +9,8 @@ class Libssh < Formula
   head "https://git.libssh.org/projects/libssh.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "37f8b8fff0a11965ec46bf2924782622d78c4d2b1f036dd737af244ada92b033"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9724d963922e58912b3036dd994798adb7db3a76e8bcdbd7b2c231df2a44c5f2"
   end
 
   depends_on "cmake" => :build
