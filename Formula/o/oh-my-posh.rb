@@ -15,14 +15,20 @@ class OhMyPosh < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f24970819fb81a4a14d3177cfb1073011ca011af1923720a807e7c925fcf3e7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0152e2f9c571c333055a912f2ce9d904a081f05a7422302bdfe41d91b4012c9f"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download", "-C", "src"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/jandedobbeleer/oh-my-posh/src/build.Version=#{version}
       -X github.com/jandedobbeleer/oh-my-posh/src/build.Date=#{time.iso8601}
     ]
