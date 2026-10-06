@@ -12,7 +12,8 @@ class Xmlto < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85c2a920eac8718dacc05a84e27e9f04e26c80190d63611114030d82a802a158"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "66aaf4696003fffa8f28b33fdac44487145ec226cab0a0ee2f1dc4a1e128f650"
   end
 
   depends_on "autoconf" => :build
