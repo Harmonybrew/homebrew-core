@@ -13,10 +13,17 @@ class Tfsec < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "059bf8b2dc360c9668322783050906d966b9d567d3e96619914d3d2608c42ef8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a68670cfb6320cdc17235899a54f3c4213862f92515848cbd9d0db5efe50bcd8"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "scripts/install.sh", "v#{version}"
