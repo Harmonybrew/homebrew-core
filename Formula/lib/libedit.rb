@@ -14,7 +14,8 @@ class Libedit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e09b52dbfa6cddc2a7de8b6fda0a7dfdb3960be3fb38d5bd653258e988b73832"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3bd6675f2c0ce0da936c897d381c604ce582a5ac6036ad6b9ac726653ba536b2"
   end
 
   keg_only :provided_by_macos
@@ -22,7 +23,9 @@ class Libedit < Formula
   uses_from_macos "ncurses"
 
   def install
-    ENV.append_to_cflags "-D__STDC_ISO_10646__"
+    # HarmonyOS: explicitly enable ISO 10646 wide-character support; the
+    # OHOS/musl build does not advertise it for libedit.
+    ENV.append_to_cflags "-D__STDC_ISO_10646__" if OS.ohos?
 
     system "./configure", "--disable-silent-rules", *std_configure_args
     system "make", "install"
