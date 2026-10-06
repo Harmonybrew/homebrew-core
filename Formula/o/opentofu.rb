@@ -8,7 +8,8 @@ class Opentofu < Formula
   head "https://github.com/opentofu/opentofu.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "17d7ce88f72a17c8f799d4b3c70eaa251cb3cbbd755da6ae1dd48b51aae271eb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "68505fc7d89a13baf0e8296bb3215f0d834754f4b830d82a00b75b159e47a8d8"
   end
 
   # Harmonybrew: OHOS builds keep go@1.26 to avoid changing the evaluated
