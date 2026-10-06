@@ -5,15 +5,18 @@ class Abseil < Formula
   sha256 "f7e05179df39c45434cad433f5783840bb3788ef322976f9138bc6b72b3a107d"
   license "Apache-2.0"
   revision 1
-  compatibility_version 1
+  compatibility_version 3
   head "https://github.com/abseil/abseil-cpp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "020a8288eb5ebd4b936570086892db48a397e02f92f15c24debf15d5e9542927"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed931a45ae06e9e8675ab6c238d905aaa587dceb21c9dc1bc5a44ece3c09db75"
   end
 
   depends_on "cmake" => [:build, :test]
   depends_on "googletest" => :build # For test helpers
+
+  deny_network_access!
 
   def install
     ENV.runtime_cpu_detection
