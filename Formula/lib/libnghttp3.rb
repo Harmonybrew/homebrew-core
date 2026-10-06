@@ -10,10 +10,13 @@ class Libnghttp3 < Formula
   head "https://github.com/ngtcp2/nghttp3.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aaee397c8195db43032e6066f7aefdbd354ec55ddc15d2ad167997c12ff67c9f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6bae457e2d10121b721d2fdfbf97394ef23837c616a10b3255cd6eb1f8a7265"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DENABLE_LIB_ONLY=1", *std_cmake_args
