@@ -12,14 +12,20 @@ class Melange < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c788a2ac2d637ba9f1807cdffb655eed14c357a004364a9c2d937947b0be8c3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fbf7a063b127ee3cd128b206ed4a80069e89c3adfec347b9a8f54631503ca336"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X sigs.k8s.io/release-utils/version.gitVersion=#{version}
       -X sigs.k8s.io/release-utils/version.gitCommit=#{tap.user}
       -X sigs.k8s.io/release-utils/version.gitTreeState=clean
