@@ -6,17 +6,24 @@ class Libiodbc < Formula
   license any_of: ["BSD-3-Clause", "LGPL-2.0-only"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e19ef02618e8f469b8d9cd40cc49b95a74ed075c1b1edd345b8ee4641a040d4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7698e06e6a557c35fbfb5ba405f2d47677cce2ca684de2cc0fc1f8ec34d6317"
   end
 
   keg_only "it conflicts with `unixodbc`"
 
-  depends_on "autoconf" => :build
-  depends_on "automake" => :build
-  depends_on "libtool" => :build
+  # OHOS builds from the GitHub source archive, which does not ship a generated
+  # `configure`, so the autotools are needed to run `autogen.sh`; upstream's
+  # release tarball ships `configure` and does not depend on them.
+  depends_on "autoconf" => :build if OS.ohos?
+  depends_on "automake" => :build if OS.ohos?
+  depends_on "libtool" => :build if OS.ohos?
 
   def install
-    system "./autogen.sh"
+    # OHOS builds from the source archive and must generate the build system
+    # with `autogen.sh` first; upstream's release tarball already ships the
+    # generated `configure`.
+    system "./autogen.sh" if OS.ohos?
     system "./configure", "--prefix=#{prefix}"
     system "make", "install"
   end
