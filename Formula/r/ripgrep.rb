@@ -14,13 +14,20 @@ class Ripgrep < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "77b590f8f63748bad97ecaf3d33ce3e1d3f98b39ba14317113c924a42c5556e6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a95fbd20c5d9dbf31e7f5ff064a431581e07dd36aa85633311f6416646045158"
   end
 
   depends_on "asciidoctor" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "pcre2"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(features: "pcre2")
