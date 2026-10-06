@@ -22,8 +22,8 @@ class Pmix < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dcbf4576127935f0faec55d0ab259863a17e779ea54b7750446c22141e6f764e"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "230913f45207ce46b69f16eebfd6ba270b8d218b14cf8278d927a0d66d2ebbef"
   end
 
   head do
