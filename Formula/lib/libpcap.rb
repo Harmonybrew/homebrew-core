@@ -13,7 +13,8 @@ class Libpcap < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c55b8cc49f251a2870b81a62a09e7e4b72fdc84e56fc880bcee1fc2bcf47182c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3517b338f8a7a51fec6189761b905aa16f583892196ebe51986af47c0f58e1a7"
   end
 
   keg_only :provided_by_macos
@@ -22,7 +23,8 @@ class Libpcap < Formula
   uses_from_macos "flex" => :build
 
   # flex bottle links to libintl but doesn't declare gettext dependency
-  depends_on "gettext" => :build
+  # OHOS' musl libc provides no libintl, so make gettext explicit here.
+  depends_on "gettext" => :build if OS.ohos?
 
   def install
     # Exclude unrecognized options
