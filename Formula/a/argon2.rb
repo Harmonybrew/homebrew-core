@@ -8,7 +8,8 @@ class Argon2 < Formula
   head "https://github.com/P-H-C/phc-winner-argon2.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e514bfd86df48f9467839946cc34368faec62ca5c0aa1dc6875d529ed3316d8e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a012489c189a7a53fd92d33acdad2b7b4027c72e0c9fd6992e070bf4618b769"
   end
 
   def install
