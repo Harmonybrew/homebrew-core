@@ -11,14 +11,20 @@ class Qrcp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "04baf962a98db7ac27b0020fd248be4b06123ae113b69f647dccc5b6644bbd5d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "910bd675567fe1f070343e0a0e327fa31301e2e9ad025502cc2a1c1312827af1"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/claudiodangelis/qrcp/version.version=#{version}
       -X github.com/claudiodangelis/qrcp/version.date=#{time.iso8601}
     ]
