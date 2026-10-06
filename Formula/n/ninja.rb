@@ -14,10 +14,14 @@ class Ninja < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9adc59ebbed4c1402c0486084080d98855653b450bbb242fb52458df03886532"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6144256e5c9603126668f1dbfdef4aeece7e7caedda23d5ec2583f1040d15baf"
   end
 
   uses_from_macos "python" => [:build, :test]
+
+  # runs a server in the test
+  allow_network_access! :test
 
   def install
     system "python3", "configure.py", "--bootstrap", "--verbose", "--with-python=python3"
