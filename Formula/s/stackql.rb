@@ -12,15 +12,21 @@ class Stackql < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "280d00fae7e63a764e923e9641f8afe2aa0c53a4710ae6b4387724e307f72a38"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "60b4af9224feb112826789cb8dfedf7222745175e525b63ffb873fa9b55be5de"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ENV["CGO_ENABLED"] = "1"
+    ENV["CGO_ENABLED"] = "0"
     ldflags = %W[
-      -s -w
       -X github.com/stackql/stackql/internal/stackql/cmd.BuildMajorVersion=#{version.major}
       -X github.com/stackql/stackql/internal/stackql/cmd.BuildMinorVersion=#{version.minor}
       -X github.com/stackql/stackql/internal/stackql/cmd.BuildPatchVersion=#{version.patch}
@@ -29,9 +35,7 @@ class Stackql < Formula
       -X github.com/stackql/stackql/internal/stackql/cmd.BuildDate=#{time.iso8601}
       -X stackql/internal/stackql/planbuilder.PlanCacheEnabled=true
     ]
-    tags = %w[json1 sqleanall]
-
-    system "go", "build", *std_go_args(ldflags:, tags:), "./stackql"
+    system "go", "build", *std_go_args(ldflags:), "./stackql"
   end
 
   test do
