@@ -9,15 +9,22 @@ class PodmanTui < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "753c83b19df16df537bb64fdde9111ae4266c23af9517d31eef9730b5c99d7df"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2798d332c4ff855fd7d8d6e559dab7103777ec35376e7f40a3ce78e3a9bc022a"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "0"
     tags = "exclude_graphdriver_btrfs containers_image_openpgp remote"
-    system "go", "build", *std_go_args(ldflags: "-s -w", tags:)
+    system "go", "build", *std_go_args(tags:)
   end
 
   test do
