@@ -1,22 +1,26 @@
 class Redshift < Formula
   desc "Adjust color temperature of your screen according to your surroundings"
-  homepage "https://github.com/jonls/redshift"
+  homepage "https://github.com/sharpbracket/redshift"
   url "https://github.com/jonls/redshift/releases/download/v1.12/redshift-1.12.tar.xz"
   sha256 "d2f8c5300e3ce2a84fe6584d2f1483aa9eadc668ab1951b2c2b8a03ece3a22ba"
   license "GPL-3.0-or-later"
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b26da89b4de9007e9741f7b16010fa1d04679242b33e012ac5a0e3f00be42c3b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0007fd02cbfb8e717356c55e8f836c2b89b99a2c5f7c494a00afef0673a9365"
   end
 
   head do
-    url "https://github.com/jonls/redshift.git", branch: "master"
+    url "https://github.com/sharpbracket/redshift.git", branch: "master"
 
     depends_on "autoconf" => :build
     depends_on "automake" => :build
     depends_on "libtool" => :build
   end
+
+  deprecate! date: "2026-06-21", because: :repo_archived
+  disable! date: "2027-06-21", because: :repo_archived
 
   depends_on "gettext" => :build
   depends_on "intltool" => :build
