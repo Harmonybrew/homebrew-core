@@ -8,7 +8,8 @@ class Tea < Formula
   head "https://gitea.com/gitea/tea.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f36ea9473a048169d391207869954bad03ff85fbadec02cf51d95ee1f08b212a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e365e0abfb587102c7fb7f542eeb6bc9129240f0b306b583ebc0354d1f049754"
   end
 
   depends_on "go" => :build
