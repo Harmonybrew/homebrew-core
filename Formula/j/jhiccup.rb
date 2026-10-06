@@ -11,19 +11,20 @@ class Jhiccup < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b57029105f000aacb70817adcf01d6cc929171d89322d2887baa0d09523fe509"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "947bb2702edab329de5750992b84f0c927b10f368f99dfd82c9e3d3da066404e"
   end
 
   def install
     bin.install "jHiccup", "jHiccupLogProcessor"
 
     # Simple script to create and open a new plotter spreadsheet
-    (bin/"jHiccupPlotter").write <<~EOS
+    (bin/"jHiccupPlotter").write <<~SH
       #!/bin/sh
       TMPFILE="/tmp/jHiccupPlotter.$$.xls"
       cp "#{prefix}/jHiccupPlotter.xls" $TMPFILE
       open $TMPFILE
-    EOS
+    SH
 
     prefix.install "jHiccup.jar"
     prefix.install "jHiccupPlotter.xls"
