@@ -9,7 +9,8 @@ class Llm < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "64669c43681795806e2f21e1ed89a4db70d84ce454f0058ee6dca81a83e0fd08"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9784b49536a0360272d75d9f7f8b9ad670e386b1323e18a4fcd7339e93a36356"
   end
 
   depends_on "rust" => :build # for jiter
