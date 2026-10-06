@@ -17,7 +17,8 @@ class Unixodbc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f64607f027b1f34da5d12f8397c9bf432c592d3a592fd2eb57b56ebf40e9eae"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d943a5c9b55f4279e9f8aee8d0803b24e86f5c752fd026cec033a5250c01c73"
   end
 
   head do
