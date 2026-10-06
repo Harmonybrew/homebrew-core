@@ -7,7 +7,8 @@ class Osdctl < Formula
   head "https://github.com/openshift/osdctl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "31e31093c71c9fb6850be4c9d6c334ec514466f98087b0bdf0d460d6f99d04c9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "34a9464c93d1b7e1b26e5068670ae155ff97745c080589787d8e6305da793ae9"
   end
 
   depends_on "go" => :build
