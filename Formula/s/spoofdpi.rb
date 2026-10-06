@@ -15,10 +15,17 @@ class Spoofdpi < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba6dabccf2d4b85c3fcb61b7b3518ca3898090b1f5bf95c02b0b6c01e6b28e25"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f04add012081d60a4a62a43e7fd96e0146e025c51b9f0ff11796e9ed927434a2"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     # Disable CGO for Linux builds
@@ -26,7 +33,6 @@ class Spoofdpi < Formula
 
     # Prepare linker flags to inject version information
     ldflags = %W[
-      -s -w
       -X main.version=#{version}
       -X main.commit=#{File.read("COMMIT")}
       -X main.build=homebrew
