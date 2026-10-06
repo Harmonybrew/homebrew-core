@@ -11,7 +11,8 @@ class Nift < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e9d963646edf03990302350826d5cfb43faeeb8e35b6e44c3bd8a8fc20eb3b41"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3b39f73bf8310757ebbd123145d7d26d5dcf4dea94ce8eb18d714c79dd48290"
   end
 
   depends_on "luajit"
