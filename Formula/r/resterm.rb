@@ -7,14 +7,20 @@ class Resterm < Formula
   head "https://github.com/unkn0wn-root/resterm.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3188076be872f5af94b1dda6195b2548a2bf421515fb8efa3a11fb05f3dcd0fc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "29c2f6df5410bdd413f605628ce65c5fdfa105f7c6cbcd90928e3f74c96ecbae"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601}"
-    system "go", "build", *std_go_args(ldflags:), "./cmd/resterm"
+    system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/resterm"
   end
 
   test do
