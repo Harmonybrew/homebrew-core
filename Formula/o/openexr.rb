@@ -4,10 +4,11 @@ class Openexr < Formula
   url "https://github.com/AcademySoftwareFoundation/openexr/archive/refs/tags/v3.5.1.tar.gz"
   sha256 "61559d6d0657f228f8dd5e3165ed6b74437b95e81849ad41c6d3493c0c144c1d"
   license "BSD-3-Clause"
-  compatibility_version 1
+  compatibility_version 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1db84e21cfe174f73c66011e48ebaf79e7281bf6f971a81397ed97d3a745d553"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dfd1bd602d293dac480b6945f58845ac911566e74583bcddb905e548c9bcac8f"
   end
 
   depends_on "cmake" => :build
@@ -16,6 +17,12 @@ class Openexr < Formula
   depends_on "imath"
   depends_on "libdeflate"
   depends_on "openjph"
+
+  # Harmonybrew: upstream links OpenEXR against zstd. OHOS builds have never
+  # depended on it, so keep the OHOS dependency set (and the existing bottle's
+  # build behaviour) unchanged while following upstream's dependency list
+  # everywhere else.
+  depends_on "zstd" unless OS.ohos?
 
   on_linux do
     depends_on "zlib-ng-compat"
