@@ -20,7 +20,8 @@ class LittleCms2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f43ce993cbf3709d1df5b59d941fe163685d29bd20d9af7e4ab3560a13987a2e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "315540381e1ab99197069edc33bf7cb64de49a8a772295428dc77c8855e0ac8f"
   end
 
   depends_on "jpeg-turbo"
