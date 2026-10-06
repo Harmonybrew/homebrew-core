@@ -21,7 +21,8 @@ class Ghostscript < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1cefbd11c6b07951e0cebbc7161d43ac8ba9d7615d40c55a4b78184cebb62d5c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "36c65dcf6d532d3df77bed2898bb3a80d3b4f6ad879d807a74c066169a561206"
   end
 
   head do
@@ -60,6 +61,8 @@ class Ghostscript < Formula
     url "https://downloads.sourceforge.net/project/gs-fonts/gs-fonts/8.11%20%28base%2035%2C%20GPL%29/ghostscript-fonts-std-8.11.tar.gz"
     sha256 "0eb6f356119f2e49b2563210852e17f57f9dcc5755f350a69a46a0d641a0c401"
   end
+
+  deny_network_access!
 
   def install
     # Delete local vendored sources so build uses system dependencies
