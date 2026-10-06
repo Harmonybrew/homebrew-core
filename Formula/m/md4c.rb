@@ -7,7 +7,8 @@ class Md4c < Formula
   head "https://github.com/mity/md4c.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c1becbcb6a87b3d1042a5feee588e5dc8fc56dc7a9d8c7fd220675ad7bc7ec30"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2240a3189fb47c4c24fe22a69b8d9f5333c86197653f0e29127305c9e1a93c3c"
   end
 
   depends_on "cmake" => :build
