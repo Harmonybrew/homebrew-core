@@ -11,7 +11,8 @@ class BerkeleyDbAT5 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f62e82d92717d2c29582869dc97d77bd35552216faa465fc56233c0b482e8460"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d31bf573f5814a0fbca092a280ac35c55af258d631f35c319de3e536a6152590"
   end
 
   keg_only :versioned_formula
@@ -27,6 +28,7 @@ class BerkeleyDbAT5 < Formula
   patch :p0 do
     url "https://raw.githubusercontent.com/NetBSD/pkgsrc/6034096dc85159a02116524692545cf5752c8f33/databases/db5/patches/patch-src_dbinc_db.in"
     sha256 "302b78f3e1f131cfbf91b24e53a5c79e1d9234c143443ab936b9e5ad08dea5b6"
+    type :unofficial
   end
 
   # Fix -flat_namespace being used on Big Sur and later.
