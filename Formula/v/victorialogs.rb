@@ -14,13 +14,20 @@ class Victorialogs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c1cc6c5a5b7349e3782b4e8e8daa09734c8c4d5bf411aa8160d40e2665950ae1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4616c2bf1952b40adf529369fc8799e8baf20461b6d25f62071043d5962636a6"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X github.com/VictoriaMetrics/VictoriaMetrics/lib/buildinfo.Version=#{version}"
+    ldflags = "-X github.com/VictoriaMetrics/VictoriaMetrics/lib/buildinfo.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:, output: bin/"victoria-logs"), "./app/victoria-logs"
   end
 
