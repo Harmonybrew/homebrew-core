@@ -8,7 +8,8 @@ class Micro < Formula
   head "https://github.com/micro-editor/micro.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "781e07f0faa38491e5fe5e10be2572d2bf9b9f74dcafb8bf35c82e559fe0c9a7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb7faba58db964f335b1e4ef44515914d6d7c4a79be5a71833b8a8288d4db63a"
   end
 
   depends_on "go" => :build
