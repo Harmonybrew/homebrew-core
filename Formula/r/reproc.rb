@@ -7,7 +7,8 @@ class Reproc < Formula
   head "https://github.com/DaanDeMeyer/reproc.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "57ca70993b21a3e387291cb6cb3c2cd80fb1019f2cbd453549db1928669e66e3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2755e1094dd4c681273884a033f605e973fd3b780eddaf11813c495e9fa2ce5"
   end
 
   depends_on "cmake" => :build
