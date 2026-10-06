@@ -11,15 +11,24 @@ class Libupnp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bda67706c04db69480dd09c509750b6c95e0b5442eeac13a8c7069a2350ba77a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae9ad0506feae3f8ba60eaae419f60b70b88ec72a757327077fbbbb4ffaa5cce"
   end
 
   depends_on "cmake" => :build
 
+  allow_network_access! :test
+
   def install
     # https://github.com/llvm/llvm-project/issues/65557
-    inreplace "upnp/src/genlib/miniserver/miniserver.c", "switch (gMServState)",
-                                                         "switch ((MiniServerState)gMServState)"
+    if OS.ohos?
+      # OHOS clang hits the same enum misuse as old Apple clang; keep this workaround on HarmonyOS.
+      inreplace "upnp/src/genlib/miniserver/miniserver.c", "switch (gMServState)",
+                                                           "switch ((MiniServerState)gMServState)"
+    elsif OS.mac? && DevelopmentTools.clang_build_version < 1700
+      inreplace "upnp/src/genlib/miniserver/miniserver.c", "switch (gMServState)",
+                                                           "switch ((MiniServerState)gMServState)"
+    end
 
     system "cmake", "-S", ".", "-B", "build",
                     "-DUPNP_BUILD_SAMPLES=OFF",
