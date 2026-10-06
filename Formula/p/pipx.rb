@@ -9,7 +9,8 @@ class Pipx < Formula
   head "https://github.com/pypa/pipx.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "416b1717bb07a390d45671d7f0e081b3513048aafba91ad9f33c1fc11ba82c63"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2da0e315e9b4fd1c1455598d8ed7880783e36a2393fafead13f7ecb8c622941d"
   end
 
   depends_on "python@3.14"
@@ -44,15 +45,13 @@ class Pipx < Formula
     sha256 "6c52288dab069257cc831846d15d48133522455d4677ee69a9781f11dbefd815"
   end
 
-  def python3
-    deps.map(&:to_formula)
-        .find { |f| f.name.start_with?("python@") }
-  end
+  # downloads wheels during build and test
+  deny_network_access! :postinstall
 
   def install
     # Avoid Cellar path reference, which is only good for one version.
     inreplace "src/pipx/interpreter.py", "return _get_sys_executable()",
-                                         "return '#{python3.opt_libexec/"bin/python"}'"
+                                         "return '#{python3}'"
 
     venv = virtualenv_install_with_resources
 
