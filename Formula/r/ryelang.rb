@@ -12,20 +12,24 @@ class Ryelang < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd840eb8132effacb2680c5cb61a4aadfd552d8e9770ae6fcf882ed918d88531"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b7f0f5bbaf8534e4b2bbf94b8e37a63944dca6200b2d762147aa490d2e68d03"
   end
 
   depends_on "go" => :build
 
   conflicts_with "rye", because: "both install `rye` binaries"
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"
 
-    ldflags = %W[
-      -s -w
-      -X github.com/refaktor/rye/runner.Version=#{version}
-    ]
+    ldflags = %W[-X github.com/refaktor/rye/runner.Version=#{version}]
 
     system "go", "build", *std_go_args(ldflags:, output: bin/"rye")
     bin.install_symlink "rye" => "ryelang" # for backward compatibility
@@ -34,10 +38,10 @@ class Ryelang < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/rye --version")
 
-    (testpath/"hello.rye").write <<~EOS
+    (testpath/"hello.rye").write <<~RYE
       "Hello World" .replace "World" "Mars" |print
       "12 8 12 16 8 6" .load .unique .sum |print
-    EOS
+    RYE
     assert_path_exists testpath/"hello.rye"
     output = shell_output("#{bin}/rye hello.rye 2>&1")
     assert_match "Hello Mars\n42", output.strip
