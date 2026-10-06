@@ -16,7 +16,8 @@ class Tectonic < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6adec2e467ca67ad90da908224658e090ad43810179f9ce2415f1931c5ee96fd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "517e6bc68e8aa032b15e0bb5fa6f11528d72a900c5aefd3b109f1a8858934514"
   end
 
   # Harmonybrew: the OHOS/musl build needs cmake; upstream does not depend on it.
