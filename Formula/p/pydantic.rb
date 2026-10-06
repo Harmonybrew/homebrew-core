@@ -11,7 +11,8 @@ class Pydantic < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0673cb24f390cc470cbbeedf153c39d131d8d323b029ef9e9e6988d2384c3d6b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "83b890a1e7f1042e73c3acced55948fe4f5ee42b7eafc7d11a740c728256a6df"
   end
 
   depends_on "maturin" => :build
