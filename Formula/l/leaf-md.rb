@@ -7,7 +7,8 @@ class LeafMd < Formula
   head "https://github.com/RivoLink/leaf.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "05430d73dadf1e6b1062fa76ae6a0a67d142db8bb61fadd91ecd07866d8bb928"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b19e95fa2ece85c1c9b8bae7a12008965d1b024dfc46f64bb8e822ca3dde8176"
   end
 
   depends_on "rust" => :build
@@ -15,8 +16,18 @@ class LeafMd < Formula
   conflicts_with "leaf", because: "both install `leaf` binaries"
   conflicts_with "leaf-proxy", because: "both install `leaf` binaries"
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     system "cargo", "install", *std_cargo_args
+
+    bash_completion.install "completions/leaf.bash" => "leaf"
+    fish_completion.install "completions/leaf.fish"
+    zsh_completion.install "completions/leaf.zsh" => "_leaf"
   end
 
   test do
