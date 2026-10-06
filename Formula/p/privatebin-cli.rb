@@ -6,14 +6,20 @@ class PrivatebinCli < Formula
   license "ISC"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6e2373864138abe76afee4865c6a5cffa25c89331a11300cc5e912bb08cfba0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0cf83846bfe166dc4b7ad68b22cea5cd6e6d4cb6572a5204a859a6f234e8e50f"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = "-s -w -X main.version=#{version} -X main.commit=#{tap.user} -X main.date=#{time.iso8601}"
-    system "go", "build", *std_go_args(ldflags:, output: bin/"privatebin"), "./cmd/privatebin"
+    system "go", "build", *std_go_args(ldflags: :goreleaser, output: bin/"privatebin"), "./cmd/privatebin"
 
     generate_completions_from_executable(bin/"privatebin", shell_parameter_format: :cobra)
   end
