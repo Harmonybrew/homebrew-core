@@ -14,7 +14,8 @@ class Exiv2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "213d662919c6f6409ea6a36b87f693eea5c76523bcc33c648aef5bd9d544b4a6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "62106c1dedaa02333acba5428b2cc6935716de0a5ddcee7af80a48bd0af4af5e"
   end
 
   depends_on "cmake" => :build
@@ -48,8 +49,8 @@ class Exiv2 < Formula
       -DEXIV2_ENABLE_SSH=ON
       -DEXIV2_ENABLE_BMFF=ON
       -DEXIV2_BUILD_SAMPLES=OFF
-      -DSSH_LIBRARY=#{Formula["libssh"].opt_lib}/#{shared_library("libssh")}
-      -DSSH_INCLUDE_DIR=#{Formula["libssh"].opt_include}
+      -DSSH_LIBRARY=#{formula_opt_lib("libssh")}/#{shared_library("libssh")}
+      -DSSH_INCLUDE_DIR=#{formula_opt_include("libssh")}
       -DCMAKE_INSTALL_NAME_DIR:STRING=#{lib}
     ]
 
