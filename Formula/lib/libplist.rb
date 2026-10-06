@@ -5,17 +5,20 @@ class Libplist < Formula
   sha256 "7ac42301e896b1ebe3c654634780c82baa7cb70df8554e683ff89f7c2643eb8b"
   license "LGPL-2.1-or-later"
   revision 1
-  compatibility_version 1
+  compatibility_version 2
   head "https://github.com/libimobiledevice/libplist.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b539f41dd86d7099557fa9cb177e0abeff03f37244a4ac320bf1c6e714de68b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "30aff927d694062117991f4d5a07a6edfa97ec7b96e79769883391ffe3515140"
   end
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
   depends_on "pkgconf" => :build
+
+  deny_network_access!
 
   def install
     ENV.deparallelize
@@ -32,7 +35,7 @@ class Libplist < Formula
   end
 
   test do
-    (testpath/"test.plist").write <<~EOS
+    (testpath/"test.plist").write <<~XML
       <?xml version="1.0" encoding="UTF-8"?>
       <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
       <plist version="1.0">
@@ -45,7 +48,7 @@ class Libplist < Formula
         </array>
       </dict>
       </plist>
-    EOS
+    XML
     system bin/"plistutil", "-i", "test.plist", "-o", "test_binary.plist"
     assert_path_exists testpath/"test_binary.plist", "Failed to create converted plist!"
   end
