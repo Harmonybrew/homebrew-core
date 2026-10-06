@@ -14,7 +14,8 @@ class Libedit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e09b52dbfa6cddc2a7de8b6fda0a7dfdb3960be3fb38d5bd653258e988b73832"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3bd6675f2c0ce0da936c897d381c604ce582a5ac6036ad6b9ac726653ba536b2"
   end
 
   keg_only :provided_by_macos
