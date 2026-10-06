@@ -7,7 +7,8 @@ class P7zip < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee8035c7887318e9ccb94ded4ac7777465f25559e97f80f48605f49c1a535acf"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "54125ee1397ae12cec1e9c064654002976e2cae5c23cf8a15e42de1ad0a3475d"
   end
 
   # Remove non-free RAR sources
