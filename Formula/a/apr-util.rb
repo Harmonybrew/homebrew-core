@@ -8,7 +8,8 @@ class AprUtil < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9929d23f3826ad4ebfaf317c135b2865ef012563f1195c5cf92f1688174340a0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a18644f6bc5f49a762aa7825008504f2fd0707332fde7ba7da05f6a1ac7320d2"
   end
 
   keg_only :shadowed_by_macos, "Apple's CLT provides apr (but not apr-util)"
@@ -25,9 +26,9 @@ class AprUtil < Formula
   end
 
   def install
-    system "./configure", "--with-apr=#{Formula["apr"].opt_prefix}",
+    system "./configure", "--with-apr=#{formula_opt_prefix("apr")}",
                           "--with-crypto",
-                          "--with-openssl=#{Formula["openssl@3"].opt_prefix}",
+                          "--with-openssl=#{formula_opt_prefix("openssl@3")}",
                           "--without-pgsql",
                           *std_configure_args
     system "make"
