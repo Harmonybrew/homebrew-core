@@ -16,7 +16,8 @@ class Flex < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "764604e200abceb433be38a8c29df3a7399364e1a61018cb6814680ea3086598"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "78df1c5477d2e213f39bbe8895deeba7dbe5cd773205b2c22b8c95e82485aa38"
   end
 
   head do
@@ -39,11 +40,16 @@ class Flex < Formula
   uses_from_macos "bison" => :build
   uses_from_macos "m4"
 
-  depends_on "gettext"
+  # OHOS needs gettext at runtime/build; upstream only depends on it on macOS.
+  depends_on "gettext" if OS.ohos?
+
+  on_macos do
+    depends_on "gettext"
+  end
 
   def install
     if build.head?
-      ENV.prepend_path "PATH", Formula["gnu-sed"].opt_libexec/"gnubin"
+      ENV.prepend_path "PATH", formula_opt_libexec("gnu-sed")/"gnubin"
 
       system "./autogen.sh"
     end
