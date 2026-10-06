@@ -5,7 +5,7 @@ class Z3 < Formula
   sha256 "dae526252cb0585c8c863292ebec84cace4901a014b190a73f14087dd08d252b"
   license "MIT"
   revision 1
-  compatibility_version 1
+  compatibility_version 4
   head "https://github.com/Z3Prover/z3.git", branch: "master"
 
   livecheck do
@@ -17,7 +17,8 @@ class Z3 < Formula
   no_autobump! because: "newer version requires c++20 support"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb810db2cda594268fd11199813e74a29f8d09c5cb9e857dc7d20a3a8f5b30ac"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdbf866f3ca1037ead3edf8559a39a12e16da712e0d6779fb6bd840e52637190"
   end
 
   depends_on "cmake" => :build
@@ -25,9 +26,7 @@ class Z3 < Formula
   # which does not need Python.
   depends_on "python@3.14" => [:build, :test]
 
-  def python3
-    which("python3.14")
-  end
+  deny_network_access!
 
   def install
     args = %W[
