@@ -11,24 +11,28 @@ class Wazero < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee50e2f0ae40001b6d2ab589e06b7b82b69246b14121cea7370d178b0b368ed7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eeb423216e935ebeccfb27b8bb476b73a38ee95acb37e7fc9a624c5b240c5dd4"
   end
 
   depends_on "go" => :build
   depends_on "wabt" => :test
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    ldflags = %W[
-      -s -w
-      -X github.com/tetratelabs/wazero/internal/version.version=#{version}
-    ]
+    ldflags = %W[-X github.com/tetratelabs/wazero/internal/version.version=#{version}]
     system "go", "build", *std_go_args(ldflags:), "./cmd/wazero"
   end
 
   test do
     assert_equal version.to_s, shell_output("#{bin}/wazero version").chomp
 
-    (testpath/"mount.wat").write <<~EOS
+    (testpath/"mount.wat").write <<~WASM
       ;; print the preopen directory path (guest side of the mount).
       (module
         (import "wasi_snapshot_preview1" "fd_prestat_get"
@@ -68,7 +72,7 @@ class Wazero < Formula
           (drop) ;; ignore the errno returned
         )
       )
-    EOS
+    WASM
 
     system "wat2wasm", testpath/"mount.wat", "-o", testpath/"mount.wasm"
 
