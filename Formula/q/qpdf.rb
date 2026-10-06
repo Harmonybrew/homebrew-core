@@ -10,7 +10,8 @@ class Qpdf < Formula
   no_autobump! because: "newer version requires c++20 support"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5197517b8c03906848e1dc183ac131db8b02e2ce959b14da9a5fca578564b2f1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6687c8efba523a9163d3338c1f789fdb6fa929ffe548672edb489997f6e9e425"
   end
 
   depends_on "cmake" => :build
