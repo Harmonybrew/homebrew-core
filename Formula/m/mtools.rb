@@ -7,11 +7,14 @@ class Mtools < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a20e43a955e14289e6ac87f81dfd4d79e2e6816a82c8df6783c9ca7bc3e0db3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3494a0a7ffc196a9247723d44d3f5616e6d4b9d752d700178a8b7a9861491f8"
   end
 
   conflicts_with "mcat", because: "both install `mcat` binaries"
   conflicts_with "multimarkdown", because: "both install `mmd` binaries"
+
+  deny_network_access!
 
   def install
     args = %W[
