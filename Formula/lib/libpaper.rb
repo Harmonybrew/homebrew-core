@@ -7,8 +7,14 @@ class Libpaper < Formula
   revision 1
   compatibility_version 1
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e153dc6fe67415a6ab895d9d1993b607cf1d1d32200643b8502d721200415a4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8bc7a0890776ed8d7efef0d15a75a5e5cccdd3ee38aad2257a5023001e3932f1"
   end
 
   depends_on "help2man" => :build
