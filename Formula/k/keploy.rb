@@ -7,13 +7,20 @@ class Keploy < Formula
   head "https://github.com/keploy/keploy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "721737a9ad44dc24f103e6f7387855ad8df963f6f3da11ebcd951a4d6a3ddcde"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "43d649a5da8b7faf42a934f27b0d3405e786e27e056fda0867ddf4ec68d1b738"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
   end
 
   test do
