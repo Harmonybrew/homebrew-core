@@ -7,7 +7,8 @@ class Senpai < Formula
   head "https://git.sr.ht/~delthas/senpai", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "18d7eda2ed12538bf25bce4420bedc6b5683c6e6663d52a9d54599ce15d8b31b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1c7f0f3da26503cb4ce35dccc16c29e0fb5d6534976ec2716f94ba551a88793"
   end
 
   depends_on "go" => :build
