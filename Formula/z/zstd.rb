@@ -22,7 +22,8 @@ class Zstd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "709be2867d9afa4091f8dd16ad952ddfa1d1913b9ce99bda80b38c1800cd747c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "feb13eeca9cb0791b45a103bc36333016c31d5ee51834646ba615b3fe379794d"
   end
 
   depends_on "cmake" => :build
