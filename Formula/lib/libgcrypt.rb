@@ -12,7 +12,8 @@ class Libgcrypt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "729e6d5a56ca73829e6cb325438912929516def481fb21e38e8a9b9cc485db93"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1388712dc959859935d6d675b45a8c32f8b04648f752530bfbae2a8a2967d38c"
   end
 
   depends_on "libgpg-error"
@@ -21,7 +22,7 @@ class Libgcrypt < Formula
     system "./configure", "--disable-asm",
                           "--disable-silent-rules",
                           "--enable-static",
-                          "--with-libgpg-error-prefix=#{Formula["libgpg-error"].opt_prefix}",
+                          "--with-libgpg-error-prefix=#{formula_opt_prefix("libgpg-error")}",
                           *std_configure_args
 
     # The jitter entropy collector must be built without optimisations
