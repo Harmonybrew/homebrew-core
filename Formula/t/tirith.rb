@@ -12,13 +12,18 @@ class Tirith < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e3b19287da09a881e519db6f64d74de67f009d7235dcceedadcc4e5b044bc84"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fba1bc079c4a8a3789f21507929b3bcad94a1c98624e790f97b32e60451089c8"
   end
 
   depends_on "rust" => :build
 
-  patch do
-    file "Patches/tirith/0001-ohos-statx-cfg.patch"
+  if OS.ohos?
+    # OHOS is built with target_env=ohos, where libc also hides its statx bindings;
+    # enable the private statx layout for that target env as well.
+    patch do
+      file "Patches/tirith/0001-ohos-statx-cfg.patch"
+    end
   end
 
   def install
