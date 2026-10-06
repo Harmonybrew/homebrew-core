@@ -7,7 +7,8 @@ class Libffcall < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f4cce541e40e4608b035c13b2dffad7edc8dbd9aff1a22b0785ddfe38049eac"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe13e8ed2bff32cc9c1a88844e1dad241fc526f2535ba093573940dc193dc890"
   end
 
   conflicts_with "epics-base", because: "both install `callback.h` header"
