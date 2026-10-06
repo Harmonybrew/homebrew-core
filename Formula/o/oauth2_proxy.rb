@@ -7,7 +7,8 @@ class Oauth2Proxy < Formula
   head "https://github.com/oauth2-proxy/oauth2-proxy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa4e0a5c1a75a1f1776db9d7a1e7aa8ced70dad8dc6cdb1bfdc0d2edea0477bb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3dcd8189a0642b26a390fdbe1ca012e14ff5158a0a8d0b85d808cb343439eb74"
   end
 
   depends_on "go" => :build
