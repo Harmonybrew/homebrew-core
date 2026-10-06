@@ -11,10 +11,14 @@ class X3270 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "de667a16f14b44ce0c7d843deda54a2d2ccdc4d40eb506f2f8efc52fc8a4fb17"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d310fd95043151b5038d91307147a473aea44b0388edf5e34eaa0a368e61c829"
   end
 
-  depends_on "openssl@3"
+  # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
+  # dependencies/build behavior of the existing formula and bottle.
+  depends_on "openssl@3" if OS.ohos?
+  depends_on "openssl@4" unless OS.ohos?
   depends_on "readline"
 
   uses_from_macos "python" => :build
@@ -29,6 +33,8 @@ class X3270 < Formula
     depends_on "libxmu"
     depends_on "libxt"
   end
+
+  deny_network_access!
 
   def install
     args = %w[
