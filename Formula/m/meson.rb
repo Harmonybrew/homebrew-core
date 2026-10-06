@@ -7,14 +7,14 @@ class Meson < Formula
   head "https://github.com/mesonbuild/meson.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ef58ba31ae7835165db85251fed293a184b497f16968b4b6ef1530c3da8d985"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a864ff48134f1d6700e793efcee5ab01adf8b0538dd06adb27e59a5835df044"
   end
 
   depends_on "ninja"
   depends_on "python@3.14"
 
   def install
-    python3 = "python3.14"
     system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."
 
     bash_completion.install "data/shell-completions/bash/meson"
