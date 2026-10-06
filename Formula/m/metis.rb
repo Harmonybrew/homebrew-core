@@ -12,7 +12,8 @@ class Metis < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3db6e3db38c1e0ac5402b1adf92df9d1d6245507e5d14ec423c753bc01be5c4b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a640ed607d9f0db9c794bc54c19306ec27624f9d84b97970e58e9fcd0a859bd9"
   end
 
   depends_on "cmake" => :build
