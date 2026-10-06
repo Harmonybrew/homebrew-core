@@ -14,7 +14,8 @@ class Tesseract < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f64b7e25875021b1c49bfd10f0ef0d88f48a9a97540a0a57903cfab40c13db28"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6053e2d713ed57f4eea5a644b63a1ec50121f11f0bc1c75c90cff3dcb282245"
   end
 
   depends_on "autoconf" => :build
@@ -44,6 +45,9 @@ class Tesseract < Formula
     url "https://github.com/tesseract-ocr/tessdata_fast/raw/4.1.0/osd.traineddata"
     sha256 "9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff"
   end
+
+  # Test downloads a sample image to OCR
+  allow_network_access! :test
 
   def install
     # explicitly state leptonica header location, as the makefile defaults to /usr/local/include,
