@@ -13,7 +13,8 @@ class Runc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c093d7b37d2a0a16423bb46a27d160679c14266cbabe8333175d2d0555b2be0c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e78b472f32d989680e30fa23605e8c745e5c56267fb185d5b7b27a423f0fc0f8"
   end
 
   depends_on "go" => :build
