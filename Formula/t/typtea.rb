@@ -7,7 +7,8 @@ class Typtea < Formula
   head "https://github.com/ashish0kumar/typtea.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c21a83fb5f6707ec6b7558874ae9f9c77e537104b6eb30abfb870d1e140a36f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7301eb34dd11372fd30d322a4933d519373164f52491729d10554a6c647826f"
   end
 
   depends_on "go" => :build
