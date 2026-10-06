@@ -7,8 +7,11 @@ class Sshpass < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c675113d785a5a938827befcc32c5479437b06e3575b08644d3f5f6d3a7283c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa1f9aea6d387e0649b9804c514ee0dcbd53670db3dfe3d8ab92d1e0891ea6ec"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", *std_configure_args
