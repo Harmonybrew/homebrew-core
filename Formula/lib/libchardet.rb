@@ -6,7 +6,8 @@ class Libchardet < Formula
   license any_of: ["MPL-1.1", "LGPL-2.1-only"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d2dc60218bc7d731e7167caddfc3c9c0f33766264321ad2a9ed8834a82bb074d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5b4fca0e7e2be59701a37500929c7afab06337fd3378927451420580b27c8ed"
   end
 
   depends_on "autoconf" => :build
@@ -45,7 +46,7 @@ class Libchardet < Formula
         }
       }
     C
-    flags = shell_output("#{Formula["pkgconf"].opt_bin}/pkgconf --cflags --libs chardet").strip.split
+    flags = shell_output("#{formula_opt_bin("pkgconf")}/pkgconf --cflags --libs chardet").strip.split
     system ENV.cc, "test.c", "-o", "test", *flags
     system "./test"
 
