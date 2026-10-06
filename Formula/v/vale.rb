@@ -6,16 +6,22 @@ class Vale < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "46ccb655b1743b7d93c78dad4fa1967fe2fa95d80cf6d86fe863ee4fa29780ad"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d271e05f08eb37e2b1b76c1eee681a3cb69acf1dbe4e73740b89af30c95c3941"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
-    ldflags = "-X main.version=#{version} -s -w"
-    system "go", "build", *std_go_args, "-ldflags=#{ldflags}", "./cmd/vale"
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/vale"
   end
 
   test do
