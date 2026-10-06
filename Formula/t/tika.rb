@@ -8,7 +8,8 @@ class Tika < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6c01d93cc1319b53735cca6e2dfbfd3353b014787e1d0ecaca842315ed8fcf3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea3f3899fce2aef3fbdb6839659e33a3f295e285abdac9e575663693883706a8"
   end
 
   depends_on "openjdk"
@@ -22,6 +23,8 @@ class Tika < Formula
       formula :parent
     end
   end
+
+  allow_network_access! :test
 
   def install
     odie "update `server` resource" if version != resource("server").version
