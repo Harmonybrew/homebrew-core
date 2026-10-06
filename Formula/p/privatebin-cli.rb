@@ -6,7 +6,8 @@ class PrivatebinCli < Formula
   license "ISC"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6e2373864138abe76afee4865c6a5cffa25c89331a11300cc5e912bb08cfba0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0cf83846bfe166dc4b7ad68b22cea5cd6e6d4cb6572a5204a859a6f234e8e50f"
   end
 
   depends_on "go" => :build
