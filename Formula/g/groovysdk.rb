@@ -11,7 +11,8 @@ class Groovysdk < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "058f1339f9354fa7d08e4c7dc15f79100519bca43eae8db610fb89aa497affd4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "577ffef928bde774f8f02909100d331f2b252d3f6965406799714ca0a24a7a5f"
   end
 
   depends_on "openjdk"
@@ -26,7 +27,7 @@ class Groovysdk < Formula
     libexec.install "conf", "lib", "src", "doc"
     bin.env_script_all_files libexec/"bin",
                              GROOVY_HOME: libexec,
-                             JAVA_HOME:   "${JAVA_HOME:-#{Formula["openjdk"].opt_prefix}}"
+                             JAVA_HOME:   "${JAVA_HOME:-#{formula_opt_prefix("openjdk")}}"
   end
 
   test do
