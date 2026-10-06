@@ -6,7 +6,8 @@ class Libchaos < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e5adb974f1b2a038e5e14a900994d65e54f4adcd0082856a94c9b1d81b393778"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aca1aedcdddcd8e8ea5ce6ed12b1fcc1f1003824e6e7a984cc95f5ee5bd2e078"
   end
 
   depends_on "cmake" => :build
