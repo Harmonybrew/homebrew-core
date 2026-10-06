@@ -11,14 +11,20 @@ class Weaviate < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e6cb44fbfa38647fcd640dcaa6bdb370a025e77bf64b7f3f09b47d781c63130"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b1b6fd6e6b4450aa2e0221cbe7178528edf346455b050555d94473eaf36c68c"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/weaviate/weaviate/usecases/build.Version=#{version}
       -X github.com/weaviate/weaviate/usecases/build.BuildUser=#{tap.user}
       -X github.com/weaviate/weaviate/usecases/build.BuildDate=#{time.iso8601}
