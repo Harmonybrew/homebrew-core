@@ -7,7 +7,8 @@ class Libre < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0325a6f32e557f24be4612f98e4be4e772f8883dc93d940770e097afae70ae22"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c70e0e87d6e74da2f76e53a9d2e2fb115130a066b5d0c8621e929f52e0ed260"
   end
 
   depends_on "cmake" => :build
@@ -16,6 +17,8 @@ class Libre < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
