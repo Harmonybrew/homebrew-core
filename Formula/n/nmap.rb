@@ -14,7 +14,8 @@ class Nmap < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "013f4409fa0cd58bff3e5488da089667dad871971adee987eb795644d80fba20"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "de2bb8194ee0bba95d709c7bf7d1c0722a7d3614ed175aba3e0c029044ceae97"
   end
 
   depends_on "python-setuptools" => :build
@@ -35,7 +36,9 @@ class Nmap < Formula
   end
 
   conflicts_with "cern-ndiff", "ndiff", because: "both install `ndiff` binaries"
-  conflicts_with cask: "zenmap", because: "both install `nmap` binaries"
+
+  # needs a network connection to test
+  allow_network_access! :test
 
   def install
     # Fix to missing VERSION file
