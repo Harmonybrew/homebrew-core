@@ -7,7 +7,8 @@ class Redshift < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b26da89b4de9007e9741f7b16010fa1d04679242b33e012ac5a0e3f00be42c3b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0007fd02cbfb8e717356c55e8f836c2b89b99a2c5f7c494a00afef0673a9365"
   end
 
   head do
