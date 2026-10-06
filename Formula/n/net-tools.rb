@@ -7,15 +7,19 @@ class NetTools < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "41334c83070c1ffcd24bf7d9d9ab9059f586fc37bbf5b78e7cbb6527fc750dd8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "80ac65bccdc19eb5efea293ef495339b0ff2a4e72eeef26b18dce564e9c353d3"
   end
 
   depends_on "libdnet"
   depends_on :linux
 
   def install
-    inreplace "hostname.c", "rindex", "strrchr"
-    inreplace "netstat.c", "rindex", "strrchr"
+    # OHOS uses musl, which does not provide the legacy rindex(3); use strrchr instead.
+    if OS.ohos?
+      inreplace "hostname.c", "rindex", "strrchr"
+      inreplace "netstat.c", "rindex", "strrchr"
+    end
 
     # Support non-interactive configuration
     inreplace "configure.sh", "IFS='@' read ans || exit 1", ""
