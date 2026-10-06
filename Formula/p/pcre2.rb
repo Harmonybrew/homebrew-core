@@ -12,7 +12,8 @@ class Pcre2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e43ae70b14b3c0e8d5551813b40aeabf6820c26be28c5f965065e3901c454e8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d29188cf3c2fdaed350fa86c05ec4af0ce284d7fba4ee939a40b263ec8cc79b"
   end
 
   head do
@@ -29,10 +30,10 @@ class Pcre2 < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
-    args = %W[
-      --disable-dependency-tracking
-      --prefix=#{prefix}
+    args = %w[
       --enable-pcre2-16
       --enable-pcre2-32
       --enable-pcre2grep-libz
@@ -44,7 +45,7 @@ class Pcre2 < Formula
 
     system "./autogen.sh" if build.head?
 
-    system "./configure", *args
+    system "./configure", *args, *std_configure_args
     system "make"
     system "make", "install"
   end
