@@ -2,9 +2,7 @@ class Zlib < Formula
   desc "General-purpose lossless data-compression library"
   homepage "https://zlib.net/"
   url "https://zlib.net/zlib-1.3.2.tar.gz"
-  mirror "https://downloads.sourceforge.net/project/libpng/zlib/1.3.2/zlib-1.3.2.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/zlib-1.3.2.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/legacy/zlib-1.3.2.tar.gz"
+  mirror "https://github.com/madler/zlib/releases/download/v1.3.2/zlib-1.3.2.tar.gz"
   sha256 "bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16"
   license "Zlib"
   revision 1
@@ -16,7 +14,8 @@ class Zlib < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "54a2a869296ac8572784483351c65ede1876cad5640184f6bb3f87529531fd0e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d357642c88ff04c16098b1f44c9c95d112c67bba7cc6116512b813b311ca5f68"
   end
 
   keg_only :provided_by_macos
@@ -24,6 +23,9 @@ class Zlib < Formula
   on_linux do
     keg_only "it conflicts with zlib-ng-compat"
   end
+
+  # `test do` block downloads a test fixture resource
+  allow_network_access! :test
 
   def install
     system "./configure", "--prefix=#{prefix}"
@@ -37,7 +39,6 @@ class Zlib < Formula
     # https://zlib.net/zlib_how.html
     resource "zpipe.c" do
       url "https://raw.githubusercontent.com/madler/zlib/3f5d21e8f573a549ffc200e17dd95321db454aa1/examples/zpipe.c"
-      mirror "http://zlib.net/zpipe.c"
       sha256 "e79717cefd20043fb78d730fd3b9d9cdf8f4642307fc001879dc82ddb468509f"
     end
 
