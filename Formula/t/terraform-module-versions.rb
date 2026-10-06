@@ -7,7 +7,8 @@ class TerraformModuleVersions < Formula
   head "https://github.com/keilerkonzept/terraform-module-versions.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e84d92c8920644d9940b97fd69c1172703c980ed3a9b70f53928eac86701f2f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "df595c64f0f9e19d6a456df5f46877f76308e320a72cccc56e96d8563c6a226e"
   end
 
   depends_on "go" => :build
