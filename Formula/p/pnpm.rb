@@ -4,6 +4,8 @@ class Pnpm < Formula
   url "https://github.com/pnpm/pnpm/archive/refs/tags/v12.8.1.tar.gz"
   sha256 "d4dabd7621113ed796d5c5acc972d6c48eea722fe83bac16ac3d9043b3dae1ae"
   license "MIT"
+  compatibility_version 1
+  head "https://github.com/pnpm/pnpm.git", branch: "main"
 
   livecheck do
     url "https://registry.npmjs.org/pnpm/latest"
@@ -13,30 +15,42 @@ class Pnpm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b5f22c23b6fc6fbe19381159a48746404fbb0d93eee61999e1ec227d6f08e63"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "188e02bcf02d9995bc0626a1c33987a1cdd20d34b490348de93386388183512e"
   end
 
-  depends_on "cmake" => :build
-  depends_on "pkgconf" => :build
+  # OpenHarmony: aws-lc-sys in pnpm's dependency tree builds via cmake and
+  # probes system libs, so these have to be declared explicitly here.
+  depends_on "cmake" => :build if OS.ohos?
+  depends_on "pkgconf" => :build if OS.ohos?
   depends_on "rust" => :build
 
   conflicts_with "corepack", because: "both install `pnpm` and `pnpx` binaries"
 
-  patch do
-    file "Patches/pnpm/0001-host-platform-openharmony.patch"
-  end
+  if OS.ohos?
+    # OpenHarmony is "linux" to Rust but "openharmony" to Node. Report Node's
+    # platform name so pnpm's default platform selection matches napi-rs loaders.
+    patch do
+      file "Patches/pnpm/0001-host-platform-openharmony.patch"
+    end
 
-  patch do
-    file "Patches/pnpm/0002-use-ohos-tempdir.patch"
+    # OpenHarmony mounts /tmp read-only, so process-shared lock directories must
+    # live in the per-application cache directory instead.
+    patch do
+      file "Patches/pnpm/0002-use-ohos-tempdir.patch"
+    end
   end
 
   deny_network_access!
 
-  def install
+  def fetch
     rm ".cargo/config.toml"
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
+  def install
     # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
-    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
 
     system "cargo", "install", *std_cargo_args(path: "pnpm/crates/cli")
 
