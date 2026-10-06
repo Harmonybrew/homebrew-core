@@ -14,7 +14,8 @@ class HermesAgent < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed06613df36b8aeead111832afd7146d12271238a0858ec3f9e654efba0fdbc0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7626661dc5c1c3286d6e44fcf138d63d77997cbf94d16b66920e5049fb89a01"
   end
 
   depends_on "pkgconf" => :build
@@ -162,8 +163,12 @@ class HermesAgent < Formula
     url "https://files.pythonhosted.org/packages/aa/c6/d1ddf4abb55e93cebc4f2ed8b5d6dbad109ecb8d63748dd2b20ab5e57ebe/psutil-7.2.2.tar.gz"
     sha256 "0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372"
 
-    patch do
-      file "Patches/hermes-agent/0001-port-psutil-to-ohos.patch"
+    # OHOS libc does not implement the passwd-based user enumeration that
+    # psutil's POSIX backend expects, so guard it out behind !__OHOS__.
+    if OS.ohos?
+      patch do
+        file "Patches/hermes-agent/0001-port-psutil-to-ohos.patch"
+      end
     end
   end
 
@@ -319,27 +324,33 @@ class HermesAgent < Formula
       venv.pip_install Pathname.pwd
     end
 
-    # OHOS has no native lightningcss / @tailwindcss/oxide builds, so redirect
-    # both to WASM / OHOS-ported packages via npm aliases.  The lock file pins
-    # the upstream (native) versions, so we install the lock first, then
-    # overwrite the offending packages with --no-save --force.
-    system "npm", "pkg", "set", "overrides.lightningcss=npm:lightningcss-wasm@^1.33.0"
-    system "npm", "pkg", "set", "overrides.@tailwindcss/oxide=npm:@ohos-npm-ports/tailwindcss-oxide@4.3.3-2"
+    if OS.ohos?
+      # OHOS has no native lightningcss / @tailwindcss/oxide builds, so redirect
+      # both to WASM / OHOS-ported packages via npm aliases.  The lock file pins
+      # the upstream (native) versions, so we install the lock first, then
+      # overwrite the offending packages with --no-save --force.
+      system "npm", "pkg", "set", "overrides.lightningcss=npm:lightningcss-wasm@^1.33.0"
+      system "npm", "pkg", "set", "overrides.@tailwindcss/oxide=npm:@ohos-npm-ports/tailwindcss-oxide@4.3.3-2"
 
-    # Install per the lock (upstream native lightningcss / @tailwindcss/oxide).
-    system "npm", "install", *std_npm_args(prefix: false)
+      # Install per the lock (upstream native lightningcss / @tailwindcss/oxide).
+      system "npm", "install", *std_npm_args(prefix: false)
 
-    # Replace the native packages with their WASM / OHOS-ported counterparts.
-    # `--min-release-age=0` bypasses the .npmrc age gate that would otherwise
-    # reject the freshly-published OHOS oxide port.
-    system "npm", "install", "--ignore-scripts", "--no-save", "--force",
-           "--min-release-age=0",
-           "lightningcss@npm:lightningcss-wasm@^1.33.0",
-           "@tailwindcss/oxide@npm:@ohos-npm-ports/tailwindcss-oxide@4.3.3-2"
+      # Replace the native packages with their WASM / OHOS-ported counterparts.
+      # `--min-release-age=0` bypasses the .npmrc age gate that would otherwise
+      # reject the freshly-published OHOS oxide port.
+      system "npm", "install", "--ignore-scripts", "--no-save", "--force",
+             "--min-release-age=0",
+             "lightningcss@npm:lightningcss-wasm@^1.33.0",
+             "@tailwindcss/oxide@npm:@ohos-npm-ports/tailwindcss-oxide@4.3.3-2"
 
-    # Vite nests its own lightningcss copy (native, no OHOS binary).  Remove it
-    # so Node falls back to the top-level lightningcss-wasm we just installed.
-    rm_r "node_modules/vite/node_modules/lightningcss"
+      # Vite nests its own lightningcss copy (native, no OHOS binary).  Remove it
+      # so Node falls back to the top-level lightningcss-wasm we just installed.
+      rm_r "node_modules/vite/node_modules/lightningcss"
+    else
+      # Build the dashboard and TUI bundles the same way upstream's Nix
+      # packaging does (nix/web.nix, nix/tui.nix)
+      system "npm", "install", *std_npm_args(prefix: false)
+    end
     cd "web" do
       system "npm", "run", "build"
     end
