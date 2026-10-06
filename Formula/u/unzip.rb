@@ -13,7 +13,8 @@ class Unzip < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a99c695ff653c0ff1e5fc14549465bd5694a6969ce7e02757731b77219f3f01"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a2b6a36def449ddb3f6592a4e8af681c87d056b05e35edc1f3054fb648ac5df"
   end
 
   keg_only :provided_by_macos
@@ -26,6 +27,10 @@ class Unzip < Formula
   patch do
     url "https://archive.ubuntu.com/ubuntu/pool/main/u/unzip/unzip_6.0-28ubuntu4.1.debian.tar.xz"
     sha256 "d123c8e6972dbdd17ba1a4920fb57ed2ede9237dbae149dcbf55df829c77baf3"
+    type :unofficial
+    resolves "CVE-2014-8139", "CVE-2014-8140", "CVE-2014-8141", "CVE-2014-9636",
+             "CVE-2015-7696", "CVE-2015-7697", "CVE-2014-9913", "CVE-2016-9844",
+             "CVE-2018-1000035", "CVE-2019-13232", "CVE-2022-0529", "CVE-2022-0530"
     apply %w[
       patches/01-manpages-in-section-1-not-in-section-1l.patch
       patches/02-this-is-debian-unzip.patch
@@ -96,7 +101,7 @@ class Unzip < Formula
     if OS.mac?
       system "/usr/bin/zip", "test.zip", "test1", "test2", "test3"
     else
-      system Formula["zip"].bin/"zip", "test.zip", "test1", "test2", "test3"
+      system formula_opt_bin("zip")/"zip", "test.zip", "test1", "test2", "test3"
     end
     %w[test1 test2 test3].each do |f|
       rm f
