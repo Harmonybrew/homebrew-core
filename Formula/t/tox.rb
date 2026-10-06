@@ -8,7 +8,8 @@ class Tox < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b08e8c6bb291628d0d63b4822d70656145fabbf9987991bf2b4105a269da45d6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce30a965ae95ce71cfb906152ab159afd25889c0cac5e559e7dfaff8af511f44"
   end
 
   depends_on "python@3.14"
@@ -75,7 +76,7 @@ class Tox < Formula
   test do
     assert_match "usage", shell_output("#{bin}/tox --help")
     system bin/"tox"
-    pyver = Language::Python.major_minor_version(Formula["python@3.14"].opt_bin/"python3.14").to_s.delete(".")
+    pyver = Language::Python.major_minor_version(python3).to_s.delete(".")
 
     system bin/"tox", "quickstart", "src"
     (testpath/"src/test_trivial.py").write <<~PYTHON
