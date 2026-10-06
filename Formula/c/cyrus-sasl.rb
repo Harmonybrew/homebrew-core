@@ -8,7 +8,8 @@ class CyrusSasl < Formula
   revision 3
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f9e72263674b63ce111513c3af8f4c056456e034184505044cd87d486d7b35d4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "92482450ada97ad7c7162458cac288fe6fcd97aa94cbe1ac84850c5536bcbeaa"
   end
 
   head do
