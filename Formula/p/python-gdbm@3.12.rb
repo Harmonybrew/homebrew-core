@@ -11,22 +11,23 @@ class PythonGdbmAT312 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8002025e4e3f76341b5bbec271617084b5d2d508240a8fb7bd6512581df18517"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "54464d6776ae28b6d5966737d34ac0d09adf9dbde915b75ff2cfe07868f079a8"
   end
+
+  # https://devguide.python.org/versions/#versions
+  deprecate! date: "2028-11-01", because: :deprecated_upstream
+  disable! date: "2029-11-01", because: :deprecated_upstream
 
   depends_on "gdbm"
   depends_on "python@3.12"
-
-  def python3
-    "python3.12"
-  end
 
   def install
     xy = Language::Python.major_minor_version python3
     python_include = if OS.mac?
       Formula["python@#{xy}"].opt_frameworks/"Python.framework/Versions/#{xy}/include/python#{xy}"
     else
-      Formula["python@#{xy}"].opt_include/"python#{xy}"
+      formula_opt_include("python@#{xy}")/"python#{xy}"
     end
 
     cd "Modules" do
@@ -38,9 +39,9 @@ class PythonGdbmAT312 < Formula
               version="#{version}",
               ext_modules = [
                 Extension("_gdbm", ["_gdbmmodule.c"],
-                          include_dirs=["#{Formula["gdbm"].opt_include}", "#{python_include}/internal"],
+                          include_dirs=["#{formula_opt_include("gdbm")}", "#{python_include}/internal"],
                           libraries=["gdbm"],
-                          library_dirs=["#{Formula["gdbm"].opt_lib}"])
+                          library_dirs=["#{formula_opt_lib("gdbm")}"])
               ]
         )
       PYTHON
