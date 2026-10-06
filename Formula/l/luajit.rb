@@ -18,7 +18,7 @@ class Luajit < Formula
   sha256 "88a592afa9907d6b0c6e1e7ac9b39982622e3ca086f0646d4ea89b0e4e81f093"
   license "MIT"
   revision 1
-  compatibility_version 7
+  compatibility_version 30
   head "https://github.com/LuaJIT/LuaJIT.git", branch: "v2.1"
 
   livecheck do
@@ -32,7 +32,8 @@ class Luajit < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "930c025270577b8da3b6937fd64c828e37ae29258790c05b1e169fd04774c77e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1358550bd65e8c03534d8d6d88047df77a4f065c7a688267040a186f6690d4b2"
   end
 
   def install
@@ -78,11 +79,11 @@ class Luajit < Formula
   test do
     assert_includes shell_output("#{bin}/luajit -v"), " #{version} "
 
-    system bin/"luajit", "-e", <<~EOS
+    system bin/"luajit", "-e", <<~LUA
       local ffi = require("ffi")
       ffi.cdef("int printf(const char *fmt, ...);")
       ffi.C.printf("Hello %s!\\n", "#{ENV["USER"]}")
-    EOS
+    LUA
 
     # Check that LuaJIT can find its own `jit.*` modules
     touch "empty.lua"
