@@ -7,7 +7,8 @@ class TesseractLang < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "130b161d7d40612428f06a4f6a5e2314c57524e3598a82479aa699c5fd55d140"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a297e4cf7f678910965a0b679d5bb8faa1a39c520140177d8e37de08ef5d6c2"
   end
 
   depends_on "tesseract"
@@ -25,7 +26,7 @@ class TesseractLang < Formula
 
   test do
     resource("testfile").stage do
-      system "#{Formula["tesseract"].bin}/tesseract", "./eurotext.tif", "./output", "-l", "eng+deu"
+      system "#{formula_opt_bin("tesseract")}/tesseract", "./eurotext.tif", "./output", "-l", "eng+deu"
       assert_match "über den faulen Hund. Le renard brun\n", File.read("output.txt")
     end
   end
