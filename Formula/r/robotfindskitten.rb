@@ -12,7 +12,8 @@ class Robotfindskitten < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad223fff901d71abd36a09efc3f53fd42e62962505a1c397558c5edb0a591b0a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "284b250b119ff6a3c82020257e158ab8ac8cf1142faf2933b774a2216f4509ae"
   end
 
   head do
