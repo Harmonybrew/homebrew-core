@@ -7,7 +7,8 @@ class Sqsmover < Formula
   head "https://github.com/smaskalik/sqsmover.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ab291ab8755086dbbbb786185a3c60b766081e60ec98cbae5076cb27a5c3806"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6e893be571b9cb38e9902ff31c9baf6bb7d1e8cdc116164b9ebb881c7f53004"
   end
 
   depends_on "go" => :build
