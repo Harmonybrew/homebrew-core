@@ -13,7 +13,8 @@ class Lua < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "960fec74a44ad74f7a4abd80d3283bf4053870624279cf96c3bbfad5b6d34cf8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "74e97f87e617309435d159d3e47a3ce66a0475c5f460a96ab6ee0342f802d385"
   end
 
   # Be sure to build a dylib, or else runtime modules will pull in another static copy of liblua = crashy
@@ -22,6 +23,8 @@ class Lua < Formula
     url "https://raw.githubusercontent.com/Homebrew/homebrew-core/cd752b79c8dc7106cef6c95404308c1b1c400770/Patches/lua/lua-shared.patch"
     sha256 "7774de7be06126805f189d321bcee595a676858c52d26f6777c79f5c1d789975"
   end
+
+  deny_network_access!
 
   def install
     # Fix: /usr/bin/ld: lapi.o: relocation R_X86_64_32 against `luaO_nilobject_' can not be used
@@ -52,7 +55,7 @@ class Lua < Formula
     # We ship our own pkg-config file as Lua no longer provide them upstream.
     libs = %w[-llua -lm]
     libs << "-ldl" if OS.linux?
-    (lib/"pkgconfig/lua.pc").write <<~EOS
+    (lib/"pkgconfig/lua.pc").write <<~PC
       V=#{version.major_minor}
       R=#{version}
 
@@ -73,7 +76,7 @@ class Lua < Formula
       Requires:
       Libs: -L${libdir} #{libs.join(" ")}
       Cflags: -I${includedir}
-    EOS
+    PC
 
     # Fix some software potentially hunting for different pc names.
     bin.install_symlink "lua" => "lua#{version.major_minor}"
