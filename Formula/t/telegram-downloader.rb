@@ -9,14 +9,20 @@ class TelegramDownloader < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d194a9d75b1a56737143fb38cdb18436a6dbfce09e4382b356c0556022245cf9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "300ac1d0a1155206bb8997948ac3283203eb3a472230e474ddf6c31bd6299341"
   end
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/iyear/tdl/pkg/consts.Version=#{version}
       -X github.com/iyear/tdl/pkg/consts.Commit=#{tap.user}
       -X github.com/iyear/tdl/pkg/consts.CommitDate=#{time.iso8601}
