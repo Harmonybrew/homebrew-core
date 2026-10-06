@@ -12,7 +12,8 @@ class Libomp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e77d172539bde3b7cb4825a1ca30a3e20902f4d3d361dcd16ea7c155efed4f8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e61bc6824a5aa431bbacc0c6041aff647c596abca4924837fa5f7532de185681"
   end
 
   # Ref: https://github.com/Homebrew/homebrew-core/issues/112107
@@ -20,9 +21,15 @@ class Libomp < Formula
 
   depends_on "cmake" => :build
 
+  # Upstream pulls the macOS-provided LLVM for the build. Our OHOS build has
+  # never needed it, so keep it off the OHOS dependency set.
+  uses_from_macos "llvm" => :build unless OS.ohos?
+
   on_linux do
     depends_on "python@3.14"
   end
+
+  deny_network_access!
 
   def install
     # Disable LIBOMP_INSTALL_ALIASES, otherwise the library is installed as
