@@ -7,7 +7,8 @@ class Mdbtools < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "daab94a9c018b067302ce1175495d20b3db04283262a67f853e226ef6e5f1de7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "58b449ef9d937696290f201c51d4a3e4a4de49c4a4b3c54b0992c37b1ab3b000"
   end
 
   depends_on "bison" => :build
