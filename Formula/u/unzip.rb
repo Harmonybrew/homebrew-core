@@ -13,7 +13,8 @@ class Unzip < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a99c695ff653c0ff1e5fc14549465bd5694a6969ce7e02757731b77219f3f01"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a2b6a36def449ddb3f6592a4e8af681c87d056b05e35edc1f3054fb648ac5df"
   end
 
   keg_only :provided_by_macos
