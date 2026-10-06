@@ -6,7 +6,8 @@ class Utftex < Formula
   license "GPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b07637ae586ce829e5b1d642c62e907ea4efd3c970b42bb8a0941ffb73f232da"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "577c29025674ba3aa566c7f2c00bcd124fa792ef37386062ef744d33143e040e"
   end
 
   # OHOS builds from the GitHub source archive, which has no generated
