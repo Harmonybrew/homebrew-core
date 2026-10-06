@@ -8,10 +8,13 @@ class Utf8proc < Formula
   head "https://github.com/JuliaStrings/utf8proc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e5fe8d75bd3dd8b81dca0014b9660543d5533a31aba6ca6fbf7182f11b12113"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7341df0c19efd4d4b24081dc7d26c74c013e29d735c12b38b98668b0523bf4b5"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args
