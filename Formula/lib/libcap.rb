@@ -13,7 +13,8 @@ class Libcap < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2708353eb3633c6365ce39627921abf6d8b7358e1d23c57c842d4997dd2919f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ffd04f1a9c7301684a81c17d30a60f0f8eeff44d989e4869596664e5bff0d43"
   end
 
   depends_on :linux
