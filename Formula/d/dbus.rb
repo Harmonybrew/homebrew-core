@@ -16,7 +16,8 @@ class Dbus < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "29e776a4b16923ae89eb33cb0ecd88020eb435cfe24126858295ea136a4b9d9f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "644f77963d8f46fad6d2586a5d8557d1b5ee3c2acb6ba018cd04383760a07b0a"
   end
 
   depends_on "docbook" => :build
