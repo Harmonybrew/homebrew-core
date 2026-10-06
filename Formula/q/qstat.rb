@@ -6,7 +6,8 @@ class Qstat < Formula
   license "Artistic-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0213b024a8a9e524aeaa1e031563c0d130e7dd6b2a85668611a65ab02b5ee73"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d044ea391d7fdc4834d6c7cb936223235a276aee0f58b9d99ccc164038f40da"
   end
 
   depends_on "autoconf" => :build
