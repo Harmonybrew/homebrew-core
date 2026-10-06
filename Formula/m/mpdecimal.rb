@@ -13,8 +13,11 @@ class Mpdecimal < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6378c84fbb0132a5d329b70074f70a86af44af162dfdddeb1050ba167fd27944"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "41b77fdaabc5d961f37695f51669171b44d5baaaf2055ea08743e3990edef6d0"
   end
+
+  deny_network_access!
 
   def install
     ENV.append "LDFLAGS", "-Wl,-rpath,#{rpath}"
