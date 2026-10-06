@@ -15,7 +15,8 @@ class Libxml2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8aa7635a4d1af24e87ed0cab612978ef7a5bde5ee7ab50b087df3850d4e4bf04"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b42567b516701db42cfff4898a42a0d3433c1d7fb92b6a900a901b467892229"
   end
 
   head do
@@ -34,6 +35,8 @@ class Libxml2 < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "autoreconf", "--force", "--install", "--verbose" if build.head?
@@ -68,7 +71,7 @@ class Libxml2 < Formula
 
     # Test build with pkg-config
     ENV.append_path "PKG_CONFIG_PATH", lib/"pkgconfig"
-    args = shell_output("#{Formula["pkgconf"].opt_bin}/pkgconf --cflags --libs libxml-2.0").split
+    args = shell_output("#{formula_opt_bin("pkgconf")}/pkgconf --cflags --libs libxml-2.0").split
     system ENV.cc, "test.c", "-o", "test", *args
     system "./test"
 
