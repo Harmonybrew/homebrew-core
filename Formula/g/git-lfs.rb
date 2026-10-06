@@ -15,7 +15,8 @@ class GitLfs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "907c502579ab99f259b5fca812db510e286f30eeeeac65b4f4cf1430959df4ce"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4226e01f3ec8072d5fb371d0b58e1c118eeff32b245bcd1bf38053e14169cc0d"
   end
 
   depends_on "asciidoctor" => :build
