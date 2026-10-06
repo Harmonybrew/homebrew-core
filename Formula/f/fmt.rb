@@ -9,7 +9,8 @@ class Fmt < Formula
   head "https://github.com/fmtlib/fmt.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc12336fbd9da80dcd7d83bf892ddf2821d9c15d97471ff57db4b78c89282d6f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d158f4bbdd60abd62352da984093004e945364e61cd12a3665113396cd1d7f1e"
   end
 
   depends_on "cmake" => :build
