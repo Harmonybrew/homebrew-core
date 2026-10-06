@@ -3,12 +3,13 @@ class Graphite2 < Formula
   homepage "https://graphite.sil.org/"
   url "https://github.com/silnrsi/graphite/releases/download/1.3.15/graphite2-1.3.15.tgz"
   sha256 "c6bc8b4252724665297f7cad0c55897285c673f9b8e6db3522ace833593fe0b1"
-  license any_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later", "MPL-1.1+"]
+  license any_of: ["MIT", "MPL-2.0", "LGPL-2.1-or-later", "GPL-2.0-or-later"]
   revision 1
   head "https://github.com/silnrsi/graphite.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "65d295f75be25cc31db67e9201d09cfa9f13d4882da2c8331eddee39ab680791"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "53e0f4b74a1027192c182951489a0e278cb79b3c2aed4e9abef9619eed549b82"
   end
 
   depends_on "cmake" => :build
@@ -17,8 +18,15 @@ class Graphite2 < Formula
     depends_on "freetype" => :build
   end
 
+  allow_network_access! :test
+
   def install
-    inreplace "src/CMakeLists.txt", "target_link_libraries(graphite2 c gcc)", "target_link_libraries(graphite2 c)"
+    if OS.ohos?
+      # OHOS's toolchain has no `gcc` link library, so drop the explicit `gcc`
+      # from graphite2's link libraries to avoid a link failure (glibc Linux
+      # provides it, so upstream needs no such tweak).
+      inreplace "src/CMakeLists.txt", "target_link_libraries(graphite2 c gcc)", "target_link_libraries(graphite2 c)"
+    end
 
     args = %W[
       -DCMAKE_INSTALL_RPATH=#{rpath}
