@@ -12,10 +12,17 @@ class NewrelicCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bda3576b7d7fc178ce7e9d14307b15bc3eb6906b9503a35dd582f644b3c300a1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8c70555f1ec2fb8c2767b1eedb14ecb145b3763feb9adc5bae9fff6e6571103"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["PROJECT_VER"] = version
