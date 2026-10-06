@@ -1,16 +1,19 @@
 class Reproc < Formula
   desc "Cross-platform (C99/C++11) process library"
-  homepage "https://github.com/DaanDeMeyer/reproc"
+  homepage "https://github.com/daandemeyer/reproc"
   url "https://github.com/DaanDeMeyer/reproc/archive/refs/tags/v14.2.7.tar.gz"
   sha256 "77914ba566356d86986db240ecdb1762dfdd55bb1e8e127d016d9c5c4c9300e8"
   license "MIT"
   head "https://github.com/DaanDeMeyer/reproc.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "57ca70993b21a3e387291cb6cb3c2cd80fb1019f2cbd453549db1928669e66e3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2755e1094dd4c681273884a033f605e973fd3b780eddaf11813c495e9fa2ce5"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = *std_cmake_args << "-DREPROC++=ON"
