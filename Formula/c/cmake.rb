@@ -19,7 +19,8 @@ class Cmake < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "92ebfa872b8fe77b143125d0cbfce9099f37a78bb7c110b766ec46fe12ef0589"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e39a3e06c6cb4936040f7439fc2d6d3e6992c4be491a23c22bad2e490735c134"
   end
 
   uses_from_macos "ncurses"
