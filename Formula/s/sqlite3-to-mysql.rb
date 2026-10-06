@@ -2,14 +2,15 @@ class Sqlite3ToMysql < Formula
   include Language::Python::Virtualenv
 
   desc "Transfer data from SQLite to MySQL"
-  homepage "https://github.com/techouse/sqlite3-to-mysql"
+  homepage "https://techouse.github.io/sqlite3-to-mysql/"
   url "https://files.pythonhosted.org/packages/dd/a3/a39130ba3bbd9ad22ca794fd5ef93b20492474c16879ced76c6b05e60986/sqlite3_to_mysql-2.6.0.tar.gz"
   sha256 "2ac88e1a84fe035c732c83041c1965454bacc5ccf2a52bdb01fb4c5011bd7174"
   license "MIT"
   head "https://github.com/techouse/sqlite3-to-mysql.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "731af7e8d916344d75c27820ffc1fca183ff9bb17ad1d710437e38430681a634"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a17aa04489143f59b9f17f9b107f3af697096ec16cee38fe878e0e61e8a12b81"
   end
 
   depends_on "python@3.14"
