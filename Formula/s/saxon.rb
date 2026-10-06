@@ -25,7 +25,8 @@ class Saxon < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "131a2a5f8a8b8301134aafef73e6050ee912e48ad84d9e543db7cca53b3b9bbb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4a3aebec40e21f6502e0b6b0138a1a0a29ead85b2ecbffb388654dc80a5ac0a"
   end
 
   depends_on "openjdk"
