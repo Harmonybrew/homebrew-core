@@ -7,7 +7,8 @@ class Oauth2c < Formula
   head "https://github.com/cloudentity/oauth2c.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "65a8dee5db3d731d4f0d7969e5a256515111528b24182b5094c907e537e71299"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "18f2c6e195c337f7eb4de85fb29d790c388431b9863d9cda2cc10adcba8956a0"
   end
 
   depends_on "go" => :build
