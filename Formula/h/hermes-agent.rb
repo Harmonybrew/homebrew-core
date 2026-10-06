@@ -14,7 +14,8 @@ class HermesAgent < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed06613df36b8aeead111832afd7146d12271238a0858ec3f9e654efba0fdbc0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7626661dc5c1c3286d6e44fcf138d63d77997cbf94d16b66920e5049fb89a01"
   end
 
   depends_on "pkgconf" => :build
