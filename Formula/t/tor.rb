@@ -21,7 +21,8 @@ class Tor < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "711000bab4a22a28383c8ed9ff85ad6c0e9eaf1e1fef5bea14e87bee094dee9e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86b2e5bd5b89a4065e65f8de7953fa4516d280af6281e7e85e2b75c204208b6c"
   end
 
   depends_on "pkgconf" => :build
@@ -38,7 +39,7 @@ class Tor < Formula
       --disable-silent-rules
       --sysconfdir=#{etc}
       --localstatedir=#{var}
-      --with-openssl-dir=#{Formula["openssl@3"].opt_prefix}
+      --with-openssl-dir=#{formula_opt_prefix("openssl@3")}
     ]
 
     system "./configure", *args, *std_configure_args
