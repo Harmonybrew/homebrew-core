@@ -32,7 +32,8 @@ class Gnutls < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c68c2cb17385afb3b5d90f93316bebbf0db7308b3dbf72133868aaf7ee24bb0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d7ae88847b77534d7c3dddfc647db55aed6525a572806b074cff7dc6fc79f1d5"
   end
 
   depends_on "pkgconf" => :build
