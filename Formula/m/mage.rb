@@ -9,7 +9,8 @@ class Mage < Formula
   head "https://github.com/magefile/mage.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "48052ade5bd91adad631bf8af14e2e3af2d005bea6447582e0f58421d1751d70"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a49119d2f63c109b143350a21c3c8f23bebcbc7de006f0d1161d013e2890706"
   end
 
   depends_on "go"
