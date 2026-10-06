@@ -9,7 +9,8 @@ class Kaskade < Formula
   head "https://github.com/sauljabin/kaskade.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0970a24d5a3480d9b19a0f66cb5a2582263de881bc4a69f98db49aaa607f3c23"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee8e1c2fff68cac971de5320646eeb4d3c273c176dd3e2b174b75d2a283f89dd"
   end
 
   depends_on "certifi" => :no_linkage
