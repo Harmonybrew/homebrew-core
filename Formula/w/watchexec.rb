@@ -12,13 +12,20 @@ class Watchexec < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d99ef407d4e3ecdb3d6bfa846d0f6ebdd64e9e93e4ea9da61dd30a6ea03508b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca0f2c870c9368aa96d44442cb70b48a8d2631dd6362ca7e24298c4c549ebfb0"
   end
 
   depends_on "rust" => :build
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
