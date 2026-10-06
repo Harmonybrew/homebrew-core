@@ -12,17 +12,23 @@ class Hugo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa25a7ff15479f0707fcf0a30b0de3bb12258387e36297d0532fb06c9b325f4a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b8fe58b1128b868f0e1661afbe27b4707031662dff39e855cfaa16ffa80b1adb"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     # Needs CGO (which is disabled by default on Linux Arm)
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
     ldflags = %W[
-      -s -w
       -X github.com/gohugoio/hugo/common/hugo.commitHash=#{tap.user}
       -X github.com/gohugoio/hugo/common/hugo.buildDate=#{time.iso8601}
       -X github.com/gohugoio/hugo/common/hugo.vendorInfo=#{tap.user}
