@@ -12,7 +12,8 @@ class Libical < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7dfcd8b23badb105f2c3af27acfb28e950f7fb8a0eac389fd21cadd6c7ee6a1c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "61c7fc227c500728936d830e3e18e1570d37f08175f7fe918a8ac54f79d3eff0"
   end
 
   depends_on "cmake" => :build
@@ -26,6 +27,8 @@ class Libical < Formula
   on_macos do
     depends_on "gettext"
   end
+
+  deny_network_access!
 
   def install
     args = %W[
@@ -51,8 +54,8 @@ class Libical < Formula
     C
 
     system ENV.cc, "test.c", "-o", "test", "-L#{lib}", "-lical-glib",
-                   "-I#{Formula["glib"].opt_include}/glib-2.0",
-                   "-I#{Formula["glib"].opt_lib}/glib-2.0/include"
+                   "-I#{formula_opt_include("glib")}/glib-2.0",
+                   "-I#{formula_opt_lib("glib")}/glib-2.0/include"
     system "./test"
   end
 end
