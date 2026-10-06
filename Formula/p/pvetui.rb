@@ -7,14 +7,20 @@ class Pvetui < Formula
   head "https://github.com/devnullvoid/pvetui.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "82c56bf4b3cfcd585d874d2c9225355f32da603209cb4e0eb334986dd7828285"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9577b56981363092d792afc84c0f11760008415797962ea26da6eee47264c988"
   end
 
   depends_on "go" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
-      -s -w
       -X github.com/devnullvoid/pvetui/internal/version.version=#{version}
       -X github.com/devnullvoid/pvetui/internal/version.commit=#{tap.user}
       -X github.com/devnullvoid/pvetui/internal/version.buildDate=#{time.iso8601}
