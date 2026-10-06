@@ -8,7 +8,8 @@ class LtexLsPlus < Formula
   head "https://github.com/ltex-plus/ltex-ls-plus.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3329fa7c965509e72585e6d8a8dfdf773a834c30ab008f04724021983deb7be"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "213f9d8991efaad7015bf121ec416d1d22327cf6366f1ce69f6aca92ef3b3765"
   end
 
   depends_on "maven" => :build
