@@ -5,8 +5,14 @@ class Nift < Formula
   sha256 "4900247b92e0ae0d124391ec710a38b322ae83170e2c39191f8ad497090ffd24"
   license "MIT"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e9d963646edf03990302350826d5cfb43faeeb8e35b6e44c3bd8a8fc20eb3b41"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3b39f73bf8310757ebbd123145d7d26d5dcf4dea94ce8eb18d714c79dd48290"
   end
 
   depends_on "luajit"
@@ -25,6 +31,8 @@ class Nift < Formula
     url "https://github.com/nifty-site-manager/nsm/commit/d8a54c08a218d6f6823a4e76472708bdc94d1128.patch?full_index=1"
     sha256 "534871043624b409c60d17e08a5e9917ad55ef245df6286d6ea00cc706b3e09f"
   end
+
+  deny_network_access!
 
   def install
     inreplace "Lua.h", "/usr/local/include", Formula["luajit"].opt_include
