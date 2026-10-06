@@ -14,7 +14,8 @@ class Pyenv < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "217045c2b38f4d5cfc3a71329ab313d68da9a6427a3b0b025aea3e6957ab3296"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0ef9ab9a5269f1a14e964cbae38b19e40216a965f37281a49ad9af11ad3baa8"
   end
 
   depends_on "autoconf"
@@ -31,6 +32,8 @@ class Pyenv < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     inreplace "libexec/pyenv", "/usr/local", HOMEBREW_PREFIX
