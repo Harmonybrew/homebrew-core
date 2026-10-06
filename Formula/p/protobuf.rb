@@ -12,7 +12,8 @@ class Protobuf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5c658425abe6a2c3542a17cf97827265862a6dd76e787732a88f8015de9f13a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd56d187bf4db6a8fb612174a0ae855ede4a66b30d7177e038bbdc40efd57c24"
   end
 
   depends_on "cmake" => :build
