@@ -15,7 +15,8 @@ class Libxml2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8aa7635a4d1af24e87ed0cab612978ef7a5bde5ee7ab50b087df3850d4e4bf04"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b42567b516701db42cfff4898a42a0d3433c1d7fb92b6a900a901b467892229"
   end
 
   head do
