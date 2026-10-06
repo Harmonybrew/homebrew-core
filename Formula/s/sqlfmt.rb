@@ -7,7 +7,8 @@ class Sqlfmt < Formula
   head "https://github.com/madelynnblue/sqlfmt.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "13113cb7970f673760bbc3a8c274cd515e80680f6b0d10ef65857ef52f023af1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0cc3abc2353b0c8cac5f87a7cc05c59b3dbf90d98297967403d0591d5108bd92"
   end
 
   depends_on "go" => :build
