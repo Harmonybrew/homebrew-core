@@ -7,7 +7,8 @@ class Libjodycode < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8040a210cb64c97fb4c65b1a1b2929cd7375cbae6ef22c0e9d2df985acce594d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff4f53aa704a78abbef678d6f195aeb6d818d2119b3fbc0a1c786bf38ecf8516"
   end
 
   # These files used to be distributed as part of the jdupes formula
