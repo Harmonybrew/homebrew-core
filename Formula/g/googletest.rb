@@ -8,7 +8,8 @@ class Googletest < Formula
   head "https://github.com/google/googletest.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d36b1baf0617b2834c2abeeb2ab5ffedc9af45c263f5af62c0792833f1dd104"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b4cbc43e5993a121a10b9c9f2b97a48e618a9ff9da6f190d7514370c626de96"
   end
 
   depends_on "cmake" => :build
