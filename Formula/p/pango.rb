@@ -17,7 +17,8 @@ class Pango < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "14bb59a28c1b20be6f7102788afda02cb8dbb785ebc078170c01c8caa416cb46"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba6c37f039fdd852c3aa9f2fad3c9c82b30692a133524f42ef1b490f44a7dd2b"
   end
 
   depends_on "gobject-introspection" => :build
@@ -31,6 +32,8 @@ class Pango < Formula
   depends_on "glib"
   depends_on "harfbuzz"
   depends_on "libthai"
+
+  deny_network_access!
 
   def install
     args = %w[
