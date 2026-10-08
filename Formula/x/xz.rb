@@ -14,7 +14,8 @@ class Xz < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "44fbefc60347576b9f183e5dae4fe7e4bb9e702ca18b5b7ba54ef197fc553b3a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "07266fc619192192a17b8c7b78f2f5080c8353730802e477ab8306aff98e6e10"
   end
 
   deny_network_access!
