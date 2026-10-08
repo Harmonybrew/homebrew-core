@@ -19,7 +19,8 @@ class Icu4cAT78 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c1ac7d25081bb1c69bd6732a1cbd1591a3432cd9ce70a0f094b0306a8106693"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "79b2897704b0406a6a302c49935944504d4494296a3dc863c37770abf1c74f62"
   end
 
   keg_only :shadowed_by_macos, "macOS provides libicucore.dylib (but nothing else)"
