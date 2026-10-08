@@ -7,7 +7,7 @@ class Noti < Formula
   head "https://codeberg.org/roble/noti.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0018796d07bf4fb84cc69b00601a10870f9e7f608b901c75b4674b985fb6f9b0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "15797feba294642cf3723b210165f087f3542c21d682a979f7e5d0f63f59d18e"
   end
 
   depends_on "go" => :build
