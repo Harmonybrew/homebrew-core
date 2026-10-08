@@ -15,7 +15,8 @@ class Moreutils < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "56df004df813535b01f15813b4078bc1adceb7a04104244a5660581ce2b3bad2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd1edec249386fc78bc02205900f877f83b7f415ea2c58d362ed0609bec79105"
   end
 
   depends_on "docbook-xsl" => :build
