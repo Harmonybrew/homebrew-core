@@ -1,22 +1,34 @@
 class Vuls < Formula
   desc "Agentless Vulnerability Scanner for Linux/FreeBSD"
   homepage "https://vuls.io/"
-  url "https://github.com/future-architect/vuls/archive/refs/tags/v0.40.1.tar.gz"
-  sha256 "d2ff0468632b582aab434ee051c057c44fb0878ad9a7ad3ed980b6d4f2940de0"
+  url "https://github.com/future-architect/vuls/archive/refs/tags/v0.41.0.tar.gz"
+  sha256 "4ac02e1831953d752b16e90900a55c571d2efe836b12797d8ffc45ad180a4d9a"
   license "GPL-3.0-only"
   head "https://github.com/future-architect/vuls.git", branch: "master"
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "31fd62cc2e1c2777743763c44767e6672647bf030ad96c59dfe84cbc42d3718a"
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
-  depends_on "go" => :build
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "281d3541c81c8a00210456d835909394a9c815b4d65a5bd979136615d90d97dc"
+  end
+
+  # TODO: unpin go@1.26 when vuls (and trivy) support go 1.27
+  # ref: https://github.com/aquasecurity/trivy/pull/11127
+  depends_on "go@1.26" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["GOEXPERIMENT"] = "jsonv2"
 
     ldflags = %W[
-      -s -w
       -X github.com/future-architect/vuls/config.Version=#{version}
       -X github.com/future-architect/vuls/config.Revision=#{tap.user}
     ]
