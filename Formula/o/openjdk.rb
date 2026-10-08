@@ -13,7 +13,8 @@ class Openjdk < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "474fb9f87274fdfcd84ec6e0e8e5e0ce0a0e44faca2692aa0f8489c3356fec4f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8bb54b6433218fda10f4be41c912606b04c4c020d1d5f3471055fa0fc39f5779"
   end
 
   keg_only :shadowed_by_macos
