@@ -11,7 +11,7 @@ class Wasm3 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c0f23703d531f2245f243586337d1d63f52364ebab89a3a4cd8380ed5159eb7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0338e8083fcb95dc83bfcc182b676bb919a896dd02089f6028164f738249fa77"
   end
 
   depends_on "cmake" => :build
