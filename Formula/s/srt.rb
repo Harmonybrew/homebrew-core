@@ -2,23 +2,26 @@ class Srt < Formula
   desc "Secure Reliable Transport"
   homepage "https://www.srtalliance.org/"
   url "https://github.com/Haivision/srt/archive/refs/tags/v1.5.7.tar.gz"
-  sha256 "fee6aee6b4933f01ba8b7e18d5d9e4896ad604053fdad2ac55df4a4f1561f30a"
+  sha256 "017cd1e437ef2073a4dd10ddf7b55e86bc3d6ebac0393d13bd22f6a57055d32b"
   license "MPL-2.0"
   compatibility_version 1
   head "https://github.com/Haivision/srt.git", branch: "master"
 
   livecheck do
     url :stable
-    regex(/^v?(\d+(?:\.\d+)+)$/i)
+    strategy :github_latest
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ebc2d37ed689ffb3a8856ebba197dcb21de66abf8ab0f8f6fa5144ac341ed27f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "69be81dba59a0da3d921ed34aadbc692a408f4a27cece30e1e54605a0ca62e2b"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "openssl@3"
+
+  deny_network_access!
 
   def install
     openssl = Formula["openssl@3"]
