@@ -13,7 +13,8 @@ class OpenjdkAT25 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "034af9ab9cead6b875583b58926339da8f3429be389aa9a7a98369a67dc1a8b0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bcb1c8d63fbdfb113f39e04119b43cf0838e7d5e68a9641f4cdf9853f5cceb8e"
   end
 
   keg_only :versioned_formula
@@ -23,7 +24,6 @@ class OpenjdkAT25 < Formula
 
   depends_on "autoconf" => :build
   depends_on "pkgconf" => :build
-  depends_on xcode: :build # for metal
   depends_on "freetype"
   depends_on "giflib"
   depends_on "harfbuzz"
@@ -31,19 +31,23 @@ class OpenjdkAT25 < Formula
   depends_on "libpng"
   depends_on "little-cms2"
 
-  uses_from_macos "cups"
-  uses_from_macos "unzip"
-  uses_from_macos "zip"
+  uses_from_macos "unzip" => :build
+  uses_from_macos "zip" => :build
+  uses_from_macos "cups" => :no_linkage
+
+  on_macos do
+    depends_on xcode: :build # for metal
+  end
 
   on_linux do
+    depends_on "libxt" => :build
     depends_on "alsa-lib"
-    depends_on "fontconfig"
+    depends_on "fontconfig" => :no_linkage
     depends_on "libx11"
     depends_on "libxext"
     depends_on "libxi"
-    depends_on "libxrandr"
+    depends_on "libxrandr" => :no_linkage
     depends_on "libxrender"
-    depends_on "libxt"
     depends_on "libxtst"
     depends_on "zlib-ng-compat"
   end
@@ -52,47 +56,55 @@ class OpenjdkAT25 < Formula
   resource "boot-jdk" do
     on_macos do
       on_arm do
-        url "https://download.java.net/java/GA/jdk25.0.1/2fbf10d8c78e40bd87641c434705079d/8/GPL/openjdk-25.0.1_macos-aarch64_bin.tar.gz"
-        sha256 "9175d602f3be2ffa241eb01d24ba4541e29a4dfa2095d4bdc1c9eb4bf4d56705"
+        url "https://download.java.net/java/GA/jdk25.0.2/b1e0dfa218384cb9959bdcb897162d4e/10/GPL/openjdk-25.0.2_macos-aarch64_bin.tar.gz"
+        sha256 "7581b0d1752cd5acbf39e286c03f07b6cd6c205b562eb2fe753ff0253cf4c1bf"
       end
       on_intel do
-        url "https://download.java.net/java/GA/jdk25.0.1/2fbf10d8c78e40bd87641c434705079d/8/GPL/openjdk-25.0.1_macos-x64_bin.tar.gz"
-        sha256 "906fec42291d1f01b4cbd419eece8ff8872dbde1e74bb22e6a98ee0322a22bcb"
+        url "https://download.java.net/java/GA/jdk25.0.2/b1e0dfa218384cb9959bdcb897162d4e/10/GPL/openjdk-25.0.2_macos-x64_bin.tar.gz"
+        sha256 "4ec2f4bc47b057fdf9cda07af27fae8f3605e90fa963d4240d63baeb46ede460"
       end
     end
     on_linux do
       on_arm do
-        # From BellSoft
-        url "https://download.bell-sw.com/java/25.0.3+11/bellsoft-jdk25.0.3+11-linux-aarch64-musl.tar.gz"
-        sha256 "7f00976d3ee57be1021a4fa94101ff598f6a4367f330080723301fa71faf2645"
+        if OS.ohos?
+          # From BellSoft
+          url "https://download.bell-sw.com/java/25.0.3+11/bellsoft-jdk25.0.3+11-linux-aarch64-musl.tar.gz"
+          sha256 "7f00976d3ee57be1021a4fa94101ff598f6a4367f330080723301fa71faf2645"
+        else
+          url "https://download.java.net/java/GA/jdk25.0.2/b1e0dfa218384cb9959bdcb897162d4e/10/GPL/openjdk-25.0.2_linux-aarch64_bin.tar.gz"
+          sha256 "671208d205e70c9805da45a483f670d49dd64654990a7b7223ccffb2abb070dd"
+        end
       end
       on_intel do
-        url "https://download.java.net/java/GA/jdk25.0.1/2fbf10d8c78e40bd87641c434705079d/8/GPL/openjdk-25.0.1_linux-x64_bin.tar.gz"
-        sha256 "514db33011f2c81fa9c589f7712735b42b9d2575db8f817d3be40a92d2ef7ad8"
+        url "https://download.java.net/java/GA/jdk25.0.2/b1e0dfa218384cb9959bdcb897162d4e/10/GPL/openjdk-25.0.2_linux-x64_bin.tar.gz"
+        sha256 "555ce0821e4fe175ea50d54518cd6fbece9663c1998de529bc6ce429534457df"
       end
     end
   end
 
-  patch do
-    file "Patches/openjdk@25/0001-support-ohos.patch"
-  end
+  if OS.ohos?
+    # OHOS support patch (musl/OHOS configure and build fixes).
+    patch do
+      file "Patches/openjdk@25/0001-support-ohos.patch"
+    end
 
-  # The OHOS musl linker ignores a bare RTLD_GLOBAL at dlopen time: a library
-  # only lands in the global symbol scope if it carries DF_1_GLOBAL itself
-  # (-Wl,-z,global). The launcher dlopens libjvm.so with RTLD_GLOBAL, so mark
-  # it to keep the JVM's symbols visible to native libraries dlopened later,
-  # as they are on Linux.
-  patch do
-    file "Patches/openjdk@25/0002-mark-libjvm-global.patch"
-  end
+    # The OHOS musl linker ignores a bare RTLD_GLOBAL at dlopen time: a library
+    # only lands in the global symbol scope if it carries DF_1_GLOBAL itself
+    # (-Wl,-z,global). The launcher dlopens libjvm.so with RTLD_GLOBAL, so mark
+    # it to keep the JVM's symbols visible to native libraries dlopened later,
+    # as they are on Linux.
+    patch do
+      file "Patches/openjdk@25/0002-mark-libjvm-global.patch"
+    end
 
-  # Same rule for the AWT toolkit library: libawt.so dlopens
-  # libawt_headless.so with RTLD_GLOBAL, and libfontmanager.so carries no
-  # DT_NEEDED entry for it (JDK-8196516), relying on that global scope to
-  # resolve AWTFreeFont. Without DF_1_GLOBAL the toolkit library stays
-  # invisible and headless AWT fails to initialize.
-  patch do
-    file "Patches/openjdk@25/0003-mark-libawt-headless-global.patch"
+    # Same rule for the AWT toolkit library: libawt.so dlopens
+    # libawt_headless.so with RTLD_GLOBAL, and libfontmanager.so carries no
+    # DT_NEEDED entry for it (JDK-8196516), relying on that global scope to
+    # resolve AWTFreeFont. Without DF_1_GLOBAL the toolkit library stays
+    # invisible and headless AWT fails to initialize.
+    patch do
+      file "Patches/openjdk@25/0003-mark-libawt-headless-global.patch"
+    end
   end
 
   def install
@@ -101,8 +113,11 @@ class OpenjdkAT25 < Formula
     boot_jdk /= "Contents/Home" if OS.mac?
     java_options = ENV.delete("_JAVA_OPTIONS")
 
-    # For boot-jdk
-    ENV.prepend_path "LD_LIBRARY_PATH", "#{HOMEBREW_PREFIX}/lib"
+    if OS.ohos?
+      # The OHOS boot JDK resolves its native libraries from HOMEBREW_PREFIX/lib.
+      # For boot-jdk
+      ENV.prepend_path "LD_LIBRARY_PATH", "#{HOMEBREW_PREFIX}/lib"
+    end
 
     args = %W[
       --disable-warnings-as-errors
@@ -126,10 +141,15 @@ class OpenjdkAT25 < Formula
       --with-libjpeg=system
       --with-libpng=system
       --with-zlib=system
-      --enable-headless-only=yes
-      --with-toolchain-type=clang
-      --host=aarch64-unknown-linux-musl
     ]
+    if OS.ohos?
+      # OHOS builds are headless and use the OHOS SDK's clang against musl.
+      args += %W[
+        --enable-headless-only=yes
+        --with-toolchain-type=clang
+        --host=aarch64-unknown-linux-musl
+      ]
+    end
 
     ldflags = %W[
       -Wl,-rpath,#{loader_path.gsub("$", "\\$$")}
@@ -143,8 +163,8 @@ class OpenjdkAT25 < Formula
 
       %W[
         --enable-dtrace
-        --with-freetype-include=#{Formula["freetype"].opt_include}
-        --with-freetype-lib=#{Formula["freetype"].opt_lib}
+        --with-freetype-include=#{formula_opt_include("freetype")}
+        --with-freetype-lib=#{formula_opt_lib("freetype")}
         --with-sysroot=#{MacOS.sdk_path}
       ]
     else
@@ -156,11 +176,6 @@ class OpenjdkAT25 < Formula
       ]
     end
     args << "--with-extra-ldflags=#{ldflags.join(" ")}"
-
-    # Workaround for Xcode 16 bug: https://bugs.openjdk.org/browse/JDK-8340341.
-    if DevelopmentTools.clang_build_version == 1600
-      args << "--with-extra-cflags=-mllvm -enable-constraint-elimination=0"
-    end
 
     system "bash", "configure", *args
 
@@ -185,7 +200,7 @@ class OpenjdkAT25 < Formula
     on_macos do
       <<~EOS
         For the system Java wrappers to find this JDK, symlink it with
-          sudo ln -sfn #{opt_libexec}/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk.jdk
+          sudo ln -sfn #{opt_libexec}/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk-25.jdk
       EOS
     end
   end
