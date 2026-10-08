@@ -11,7 +11,7 @@ class Pcapplusplus < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f1e84de19a504799869bb3fabcc4454b0215d7ff52f9819e3f39bb2837c34e3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "72efb80c788f0eab6954304a7bc53688f3eaf1194cf6fe15c6221ccfebd12572"
   end
 
   depends_on "cmake" => [:build, :test]
