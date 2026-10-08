@@ -6,7 +6,8 @@ class Oarfish < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "197d4552f0461aa926c8aa0bfb415794477c1c1ca0efcac7304d3627dae6c813"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "168db597e4ce5ae5a7b9506843c3cf15c34a319ef239018999c1eb3d0c5acc89"
   end
 
   depends_on "rust" => :build
