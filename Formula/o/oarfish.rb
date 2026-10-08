@@ -1,18 +1,22 @@
 class Oarfish < Formula
   desc "Long read RNA-seq quantification"
   homepage "https://github.com/COMBINE-lab/oarfish"
-  url "https://github.com/COMBINE-lab/oarfish/archive/refs/tags/v0.10.3.tar.gz"
-  sha256 "4fb1d8122ec9e052ca91f127feb374b9feb01b50e202590f7fe3f38b37070aff"
+  url "https://github.com/COMBINE-lab/oarfish/releases/download/v0.10.3/source.tar.gz"
+  sha256 "de886868c4efb9ef7a77d0865bb4bda7effcf7143841c2a74e3ec714e49e4546"
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "197d4552f0461aa926c8aa0bfb415794477c1c1ca0efcac7304d3627dae6c813"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "168db597e4ce5ae5a7b9506843c3cf15c34a319ef239018999c1eb3d0c5acc89"
   end
 
   depends_on "rust" => :build
 
   uses_from_macos "bzip2"
-  uses_from_macos "zlib"
+
+  on_linux do
+    depends_on "zlib-ng-compat"
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
