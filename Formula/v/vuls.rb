@@ -12,7 +12,7 @@ class Vuls < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "31fd62cc2e1c2777743763c44767e6672647bf030ad96c59dfe84cbc42d3718a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "281d3541c81c8a00210456d835909394a9c815b4d65a5bd979136615d90d97dc"
   end
 
   # TODO: unpin go@1.26 when vuls (and trivy) support go 1.27
