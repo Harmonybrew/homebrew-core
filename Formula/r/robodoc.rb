@@ -17,7 +17,8 @@ class Robodoc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e88d7245fc3a32568c844a3fcc95bb393947c0a150aed8125b241dca5f157db"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0990dae032b3e5d3e8f9b98ed385ba0e5e8eabdf77cf00efbc72922d06aa5acb"
   end
 
   head do
