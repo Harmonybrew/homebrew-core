@@ -1,12 +1,18 @@
 class Rustup < Formula
   desc "Rust toolchain installer"
   homepage "https://rust-lang.github.io/rustup/"
-  url "https://github.com/rust-lang/rustup/archive/refs/tags/1.29.1.tar.gz"
-  sha256 "00f79a02275fd0252be6928d7a44f96bfba706a0cc47a0c85557aa4a875d1181"
   license any_of: ["Apache-2.0", "MIT"]
   revision 4
   compatibility_version 1
   head "https://github.com/rust-lang/rustup.git", branch: "main"
+
+  stable do
+    # TODO: Remove curl when release has following:
+    # https://github.com/rust-lang/rustup/commit/747057342d4616d6cd2cda6b00826c0ebdd0e671
+    url "https://github.com/rust-lang/rustup/archive/refs/tags/1.29.1.tar.gz"
+    sha256 "00f79a02275fd0252be6928d7a44f96bfba706a0cc47a0c85557aa4a875d1181"
+    uses_from_macos "curl"
+  end
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "6af8694946370bf7a433df7a19dbf88a29801b0d1bfebb9cb885e14c49715c87"
@@ -15,11 +21,17 @@ class Rustup < Formula
   keg_only "it conflicts with rust"
 
   depends_on "rust" => :build
-  depends_on "cmake" => :build
-  depends_on "patchelf"
-  depends_on "zlib-ng-compat"
 
-  uses_from_macos "curl"
+  # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
+  # aws-lc-sys build path requires (upstream images have it preinstalled).
+  depends_on "cmake" => :build if OS.ohos?
+
+  # HarmonyOS: the post-install hook (Patches/rustup/0003-ohos-post-install.patch)
+  # uses patchelf to add an rpath to the downloaded `cargo`, pointing at the
+  # Homebrew-provided openssl@3/zlib-ng-compat libraries.
+  depends_on "patchelf" if OS.ohos?
+  depends_on "zlib-ng-compat" if OS.ohos?
+
   uses_from_macos "xz"
 
   on_linux do
@@ -27,36 +39,45 @@ class Rustup < Formula
     depends_on "openssl@3"
   end
 
-  # ═══════════════════════════════════════════════════════════════════
-  # OpenHarmony patches
-  #
-  # Problem: On HarmonyOS PC, the kernel refuses to exec/dlopen an ELF
-  # without a .codesign section, so downloaded Rust toolchain binaries
-  # must be code-signed after install.
-  #
-  #   0001: Vendored selfsign.rs (byte-identical to ohos-selfsign, kept in
-  #         its own patch so it can be upgraded independently)
-  #   0002: Adapt vendored selfsign.rs to an importable library
-  #         (drop main(), export API)
-  #   0003: Post-install toolchain hook (rpath, SSL_CERT_FILE wrapper,
-  #         self-sign every ELF with the vendored selfsign)
-  # ═══════════════════════════════════════════════════════════════════
+  if OS.ohos?
+    # ═══════════════════════════════════════════════════════════════════
+    # OpenHarmony patches
+    #
+    # Problem: On HarmonyOS PC, the kernel refuses to exec/dlopen an ELF
+    # without a .codesign section, so downloaded Rust toolchain binaries
+    # must be code-signed after install.
+    #
+    #   0001: Vendored selfsign.rs (byte-identical to ohos-selfsign, kept in
+    #         its own patch so it can be upgraded independently)
+    #   0002: Adapt vendored selfsign.rs to an importable library
+    #         (drop main(), export API)
+    #   0003: Post-install toolchain hook (rpath, SSL_CERT_FILE wrapper,
+    #         self-sign every ELF with the vendored selfsign)
+    # ═══════════════════════════════════════════════════════════════════
 
-  patch do
-    file "Patches/rustup/0001-vendor-selfsign-rs.patch"
+    patch do
+      file "Patches/rustup/0001-vendor-selfsign-rs.patch"
+    end
+
+    patch do
+      file "Patches/rustup/0002-export-selfsign-lib.patch"
+    end
+
+    patch do
+      file "Patches/rustup/0003-ohos-post-install.patch"
+    end
   end
 
-  patch do
-    file "Patches/rustup/0002-export-selfsign-lib.patch"
-  end
+  # Test downloads a Rust toolchain
+  allow_network_access! :test
 
-  patch do
-    file "Patches/rustup/0003-ohos-post-install.patch"
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
     # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
-    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
 
     system "cargo", "install", *std_cargo_args(features: "no-self-update")
 
@@ -64,28 +85,30 @@ class Rustup < Formula
     # `rustup` directly and should not provide a separate installer entrypoint.
     mv bin/"rustup-init", bin/"rustup"
 
-    # Move the real binary to libexec and wrap bin/rustup to inject:
-    #   RUSTUP_OVERRIDE_HOST_TRIPLE            -> force the ohos host triple so
-    #                                             rustup pulls the ohos toolchain
-    #   SSL_CERT_FILE                          -> use the openssl@3 cert.pem
-    #   RUSTUP_OVERRIDE_UNIX_FALLBACK_SETTINGS -> default toolchain = stable
-    #   RUSTUP_OHOS_RPATH                      -> rpath dirs for post-processing
-    libexec_bin = libexec/"bin"
-    libexec_bin.install bin/"rustup"
+    if OS.ohos?
+      # Move the real binary to libexec and wrap bin/rustup to inject:
+      #   RUSTUP_OVERRIDE_HOST_TRIPLE            -> force the ohos host triple so
+      #                                             rustup pulls the ohos toolchain
+      #   SSL_CERT_FILE                          -> use the openssl@3 cert.pem
+      #   RUSTUP_OVERRIDE_UNIX_FALLBACK_SETTINGS -> default toolchain = stable
+      #   RUSTUP_OHOS_RPATH                      -> rpath dirs for post-processing
+      libexec_bin = libexec/"bin"
+      libexec_bin.install bin/"rustup"
 
-    rpath = [Formula["openssl@3"].opt_lib, Formula["zlib-ng-compat"].opt_lib].join(":")
+      rpath = [Formula["openssl@3"].opt_lib, Formula["zlib-ng-compat"].opt_lib].join(":")
 
-    (bin/"rustup").write <<~EOS
-      #!/bin/sh
-      export RUSTUP_OVERRIDE_HOST_TRIPLE="${RUSTUP_OVERRIDE_HOST_TRIPLE:-aarch64-unknown-linux-ohos}"
-      export SSL_CERT_FILE="${SSL_CERT_FILE:-#{HOMEBREW_PREFIX}/etc/openssl@3/cert.pem}"
-      export RUSTUP_OVERRIDE_UNIX_FALLBACK_SETTINGS="${RUSTUP_OVERRIDE_UNIX_FALLBACK_SETTINGS:-#{pkgetc}/settings.toml}"
-      export RUSTUP_OHOS_RPATH="#{rpath}"
-      # Preserve argv[0]: bin/cargo, bin/rustc ... symlink to this wrapper, and
-      # rustup dispatches as a proxy based on the invoked name.
-      exec -a "$0" "#{libexec_bin}/rustup" "$@"
-    EOS
-    chmod 0755, bin/"rustup"
+      (bin/"rustup").write <<~EOS
+        #!/bin/sh
+        export RUSTUP_OVERRIDE_HOST_TRIPLE="${RUSTUP_OVERRIDE_HOST_TRIPLE:-aarch64-unknown-linux-ohos}"
+        export SSL_CERT_FILE="${SSL_CERT_FILE:-#{HOMEBREW_PREFIX}/etc/openssl@3/cert.pem}"
+        export RUSTUP_OVERRIDE_UNIX_FALLBACK_SETTINGS="${RUSTUP_OVERRIDE_UNIX_FALLBACK_SETTINGS:-#{pkgetc}/settings.toml}"
+        export RUSTUP_OHOS_RPATH="#{rpath}"
+        # Preserve argv[0]: bin/cargo, bin/rustc ... symlink to this wrapper, and
+        # rustup dispatches as a proxy based on the invoked name.
+        exec -a "$0" "#{libexec_bin}/rustup" "$@"
+      EOS
+      chmod 0755, bin/"rustup"
+    end
 
     %w[cargo cargo-clippy cargo-fmt cargo-miri clippy-driver rls rust-analyzer
        rust-gdb rust-gdbgui rust-lldb rustc rustdoc rustfmt].each do |name|
@@ -96,6 +119,11 @@ class Rustup < Formula
       default_toolchain = "stable"
     TOML
     pkgetc.install "settings.toml"
+    unless OS.ohos?
+      # Upstream sets the default-toolchain override via env wrappers; the custom
+      # OHOS wrapper above already exports RUSTUP_OVERRIDE_UNIX_FALLBACK_SETTINGS.
+      bin.env_script_all_files libexec/"bin", RUSTUP_OVERRIDE_UNIX_FALLBACK_SETTINGS: pkgetc/"settings.toml"
+    end
 
     generate_completions_from_executable(libexec/"bin/rustup", "completions", shells: [:bash, :zsh, :fish, :pwsh])
     [:bash, :zsh].each do |shell|
@@ -106,17 +134,16 @@ class Rustup < Formula
     end
   end
 
-  def post_install
-    (HOMEBREW_PREFIX/"bin").install_symlink bin/"rustup"
-    (HOMEBREW_PREFIX/"etc/bash_completion.d").install_symlink bash_completion/"rustup"
-    (HOMEBREW_PREFIX/"share/zsh/site-functions").install_symlink zsh_completion/"_rustup"
-    (HOMEBREW_PREFIX/"share/fish/vendor_completions.d").install_symlink fish_completion/"rustup.fish"
-    (HOMEBREW_PREFIX/"share/pwsh/completions").install_symlink pwsh_completion/"_rustup.ps1"
-
-    # Remove the old Homebrew-created symlink during upgrades, but leave any
-    # user-managed `rustup-init` file alone.
-    rustup_init = HOMEBREW_PREFIX/"bin/rustup-init"
-    rustup_init.unlink if rustup_init.symlink? && rustup_init.readlink.to_s.match?(%r{(?:Cellar|opt)/rustup/})
+  post_install_steps do
+    symlink "{{bin}}/rustup", "{{HOMEBREW_PREFIX}}/bin/rustup", overwrite: true
+    symlink "{{bash_completion}}/rustup", "{{HOMEBREW_PREFIX}}/etc/bash_completion.d/rustup", overwrite: true
+    symlink "{{zsh_completion}}/_rustup", "{{HOMEBREW_PREFIX}}/share/zsh/site-functions/_rustup", overwrite: true
+    symlink "{{fish_completion}}/rustup.fish", "{{HOMEBREW_PREFIX}}/share/fish/vendor_completions.d/rustup.fish",
+            overwrite: true
+    symlink "{{pwsh_completion}}/_rustup.ps1", "{{HOMEBREW_PREFIX}}/share/pwsh/completions/_rustup.ps1",
+            overwrite: true
+    remove "{{HOMEBREW_PREFIX}}/bin/rustup-init", symlink_target_contains: "Cellar/rustup/"
+    remove "{{HOMEBREW_PREFIX}}/bin/rustup-init", symlink_target_contains: "opt/rustup/"
   end
 
   def caveats
@@ -148,10 +175,14 @@ class Rustup < Formula
     refute_path_exists bin/"rustup-init"
 
     # Check for stale symlinks.
-    # Symlink the wrapper (not the real binary) so the OHOS environment
-    # (host triple, rpath) is injected; otherwise rustup-init would
-    # detect the GNU host triple and pull the wrong toolchain.
-    testpath.install_symlink bin/"rustup" => "rustup-init"
+    if OS.ohos?
+      # Symlink the wrapper (not the real binary) so the OHOS environment
+      # (host triple, rpath) is injected; otherwise rustup-init would
+      # detect the GNU host triple and pull the wrong toolchain.
+      testpath.install_symlink bin/"rustup" => "rustup-init"
+    else
+      testpath.install_symlink libexec/"bin/rustup" => "rustup-init"
+    end
     system testpath/"rustup-init", "-y"
     bins = bin.glob("*").to_set(&:basename)
     expected = testpath.glob(".cargo/bin/*").to_set(&:basename)
