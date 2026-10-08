@@ -16,9 +16,11 @@ class Ollama < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fb72e8dc5150b2902bc4199a162d65f8eba831cc6493d32e9f0b740c9da804f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ab79d0613213111936a42faa0a31e012dfca6bd5e0cfefce232279cfbbd78f7"
   end
 
+  depends_on "ccache" => :build unless OS.ohos?
   depends_on "cmake" => :build
   depends_on "go" => :build
 
@@ -61,7 +63,9 @@ class Ollama < Formula
   deny_network_access! :postinstall
 
   def install
-    if OS.linux? && Hardware::CPU.arm?
+    # HarmonyOS on ARM: force the bf16-capable ARMv8.2-A baseline for the
+    # CGO-compiled parts of the Go build.
+    if OS.ohos? && Hardware::CPU.arm?
       arch_flags = "-march=armv8.2-a+bf16"
       ENV.append "CGO_CFLAGS", arch_flags
       ENV.append "CGO_CXXFLAGS", arch_flags
