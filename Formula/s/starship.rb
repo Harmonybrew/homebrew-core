@@ -20,43 +20,59 @@ class Starship < Formula
     depends_on "zlib-ng-compat"
   end
 
-  # The guess_host_triple crate's errno 0.2.8 dep wrongly demands glibc's __xpg_strerror_r on musl/OHOS.
-  resource "errno" do
-    url "https://static.crates.io/crates/errno/errno-0.2.8.crate"
-    sha256 "f639046355ee4f37944e44f60642c6f3a7efa3cf6b78c78a0d989a8ce6c396a1"
+  if OS.ohos?
+    # The guess_host_triple crate's errno 0.2.8 dep wrongly demands glibc's __xpg_strerror_r on musl/OHOS.
+    resource "errno" do
+      url "https://static.crates.io/crates/errno/errno-0.2.8.crate"
+      sha256 "f639046355ee4f37944e44f60642c6f3a7efa3cf6b78c78a0d989a8ce6c396a1"
 
+      patch do
+        file "Patches/starship/errno-strerror-r-ohos.patch"
+      end
+    end
+
+    # HarmonyOS PC sandbox uid isn't in /etc/passwd, so whoami::username() only returns
+    # the numeric uid ("100"). Fall back to the real OS-account name via NDK dlopen.
     patch do
-      file "Patches/starship/errno-strerror-r-ohos.patch"
+      file "Patches/starship/username-ohos-account-fallback.patch"
+    end
+
+    # System zsh on HarmonyOS PC lacks zsh/mathfunc and brew fpath dirs; no /etc/localtime either.
+    patch do
+      file "Patches/starship/ohos-init.zsh.patch"
     end
   end
 
-  # HarmonyOS PC sandbox uid isn't in /etc/passwd, so whoami::username() only returns
-  # the numeric uid ("100"). Fall back to the real OS-account name via NDK dlopen.
-  patch do
-    file "Patches/starship/username-ohos-account-fallback.patch"
-  end
+  deny_network_access!
 
-  # System zsh on HarmonyOS PC lacks zsh/mathfunc and brew fpath dirs; no /etc/localtime either.
-  patch do
-    file "Patches/starship/ohos-init.zsh.patch"
+  def fetch
+    if OS.ohos?
+      # Vendor the patched errno crate and re-resolve it here, where network
+      # access is still allowed, so the offline build picks it up.
+      resource("errno").stage do
+        (buildpath/"vendor/errno").install Dir["*"]
+      end
+      open("Cargo.toml", "a") { |f| f.puts "[patch.crates-io]\nerrno = { path = \"vendor/errno\" }" }
+      system "cargo", "update", "--package", "errno@0.2.8", "--precise", "0.2.8"
+    end
+
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
-    resource("errno").stage do
-      (buildpath/"vendor/errno").install Dir["*"]
-    end
-    open("Cargo.toml", "a") { |f| f.puts "[patch.crates-io]\nerrno = { path = \"vendor/errno\" }" }
-    system "cargo", "update", "--package", "errno@0.2.8", "--precise", "0.2.8"
-
     system "cargo", "install", *std_cargo_args
 
     generate_completions_from_executable(bin/"starship", "completions")
 
-    pkgshare.mkpath
-    pkgshare.install buildpath/"ohos-init.zsh"
+    if OS.ohos?
+      pkgshare.mkpath
+      pkgshare.install buildpath/"ohos-init.zsh"
+    end
   end
 
   def caveats
+    return unless OS.ohos?
+
     <<~EOS
       Add this line to ~/.zshrc to enable the bundled HarmonyOS PC shell init glue
       (timezone fallback, fpath, compinit, mathfunc fallback):
@@ -66,7 +82,7 @@ class Starship < Formula
   end
 
   test do
-    assert_predicate pkgshare/"ohos-init.zsh", :file?
+    assert_predicate pkgshare/"ohos-init.zsh", :file? if OS.ohos?
     ENV["STARSHIP_CONFIG"] = ""
     assert_equal "\e[1;32m❯\e[0m ", shell_output("#{bin}/starship module character")
   end
