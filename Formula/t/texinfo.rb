@@ -9,7 +9,8 @@ class Texinfo < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "817c842c69bf0b8fc9d48746c50f8ed6ec8483f4887213e1e42148fa8664677b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "31759f3a8141ed692d4f5a36b725570839fafdd64d2d4a1f75552635604ae6a0"
   end
 
   uses_from_macos "ncurses"
