@@ -1,11 +1,10 @@
 class Openvpn < Formula
   desc "SSL/TLS VPN implementing OSI layer 2 or 3 secure network extension"
   homepage "https://openvpn.net/community/"
-  url "https://swupdate.openvpn.org/community/releases/openvpn-2.7.7.tar.gz"
-  mirror "https://build.openvpn.net/downloads/releases/openvpn-2.7.7.tar.gz"
-  sha256 "3ab8f48fd6c26d49ba2333a092433949afdb5c85c0e6a1ff265784fbc04a2463"
+  url "https://swupdate.openvpn.net/community/releases/openvpn-2.7.8.tar.gz"
+  mirror "https://build.openvpn.net/downloads/releases/openvpn-2.7.8.tar.gz"
+  sha256 "c070d1d2440b5a6fca6c2c68645c98cd492116ac36ef4f0946177115532c8e36"
   license "GPL-2.0-only" => { with: "openvpn-openssl-exception" }
-  revision 1
 
   livecheck do
     url "https://openvpn.net/community-downloads/"
@@ -13,7 +12,7 @@ class Openvpn < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8bb6ca5528379cf66394b990f7d3513d72eda2118a22bbe9584b79d99c6c8632"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "016e760b8a360592400b7807e3e7485a87be6ae9456318cec94ee56564ef4130"
   end
 
   depends_on "pkgconf" => :build
@@ -34,6 +33,13 @@ class Openvpn < Formula
                           "--with-crypto-library=openssl",
                           "--enable-pkcs11",
                           *std_configure_args
+    inreplace "sample/sample-plugins/Makefile" do |s|
+      if OS.mac?
+        s.gsub! Superenv.shims_path/"pkg-config", formula_opt_bin("pkgconf")/"pkg-config"
+      elsif !OS.ohos?
+        s.gsub! Superenv.shims_path/"ld", "ld"
+      end
+    end
     system "make", "install"
 
     inreplace "sample/sample-config-files/openvpn-startup.sh",
