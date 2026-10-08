@@ -14,7 +14,8 @@ class Tmux < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d574c2d3e8ea94a23ea061dd77aa7d9da2dce4e4ae4b58a01226215f74359a2b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac0c2ed1d8c6325e5dd3d5d594df2b80bf7d2a882e37e275bc9c98751b313685"
   end
 
   head do
