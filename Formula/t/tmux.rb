@@ -14,7 +14,8 @@ class Tmux < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d574c2d3e8ea94a23ea061dd77aa7d9da2dce4e4ae4b58a01226215f74359a2b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac0c2ed1d8c6325e5dd3d5d594df2b80bf7d2a882e37e275bc9c98751b313685"
   end
 
   head do
@@ -25,8 +26,12 @@ class Tmux < Formula
     depends_on "libtool" => :build
   end
 
-  patch do
-    file "Patches/tmux/0001-use-ohos-tempdir.patch"
+  # HarmonyOS: /tmp is read-only, so point tmux's default _PATH_TMP at the
+  # app cache dir (/data/storage/el2/base/cache) used by the other OHOS patches.
+  if OS.ohos?
+    patch do
+      file "Patches/tmux/0001-use-ohos-tempdir.patch"
+    end
   end
 
   depends_on "pkgconf" => :build
@@ -35,6 +40,15 @@ class Tmux < Formula
   depends_on "utf8proc"
 
   uses_from_macos "bison" => :build # for yacc
+
+  on_macos do
+    # https://github.com/tmux/tmux/blob/62044f02dff22d304da78ac81b69afcf84872ac7/CHANGES#L169-L170
+    # https://github.com/tmux/tmux/issues/5385
+    depends_on "jemalloc"
+  end
+
+  # runs a server as a test
+  allow_network_access! :test
 
   def install
     system "sh", "autogen.sh" if build.head?
