@@ -13,7 +13,8 @@ class Srt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ebc2d37ed689ffb3a8856ebba197dcb21de66abf8ab0f8f6fa5144ac341ed27f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "69be81dba59a0da3d921ed34aadbc692a408f4a27cece30e1e54605a0ca62e2b"
   end
 
   depends_on "cmake" => :build
