@@ -1,9 +1,9 @@
 class Mac < Formula
   desc "Monkey's Audio lossless codec"
   homepage "https://www.monkeysaudio.com"
-  url "https://monkeysaudio.com/files/MAC_1298_SDK.zip"
-  version "12.98"
-  sha256 "50bfcd0fe4bc909439fc4fec0af209324850040e681ef726799b2a71db9ea655"
+  url "https://monkeysaudio.com/files/MAC_1327_SDK.zip"
+  version "13.27"
+  sha256 "c47c6b36f6a7bd50d990f2eb36a70915c0074a7b9634be396c94464905e76686"
   license "BSD-3-Clause"
 
   livecheck do
@@ -14,10 +14,12 @@ class Mac < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ada7e65fb7e60fd6fc9d5685034c3f68ddbbb5c68ad454773fc571519381b552"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "58b40845b57967789e6baa7b1fab29c432d329999b187ba460c5d3abde8932b2"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-DCMAKE_INSTALL_RPATH=#{rpath}", *std_cmake_args
