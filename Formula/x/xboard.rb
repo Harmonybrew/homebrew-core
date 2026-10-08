@@ -20,7 +20,8 @@ class Xboard < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e738400a7c3f057102ad419f3d6d07e024322dba50f3e550ac4fd8321a020cb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b2855c76ccfbd77793f9641af4407ad889f00311f334db0ffca3b1425be9486"
   end
 
   head do
