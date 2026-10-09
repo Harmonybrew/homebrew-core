@@ -7,7 +7,8 @@ class GitSeries < Formula
   revision 13
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "959f71727ee50a328cc0bb8cdd9136244f59f9d61438b5a70c57b017db72b889"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6937b5d29ab5180077204d74bdc0a90e2e043c11c2bc5bbe21c08889f526de20"
   end
 
   # https://github.com/git-series/git-series/issues/74#issuecomment-2394973654
