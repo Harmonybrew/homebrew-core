@@ -7,13 +7,20 @@ class Richgo < Formula
   head "https://github.com/kyoh86/richgo.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f23756676e0b2798cda27c07f43106bebb93fbb91e7178abe52c71012bd269ac"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86fc2f2abc69071c575a423fc8294d812ad0171b7c4b35e6e929d29e0f74e18b"
   end
 
   depends_on "go" => [:build, :test]
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
@@ -51,13 +58,12 @@ class Richgo < Formula
       }
     GO
 
-    output = shell_output("#{bin}/richgo test ./...")
+    # The OHOS CI runner has no TTY, which makes richgo fall back to plain
+    # `go test` output; force the decorated output the test asserts on.
+    ENV["RICHGO_FORCE_COLOR"] = "1" if OS.ohos?
 
-    expected = if OS.mac?
-      "PASS | github.com/Homebrew/brew-test"
-    else
-      "ok  \tgithub.com/Homebrew/brew-test"
-    end
+    output = shell_output("#{bin}/richgo test ./...")
+    expected = "PASS | github.com/Homebrew/brew-test"
     assert_match expected, output
   end
 end
