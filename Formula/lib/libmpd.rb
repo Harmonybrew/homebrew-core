@@ -12,12 +12,18 @@ class Libmpd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "15650898b8ed7754468a7ebe500b1a3b0db80b671d019173ef8fbdb2bae41430"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d99c73c81e9738fc5c6fbbdb3343e6f637e242a7f653a4988abb93a34b3e7b5"
   end
 
   depends_on "pkgconf" => :build
-  depends_on "gettext"
+  # OHOS needs gettext; upstream only depends on it on macOS.
+  depends_on "gettext" if OS.ohos?
   depends_on "glib"
+
+  on_macos do
+    depends_on "gettext"
+  end
 
   # Fix -flat_namespace being used on Big Sur and later.
   patch do
@@ -27,13 +33,13 @@ class Libmpd < Formula
 
   def install
     # Workaround for newer Clang
-    ENV.append_to_cflags "-Wno-int-conversion" if DevelopmentTools.clang_build_version >= 1500
+    # The OHOS toolchain reports `clang_build_version` as `15.0.4`, not `1500`.
+    ENV.append_to_cflags "-Wno-int-conversion" if OS.ohos? || DevelopmentTools.clang_build_version >= 1500
 
     ENV.append "CFLAGS", "-DHAVE_STRNDUP" unless OS.mac?
 
-    args = []
     # Help old config scripts identify arm64 linux
-    args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+    args = ["--build=aarch64-unknown-linux-gnu"] if OS.linux? && Hardware::CPU.arm64?
 
     system "./configure", *args, *std_configure_args
     system "make", "install"
