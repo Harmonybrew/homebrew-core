@@ -1,14 +1,14 @@
 class Libaec < Formula
   desc "Adaptive Entropy Coding implementing Golomb-Rice algorithm"
-  homepage "https://gitlab.dkrz.de/k202009/libaec"
-  url "https://ftp.debian.org/debian/pool/main/liba/libaec/libaec_1.1.6.orig.tar.gz"
-  sha256 "6e7010a7b7297a08b816d34bc8486a6d4ff93a2f127eed8357bd5f2011855996"
+  homepage "https://github.com/Deutsches-Klimarechenzentrum/libaec"
+  url "https://github.com/Deutsches-Klimarechenzentrum/libaec/releases/download/v1.1.7/libaec-1.1.7.tar.gz"
+  sha256 "cc7b93be9002e25a88b45d6b8d5f6120756cb5e1000613f91d803ce0beba24d9"
   license "BSD-2-Clause"
   compatibility_version 1
-  head "https://gitlab.dkrz.de/k202009/libaec.git", branch: "master"
+  head "https://github.com/Deutsches-Klimarechenzentrum/libaec.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "074581449b112767f829facbfb982e025b5f9c0e4e7082979038774a1e77f509"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3651810784648baa35b8b70a9f592b83b495b4883f68777aebc0e34c440bb30c"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -20,6 +20,8 @@ class Libaec < Formula
   link_overwrite "lib/libsz.2.dylib"
   link_overwrite "lib/libsz.so"
   link_overwrite "lib/libsz.so.2"
+
+  deny_network_access!
 
   def install
     # run ctest for libraries, also added `"-DBUILD_TESTING=ON` in the end as
