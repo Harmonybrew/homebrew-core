@@ -11,7 +11,7 @@ class Fakeroot < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ed3ac663cdf58edff86a88133c515a428a4cdd2500bd699108465bb23326bf9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2763db59a3f28ab5e7c63a093a5519442c310bb5eca835d36442d10afc7f1c7b"
   end
 
   depends_on "autoconf" => :build
