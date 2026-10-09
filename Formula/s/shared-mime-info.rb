@@ -17,7 +17,7 @@ class SharedMimeInfo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c34e8b62a718123fc8eba6514c7f0ae5029c73d529de80931f58b29cc688b39"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c60d75ec29b91ccfa90e77df06c3e46a6bfcf76a781c4d7bcb1c83e1b0fc9e0d"
   end
 
   depends_on "gettext" => :build
