@@ -19,7 +19,8 @@ class Sqlite < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8f1cc9479ebb9227ea1b86f8054b83fc4e29aeda6508712d5067ed096eba1e0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "011a3fb6ffc30023e5973bd41e4664a69d09458ed6235c58cf08c1f0e00cb6b0"
   end
 
   keg_only :provided_by_macos
