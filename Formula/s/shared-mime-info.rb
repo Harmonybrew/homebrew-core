@@ -1,8 +1,8 @@
 class SharedMimeInfo < Formula
   desc "Database of common MIME types"
   homepage "https://wiki.freedesktop.org/www/Software/shared-mime-info"
-  url "https://ftp.debian.org/debian/pool/main/s/shared-mime-info/shared-mime-info_2.4.orig.tar.bz2"
-  sha256 "32dc32ae39ff1c1bf8434dd3b36770b48538a1772bc0298509d034f057005992"
+  url "https://gitlab.freedesktop.org/xdg/shared-mime-info/-/archive/2.5.1/shared-mime-info-2.5.1.tar.bz2"
+  sha256 "b75b420da9b0be9a3d99b1bee6ed87957b56ab54583ac1a97fbd0dc98ddddb25"
   license "GPL-2.0-only"
   revision 2
   compatibility_version 1
@@ -17,7 +17,7 @@ class SharedMimeInfo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c34e8b62a718123fc8eba6514c7f0ae5029c73d529de80931f58b29cc688b39"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c60d75ec29b91ccfa90e77df06c3e46a6bfcf76a781c4d7bcb1c83e1b0fc9e0d"
   end
 
   depends_on "gettext" => :build
@@ -30,31 +30,19 @@ class SharedMimeInfo < Formula
 
   uses_from_macos "libxml2"
 
+  # This used to be copied rather than symlinked
+  link_overwrite "share/mime/packages/freedesktop.org.xml"
+
   def install
     ENV["XML_CATALOG_FILES"] = etc/"xml/catalog"
 
-    # Disable the post-install update-mimedb due to crash
-    system "meson", "setup", "build", *std_meson_args
+    system "meson", "setup", "build", "-Dbuild-tests=false", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
     system "meson", "install", "-C", "build"
-    pkgshare.install share/"mime/packages"
-    rm_r(share/"mime") if (share/"mime").exist?
   end
 
-  def post_install
-    global_mime = HOMEBREW_PREFIX/"share/mime"
-    cellar_mime = share/"mime"
-
-    # Remove bad links created by old libheif postinstall
-    rm_r(global_mime) if global_mime.symlink?
-
-    rm_r(cellar_mime) if cellar_mime.exist? && !cellar_mime.symlink?
-    ln_sf(global_mime, cellar_mime)
-
-    (global_mime/"packages").mkpath
-    cp (pkgshare/"packages").children, global_mime/"packages"
-
-    system bin/"update-mime-database", global_mime
+  post_install_steps do
+    update_mime_database
   end
 
   test do
