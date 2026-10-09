@@ -1,16 +1,22 @@
 class Exomizer < Formula
   desc "File compressor optimized for decompression in 8-bit environments"
-  homepage "https://bitbucket.org/magli143/exomizer/wiki/Home"
-  url "https://bitbucket.org/magli143/exomizer/wiki/downloads/exomizer-3.1.2.zip"
-  sha256 "8896285e48e89e29ba962bc37d8f4dcd506a95753ed9b8ebf60e43893c36ce3a"
+  homepage "https://bitbucket.org/magli143/exomizer/"
+  url "https://bitbucket.org/magli143/exomizer/get/3.1.2.tar.gz"
+  sha256 "01713f2ee39efc86cbe54bb6011613e097efc3bc532cdc640809e7589cd9c043"
   license all_of: [
     "Zlib",
     "GPL-3.0-or-later" => { with: "Bison-exception-2.2" },
   ]
   head "https://bitbucket.org/magli143/exomizer.git", branch: "master"
 
+  livecheck do
+    url :head
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f3e24eae0287099ad0605fe29593d64d6d469175284be547b2840106021c17c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d63573fef450d1afc2d16d7d7d89bb9ef26ac7596b84df22c7841cf2eedf15da"
   end
 
   def install
