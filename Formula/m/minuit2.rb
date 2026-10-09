@@ -11,7 +11,7 @@ class Minuit2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "34388111e3e10455a9cbc514bc794cb27e69a9715135d6bccd69a57cd9011b3a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a629d8a18f44ffbb49369942fdbf94aa7833bb2385aa276fa51662acb4fe8d2"
   end
 
   depends_on "cmake" => :build
