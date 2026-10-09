@@ -4,16 +4,21 @@ class Ipget < Formula
   url "https://github.com/ipfs/ipget/archive/refs/tags/v0.13.2.tar.gz"
   sha256 "e30a9f84633562b4c4d262b4c027260d43a6dcb47630215c7221dcc8066e8816"
   license "MIT"
+  revision 1
   head "https://github.com/ipfs/ipget.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "231e1163c39ddfc4b6f6f19ec33eefbeb7d2ff6cfe675770450c0a6a0eed66b0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "482ad4e292dacf06ec200bf660cb390ec863031f036ed4839d5b3aac4d64290f"
   end
 
-  depends_on "go" => :build
+  deprecate! date: "2026-08-21", because: :repo_archived, replacement_formula: "kubo"
+  disable! date: "2027-08-21", because: :repo_archived, replacement_formula: "kubo"
+
+  # TODO: unpin go@1.26 when ipget supports go 1.27
+  depends_on "go@1.26" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args
   end
 
   test do
