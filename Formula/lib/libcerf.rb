@@ -1,12 +1,12 @@
 class Libcerf < Formula
   desc "Numeric library for complex error functions"
-  homepage "https://jugit.fz-juelich.de/mlz/libcerf"
-  url "https://jugit.fz-juelich.de/mlz/libcerf/-/archive/v3.3/libcerf-v3.3.tar.gz"
-  sha256 "ea2910085448e269b5f0f0fabe51ffd846ac68881904be99669d94dc0cc09765"
+  homepage "https://jugit.fz-juelich.de/mlz/lib/cerf"
+  url "https://jugit.fz-juelich.de/mlz/lib/cerf/-/archive/v3.3/cerf-v3.3.tar.bz2"
+  sha256 "ea9ec1e114227d7d90dbf7985c8801d8ac00e2b696a45dd1058b40e80f283882"
   license "MIT"
   version_scheme 1
   compatibility_version 1
-  head "https://jugit.fz-juelich.de/mlz/libcerf.git", branch: "main"
+  head "https://jugit.fz-juelich.de/mlz/lib/cerf.git", branch: "main"
 
   livecheck do
     url "https://jugit.fz-juelich.de/api/v4/projects/269/releases"
@@ -14,10 +14,13 @@ class Libcerf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f18c3b3e1aead9dbbdad804e119ccbd8a6ae94b39ac9543eeb65b3d0df4f30a7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b8ed839d4960f75a0ab7f3ff0469c9709c85f080acbb4bd173734ebb83f9937"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
