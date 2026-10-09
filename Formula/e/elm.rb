@@ -1,12 +1,12 @@
 class Elm < Formula
   desc "Functional programming language for building browser-based GUIs"
   homepage "https://elm-lang.org"
-  url "https://github.com/elm/compiler/archive/refs/tags/0.19.3.tar.gz"
-  sha256 "ef7799dcb633f89a86b4d5ad5af1ed247a2bf3a9ca7a1c71ed2620fbc069b5d8"
+  url "https://github.com/elm/compiler/archive/refs/tags/0.19.2.tar.gz"
+  sha256 "745b1edfea2f8e3b36cf6f77ae3b59fd86e8e397d427971f6d903f9fce6163a5"
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "909b9c43467f3302fb674bfc967dd4cb2abe7bb59fdda78c84719eca661ab909"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "63a35417357a2fdb433510324ecf0dbc75e213031cd13be9b76eb6fafb959be8"
   end
 
   depends_on "cabal-install" => :build
@@ -21,15 +21,11 @@ class Elm < Formula
   end
 
   def install
-    args = %W[
-      --jobs=#{ENV.make_jobs}
-    ]
-
     # Following the process from the Dockerfile for building elm binaries here:
     #  https://github.com/elm/compiler/blob/main/installers/linux/Dockerfile
     # This process does not use `cabal install`
     system "cabal", "update"
-    system "cabal", "build", "elm", *args
+    system "cabal", "v2-build", "elm", *std_cabal_v2_args(installdir: false)
     bin.install Utils.safe_popen_read("cabal", "list-bin", "elm").chomp
   end
 
