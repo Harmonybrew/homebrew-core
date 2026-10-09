@@ -6,7 +6,8 @@ class KafkactlAzurePlugin < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9841ab635a16fe1f7cf558dd551574ecd68d3ffb53a32a9491d1b5ceeb308ad1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4814728d0a3f99e5bee3cbb7f8d3bbcb15441db543037db77d94e173ec3cfe4"
   end
 
   depends_on "go" => :build
