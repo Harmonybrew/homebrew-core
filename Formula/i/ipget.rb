@@ -8,7 +8,7 @@ class Ipget < Formula
   head "https://github.com/ipfs/ipget.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "231e1163c39ddfc4b6f6f19ec33eefbeb7d2ff6cfe675770450c0a6a0eed66b0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "482ad4e292dacf06ec200bf660cb390ec863031f036ed4839d5b3aac4d64290f"
   end
 
   deprecate! date: "2026-08-21", because: :repo_archived, replacement_formula: "kubo"
