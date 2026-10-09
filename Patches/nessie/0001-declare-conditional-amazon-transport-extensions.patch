@@ -1,0 +1,17 @@
+diff --git a/servers/quarkus-server/build.gradle.kts b/servers/quarkus-server/build.gradle.kts
+index 2e59d78bc9..01dd0b65ed 100644
+--- a/servers/quarkus-server/build.gradle.kts
++++ b/servers/quarkus-server/build.gradle.kts
+@@ -73,6 +73,12 @@
+ 
+   implementation(quarkusPlatform(project))
+   implementation(quarkusExtension(project, "amazon-services"))
++  // Explicitly declare the Amazon transport extensions whose activation relies on
++  // Quarkus conditional dependencies, which Gradle 9.8 no longer resolves here.
++  implementation("io.quarkiverse.amazonservices:quarkus-amazon-apache-client-internal")
++  implementation("io.quarkiverse.amazonservices:quarkus-amazon-apache5-client-internal")
++  implementation("io.quarkiverse.amazonservices:quarkus-amazon-netty-client-internal")
++  implementation("io.quarkiverse.amazonservices:quarkus-amazon-opentelemetry-internal")
+   implementation("io.quarkus:quarkus-rest")
+   implementation("io.quarkus:quarkus-rest-jackson")
+   implementation("io.quarkus:quarkus-reactive-routes")
