@@ -18,7 +18,7 @@ class Openldap < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "e97dc8af96b8aa77ed7b0487105cd832a9e40e9d512ab9efa37f2ee3835454c6"
   end
 
-  no_autobump! because: "newer version requires C23 support"
+  no_autobump! because: "newer version requires C23 support" if OS.ohos?
 
   keg_only :provided_by_macos
 
@@ -27,18 +27,31 @@ class Openldap < Formula
   uses_from_macos "mandoc" => :build
   uses_from_macos "cyrus-sasl"
 
+  on_macos do
+    depends_on "llvm" => :build if DevelopmentTools.clang_build_version <= 1600
+  end
+
   on_linux do
     depends_on "util-linux"
+  end
+
+  unless OS.ohos?
+    fails_with :clang do
+      build 1600
+      cause "needs C23 label-before-declaration support, completed in clang 18"
+    end
   end
 
   # Fix -flat_namespace being used on Big Sur and later.
   patch do
     url "https://raw.githubusercontent.com/Homebrew/homebrew-core/1cf441a0/Patches/libtool/configure-big_sur.diff"
     sha256 "35acd6aebc19843f1a2b3a63e880baceb0f5278ab1ace661e57a502d9d78c93c"
+    type :unofficial
   end
 
   def install
-    ENV.append "CPPFLAGS", "-DMDB_USE_POSIX_SEM=1"
+    # musl libc (OHOS) requires the bundled LMDB to use POSIX semaphores.
+    ENV.append "CPPFLAGS", "-DMDB_USE_POSIX_SEM=1" if OS.ohos?
 
     args = %W[
       --disable-dependency-tracking
