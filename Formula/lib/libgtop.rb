@@ -7,7 +7,8 @@ class Libgtop < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0581cd4f576e54534571a0195089166cb78c50d1f11ccf57d244552be319333"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cb659c427479e8d2c1d0c231e3effef28df6d5961f0fff66f720bd47fadf5ab9"
   end
 
   depends_on "gobject-introspection" => :build
