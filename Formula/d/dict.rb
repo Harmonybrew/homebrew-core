@@ -6,7 +6,8 @@ class Dict < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2cf072dcc17d8498a140538c361f5158481666184f90ce76c6e88b5e0e11b7c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e939e9cc3982af478e0333cbe5c4f7b1bbca5034ee4805d5dfbca541e23f209"
   end
 
   depends_on "libtool" => :build
