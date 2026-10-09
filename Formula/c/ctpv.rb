@@ -7,7 +7,7 @@ class Ctpv < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b331ce82cdf0733c7235cddeb7162e8ea99dc59d0475fe9c983b41bd849264c3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "66c2aabbe3c4f1905373e9f2cda5ad9ce2d1fd7f3e1f6e1983f5f4af9dffc1e1"
   end
 
   depends_on "libmagic"
