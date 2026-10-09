@@ -1,0 +1,36 @@
+diff --git a/demo/test.c b/demo/test.c
+index 4b79f1c..b5c8f3a 100644
+--- a/demo/test.c
++++ b/demo/test.c
+@@ -1,4 +1,8 @@
+ #include <inttypes.h>
++#ifdef __OHOS__
++#include <unistd.h>
++#include <string.h>
++#endif
+ #include "shared.h"
+ 
+ static long rand_long(void)
+@@ -278,7 +282,22 @@ static int test_mp_fread_fwrite(void)
+    }
+ 
+    mp_set_ul(&a, 123456uL);
++#ifdef __OHOS__
++   {
++      char tmpl[] = "/data/storage/el2/base/cache/libtommath_XXXXXX";
++      int fd = mkstemp(tmpl);
++      if (fd < 0) {
++         goto LBL_ERR;
++      }
++      unlink(tmpl);
++      tmp = fdopen(fd, "w+");
++   }
++#else
+    tmp = tmpfile();
++#endif
++   if (tmp == NULL) {
++      goto LBL_ERR;
++   }
+    if ((e = mp_fwrite(&a, 64, tmp)) != MP_OKAY) {
+       goto LBL_ERR;
+    }
