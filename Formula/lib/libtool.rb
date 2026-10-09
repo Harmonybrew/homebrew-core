@@ -9,7 +9,8 @@ class Libtool < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eccba31a84c3a6512e54ea6f6d8ad8e06c1c0081a2ac6fcb7b9b54b54f11acd5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4734b09159b17d16c9825b5eae66aa0efdbd1c955ac50f641090999bb27d4ea"
   end
 
   depends_on "m4"
