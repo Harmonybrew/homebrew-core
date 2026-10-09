@@ -6,7 +6,8 @@ class Nessie < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee5cd99b594caffd34c29e336f64abcc8bbf74dea48d362d97b6e13302cc39ff"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d11262c1832f2a500551f4106d50b17e7869e84e1470f8cae615a87f1d197167"
   end
 
   depends_on "gradle" => :build
