@@ -75,7 +75,7 @@ class Readline < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "259441cef9467b6a7e244e76c3b637adacf31b721b9c3e00f50d658e11fe2e86"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "af003ef2eb675383d32eccb7153f2a0f999a292a31fbf4c5fe6bbeafd7c438b3"
   end
 
   keg_only :shadowed_by_macos, "macOS provides BSD libedit"
