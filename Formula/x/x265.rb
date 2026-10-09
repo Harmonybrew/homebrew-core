@@ -1,12 +1,12 @@
 class X265 < Formula
   desc "H.265/HEVC encoder"
-  homepage "https://bitbucket.org/multicoreware/x265_git"
-  url "https://bitbucket.org/multicoreware/x265_git/downloads/x265_4.2.tar.gz"
+  homepage "https://github.com/Multicorewareinc/x265"
+  url "https://github.com/Multicorewareinc/x265/releases/download/4.2/x265_4.2.tar.gz"
   sha256 "40b1ea0453e0309f0eba934e0ddf533f8f6295966679e8894e8f1c1c8d5e1210"
   license "GPL-2.0-or-later"
   revision 1
-  compatibility_version 1
-  head "https://bitbucket.org/multicoreware/x265_git.git", branch: "master"
+  compatibility_version 2
+  head "https://github.com/Multicorewareinc/x265.git", branch: "master"
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "8c4dc3f08321be9d77267ef93a52cc96baa78d518274c75ebfb3efaef108d03c"
@@ -17,6 +17,9 @@ class X265 < Formula
   on_intel do
     depends_on "nasm" => :build
   end
+
+  # downloads a test file
+  allow_network_access! :test
 
   def install
     ENV.runtime_cpu_detection
