@@ -6,7 +6,8 @@ class Libheinz < Formula
   license "0BSD"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "565f0681bcde5c2ba3a9c45843700b88448a58cd97c08fb6a3419a22303585a5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f7f31745f3149fab2f981fba352b93d45ea284f7039169bfd79a6f6156e4d24"
   end
 
   depends_on "cmake" => :build
