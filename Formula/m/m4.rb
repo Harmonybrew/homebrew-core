@@ -10,7 +10,8 @@ class M4 < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "075f0b0c1438cb859fe745d7771b7ec9f35304d5f6d0109754f81548c3fee959"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3883c30706c7f32ce42f9ff1a5c5738cd1b814202b48b8fe8a89b38cf774c979"
   end
 
   keg_only :provided_by_macos
