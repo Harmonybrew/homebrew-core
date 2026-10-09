@@ -1,17 +1,17 @@
 class ApachePolaris < Formula
   desc "Interoperable, open source catalog for Apache Iceberg"
   homepage "https://polaris.apache.org/"
-  url "https://github.com/apache/polaris/archive/refs/tags/apache-polaris-1.3.0-incubating.tar.gz"
-  sha256 "4a502ceb521c09a179d8a4e0f6b75ff0b76b60b707179df9535b2553a9585032"
+  url "https://github.com/apache/polaris/archive/refs/tags/apache-polaris-1.8.0.tar.gz"
+  sha256 "c7addba31ff553a49a1b6b6c77b253a519d37da3eee82b90e5321cdc08b76f2d"
   license "Apache-2.0"
 
   livecheck do
     url "https://polaris.apache.org/downloads/"
-    regex(/href=.*?apache-polaris-(\d+(?:\.\d+)+)-incubating\.t/i)
+    regex(%r{href=.*?/releases/v?(\d+(?:\.\d+)+)/?["' >]}i)
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "810d9fafb860d3f420260b42773776cd7c0d6e0472bf437ae9608b5bd6edfcb1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f669c93f51822239815ceb1f4be1fb10f44342e6e2c0fc267a126b93d6deb373"
   end
 
   depends_on "gradle" => :build
@@ -20,10 +20,18 @@ class ApachePolaris < Formula
   def install
     ENV.delete "CI" # work around Gradle stalling on macOS CI runners
 
+    # TODO: Remove once the distribution includes the conditional Amazon transport dependency.
+    # https://github.com/apache/polaris/issues/5681
+    inreplace "runtime/common/build.gradle.kts",
+              'implementation("io.quarkiverse.amazonservices:quarkus-amazon-rds")',
+              'implementation("io.quarkiverse.amazonservices:quarkus-amazon-rds")' \
+              "\n  " \
+              'implementation("io.quarkiverse.amazonservices:quarkus-amazon-apache-client-internal")'
+
     system "gradle", "assemble", "--no-daemon"
 
     mkdir "build" do
-      system "tar", "xzf", "../runtime/distribution/build/distributions/polaris-bin-#{version}-incubating.tgz", "--strip-components", "1"
+      system "tar", "xzf", "../runtime/distribution/build/distributions/polaris-bin-#{version}.tgz", "--strip-components", "1"
       libexec.install "admin", "bin", "server"
     end
 
@@ -41,6 +49,7 @@ class ApachePolaris < Formula
   end
 
   test do
+    ENV["QUARKUS_LOG_FILE_PATH"] = (testpath/"polaris.log").to_s
     port = free_port
     ENV["QUARKUS_HTTP_PORT"] = free_port.to_s
     ENV["QUARKUS_MANAGEMENT_PORT"] = port.to_s
