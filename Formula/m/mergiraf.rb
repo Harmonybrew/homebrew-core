@@ -7,7 +7,7 @@ class Mergiraf < Formula
   head "https://codeberg.org/mergiraf/mergiraf.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9744ad521b1895f2e416f8747648cfa5a0f94301ac939cd9ef4d6b7fb7725ac4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b79cd5dcf5899694bc4b9a1105189b18a6bb37adc8ff7cc23f910b620d4c8d2"
   end
 
   depends_on "rust" => :build
