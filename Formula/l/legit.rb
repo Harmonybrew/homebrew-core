@@ -10,7 +10,8 @@ class Legit < Formula
   head "https://github.com/frostming/legit.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0e6c95ea5f4bbf2fd6bbd4bbf364bc9d3b953b018aaa260d5a7a811c4619585"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d80e85429296ec18bc8cdc367a767703d94a58348c17da5d7e2b328c6830c1c8"
   end
 
   depends_on "python@3.14"
