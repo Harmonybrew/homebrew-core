@@ -6,7 +6,8 @@ class Echtvar < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d76e6225a32cd561bcee438bc47a2c8f7baf136dc4cd0a4721029ef7ea7e116"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d748a9611f0c62f96aa9ec8c1dcdadf379af542320ca4e0c54b73b349f3523bd"
   end
 
   depends_on "cmake" => :build
