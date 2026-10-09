@@ -8,7 +8,8 @@ class Lightning < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6b5177424c9043ff760a07af0a63168f4fbbb3709189d493a2c8f151897f926"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eda3f06bf0af25c4e89a6789ea7a362041dec20d50b9523a5cffb482a8fca335"
   end
 
   depends_on "binutils" => :build # for libopcodes.a
