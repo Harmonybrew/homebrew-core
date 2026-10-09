@@ -8,6 +8,10 @@ class Roundup < Formula
 
   head "https://github.com/bmizerany/roundup.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "361e2728284c3b13777457c5e01a731260756a405a20c8c9a8cd6cc2f74f6f47"
+  end
+
   depends_on "bash"
 
   def install
