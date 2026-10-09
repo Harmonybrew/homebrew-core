@@ -7,7 +7,8 @@ class GitIntegration < Formula
   head "https://github.com/johnkeeping/git-integration.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4970df7396af0945e15d1ba30802b027aac6d133db8349b3a789377478b39f65"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ad24672280effcaabbacd686d8e2393478edb8942ef6d57807493679c4538f9"
   end
 
   def install
@@ -17,8 +18,7 @@ class GitIntegration < Formula
   end
 
   test do
-    system "git", "config", "--global", "init.defaultBranch", "master"
-    system "git", "init"
+    system "git", "init", "--initial-branch", "master"
     system "git", "config", "user.name", "BrewTestBot"
     system "git", "config", "user.email", "BrewTestBot@test.com"
     system "git", "commit", "--allow-empty", "-m", "An initial commit"
