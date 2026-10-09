@@ -12,7 +12,8 @@ class Htop < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e1ae2b3457972085848696b3e8cef7a8c5a755d2a3d1b7cd460534eedfe6a02"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "955bbf41565b1d3d02caa0815ba8ce7da3cb97645e24fbf5aec7998f8e51c58d"
   end
 
   head do
