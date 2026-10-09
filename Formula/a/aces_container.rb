@@ -6,7 +6,8 @@ class AcesContainer < Formula
   license "AMPAS"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a9e668d4da1c55e9461cf145d38be171d0797f731b277bb0b115c221217e7f6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "07b78bca7c2348da79dc23e30b825584814ca38155eddc2163f5ebd98871be82"
   end
 
   deprecate! date: "2026-06-05", because: :repo_archived, replacement_formula: "openimageio"
