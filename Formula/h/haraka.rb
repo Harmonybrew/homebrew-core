@@ -14,15 +14,6 @@ class Haraka < Formula
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
-
-    # Haraka ships init-script directories whose names end in `.d`
-    # (`contrib/bsd-rc.d`, `contrib/debian-init.d`). Older Homebrew builds ran
-    # `Keg#delete_node_gyp_debris!` over every `*.d` path under `node_modules`
-    # and called `Pathname#delete` on them, which raised
-    # "Directory not empty @ dir_s_rmdir" and aborted `brew bottle`.
-    # These BSD/Debian init files are not used by the Homebrew package, so drop
-    # them to keep bottling working.
-    rm_r libexec.glob("lib/node_modules/Haraka/contrib/*.d")
   end
 
   test do
