@@ -2,15 +2,15 @@ class Pulumi < Formula
   desc "Cloud native development platform"
   homepage "https://www.pulumi.com/"
   url "https://github.com/pulumi/pulumi.git",
-      tag:      "v3.242.0",
-      revision: "f4db8b5f55f132b62f70dbadcc45ea3492104af8"
+      tag:      "v3.268.0",
+      revision: "128d3f2ec94e147915a6a928fdf7449d561d560e"
   license "Apache-2.0"
   head "https://github.com/pulumi/pulumi.git", branch: "master"
 
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85007c7358d646cd72f31023cd997fb8d98b3d937ebf33155fd3917c13227ed3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "81c39ba5d3d66ee8cf186421b8c107d1f38095e025bf24316bdc1cb95b382353"
   end
 
   depends_on "go" => :build
@@ -35,8 +35,18 @@ class Pulumi < Formula
   test do
     ENV["PULUMI_ACCESS_TOKEN"] = "local://"
     ENV["PULUMI_HOME"] = testpath
-    ENV["PULUMI_TEMPLATE_PATH"] = testpath/"templates"
+
+    (testpath/"template/Pulumi.yaml").write <<~YAML
+      name: ${PROJECT}
+      description: ${DESCRIPTION}
+      runtime: nodejs
+      template:
+        description: minimal test template
+    YAML
+    (testpath/"template/index.ts").write "console.log(\"hi\");\n"
+
     assert_match "Your new project is ready to go!",
-                 shell_output("#{bin}/pulumi new aws-typescript --generate-only --force --yes")
+                 shell_output("#{bin}/pulumi new #{testpath}/template --generate-only --force --yes")
+    assert_path_exists testpath/"index.ts"
   end
 end
