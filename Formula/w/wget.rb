@@ -50,7 +50,6 @@ class Wget < Formula
 
   def install
     system "./bootstrap", "--skip-po" if build.head?
-
     system "./configure", "--sysconfdir=#{etc}",
                           "--with-ssl=openssl",
                           "--with-libssl-prefix=#{formula_opt_prefix("openssl@4")}",
