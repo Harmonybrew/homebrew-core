@@ -9,7 +9,8 @@ class B4 < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ad03ab60a2072fd836fe395ff9f4a2dd97ab6d710b2e87125084422e8984e42"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6bd180f2a305b017b9bebca6c3f889b48fcb9299d38a00d3027fcd6dd46dd103"
   end
 
   depends_on "certifi" => :no_linkage
@@ -82,12 +83,20 @@ class B4 < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/b4 --version")
 
-    ENV["GIT_CONFIG_GLOBAL"] = "#{testpath}/.gitconfig"
-    (testpath/".gitconfig").write <<~EOS
-      [user]
-        name = Homebrew
-        email = foo@brew.sh
-    EOS
+    # The OHOS sandbox runs with GIT_CONFIG_GLOBAL=/dev/null, so b4 cannot find a
+    # user identity and refuses to run; supply one in a local repo config.
+    if OS.ohos?
+      system "git", "init"
+      system "git", "config", "user.name", "BrewTestBot"
+      system "git", "config", "user.email", "BrewTestBot@test.com"
+      ENV["GIT_CONFIG_GLOBAL"] = (testpath/".gitconfig").to_s
+      (testpath/".gitconfig").write <<~EOS
+        [user]
+          name = BrewTestBot
+          email = BrewTestBot@test.com
+      EOS
+    end
+
     assert_match "No thanks necessary.", shell_output("#{bin}/b4 ty 2>&1")
   end
 end
