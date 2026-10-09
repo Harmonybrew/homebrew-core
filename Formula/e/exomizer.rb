@@ -15,7 +15,8 @@ class Exomizer < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f3e24eae0287099ad0605fe29593d64d6d469175284be547b2840106021c17c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d63573fef450d1afc2d16d7d7d89bb9ef26ac7596b84df22c7841cf2eedf15da"
   end
 
   def install
