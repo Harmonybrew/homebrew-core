@@ -9,7 +9,8 @@ class X265 < Formula
   head "https://github.com/Multicorewareinc/x265.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c4dc3f08321be9d77267ef93a52cc96baa78d518274c75ebfb3efaef108d03c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8673ff9804528b1ee1a03daec6a2c30ec57926f96d515e8fb9c3fb9967b273a1"
   end
 
   depends_on "cmake" => :build
