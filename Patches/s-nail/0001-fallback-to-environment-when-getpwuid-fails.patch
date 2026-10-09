@@ -1,0 +1,28 @@
+diff --git a/src/mx/main.c b/src/mx/main.c
+index ad2fa4c..c861467 100644
+--- a/src/mx/main.c
++++ b/src/mx/main.c
+@@ -211,9 +211,20 @@ a_main_startup(void){
+
+    /* Detect, verify and fixate our invoking user (environment) */
+    n_group_id = getgid();
+-   if((pwuid = getpwuid(n_user_id = getuid())) == NIL)
+-      n_panic(_("Cannot associate a name with uid %lu"), S(ul,n_user_id));
+-   else{
++   if((pwuid = getpwuid(n_user_id = getuid())) == NIL){
++      /* Some environments (e.g. OpenHarmony, containers without user
++       * management) do not maintain an /etc/passwd entry for the invoking
++       * user; fall back to the environment to retain basic operability */
++      static struct passwd pw;
++
++      if((cp = getenv("USER")) == NIL && (cp = getenv("LOGNAME")) == NIL)
++         cp = "unknown";
++      pw.pw_name = cp;
++      pw.pw_uid = n_user_id;
++      pw.pw_gid = n_group_id;
++      pw.pw_dir = ((cp = getenv("HOME")) != NIL) ? cp : "/";
++      pwuid = &pw;
++   }else{
+       char const *ep;
+       boole doenv;
+

@@ -11,6 +11,7 @@ class SNail < Formula
     "HPND-sell-variant", # GSSAPI code
     "RSA-MD", # MD5 code
   ]
+  revision 1
 
   livecheck do
     url :homepage
@@ -26,6 +27,14 @@ class SNail < Formula
   depends_on "openssl@3"
 
   uses_from_macos "ncurses"
+
+  if OS.ohos?
+    # OpenHarmony: the invoking user has no /etc/passwd entry; fall back to the
+    # environment instead of panicking at startup.
+    patch do
+      file "Patches/s-nail/0001-fallback-to-environment-when-getpwuid-fails.patch"
+    end
+  end
 
   def install
     system "make", "CC=#{ENV.cc}",
