@@ -1,13 +1,14 @@
 class Lanraragi < Formula
   desc "Web application for archival and reading of manga/doujinshi"
-  homepage "https://github.com/Difegue/LANraragi"
+  homepage "https://lrr.tvc-16.science"
   url "https://github.com/Difegue/LANraragi/archive/refs/tags/v.0.9.81.tar.gz"
   sha256 "d4ded2cde7d30b5d565da8a0f85014a245cefe9a8f969a45aa0eec57854beadc"
   license "MIT"
   head "https://github.com/Difegue/LANraragi.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a16239a7a94b3e84e50137fded0f7754d8736d76f720cbf46f41e4d4ab92863"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3711f6572d9321ad990adaeb2f61e3d495e620fd628937e3c572636b2efeac63"
   end
 
   depends_on "cpanminus" => :build
@@ -16,13 +17,12 @@ class Lanraragi < Formula
   depends_on "ghostscript"
   depends_on "imagemagick"
   depends_on "libarchive"
+  depends_on "libffi" # TODO: uses_from_macos when node supports it
   depends_on "node"
   depends_on "openssl@3"
   depends_on "perl" # perl >= 5.36.0
   depends_on "redis" # TODO: migrate to `valkey`
   depends_on "zstd"
-
-  uses_from_macos "libffi"
 
   resource "Image::Magick" do
     url "https://cpan.metacpan.org/authors/id/J/JC/JCRISTY/Image-Magick-7.1.2-3.tar.gz"
@@ -34,10 +34,17 @@ class Lanraragi < Formula
     end
   end
 
+  # The last stable release does not build with perl 5.44's stricter `xsubpp`
+  # TODO: Remove this when the next release of this resource is out.
+  resource "Sys::CpuAffinity" do
+    url "https://cpan.metacpan.org/authors/id/M/MO/MOB/Sys-CpuAffinity-1.13_05.tar.gz"
+    sha256 "cd5ac2f3e2dfd60c4eb8a6f8df04646337611caf24fdcfce5e026e01b492125f"
+  end
+
   def install
     ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
-    ENV["OPENSSL_PREFIX"] = Formula["openssl@3"].opt_prefix
-    ENV["ARCHIVE_LIBARCHIVE_LIB_DLL"] = Formula["libarchive"].opt_lib/shared_library("libarchive")
+    ENV["OPENSSL_PREFIX"] = formula_opt_prefix("openssl@3")
+    ENV["ARCHIVE_LIBARCHIVE_LIB_DLL"] = formula_opt_lib("libarchive")/shared_library("libarchive")
     ENV["ALIEN_INSTALL_TYPE"] = "system"
 
     imagemagick = Formula["imagemagick"]
@@ -52,6 +59,8 @@ class Lanraragi < Formula
     end
 
     system "cpanm", "Config::AutoConf", "--notest", "-l", libexec
+    resource("Sys::CpuAffinity").stage { system "cpanm", ".", "--notest", "-l", libexec }
+
     system "npm", "install", *std_npm_args(prefix: false)
     system "perl", "./tools/install.pl", "install-full"
 
