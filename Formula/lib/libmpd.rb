@@ -12,7 +12,8 @@ class Libmpd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "15650898b8ed7754468a7ebe500b1a3b0db80b671d019173ef8fbdb2bae41430"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d99c73c81e9738fc5c6fbbdb3343e6f637e242a7f653a4988abb93a34b3e7b5"
   end
 
   depends_on "pkgconf" => :build
