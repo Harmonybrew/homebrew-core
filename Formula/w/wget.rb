@@ -19,7 +19,7 @@ class Wget < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6bfc19dc55ddbc5aff72b7704860447a194ed42decf9ca5000b6f2c55b933e6c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca3976f7d558a10c6a798c4b8c297ea33797c1a27b33d1b56166b566aef6f92c"
   end
 
   head do
