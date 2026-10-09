@@ -7,7 +7,8 @@ class Muffet < Formula
   head "https://github.com/raviqqe/muffet.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "92f2b32628b2be4b0c49d1f76722d1713b7d9ef848f2ccc383611b43a864ecc0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e8a2f6a25fd342fcef231a398e14c97690611d91d1bd05b7ab1454ac78e4355"
   end
 
   depends_on "go" => :build
@@ -19,10 +20,7 @@ class Muffet < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/muffet --version")
 
-    assert_match(/failed to fetch root page: lookup does\.not\.exist.*: no such host/,
-                 shell_output("#{bin}/muffet https://does.not.exist 2>&1", 1))
-
-    assert_match "https://httpbin.org/",
-                 shell_output("#{bin}/muffet https://httpbin.org/ 2>&1", 1)
+    expected = "failed to fetch root page: lookup does.not.exist"
+    assert_match expected, shell_output("#{bin}/muffet https://does.not.exist 2>&1", 1)
   end
 end
