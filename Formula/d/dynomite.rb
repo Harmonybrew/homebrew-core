@@ -11,7 +11,8 @@ class Dynomite < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1da5d643f871c3375f67429dd409a5555941a9174f86844990db677fbf1441e4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9af192ebc3c074a7b0d533d06e6f123d048b7539cca9cec0c29d8dac44eea2c5"
   end
 
   depends_on "autoconf" => :build
@@ -25,13 +26,18 @@ class Dynomite < Formula
     on_linux do
       url "https://github.com/dmolik/dynomite/commit/303d4ecae95aee9540c48ceac9e7c0f2137a4b52.patch?full_index=1"
       sha256 "a195c75e49958b4ffcef7d84a5b01e48ce7b37936c900e466c1cd2d96b52ac37"
+      type :unofficial
+      resolves "https://github.com/Netflix/dynomite/pull/775"
     end
   end
+
+  allow_network_access! :test
 
   def install
     # Work around build failure on recent Clang
     # Issue ref: https://github.com/Netflix/dynomite/issues/818
-    if DevelopmentTools.clang_build_version >= 1500
+    # OHOS reports clang_build_version as `15.0.4`, not the `1500` macOS uses.
+    if OS.ohos? || DevelopmentTools.clang_build_version >= 1500
       ENV.append_to_cflags "-Wno-implicit-function-declaration -Wno-int-conversion"
     end
     ENV.append "CFLAGS", "-std=gnu17" if DevelopmentTools.clang_build_version >= 1700
