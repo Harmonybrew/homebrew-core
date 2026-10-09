@@ -9,7 +9,8 @@ class GitRevise < Formula
   head "https://github.com/mystor/git-revise.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e49ac28edb709c58b89822b9355b5977ffdebeed21a5c0749f5f3da3436b4c93"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e20e5a0f0fd282d8488c5e6e00efe20090e99882d3a2cb672181567813a3ffbc"
   end
 
   depends_on "python@3.14"
