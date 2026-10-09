@@ -6,7 +6,8 @@ class GitOctopus < Formula
   license "LGPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b9e2b538d5240723b7ec447663ee1fb631566e1cce4b080338b1852483f5def"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c1beab2d5ec16d298a0ce31b05135ae920779a38e7e897a0b5f06a4ba20a551"
   end
 
   deprecate! date: "2025-12-14", because: :repo_archived
