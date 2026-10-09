@@ -14,8 +14,10 @@ class Vde < Formula
   depends_on "automake" => :build
   depends_on "libtool" => :build
 
-  patch do
-    file "Patches/vde/0001-adapt-ohos-libc.patch"
+  if OS.ohos?
+    patch do
+      file "Patches/vde/0001-adapt-ohos-libc.patch"
+    end
   end
 
   def install
