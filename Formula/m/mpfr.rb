@@ -27,7 +27,8 @@ class Mpfr < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "38ced3fd70dec323a82cdc13cfe639716147d927d6d81d05544434442e705aab"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "590a7f9158944a0e1bf582e7d58623fe2c8d5f88ce85d1276c31580ad1d714fa"
   end
 
   depends_on "autoconf" => :build
