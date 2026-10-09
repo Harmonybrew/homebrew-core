@@ -19,8 +19,7 @@ class SNail < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c342917c54ab94921985855f06cb5f10dd8566dab823c303fb5d5a1fda580f01"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b747c3d19483be6f8f5af98a356dcca5c9f2a5be4d0a5aefe19d55d2482e35d"
   end
 
   depends_on "libidn2"
