@@ -1,14 +1,15 @@
 class Libx11 < Formula
   desc "X.Org: Core X11 protocol client library"
   homepage "https://www.x.org/"
-  url "https://www.x.org/archive/individual/lib/libX11-1.8.13.tar.gz"
+  url "https://xorg.freedesktop.org/archive/individual/lib/libX11-1.8.13.tar.gz"
   sha256 "acf0e7cd7541110e6330ecb539441a2d53061f386ec7be6906dfde0de2598470"
   license "MIT"
   revision 1
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3477f8a73eca2c42ed4a6d5254baaefbf92b055d754ce0ab29c8124db2b1fbd1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8f0be390a32459fff5d0c79a925817c81ccbf5d866c2645dbc8a18b3bdfbcaf"
   end
 
   depends_on "pkgconf" => :build
@@ -16,6 +17,8 @@ class Libx11 < Formula
   depends_on "xtrans" => :build
   depends_on "libxcb"
   depends_on "xorgproto"
+
+  deny_network_access!
 
   def install
     ENV.delete "LC_ALL"
