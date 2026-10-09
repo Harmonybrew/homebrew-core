@@ -7,7 +7,8 @@ class GitSeries < Formula
   revision 13
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "959f71727ee50a328cc0bb8cdd9136244f59f9d61438b5a70c57b017db72b889"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6937b5d29ab5180077204d74bdc0a90e2e043c11c2bc5bbe21c08889f526de20"
   end
 
   # https://github.com/git-series/git-series/issues/74#issuecomment-2394973654
@@ -27,7 +28,7 @@ class GitSeries < Formula
   def install
     # Ensure that the `openssl` crate picks up the intended library.
     # https://crates.io/crates/openssl#manual-configuration
-    ENV["OPENSSL_DIR"] = Formula["openssl@3"].opt_prefix
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
 
     ENV["LIBGIT2_SYS_USE_PKG_CONFIG"] = "1"
     ENV["LIBSSH2_SYS_USE_PKG_CONFIG"] = "1"
@@ -41,11 +42,13 @@ class GitSeries < Formula
   test do
     require "utils/linkage"
 
-    (testpath/".gitconfig").write <<~EOS
-      [user]
-        name = Real Person
-        email = notacat@hotmail.cat
-    EOS
+    # The OHOS sandbox has no global git identity, so commits would fail here.
+    if OS.ohos?
+      ENV["GIT_AUTHOR_NAME"] = "test user"
+      ENV["GIT_AUTHOR_EMAIL"] = "test@example.com"
+      ENV["GIT_COMMITTER_NAME"] = "test user"
+      ENV["GIT_COMMITTER_EMAIL"] = "test@example.com"
+    end
 
     system "git", "init"
     (testpath/"test").write "foo"
@@ -59,11 +62,11 @@ class GitSeries < Formula
     system bin/"git-series", "commit", "-a", "-m", "new feature v1"
 
     linked_libraries = [
-      Formula["libgit2"].opt_lib/shared_library("libgit2"),
-      Formula["libssh2"].opt_lib/shared_library("libssh2"),
-      Formula["openssl@3"].opt_lib/shared_library("libssl"),
+      formula_opt_lib("libgit2")/shared_library("libgit2"),
+      formula_opt_lib("libssh2")/shared_library("libssh2"),
+      formula_opt_lib("openssl@3")/shared_library("libssl"),
     ]
-    linked_libraries << (Formula["openssl@3"].opt_lib/shared_library("libcrypto")) if OS.mac?
+    linked_libraries << (formula_opt_lib("openssl@3")/shared_library("libcrypto")) if OS.mac?
 
     linked_libraries.each do |library|
       assert Utils.binary_linked_to_library?(bin/"git-series", library),
