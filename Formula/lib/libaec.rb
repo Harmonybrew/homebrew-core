@@ -8,7 +8,7 @@ class Libaec < Formula
   head "https://github.com/Deutsches-Klimarechenzentrum/libaec.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "074581449b112767f829facbfb982e025b5f9c0e4e7082979038774a1e77f509"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3651810784648baa35b8b70a9f592b83b495b4883f68777aebc0e34c440bb30c"
   end
 
   depends_on "cmake" => [:build, :test]
