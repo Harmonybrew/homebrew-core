@@ -1,7 +1,7 @@
 class Mpfr < Formula
   desc "C library for multiple-precision floating-point computations"
   homepage "https://www.mpfr.org/"
-  url "https://ftpmirror.gnu.org/gnu/mpfr/mpfr-4.2.2.tar.xz"
+  url "https://ftpmirror.gnu.org/mpfr/mpfr-4.2.2.tar.xz"
   mirror "https://ftp.gnu.org/gnu/mpfr/mpfr-4.2.2.tar.xz"
   sha256 "b67ba0383ef7e8a8563734e2e889ef5ec3c3b898a01d00fa0a6869ad81c6ce01"
   license "LGPL-3.0-or-later"
@@ -27,7 +27,8 @@ class Mpfr < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "38ced3fd70dec323a82cdc13cfe639716147d927d6d81d05544434442e705aab"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "590a7f9158944a0e1bf582e7d58623fe2c8d5f88ce85d1276c31580ad1d714fa"
   end
 
   depends_on "autoconf" => :build
@@ -68,7 +69,7 @@ class Mpfr < Formula
         return 0;
       }
     C
-    system ENV.cc, "test.c", "-L#{lib}", "-L#{Formula["gmp"].opt_lib}",
+    system ENV.cc, "test.c", "-L#{lib}", "-L#{formula_opt_lib("gmp")}",
                    "-lgmp", "-lmpfr", "-o", "test"
     system "./test"
   end
