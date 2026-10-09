@@ -6,7 +6,8 @@ class Libformfactor < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5ecb28a20f4fcc0d5c888b1107d2e7d60be5437ad10a79ec2cd14b48a004a5c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1b2d7bde6e5ee62cf0d51758194cb33b66c50f243de2ed728fb01035e77cce4"
   end
 
   depends_on "cmake" => :build
