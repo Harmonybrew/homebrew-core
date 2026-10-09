@@ -11,7 +11,8 @@ class LibnetfilterConntrack < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b8a9aadf10a1f3d449c2e7d44e9c9dbc488f7794ed018d5d3d0ad0522d821b1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "00921abf28f8fbe8bd92ac23d54b2c56a4a965efa71f0b509bc54f99efbe00d0"
   end
 
   depends_on "pkgconf" => [:build, :test]
