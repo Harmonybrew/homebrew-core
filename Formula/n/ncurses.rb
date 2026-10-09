@@ -1,14 +1,18 @@
 class Ncurses < Formula
   desc "Text-based UI library"
   homepage "https://invisible-island.net/ncurses/announce.html"
-  url "https://ftpmirror.gnu.org/gnu/ncurses/ncurses-6.6.tar.gz"
-  mirror "https://invisible-mirror.net/archives/ncurses/ncurses-6.6.tar.gz"
-  mirror "ftp://ftp.invisible-island.net/ncurses/ncurses-6.6.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/ncurses/ncurses-6.6.tar.gz"
+  url "https://invisible-mirror.net/archives/ncurses/ncurses-6.6.tar.gz"
+  mirror "https://ftpmirror.gnu.org/ncurses/ncurses-6.6.tar.gz"
+  mirror "http://invisible-mirror.net/archives/ncurses/ncurses-6.6.tar.gz"
   sha256 "355b4cbbed880b0381a04c46617b7656e362585d52e9cf84a67e2009b749ff11"
   license "X11-distribute-modifications-variant"
   revision 1
   compatibility_version 1
+
+  livecheck do
+    url "https://invisible-mirror.net/archives/ncurses/"
+    regex(/href=.*?ncurses[._-]v?(\d+(?:\.\d+)+)\.t/i)
+  end
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "c402a6553fa76fb954ca4c153a837d3c77baf1ea10ae9f7d71d4a5616f9cce5e"
@@ -16,11 +20,12 @@ class Ncurses < Formula
 
   keg_only :provided_by_macos
 
+  deny_network_access!
+
   def install
     ENV.delete("TERMINFO")
 
     args = [
-      "--prefix=#{prefix}",
       "--enable-pc-files",
       "--with-pkg-config-libdir=#{lib}/pkgconfig",
       "--enable-sigwinch",
@@ -33,9 +38,11 @@ class Ncurses < Formula
     ]
     args << "--with-terminfo-dirs=#{share}/terminfo:/etc/terminfo:/lib/terminfo:/usr/share/terminfo" if OS.linux?
 
-    args << "ac_cv_func_setfsuid=no"
+    # OHOS-specific: OHOS libc has no usable setfsuid, so force the configure
+    # probe off. Upstream does not need this.
+    args << "ac_cv_func_setfsuid=no" if OS.ohos?
 
-    system "./configure", *args
+    system "./configure", *args, *std_configure_args
     system "make", "install"
     make_libncurses_symlinks
 
