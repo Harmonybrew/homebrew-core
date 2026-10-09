@@ -1,8 +1,8 @@
 class Remind < Formula
   desc "Sophisticated calendar and alarm"
   homepage "https://dianne.skoll.ca/projects/remind/"
-  url "http://ftp.debian.org/debian/pool/main/r/remind/remind_06.02.06.orig.tar.gz"
-  sha256 "2fc703a54b593217d5cba00bee2a8ee796030ea63bdc98592ae8c3f19352dacd"
+  url "https://dianne.skoll.ca/projects/remind/download/remind-06.03.06.tar.gz"
+  sha256 "19518dfa6ab3695749e74b26b664a7134b573ddd03f0a7a6fee3867868d6fd58"
   license "GPL-2.0-only"
   head "https://git.skoll.ca/Skollsoft-Public/Remind.git", branch: "master"
 
@@ -12,17 +12,20 @@ class Remind < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c56a888842d5cb51eca0cd9e71fec0bbfade671d1e4381fcf04b462dfe82396"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "13d947ecd2591d9183929d80a1d0f0555cea5423e245749e9d5b378fb9868075"
   end
 
   conflicts_with "rem", because: "both install `rem` binaries"
 
-  def install
-    # Fix to error: unsupported option '-ffat-lto-objects' for target 'arm64-apple-darwin24.4.0'
-    inreplace "configure", "-ffat-lto-objects", "" if DevelopmentTools.clang_build_version >= 1700
+  deny_network_access!
 
-    system "./configure", "--prefix=#{prefix}"
-    system "make", "install"
+  def install
+    # Exclude unrecognized options
+    args = std_configure_args.reject { |s| s["--disable-debug"] || s["--disable-dependency-tracking"] }
+
+    system "./configure", *args
+    system "make", "-C", "src", "install"
+    system "make", "-C", "rem2html", "install"
   end
 
   test do
