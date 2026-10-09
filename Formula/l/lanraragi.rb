@@ -7,7 +7,8 @@ class Lanraragi < Formula
   head "https://github.com/Difegue/LANraragi.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a16239a7a94b3e84e50137fded0f7754d8736d76f720cbf46f41e4d4ab92863"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3711f6572d9321ad990adaeb2f61e3d495e620fd628937e3c572636b2efeac63"
   end
 
   depends_on "cpanminus" => :build
