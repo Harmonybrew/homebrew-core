@@ -7,7 +7,7 @@ class GumboParser < Formula
   compatibility_version 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a57a1235534f182a90e8ad446898830c49e9926cf5d822de89f05633de76842"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "11950787d3f98bb134a76291287ca904a608876923e820b40163de17642905fe"
   end
 
   depends_on "autoconf" => :build
