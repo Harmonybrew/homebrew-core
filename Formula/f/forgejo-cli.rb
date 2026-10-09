@@ -15,6 +15,10 @@ class ForgejoCli < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "746522cf0ab9da4819ac0cad360b23621431f6137434e5ff8eee341bc5765e6f"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "openssl@4"
