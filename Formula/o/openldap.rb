@@ -15,7 +15,8 @@ class Openldap < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e97dc8af96b8aa77ed7b0487105cd832a9e40e9d512ab9efa37f2ee3835454c6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "de5c55cb26ab6dc5b8b286eec7074c6e326f5a84bca161e86377c7e8d54b385c"
   end
 
   no_autobump! because: "newer version requires C23 support" if OS.ohos?
