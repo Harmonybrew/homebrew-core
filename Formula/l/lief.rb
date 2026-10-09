@@ -6,7 +6,8 @@ class Lief < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "781b27ad66a684a017076855db0495014ab0f9fc75998e8ee412879c49728973"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa9e7348a6fcee1831f71c4b6d4c328e84ac8404c0020b20400dddc3a5297aba"
   end
 
   depends_on "cmake" => :build
@@ -26,6 +27,16 @@ class Lief < Formula
     url "https://raw.githubusercontent.com/lief-project/LIEF/1.0.0/third-party/tcb-span-b70b0ff.zip"
     sha256 "f3d47ed83507fce94245a9f3cf97bc433cd1116f94d11ac0dca1a6f53bbeb239"
   end
+
+  # Fix build with utf8cpp 4.2
+  patch do
+    url "https://github.com/lief-project/LIEF/commit/029bba8595a6747805e11fde8ed1443eee2349f6.patch?full_index=1"
+    sha256 "11a7827e7c44a0d0dd262af5d5f3f7b4a60083e6cb7afb86f1ee0fcfaa85273e"
+    type :unofficial
+    resolves "https://github.com/lief-project/LIEF/pull/1380"
+  end
+
+  deny_network_access!
 
   def install
     rm_r Dir["third-party/*"]
