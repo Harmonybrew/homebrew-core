@@ -9,16 +9,21 @@ class Roundup < Formula
   head "https://github.com/bmizerany/roundup.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "361e2728284c3b13777457c5e01a731260756a405a20c8c9a8cd6cc2f74f6f47"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8523b210025ba29f22c898d366625939eae5eecc6d56b4881ac3a8b8e1d958b6"
   end
 
-  depends_on "bash"
+  depends_on "bash" if OS.ohos?
 
   def install
     system "./configure", "--prefix=#{prefix}", "--sysconfdir=#{etc}"
-    # Use the brew bash: the Makefile bakes $(SHELL) into the script's
-    # shebang, and OpenHarmony has no /bin/bash (same approach as direnv).
-    system "make", "SHELL=#{Formula["bash"].opt_bin}/bash"
+    if OS.ohos?
+      # Use the brewed bash: the Makefile bakes $(SHELL) into the script's
+      # shebang, and OpenHarmony has no /bin/bash
+      system "make", "SHELL=#{formula_opt_bin("bash")}/bash"
+    else
+      system "make", "SHELL=/bin/bash"
+    end
     system "make", "install"
   end
 
