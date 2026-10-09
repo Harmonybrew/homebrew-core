@@ -11,7 +11,8 @@ class LibnetfilterConntrack < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b8a9aadf10a1f3d449c2e7d44e9c9dbc488f7794ed018d5d3d0ad0522d821b1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "00921abf28f8fbe8bd92ac23d54b2c56a4a965efa71f0b509bc54f99efbe00d0"
   end
 
   depends_on "pkgconf" => [:build, :test]
@@ -23,11 +24,21 @@ class LibnetfilterConntrack < Formula
     system "./configure", "--disable-silent-rules", *std_configure_args
     system "make", "install"
     pkgshare.install "examples"
+    # OHOS's configure records the real system linker path (`/usr/bin/ld`)
+    # instead of the Homebrew shims path, so there is no shims reference to
+    # replace and the upstream `inreplace` must be skipped there.
+    inreplace pkgshare/"examples/Makefile", Superenv.shims_path/"ld", "ld" unless OS.ohos?
   end
 
   test do
     flags = shell_output("pkgconf --cflags --libs libnetfilter_conntrack libmnl").chomp.split
-    system ENV.cc, "-D__MUSL__", pkgshare/"examples/nfct-mnl-get.c", "-o", "nfct-mnl-get", *flags
+    if OS.ohos?
+      # OHOS uses a musl sysroot; define __MUSL__ (as Harmonybrew's build does) so
+      # sys/socket.h skips sockaddr_storage and doesn't clash with linux/socket.h.
+      system ENV.cc, "-D__MUSL__", pkgshare/"examples/nfct-mnl-get.c", "-o", "nfct-mnl-get", *flags
+    else
+      system ENV.cc, pkgshare/"examples/nfct-mnl-get.c", "-o", "nfct-mnl-get", *flags
+    end
     assert_match "mnl_socket_recvfrom: Operation not permitted", shell_output("./nfct-mnl-get inet 2>&1", 1)
   end
 end
