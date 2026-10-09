@@ -4,6 +4,7 @@ class Codex < Formula
   url "https://github.com/openai/codex/archive/refs/tags/rust-v0.159.1.tar.gz"
   sha256 "dbc5cad4ea2d7cf52996b05c275313e5f84418b3f3afb6a620aa491eadb6e6a1"
   license "Apache-2.0"
+  revision 1
 
   livecheck do
     url :stable
@@ -11,8 +12,7 @@ class Codex < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e97eccfd6f4c3ec18e83aad7317843afd118fecc6aaad9bdd60eb0715fa9c8d8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e8a924daf6de76b2fb3a9db5e3c698136669cb427f6bc144cf4113042284f87"
   end
 
   depends_on "cmake" => :build
@@ -35,7 +35,7 @@ class Codex < Formula
     sha256 "7727826ae479bdb645e807239fb12d1f8e2e23de7a6cf16f5ee592690d1d8506"
   end
 
-  # The four patches below only make sense on OpenHarmony; they are applied
+  # The five patches below only make sense on OpenHarmony; they are applied
   # from the tap's Patches/ directory and are guarded so non-OHOS platforms
   # keep upstream's unpatched source.
   if OS.ohos?
@@ -61,6 +61,12 @@ class Codex < Formula
     #   0004: Disable upstream's thin LTO. Codex is a CLI tool, not a
     #         high-performance application; thin LTO adds 60+ minutes to
     #         link time.
+    #   0005: Skip close_range(2) in the fork-time descriptor cleanup. The
+    #         HongMeng kernel syscall-filters close_range with a SIGSYS kill,
+    #         but the cleanup treats any failure as an error and only then
+    #         falls back to a /proc/self/fd sweep, so the fallback never runs
+    #         and every spawned command dies with exit 159 before executing.
+    #         Go straight to the /proc/self/fd sweep on OHOS.
     # ═══════════════════════════════════════════════════════════════════
 
     patch do
@@ -77,6 +83,10 @@ class Codex < Formula
 
     patch do
       file "Patches/codex/0004-disable-thin-lto.patch"
+    end
+
+    patch do
+      file "Patches/codex/0005-skip-close-range-on-ohos.patch"
     end
   end
 
