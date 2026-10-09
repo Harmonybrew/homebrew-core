@@ -12,7 +12,7 @@ class Remind < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c56a888842d5cb51eca0cd9e71fec0bbfade671d1e4381fcf04b462dfe82396"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "13d947ecd2591d9183929d80a1d0f0555cea5423e245749e9d5b378fb9868075"
   end
 
   conflicts_with "rem", because: "both install `rem` binaries"
