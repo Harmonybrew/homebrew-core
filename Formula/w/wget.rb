@@ -19,7 +19,8 @@ class Wget < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca3976f7d558a10c6a798c4b8c297ea33797c1a27b33d1b56166b566aef6f92c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fcf32a75ce42c69f69c3ddba52e8c31b886ccf05330cd1cfd7085d737eb546e0"
   end
 
   head do
@@ -50,7 +51,6 @@ class Wget < Formula
 
   def install
     system "./bootstrap", "--skip-po" if build.head?
-
     system "./configure", "--sysconfdir=#{etc}",
                           "--with-ssl=openssl",
                           "--with-libssl-prefix=#{formula_opt_prefix("openssl@4")}",
