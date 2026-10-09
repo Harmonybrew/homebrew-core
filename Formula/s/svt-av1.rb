@@ -1,20 +1,29 @@
 class SvtAv1 < Formula
   desc "AV1 encoder"
   homepage "https://gitlab.com/AOMediaCodec/SVT-AV1"
-  url "https://gitlab.com/AOMediaCodec/SVT-AV1/-/archive/v4.2.0-cqp-extended/SVT-AV1-v4.2.0-cqp-extended.tar.bz2"
-  version "4.2.0-cqp-extended"
-  sha256 "7595ac70c08027075d48332587a1b0999f8cbb03d02d100dc053a8bd9f47d8ba"
+  url "https://gitlab.com/AOMediaCodec/SVT-AV1/-/archive/v4.2.0/SVT-AV1-v4.2.0.tar.bz2"
+  sha256 "512f2ea5649e3e76c2dddcc25c2556fb67a9582baaab207c9c96161c94659dad"
   license "BSD-3-Clause"
   revision 1
   compatibility_version 1
   head "https://gitlab.com/AOMediaCodec/SVT-AV1.git", branch: "master"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "02ed9b8d3eec2a41a83903623a5add6e340a723884221aa2d358364666c9969d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "989e5d32c1aed24bc99ff0a0897196712ce1a6c9228a4fb2d2200b9a59ed0a31"
   end
 
   depends_on "cmake" => :build
-  depends_on "nasm" => :build
+
+  on_intel do
+    depends_on "nasm" => :build
+  end
+
+  allow_network_access! :test
 
   def install
     # Features are enabled based on compiler support, and then the appropriate
