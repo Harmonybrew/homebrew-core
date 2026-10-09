@@ -6,7 +6,8 @@ class Haraka < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2edcc18239be655b89c32dcfbcc0ba273e0338b4974b37b54b08ae2b67ec9a7c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ded310c19f16c869091ac89a0e4aaf6f393f847bf1c18380c6b3c30ed98decd"
   end
 
   depends_on "node"
@@ -14,15 +15,6 @@ class Haraka < Formula
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
-
-    # Haraka ships init-script directories whose names end in `.d`
-    # (`contrib/bsd-rc.d`, `contrib/debian-init.d`). Older Homebrew builds ran
-    # `Keg#delete_node_gyp_debris!` over every `*.d` path under `node_modules`
-    # and called `Pathname#delete` on them, which raised
-    # "Directory not empty @ dir_s_rmdir" and aborted `brew bottle`.
-    # These BSD/Debian init files are not used by the Homebrew package, so drop
-    # them to keep bottling working.
-    rm_r libexec.glob("lib/node_modules/Haraka/contrib/*.d")
   end
 
   test do
