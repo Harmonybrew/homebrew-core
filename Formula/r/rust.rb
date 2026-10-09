@@ -116,8 +116,7 @@ class Rust < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4d5ee6ffcf1f315e46769adc52f5000fd9dda684974dbf3d16ab81129161410"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "93ce31641f66206d5c471508d2f19950c355b3faf04c879c8287a3953367c8c7"
   end
 
   depends_on "libgit2"
