@@ -7,7 +7,8 @@ class Libtar < Formula
   license "NCSA"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "78adac27671f5cf1eee666f64a825d52de7fd4f2ca7063f7a9950f2158e12202"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "25e7050dc0c63c7bbf99fa994331bc565a19378fbd5e38f88ef6387310d41ddb"
   end
 
   depends_on "autoconf" => :build
@@ -19,6 +20,8 @@ class Libtar < Formula
   end
 
   def install
+    # K&R function definitions in `compat/` are invalid in the C23 default that autoconf 2.73 picks
+    ENV["ac_cv_prog_cc_c23"] = "no"
     system "autoreconf", "--force", "--install", "--verbose"
     system "./configure", "--mandir=#{man}", *std_configure_args
     system "make", "install"
@@ -26,7 +29,8 @@ class Libtar < Formula
 
   test do
     (testpath/"homebrew.txt").write "This is a simple example"
-    system "tar", "-cvf", "test.tar", "homebrew.txt"
+    # bsdtar's default pax format adds extended headers for macOS xattrs, which libtar cannot read
+    system "tar", "--format=ustar", "-cvf", "test.tar", "homebrew.txt"
     rm "homebrew.txt"
     refute_path_exists testpath/"homebrew.txt"
     assert_path_exists testpath/"test.tar"
