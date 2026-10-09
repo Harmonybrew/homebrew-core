@@ -4,6 +4,7 @@ class S2geometry < Formula
   url "https://github.com/google/s2geometry/archive/refs/tags/v0.14.0.tar.gz"
   sha256 "8c1f0a4b98472ed9df9807f5ec10ee57928cca388e16c13f430b652790d3ad8b"
   license "Apache-2.0"
+  revision 2
 
   livecheck do
     url :homepage
@@ -11,11 +12,21 @@ class S2geometry < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "29203f93eab564404920ff96d07a76cf4ec94f75ff404e01ae847bb277e75568"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "929b9bcc9f06efbe537deed456e3bb6b2690ae0c22782319cc0a832ff692a611"
   end
 
   depends_on "cmake" => [:build, :test]
   depends_on "abseil"
+
+  # Backport abseil 20260526.0 build fix (throw_delegate moved to a public header).
+  patch do
+    url "https://github.com/google/s2geometry/commit/424bc82d412cb939412e0952c1b3da22b5e19d66.patch?full_index=1"
+    sha256 "adebc643e21044eb440bf07dbf7dc22ac1aae8eb448249592200fcdecc00c05b"
+    type :backport
+    resolves "https://github.com/google/s2geometry/pull/653"
+  end
+
+  deny_network_access!
 
   def install
     # Keep C++ standard in sync with `abseil.rb`.
@@ -23,10 +34,6 @@ class S2geometry < Formula
       -DBUILD_TESTS=OFF
       -DCMAKE_CXX_STANDARD=17
     ]
-
-    # Fix missing include of unaligned.h
-    # Issue ref: https://github.com/google/s2geometry/issues/481
-    inreplace "CMakeLists.txt", "src/s2/util/gtl/requires.h", "\\0 src/s2/util/gtl/unaligned.h"
 
     system "cmake", "-S", ".", "-B", "build/shared", *args, *std_cmake_args
     system "cmake", "--build", "build/shared"
