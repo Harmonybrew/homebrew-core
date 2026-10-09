@@ -8,7 +8,8 @@ class Tfproviderlint < Formula
   head "https://github.com/bflad/tfproviderlint.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "62bbde6475aac39e54837c4826bcf8ea2e05073b79f74b028e8a6b1bc5623358"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a3aff8bdaf2be1f6bfacc5ddd30a071a68e1e30441f900f766d6041ec0f0d1e4"
   end
 
   # TODO: unpin go@1.26 when tfproviderlint supports go 1.27
