@@ -9,7 +9,8 @@ class Terramaid < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e3b8e9f8148f17a38c8f0b03348eaec7be4e7997a8cb3748a2b8a7d0c80001ce"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5ceed9d4390e172eba029e488cf23a447a5bb3a9e4c557ad7b25e1436f4607d"
   end
 
   # https://github.com/RoseSecurity/Terramaid/issues/565
