@@ -12,7 +12,7 @@ class S2geometry < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "29203f93eab564404920ff96d07a76cf4ec94f75ff404e01ae847bb277e75568"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "929b9bcc9f06efbe537deed456e3bb6b2690ae0c22782319cc0a832ff692a611"
   end
 
   depends_on "cmake" => [:build, :test]
