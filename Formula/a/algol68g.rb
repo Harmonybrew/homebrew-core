@@ -11,7 +11,7 @@ class Algol68g < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "22c023c4af39ecc229485d63ed0192bf2e4e8524ee507f210b52dd192dafba5e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "75e606196efc8aebe77b4ef6d42004f29aa3cd923e9f1551e1f06f17c13ad4a0"
   end
 
   depends_on "readline"
