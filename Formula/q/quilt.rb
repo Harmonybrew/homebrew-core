@@ -12,7 +12,8 @@ class Quilt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "247c82609408083c510df26610d8e687114565d0647984dbf6c13c4315019b15"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf18876e04ffef798598bea0f1b7e4c57b613a031a8b7036f8aed5a1749fb4df"
   end
 
   depends_on "coreutils"
@@ -29,14 +30,14 @@ class Quilt < Formula
       "--without-getopt",
     ]
     if OS.mac?
-      args << "--with-sed=#{Formula["gnu-sed"].opt_bin}/gsed"
+      args << "--with-sed=#{formula_opt_bin("gnu-sed")}/gsed"
       args << "--with-stat=/usr/bin/stat" # on macOS, quilt expects BSD stat
       if MacOS.version >= :ventura
-        args << "--with-diff=#{Formula["diffutils"].opt_bin}/diff"
-        args << "--with-patch=#{Formula["gpatch"].opt_bin}/gpatch"
+        args << "--with-diff=#{formula_opt_bin("diffutils")}/diff"
+        args << "--with-patch=#{formula_opt_bin("gpatch")}/gpatch"
       end
     else
-      args << "--with-sed=#{Formula["gnu-sed"].opt_bin}/sed"
+      args << "--with-sed=#{formula_opt_bin("gnu-sed")}/sed"
     end
     system "./configure", *args
 
