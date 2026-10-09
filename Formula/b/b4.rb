@@ -9,7 +9,8 @@ class B4 < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ad03ab60a2072fd836fe395ff9f4a2dd97ab6d710b2e87125084422e8984e42"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6bd180f2a305b017b9bebca6c3f889b48fcb9299d38a00d3027fcd6dd46dd103"
   end
 
   depends_on "certifi" => :no_linkage
