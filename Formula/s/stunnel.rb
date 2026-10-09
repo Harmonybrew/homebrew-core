@@ -12,7 +12,7 @@ class Stunnel < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "02c8e3737dd7dc3ad18f97b0c6a0a9bf844c9bc4f48526f9d19a389ae5077ff3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8304a0487a5887ee20017402d0c2be4c0167b788a521bdfb12e5541bd3be9323"
   end
 
   depends_on "openssl@4"
