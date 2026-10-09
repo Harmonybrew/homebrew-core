@@ -14,7 +14,8 @@ class Libcerf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f18c3b3e1aead9dbbdad804e119ccbd8a6ae94b39ac9543eeb65b3d0df4f30a7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b8ed839d4960f75a0ab7f3ff0469c9709c85f080acbb4bd173734ebb83f9937"
   end
 
   depends_on "cmake" => :build
