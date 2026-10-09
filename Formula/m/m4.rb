@@ -1,8 +1,9 @@
 class M4 < Formula
   desc "Macro processing language"
   homepage "https://www.gnu.org/software/m4/"
-  url "https://ftpmirror.gnu.org/gnu/m4/m4-1.4.21.tar.xz"
+  url "https://ftpmirror.gnu.org/m4/m4-1.4.21.tar.xz"
   mirror "https://ftp.gnu.org/gnu/m4/m4-1.4.21.tar.xz"
+  mirror "http://ftp.gnu.org/gnu/m4/m4-1.4.21.tar.xz"
   sha256 "f25c6ab51548a73a75558742fb031e0625d6485fe5f9155949d6486a2408ab66"
   license "GPL-3.0-or-later"
   revision 1
@@ -14,8 +15,12 @@ class M4 < Formula
 
   keg_only :provided_by_macos
 
-  patch do
-    file "Patches/m4/0001-port-gnulib-to-ohos.patch"
+  # gnulib's freadahead.c has no __OHOS__ branch and otherwise aborts, so patch
+  # in the OHOS implementation needed to build m4 on OpenHarmony.
+  if OS.ohos?
+    patch do
+      file "Patches/m4/0001-port-gnulib-to-ohos.patch"
+    end
   end
 
   def install
