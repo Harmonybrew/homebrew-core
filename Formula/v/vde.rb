@@ -7,7 +7,8 @@ class Vde < Formula
   head "https://github.com/virtualsquare/vde-2.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7592f4c30ed20650926ed76401120c728f562266ef043bd20a85488c4b3b614d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "55b269ea1157de5019d1726b002dd9abde1030cf1d9e5e069fc3562f5b8c52e5"
   end
 
   depends_on "autoconf" => :build
