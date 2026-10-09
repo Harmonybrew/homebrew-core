@@ -10,7 +10,8 @@ class Legit < Formula
   head "https://github.com/frostming/legit.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0e6c95ea5f4bbf2fd6bbd4bbf364bc9d3b953b018aaa260d5a7a811c4619585"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d80e85429296ec18bc8cdc367a767703d94a58348c17da5d7e2b328c6830c1c8"
   end
 
   depends_on "python@3.14"
@@ -68,11 +69,14 @@ class Legit < Formula
   end
 
   test do
-    (testpath/".gitconfig").write <<~EOS
-      [user]
-        name = Real Person
-        email = notacat@hotmail.cat
-    EOS
+    # The OHOS sandbox has no global git identity, so commits would fail here.
+    if OS.ohos?
+      ENV["GIT_AUTHOR_NAME"] = "test user"
+      ENV["GIT_AUTHOR_EMAIL"] = "test@example.com"
+      ENV["GIT_COMMITTER_NAME"] = "test user"
+      ENV["GIT_COMMITTER_EMAIL"] = "test@example.com"
+    end
+
     system "git", "init"
     (testpath/"foo").write("woof")
     system "git", "add", "foo"
