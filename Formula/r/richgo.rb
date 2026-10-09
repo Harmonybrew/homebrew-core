@@ -7,7 +7,8 @@ class Richgo < Formula
   head "https://github.com/kyoh86/richgo.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f23756676e0b2798cda27c07f43106bebb93fbb91e7178abe52c71012bd269ac"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86fc2f2abc69071c575a423fc8294d812ad0171b7c4b35e6e929d29e0f74e18b"
   end
 
   depends_on "go" => [:build, :test]
