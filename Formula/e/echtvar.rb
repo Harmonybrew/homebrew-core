@@ -6,21 +6,32 @@ class Echtvar < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d76e6225a32cd561bcee438bc47a2c8f7baf136dc4cd0a4721029ef7ea7e116"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d748a9611f0c62f96aa9ec8c1dcdadf379af542320ca4e0c54b73b349f3523bd"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "python@3.14" => :test
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
+  uses_from_macos "llvm" => :build # for `libclang`, used by `hts-sys` bindgen
   uses_from_macos "bzip2"
+
+  # Fix build with hts-sys 2.2.1 bindings (no lockfile upstream)
+  patch do
+    url "https://github.com/brentp/echtvar/commit/5d3b3600d0f3a9243b19ed5617076b46276c62fb.patch?full_index=1"
+    sha256 "4ef184305ca098f3b8466b1c08e27354c346aa01653312af99cff657a7c2459b"
+    type :unofficial
+    resolves "https://github.com/brentp/echtvar/pull/59"
+  end
 
   def install
     # portable_simd feature requires nightly.
     # Use a stable-Rust stub to keep the CLI buildable without nightly.
-    ENV["RUSTC_BOOTSTRAP"] = "1"
+    ENV["RUSTC_BOOTSTRAP"] = "1" if Hardware::CPU.intel?
+    ENV["LIBCLANG_PATH"] = formula_opt_lib("llvm") if OS.linux?
 
     system "cargo", "install", *std_cargo_args
     pkgshare.install "tests"
@@ -28,7 +39,7 @@ class Echtvar < Formula
 
   test do
     cp_r pkgshare/"tests/.", testpath
-    system "python3.14", "make-vcf.py", "2"
+    system python3, "make-vcf.py", "2"
     system bin/"echtvar", "encode", "test.zip", "test0.hjson", "generated-subset0.vcf"
     assert_path_exists "test.zip"
   end
