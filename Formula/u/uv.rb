@@ -11,80 +11,108 @@ class Uv < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "88c6c83f9e16acec900fe9b3b80f56479a509b1416bcdc40fe078c24c71047b8"
   end
 
-  depends_on "cmake" => :build
+  # aws-lc-sys needs an explicit CMake toolchain on OHOS.
+  depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "patchelf"
-  depends_on "musl-compat"
-  depends_on "openssl@3"
+  # `uv python install` auto-signs the interpreters it downloads on OHOS.
+  depends_on "patchelf" if OS.ohos?
+  depends_on "musl-compat" if OS.ohos?
+  depends_on "openssl@3" if OS.ohos?
 
   uses_from_macos "python" => :test
   uses_from_macos "bzip2"
   uses_from_macos "xz"
 
-  # ═══════════════════════════════════════════════════════════════════
-  # OpenHarmony patches
-  #
-  # Problem: On HarmonyOS PC, the kernel refuses to dlopen an ELF without a
-  # .codesign section, so downloaded Python interpreters and installed wheel
-  # native modules must be code-signed.
-  #
-  #   0001: Skip ld --exec in musllinux detection
-  #   0002: Skip ld --exec in libc detection
-  #   0003: Vendored selfsign.rs (byte-identical to ohos-selfsign, kept in
-  #         its own patch so it can be upgraded independently)
-  #   0004: Adapt vendored selfsign.rs to an importable library
-  #         (drop main(), export API)
-  #   0005: Auto-sign wheel native modules on install (uv-install-wheel)
-  #   0006: Auto-sign downloaded interpreters + disable bundled pip
-  #   0007: Map HarmonyOS to linux (musllinux)
-  # ═══════════════════════════════════════════════════════════════════
+  # downloads wheels in test
+  allow_network_access! :test
 
-  patch do
-    file "Patches/uv/0001-musllinux-skip-ld-exec.patch"
+  def fetch
+    if OS.ohos?
+      # The OHOS patches add the `crates/ohos-sign` workspace member, so uv's
+      # shipped Cargo.lock is stale and `cargo fetch --locked` aborts with
+      # "cannot update the lock file ... because --locked was passed". Let
+      # cargo update the lock; the install below still runs offline.
+      args = std_cargo_fetch_args
+      args.delete("--locked")
+      system "cargo", "fetch", *args
+    else
+      system "cargo", "fetch", *std_cargo_fetch_args
+    end
   end
 
-  patch do
-    file "Patches/uv/0002-libc-detect-skip-ld-exec.patch"
-  end
+  if OS.ohos?
+    # ═══════════════════════════════════════════════════════════════════
+    # OpenHarmony patches
+    #
+    # Problem: On HarmonyOS PC, the kernel refuses to dlopen an ELF without a
+    # .codesign section, so downloaded Python interpreters and installed wheel
+    # native modules must be code-signed.
+    #
+    #   0001: Skip ld --exec in musllinux detection
+    #   0002: Skip ld --exec in libc detection
+    #   0003: Vendored selfsign.rs (byte-identical to ohos-selfsign, kept in
+    #         its own patch so it can be upgraded independently)
+    #   0004: Adapt vendored selfsign.rs to an importable library
+    #         (drop main(), export API)
+    #   0005: Auto-sign wheel native modules on install (uv-install-wheel)
+    #   0006: Auto-sign downloaded interpreters + disable bundled pip
+    #   0007: Map HarmonyOS to linux (musllinux)
+    # ═══════════════════════════════════════════════════════════════════
 
-  patch do
-    file "Patches/uv/0003-vendor-selfsign-rs.patch"
-  end
+    patch do
+      file "Patches/uv/0001-musllinux-skip-ld-exec.patch"
+    end
 
-  patch do
-    file "Patches/uv/0004-export-selfsign-lib.patch"
-  end
+    patch do
+      file "Patches/uv/0002-libc-detect-skip-ld-exec.patch"
+    end
 
-  patch do
-    file "Patches/uv/0005-autosign-wheels.patch"
-  end
+    patch do
+      file "Patches/uv/0003-vendor-selfsign-rs.patch"
+    end
 
-  patch do
-    file "Patches/uv/0006-autosign-interpreters-and-disable-pip.patch"
-  end
+    patch do
+      file "Patches/uv/0004-export-selfsign-lib.patch"
+    end
 
-  patch do
-    file "Patches/uv/0007-map-harmonyos-to-linux.patch"
+    patch do
+      file "Patches/uv/0005-autosign-wheels.patch"
+    end
+
+    patch do
+      file "Patches/uv/0006-autosign-interpreters-and-disable-pip.patch"
+    end
+
+    patch do
+      file "Patches/uv/0007-map-harmonyos-to-linux.patch"
+    end
   end
 
   def install
     # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
-    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
 
     ENV["UV_COMMIT_HASH"] = ENV["UV_COMMIT_SHORT_HASH"] = tap.user
     ENV["UV_COMMIT_DATE"] = time.strftime("%F")
     # See: https://github.com/astral-sh/uv/issues/15401
     ENV["JEMALLOC_SYS_WITH_LG_PAGE"] = "16" if Hardware::CPU.arm? && OS.linux?
 
-    # jemalloc is unbuildable on OHOS.
-    system "cargo", "install", *std_cargo_args(path: "crates/uv"), "--no-default-features"
+    if OS.ohos?
+      # jemalloc is unbuildable on OHOS.
+      system "cargo", "install", *std_cargo_args(path: "crates/uv"), "--no-default-features"
+    else
+      system "cargo", "install", *std_cargo_args(path: "crates/uv")
+    end
 
     generate_completions_from_executable(bin/"uv", "generate-shell-completion")
     generate_completions_from_executable(bin/"uvx", "--generate-shell-completion")
   end
 
   def caveats
+    # OHOS-only: musl interpreter/wheel auto-signing notes.
+    return unless OS.ohos?
+
     <<~EOS
       uv resolves OHOS as linux-musl (musllinux), so both the Python
       interpreters it downloads and the binary wheels it installs are musl
