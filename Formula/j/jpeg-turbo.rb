@@ -18,7 +18,8 @@ class JpegTurbo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a912d991ea11524f7880944c2da28597e159313e382969f336644dfd03e75be0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eacc6bb0324c626b9740f4e85859cc2d28c7bee6b28aa1a1402e3a5c301eed8a"
   end
 
   depends_on "cmake" => :build
@@ -35,6 +36,8 @@ class JpegTurbo < Formula
   link_overwrite "share/man/man1/cjpeg.1", "share/man/man1/djpeg.1", "share/man/man1/jpegtran.1",
                  "share/man/man1/rdjpgcom.1", "share/man/man1/wrjpgcom.1"
 
+  deny_network_access!
+
   def install
     args = ["-DWITH_JPEG8=1", "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-rpath,#{rpath}"]
     if Hardware::CPU.arm? && OS.mac?
@@ -47,7 +50,7 @@ class JpegTurbo < Formula
         args << "-DFLOATTEST12=no-fp-contract"
       end
     end
-    args += std_cmake_args
+    args += std_cmake_args.reject { |arg| arg["CMAKE_INSTALL_LIBDIR"].present? }
 
     system "cmake", "-S", ".", "-B", "build", *args
     system "cmake", "--build", "build"
@@ -55,7 +58,10 @@ class JpegTurbo < Formula
     system "cmake", "--install", "build"
 
     # Avoid rebuilding dependents that hard-code the prefix.
-    inreplace [lib/"pkgconfig/libjpeg.pc", lib/"pkgconfig/libturbojpeg.pc"],
+    # OHOS installs the libraries under `lib64` instead of `lib`, so locate the
+    # pkgconfig directory rather than assuming `lib/pkgconfig`.
+    pkgconfig_dir = Pathname.glob("#{prefix}/lib*/pkgconfig").first || (lib/"pkgconfig")
+    inreplace [pkgconfig_dir/"libjpeg.pc", pkgconfig_dir/"libturbojpeg.pc"],
               prefix, opt_prefix
   end
 
