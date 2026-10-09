@@ -12,7 +12,8 @@ class CargoC < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d52b731211854514c70dc98be4fcf3df25f9d74fa2687f9d0c56fe0c0aa8bf03"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "758db73ca98a4abaf879d360bb5ca27f25ca53486bf64ce8da207382eb5407b4"
   end
 
   depends_on "pkgconf" => :build
@@ -34,7 +35,7 @@ class CargoC < Formula
     ENV["LIBGIT2_NO_VENDOR"] = "1"
     ENV["LIBSSH2_SYS_USE_PKG_CONFIG"] = "1"
     # Ensure the correct `openssl` will be picked up.
-    ENV["OPENSSL_DIR"] = Formula["openssl@3"].opt_prefix
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
 
     system "cargo", "install", *std_cargo_args
   end
@@ -47,11 +48,24 @@ class CargoC < Formula
     assert_match cargo_error, shell_output("#{bin}/cargo-cbuild cbuild 2>&1", 1)
 
     [
-      Formula["libgit2"].opt_lib/shared_library("libgit2"),
-      Formula["libssh2"].opt_lib/shared_library("libssh2"),
-      Formula["openssl@3"].opt_lib/shared_library("libssl"),
+      formula_opt_lib("libgit2")/shared_library("libgit2"),
+      formula_opt_lib("libssh2")/shared_library("libssh2"),
+      formula_opt_lib("openssl@3")/shared_library("libssl"),
+      formula_opt_lib("openssl@3")/shared_library("libcrypto"),
     ].each do |library|
-      assert Utils.binary_linked_to_library?(bin/"cargo-cbuild", library),
+      linked = Utils.binary_linked_to_library?(bin/"cargo-cbuild", library)
+
+      # OHOS/musl omits `libcrypto` from DT_NEEDED because cargo-c makes no direct
+      # libcrypto calls; it is still resolved through the Homebrew `libssl` linked
+      # above, which itself needs `libcrypto`. Follow that chain instead of a
+      # direct entry, which is only produced by glibc/macOS linkers.
+      if OS.ohos? && !linked && library.basename.to_s.start_with?("libcrypto")
+        linked = Utils.binary_linked_to_library?(
+          formula_opt_lib("openssl@3")/shared_library("libssl"), library
+        )
+      end
+
+      assert linked,
              "No linkage with #{library.basename}! Cargo is likely using a vendored version."
     end
   end
