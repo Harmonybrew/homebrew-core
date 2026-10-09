@@ -1,7 +1,7 @@
 class Sqlite < Formula
   desc "Command-line interface for SQLite"
   homepage "https://sqlite.org/index.html"
-  url "https://sqlite.org/2026/sqlite-autoconf-3530000.tar.gz"
+  url "https://www.sqlite.org/2026/sqlite-autoconf-3530000.tar.gz"
   version "3.53.0"
   sha256 "851e9b38192fe2ceaa65e0baa665e7fa06230c3d9bd1a6a9662d02380d73365a"
   license "blessing"
@@ -19,7 +19,8 @@ class Sqlite < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8f1cc9479ebb9227ea1b86f8054b83fc4e29aeda6508712d5067ed096eba1e0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "011a3fb6ffc30023e5973bd41e4664a69d09458ed6235c58cf08c1f0e00cb6b0"
   end
 
   keg_only :provided_by_macos
@@ -29,6 +30,8 @@ class Sqlite < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     # Default value of MAX_VARIABLE_NUMBER is 999 which is too low for many
@@ -54,12 +57,13 @@ class Sqlite < Formula
       "--enable-readline",
       "--disable-editline",
       "--enable-session",
-      "--with-readline-cflags=-I#{Formula["readline"].opt_include}",
-      "--with-readline-ldflags=-L#{Formula["readline"].opt_lib} -lreadline",
+      "--with-readline-cflags=-I#{formula_opt_include("readline")}",
+      "--with-readline-ldflags=-L#{formula_opt_lib("readline")} -lreadline",
     ]
     args << "--soname=legacy" if OS.linux?
 
     system "./configure", *args, *std_configure_args
+    ENV.deparallelize
     system "make", "install"
 
     # Avoid rebuilds of dependants that hardcode this path.
@@ -67,8 +71,7 @@ class Sqlite < Formula
   end
 
   test do
-    path = testpath/"school.sql"
-    path.write <<~SQL
+    school = <<~SQL
       create table students (name text, age integer);
       insert into students (name, age) values ('Bob', 14);
       insert into students (name, age) values ('Sue', 12);
@@ -76,7 +79,7 @@ class Sqlite < Formula
       select name from students order by age asc;
     SQL
 
-    names = shell_output("#{bin}/sqlite3 < #{path}").strip.split("\n")
+    names = pipe_output(bin/"sqlite3", school, 0).strip.split("\n")
     assert_equal %w[Sue Tim Bob], names
   end
 end
