@@ -2,36 +2,39 @@ class Rust < Formula
   desc "Safe, concurrent, practical language"
   homepage "https://www.rust-lang.org/"
   license any_of: ["Apache-2.0", "MIT"]
-  revision 2
   compatibility_version 1
   head "https://github.com/rust-lang/rust.git", branch: "main"
 
   stable do
-    url "https://static.rust-lang.org/dist/rustc-1.98.1-src.tar.gz"
-    sha256 "dc9f8b917b32444d6c7ac43cc1b409013d3a9a633338bb60c14cdae1d15ee65a"
+    url "https://static.rust-lang.org/dist/rustc-1.99.0-src.tar.gz"
+    sha256 "2035e4077b834a42ff8afd07f277ae3f06340098b86b1d2843aa234b4cfcae67"
 
     # From https://github.com/rust-lang/rust/blob/#{version}/src/stage0
     # HEAD does not use these as it needs a nightly rust
     resource "rustc-bootstrap" do
       on_macos do
         on_arm do
-          url "https://static.rust-lang.org/dist/2026-07-16/rustc-1.97.1-aarch64-apple-darwin.tar.xz", using: :nounzip
-          sha256 "6076cad38ccabaa24325f26a74080a363a2633a9cd34c473a8977255d8a593cb"
+          url "https://static.rust-lang.org/dist/2026-08-20/rustc-1.98.0-aarch64-apple-darwin.tar.xz", using: :nounzip
+          sha256 "287edbc2e285b9c23ef7b085413b90cb8539909eda9c4b49f2a55ec0b52819d4"
         end
         on_intel do
-          url "https://static.rust-lang.org/dist/2026-07-16/rustc-1.97.1-x86_64-apple-darwin.tar.xz", using: :nounzip
-          sha256 "3c38289f319bf02fa1c8149ce3e00f261e4efd14813a99f7f7ae4f180c7d1173"
+          url "https://static.rust-lang.org/dist/2026-08-20/rustc-1.98.0-x86_64-apple-darwin.tar.xz", using: :nounzip
+          sha256 "c82d8f536955a9d6fc4465637fce5dcacf1d3913a98b5eb7edd9ead5a8b3f509"
         end
       end
-
       on_linux do
         on_arm do
-          url "https://static.rust-lang.org/dist/2026-07-16/rustc-1.97.1-aarch64-unknown-linux-ohos.tar.xz", using: :nounzip
-          sha256 "ebf18fb6e7b6e406c5ad70635fbc80d73ccec9bb34ea960d7bb5b2e8d2609379"
+          if OS.ohos?
+            url "https://static.rust-lang.org/dist/2026-08-20/rustc-1.98.0-aarch64-unknown-linux-ohos.tar.xz", using: :nounzip
+            sha256 "9e1f9bf81c6fc419733aec8a231342d2bfa3585a6a072b55e28fb9032b1070bf"
+          else
+            url "https://static.rust-lang.org/dist/2026-08-20/rustc-1.98.0-aarch64-unknown-linux-gnu.tar.xz", using: :nounzip
+            sha256 "00590657f2356d7163ca5ef295283523974c340fa21bb94b420ce794f29b358c"
+          end
         end
         on_intel do
-          url "https://static.rust-lang.org/dist/2026-07-16/rustc-1.97.1-x86_64-unknown-linux-gnu.tar.xz", using: :nounzip
-          sha256 "9819d0a32d56bd339585319c80260e332779f5541fd66838ab7e016d6c814819"
+          url "https://static.rust-lang.org/dist/2026-08-20/rustc-1.98.0-x86_64-unknown-linux-gnu.tar.xz", using: :nounzip
+          sha256 "0e37cb339f447fc44d6d781073bacacebfdc5612f2600e4c7e84c266f5f3aced"
         end
       end
     end
@@ -40,23 +43,27 @@ class Rust < Formula
     resource "cargo-bootstrap" do
       on_macos do
         on_arm do
-          url "https://static.rust-lang.org/dist/2026-07-16/cargo-1.97.1-aarch64-apple-darwin.tar.xz", using: :nounzip
-          sha256 "2d84a74e9558192a7de674aca6aa3ab7464bed2df97e0377156ddb7e09a0fd7a"
+          url "https://static.rust-lang.org/dist/2026-08-20/cargo-1.98.0-aarch64-apple-darwin.tar.xz", using: :nounzip
+          sha256 "2c2a8bbf3cba4353c0ca2cf1ba8280603f3ca82ceebb538fee4a1a987147f743"
         end
         on_intel do
-          url "https://static.rust-lang.org/dist/2026-07-16/cargo-1.97.1-x86_64-apple-darwin.tar.xz", using: :nounzip
-          sha256 "1bd1029b579d0563ca851ebd095914871535bfd1978a123eeaa03107e89b0e03"
+          url "https://static.rust-lang.org/dist/2026-08-20/cargo-1.98.0-x86_64-apple-darwin.tar.xz", using: :nounzip
+          sha256 "3526be8588e7f80cf0604ce184dd8af89798786e389d5deea4ae4ffe2f104265"
         end
       end
-
       on_linux do
         on_arm do
-          url "https://static.rust-lang.org/dist/2026-07-16/cargo-1.97.1-aarch64-unknown-linux-ohos.tar.xz", using: :nounzip
-          sha256 "728357a283c997195c7c01dca06c07358ea24220be30911e62a3e13c16db1ca2"
+          if OS.ohos?
+            url "https://static.rust-lang.org/dist/2026-08-20/cargo-1.98.0-aarch64-unknown-linux-ohos.tar.xz", using: :nounzip
+            sha256 "b29b32a544400b8bccc30165e216d60f6485469687d1de6a76876e2b0792ce72"
+          else
+            url "https://static.rust-lang.org/dist/2026-08-20/cargo-1.98.0-aarch64-unknown-linux-gnu.tar.xz", using: :nounzip
+            sha256 "5784379d73ac881d15a9e67eed2882cd58c747c276221c23cdf9aff37e015ff6"
+          end
         end
         on_intel do
-          url "https://static.rust-lang.org/dist/2026-07-16/cargo-1.97.1-x86_64-unknown-linux-gnu.tar.xz", using: :nounzip
-          sha256 "e1be5f5ff7f7f80ca506fb65770b759edbdc6d303781ed71c5de8ec8a8394779"
+          url "https://static.rust-lang.org/dist/2026-08-20/cargo-1.98.0-x86_64-unknown-linux-gnu.tar.xz", using: :nounzip
+          sha256 "2f512d170d3dd23e16ababcda32ee2e6d5172d861a7af1f504e0b1e270cafab9"
         end
       end
     end
@@ -65,50 +72,48 @@ class Rust < Formula
     resource "rust-std-bootstrap" do
       on_macos do
         on_arm do
-          url "https://static.rust-lang.org/dist/2026-07-16/rust-std-1.97.1-aarch64-apple-darwin.tar.xz", using: :nounzip
-          sha256 "a4895f5c6995e83cab8687e46b14324592398049def71ce75ca308c981cf200d"
+          url "https://static.rust-lang.org/dist/2026-08-20/rust-std-1.98.0-aarch64-apple-darwin.tar.xz", using: :nounzip
+          sha256 "48c05269ed36fb5f0a8438065156891fe59fcb868d90cfed9b7209540d54b2ce"
         end
         on_intel do
-          url "https://static.rust-lang.org/dist/2026-07-16/rust-std-1.97.1-x86_64-apple-darwin.tar.xz", using: :nounzip
-          sha256 "0fa78653023be5bdfeb419edc82e3b1346ccaa23eaa036491cce084101c741dd"
+          url "https://static.rust-lang.org/dist/2026-08-20/rust-std-1.98.0-x86_64-apple-darwin.tar.xz", using: :nounzip
+          sha256 "8923fa9d0e0407b8a492e59d568e7aceff75949e1eee2e3e1b60e174373890cb"
         end
       end
-
       on_linux do
         on_arm do
-          url "https://static.rust-lang.org/dist/2026-07-16/rust-std-1.97.1-aarch64-unknown-linux-ohos.tar.xz", using: :nounzip
-          sha256 "c4742e7c72416bbd80863a5ad428742d0e8895d80c87dc0681420f42e6654842"
+          if OS.ohos?
+            url "https://static.rust-lang.org/dist/2026-08-20/rust-std-1.98.0-aarch64-unknown-linux-ohos.tar.xz", using: :nounzip
+            sha256 "65ae2c8e03d01b95e918aafaaa15e184e2829f76392e9250283ef0b8f6ec891f"
+          else
+            url "https://static.rust-lang.org/dist/2026-08-20/rust-std-1.98.0-aarch64-unknown-linux-gnu.tar.xz", using: :nounzip
+            sha256 "a36f7ac98af20ef0ba6368aace0345efabbebaef7962eba99f47190fd256162d"
+          end
         end
         on_intel do
-          url "https://static.rust-lang.org/dist/2026-07-16/rust-std-1.97.1-x86_64-unknown-linux-gnu.tar.xz", using: :nounzip
-          sha256 "1c1e704ae80126b7de34f72ea2825f7fd01736dec20732faed47374b95282fba"
+          url "https://static.rust-lang.org/dist/2026-08-20/rust-std-1.98.0-x86_64-unknown-linux-gnu.tar.xz", using: :nounzip
+          sha256 "f5022e6c95a5ad23cca2513dc8281200f585fa188de6370aa37b128a43f876a3"
         end
       end
     end
   end
 
-    # ═══════════════════════════════════════════════════════════════════
-    # OpenHarmony patches
-    #
-    # Problem: cargo reaches crates.io/GitHub through the `curl` and `git2`
-    # crates, both of which call openssl-probe to export SSL_CERT_FILE /
-    # SSL_CERT_DIR. openssl-probe only searches a fixed list of FHS locations,
-    # while HarmonyOS keeps its trust store at /etc/ssl/certs/cacert.pem,
-    # which is not among the file names it probes: cargo then finds no CA file
-    # at all and every HTTPS request fails certificate verification.
-    #
-    # openssl-probe 0.1.6 is the version cargo builds here (via curl/git2);
-    # 0.1.5 is only vendored for rustc-perf, which this formula does not build,
-    # so it needs no patch.
-    #
-    # Cargo is built against the crates vendored in the tarball's `vendor/`
-    # tree (`--enable-vendor` + `--frozen`), so the patch also re-records the
-    # `.cargo-checksum.json` digest of the file it changes: cargo refuses to
-    # build a crate whose recorded digests no longer match its sources.
-    # ═══════════════════════════════════════════════════════════════════
+  if OS.ohos?
+    # cargo's curl/git2 use openssl-probe, which doesn't look in HarmonyOS's
+    # trust store (/etc/ssl/certs/cacert.pem), so every HTTPS request fails
+    # cert verification. The patch also re-records the changed file's
+    # `.cargo-checksum.json` digest, which cargo verifies for vendored crates.
     patch do
       file "Patches/rust/0001-openssl-probe-0.1.6-ohos-cacert.patch"
     end
+
+    # jemalloc 5.3.0 (vendored by tikv-jemalloc-sys) ships a config.sub that
+    # predates the ohos triple, breaking `--host=aarch64-unknown-linux-ohos`
+    # configure. Its checksum is refreshed in `install`.
+    patch do
+      file "Patches/rust/0002-tikv-jemalloc-sys-ohos-config.sub.patch"
+    end
+  end
 
   bottle do
     rebuild 1
@@ -117,18 +122,18 @@ class Rust < Formula
 
   depends_on "libgit2"
   depends_on "libssh2"
-  depends_on "llvm@22" => :build
-  depends_on "lld@22" => :build
-  depends_on "openssl@3"
+  depends_on "llvm" unless OS.ohos?
+  depends_on "llvm" => :build if OS.ohos?
+  # rust's dist profile passes -Wl,--compress-debug-sections=zlib, which is
+  # not supported by ohos-sdk's lld. So pull in lld from the tap instead.
+  depends_on "lld" => :build if OS.ohos?
+  depends_on "openssl@4"
   depends_on "pkgconf"
   depends_on "sqlite"
+  depends_on "zlib-ng-compat" if OS.ohos? # for cargo-bootstrap
 
   uses_from_macos "python" => :build
   uses_from_macos "curl"
-
-  on_linux do
-    depends_on "zlib-ng-compat"
-  end
 
   # Required by Rust, see https://github.com/rust-lang/rust/issues/39870
   preserve_rpath
@@ -137,21 +142,35 @@ class Rust < Formula
   # These used to belong in `rustfmt`.
   link_overwrite "bin/cargo-fmt", "bin/git-rustfmt", "bin/rustfmt", "bin/rustfmt-*"
 
-  def llvm
-    Formula["llvm@22"]
-  end
+  def llvm = deps.map(&:name).find { |dep| dep.match?(/^llvm(@\d+)?$/) }
+
+  def openssl = deps.map(&:name).find { |dep| dep.start_with?("openssl@") }
 
   def install
     # Ensure that the `openssl` crate picks up the intended library.
     # https://docs.rs/openssl/latest/openssl/#manual
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = formula_opt_prefix(openssl)
 
     ENV["LIBGIT2_NO_VENDOR"] = "1"
     ENV["LIBSQLITE3_SYS_USE_PKG_CONFIG"] = "1"
     ENV["LIBSSH2_SYS_USE_PKG_CONFIG"] = "1"
 
-    # For cargo-bootstrap
-    ENV.prepend_path "LD_LIBRARY_PATH", "#{formula_opt_lib("openssl@3")}:#{formula_opt_lib("zlib-ng-compat")}"
+    if OS.ohos?
+      # for cargo-bootstrap
+      ENV.prepend_path "LD_LIBRARY_PATH", "#{formula_opt_lib("openssl@3")}:#{formula_opt_lib("zlib-ng-compat")}"
+
+      # Patch 0002 rewrites a file inside the vendored tikv-jemalloc-sys crate.
+      # cargo builds with `--enable-vendor` and verifies every vendored file
+      # against the digest recorded in `.cargo-checksum.json`, so re-record the
+      # digest for the file we changed. The checksum file is one huge JSON line,
+      # so update just the relevant entry rather than carrying the whole line in
+      # the patch.
+      tikv_jemalloc_sys = "tikv-jemalloc-sys-0.6.1+5.3.0-1-ge13ca993e8ccb9ba9847cc330696e02839f328f7"
+      jemalloc_config_sub = "vendor/#{tikv_jemalloc_sys}/jemalloc/build-aux/config.sub"
+      inreplace "vendor/#{tikv_jemalloc_sys}/.cargo-checksum.json",
+                %r{"jemalloc/build-aux/config\.sub":"[0-9a-f]{64}"},
+                %Q{"jemalloc/build-aux/config.sub":"#{Digest::SHA256.file(jemalloc_config_sub).hexdigest}"}
+    end
 
     if OS.mac?
       # Requires the CLT to be the active developer directory if Xcode is installed
@@ -172,11 +191,6 @@ class Rust < Formula
       if (resource_version = resource("rustc-bootstrap").version) != bootstrap_version
         odie "Expected #{bootstrap_version} for bootstrap but got #{resource_version}!"
       end
-      # Apply same workaround as MacPorts to build on macOS 27 which hits
-      # https://github.com/rust-lang/rust/issues/157750 in bootstrap
-      # TODO: Remove in 1.99.0
-      odie "Remove CARGO_PROFILE_DEV_STRIP workaround!" if bootstrap_version >= "1.98.0"
-      ENV["CARGO_PROFILE_DEV_STRIP"] = "none" if OS.mac? && MacOS.version >= :golden_gate
 
       cache_date = File.basename(File.dirname(resource("rustc-bootstrap").url))
       build_cache_directory = buildpath/"build/cache"/cache_date
@@ -201,25 +215,36 @@ class Rust < Formula
       --prefix=#{prefix}
       --sysconfdir=#{etc}
       --tools=#{tools.join(",")}
-      --llvm-root=#{llvm.opt_prefix}
-      --disable-llvm-link-shared
+      --llvm-root=#{formula_opt_prefix(llvm)}
+      --#{OS.ohos? ? "disable" : "enable"}-llvm-link-shared
       --enable-profiler
       --enable-vendor
       --disable-cargo-native-static
       --disable-docs
       --disable-lld
+      --release-channel=#{build.head? ? "nightly" : "stable"}
       --release-description=#{tap.user}
+      --set=build.allocator=jemalloc
     ]
-    if build.head?
-      args << "--disable-rpath"
-      args << "--release-channel=nightly"
-    else
-      args << "--release-channel=stable"
+    # Restrict slower optimizations to bottling
+    # https://github.com/rust-lang/rust/blob/main/src/doc/rustc-dev-guide/src/building/optimized-build.md
+    # Skipped on OHOS: that guide only supports/tests rustc LTO on
+    # x86_64-unknown-linux-gnu (other targets may miscompile), and thin LTO +
+    # codegen-units=1 OOM smaller builders.
+    if build.bottle? && !OS.ohos?
+      args += %w[
+        --set=rust.lto=thin
+        --set=rust.codegen-units=1
+      ]
     end
 
-    args << "--build=aarch64-unknown-linux-ohos"
-    args << "--host=aarch64-unknown-linux-ohos"
-    args << "--target=aarch64-unknown-linux-ohos"
+    if OS.ohos?
+      # Explicitly set the target triple for OHOS; otherwise, the Rust toolchain
+      # would misidentify the current platform as aarch64-unknown-linux-musl.
+      args << "--build=aarch64-unknown-linux-ohos"
+      args << "--host=aarch64-unknown-linux-ohos"
+      args << "--target=aarch64-unknown-linux-ohos"
+    end
 
     system "./configure", *args
     system "make"
@@ -234,22 +259,19 @@ class Rust < Formula
       (lib/"rustlib").glob("manifest-*"),
     ])
 
-    # rust's bootstrap copies LLVM_OBJCOPY out of --llvm-root, which makes this
-    # file a verbatim copy of llvm@22's llvm-objcopy and the only artefact in
-    # the keg that dynamically links libLLVM, even though llvm@22 is a
-    # build-only dependency. Nothing here can invoke it either: rustc only
-    # shells out to rust-objcopy when stripping Darwin/Solaris artefacts, and
-    # this build ships std for aarch64-unknown-linux-ohos alone. Drop it so the
-    # keg carries no llvm@22 runtime reference; use llvm@22's own llvm-objcopy
-    # if an objcopy is ever needed. `force: true` keeps this a no-op on the
-    # platforms that never ship this file.
-    rm lib/"rustlib/aarch64-unknown-linux-ohos/bin/rust-objcopy", force: true
+    if OS.ohos?
+      # bootstrap copies llvm's llvm-objcopy in as `rust-objcopy`; it is the
+      # only artefact in the keg that links libLLVM (a build-only dep) and
+      # nothing on ohos invokes it, so drop it to avoid a runtime LLVM ref.
+      rm lib/"rustlib/aarch64-unknown-linux-ohos/bin/rust-objcopy", force: true
+    end
+
     return unless OS.mac?
 
     # Replace the renamed llvm-objcopy with a symlink to make sure it can find libLLVM
     arch = Hardware::CPU.arm? ? :aarch64 : Hardware::CPU.arch
     rust_objcopy = lib/"rustlib/#{arch}-apple-darwin/bin/rust-objcopy"
-    llvm_objcopy = llvm.opt_bin/"llvm-objcopy"
+    llvm_objcopy = formula_opt_bin(llvm)/"llvm-objcopy"
     rm(rust_objcopy)
     ln_sf llvm_objcopy.relative_path_from(rust_objcopy.dirname), rust_objcopy
   end
@@ -290,11 +312,11 @@ class Rust < Formula
       bin/"cargo" => [
         formula_opt_lib("libgit2")/shared_library("libgit2"),
         formula_opt_lib("libssh2")/shared_library("libssh2"),
-        formula_opt_lib("openssl@3")/shared_library("libssl"),
+        formula_opt_lib(openssl)/shared_library("libssl"),
       ],
     }
     expected_linkage[bin/"cargo"] << if OS.mac?
-      formula_opt_lib("openssl@3")/shared_library("libcrypto")
+      formula_opt_lib(openssl)/shared_library("libcrypto")
     else
       formula_opt_lib("curl")/shared_library("libcurl")
     end
