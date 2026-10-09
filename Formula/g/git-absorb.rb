@@ -7,7 +7,8 @@ class GitAbsorb < Formula
   head "https://github.com/tummychow/git-absorb.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5430cabb2742be310e82e5b185e9aaea993ac9145082eef9efbc75e8582b9cc2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6e306732a18b57995f4bd2e6dafa40db08c738bebf15c82cffc4baa65dbe356"
   end
 
   depends_on "asciidoctor" => :build
@@ -28,11 +29,14 @@ class GitAbsorb < Formula
   end
 
   test do
-    (testpath/".gitconfig").write <<~EOS
-      [user]
-        name = Real Person
-        email = notacat@hotmail.cat
-    EOS
+    # The OHOS sandbox has no global git identity, so commits would fail here.
+    if OS.ohos?
+      ENV["GIT_AUTHOR_NAME"] = "test user"
+      ENV["GIT_AUTHOR_EMAIL"] = "test@example.com"
+      ENV["GIT_COMMITTER_NAME"] = "test user"
+      ENV["GIT_COMMITTER_EMAIL"] = "test@example.com"
+    end
+
     system "git", "init"
     (testpath/"test").write "foo"
     system "git", "add", "test"
@@ -44,7 +48,7 @@ class GitAbsorb < Formula
     system "git", "absorb"
 
     require "utils/linkage"
-    library = Formula["libgit2"].opt_lib/shared_library("libgit2")
+    library = formula_opt_lib("libgit2")/shared_library("libgit2")
     assert Utils.binary_linked_to_library?(bin/"git-absorb", library),
            "No linkage with #{library.basename}! Cargo is likely using a vendored version."
   end
