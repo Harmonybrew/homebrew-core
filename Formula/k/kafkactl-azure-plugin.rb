@@ -6,7 +6,8 @@ class KafkactlAzurePlugin < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9841ab635a16fe1f7cf558dd551574ecd68d3ffb53a32a9491d1b5ceeb308ad1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4814728d0a3f99e5bee3cbb7f8d3bbcb15441db543037db77d94e173ec3cfe4"
   end
 
   depends_on "go" => :build
@@ -15,7 +16,6 @@ class KafkactlAzurePlugin < Formula
   def install
     Dir.chdir("azure") do
       ldflags = %W[
-        -s -w
         -X main.Version=v#{version}
         -X main.GitCommit=#{tap.user}
         -X main.BuildTime=#{time.iso8601}
@@ -43,7 +43,7 @@ class KafkactlAzurePlugin < Formula
 
     ENV["KAFKA_CTL_PLUGIN_PATHS"] = bin
 
-    kafkactl = Formula["kafkactl"].bin/"kafkactl"
+    kafkactl = formula_opt_bin("kafkactl")/"kafkactl"
     output = shell_output("#{kafkactl} -C #{config_file} get topics -V 2>&1", 1)
     assert_match "kafkactl-azure-plugin: plugin initialized", output
   end
