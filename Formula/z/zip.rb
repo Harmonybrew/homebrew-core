@@ -13,7 +13,7 @@ class Zip < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "07cbf48b78446dbb3ebca52945f5ba2fac829d07d9c6dad1a7b9a37aba43664f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e86ac4ac59161cace4d7e8625f3bf701e5b233742e2bd0e030d714cc38049eb"
   end
 
   keg_only :provided_by_macos
