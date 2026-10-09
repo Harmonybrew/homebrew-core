@@ -6,7 +6,8 @@ class Lief < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "781b27ad66a684a017076855db0495014ab0f9fc75998e8ee412879c49728973"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa9e7348a6fcee1831f71c4b6d4c328e84ac8404c0020b20400dddc3a5297aba"
   end
 
   depends_on "cmake" => :build
