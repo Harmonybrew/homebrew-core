@@ -1,8 +1,8 @@
 class Fakeroot < Formula
   desc "Provide a fake root environment"
   homepage "https://tracker.debian.org/pkg/fakeroot"
-  url "https://deb.debian.org/debian/pool/main/f/fakeroot/fakeroot_2.0.orig.tar.gz"
-  sha256 "562d951828887e5ccc31489248feae62f334a16c3d81fe6592f34016ffb02636"
+  url "https://ftp.debian.org/debian/pool/main/f/fakeroot/fakeroot_2.1.4.orig.tar.xz"
+  sha256 "0822bd5a9f0cf19d2ba0546b88b0432d4d3d9917db62c57b74044ccadba06e49"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -11,15 +11,23 @@ class Fakeroot < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ed3ac663cdf58edff86a88133c515a428a4cdd2500bd699108465bb23326bf9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2763db59a3f28ab5e7c63a093a5519442c310bb5eca835d36442d10afc7f1c7b"
   end
+
+  depends_on "autoconf" => :build
+  depends_on "automake" => :build
+  depends_on "libtool" => :build
 
   on_linux do
     depends_on "libcap" => :build
-    depends_on "util-linux"
+    # util-linux is an OHOS-specific runtime dependency added by Harmonybrew
+    # (no upstream fakeroot version declares it); keep it only on OHOS.
+    depends_on "util-linux" if OS.ohos?
   end
 
   def install
+    system "autoreconf", "--force", "--install", "--verbose"
+
     args = ["--disable-silent-rules"]
     args << "--disable-static" if OS.mac?
 
