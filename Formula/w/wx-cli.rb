@@ -9,7 +9,8 @@ class WxCli < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "21d857856b78fdd325517ba05e0fa2a7b0c1f46a1d4232b4170e684a6b814c38"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "329313a0fa5a4e2e0cfd9d846cb070a0df173461b6343b74ce24a5177678247d"
   end
 
   # "Repository unavailable due to DMCA takedown."
