@@ -23,7 +23,8 @@ class Bench < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e4c33e892faf6a1dafef0ba1600f96f7607a56168ae3bd434b7143e9248642a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b43bef645ece1402d9408c35fd56045c6786e348bc9d6cd21050f5e0de3b6836"
   end
 
   depends_on "cabal-install" => :build
