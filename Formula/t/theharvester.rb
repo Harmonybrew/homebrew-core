@@ -10,7 +10,7 @@ class Theharvester < Formula
   head "https://github.com/laramies/theHarvester.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e699b9bd006b1ef6bbf8602a28699b73e4eb93fe55552dea7967555415ba6cf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad0b78b331ab5615f2056b09b4b4e2ca80603f8cad5da95dddc0cdc14c59a871"
   end
 
   depends_on "cmake" => :build
