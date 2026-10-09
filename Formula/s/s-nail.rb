@@ -11,6 +11,7 @@ class SNail < Formula
     "HPND-sell-variant", # GSSAPI code
     "RSA-MD", # MD5 code
   ]
+  revision 1
 
   livecheck do
     url :homepage
@@ -18,14 +19,21 @@ class SNail < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c342917c54ab94921985855f06cb5f10dd8566dab823c303fb5d5a1fda580f01"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b747c3d19483be6f8f5af98a356dcca5c9f2a5be4d0a5aefe19d55d2482e35d"
   end
 
   depends_on "libidn2"
   depends_on "openssl@3"
 
   uses_from_macos "ncurses"
+
+  if OS.ohos?
+    # OpenHarmony: the invoking user has no /etc/passwd entry; fall back to the
+    # environment instead of panicking at startup.
+    patch do
+      file "Patches/s-nail/0001-fallback-to-environment-when-getpwuid-fails.patch"
+    end
+  end
 
   def install
     system "make", "CC=#{ENV.cc}",
