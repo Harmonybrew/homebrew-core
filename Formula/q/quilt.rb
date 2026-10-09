@@ -12,7 +12,8 @@ class Quilt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "247c82609408083c510df26610d8e687114565d0647984dbf6c13c4315019b15"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf18876e04ffef798598bea0f1b7e4c57b613a031a8b7036f8aed5a1749fb4df"
   end
 
   depends_on "coreutils"
