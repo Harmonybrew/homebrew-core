@@ -7,7 +7,8 @@ class Libtar < Formula
   license "NCSA"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "78adac27671f5cf1eee666f64a825d52de7fd4f2ca7063f7a9950f2158e12202"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "25e7050dc0c63c7bbf99fa994331bc565a19378fbd5e38f88ef6387310d41ddb"
   end
 
   depends_on "autoconf" => :build
