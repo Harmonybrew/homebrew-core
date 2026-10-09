@@ -22,7 +22,7 @@ class Volk < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9309b88f60023baa213e139312f8c8e2fb42c2f39c29adc35dfa798f745d6729"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d7b5528624fc491dda353ca76533629ca4c90f6040fd8686ba5769d2e1b541a9"
   end
 
   depends_on "cmake" => :build
