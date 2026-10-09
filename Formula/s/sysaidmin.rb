@@ -9,7 +9,7 @@ class Sysaidmin < Formula
   revision 20
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a7f926d12f781861e9e5d6e62a5766a548ffa751b0617282230d8073f17fc908"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "21f5e5d81361037817eafa152aabdf8cc9e8703528dd076e0e6c4d5fe41ba2ad"
   end
 
   depends_on "rust" => :build # for jiter
