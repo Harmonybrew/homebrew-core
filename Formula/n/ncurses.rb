@@ -15,7 +15,8 @@ class Ncurses < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c402a6553fa76fb954ca4c153a837d3c77baf1ea10ae9f7d71d4a5616f9cce5e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ecc4bca28b787279e94a1214567cf8a9543a51fe12e49bc3e3dadb755242d40"
   end
 
   keg_only :provided_by_macos
