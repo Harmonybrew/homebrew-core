@@ -7,7 +7,8 @@ class GitFixup < Formula
   head "https://github.com/keis/git-fixup.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a6ac292359678ab7dcc20af15240c55b2bc36f1060826ee8f0a250fb88e56cb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26b40e0c469859f6aaaad1aff4dbf5b2584ff89bd49572f3c7bc6207dbff474c"
   end
 
   def install
