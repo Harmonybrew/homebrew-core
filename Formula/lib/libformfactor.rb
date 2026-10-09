@@ -1,20 +1,23 @@
 class Libformfactor < Formula
   desc "C++ library for the efficient computation of scattering form factors"
-  homepage "https://jugit.fz-juelich.de/mlz/libformfactor"
-  url "https://jugit.fz-juelich.de/mlz/libformfactor/-/archive/v0.5.1/libformfactor-v0.5.1.tar.bz2"
-  sha256 "b01b52157ccbb74a8711f9b935a5f6426603186756502aba6f31b5790107f978"
+  homepage "https://jugit.fz-juelich.de/mlz/lib/formfactor"
+  url "https://jugit.fz-juelich.de/mlz/lib/formfactor/-/archive/v0.5.1/formfactor-v0.5.1.tar.bz2"
+  sha256 "1394b6c8d08a7ffd19a5f74b1f187d1537a398199fe22ac78c2d441a278e49ae"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5ecb28a20f4fcc0d5c888b1107d2e7d60be5437ad10a79ec2cd14b48a004a5c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1b2d7bde6e5ee62cf0d51758194cb33b66c50f243de2ed728fb01035e77cce4"
   end
 
   depends_on "cmake" => :build
   depends_on "libheinz"
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build",
-                    "-DLibHeinz_DIR=#{Formula["libheinz"].opt_prefix}/cmake",
+                    "-DLibHeinz_DIR=#{formula_opt_prefix("libheinz")}/cmake",
                     *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
