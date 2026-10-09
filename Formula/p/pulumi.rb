@@ -10,7 +10,7 @@ class Pulumi < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85007c7358d646cd72f31023cd997fb8d98b3d937ebf33155fd3917c13227ed3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "81c39ba5d3d66ee8cf186421b8c107d1f38095e025bf24316bdc1cb95b382353"
   end
 
   depends_on "go" => :build
