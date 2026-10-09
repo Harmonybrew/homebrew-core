@@ -6,7 +6,8 @@ class GitOctopus < Formula
   license "LGPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b9e2b538d5240723b7ec447663ee1fb631566e1cce4b080338b1852483f5def"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c1beab2d5ec16d298a0ce31b05135ae920779a38e7e897a0b5f06a4ba20a551"
   end
 
   deprecate! date: "2025-12-14", because: :repo_archived
@@ -19,11 +20,14 @@ class GitOctopus < Formula
   end
 
   test do
-    (testpath/".gitconfig").write <<~EOS
-      [user]
-        name = Real Person
-        email = notacat@hotmail.cat
-    EOS
+    # The OHOS sandbox has no global git identity, so commits would fail here.
+    if OS.ohos?
+      ENV["GIT_AUTHOR_NAME"] = "test user"
+      ENV["GIT_AUTHOR_EMAIL"] = "test@example.com"
+      ENV["GIT_COMMITTER_NAME"] = "test user"
+      ENV["GIT_COMMITTER_EMAIL"] = "test@example.com"
+    end
+
     system "git", "init"
     touch "homebrew"
     system "git", "add", "."
