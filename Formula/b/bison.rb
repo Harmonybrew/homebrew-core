@@ -12,7 +12,8 @@ class Bison < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d2ed46b3b73723383e211a856db74521f3fae2dbcb37e37f5e39608b71da71d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c70d5e27e54f95abd6bb558af17aa86b7d93d47f8fee41c8d7acedbbbfa866c"
   end
 
   keg_only :provided_by_macos
