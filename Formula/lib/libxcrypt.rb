@@ -13,7 +13,8 @@ class Libxcrypt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1bbe847d3c74d560b13a1922404595b8af7c68bf7bd09441d2f8ac79eafcee0b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8269e869d30fd802009fc6c455979f85ae4f422143aa57526ae0bc36cd6516c6"
   end
 
   keg_only :provided_by_macos
