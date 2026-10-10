@@ -8,7 +8,7 @@ class JpegTurbo < Formula
     "Zlib", # libjpeg-turbo SIMD source code
     "BSD-3-Clause", # TurboJPEG API library and programs
   ]
-  revision 1
+  revision 2
   compatibility_version 1
   head "https://github.com/libjpeg-turbo/libjpeg-turbo.git", branch: "main"
 
@@ -18,8 +18,7 @@ class JpegTurbo < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eacc6bb0324c626b9740f4e85859cc2d28c7bee6b28aa1a1402e3a5c301eed8a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26ec1e2ba3e3052b275c53c1971aa86cfd260d09e89ba2eb6eafb999926c9393"
   end
 
   depends_on "cmake" => :build
@@ -51,6 +50,9 @@ class JpegTurbo < Formula
       end
     end
     args += std_cmake_args.reject { |arg| arg["CMAKE_INSTALL_LIBDIR"].present? }
+    # OHOS: CMake otherwise defaults CMAKE_INSTALL_LIBDIR to `lib64`, which
+    # Homebrew does not link or search; force `lib` like every other formula.
+    args << "-DCMAKE_INSTALL_LIBDIR=lib" if OS.ohos?
 
     system "cmake", "-S", ".", "-B", "build", *args
     system "cmake", "--build", "build"
@@ -58,10 +60,7 @@ class JpegTurbo < Formula
     system "cmake", "--install", "build"
 
     # Avoid rebuilding dependents that hard-code the prefix.
-    # OHOS installs the libraries under `lib64` instead of `lib`, so locate the
-    # pkgconfig directory rather than assuming `lib/pkgconfig`.
-    pkgconfig_dir = Pathname.glob("#{prefix}/lib*/pkgconfig").first || (lib/"pkgconfig")
-    inreplace [pkgconfig_dir/"libjpeg.pc", pkgconfig_dir/"libturbojpeg.pc"],
+    inreplace [lib/"pkgconfig/libjpeg.pc", lib/"pkgconfig/libturbojpeg.pc"],
               prefix, opt_prefix
   end
 
