@@ -1,7 +1,7 @@
 class GnuSed < Formula
   desc "GNU implementation of the famous stream editor"
   homepage "https://www.gnu.org/software/sed/"
-  url "https://ftpmirror.gnu.org/gnu/sed/sed-4.10.tar.xz"
+  url "https://ftpmirror.gnu.org/sed/sed-4.10.tar.xz"
   mirror "https://ftp.gnu.org/gnu/sed/sed-4.10.tar.xz"
   sha256 "b8e72182b2ec96a3574e2998c47b7aaa64cc20ce000d8e9ac313cc07cecf28c7"
   license "GPL-3.0-or-later"
@@ -9,8 +9,11 @@ class GnuSed < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce682c0cc37e3647c3587091e1e20432fcef0c9560056dd230d147d67d09b973"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae4e1941aa39815f19b7fb2850e087ae3fee3cc79e618d42b962b124420a9627"
   end
+
+  deny_network_access!
 
   def install
     args = %W[
