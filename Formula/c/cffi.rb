@@ -7,6 +7,10 @@ class Cffi < Formula
   revision 2
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d57a1e6ec200c48be1e15d472b0efc5b6c7ccd26c91803e5f07d7bc52c18591f"
+  end
+
   depends_on "python@3.14" => [:build, :test]
   depends_on "python@3.15" => [:build, :test]
   depends_on "pycparser"
