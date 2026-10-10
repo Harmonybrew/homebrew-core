@@ -7,7 +7,8 @@ class AutoconfArchive < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fcc405e4598a8c5dc64a4394dcd01000b4ce6b25643ac526ff1af64470096ea4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "958856ece11866afc22bfbd74fee93a92ec15c0b9fc5c89159f5298f27a88067"
   end
 
   # autoconf-archive is useless without autoconf
