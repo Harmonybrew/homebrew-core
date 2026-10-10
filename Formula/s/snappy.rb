@@ -7,6 +7,11 @@ class Snappy < Formula
   compatibility_version 1
   head "https://github.com/google/snappy.git", branch: "main"
 
+  bottle do
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6203109d93328f43fb5138dcd6b683be52622c6f19a12c3bca7a753a9f9964cd"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
 
