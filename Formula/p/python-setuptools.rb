@@ -6,6 +6,10 @@ class PythonSetuptools < Formula
   license "MIT"
   revision 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b53782fb948cec9ac5517b982b72c38e4a4cf751b00e2d6699be8b9ae4d9d4aa"
+  end
+
   depends_on "python@3.15" => [:build, :test]
 
   deny_network_access!
