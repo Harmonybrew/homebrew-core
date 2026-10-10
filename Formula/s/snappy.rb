@@ -8,22 +8,18 @@ class Snappy < Formula
   head "https://github.com/google/snappy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bfe815a5b16d29685010647685b79255b60c99e108f94f5c35238eb07dfcbd59"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6203109d93328f43fb5138dcd6b683be52622c6f19a12c3bca7a753a9f9964cd"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
 
-  # Fix issue where Mojave clang fails due to entering a __GNUC__ block
-  on_macos do
-    depends_on "llvm" => :build if DevelopmentTools.clang_build_version <= 1100
-  end
-
   # Fix issue where `snappy` setting -fno-rtti causes build issues on `folly`
   # `folly` issue ref: https://github.com/facebook/folly/issues/1583
-  patch do
-    file "Patches/snappy/0001-do-not-disable-rtti.patch"
-  end
+  patch :DATA
+
+  deny_network_access!
 
   def install
     args = %w[
@@ -63,3 +59,31 @@ class Snappy < Formula
     system "./test"
   end
 end
+
+__END__
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 1cab614..bd065a9 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -57,10 +57,6 @@ if(MSVC)
+   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /EHs-c-")
+   add_definitions(-D_HAS_EXCEPTIONS=0)
+
+-  # Disable RTTI.
+-  string(REGEX REPLACE "/GR" "" CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
+-  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /GR-")
+-
+   # Support static MSVC runtime when building static library.
+   option(SNAPPY_MSVC_STATIC_RUNTIME "Link to static MSVC runtime (/MT or /MTd)" OFF)
+   if(SNAPPY_MSVC_STATIC_RUNTIME)
+@@ -101,10 +97,6 @@ else(MSVC)
+   # Disable C++ exceptions.
+   string(REGEX REPLACE "-fexceptions" "" CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
+   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fno-exceptions")
+-
+-  # Disable RTTI.
+-  string(REGEX REPLACE "-frtti" "" CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
+-  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fno-rtti")
+ endif(MSVC)
+
+ # BUILD_SHARED_LIBS is a standard CMake variable, but we declare it here to make
