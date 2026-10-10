@@ -21,7 +21,8 @@ class Libidn2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf5f5668d4210ebc12e1d035cac16e9cad15d20e47ba671bac1f91ff2460326d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d07a8cfc71c0d772c6e43fb8856f8f8d28c5cf0ba2d8c38cbdea6ec2be57843"
   end
 
   head do
