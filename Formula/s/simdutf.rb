@@ -14,7 +14,7 @@ class Simdutf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fe9d34a9a40ee56b04909bed5821fbe4c3e1bfdf0a88f002c787169562f50a1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a069d7699e29cfc4bc18344c23a236a1d472dc85010a2c863069e0db1d1d18b"
   end
 
   depends_on "aklomp-base64" => :build
