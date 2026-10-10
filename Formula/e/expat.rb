@@ -16,7 +16,8 @@ class Expat < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cfae26f47e0bf46fd35b982c861b7bbe2ed4a0cf9d4004c66c178b1a8860e89b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b966488d5004145b11ed6d43c503d718030c4ced47304b5c5b35833fad06abf"
   end
 
   head do
