@@ -4,15 +4,15 @@ class Cffi < Formula
   url "https://files.pythonhosted.org/packages/9e/ef/008a1939e372c06329a3fce4279c02f328488f3526744906eeec3da7ad5f/cffi-2.1.1.tar.gz"
   sha256 "dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be"
   license "MIT-0"
-  revision 1
+  revision 2
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f8e25ebcdba84558c2644e72c998deb14d6dc40d76043042759779dfab18043"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d57a1e6ec200c48be1e15d472b0efc5b6c7ccd26c91803e5f07d7bc52c18591f"
   end
 
-  depends_on "python@3.13" => [:build, :test]
   depends_on "python@3.14" => [:build, :test]
+  depends_on "python@3.15" => [:build, :test]
   depends_on "pycparser"
 
   uses_from_macos "libffi"
