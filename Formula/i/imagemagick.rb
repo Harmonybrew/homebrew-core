@@ -1,10 +1,10 @@
 class Imagemagick < Formula
   desc "Tools and libraries to manipulate images in select formats"
-  homepage "https://imagemagick.org/index.php"
+  homepage "https://imagemagick.org"
   url "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-32/ImageMagick-7.1.2-32.7z"
   sha256 "5086d2268f4d2b9a0dd398dff5ad43f7d4e10159fe043a9cd8881c4d062ac527"
   license "ImageMagick"
-  compatibility_version 1
+  compatibility_version 3
   head "https://github.com/ImageMagick/ImageMagick.git", branch: "main"
 
   livecheck do
@@ -14,7 +14,8 @@ class Imagemagick < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "be8aa7b4a0e96242c16f1fb7dc8282e78c289d2cb6ef79240065209423dfde1e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "15cb3d7c55b46f9b5847109228b4de61711b3a24ac0fbb7fe200fc3385a0a54d"
   end
 
   depends_on "pkgconf" => :build
@@ -37,15 +38,19 @@ class Imagemagick < Formula
   uses_from_macos "libxml2"
 
   on_linux do
-    depends_on "libomp"
     depends_on "zlib-ng-compat"
   end
 
+  # OHOS's toolchain does not provide an OpenMP runtime, so use libomp there.
+  depends_on "libomp" if OS.ohos?
+
   skip_clean :la
+
+  deny_network_access!
 
   def install
     # Avoid references to shim
-    inreplace Dir["**/*-config.in"], "@PKG_CONFIG@", Formula["pkg-config"].opt_bin/"pkg-config"
+    inreplace Dir["**/*-config.in"], "@PKG_CONFIG@", formula_opt_bin("pkg-config")/"pkg-config"
     # versioned stuff in main tree is pointless for us
     inreplace "configure", "${PACKAGE_NAME}-${PACKAGE_BASE_VERSION}", "${PACKAGE_NAME}"
 
