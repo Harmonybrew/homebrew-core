@@ -9,17 +9,23 @@ class P11Kit < Formula
   head "https://github.com/p11-glue/p11-kit.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c9adb3a7eda029430a44418239621415aab270b32997336f3b1a55209e2c004"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4369062f4131c50d87c01c389593f196559099d27d7ca37414ecd7fb88eacfd9"
   end
 
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
   depends_on "ca-certificates"
-  depends_on "gettext"
+  # OHOS uses musl, which does not provide libintl, so gettext is still needed;
+  # upstream does not depend on it.
+  depends_on "gettext" if OS.ohos?
   depends_on "libtasn1"
 
   uses_from_macos "libffi"
+
+  # meson test runs a server so needs network access
+  allow_network_access! :build
 
   def install
     # https://bugs.freedesktop.org/show_bug.cgi?id=91602#c1
@@ -34,6 +40,7 @@ class P11Kit < Formula
 
     system "meson", "setup", "_build", *args, *std_meson_args
     system "meson", "compile", "-C", "_build", "--verbose"
+    system "meson", "test", "-C", "_build", "--timeout-multiplier=2" unless OS.ohos?
     system "meson", "install", "-C", "_build"
 
     # HACK: Work around p11-kit: couldn't load module: .../lib/pkcs11/p11-kit-trust.so
