@@ -1,25 +1,25 @@
 class JsonC < Formula
   desc "JSON parser for C"
   homepage "https://github.com/json-c/json-c/wiki"
-  url "https://github.com/json-c/json-c/archive/refs/tags/json-c-0.18-20240915.tar.gz"
-  version "0.18"
-  sha256 "3112c1f25d39eca661fe3fc663431e130cc6e2f900c081738317fba49d29e298"
+  url "https://s3.amazonaws.com/json-c_releases/releases/json-c-0.18.tar.gz"
+  sha256 "876ab046479166b869afc6896d288183bbc0e5843f141200c677b3e8dfb11724"
   license "MIT"
   revision 1
   head "https://github.com/json-c/json-c.git", branch: "master"
 
   livecheck do
-    url :stable
+    url :head
     regex(/^json-c[._-](\d+(?:\.\d+)+)(?:[._-]\d{6,8})?$/i)
   end
 
-  no_autobump! because: :incompatible_version_format
-
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c5d1112f414f53c34ce0cf12c6fcda9791a2705aa543dfde2cfa96078a5f1dd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7051c790f7569281ce2eb83f1af284b0992158de85cca448e69ac5f495836e29"
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     # We pass `BUILD_APPS=OFF` since any built apps are never installed. See:
