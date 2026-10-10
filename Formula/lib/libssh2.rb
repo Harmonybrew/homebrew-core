@@ -14,6 +14,10 @@ class Libssh2 < Formula
     regex(/href=.*?libssh2[._-]v?(\d+(?:\.\d+)+)\./i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "25bf1556039f550271a51ee3a813e78cf25a46c1ff4b5e1d77da5bcf0614c790"
+  end
+
   head do
     url "https://github.com/libssh2/libssh2.git", branch: "master"
 
