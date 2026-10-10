@@ -7,7 +7,8 @@ class Jbig2dec < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2c5c9bab38f5a41a862be213f03bba66be390669ad0377b22416254cd60adf0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eac0435addabd4adb595adc83ffba1b6260dcfddbaed1874ba297f1b8a9d0c1a"
   end
 
   def install
