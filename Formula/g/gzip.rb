@@ -7,8 +7,8 @@ class Gzip < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "50fae41538910fcee03732c34881dc7161cec3ec88ae9dacaa4b6fae75a3e91e"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b598f6ac3019ddb6b8472e9ec306233aa427842dc0b77c26239046845861045c"
   end
 
   # Fix compile error on aarch64 Linux
