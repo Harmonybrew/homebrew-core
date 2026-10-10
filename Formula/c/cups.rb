@@ -5,8 +5,8 @@ class Cups < Formula
   # https://lists.debian.org/debian-printing/2020/12/msg00006.html
   url "https://github.com/OpenPrinting/cups/releases/download/v2.4.19/cups-2.4.19-source.tar.gz"
   sha256 "820984b12a67f98705785aae2dd1347fe0ac097828001d4583ff64574aed6389"
-  license "Apache-2.0"
-  revision 1
+  license "Apache-2.0" => { with: "LLVM-exception" }
+  revision 2
   head "https://github.com/OpenPrinting/cups.git", branch: "master"
 
   livecheck do
@@ -15,7 +15,7 @@ class Cups < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "caeefb7b8068a1d34d3ac47f248c7961da4098783d260549536fbeb51d6d8bda"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b6e5518e1f912b3ea1f0dc31e52bf37c6e09cf5cf430348f4ba9b1e68b4ba9d"
   end
 
   keg_only :provided_by_macos
@@ -23,17 +23,19 @@ class Cups < Formula
   depends_on "pkgconf" => :build
   depends_on "openssl@3"
 
-  uses_from_macos "krb5"
-
   on_linux do
     depends_on "zlib-ng-compat"
   end
 
   def install
-    inreplace "cups/thread.c", "pthread_cancel(thread);", ""
+    if OS.ohos?
+      # OHOS musl libc provides no pthread_cancel(); strip the call CUPS makes
+      # from its thread watcher (same workaround as OpenHarmony's cups port).
+      inreplace "cups/thread.c", "pthread_cancel(thread);", ""
+    end
+
     system "./configure", "--with-components=core",
                           "--with-tls=openssl",
-                          "--without-bundledir",
                           *std_configure_args
     system "make", "install"
   end
@@ -44,7 +46,6 @@ class Cups < Formula
 
     begin
       sleep 2
-      sleep 2 if OS.mac? && Hardware::CPU.intel?
       assert_match("Homebrew Test Printer", shell_output("curl localhost:#{port}"))
     ensure
       Process.kill("TERM", pid)
