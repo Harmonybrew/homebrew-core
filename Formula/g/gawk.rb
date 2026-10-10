@@ -1,7 +1,7 @@
 class Gawk < Formula
   desc "GNU awk utility"
   homepage "https://www.gnu.org/software/gawk/"
-  url "https://ftpmirror.gnu.org/gnu/gawk/gawk-5.4.1.tar.xz"
+  url "https://ftpmirror.gnu.org/gawk/gawk-5.4.1.tar.xz"
   mirror "https://ftp.gnu.org/gnu/gawk/gawk-5.4.1.tar.xz"
   sha256 "07f6f7342b7febe4313fc2c2542ad93d64fe20ad8717200109f105a826f5fd37"
   license "GPL-3.0-or-later"
@@ -10,7 +10,8 @@ class Gawk < Formula
   head "https://git.savannah.gnu.org/git/gawk.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2da27a869fd2ed401afc6ac14c83dc052e83093d7d8453e5978ba2e26c276f2d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c5001e859144f4c8fd43575c2f3eef02c197a61ac9030b0917d7972c266f437"
   end
 
   depends_on "gmp"
@@ -21,8 +22,30 @@ class Gawk < Formula
     depends_on "gettext"
   end
 
+  on_linux do
+    conflicts_with "awk", because: "both install an `awk` executable"
+  end
+
   def install
     system "./bootstrap.sh" if build.head?
+
+    # case-check needs libc to fold ẞ (U+1E9E) to ß, which Sonoma lacks
+    if OS.mac? && MacOS.version <= :sonoma
+      inreplace "test/Makefile.in", "callparam case-check childin", "callparam childin"
+    end
+
+    # These upstream tests hard-code glibc-specific behaviour that OHOS' libc
+    # does not reproduce, so they fail on their own here. Drop them from the
+    # test suite instead of asserting on platform-dependent output.
+    if OS.ohos?
+      # libc folds ẞ (U+1E9E) to ß, so `ẞ ~ ß` unexpectedly matches
+      inreplace "test/Makefile.in",
+                "callparam case-check childin", "callparam childin"
+      # stdout/stderr interleaving after a closed two-way pipe differs
+      inreplace "test/Makefile.in", "clos1way6 colonwarn", "colonwarn"
+      # strerror(ECHILD) is "No child process", not "No child processes"
+      inreplace "test/Makefile.in", "testext time", "time"
+    end
 
     args = %w[
       --disable-silent-rules
@@ -31,6 +54,13 @@ class Gawk < Formula
     system "./configure", *args, *std_configure_args
 
     system "make"
+    if which "cmp"
+      # Cannot run pma tests in Docker container due to seccomp needed for personality syscall
+      check_args = ["NEED_PMA="] if OS.linux?
+      system "make", "check", *check_args
+    else
+      opoo "Skipping `make check` due to unavailable `cmp`"
+    end
     system "make", "install"
 
     (bin/"awk").unlink if OS.mac?
