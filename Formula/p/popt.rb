@@ -17,7 +17,8 @@ class Popt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4af6da145ad1bb6f97c1b673f4261589af3c73d8b271ee82df8077763b6204e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8aed5c2a99b648ff19a9de1598429fb497a95fa1b62156cdd48ed2b1ac3509c"
   end
 
   def install
