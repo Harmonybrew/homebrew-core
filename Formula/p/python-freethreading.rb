@@ -9,6 +9,10 @@ class PythonFreethreading < Formula
     formula "python"
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1efb6750cf81efb5a668e30e8fe66a3c8c5e5470a9739d805b94599f72204155"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "ca-certificates" => :no_linkage
   depends_on "mpdecimal"
