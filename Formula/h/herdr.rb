@@ -4,6 +4,7 @@ class Herdr < Formula
   url "https://github.com/herdrdev/herdr/archive/refs/tags/v0.9.3.tar.gz"
   sha256 "e48f6706440c92362773663131ef5b524c62549523e50a03f2b55d315edca100"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/herdrdev/herdr.git", branch: "master"
 
   livecheck do
@@ -12,8 +13,7 @@ class Herdr < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "94629fbbb178d7ddc42ab0a430228abc62e927aa8dcb28a0690861bb2479bd78"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb661d91d45006ab903871c5db510ae6e23f3e6a0b78400a4aa58d0655140188"
   end
 
   depends_on "rust" => :build
@@ -32,24 +32,29 @@ class Herdr < Formula
 
     # crates/ghostty-vt/build.rs's Rust-TARGET→zig-target table doesn't know OHOS; route onto musl.
     patch do
-      file "Patches/herdr/build-rs-zig-target-ohos.patch"
+      file "Patches/herdr/0001-build-rs-zig-target-ohos.patch"
     end
 
     # OHOS procfs has no tty foreground group/task children; fall back to
     # tcgetpgrp() on the pane's own PTY master fd for agent detection.
     patch do
-      file "Patches/herdr/pane-agent-detection-tcgetpgrp.patch"
+      file "Patches/herdr/0002-pane-agent-detection-tcgetpgrp.patch"
     end
 
     # Same procfs gap in the agent start/prompt gates, which look it up themselves.
     patch do
-      file "Patches/herdr/agent-gate-tty-foreground.patch"
+      file "Patches/herdr/0003-agent-gate-tty-foreground.patch"
     end
 
     # OHOS also never delivers SIGWINCH on PTY resize, so pane apps never learn
     # about layout changes; notify the foreground group explicitly after resize.
     patch do
-      file "Patches/herdr/pty-resize-notify-winch.patch"
+      file "Patches/herdr/0004-pty-resize-notify-winch.patch"
+    end
+
+    # Use the configured app palette for reverse video when OHOS does not answer OSC 10/11.
+    patch do
+      file "Patches/herdr/0005-host-theme-fallback.patch"
     end
   end
 
