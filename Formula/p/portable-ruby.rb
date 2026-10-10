@@ -13,13 +13,14 @@ class PortableRuby < PortableFormula
     regex(/href=.*?ruby[._-]v?(\d+\.\d+\.(?:(?!0)\d+)(?:\.\d+)*)\.t/i)
   end
 
-  no_autobump! because: "this is a critical package so an auto bump might break Homebrew usability."
-
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f55c9bb6a41f90c8a318831e3c34864acd65bf2f8f7b2aa08fafbbddeb1f678"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9bce7f8d89c1a136a94b07613c6191abd80cd383a6d8bf4acbed880be968e045"
   end
 
-  depends_on "autoconf" => :build
+  # OHOS: the tap patch below rewrites configure.ac, so the build must
+  # regenerate configure and therefore needs autoconf.
+  depends_on "autoconf" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "portable-libyaml" => :build
   depends_on "portable-openssl" => :build
@@ -54,8 +55,11 @@ class PortableRuby < PortableFormula
     end
   end
 
-  patch do
-    file "Patches/ruby/0001-add-target-os.patch"
+  # OHOS: teach configure to recognise the OpenHarmony target OS.
+  if OS.ohos?
+    patch do
+      file "Patches/ruby/0001-add-target-os.patch"
+    end
   end
 
   def install
@@ -90,7 +94,6 @@ class PortableRuby < PortableFormula
 
     args = portable_configure_args + %W[
       --prefix=#{prefix}
-      --host=aarch64-linux
       --enable-load-relative
       --with-static-linked-ext
       --with-baseruby=#{RbConfig.ruby}
@@ -101,6 +104,15 @@ class PortableRuby < PortableFormula
       --disable-dependency-tracking
     ]
 
+    # OHOS: platform must be `aarch64-linux-ohos`; the host triplet's OS field
+    # otherwise carries the libc (`aarch64-linux-musl-ohos`).
+    args << "--host=aarch64-linux" if OS.ohos?
+
+    # The Intel bottle is cross-built on a GitHub macos-15 runner whose Xcode
+    # ships <stdckdint.h>, so configure bakes HAVE_STDCKDINT_H into the shipped
+    # config.h and native gem builds on older Xcode/CLT fail to find it.
+    args << "ac_cv_header_stdckdint_h=no" if OS.mac? && Hardware::CPU.intel?
+
     # Disable sigaltstack on OHOS (aarch64/musl) to prevent segmentation faults.
     # Ruby's conservative GC scans the stack. On OHOS musl, malloc-allocated
     # signal stacks only guarantee 8-byte alignment, whereas AArch64 signal
@@ -108,7 +120,7 @@ class PortableRuby < PortableFormula
     # causes the GC to misinterpret non-pointer data as valid pointers, leading
     # to a segmentation fault. Using the main thread stack (typically 8MB)
     # avoids this alignment issue entirely.
-    args << "ac_cv_func_sigaltstack=no"
+    args << "ac_cv_func_sigaltstack=no" if OS.ohos?
 
     # We don't specify OpenSSL as we want it to use the pkg-config, which `--with-openssl-dir` will disable
     args += %W[
@@ -150,7 +162,9 @@ class PortableRuby < PortableFormula
       make_args << "RUNRUBY_COMMAND=$(MINIRUBY) $(tooldir)/runruby.rb --extout=$(EXTOUT) $(RUNRUBYOPT)"
     end
 
-    system "autoconf"
+    # OHOS: the tap patch rewrites configure.ac, so regenerate the shipped
+    # configure before building.
+    system "autoconf" if OS.ohos?
     system "./configure", *args
     system "make", "extract-gems"
     system "make", *make_args
@@ -173,11 +187,16 @@ class PortableRuby < PortableFormula
     abi_arch = `#{bin}/ruby -rrbconfig -e 'print RbConfig::CONFIG["arch"]'`
 
     if OS.linux?
-      # Don't restrict to a specific GCC compiler binary we used (e.g. gcc-5).
       inreplace lib/"ruby/#{abi_version}/#{abi_arch}/rbconfig.rb" do |s|
-        s.gsub! ENV.cxx, "c++"
-        s.gsub! ENV.cc, "cc"
-        s.gsub! "/usr/bin/install", "install"
+        if OS.ohos?
+          # OHOS: also drop the build-time install path so rbconfig stays relocatable.
+          s.gsub! ENV.cxx, "c++"
+          s.gsub! ENV.cc, "cc"
+          s.gsub! "/usr/bin/install", "install"
+        else
+          # C++ compiler might have been disabled because we break it with glibc@* builds
+          s.sub!(/(CONFIG\["CXX"\] = )"false"/, '\\1"c++"')
+        end
       end
 
       # Ship libcrypt.a so that building native gems doesn't need system libcrypt installed.
