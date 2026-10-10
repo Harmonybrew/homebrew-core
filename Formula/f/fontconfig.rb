@@ -1,8 +1,8 @@
 class Fontconfig < Formula
   desc "XML-based font configuration API for X Windows"
   homepage "https://wiki.freedesktop.org/www/Software/fontconfig/"
-  url "http://deb.debian.org/debian/pool/main/f/fontconfig/fontconfig_2.17.1.orig.tar.gz"
-  sha256 "f07504cef87f171ee1748352e2df9b9f125352f620fa0d03a9284306ea2c40a4"
+  url "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/archive/2.17.1/fontconfig-2.17.1.tar.gz"
+  sha256 "82e73b26adad651b236e5f5d4b3074daf8ff0910188808496326bd3449e5261d"
   license all_of: [
     "HPND-sell-variant",
     "Unicode-3.0",        # fc-case/CaseFolding.txt
@@ -20,7 +20,8 @@ class Fontconfig < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8604a62fa1b1fff170428f69daf892b3bf69e9a429d7da80849f08a27e11bb9f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1772b419cf5518b07290e5f225ece44cc8b41a36239e3d60949dce4739d0efa7"
   end
 
   depends_on "gettext" => :build
@@ -33,17 +34,17 @@ class Fontconfig < Formula
   uses_from_macos "python" => :build
   uses_from_macos "expat"
 
-  depends_on "gettext"
+  # OHOS is musl-based and its libc provides no libintl, so gettext is also
+  # required at runtime on OHOS. Upstream needs it at runtime on macOS only.
+  depends_on "gettext" if OS.ohos?
+
+  on_macos do
+    depends_on "gettext"
+  end
+
+  deny_network_access!
 
   def install
-    font_dirs = %w[
-      /System/Library/Fonts
-      /Library/Fonts
-      ~/Library/Fonts
-    ]
-
-    font_dirs << Dir["/System/Library/Assets{,V2}/com_apple_MobileAsset_Font*"].max if OS.mac?
-
     args = %W[
       --default-library=both
       --localstatedir=#{var}
@@ -52,16 +53,29 @@ class Fontconfig < Formula
       -Dtests=disabled
       -Dtools=enabled
       -Dcache-build=disabled
-      -Dadditional-fonts-dirs=#{font_dirs}
+      -Dadditional-fonts-dirs=no
     ]
+
+    # Cannot use default dirs on macOS due to fc-cache recursing unnecessary directories
+    # Issue ref: https://gitlab.freedesktop.org/fontconfig/fontconfig/-/work_items/547
+    if OS.mac?
+      font_dirs = %w[
+        /System/Library/Fonts
+        /Library/Fonts
+        ~/Library/Fonts
+      ]
+      font_dirs << Dir["/System/Library/Assets{,V2}/com_apple_MobileAsset_Font*"].max
+
+      args << "-Ddefault-fonts-dirs=#{font_dirs}"
+    end
+
     system "meson", "setup", "build", *args, *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
     system "meson", "install", "-C", "build"
   end
 
-  def post_install
-    ohai "Regenerating font cache, this may take a while"
-    system bin/"fc-cache", "--force", "--really-force", "--verbose"
+  post_install_steps do
+    run "fc-cache", args: ["--force", "--really-force", "--verbose"], base: :bin
   end
 
   test do
