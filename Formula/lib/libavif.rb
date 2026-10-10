@@ -8,7 +8,8 @@ class Libavif < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "94b527829287d67baa4d07833fc5e19d90cfc88b106f400fc081335c1fc05b8c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2fb07b73851a3e5b4666584e53447772e6955daf7883f3c658ce09a4700004e5"
   end
 
   depends_on "cmake" => :build
