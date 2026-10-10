@@ -1,27 +1,33 @@
 class Duck < Formula
   desc "Command-line interface for Cyberduck (a multi-protocol file transfer tool)"
   homepage "https://duck.sh/"
-  url "https://dist.duck.sh/duck-src-9.5.3.45464.tar.gz"
-  sha256 "22ca9fea06ae284d25f785be68dbe69201c196cf743329c4d5e3139e53865a37"
+  url "https://github.com/iterate-ch/cyberduck/archive/refs/tags/release-9-5-4.tar.gz"
+  version "9.5.4.45528"
+  sha256 "dce8e54c5f7b813b3cc42595f939b1f0135679cb4c802a5c0a1c4464a7086c75"
   license "GPL-3.0-only"
   head "https://github.com/iterate-ch/cyberduck.git", branch: "master"
 
   livecheck do
     url "https://dist.duck.sh/"
-    regex(/href=.*?duck(?:-src)?[._-]v?(\d+(?:\.\d+)+)\.t/i)
+    regex(/href=.*?duck[._-]v?(\d+(?:\.\d+)+)[._-][^"]*?\.deb/i)
   end
 
+  no_autobump! because: :incompatible_version_format
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c9e94d1aac51ab604eab08669f730009530985b198efb5688df1a1a2e99595f1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "56233b7da7736cb3d29d032ed1a6c5d3d13afd0dcf1683ae562a275f58c46005"
   end
 
   depends_on "ant" => :build
   depends_on "maven" => :build
   depends_on "pkgconf" => :build
-  depends_on xcode: ["13.1", :build]
   depends_on "openjdk"
 
   uses_from_macos "libffi", since: :monterey # Uses `FFI_BAD_ARGTYPE`.
+
+  on_macos do
+    depends_on xcode: ["13.1", :build]
+  end
 
   on_linux do
     depends_on "alsa-lib"
@@ -42,8 +48,8 @@ class Duck < Formula
   conflicts_with "duckscript", because: "both install `duck` binaries"
 
   resource "jna" do
-    url "https://github.com/java-native-access/jna/archive/refs/tags/5.18.1.tar.gz"
-    sha256 "9af4d468a8b94def8c08761780766e919a0806d636b4c2ac55be0afe94cb8bb9"
+    url "https://github.com/java-native-access/jna/archive/refs/tags/5.19.1.tar.gz"
+    sha256 "33a9e27b5a6eaa024bb117325392d1ccba7ca63f95d201230ad7c33d60f54c23"
   end
 
   resource "rococoa" do
@@ -64,7 +70,7 @@ class Duck < Formula
           libffi_libdir = if MacOS.version >= :monterey
             MacOS.sdk_path/"usr/lib"
           else
-            Formula["libffi"].opt_lib
+            formula_opt_lib("libffi")
           end
           # Add linker flags for libffi because Makefile call to pkg-config doesn't seem to work properly.
           s.change_make_var! "LIBS", "-L#{libffi_libdir} -lffi"
@@ -112,6 +118,8 @@ class Duck < Formula
 
       cd "apple/JavaNativeFoundation" do
         xcodebuild "VALID_ARCHS=#{Hardware::CPU.arch}",
+                   "MACOSX_DEPLOYMENT_TARGET=#{MacOS.version}", # Xcode 27 rejects the project's 10.14 target
+                   "OTHER_LDFLAGS=-headerpad_max_install_names",
                    "OTHER_CFLAGS=-Wno-strict-prototypes", # Workaround for Xcode 14.3
                    "-project", "JavaNativeFoundation.xcodeproj"
         buildpath.install "build/Release/JavaNativeFoundation.framework"
@@ -154,6 +162,7 @@ class Duck < Formula
 
     if OS.mac?
       libexec.install Dir["cli/osx/target/duck.bundle/*"]
+      deuniversalize_machos libdir/"libjansi.jnilib"
 
       # Remove the `*.tbd` files. They're not needed, and they cause codesigning issues.
       buildpath.glob("JavaNativeFoundation.framework/**/JavaNativeFoundation.tbd").map(&:unlink)
