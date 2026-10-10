@@ -14,7 +14,7 @@ class Webp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "95ee6e576f8b184102b5c8a218f5228f25945abad4d3ecebb8b6e08b914b95e4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a32e95a2b8fbbcb8d71ae65eccfdfd152b0d604356f8442935b60702757b5d21"
   end
 
   depends_on "cmake" => :build
