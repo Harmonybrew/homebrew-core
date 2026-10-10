@@ -1,47 +1,60 @@
 class Automake < Formula
   desc "Tool for generating GNU Standards-compliant Makefiles"
   homepage "https://www.gnu.org/software/automake/"
-  url "https://ftpmirror.gnu.org/gnu/automake/automake-1.19.tar.xz"
+  url "https://ftpmirror.gnu.org//automake/automake-1.19.tar.xz"
   mirror "https://ftp.gnu.org/gnu/automake/automake-1.19.tar.xz"
   sha256 "e3e2c2e3abf37898138db5b6c1d1dc35c9160c5978be7947d2c741705251d445"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "133e09651a2c048e135465ef139450160e638b7b6d088750f4c89a2eaa14efc4"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6dfeed2fb63ab687f5479fe45de506101811cecc5ff53df095c7435f16be7c0e"
   end
 
   depends_on "autoconf"
 
+  deny_network_access!
+
   def install
     ENV["PERL"] = "/usr/bin/perl" if OS.mac?
 
-    system "./configure", "--prefix=#{prefix}"
+    # We specify `HOMEBREW_PREFIX` so that aclocal is compiled with the
+    # correct system value for acdir (`HOMEBREW_PREFIX/share/aclocal`)
+    # We also patch `configure` so that the normal installation prefix
+    # is used when we call `make install`
+    inreplace "configure", "${datadir}", "${datarootdir}"
+    system "./configure", "--sysconfdir=#{etc}",
+                          "--localstatedir=#{var}",
+                          "--datarootdir=#{share}",
+                          "--datadir=#{HOMEBREW_PREFIX}/share",
+                          *std_configure_args
     system "make", "install"
 
-    # Our aclocal must go first. See:
-    # https://github.com/Homebrew/homebrew/issues/10618
+    # Use dirlist to add common search dirs for aclocal
     (share/"aclocal/dirlist").write <<~EOS
-      #{HOMEBREW_PREFIX}/share/aclocal
       /usr/share/aclocal
     EOS
   end
 
   test do
+    # Check that the compiled system value for acdir does not use automake's versioned path
+    assert_equal "#{HOMEBREW_PREFIX}/share/aclocal", shell_output("#{bin}/aclocal --print-ac-dir").chomp
+
     (testpath/"test.c").write <<~C
       int main() { return 0; }
     C
-    (testpath/"configure.ac").write <<~EOS
+    (testpath/"configure.ac").write <<~M4
       AC_INIT(test, 1.0)
       AM_INIT_AUTOMAKE
       AC_PROG_CC
       AC_CONFIG_FILES(Makefile)
       AC_OUTPUT
-    EOS
-    (testpath/"Makefile.am").write <<~EOS
+    M4
+    (testpath/"Makefile.am").write <<~MAKE
       bin_PROGRAMS = test
       test_SOURCES = test.c
-    EOS
+    MAKE
     system bin/"aclocal"
     system bin/"automake", "--add-missing", "--foreign"
     system "autoconf"
