@@ -4,6 +4,7 @@ class CaCertificates < Formula
   url "https://curl.se/ca/cacert-2026-09-25.pem"
   sha256 "a41b5d356aea97a529fe27e0f7316d2f9d946d75927476cf9cf1b90637d00505"
   license "MPL-2.0"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -149,6 +150,12 @@ class CaCertificates < Formula
       mv -f "$bundle_file" "$destination"
     BASH
     chmod 0755, post_install
+
+    if OS.ohos?
+      inreplace post_install, "#!/bin/bash", "#!/usr/bin/zsh"
+      # zsh has no shopt; NULL_GLOB is its equivalent of bash's nullglob.
+      inreplace post_install, "shopt -s nullglob", "setopt NULL_GLOB"
+    end
   end
 
   post_install_steps do
