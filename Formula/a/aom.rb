@@ -7,6 +7,10 @@ class Aom < Formula
   license "BSD-2-Clause"
   head "https://aomedia.googlesource.com/aom.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e0d1340f434d7ba835a332775531e1f1208c3c67648bbf95485777fcfae12b7"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "libvmaf"
