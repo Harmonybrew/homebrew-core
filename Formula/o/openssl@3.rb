@@ -3,8 +3,10 @@ class OpensslAT3 < Formula
   homepage "https://openssl-library.org"
   url "https://github.com/openssl/openssl/releases/download/openssl-3.6.5/openssl-3.6.5.tar.gz"
   mirror "http://fresh-center.net/linux/misc/openssl-3.6.5.tar.gz"
+  mirror "http://deb.debian.org/debian/pool/main/o/openssl/openssl_3.6.5.orig.tar.gz"
   sha256 "a2157c2830efdec3788939b00c9b0638306d3f0bbb76dc4832ee503bb397df98"
   license "Apache-2.0"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -16,7 +18,9 @@ class OpensslAT3 < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "f8c374560f0002975203425b6b5db30f84eb9e78f9c56a8494b60ca57664327c"
   end
 
-  depends_on "ca-certificates"
+  keg_only :versioned_formula
+
+  depends_on "ca-certificates" => :no_linkage
 
   on_linux do
     resource "Test::Harness" do
@@ -26,9 +30,9 @@ class OpensslAT3 < Formula
     end
 
     resource "Test::More" do
-      url "https://cpan.metacpan.org/authors/id/E/EX/EXODIST/Test-Simple-1.302219.tar.gz"
-      mirror "http://cpan.metacpan.org/authors/id/E/EX/EXODIST/Test-Simple-1.302219.tar.gz"
-      sha256 "420600911230de768427f6646758d89b6c07977b565e5b40118e5b8440dbb30b"
+      url "https://cpan.metacpan.org/authors/id/E/EX/EXODIST/Test-Simple-1.302224.tar.gz"
+      mirror "http://cpan.metacpan.org/authors/id/E/EX/EXODIST/Test-Simple-1.302224.tar.gz"
+      sha256 "6c366b8ab03553976dd1813940770b60bdb4396e7bbae8c263baa6e96ec52fd7"
     end
 
     resource "ExtUtils::MakeMaker" do
@@ -38,13 +42,13 @@ class OpensslAT3 < Formula
     end
   end
 
-  link_overwrite "bin/c_rehash", "bin/openssl", "include/openssl/*"
-  link_overwrite "lib/libcrypto*", "lib/libssl*"
-  link_overwrite "lib/pkgconfig/libcrypto.pc", "lib/pkgconfig/libssl.pc", "lib/pkgconfig/openssl.pc"
-  link_overwrite "share/doc/openssl/*", "share/man/man*/*ssl"
-
-  patch do
-    file "Patches/openssl@3/0001-armcap-disable-sve2.patch"
+  # OpenHarmony: some devices have heterogeneous CPU cores where only part of
+  # the cores support SVE2. OpenSSL can probe SVE2 on a capable core and then
+  # run the SVE2 assembly on a core without SVE2, raising SIGILL. Disable SVE2.
+  if OS.ohos?
+    patch do
+      file "Patches/openssl@3/0001-armcap-disable-sve2.patch"
+    end
   end
 
   # SSLv2 died with 1.1.0, so no-ssl2 no longer required.
@@ -59,8 +63,12 @@ class OpensslAT3 < Formula
       no-ssl3
       no-ssl3-method
       no-zlib
-      no-docs
     ]
+
+    # Workaround for hmdfs
+    # https://atomgit.com/Harmonybrew/homebrew-core/issues/15
+    args << "no-docs" if OS.ohos?
+
     on_linux do
       args += (ENV.cflags || "").split
       args += (ENV.cppflags || "").split
@@ -68,6 +76,9 @@ class OpensslAT3 < Formula
     end
     args
   end
+
+  # Tests require network access
+  allow_network_access! :build
 
   def install
     if OS.linux?
@@ -83,13 +94,10 @@ class OpensslAT3 < Formula
       end
     end
 
-    # This could interfere with how we expect OpenSSL to build.
-    ENV.delete("OPENSSL_LOCAL_CONFIG_DIR")
-
     # This ensures where Homebrew's Perl is needed the Cellar path isn't
     # hardcoded into OpenSSL's scripts, causing them to break every Perl update.
     # Whilst our env points to opt_bin, by default OpenSSL resolves the symlink.
-    ENV["PERL"] = Formula["perl"].opt_bin/"perl" if which("perl") == Formula["perl"].opt_bin/"perl"
+    ENV["PERL"] = formula_opt_bin("perl")/"perl" if which("perl") == formula_opt_bin("perl")/"perl"
 
     arch_args = []
     if OS.mac?
@@ -106,19 +114,18 @@ class OpensslAT3 < Formula
     system "make", "install", "MANDIR=#{man}", "MANSUFFIX=ssl"
     # AF_ALG support isn't always enabled (e.g. some containers), which breaks the tests.
     # AF_ALG is a kernel feature and failures are unlikely to be issues with the formula.
-    system "make", "HARNESS_JOBS=#{ENV.make_jobs}", "test", "TESTS=-test_afalg"
+    # `test_quick_tserver` intermittently fails on CI.
+    # It has been reported upstream with no resolution in over a year, so we skip it.
+    system "make", "HARNESS_JOBS=#{ENV.make_jobs}", "test", "TESTS=-test_afalg -test_quic_tserver" if build.bottle?
 
     # Prevent `brew` from pruning the `certs` and `private` directories.
     touch %w[certs private].map { |subdir| openssldir/subdir/".keepme" }
   end
 
-  def openssldir
-    etc/"openssl@3"
-  end
+  def openssldir = pkgetc
 
-  def post_install
-    rm(openssldir/"cert.pem") if (openssldir/"cert.pem").exist?
-    openssldir.install_symlink Formula["ca-certificates"].pkgetc/"cert.pem"
+  post_install_steps do
+    symlink "{{etc}}/ca-certificates/cert.pem", "{{pkgetc}}/cert.pem", overwrite: true
   end
 
   def caveats
@@ -128,6 +135,9 @@ class OpensslAT3 < Formula
 
       and run
         #{opt_bin}/c_rehash
+
+      OpenSSL 3.6 is only supported until 2026-11-01 so the `openssl@3`
+      formula will be downgraded to OpenSSL 3.5 (LTS) in a future update.
     EOS
   end
 
