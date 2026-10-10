@@ -9,7 +9,8 @@ class Libiconv < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9722aa6effcd7cfdd31119fc3b35d2dda462be8dd0a3e2d7306830c69611aafa"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "da61598c13938a5e41dfd0d876ed1be679f4953fc105726c4fe55675b39e8e9f"
   end
 
   keg_only :provided_by_macos
