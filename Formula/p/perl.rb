@@ -2,11 +2,12 @@ class Perl < Formula
   desc "Highly capable, feature-rich programming language"
   homepage "https://www.perl.org/"
   url "https://www.cpan.org/src/5.0/perl-5.44.0.tar.xz"
+  mirror "http://www.cpan.org/src/5.0/perl-5.44.0.tar.xz"
   sha256 "505cf43912e9480495c344c70260452e32aa2a73c546a026b3f100053b23ce91"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
-  compatibility_version 1
+  compatibility_version 2
   head "https://github.com/perl/perl5.git", branch: "blead"
-  revision 2
+  revision 3
 
   livecheck do
     url "https://www.cpan.org/src/#{version.major}.0/"
@@ -14,16 +15,24 @@ class Perl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ea58748750729090de096fdfcfecc79e38ce9fed6d4d84d474802eebe861d1e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1bea0b6c9ce451552d7c793c3c0c3dbe9b2ffc9acf06d02cca2bc4a03fc14089"
   end
 
   depends_on "gdbm"
 
+  uses_from_macos "libxcrypt"
+
   # Prevent site_perl directories from being removed
   skip_clean "lib/perl5/site_perl"
 
-  patch do
-    file "Patches/perl/0001-add-ohos-support.patch"
+  deny_network_access!
+
+  if OS.ohos?
+    # OHOS is musl-based: it lacks several langinfo items, and libperl's symbols
+    # must be exported globally for dependent modules to resolve them.
+    patch do
+      file "Patches/perl/0001-add-ohos-support.patch"
+    end
   end
 
   def install
@@ -41,6 +50,7 @@ class Perl < Formula
       -Dstartperl=#!#{opt_bin}/perl
       -Dman1dir=#{opt_share}/man/man1
       -Dman3dir=#{opt_share}/man/man3
+      -Dman3ext=3pm
       -Duseshrplib
       -Duselargefiles
       -Dusethreads
