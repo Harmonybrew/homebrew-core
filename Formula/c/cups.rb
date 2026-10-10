@@ -15,7 +15,7 @@ class Cups < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "caeefb7b8068a1d34d3ac47f248c7961da4098783d260549536fbeb51d6d8bda"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b6e5518e1f912b3ea1f0dc31e52bf37c6e09cf5cf430348f4ba9b1e68b4ba9d"
   end
 
   keg_only :provided_by_macos
