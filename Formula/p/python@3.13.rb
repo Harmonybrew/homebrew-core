@@ -5,16 +5,16 @@ class PythonAT313 < Formula
   sha256 "c28d9d213c09b5b5ab2c29812950e12f746999e099b82894231be954b26baed9"
   license "Python-2.0"
   compatibility_version 1
-  revision 8
+  revision 9
 
   livecheck do
     url "https://www.python.org/downloads/source/"
     regex(%r{href=.*?/Python[._-]v?(3\.13(?:\.\d+)*)\.t}i)
   end
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8876880abb87c4c0a9cd06ac6eff5af532e2570dc05ccc88be989ca3331b5780"
-  end
+  # https://devguide.python.org/versions/#versions
+  deprecate! date: "2029-11-01", because: :deprecated_upstream
+  disable! date: "2030-11-01", because: :deprecated_upstream
 
   depends_on "pkgconf" => :build
   depends_on "mpdecimal"
@@ -27,14 +27,17 @@ class PythonAT313 < Formula
   uses_from_macos "libedit"
   uses_from_macos "libffi"
   uses_from_macos "ncurses"
-  uses_from_macos "unzip"
 
   on_linux do
-    depends_on "gettext"
-    depends_on "util-linux"
+    # OpenHarmony: musl-based OHOS needs gettext (libintl) and util-linux
+    # (libuuid), which upstream now expects the system to provide.
+    depends_on "gettext" if OS.ohos?
+    depends_on "util-linux" if OS.ohos?
     depends_on "zlib-ng-compat"
-    depends_on "musl-compat"
-    depends_on "patchelf" => :build
+    # OpenHarmony: musl-compat shim is injected into the interpreter and
+    # patchelf is used to add the DT_NEEDED entry.
+    depends_on "musl-compat" if OS.ohos?
+    depends_on "patchelf" => :build if OS.ohos?
   end
 
   link_overwrite "lib/python3.13/site-packages/pip*"
@@ -44,8 +47,8 @@ class PythonAT313 < Formula
                 extra_packages: %w[flit-core pip wheel]
 
   resource "flit-core" do
-    url "https://files.pythonhosted.org/packages/46/ef/34533186e76c526d9ec17a1ad9a10c7354cbfb20f51583cc36dfe4bdccd0/flit_core-4.0.2.tar.gz"
-    sha256 "b6929defd93884b584d7c87829e0e7b5c26ed6be17b0b873979019314aa841c8"
+    url "https://files.pythonhosted.org/packages/e7/91/add211b38c357bf1b94900b4f79c34661a92be65c0243d2b0a3393c5092d/flit_core-4.1.0.tar.gz"
+    sha256 "62e12b63ead8335b37f59fabb977c7167fe476dafb5e41785dfa8c9aff843bc6"
   end
 
   resource "packaging" do
@@ -57,26 +60,32 @@ class PythonAT313 < Formula
     url "https://files.pythonhosted.org/packages/ae/15/4500e320e6b101ec3b719ae85b697d9940b6cda672bc555bd6016fc60c6f/pip-26.2.1.tar.gz"
     sha256 "f6ad667e89a1fe78046c8f13232b247200f5258d7828f3f7883d660878e0813f"
 
-    patch do
-      file "Patches/python@3.14/0001-vendor-selfsign-py.patch"
-    end
+    if OS.ohos?
+      # OpenHarmony: vendor selfsign.py and hook pip auto-signing so that
+      # installed wheels are signed on OHOS.
+      patch do
+        file "Patches/python@3.13/0001-vendor-selfsign-py.patch"
+      end
 
-    patch do
-      file "Patches/python@3.14/0002-pip-autosign-hook.patch"
+      patch do
+        file "Patches/python@3.13/0002-pip-autosign-hook.patch"
+      end
     end
   end
 
   resource "wheel" do
-    url "https://files.pythonhosted.org/packages/39/62/75f18a0f03b4219c456652c7780e4d749b929eb605c098ce3a5b6b6bc081/wheel-0.47.0.tar.gz"
-    sha256 "cc72bd1009ba0cf63922e28f94d9d83b920aa2bb28f798a31d0691b02fa3c9b3"
+    url "https://files.pythonhosted.org/packages/d0/20/50ed6bdf27dec98b568a8ae25dc599f35baa3d9709f9e83fd1edb56b9a90/wheel-0.48.0.tar.gz"
+    sha256 "94800765601e9171bf5d58d066e640662842bcedcbab982b2c90787a2c987322"
   end
 
   # Modify default sysconfig to match the brew install layout.
-  # Remove when a non-patching mechanism is added (https://bugs.python.org/issue43976).
+  # Remove when a non-patching mechanism is added.
   # We (ab)use osx_framework_library to exploit pip behaviour to allow --prefix to still work.
   patch do
     url "https://raw.githubusercontent.com/Homebrew/homebrew-core/1cf441a0/Patches/python/3.13-sysconfig.diff"
     sha256 "9f2eae1d08720b06ac3d9ef1999c09388b9db39dfb52687fc261ff820bff20c3"
+    type :unofficial
+    resolves "https://bugs.python.org/issue43976"
   end
 
   def lib_cellar
@@ -122,11 +131,14 @@ class PythonAT313 < Formula
       --datadir=#{share}
       --without-ensurepip
       --enable-loadable-sqlite-extensions
-      --with-openssl=#{Formula["openssl@3"].opt_prefix}
+      --with-openssl=#{formula_opt_prefix("openssl@3")}
       --with-system-expat
       --with-system-libmpdec
       --with-readline=editline
     ]
+
+    # OpenHarmony: PGO (--enable-optimizations) is skipped on OHOS; upstream enables it.
+    args << "--enable-optimizations" unless OS.ohos?
 
     # Python re-uses flags when building native modules.
     # Since we don't want native modules prioritizing the brew
@@ -135,9 +147,13 @@ class PythonAT313 < Formula
     # leave it as-is.
     cflags         = []
     cflags_nodist  = ["-I#{HOMEBREW_PREFIX}/include"]
-    ldflags        = ["-lintl"]
-    ldflags_nodist = ["-L#{HOMEBREW_PREFIX}/lib", "-Wl,-rpath,#{HOMEBREW_PREFIX}/lib", "-Wl,-z,global"]
+    ldflags        = []
+    ldflags_nodist = ["-L#{HOMEBREW_PREFIX}/lib", "-Wl,-rpath,#{HOMEBREW_PREFIX}/lib"]
     cppflags       = ["-I#{HOMEBREW_PREFIX}/include"]
+    # OpenHarmony: musl has no libintl (link gettext's) and the musl-compat
+    # shim needs its symbols to be global.
+    ldflags << "-lintl" if OS.ohos?
+    ldflags_nodist << "-Wl,-z,global" if OS.ohos?
 
     if OS.mac?
       # Enabling LTO on Linux makes libpython3.*.a unusable for anyone whose GCC
@@ -160,7 +176,7 @@ class PythonAT313 < Formula
     # `brew install enchant && pip install pyenchant`
     inreplace "./Lib/ctypes/macholib/dyld.py" do |f|
       f.gsub! "DEFAULT_LIBRARY_FALLBACK = [",
-              "DEFAULT_LIBRARY_FALLBACK = [ '#{HOMEBREW_PREFIX}/lib', '#{Formula["openssl@3"].opt_lib}',"
+              "DEFAULT_LIBRARY_FALLBACK = [ '#{HOMEBREW_PREFIX}/lib', '#{formula_opt_lib("openssl@3")}',"
       f.gsub! "DEFAULT_FRAMEWORK_FALLBACK = [", "DEFAULT_FRAMEWORK_FALLBACK = [ '#{HOMEBREW_PREFIX}/Frameworks',"
     end
 
@@ -175,13 +191,15 @@ class PythonAT313 < Formula
       py_cv_module__tkinter=n/a
     ]
 
-    # Hardcoding aarch64-linux-musl triplet to reuse musl pip wheels
-    inreplace "configure", 'PLATFORM_TRIPLET="${PLATFORM_TRIPLET#PLATFORM_TRIPLET=}"', 'PLATFORM_TRIPLET="aarch64-linux-musl"'
-    inreplace "configure", 'MULTIARCH=$($CC --print-multiarch 2>/dev/null)', 'MULTIARCH="aarch64-linux-musl"'
-    inreplace "Lib/sysconfig/__init__.py", "def get_platform():", "def get_platform():\n    return \"linux-aarch64\""
-    inreplace "Lib/platform.py", "def system():", "def system():\n    return \"Linux\""
-    rm_f buildpath/"Misc/platform_triplet.c"
-    (buildpath/"Misc/platform_triplet.c").write "PLATFORM_TRIPLET=aarch64-linux-musl\n"
+    if OS.ohos?
+      # Hardcoding aarch64-linux-musl triplet to reuse musl pip wheels
+      inreplace "configure", 'PLATFORM_TRIPLET="${PLATFORM_TRIPLET#PLATFORM_TRIPLET=}"', 'PLATFORM_TRIPLET="aarch64-linux-musl"'
+      inreplace "configure", 'MULTIARCH=$($CC --print-multiarch 2>/dev/null)', 'MULTIARCH="aarch64-linux-musl"'
+      inreplace "Lib/sysconfig/__init__.py", "def get_platform():", "def get_platform():\n    return \"linux-aarch64\""
+      inreplace "Lib/platform.py", "def system():", "def system():\n    return \"Linux\""
+      rm_f buildpath/"Misc/platform_triplet.c"
+      (buildpath/"Misc/platform_triplet.c").write "PLATFORM_TRIPLET=aarch64-linux-musl\n"
+    end
 
     system "./configure", *args
     system "make"
@@ -197,11 +215,13 @@ class PythonAT313 < Formula
       system "make", "frameworkinstallextras", "PYTHONAPPSDIR=#{pkgshare}" if OS.mac?
     end
 
-    # Inject musl-compat shim into python via DT_NEEDED.
-    # This is done post-build so configure/make never see the extra symbols,
-    # avoiding false detection of features (e.g. qsort_r) that rely on
-    # kernel support not available on the target system.
-    system "patchelf", "--add-needed", "libmusl_compat.so", bin/"python3.13"
+    if OS.ohos?
+      # Inject musl-compat shim into python via DT_NEEDED.
+      # This is done post-build so configure/make never see the extra symbols,
+      # avoiding false detection of features (e.g. qsort_r) that rely on
+      # kernel support not available on the target system.
+      system "patchelf", "--add-needed", "libmusl_compat.so", bin/"python3.13"
+    end
 
     if OS.mac?
       # Any .app get a " 3" attached, so it does not conflict with python 2.x.
@@ -390,8 +410,19 @@ class PythonAT313 < Formula
     INI
   end
 
+  post_install_steps do
+    on_macos do
+      set_permissions "Python.framework/Versions/{{version.major_minor}}/" \
+                      "lib/python{{version.major_minor}}/venv/scripts/**/*",
+                      "u+w", base: :frameworks, recursive: false
+    end
+    on_linux do
+      set_permissions "python{{version.major_minor}}/venv/scripts/**/*", "u+w", base: :lib, recursive: false
+    end
+  end
+
   def sitecustomize
-    <<~PYTHON
+    content = <<~PYTHON
       # This file is created by Homebrew and is executed on each python startup.
       # Don't print from here, or else python command line scripts may fail!
       # <https://docs.brew.sh/Homebrew-and-Python>
@@ -411,12 +442,6 @@ class PythonAT313 < Formula
                f'     You should `unset PYTHONPATH` to fix this.')
       # Only do this for a brewed python:
       if os.path.realpath(sys.executable).startswith('#{rack}'):
-          # Shuffle /Library site-packages to the end of sys.path
-          library_site = '/Library/Python/#{version.major_minor}/site-packages'
-          library_packages = [p for p in sys.path if p.startswith(library_site)]
-          sys.path = [p for p in sys.path if not p.startswith(library_site)]
-          # .pth files have already been processed so don't use addsitedir
-          sys.path.extend(library_packages)
           # the Cellar site-packages is a symlink to the HOMEBREW_PREFIX
           # site_packages; prefer the shorter paths
           long_prefix = re.compile(r'#{rack}/[0-9\\._abrc]+/(?:Frameworks/Python\\.framework/Versions/#{version.major_minor}/)?lib/python#{version.major_minor}/site-packages')
@@ -449,6 +474,19 @@ class PythonAT313 < Formula
           split_prefix = f"#{HOMEBREW_PREFIX}/opt/python-{split_module}@#{version.major_minor}/libexec"
           if os.path.isdir(split_prefix):
               sys.path.append(split_prefix)
+    PYTHON
+
+    return content unless OS.ohos?
+
+    # OpenHarmony: the appended block contains OHOS-only runtime workarounds;
+    # there is no equivalent upstream code (see the comments inside it).
+    content + <<~PYTHON
+      # OpenHarmony: pip and other rich-based tools render nothing at all when
+      # the terminal width resolves to 0. Some non-interactive OHOS sessions
+      # export COLUMNS=0, which silently swallows pip's error messages, so
+      # treat a zero width as unset and let the tool detect the real size.
+      if os.environ.get("COLUMNS") == "0":
+          del os.environ["COLUMNS"]
       # OpenHarmony: some distributions refuse to execute the musl dynamic
       # loader (/lib/ld-musl-aarch64.so.1) directly. pip, setuptools and
       # packaging all spawn the bare loader to detect the musl version and
@@ -566,6 +604,7 @@ class PythonAT313 < Formula
     assert_match opt_prefix.to_s, shell_output("#{python3} -c '#{linkforshared_var}'") if OS.mac?
 
     # Check our externally managed marker
-    shell_output("#{python3} -m pip install pip 2>&1", 1)
+    assert_match "If you wish to install a Python library",
+                 shell_output("#{python3} -m pip install pip 2>&1", 1)
   end
 end
