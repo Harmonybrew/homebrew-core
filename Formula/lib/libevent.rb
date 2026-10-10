@@ -13,7 +13,8 @@ class Libevent < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c852ac76e619c08f9e6ff79338e10c2a08bf8c3a9db4eb3658ab84941462dfd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "00d424a7123a7c49e7835eb95dd4f9a1ad20371800dca340d6d59b702ed8f8bf"
   end
 
   depends_on "autoconf" => :build
