@@ -16,7 +16,8 @@ class Gmp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e795a4189c28c2f7ce434e26b5cb4df005ce483f5e2f71573156017f6f93901e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b14852463a7b66c18a6e515588b927ad85cfe9c3ce555315dbfeb39ad43d2263"
   end
 
   depends_on "autoconf" => :build
