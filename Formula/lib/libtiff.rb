@@ -14,7 +14,7 @@ class Libtiff < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f7bfb2c615fa0257b1c79e239c80053d72fdaa29f1187a07d6fc374051efa6e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc965dad6f4999f74ced46a5a789603114d49fc5580c6f9aee780c0827ea9146"
   end
 
   depends_on "jpeg-turbo"
