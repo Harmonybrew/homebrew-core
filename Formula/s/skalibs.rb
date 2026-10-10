@@ -8,7 +8,8 @@ class Skalibs < Formula
   head "git://git.skarnet.org/skalibs.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "21453d581e9a1c1912a8ee4c7af3c0f13478e2551db8f5da763cbc584abf1e6f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "22aa569a7e61ca599506dd55226102c6b67eb0f20540bbb3edf079c409e804b2"
   end
 
   def install
