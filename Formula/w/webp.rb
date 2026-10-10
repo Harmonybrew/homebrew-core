@@ -4,7 +4,7 @@ class Webp < Formula
   url "https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.6.0.tar.gz"
   sha256 "e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564"
   license "BSD-3-Clause"
-  revision 1
+  revision 2
   compatibility_version 1
   head "https://chromium.googlesource.com/webm/libwebp.git", branch: "main"
 
@@ -14,18 +14,20 @@ class Webp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "95ee6e576f8b184102b5c8a218f5228f25945abad4d3ecebb8b6e08b914b95e4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a32e95a2b8fbbcb8d71ae65eccfdfd152b0d604356f8442935b60702757b5d21"
   end
 
   depends_on "cmake" => :build
   depends_on "giflib"
   depends_on "jpeg-turbo"
   depends_on "libpng"
-  depends_on "libtiff"
+
+  deny_network_access!
 
   def install
     args = %W[
       -DCMAKE_INSTALL_RPATH=#{rpath}
+      -DCMAKE_DISABLE_FIND_PACKAGE_TIFF=ON
     ]
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args, "-DBUILD_SHARED_LIBS=ON", *args
     system "cmake", "--build", "build"
