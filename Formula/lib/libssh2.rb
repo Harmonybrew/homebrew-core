@@ -6,16 +6,12 @@ class Libssh2 < Formula
   mirror "http://download.openpkg.org/components/cache/libssh2/libssh2-1.11.1.tar.gz"
   sha256 "d9ec76cbe34db98eec3539fe2c899d26b0c837cb3eb466a56b0f109cabf658f7"
   license "BSD-3-Clause"
-  revision 2
+  revision 3
   compatibility_version 1
 
   livecheck do
     url "https://libssh2.org/download/"
     regex(/href=.*?libssh2[._-]v?(\d+(?:\.\d+)+)\./i)
-  end
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f69baaa3fc44907342f0265b26625d0d156aeda8d3affcc68d017b194754816d"
   end
 
   head do
@@ -26,10 +22,120 @@ class Libssh2 < Formula
     depends_on "libtool" => :build
   end
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  # Backport of https://github.com/libssh2/libssh2/commit/2dae3024897e1898d389835151f4e9606227721d
+  # with a call to `LIBSSH2_UNCONST` removed which doesn't exist in 1.11.1.
+  # This modification has been vetted and approved at https://github.com/libssh2/libssh2/issues/2125.
+  # Patch can be removed with the next release.
+  patch do
+    url "https://raw.githubusercontent.com/Homebrew/homebrew-core/3e01435a/Patches/libssh2/CVE-2025-15661.patch"
+    sha256 "7fbbb58149ea7e2df234f491d3ee1e7ce8416c8405b0dad0048ea6bbe5ffb5b9"
+    type :backport
+    resolves "CVE-2025-15661"
+  end
+
+  # Remove with the next release.
+  patch do
+    url "https://github.com/libssh2/libssh2/commit/256d04b60d80bf1190e96b0ad1e91b2174d744b1.patch?full_index=1"
+    sha256 "7c5fe26b0b58fb3ee3770c8a7648eddec09845fe016eff22b9074451d1a60c34"
+    type :backport
+    resolves "CVE-2026-7598"
+  end
+
+  # Remove with the next release.
+  patch do
+    url "https://github.com/libssh2/libssh2/commit/17626857d20b3c9a1addfa45979dadcee1cd84a4.patch?full_index=1"
+    sha256 "a236d5cfe1995a85c3b036ab16cc2672aa316fd3e1d6299100bcc4c07a539fd7"
+    type :backport
+    resolves "CVE-2026-55199"
+  end
+
+  # Backport of https://github.com/libssh2/libssh2/commit/97acf3dfda80c91c3a8c9f2372546301d4a1a7a8
+  # with a simple conflict fixed.
+  # Remove with the next release.
+  patch do
+    url "https://raw.githubusercontent.com/Homebrew/homebrew-core/3e01435a/Patches/libssh2/CVE-2026-55200.patch"
+    sha256 "db9015ee5cbe95ea0861131109cc29e3cb408a4789d497c1c8812e86873533ac"
+    type :backport
+    resolves "CVE-2026-55200"
+  end
+
+  # Backport of https://github.com/libssh2/libssh2/commit/34497525929b9a47f03dfb81887ac896202b7e12
+  # with ssh2_err changed to the 1.11's _libssh2_error.
+  # Remove with the next release.
+  patch do
+    url "https://raw.githubusercontent.com/Homebrew/homebrew-core/3e01435a/Patches/libssh2/CVE-2026-58050.patch"
+    sha256 "052bd73ea87ddcbb473131e2a52bd3523de065a2201051878c1259230ed3bb7f"
+    type :backport
+    resolves "CVE-2026-58050"
+  end
+
+  # Remove with the next release.
+  patch do
+    url "https://github.com/libssh2/libssh2/commit/a9758da45a52bc8c630ec9493804d0c6ea30b24a.patch?full_index=1"
+    sha256 "46cc7c5184d333e93c80a9cac1c86469c17340e6fc0418aecb2d0d8f6eaa5f41"
+    type :backport
+    resolves "CVE-2026-58051"
+  end
+
+  # Backport of https://github.com/libssh2/libssh2/commit/5e4776146552d898b9c0e1b313cd093fa8dc92d0
+  # with a simple conflict fixed.
+  # Remove with the next release.
+  patch do
+    url "https://raw.githubusercontent.com/Homebrew/homebrew-core/52414dd1/Patches/libssh2/CVE-2026-66032.patch"
+    sha256 "d46ed49ff9cf311306deae102fca3b8fd6bd649d43c3d794cc29be6ebb523e0a"
+    type :backport
+    resolves "CVE-2026-66032"
+  end
+
+  # Remove with the next release.
+  patch do
+    url "https://github.com/libssh2/libssh2/commit/a2ed82d40964bbc0d64cd717aa0a5a892117d2e6.patch?full_index=1"
+    sha256 "378b5f95f1a410afb790c57ceb67f2d4bd15cc42fc1db58d19fe26fd6f8acbed"
+    type :backport
+    resolves "CVE-2026-66033"
+  end
+
+  # Backport of https://github.com/libssh2/libssh2/commit/a13bb6c773f0d55ad1628cede57e99803cd898d9
+  # with ssh2_err changed to the 1.11's _libssh2_error.
+  # Remove with the next release.
+  patch do
+    url "https://raw.githubusercontent.com/Homebrew/homebrew-core/52414dd1/Patches/libssh2/CVE-2026-66034.patch"
+    sha256 "4f4eac78ba3ecb7cd43f19e9fe23b1586caf73372a3d6a325f048098fa53b3dd"
+    type :backport
+    resolves "CVE-2026-66034"
+  end
+
+  # Backport of https://github.com/libssh2/libssh2/commit/42e33d81577ed4b95d4b4f6f845e5ee8efe5eeb4
+  # with simple conflicts fixed and SSH2_SAFEFREE changed to the 1.11's LIBSSH2_FREE + `ptr = NULL`.
+  # Remove with the next release.
+  patch do
+    url "https://raw.githubusercontent.com/Homebrew/homebrew-core/52414dd1/Patches/libssh2/CVE-2026-66035.patch"
+    sha256 "c5ff4520b0815006e3ee925eea9a0cc97ae4f5b93b70183f99428f2e9845ccca"
+    type :backport
+    resolves "CVE-2026-66035"
+  end
+
+  # Backport of https://github.com/libssh2/libssh2/commit/631e2f82a32ef016299ebb1af66efeae0161f68e
+  # Remove with the next release.
+  patch do
+    url "https://github.com/libssh2/libssh2/commit/631e2f82a32ef016299ebb1af66efeae0161f68e.patch?full_index=1"
+    sha256 "a790ab6c15c8dd6300ca8a651121ecc91e90e0eda1a221ad8108f51de05e1cf3"
+    type :backport
+    resolves "OSV-2025-90", "OSV-2025-92"
+  end
+
+  # Disable deprecated algorithms; remove with the next release containing this fix.
+  patch do
+    url "https://github.com/libssh2/libssh2/commit/b89858b83d68d7e29e0c5b0bb803f8a68271710c.patch?full_index=1"
+    sha256 "76bdf62172e16e2f74fdde35cd3daa3db27b753c48c4a7bdfd295463444eb936"
+    type :backport
+    resolves "OSV-2022-24", "OSV-2024-847"
   end
 
   def install
@@ -38,7 +144,7 @@ class Libssh2 < Formula
       --disable-examples-build
       --with-openssl
       --with-libz
-      --with-libssl-prefix=#{Formula["openssl@3"].opt_prefix}
+      --with-libssl-prefix=#{formula_opt_prefix("openssl@4")}
     ]
 
     system "./buildconf" if build.head?
