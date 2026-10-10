@@ -9,7 +9,8 @@ class Apr < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "899011f0c9ec0c26974ee80018deffe1603d1c7d9c6df3cd71f314fd13426bc7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "89475cf195f62aeab771fad34d5a136649e23a4ba4b6ec0e7722fa03e61663b8"
   end
 
   keg_only :provided_by_macos, "Apple's CLT provides apr"
