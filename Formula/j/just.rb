@@ -1,6 +1,6 @@
 class Just < Formula
   desc "Handy way to save and run project-specific commands"
-  homepage "https://github.com/casey/just"
+  homepage "https://just.systems"
   url "https://github.com/casey/just/archive/refs/tags/1.58.0.tar.gz"
   sha256 "c8a36e6e9397f2fdfcb0cc246fcdb790b52a784f3c8cabc0d8baeb031852a148"
   license "CC0-1.0"
@@ -13,10 +13,17 @@ class Just < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "afd6db9811bc2b534c800b09e9c12c83eb07e8a81369323de45c8e32338c9123"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d63413b64b1c764433c9827279e2ffb323b76a4d44320cc38c9290d09f4d5772"
   end
 
   depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
@@ -26,10 +33,10 @@ class Just < Formula
   end
 
   test do
-    (testpath/"justfile").write <<~EOS
+    (testpath/"justfile").write <<~MAKE
       default:
         touch it-worked
-    EOS
+    MAKE
     system bin/"just"
     assert_path_exists testpath/"it-worked"
 
