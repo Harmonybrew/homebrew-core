@@ -1,8 +1,8 @@
 class Libevent < Formula
   desc "Asynchronous event library"
   homepage "https://libevent.org/"
-  url "https://github.com/libevent/libevent/archive/refs/tags/release-2.1.13-stable.tar.gz"
-  sha256 "1a0885e17dc78afbaeddf13cf849f9238bbc24acdc178464a0d1934d7c5ffbd5"
+  url "https://github.com/libevent/libevent/releases/download/release-2.1.13-stable/libevent-2.1.13-stable.tar.gz"
+  sha256 "f7e9383b8c0baa81b687e5b5eecc01beefaf1b19b64151d95ed61647fe7a315c"
   license "BSD-3-Clause"
   revision 1
   compatibility_version 1
@@ -13,7 +13,8 @@ class Libevent < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c852ac76e619c08f9e6ff79338e10c2a08bf8c3a9db4eb3658ab84941462dfd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "00d424a7123a7c49e7835eb95dd4f9a1ad20371800dca340d6d59b702ed8f8bf"
   end
 
   depends_on "autoconf" => :build
