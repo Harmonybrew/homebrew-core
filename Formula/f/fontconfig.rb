@@ -20,7 +20,8 @@ class Fontconfig < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8604a62fa1b1fff170428f69daf892b3bf69e9a429d7da80849f08a27e11bb9f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1772b419cf5518b07290e5f225ece44cc8b41a36239e3d60949dce4739d0efa7"
   end
 
   depends_on "gettext" => :build
