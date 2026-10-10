@@ -14,6 +14,10 @@ class Pkgconf < Formula
     regex(/href=.*?pkgconf[._-]v?(\d+\.\d+(?:\.[1-8]?\d(?:\.\d+)*)?)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "49e18865276199c92cb19ced12cbbac08345e1b26b90347cfde2e4b41fc1768f"
+  end
+
   head do
     url "https://github.com/pkgconf/pkgconf.git", branch: "main"
 
