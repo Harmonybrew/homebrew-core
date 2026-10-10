@@ -15,7 +15,8 @@ class ZlibNgCompat < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "99356b80ddb81e0b8267debb44df459f2b5e27e7800406d3b4cf7f8f744beb89"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7092bfe7af8908f4a7c72493881291fe2416f27fc6502c34e22346a4dbfc4c51"
   end
 
   keg_only :shadowed_by_macos, "macOS provides zlib"
@@ -23,6 +24,9 @@ class ZlibNgCompat < Formula
   depends_on "cmake" => :build
 
   link_overwrite "include/zconf.h", "include/zlib.h", "lib/libz.*", "lib/pkgconfig/zlib.pc"
+
+  # Uses a test resource
+  allow_network_access! :test
 
   def install
     ENV.runtime_cpu_detection
