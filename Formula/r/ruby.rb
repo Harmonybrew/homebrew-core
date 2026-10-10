@@ -2,6 +2,7 @@ class Ruby < Formula
   desc "Powerful, clean, object-oriented scripting language"
   homepage "https://www.ruby-lang.org/"
   license "Ruby"
+  revision 1
   compatibility_version 1
 
   stable do
@@ -29,8 +30,7 @@ class Ruby < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ec8fdd68f079c62e439dc7e0e85aae67ab98c634d21083725c8000a11176dcd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "28aed0668b7c326a4bdc5e31678d816fca9f5b55770c2558a6eaf939595a02c9"
   end
 
   head do
@@ -109,6 +109,10 @@ class Ruby < Formula
     ]
     args << "--with-baseruby=#{RbConfig.ruby}" if build.head?
     args << "--disable-dtrace" if OS.mac? && !MacOS::CLT.installed?
+
+    # OHOS: platform must be `aarch64-linux-ohos`; the host triplet's OS field
+    # otherwise carries the libc (`aarch64-linux-musl-ohos`).
+    args << "--host=aarch64-linux" if OS.ohos?
 
     # Disable sigaltstack on OHOS (aarch64/musl) to prevent segmentation faults.
     # Ruby's conservative GC scans the stack. On OHOS musl, malloc-allocated
