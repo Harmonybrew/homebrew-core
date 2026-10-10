@@ -7,7 +7,8 @@ class Libvmaf < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "53b7ed69604eb6416187136bf710b63a21f9e7c736e97a0a911ac1e9848b7cd8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab0bf5893db5902294ac1cca85d35902a34e281a4b994f6551e21d0e58027c5e"
   end
 
   depends_on "meson" => :build
@@ -19,11 +20,15 @@ class Libvmaf < Formula
   end
 
   def install
-    # Fix race condition: test_feature_collector.c includes libvmaf.c
-    # which needs vcs_version.h, but meson doesn't declare this dependency.
-    inreplace "libvmaf/test/meson.build",
-              "['test.c', 'test_feature_collector.c', '../src/log.c', '../src/predict.c', '../src/metadata_handler.c'],",
-              "['test.c', 'test_feature_collector.c', '../src/log.c', '../src/predict.c', '../src/metadata_handler.c', rev_target],"
+    if OS.ohos?
+      # OHOS meson/ninja builds hit this race, so the tap-only fix stays scoped
+      # here; other platforms keep upstream's unmodified meson files.
+      # Fix race condition: test_feature_collector.c includes libvmaf.c
+      # which needs vcs_version.h, but meson doesn't declare this dependency.
+      inreplace "libvmaf/test/meson.build",
+                "['test.c', 'test_feature_collector.c', '../src/log.c', '../src/predict.c', '../src/metadata_handler.c'],",
+                "['test.c', 'test_feature_collector.c', '../src/log.c', '../src/predict.c', '../src/metadata_handler.c', rev_target],"
+    end
     system "meson", "setup", "build", "libvmaf", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
     system "meson", "install", "-C", "build"
