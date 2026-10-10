@@ -9,6 +9,11 @@ class Gawk < Formula
   compatibility_version 1
   head "https://git.savannah.gnu.org/git/gawk.git", branch: "master"
 
+  bottle do
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c5001e859144f4c8fd43575c2f3eef02c197a61ac9030b0917d7972c266f437"
+  end
+
   depends_on "gmp"
   depends_on "mpfr"
   depends_on "readline"
