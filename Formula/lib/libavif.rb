@@ -8,11 +8,11 @@ class Libavif < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "94b527829287d67baa4d07833fc5e19d90cfc88b106f400fc081335c1fc05b8c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2fb07b73851a3e5b4666584e53447772e6955daf7883f3c658ce09a4700004e5"
   end
 
   depends_on "cmake" => :build
-  depends_on "nasm" => :build
   depends_on "aom"
   depends_on "dav1d"
   depends_on "jpeg-turbo"
@@ -24,8 +24,16 @@ class Libavif < Formula
 
   resource "libargparse" do
     url "https://github.com/kmurray/libargparse/archive/ee74d1b53bd680748af14e737378de57e2a0a954.tar.gz"
+    version "ee74d1b53bd680748af14e737378de57e2a0a954"
     sha256 "7727b0498851e5b6a6fcd734eb667a8a231897e2c86a357aec51cc0664813060"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/AOMediaCodec/libavif/refs/tags/v#{LATEST_VERSION}/cmake/Modules/LocalLibargparse.cmake"
+      regex(/\(AVIF_LIBARGPARSE_GIT_TAG (\h+)\)/i)
+    end
   end
+
+  deny_network_access!
 
   def install
     resource("libargparse").unpack(buildpath/"ext/libargparse")
