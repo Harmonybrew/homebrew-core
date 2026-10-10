@@ -13,20 +13,14 @@ class Libdnet < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b968a6977e6e016244045cf31f5f2a3b3fd7f24a2043b9e5e9c27fbb47a8eb2f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3df6eb130c64ec402511b760fef5c148d10b771ec99478f53994c8debfd95ccf"
   end
 
-  depends_on "autoconf" => :build
-  depends_on "automake" => :build
-  depends_on "libtool" => :build
   depends_on "pkgconf" => :build
 
   def install
-    # autoreconf to get '.dylib' extension on shared lib
-    ENV.append_path "ACLOCAL_PATH", "config"
-    system "autoreconf", "--force", "--install", "--verbose"
-
-    system "./configure", "--mandir=#{man}", "--disable-check", *std_configure_args
+    system "./configure", "--disable-check", *std_configure_args
     system "make", "install"
   end
 
