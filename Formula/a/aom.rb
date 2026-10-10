@@ -2,13 +2,13 @@ class Aom < Formula
   desc "Codec library for encoding and decoding AV1 video streams"
   homepage "https://aomedia.googlesource.com/aom"
   url "https://aomedia.googlesource.com/aom.git",
-      tag:      "v3.15.1",
-      revision: "44d0a57786f432d933ff64b653347c66f4d0fa1d"
+      tag:      "v3.15.2",
+      revision: "af3dc9aadc793c1b00edc003e3fc19a44fdeb574"
   license "BSD-2-Clause"
   head "https://aomedia.googlesource.com/aom.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea3f853eb676dde7cec9820b45757ae1f4a68f0c6eda824f72bd045c3ec7a4c3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e0d1340f434d7ba835a332775531e1f1208c3c67648bbf95485777fcfae12b7"
   end
 
   depends_on "cmake" => :build
@@ -19,8 +19,16 @@ class Aom < Formula
     depends_on "nasm" => :build
   end
 
+  allow_network_access! :test
+
   def install
     ENV.runtime_cpu_detection
+
+    # TODO: report upstream
+    # `snprintf` gets the whole buffer size as `cur` advances, aborting under `_FORTIFY_SOURCE`
+    inreplace "common/webmenc.cc",
+              "snprintf(cur, total_size,",
+              "snprintf(cur, total_size - (cur - result),"
 
     args = %W[
       -DCMAKE_INSTALL_RPATH=#{rpath}
@@ -32,9 +40,10 @@ class Aom < Formula
       -DBUILD_SHARED_LIBS=ON
       -DCONFIG_TUNE_VMAF=1
     ]
+
     # OpenHarmony lacks GNU as; use clang's integrated assembler
-    args << "-DCMAKE_ASM_COMPILER=#{ENV.cc}" if OS.linux? 
-    
+    args << "-DCMAKE_ASM_COMPILER=#{ENV.cc}" if OS.ohos?
+
     system "cmake", "-S", ".", "-B", "brewbuild", *args, *std_cmake_args
     system "cmake", "--build", "brewbuild"
     system "cmake", "--install", "brewbuild"
