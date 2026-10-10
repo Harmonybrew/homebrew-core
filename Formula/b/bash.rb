@@ -94,6 +94,10 @@ class Bash < Formula
 
   no_autobump! because: :incompatible_version_format
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd5fcdfa8e2580b31c684dde8158b9cae2e082de404ade621342a8fb35314082"
+  end
+
   # System ncurses lacks functionality
   # https://github.com/Homebrew/homebrew-core/issues/158667
   depends_on "ncurses"
