@@ -13,7 +13,8 @@ class LibgpgError < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9cc0bb39cf1a69acb56f3b7215566676c08e0c41cbecc61dca9092cc9490c355"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0230804fb9c8da75fd94c59ecb1dc81f3433efef737f740847f40d45da48fe43"
   end
 
   on_macos do
