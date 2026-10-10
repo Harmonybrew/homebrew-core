@@ -7,7 +7,8 @@ class Libvmaf < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "53b7ed69604eb6416187136bf710b63a21f9e7c736e97a0a911ac1e9848b7cd8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab0bf5893db5902294ac1cca85d35902a34e281a4b994f6551e21d0e58027c5e"
   end
 
   depends_on "meson" => :build
