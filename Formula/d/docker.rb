@@ -13,14 +13,14 @@ class Docker < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1787eced0529831635a2d7a71737d8ab09836a0c9ecd935d336bd507cb09f1bc"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f14569e8d2ee7b647f1f610a6c8c21a12cb2bde32102c230a9981690f4e9c1d"
   end
 
   depends_on "go" => :build
   depends_on "go-md2man" => :build
-  depends_on "docker-completion"
 
-  conflicts_with cask: "docker-desktop"
+  deny_network_access!
 
   def install
     ENV["CGO_ENABLED"] = OS.mac? ? "1" : "0"
@@ -30,7 +30,6 @@ class Docker < Formula
     (buildpath/"src/github.com/docker").install_symlink buildpath => "cli"
 
     ldflags = %W[
-      -s -w
       -X github.com/docker/cli/cli/version.BuildTime=#{time.iso8601}
       -X github.com/docker/cli/cli/version.GitCommit=#{Utils.git_short_head}
       -X github.com/docker/cli/cli/version.Version=#{version}
@@ -44,6 +43,8 @@ class Docker < Formula
       (man/"man#{section}").mkpath
       system "go-md2man", "-in=#{md}", "-out=#{man}/man#{section}/#{md.stem}"
     end
+
+    generate_completions_from_executable(bin/"docker", "completion", shells: [:bash, :zsh, :fish, :pwsh])
   end
 
   def caveats
