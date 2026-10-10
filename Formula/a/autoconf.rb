@@ -12,7 +12,8 @@ class Autoconf < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cb20ef37603aac5a10d3f1b02c5d4875b55853f731bdae7406cee8b8455a1613"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91a9c9d9e06a44060488b642a2e65ae031eba917c2ef2a346a196f58206ce31b"
   end
 
   depends_on "m4"
