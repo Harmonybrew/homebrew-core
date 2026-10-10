@@ -8,7 +8,8 @@ class S6Rc < Formula
   head "git://git.skarnet.org/s6-rc.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab62ce50ace3203efa375427f7a521ae99b7062c799f057097be1c5552921bef"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b687ce7ff600ef0fa52e127f0614b94f272796efa753fa4a8c7426edb2b3d056"
   end
 
   depends_on "pkgconf" => :build
