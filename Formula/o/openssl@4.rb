@@ -2,8 +2,10 @@ class OpensslAT4 < Formula
   desc "Cryptography and SSL/TLS Toolkit"
   homepage "https://openssl-library.org"
   url "https://github.com/openssl/openssl/releases/download/openssl-4.0.3/openssl-4.0.3.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/openssl-4.0.3.tar.gz"
   sha256 "325b5c806167c13b40b1ffeadfe0248197c00eccc4cf123ec1e28d2d2fd216d9"
   license "Apache-2.0"
+  revision 1
 
   livecheck do
     url "https://openssl-library.org/source/"
@@ -14,67 +16,33 @@ class OpensslAT4 < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "5a30a6634aeed121e12693ff37efbbe822ec5a3e9bfefbff4cba816c9efdfbc8"
   end
 
-  patch do
-    file "Patches/openssl@4/0001-armcap-disable-sve2.patch"
-  end
+  depends_on "ca-certificates" => :no_linkage
 
-  keg_only :versioned_formula
+  uses_from_macos "perl" => :build
 
-  depends_on "ca-certificates"
+  link_overwrite "bin/openssl", "include/openssl/*", "share/man/man*/*ssl.gz"
+  link_overwrite "lib/libcrypto*", "lib/libssl*", "lib/ossl-modules/legacy.*"
+  link_overwrite "lib/cmake/OpenSSL/OpenSSLConfig.cmake", "lib/cmake/OpenSSL/OpenSSLConfigVersion.cmake"
+  link_overwrite "lib/pkgconfig/libcrypto.pc", "lib/pkgconfig/libssl.pc", "lib/pkgconfig/openssl.pc"
 
-  on_linux do
-    resource "Test::Harness" do
-      url "https://cpan.metacpan.org/authors/id/L/LE/LEONT/Test-Harness-3.52.tar.gz"
-      mirror "http://cpan.metacpan.org/authors/id/L/LE/LEONT/Test-Harness-3.52.tar.gz"
-      sha256 "8fe65cfc0261ed3c8a4395f0524286f5719669fe305f9b03b16cf3684d62cd70"
+  # Tests require an internet connection
+  allow_network_access! :build
+
+  # OpenHarmony: some devices have heterogeneous CPU cores where only part of
+  # the cores support SVE2. OpenSSL can probe SVE2 on a capable core and then
+  # execute the SVE2 assembly on a core without SVE2, raising SIGILL. Disable SVE2.
+  if OS.ohos?
+    patch do
+      file "Patches/openssl@4/0001-armcap-disable-sve2.patch"
     end
-
-    resource "Test::More" do
-      url "https://cpan.metacpan.org/authors/id/E/EX/EXODIST/Test-Simple-1.302219.tar.gz"
-      mirror "http://cpan.metacpan.org/authors/id/E/EX/EXODIST/Test-Simple-1.302219.tar.gz"
-      sha256 "420600911230de768427f6646758d89b6c07977b565e5b40118e5b8440dbb30b"
-    end
-
-    resource "ExtUtils::MakeMaker" do
-      url "https://cpan.metacpan.org/authors/id/B/BI/BINGOS/ExtUtils-MakeMaker-7.78.tar.gz"
-      mirror "http://cpan.metacpan.org/authors/id/B/BI/BINGOS/ExtUtils-MakeMaker-7.78.tar.gz"
-      sha256 "43b33c20f8d82dba7cc48f8cd702f8fc9811e9d07880886dfd31b7077bd4a3a6"
-    end
-  end
-
-  def configure_args
-    args = %W[
-      --prefix=#{prefix}
-      --openssldir=#{pkgetc}
-      --libdir=lib
-      no-docs
-    ]
-    on_linux do
-      args += (ENV.cflags || "").split
-      args += (ENV.cppflags || "").split
-      args += (ENV.ldflags || "").split
-    end
-    args
   end
 
   def install
-    if OS.linux?
-      ENV.prepend_create_path "PERL5LIB", buildpath/"lib/perl5"
-      ENV.prepend_path "PATH", buildpath/"bin"
-
-      %w[ExtUtils::MakeMaker Test::Harness Test::More].each do |r|
-        resource(r).stage do
-          system "perl", "Makefile.PL", "INSTALL_BASE=#{buildpath}"
-          system "make", "PERL5LIB=#{ENV["PERL5LIB"]}", "CC=#{ENV.cc}"
-          system "make", "install"
-        end
-      end
-    end
-
-    # This ensures where Homebrew's Perl is needed the Cellar path isn't
-    # hardcoded into OpenSSL's scripts, causing them to break every Perl update.
-    # Whilst our env points to opt_bin, by default OpenSSL resolves the symlink.
-    ENV["PERL"] = Formula["perl"].opt_bin/"perl" if which("perl") == Formula["perl"].opt_bin/"perl"
+    configure_args = %W[
+      --prefix=#{prefix}
+      --openssldir=#{pkgetc}
+      --libdir=lib
+    ]
 
     arch_args = []
     if OS.mac?
@@ -86,29 +54,54 @@ class OpensslAT4 < Formula
     end
 
     pkgetc.mkpath
-    system "perl", "./Configure", *(configure_args + arch_args)
+    system "perl", "./Configure", *configure_args, *arch_args
     system "make"
     system "make", "install", "MANDIR=#{man}", "MANSUFFIX=ssl"
-    # AF_ALG support isn't always enabled (e.g. some containers), which breaks the tests.
-    # AF_ALG is a kernel feature and failures are unlikely to be issues with the formula.
-    system "make", "HARNESS_JOBS=#{ENV.make_jobs}", "test", "TESTS=-test_afalg"
+    system "make", "HARNESS_JOBS=#{ENV.make_jobs}", "test" if build.bottle?
+
+    # Remove HTML copies of manpages
+    rm_r(share/"doc/openssl/html")
+
+    # Compress manpages to reduce installation size
+    # TODO: brew should compress manpages by default similar to Arch, Debian and Fedora
+    symlinks, manpages = man.glob("man*/*ssl").select(&:file?).partition(&:symlink?)
+    Utils::Gzip.compress(*manpages)
+    symlinks.each do |symlink|
+      ln_s "#{symlink.readlink}.gz", "#{symlink}.gz"
+      rm(symlink)
+    end
+
+    # OpenHarmony: the device's shared storage is case-insensitive, but OpenSSL
+    # installs manpage aliases that differ only in case (e.g. `OSSL_trace_enabled`
+    # and `OSSL_TRACE_ENABLED`, or `OPENSSL_version_major` and
+    # `OPENSSL_VERSION_MAJOR`). On case-insensitive storage those collapse to a
+    # single path, which breaks pouring the bottle, so keep only one of each set.
+    # https://atomgit.com/Harmonybrew/homebrew-core/issues/15
+    if OS.ohos?
+      man.glob("man*/*").select(&:file?).group_by { |path| path.to_s.downcase }.each_value do |paths|
+        next if paths.length < 2
+
+        # Prefer the real page over a pure alias (symlink).
+        keep = paths.find { |path| !path.symlink? } || paths.first
+        (paths - [keep]).each { |path| rm(path) }
+      end
+    end
 
     # Prevent `brew` from pruning the `certs` and `private` directories.
     touch %w[certs private].map { |subdir| pkgetc/subdir/".keepme" }
   end
 
-  def post_install
-    rm(pkgetc/"cert.pem") if (pkgetc/"cert.pem").exist?
-    pkgetc.install_symlink Formula["ca-certificates"].pkgetc/"cert.pem"
+  post_install_steps do
+    symlink "{{etc}}/ca-certificates/cert.pem", "{{pkgetc}}/cert.pem", overwrite: true
   end
 
   def caveats
     <<~EOS
-      To add additional certificates, place .pem files in
+      To add additional certificates, place .pem, .crt, .cer, or .crl files in
         #{pkgetc}/certs
 
       and run
-        #{opt_bin}/c_rehash
+        #{bin}/openssl rehash #{pkgetc}/certs
     EOS
   end
 
