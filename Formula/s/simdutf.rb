@@ -4,7 +4,8 @@ class Simdutf < Formula
   url "https://github.com/simdutf/simdutf/archive/refs/tags/v9.2.1.tar.gz"
   sha256 "582f9d0dcf578f6d4766fa29ea12a7f2f02bd3c6ad9e0cf35a8e0ec8478eba4b"
   license any_of: ["Apache-2.0", "MIT"]
-  compatibility_version 3
+  revision 1
+  compatibility_version 6
   head "https://github.com/simdutf/simdutf.git", branch: "master"
 
   livecheck do
@@ -13,7 +14,7 @@ class Simdutf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fe9d34a9a40ee56b04909bed5821fbe4c3e1bfdf0a88f002c787169562f50a1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a069d7699e29cfc4bc18344c23a236a1d472dc85010a2c863069e0db1d1d18b"
   end
 
   depends_on "aklomp-base64" => :build
@@ -22,7 +23,21 @@ class Simdutf < Formula
 
   uses_from_macos "python" => :build
 
+  # OHOS's libc++ does not provide `std::atomic_ref`, so simdutf does not
+  # expose its atomic base64 API. The `benchmark_base64` target is still built
+  # with C++20 and unconditionally references that API, which breaks the build.
+  # Backport the upstream guard fix so the benchmark is skipped when the atomic
+  # API is unavailable.
+  if OS.ohos?
+    patch do
+      file "Patches/simdutf/0001-atomic-base64-benchmark-requires-atomic-ref.patch"
+    end
+  end
+
+  deny_network_access!
+
   def install
+    # C++20 is needed by `node`
     args = %W[
       -DBUILD_SHARED_LIBS=ON
       -DCMAKE_INSTALL_RPATH=#{rpath}
@@ -30,6 +45,7 @@ class Simdutf < Formula
       -DCPM_LOCAL_PACKAGES_ONLY=ON
       -DPython3_EXECUTABLE=#{which("python3")}
       -DSIMDUTF_BENCHMARKS=ON
+      -DSIMDUTF_CXX_STANDARD=20
     ]
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
