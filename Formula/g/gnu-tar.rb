@@ -9,7 +9,7 @@ class GnuTar < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "99ad644f1529a5492b9e0436138e9aced745bc58f5a08649a1b1cd8bce64683a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a8653d78c56665759e78420a0cdb94548ed2391c99466022469f87ff4b774fd"
   end
 
   head do
