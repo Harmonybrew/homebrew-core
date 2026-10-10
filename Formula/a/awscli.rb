@@ -10,10 +10,10 @@ class Awscli < Formula
   head "https://github.com/aws/aws-cli.git", branch: "v2"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "34b88904ea28ea6367aacf194acf3818203499d1da8f104bf78eb1278e30e6dd"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a78e219d3c0dc12530810798517e41c07e5bf4f09bd6fb4050efb3706ffe5c46"
   end
 
-  depends_on "cmake" => :build
   depends_on "aws-c-auth"
   depends_on "aws-c-cal"
   depends_on "aws-c-common"
@@ -23,16 +23,11 @@ class Awscli < Formula
   depends_on "aws-c-mqtt"
   depends_on "aws-c-s3"
   depends_on "aws-checksums"
-  depends_on "openssl@3"
   depends_on "python@3.14"
 
-  uses_from_macos "libffi"
   uses_from_macos "mandoc"
 
   pypi_packages extra_packages: "flit-core"
-
-  # Building `awscrt` from source needs the pip build environment to reach PyPI.
-  allow_network_access! :build
 
   resource "awscrt" do
     url "https://files.pythonhosted.org/packages/bb/02/2a724318c05aa0e6e74e2537e3a841097ad2aeb737bdc27c6a74ce72358f/awscrt-0.36.4.tar.gz"
@@ -99,13 +94,14 @@ class Awscli < Formula
     sha256 "4d478375d31bc5395a3c55c40ccdf3354688364cd61c4f6adacaa9215d0b3605"
   end
 
-  def python3
-    which("python3.14")
-  end
+  # downloads wheels during build
+  allow_network_access! :build
 
   def install
     ENV["AWS_CRT_BUILD_USE_SYSTEM_LIBCRYPTO"] = "1"
     ENV["AWS_CRT_BUILD_USE_SYSTEM_LIBS"] = "1"
+    # Avoid overlinking to aws-c-* indirect dependencies
+    ENV.append "LDFLAGS", "-Wl,-dead_strip_dylibs" if OS.mac?
 
     venv = virtualenv_create(libexec, python3, system_site_packages: false)
     venv.pip_install resources
@@ -116,14 +112,14 @@ class Awscli < Formula
     rm bin.glob("{aws.cmd,aws_bash_completer,aws_zsh_completer.sh}")
     bash_completion.install "bin/aws_bash_completer"
     zsh_completion.install "bin/aws_zsh_completer.sh"
-    (zsh_completion/"_aws").write <<~EOS
+    (zsh_completion/"_aws").write <<~ZSH
       #compdef aws
       _aws () {
         local e
         e=$(dirname ${funcsourcetrace[1]%:*})/aws_zsh_completer.sh
         if [[ -f $e ]]; then source $e; fi
       }
-    EOS
+    ZSH
   end
 
   def caveats
