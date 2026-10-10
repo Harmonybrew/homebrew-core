@@ -7,6 +7,10 @@ class Maturin < Formula
   revision 2
   head "https://github.com/PyO3/maturin.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "01a3cbb9ff9cfbce47048806287f789b7dba07523ef5fb09e16e93a1b95e18c7"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => [:build, :test]
   depends_on "python@3.15" => :test
