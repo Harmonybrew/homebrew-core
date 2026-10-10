@@ -14,6 +14,10 @@ class Duck < Formula
 
   no_autobump! because: :incompatible_version_format
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "56233b7da7736cb3d29d032ed1a6c5d3d13afd0dcf1683ae562a275f58c46005"
+  end
+
   depends_on "ant" => :build
   depends_on "maven" => :build
   depends_on "pkgconf" => :build
