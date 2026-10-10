@@ -16,11 +16,13 @@ class Expat < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cfae26f47e0bf46fd35b982c861b7bbe2ed4a0cf9d4004c66c178b1a8860e89b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b966488d5004145b11ed6d43c503d718030c4ced47304b5c5b35833fad06abf"
   end
 
   head do
     url "https://github.com/libexpat/libexpat.git", branch: "master"
+
     depends_on "autoconf" => :build
     depends_on "automake" => :build
     depends_on "docbook2x" => :build
@@ -29,12 +31,15 @@ class Expat < Formula
 
   keg_only :provided_by_macos
 
+  deny_network_access!
+
   def install
-    cd "expat" if build.head?
-    system "autoreconf", "-fiv" if build.head?
-    args = ["--mandir=#{man}"]
-    args << "--with-docbook" if build.head?
-    system "./configure", *std_configure_args, *args
+    if build.head?
+      cd "expat"
+      system "./buildconf.sh"
+      args = ["--with-docbook"]
+    end
+    system "./configure", *args, *std_configure_args
     system "make", "install"
   end
 
