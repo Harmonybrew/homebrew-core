@@ -2,36 +2,44 @@ class Pkgconf < Formula
   desc "Package compiler and linker metadata toolkit"
   homepage "https://github.com/pkgconf/pkgconf"
   url "https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.7.tar.xz"
-  mirror "https://fossies.org/linux/misc/pkgconf-3.0.7.tar.xz"
+  mirror "https://github.com/pkgconf/pkgconf/releases/download/pkgconf-3.0.7/pkgconf-3.0.7.tar.xz"
   mirror "http://fresh-center.net/linux/misc/pkgconf-3.0.7.tar.xz"
   sha256 "c926ff491cbd9a331a589160811bd97ab1749b4d5198a519338f2cdfabe6940a"
   license "ISC"
-  revision 1
-  compatibility_version 1
+  revision 2
+  compatibility_version 2
 
   livecheck do
     url "https://distfiles.ariadne.space/pkgconf/"
-    regex(/href=.*?pkgconf[._-]v?(\d+(?:\.\d+)+)\.t/i)
+    regex(/href=.*?pkgconf[._-]v?(\d+\.\d+(?:\.[1-8]?\d(?:\.\d+)*)?)\.t/i)
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "13ec6405c4163d44378163f343f77dd702f7a3d4db360ee44bc9f1d60cc86d6c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "49e18865276199c92cb19ced12cbbac08345e1b26b90347cfde2e4b41fc1768f"
   end
 
   head do
-    url "https://github.com/pkgconf/pkgconf.git", branch: "master"
+    url "https://github.com/pkgconf/pkgconf.git", branch: "main"
 
-    depends_on "autoconf" => :build
-    depends_on "automake" => :build
-    depends_on "libtool" => :build
+    # Using a resource to avoiding dependency tree from brew `meson` or `muon`.
+    # The version should align to available HTTP mirror rather than latest.
+    # TODO: check on mirrors in future if better alternatives are available.
+    resource "muon" do
+      url "https://muon.build/releases/v0.6.0/muon-v0.6.0.tar.gz"
+      mirror "https://pkg.freebsd.org/ports-distfiles/muon/0.6.0/muon-v0.6.0.tar.gz"
+      mirror "http://pkg.freebsd.org/ports-distfiles/muon/0.6.0/muon-v0.6.0.tar.gz"
+      sha256 "90a8428bc2178c59b9f7ddd1cb1cc6355f4df0c3ac023f7eefd159ae4f054024"
+
+      livecheck do
+        url "https://raw.githubusercontent.com/freebsd/freebsd-ports/refs/heads/main/devel/muon/distinfo"
+        regex(/muon[._-]v?(\d+(?:\.\d+)+)\.t/i)
+      end
+    end
   end
 
-  def install
-    if build.head?
-      ENV["LIBTOOLIZE"] = "glibtoolize"
-      system "./autogen.sh"
-    end
+  deny_network_access!
 
+  def install
     pc_path = %W[
       #{HOMEBREW_PREFIX}/lib/pkgconfig
       #{HOMEBREW_PREFIX}/share/pkgconfig
@@ -46,16 +54,38 @@ class Pkgconf < Formula
       ["#{HOMEBREW_LIBRARY}/Homebrew/os/linux/pkgconfig"]
     end
 
-    args = %W[
-      --disable-silent-rules
-      --with-pkg-config-dir=#{pc_path.uniq.join(File::PATH_SEPARATOR)}
-      --with-system-includedir=#{MacOS.sdk_path_if_needed if OS.mac?}/usr/include
-      --with-system-libdir=/usr/lib
-    ]
+    if build.head?
+      # Autotools build is planned for removal in pkgconf 3.1
+      resource("muon").stage do
+        args = ["-Dauto_features=disabled"]
+        system "./bootstrap.sh", "build"
+        system "build/muon-bootstrap", "meson", "setup", "build", *args, *std_meson_args(prefix: buildpath/"muon")
+        system "build/muon-bootstrap", "-C", "build", "samu"
+        system "build/muon", "-C", "build", "install"
+        ENV.prepend_path "PATH", buildpath/"muon/bin"
+      end
 
-    system "./configure", *args, *std_configure_args
-    system "make"
-    system "make", "install"
+      args = %W[
+        -Dwith-pkg-config-dir=#{pc_path.uniq.join(File::PATH_SEPARATOR)}
+        -Dwith-system-includedir=#{MacOS.sdk_path if OS.mac?}/usr/include
+        -Dwith-system-libdir=/usr/lib
+      ]
+
+      system "muon", "meson", "setup", "build", *args, *std_meson_args
+      system "muon", "-C", "build", "samu"
+      system "muon", "-C", "build", "install"
+    else
+      args = %W[
+        --disable-silent-rules
+        --with-pkg-config-dir=#{pc_path.uniq.join(File::PATH_SEPARATOR)}
+        --with-system-includedir=#{MacOS.sdk_path if OS.mac?}/usr/include
+        --with-system-libdir=/usr/lib
+      ]
+
+      system "./configure", *args, *std_configure_args
+      system "make"
+      system "make", "install"
+    end
 
     # Make `pkgconf` a drop-in replacement for `pkg-config` by adding symlink[^1].
     # Similar to Debian[^2], Fedora, ArchLinux and MacPorts.
