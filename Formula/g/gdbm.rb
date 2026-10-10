@@ -10,7 +10,8 @@ class Gdbm < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d056a90ed37bb0146ae926a5d8944c415fd91725a8c03bf8ca5b535d9feead9e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9974e56c4f7a0ae6cc602a0486dc70e7e0349959cd5883d4ed50e97b894fc064"
   end
 
   def install
