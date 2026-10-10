@@ -7,7 +7,8 @@ class Gptscript < Formula
   head "https://github.com/gptscript-ai/gptscript.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac9448a56ac92315776c6372e37d2b8c0296905d13b515abf16cae062345c744"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "afb064c57ba2bb57c185b778965e6946496715b49fd966551c27b2b4e3928937"
   end
 
   deprecate! date: "2026-07-17", because: :repo_archived
