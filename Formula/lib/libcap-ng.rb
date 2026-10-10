@@ -8,7 +8,8 @@ class LibcapNg < Formula
   head "https://github.com/stevegrubb/libcap-ng.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "29d84508141478757a0dbcac0492d324f07bdeaf7d8878d813073e20c8cf9082"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed95a1cf0cb10aaf82fe3137c067bf6fa322b9ce84b9af97e919941d523a5c86"
   end
 
   depends_on "autoconf" => :build
@@ -21,15 +22,16 @@ class LibcapNg < Formula
   depends_on "swig" => :build
   depends_on :linux
 
-  def python3
-    "python3.14"
-  end
-
   def install
     system "./autogen.sh"
+    # OpenHarmony's sysroot does not provide <linux/capability.h> on the
+    # compiler's default include search path, so point configure at the SDK's
+    # copy explicitly.
+    configure_args = []
+    configure_args << "--with-capability-header=/opt/ohos-sdk/ohos/native/sysroot/usr/include/linux/capability.h" if OS.ohos?
     system "./configure", "--disable-silent-rules",
                           "--with-python3",
-                          "--with-capability-header=/opt/ohos-sdk/ohos/native/sysroot/usr/include/linux/capability.h",
+                          *configure_args,
                           *std_configure_args
     system "make", "install", "py3execdir=#{prefix/Language::Python.site_packages(python3)}"
   end
