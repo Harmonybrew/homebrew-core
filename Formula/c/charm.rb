@@ -7,15 +7,28 @@ class Charm < Formula
   head "https://github.com/juju/charmstore-client.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6a82bb722aafe20f56c5bc197a4bf305faff1ac477a9b2af98b94000c7c32e3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4bfe2ceafec5b1a827e8e20a0a1b13a5f6f2ea1ba0245a49a2aa65a017ef82e7"
   end
 
   depends_on "breezy" => :build
-  depends_on "go" => :build
+  # Go 1.27 dropped bzr support: https://github.com/golang/go/issues/78090
+  depends_on "go@1.26" => :build
 
-  def install
+  deny_network_access!
+
+  def fetch
     # Charm requires bzr (bazaar vcs) for fetching launchpad.net/lpad Go module.
     ENV["GOVCS"] = "launchpad.net:bzr"
+    if OS.ohos?
+      # launchpad.net is unreachable from OpenHarmony build networks, so resolve
+      # the bzr-only module through a proxy that still mirrors it.
+      ENV["GOPROXY"] = "https://proxy.golang.org,https://goproxy.cn,direct"
+    end
+    system "go", "mod", "download"
+  end
+
+  def install
     system "go", "build", *std_go_args, "./cmd/charm"
   end
 
