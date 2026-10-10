@@ -28,7 +28,8 @@ class Openjpeg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "06109ff8e0e8f804ec06dcf4e0aa11a2fc4470eb04732f09704415852b268858"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e751140d0b5c0b109884aa171f060c93b82bfd2bf66d290ffc07d2d2331f709"
   end
 
   depends_on "cmake" => :build
