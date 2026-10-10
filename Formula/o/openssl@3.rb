@@ -15,7 +15,8 @@ class OpensslAT3 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b7b9a69f1e174de59e540bef751f05719e23e060b0ac96ab7185d6886382b68"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae1d5bf9252d65d86053e68d7c91fc9d0066016bce50662ce4a32a0b0e954ef2"
   end
 
   keg_only :versioned_formula
