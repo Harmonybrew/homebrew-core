@@ -7,6 +7,10 @@ class Cryptography < Formula
   compatibility_version 2
   head "https://github.com/pyca/cryptography.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "79d3b1efb68b8e4648017103ef9ff417bbb27f73c3e605be4ec711376ba732ee"
+  end
+
   depends_on "maturin" => :build
   depends_on "pkgconf" => :build
   depends_on "python-setuptools" => :build
