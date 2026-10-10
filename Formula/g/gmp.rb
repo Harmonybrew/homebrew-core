@@ -2,7 +2,7 @@ class Gmp < Formula
   desc "GNU multiple precision arithmetic library"
   homepage "https://gmplib.org/"
   # gmplib.org blocks GitHub server IPs, so it should not be the primary URL
-  url "https://ftpmirror.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz"
+  url "https://ftpmirror.gnu.org//gmp/gmp-6.3.0.tar.xz"
   mirror "https://gmplib.org/download/gmp/gmp-6.3.0.tar.xz"
   sha256 "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
   license any_of: ["LGPL-3.0-or-later", "GPL-2.0-or-later"]
@@ -16,7 +16,8 @@ class Gmp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e795a4189c28c2f7ce434e26b5cb4df005ce483f5e2f71573156017f6f93901e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b14852463a7b66c18a6e515588b927ad85cfe9c3ce555315dbfeb39ad43d2263"
   end
 
   depends_on "autoconf" => :build
@@ -24,6 +25,8 @@ class Gmp < Formula
   depends_on "libtool" => :build
 
   uses_from_macos "m4" => :build
+
+  deny_network_access!
 
   def install
     if build.head?
@@ -36,7 +39,7 @@ class Gmp < Formula
     end
 
     # Enable --with-pic to avoid linking issues with the static library
-    args = std_configure_args + %w[--enable-cxx --with-pic]
+    args = %w[--enable-cxx --with-pic]
 
     cpu = Hardware::CPU.arm? ? "aarch64" : Hardware.oldest_cpu
     if OS.mac?
@@ -46,7 +49,7 @@ class Gmp < Formula
       args << "ABI=32" if Hardware::CPU.is_32_bit?
     end
 
-    system "./configure", *args
+    system "./configure", *args, *std_configure_args
     system "make"
     system "make", "check"
     system "make", "install"
