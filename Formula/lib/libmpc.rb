@@ -9,7 +9,8 @@ class Libmpc < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8f7b346cd51ab795dca2c80909062967a1469e52927d96f787530478ab4577f"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d4eed30f7165ad9bf9706ca0c7c310997a6e0948e3178c07f0577da1e7ed7ca"
   end
 
   head do
