@@ -12,6 +12,10 @@ class PythonAT313 < Formula
     regex(%r{href=.*?/Python[._-]v?(3\.13(?:\.\d+)*)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ebd2a0aae305d2966bc2858b98571987b4e946012b9f7c370bc4a5d42a5fcee"
+  end
+
   # https://devguide.python.org/versions/#versions
   deprecate! date: "2029-11-01", because: :deprecated_upstream
   disable! date: "2030-11-01", because: :deprecated_upstream
