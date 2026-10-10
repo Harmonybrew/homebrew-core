@@ -13,7 +13,8 @@ class LibgpgError < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9cc0bb39cf1a69acb56f3b7215566676c08e0c41cbecc61dca9092cc9490c355"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0230804fb9c8da75fd94c59ecb1dc81f3433efef737f740847f40d45da48fe43"
   end
 
   on_macos do
@@ -23,11 +24,15 @@ class LibgpgError < Formula
   def install
     # NOTE: gpg-error-config is deprecated upstream, so we should remove this at some point.
     # https://dev.gnupg.org/T5683
+    # OHOS/musl: gnulib's weak-symbol detection is not reliable here, so force
+    # gl_cv_have_weak=no on HarmonyOS. Other platforms keep the upstream configure line.
+    configure_args = []
+    configure_args << "gl_cv_have_weak=no" if OS.ohos?
     system "./configure", *std_configure_args,
                           "--disable-silent-rules",
                           "--enable-install-gpg-error-config",
                           "--enable-static",
-                          "gl_cv_have_weak=no"
+                          *configure_args
     system "make", "install"
 
     # avoid triggering mandatory rebuilds of software that hard-codes this path
