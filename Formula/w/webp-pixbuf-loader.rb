@@ -7,7 +7,8 @@ class WebpPixbufLoader < Formula
   head "https://github.com/aruiz/webp-pixbuf-loader.git", branch: "mainline"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2355940299ef16213e0135ce5a986a9b7a0e52f7db5fa68aee9033f61c226629"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dcac1b179a4efe1fe088bedad34f6576a4ef5dbd9769ea400ba6b9b7c89ddf26"
   end
 
   depends_on "meson" => :build
