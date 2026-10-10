@@ -18,7 +18,8 @@ class Glib < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9d0d3ba7edc1a6f6ce4e5c5ec6589063ad66da01f60337edda01bfdc333a326"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "52ed7f46d480376c431597e97db90ffc9b1596680e7b9d622c0cf62f6caeb0d6"
   end
 
   depends_on "bison" => :build # for gobject-introspection
