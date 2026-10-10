@@ -9,7 +9,8 @@ class Diffutils < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cced0000899dc3034c1b9b334056aafdc0ce9fb5abd05d3a7c1ac43f988bd2c6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1aea03a25463b71e0f5ebe5c2a5ec2b15d564bbe25450e1fed554956a7ca2657"
   end
 
   deny_network_access!
