@@ -9,7 +9,8 @@ class GnuSed < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce682c0cc37e3647c3587091e1e20432fcef0c9560056dd230d147d67d09b973"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae4e1941aa39815f19b7fb2850e087ae3fee3cc79e618d42b962b124420a9627"
   end
 
   deny_network_access!
