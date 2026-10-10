@@ -11,7 +11,7 @@ class Xmltoman < Formula
   revision 4
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bca4bd0868b45fbd31751e5dea582ff114f42e257c9404537d02f82476cc0cdc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "025a5bc274f20a77fc3a1462af17630f991db21770a42226c5d760fc4dcb2d98"
   end
 
   uses_from_macos "expat"
