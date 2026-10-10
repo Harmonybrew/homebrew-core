@@ -15,7 +15,7 @@ class Perl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ea58748750729090de096fdfcfecc79e38ce9fed6d4d84d474802eebe861d1e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1bea0b6c9ce451552d7c793c3c0c3dbe9b2ffc9acf06d02cca2bc4a03fc14089"
   end
 
   depends_on "gdbm"
