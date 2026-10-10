@@ -8,6 +8,10 @@ class Libvpx < Formula
   compatibility_version 1
   head "https://chromium.googlesource.com/webm/libvpx.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ffeecb290b0c06714e47b9614d616e8b8db4ecc6a044a04e8bb236c1639a981b"
+  end
+
   on_intel do
     depends_on "nasm" => :build
   end
