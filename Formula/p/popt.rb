@@ -2,7 +2,6 @@ class Popt < Formula
   desc "Library like getopt(3) with a number of enhancements"
   homepage "https://github.com/rpm-software-management/popt"
   url "https://ftp.osuosl.org/pub/rpm/popt/releases/popt-1.x/popt-1.19.tar.gz"
-  mirror "http://ftp.rpm.org/popt/releases/popt-1.x/popt-1.19.tar.gz"
   sha256 "c25a4838fc8e4c1c8aacb8bd620edb3084a3d63bf8987fdad3ca2758c63240f9"
   license "MIT"
   revision 1
@@ -18,12 +17,12 @@ class Popt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4af6da145ad1bb6f97c1b673f4261589af3c73d8b271ee82df8077763b6204e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8aed5c2a99b648ff19a9de1598429fb497a95fa1b62156cdd48ed2b1ac3509c"
   end
 
   def install
-    system "./configure", "--disable-debug", "--disable-dependency-tracking",
-                          "--prefix=#{prefix}"
+    system "./configure", *std_configure_args
     system "make", "install"
   end
 
