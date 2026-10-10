@@ -13,6 +13,11 @@ class PortableRuby < PortableFormula
     regex(/href=.*?ruby[._-]v?(\d+\.\d+\.(?:(?!0)\d+)(?:\.\d+)*)\.t/i)
   end
 
+  bottle do
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9bce7f8d89c1a136a94b07613c6191abd80cd383a6d8bf4acbed880be968e045"
+  end
+
   # OHOS: the tap patch below rewrites configure.ac, so the build must
   # regenerate configure and therefore needs autoconf.
   depends_on "autoconf" => :build if OS.ohos?
