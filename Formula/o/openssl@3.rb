@@ -64,11 +64,6 @@ class OpensslAT3 < Formula
       no-ssl3-method
       no-zlib
     ]
-
-    # Workaround for hmdfs
-    # https://atomgit.com/Harmonybrew/homebrew-core/issues/15
-    args << "no-docs" if OS.ohos?
-
     on_linux do
       args += (ENV.cflags || "").split
       args += (ENV.cppflags || "").split
@@ -117,6 +112,22 @@ class OpensslAT3 < Formula
     # `test_quick_tserver` intermittently fails on CI.
     # It has been reported upstream with no resolution in over a year, so we skip it.
     system "make", "HARNESS_JOBS=#{ENV.make_jobs}", "test", "TESTS=-test_afalg -test_quic_tserver" if build.bottle?
+
+    # OpenHarmony: the device's shared storage is case-insensitive, but OpenSSL
+    # installs manpage aliases that differ only in case (e.g. `OSSL_trace_enabled`
+    # and `OSSL_TRACE_ENABLED`, or `OPENSSL_version_major` and
+    # `OPENSSL_VERSION_MAJOR`). On case-insensitive storage those collapse to a
+    # single path, which breaks pouring the bottle, so keep only one of each set.
+    # https://atomgit.com/Harmonybrew/homebrew-core/issues/15
+    if OS.ohos?
+      man.glob("man*/*").select(&:file?).group_by { |path| path.to_s.downcase }.each_value do |paths|
+        next if paths.length < 2
+
+        # Prefer the real page over a pure alias (symlink).
+        keep = paths.find { |path| !path.symlink? } || paths.first
+        (paths - [keep]).each { |path| rm(path) }
+      end
+    end
 
     # Prevent `brew` from pruning the `certs` and `private` directories.
     touch %w[certs private].map { |subdir| openssldir/subdir/".keepme" }
