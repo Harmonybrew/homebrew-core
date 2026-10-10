@@ -8,7 +8,8 @@ class Gpatch < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2554c2365222ebe990730fc5b21075a540e4331c1e5ae95742f91a3d2221bb45"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "85e3d427df3b49f16967aa6c5d662da25bf89d1261b175e577637f11a799f013"
   end
 
   deny_network_access!
