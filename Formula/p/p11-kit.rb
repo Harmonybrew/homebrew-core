@@ -16,10 +16,15 @@ class P11Kit < Formula
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
   depends_on "ca-certificates"
-  depends_on "gettext"
+  # OHOS uses musl, which does not provide libintl, so gettext is still needed;
+  # upstream does not depend on it.
+  depends_on "gettext" if OS.ohos?
   depends_on "libtasn1"
 
   uses_from_macos "libffi"
+
+  # meson test runs a server so needs network access
+  allow_network_access! :build
 
   def install
     # https://bugs.freedesktop.org/show_bug.cgi?id=91602#c1
@@ -34,6 +39,7 @@ class P11Kit < Formula
 
     system "meson", "setup", "_build", *args, *std_meson_args
     system "meson", "compile", "-C", "_build", "--verbose"
+    system "meson", "test", "-C", "_build", "--timeout-multiplier=2" unless OS.ohos?
     system "meson", "install", "-C", "_build"
 
     # HACK: Work around p11-kit: couldn't load module: .../lib/pkcs11/p11-kit-trust.so
