@@ -1,21 +1,20 @@
 class Codesnap < Formula
   desc "Generates code snapshots in various formats"
   homepage "https://codesnap-docs.netlify.app/"
-  url "https://github.com/codesnap-rs/codesnap/archive/refs/tags/v0.13.4.tar.gz"
-  sha256 "47a249efd507c0e1dcd8122da1d263b2bf00dcedfa27eed976a02909cefe0725"
+  url "https://github.com/codesnap-rs/codesnap/archive/refs/tags/v0.14.0.tar.gz"
+  sha256 "21599899581c0a8dcdd3a8fcb30e212a521aa99bac35b9ad04ace2ae8059e256"
   license "MIT"
   head "https://github.com/codesnap-rs/codesnap.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d6789652e383583057d06b5caf2665fc029c0a8dd27fd27e66e2c5ff1ca7b3f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "36e744d0c832f68bdbdae66783e99cdb64d57c2aee524c1b066df5868828cdc0"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
   end
 
   deny_network_access!
