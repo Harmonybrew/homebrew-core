@@ -7,9 +7,10 @@ class Cutadapt < Formula
       tag:      "v5.2",
       revision: "ef852629f667637439f28761499bb56126e390a1"
   license "MIT"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd10c7f4c50556913393df960b41d564446759fefd9d355326df665ade9168f5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c59778174aa318910d40fd7d377adcf411c8b6157c09731ee467a0614bbfa06c"
   end
 
   depends_on "python@3.14"
