@@ -5,15 +5,11 @@ class Picoruby < Formula
       tag:      "4.0.5",
       revision: "604666ec366bd9c597756e3d671bfa4c378f165d"
   license "MIT"
+  revision 1
   head "https://github.com/picoruby/picoruby.git", branch: "master"
 
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6cf98654b34452fdb55575a31d4bcd9cbf24b19e858e34fe2f198ac9eb8243fc"
-  end
-
   depends_on "ruby" => :build # for numbered block parameter `_1'
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   deny_network_access!
 
