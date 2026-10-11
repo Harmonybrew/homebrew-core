@@ -1,10 +1,22 @@
 class CassandraCppDriver < Formula
   desc "DataStax C/C++ Driver for Apache Cassandra"
   homepage "https://docs.datastax.com/en/developer/cpp-driver/latest"
-  url "https://github.com/apache/cassandra-cpp-driver/archive/refs/tags/2.17.1.tar.gz"
-  sha256 "e6ab5f5c60a916dd6c0dd9a19a883a4a1ab3d6b4e95cab925a186fecff08344e"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/apache/cassandra-cpp-driver.git", branch: "trunk"
+
+  stable do
+    url "https://github.com/apache/cassandra-cpp-driver/archive/refs/tags/2.17.1.tar.gz"
+    sha256 "e6ab5f5c60a916dd6c0dd9a19a883a4a1ab3d6b4e95cab925a186fecff08344e"
+
+    # Backport support for OpenSSL 4
+    patch do
+      url "https://github.com/apache/cassandra-cpp-driver/commit/b01f0dcfbec419ffeaee31f9a61f4bc86f790dec.patch?full_index=1"
+      sha256 "b7d1aa90d4ad45cdfa119cfdc944ed1d7a0f743404dd242fed323be49a02417c"
+      type :backport
+      resolves "https://github.com/apache/cassandra-cpp-driver/pull/590"
+    end
+  end
 
   livecheck do
     url :stable
@@ -12,13 +24,12 @@ class CassandraCppDriver < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab6b4bcbc6fcf169f6ca1edce3af3729a19fff8c6ea7cf3f5eaf490ff6775d20"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d30f87ad3d0574b3c7c7c082018fe7cb6ed5c72bad966d6fe1ee14c02aaa86a3"
   end
 
   depends_on "cmake" => :build
   depends_on "libuv"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   on_linux do
     depends_on "pkgconf" => :build
