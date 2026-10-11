@@ -12,6 +12,10 @@ class Librdkafka < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "19d1d5d7e1e0167b91395cd5ec1c9c69f5471f58d8b9a25e2a2d010d005e3247"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "lz4"
   depends_on "lzlib"
