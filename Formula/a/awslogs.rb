@@ -9,6 +9,10 @@ class Awslogs < Formula
   revision 7
   head "https://github.com/jorgebastida/awslogs.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "23fc5e2dc97a18b4a4c9dda9488fa8229542b8eb139ff157709a54efa23ecc37"
+  end
+
   depends_on "python@3.15"
 
   on_linux do
