@@ -10,6 +10,10 @@ class Bagit < Formula
   version_scheme 1
   head "https://github.com/LibraryOfCongress/bagit-python.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1424e62a27f5dae1c4538eb73e5fa2cf61195a344c50ab7c22eb0bc073ef9eab"
+  end
+
   depends_on "python@3.15"
 
   def install
