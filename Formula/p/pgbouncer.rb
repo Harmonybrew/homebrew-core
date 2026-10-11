@@ -4,6 +4,7 @@ class Pgbouncer < Formula
   url "https://www.pgbouncer.org/downloads/files/1.26.0/pgbouncer-1.26.0.tar.gz"
   sha256 "afd25dd61ee6775d37b40629b87ce08736b3e6955f3057bb212e410fbf21c71d"
   license "ISC"
+  revision 1
 
   livecheck do
     url "https://www.pgbouncer.org/downloads/"
@@ -11,7 +12,7 @@ class Pgbouncer < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2727f5a979a25a382fadcdea05180e3fdfdd70ae1015814781acd2b5ee4217e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f727fccdb41bf784989cc05ba30d13042aebf8d40db334b2d48661c72ee41176"
   end
 
   head do
@@ -25,7 +26,7 @@ class Pgbouncer < Formula
   depends_on "pandoc" => :build
   depends_on "pkgconf" => :build
   depends_on "libevent"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "python" => :build
 
