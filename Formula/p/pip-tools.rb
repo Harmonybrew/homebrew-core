@@ -8,6 +8,10 @@ class PipTools < Formula
   license "BSD-3-Clause"
   head "https://github.com/jazzband/pip-tools.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "98a886153f89851f8f18bb5f47fcff38e1bbb8ef40002ce5c9a85e4893915575"
+  end
+
   depends_on "python@3.15"
 
   resource "build" do
