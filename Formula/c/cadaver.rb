@@ -11,6 +11,10 @@ class Cadaver < Formula
     regex(/href=.*?cadaver[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8f53003f7fc80dd5089ce884e0ee72bac47d7d4927ea41fd39429f23d44aca8"
+  end
+
   head do
     url "https://github.com/notroj/cadaver.git", branch: "master"
 
