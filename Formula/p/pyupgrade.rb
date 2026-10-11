@@ -3,13 +3,13 @@ class Pyupgrade < Formula
 
   desc "Upgrade syntax for newer versions of Python"
   homepage "https://github.com/asottile/pyupgrade"
-  url "https://files.pythonhosted.org/packages/7f/a1/dc63caaeed232b1c58eae1b7a75f262d64ab8435882f696ffa9b58c0c415/pyupgrade-3.21.2.tar.gz"
-  sha256 "1a361bea39deda78d1460f65d9dd548d3a36ff8171d2482298539b9dc11c9c06"
+  url "https://files.pythonhosted.org/packages/4a/3b/729d6a29209ff0d16726f3623177c7cfb23f190d3c25bb61e651dd55d371/pyupgrade-3.22.0.tar.gz"
+  sha256 "6889a7be7f0d0ea3119789bc50086a008a91ed6c46005a030f8928b501550425"
   license "MIT"
   head "https://github.com/asottile/pyupgrade.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed15abca855cf1f27e41fffbcd1bbfa40a3a5793c02bc24c41a1dee69bb57819"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "be7c5231640df4ed95913be64dc8c4be5f5bdb9ab9a452a7076c2b2adcda3b32"
   end
 
   depends_on "python@3.14"
