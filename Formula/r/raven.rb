@@ -8,6 +8,10 @@ class Raven < Formula
   license "Apache-2.0"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8bb57439dcadfc3a189c2ed96c7eff8b537f825b643997b3936f24fc432f5be4"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
   depends_on "python@3.14"
