@@ -8,6 +8,10 @@ class Livereload < Formula
   license "BSD-3-Clause"
   revision 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0fc1f5da7ff09efe2f602f7da24c438154b2b5ccb58c9e7d59a81214dfc2ea0"
+  end
+
   depends_on "python@3.14"
 
   resource "tornado" do
