@@ -6,11 +6,8 @@ class Offlineimap < Formula
   url "https://github.com/OfflineIMAP/offlineimap3/archive/refs/tags/v8.0.3.tar.gz"
   sha256 "967a8ca24e5f665cd22941ba1173db10cbd908085ec22ab9b0e4a64c94007d85"
   license "GPL-2.0-or-later"
+  revision 1
   head "https://github.com/OfflineIMAP/offlineimap3.git", branch: "master"
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a1883e6a3609c8290f49f01b089ae88daf2d9f32c4437bf50e0ed8fbe7d988d"
-  end
 
   depends_on "certifi"
   depends_on "python@3.14"
@@ -33,6 +30,7 @@ class Offlineimap < Formula
     patch do
       url "https://github.com/jazzband/imaplib2/commit/da0097f6b421c4b826416ea09b4802c163391330.patch?full_index=1"
       sha256 "ff60f720cfc61bfee9eec0af4d79d307e3a8703e575a19c18d05ef3477cf3a64"
+      type :backport
     end
   end
 
