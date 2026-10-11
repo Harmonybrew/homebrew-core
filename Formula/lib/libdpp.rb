@@ -6,6 +6,10 @@ class Libdpp < Formula
   license "Apache-2.0"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd3efb2aee0d4c87d538acd9c0db7b9ebec59db6425f87066ece33a61977bee4"
+  end
+
   depends_on "cmake" => :build
   depends_on "nlohmann-json" => :build
   depends_on "openssl@4"
