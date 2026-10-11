@@ -6,13 +6,13 @@ class Chardet < Formula
   url "https://files.pythonhosted.org/packages/b1/51/cd61c567092a6cec796144510a68aff158ebfc1df82950a45bae65f28413/chardet-7.6.0.tar.gz"
   sha256 "93d9df6089ded42ed1fe9f57e272c0b74bd0464d45c0c7d50f09f26f31105c3c"
   license "0BSD"
+  revision 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dbdce55b17e49b62e603e3dc654767c7999e40a4e4c08750594c29a5ecb21682"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f80087ad6da0ac522b5fc9ff4123ecd94d7175336e94f8d194f7f629543e0e7f"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   def install
     virtualenv_install_with_resources
