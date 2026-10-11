@@ -7,6 +7,10 @@ class Apprise < Formula
   sha256 "8cae8ae5877b9cfd1dddffc17ac1e50f780ab6bdf948f95215e2466ef7230565"
   license "BSD-3-Clause"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f6b561dcf5f03a7573a7eb1a6d18db18cb58ff6604ce7456b78355549cb5e2b"
+  end
+
   depends_on "certifi"
   depends_on "libyaml"
   depends_on "python@3.15"
