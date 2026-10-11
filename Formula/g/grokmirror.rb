@@ -9,6 +9,10 @@ class Grokmirror < Formula
   revision 8
   head "https://github.com/mricon/grokmirror.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f40f83093b36c8baf65ca6799122b142ec444701cae5ed30b6e06446f2a8718d"
+  end
+
   depends_on "certifi"
   depends_on "python@3.15"
 
