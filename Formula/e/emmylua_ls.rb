@@ -8,6 +8,10 @@ class EmmyluaLs < Formula
   revision 1
   head "https://github.com/EmmyLuaLs/emmylua-analyzer-rust.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "be5df44238fe548bbb9ee75e1048e6c9bb8b8e1676974760a24eb74d7b51468d"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
