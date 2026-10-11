@@ -11,6 +11,10 @@ class Libomp < Formula
     regex(/^llvmorg[._-]v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7e669542b2dc5978648583c48cff6eb309203a36ec8cc480b39cd1d62075334c"
+  end
+
   # Ref: https://github.com/Homebrew/homebrew-core/issues/112107
   keg_only "it can override GCC headers and result in broken builds"
 
