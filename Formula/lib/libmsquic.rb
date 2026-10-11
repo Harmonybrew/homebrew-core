@@ -2,8 +2,8 @@ class Libmsquic < Formula
   desc "Cross-platform, C implementation of the IETF QUIC protocol"
   homepage "https://github.com/microsoft/msquic"
   url "https://github.com/microsoft/msquic.git",
-      tag:      "v2.6.1",
-      revision: "a01333cf7c2659cce0ff03ef3f21e1ff15bb5b83"
+      tag:      "v2.6.2",
+      revision: "819ab74f851ee168504cbc392ec32e7bed1d82e9"
   license "MIT"
 
   livecheck do
@@ -12,7 +12,7 @@ class Libmsquic < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "43ecf030cb7c41ce45c3f1a6dea33ee82af066f855459fa87777d021f3437880"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2f7da4dc103017e38c8b68513f40e4c8e50c93d8f7b1e368e1c2c980d944891"
   end
 
   depends_on "cmake" => :build
