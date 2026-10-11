@@ -9,6 +9,10 @@ class Dotdrop < Formula
   revision 1
   head "https://github.com/deadc0de6/dotdrop.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "10062de426b651698684067f5c0f08fdf1d2582cff80f06087d0081093b17e34"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "libmagic" => :no_linkage
   depends_on "python@3.15"
