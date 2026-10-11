@@ -7,6 +7,10 @@ class Cai < Formula
   revision 1
   head "https://github.com/ad-si/cai.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27267a0479492bcd766de94e7853b826ba23b76999486f777491b856a428a970"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
