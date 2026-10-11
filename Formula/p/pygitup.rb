@@ -3,12 +3,12 @@ class Pygitup < Formula
 
   desc "Nicer 'git pull'"
   homepage "https://github.com/msiemens/PyGitUp"
-  url "https://files.pythonhosted.org/packages/45/19/b3f4b5adbb9e0118d858d8ede758da325a45ba105ed33eb37eca7668cad9/git_up-2.5.0.tar.gz"
-  sha256 "7341db24c27add12cc16ac7ce048c1a9a851d945b0be4d8a48f93c8b1a69f83f"
+  url "https://files.pythonhosted.org/packages/3d/ac/a0830d6398ef627770e8acdf74dc616875a543efd6b5fea14894bde66d84/git_up-2.6.0.tar.gz"
+  sha256 "288db38c4b11652c865c612a1203428aecbc58f64f4a7f724b9dde3a4a1432cb"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6985440efbe4b0dc1d572b9e10a313604ce72a974e13e044624b0f5c10d6c0a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a76dd6e3e7b38c40141f9bb92ba94faeeec72e4babab72f3bd201eb352d4f8ec"
   end
 
   depends_on "python@3.14"
@@ -24,8 +24,8 @@ class Pygitup < Formula
   end
 
   resource "gitpython" do
-    url "https://files.pythonhosted.org/packages/ca/dc/126b28e76b24a9268ba931ad3e012f71ebdadf62fd9f17758f7074bb0b20/gitpython-3.1.59.tar.gz"
-    sha256 "0a1475cfdc38a5bfba1a3e9a4a9da52a39749ecec322b772915c019f94e5b7e4"
+    url "https://files.pythonhosted.org/packages/6e/2d/6f6e649818da44d4499604802c89329b8d9799687a124e3a5e467a643336/gitpython-3.2.0.tar.gz"
+    sha256 "fb92310af6844d96adc95ca066ed2e617c00e1dbd146a326626c81e72e18cc2e"
   end
 
   resource "packaging" do
