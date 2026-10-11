@@ -4,15 +4,11 @@ class Global < Formula
 
   desc "Source code tag system"
   homepage "https://www.gnu.org/software/global/"
-  url "https://ftpmirror.gnu.org/gnu/global/global-6.7.tar.gz"
+  url "https://ftpmirror.gnu.org/global/global-6.7.tar.gz"
   mirror "https://ftp.gnu.org/gnu/global/global-6.7.tar.gz"
   sha256 "fdab590c9bda2d68d55e99c51c7e60c2c8595ae4dcebab9bbbb0795f2a5c8bf7"
   license "GPL-3.0-or-later"
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc9f28894530de3449f5989a385b0f759f1571af4f8dc5dfe4d0d1a45c722efb"
-  end
+  revision 1
 
   head do
     url ":pserver:anonymous:@cvs.savannah.gnu.org:/sources/global", using: :cvs
@@ -34,8 +30,8 @@ class Global < Formula
   skip_clean "lib/gtags"
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/8e/62/8336eff65bcbc8e4cb5d05b55faf041285951b6e80f33e2bff2024788f31/pygments-2.18.0.tar.gz"
-    sha256 "786ff802f32e91311bff3889f6e9a86e81505fe99f2735bb6d60ae0c5004f199"
+    url "https://files.pythonhosted.org/packages/c3/b2/bc9c9196916376152d655522fdcebac55e66de6603a76a02bca1b6414f6c/pygments-2.20.0.tar.gz"
+    sha256 "6757cd03768053ff99f3039c1a36d6c0aa0b263438fcab17520b30a303a82b5f"
   end
 
   def install
