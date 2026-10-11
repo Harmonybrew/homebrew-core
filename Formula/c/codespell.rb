@@ -6,12 +6,13 @@ class Codespell < Formula
   url "https://files.pythonhosted.org/packages/80/19/45e941380f69c042b43423513d201e6592346f992394347f5e7174c31407/codespell-2.4.3.tar.gz"
   sha256 "cbe085e331227b37bb86ef8bddd08dc768c704ee9a07ca869852c093fa2793e2"
   license "GPL-2.0-only"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d2ba7ce7946ff1d5e282e839cd828c864d17817fddf99921d976e3c160d4ae4b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "43c723e08316ee4ddc425efca4c5ea865be58d605e15564c10dbea23b47f0115"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   def install
     virtualenv_install_with_resources
