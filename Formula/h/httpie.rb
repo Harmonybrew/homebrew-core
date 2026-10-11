@@ -9,6 +9,10 @@ class Httpie < Formula
   revision 11
   head "https://github.com/httpie/cli.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3bb8a8417be170a9744d485f094c41a2e018a39f3bbea2e8155abc2bc06b6ad3"
+  end
+
   depends_on "certifi"
   depends_on "python@3.15"
 
