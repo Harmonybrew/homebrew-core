@@ -4,14 +4,15 @@ class Hcxtools < Formula
   url "https://github.com/ZerBea/hcxtools/archive/refs/tags/7.1.2.tar.gz"
   sha256 "c726b93df32efd3298874b324f820d93cb08a4dae03d9144b0d5062c003fd77f"
   license "MIT"
+  revision 1
   head "https://github.com/ZerBea/hcxtools.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce22e41d8f54314747dc21a1d97aa1e2d37205dfac3cf4a83d91e580ed5d6917"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c636a07e4f44f23fd70080451c37d5224b00dec2772480be29f1ed8820572678"
   end
 
   depends_on "pkgconf" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "curl"
 
