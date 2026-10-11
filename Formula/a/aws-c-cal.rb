@@ -4,17 +4,16 @@ class AwsCCal < Formula
   url "https://github.com/awslabs/aws-c-cal/archive/refs/tags/v1.0.0.tar.gz"
   sha256 "9c6d424d206dd7822aa44fa39ce31575dcbaa83133620abdac8e56e4cea9667c"
   license "Apache-2.0"
-  revision 1
+  revision 2
   compatibility_version 2
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "acb71d7089d078093b882fafd63d06c611ddca8515361daed04544a31cda3810"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "47be9919ae7de91dd2929927fc1026b0c9792c0bf3c14b486f0b2494f92cccd4"
   end
 
   depends_on "cmake" => :build
   depends_on "aws-c-common"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   deny_network_access!
 
