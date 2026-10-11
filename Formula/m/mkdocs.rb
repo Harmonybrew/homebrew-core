@@ -8,6 +8,10 @@ class Mkdocs < Formula
   license "BSD-2-Clause"
   revision 3
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f427b477f9b1d32790f2b6c48d9d9fb9866fa9bb99fcba56f9dc138faca14131"
+  end
+
   depends_on "libyaml"
   depends_on "python@3.15"
 
