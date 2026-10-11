@@ -8,6 +8,10 @@ class Black < Formula
   license "MIT"
   head "https://github.com/psf/black.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1664749ec4eb5a6be7d1ebb4f77a61da8b7854e2f4f2d917338327dad4b55b34"
+  end
+
   depends_on "rust" => :build # pytokens -> mypy -> ast-serialize
   depends_on "python@3.15"
 
