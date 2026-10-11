@@ -8,6 +8,10 @@ class Dotbot < Formula
   license "MIT"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1b1a21ec78921adcd1872dc183e72f930444ed04ae0e8711e64ea5d4dfe8bfc"
+  end
+
   depends_on "libyaml"
   depends_on "python@3.15"
 
