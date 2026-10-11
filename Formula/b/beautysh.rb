@@ -8,6 +8,10 @@ class Beautysh < Formula
   license "MIT"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "798aaef68c31d9dfdd9119c207290609e420a0a598a1d996fbe529b1c7692d7c"
+  end
+
   depends_on "python@3.15"
 
   resource "colorama" do
