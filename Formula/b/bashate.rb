@@ -9,6 +9,10 @@ class Bashate < Formula
   revision 3
   head "https://github.com/openstack/bashate.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6732601f014910e45547ae43f1f0ef5900d8218e7aa98289606dd2087d6ebbd8"
+  end
+
   depends_on "python@3.15"
 
   resource "pbr" do
