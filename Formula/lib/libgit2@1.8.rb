@@ -4,6 +4,7 @@ class Libgit2AT18 < Formula
   url "https://github.com/libgit2/libgit2/archive/refs/tags/v1.8.7.tar.gz"
   sha256 "a548a2209c3e99d6bb685d843396fff3a7d3ffd8340adb5d8851637cfe8cd134"
   license "GPL-2.0-only" => { with: "GCC-exception-2.0" }
+  revision 1
 
   livecheck do
     url :stable
@@ -11,8 +12,7 @@ class Libgit2AT18 < Formula
   end
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae4c4626b9f9432909fc7a1405c895c372c6fe4cd1df1c106f50a8d2664cfcf3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "63cf3066453b994c1fb46881ef4956c23cdf38cd3680200338eb4329ddd25073"
   end
 
   keg_only :versioned_formula
@@ -22,7 +22,7 @@ class Libgit2AT18 < Formula
   depends_on "libssh2"
 
   on_linux do
-    depends_on "openssl@3" # Uses SecureTransport on macOS.
+    depends_on "openssl@4" # Uses SecureTransport on macOS.
     depends_on "zlib-ng-compat"
   end
 
