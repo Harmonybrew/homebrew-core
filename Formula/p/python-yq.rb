@@ -8,6 +8,10 @@ class PythonYq < Formula
   license "Apache-2.0"
   head "https://github.com/kislyuk/yq.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8892b4351f88a256c43aff9bab80ca0800a68250f373be2adfafb4e15a32424c"
+  end
+
   depends_on "libyaml"
   depends_on "python@3.15"
 
