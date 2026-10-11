@@ -4,16 +4,11 @@ class Gkrellm < Formula
   url "https://gkrellm.srcbox.net/releases/gkrellm-2.5.1.tar.bz2"
   sha256 "089e3c1ed398482e682c9900b504ea166a6144a6c9fa041e70c5bbca6b177e63"
   license "GPL-3.0-or-later"
-  revision 1
+  revision 2
 
   livecheck do
     url "https://gkrellm.srcbox.net/releases/"
     regex(/href=.*?gkrellm[._-]v?(\d+(?:\.\d+)+)\.t/i)
-  end
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ed5789820071bcb43df26d9dd4334e07f01b0ecc08948356ae9c1b25f142597"
   end
 
   # Can be undeprecated if upstream moves to GTK 3 / cairo:
@@ -28,7 +23,7 @@ class Gkrellm < Formula
   depends_on "gdk-pixbuf"
   depends_on "glib"
   depends_on "gtk+" # GTK3 issue: https://git.srcbox.net/gkrellm/gkrellm/issues/1
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pango"
 
   on_macos do
@@ -44,6 +39,8 @@ class Gkrellm < Formula
   allow_network_access! :test
 
   def install
+    ENV.prepend_path "PKG_CONFIG_PATH", formula_opt_lib("openssl@4")/"pkgconfig"
+
     args = []
     args << "-Dx11=disabled" if OS.mac?
     system "meson", "setup", "build", *args, *std_meson_args
