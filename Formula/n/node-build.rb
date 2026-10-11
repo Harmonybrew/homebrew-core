@@ -12,6 +12,10 @@ class NodeBuild < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b8cadc17aad734bdf2ad78054b86296c505e064130d9a9158f63433750203093"
+  end
+
   depends_on "autoconf"
   depends_on "openssl@4"
   depends_on "pkgconf"
