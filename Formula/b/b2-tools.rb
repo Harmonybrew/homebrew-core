@@ -8,6 +8,10 @@ class B2Tools < Formula
   license "MIT"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fd81e847a69209b3cbc832c4c8cd7d4d58633f627ce4444ac77b4bbf816bad7"
+  end
+
   depends_on "certifi"
   depends_on "python@3.15"
 
