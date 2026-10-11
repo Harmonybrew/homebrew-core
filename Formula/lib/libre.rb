@@ -1,14 +1,12 @@
 class Libre < Formula
   desc "Toolkit library for asynchronous network I/O with protocol stacks"
   homepage "https://github.com/baresip/re"
-  url "https://github.com/baresip/re/archive/refs/tags/v4.11.0.tar.gz"
-  sha256 "2a8cbf13719618d879464617512a80fe2c13fe63cd5461cf01a195fbe46b3ca4"
+  url "https://github.com/baresip/re/archive/refs/tags/v4.12.0.tar.gz"
+  sha256 "707b6194dd3b8d3fb1641ca08a0999aaac1d38d36b5c45514777a13ded311923"
   license "BSD-3-Clause"
-  revision 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c70e0e87d6e74da2f76e53a9d2e2fb115130a066b5d0c8621e929f52e0ed260"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27f286b08d8f9c6808e7aff4de7d7650229393da65401d43471baf020b7f25ba"
   end
 
   depends_on "cmake" => :build
