@@ -1,11 +1,10 @@
 class Druid < Formula
   desc "High-performance, column-oriented, distributed data store"
   homepage "https://druid.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=druid/37.0.0/apache-druid-37.0.0-bin.tar.gz"
-  mirror "https://archive.apache.org/dist/druid/37.0.0/apache-druid-37.0.0-bin.tar.gz"
-  sha256 "c5e602be6ef435643bf5f58271353925798c818c23d79aac07766338c9ca0dd0"
+  url "https://www.apache.org/dyn/closer.lua?path=druid/38.0.0/apache-druid-38.0.0-bin.tar.gz"
+  mirror "https://archive.apache.org/dist/druid/38.0.0/apache-druid-38.0.0-bin.tar.gz"
+  sha256 "a1c0ecab53df71b72fabfab4cfb894584da9f645c1c2349547436cb9c3f01f26"
   license "Apache-2.0"
-  revision 1
 
   livecheck do
     url "https://druid.apache.org/downloads/"
