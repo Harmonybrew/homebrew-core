@@ -4,13 +4,9 @@ class RailsMcpServer < Formula
   url "https://github.com/maquina-app/rails-mcp-server/archive/refs/tags/v2.0.0.tar.gz"
   sha256 "181ca5a798aa073048ab9bc171ba4107f35ec5a4ac9abacd29bdf54e935a9913"
   license "MIT"
+  revision 1
 
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e207119b7866d2599e13cb1481f39b3b7f99266692516ce38faccc57813cc09a"
-  end
-
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "ruby"
 
   deny_network_access!
