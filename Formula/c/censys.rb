@@ -9,6 +9,10 @@ class Censys < Formula
   revision 1
   head "https://github.com/censys/censys-python.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e55b7da289c2bc2a4d96eeb102c619c81c3f452f3bc8ea4923d7699004401a4c"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "python@3.15"
 
