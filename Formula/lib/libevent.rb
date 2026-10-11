@@ -12,6 +12,10 @@ class Libevent < Formula
     regex(/libevent[._-]v?(\d+(?:\.\d+)+)-stable/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "18cc8701f516a7db1b45f157945994e6733f089f39e1b0af1422d7575273b6c5"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
