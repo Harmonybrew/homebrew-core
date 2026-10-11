@@ -9,6 +9,10 @@ class Restview < Formula
   revision 2
   head "https://github.com/mgedmin/restview.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cb302895e3b5599beb7b59989368c80c8c09aa829d4b8b25fc4f963cd558cc9c"
+  end
+
   depends_on "python@3.14"
 
   resource "bleach" do
