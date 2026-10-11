@@ -1,20 +1,15 @@
 class Mago < Formula
   desc "Toolchain for PHP to help developers write better code"
   homepage "https://github.com/carthage-software/mago"
-  url "https://github.com/carthage-software/mago/releases/download/1.50.0/source-code.tar.gz"
-  sha256 "343e01f87ee7d598bed37005ed66078b5cde4353a9adfaa62ad943384a58f2c1"
+  url "https://github.com/carthage-software/mago/releases/download/1.55.0/source-code.tar.gz"
+  sha256 "8234183e9498e5a0f5b55fa0e9aced2a5d681614e85141bfebd9a53e8fbe20ab"
   license any_of: ["Apache-2.0", "MIT"]
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1188f72d135f662aa59afb5eb1506823f0e91fc4b414d61f899fb82933c6aea1"
-  end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
   # OpenHarmony still needs OpenSSL to build (upstream dropped this dependency).
-  depends_on "openssl@3" if OS.ohos?
+  depends_on "openssl@4" if OS.ohos?
 
   deny_network_access!
 
