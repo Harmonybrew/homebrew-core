@@ -6,9 +6,10 @@ class Cogapp < Formula
   url "https://files.pythonhosted.org/packages/64/ea/4ffa8095e0b675e9961cbdcad002c09d35d4ab76ff99d61a014e9e6bcd53/cogapp-3.6.0.tar.gz"
   sha256 "ec2a9170bfa644bf0d91996fdb5576c13d7e5e848bb2378a6f92727b48f92604"
   license "MIT"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d3138447e89dd7a94caa3f23a420ae967e4ac4c32161b2c8058584b1c381725"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "47a0d96cbcb889932b30b16418c95987dafdd772d8f4cd7f9bf52092b9b3025f"
   end
 
   depends_on "python@3.14"
