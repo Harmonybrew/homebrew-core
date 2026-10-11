@@ -12,6 +12,10 @@ class Opusfile < Formula
     regex(%r{href=(?:["']?|.*?/)opusfile[._-]v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c75fe7b8c7a38aef1a56c67c101251d71793f584b98d4084d77cd5e6d05d7b8d"
+  end
+
   head do
     url "https://gitlab.xiph.org/xiph/opusfile.git", branch: "main"
 
