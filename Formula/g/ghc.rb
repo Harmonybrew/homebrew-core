@@ -4,7 +4,7 @@ class Ghc < Formula
   url "https://downloads.haskell.org/~ghc/9.14.1/ghc-9.14.1-src.tar.xz"
   sha256 "2a83779c9af86554a3289f2787a38d6aa83d00d136aa9f920361dd693c101e77"
   license "BSD-3-Clause"
-  revision 1
+  revision 2
   head "https://gitlab.haskell.org/ghc/ghc.git", branch: "master"
 
   livecheck do
@@ -13,11 +13,6 @@ class Ghc < Formula
     strategy :page_match do |page, regex|
       page.scan(regex).map { |match| match[0].tr("_", ".") }
     end
-  end
-
-  bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fbc819364a91efa5c86202ebd04c4085337e7c783ab3be22a1ac52938b02b059"
   end
 
   depends_on "autoconf" => :build
@@ -143,7 +138,6 @@ class Ghc < Formula
       --with-gmp-includes=#{formula_opt_include("gmp")}
       --with-gmp-libraries=#{formula_opt_lib("gmp")}
     ]
-
     resource("binary").stage do
       if OS.ohos?
         # The OHOS GHC bindist is a ready-to-use tree; install it as-is.
