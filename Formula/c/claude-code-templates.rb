@@ -1,8 +1,8 @@
 class ClaudeCodeTemplates < Formula
   desc "CLI tool for configuring and monitoring Claude Code"
   homepage "https://www.aitmpl.com/agents"
-  url "https://registry.npmjs.org/claude-code-templates/-/claude-code-templates-1.29.6.tgz"
-  sha256 "7928da3e3140ef1d7422aeea87fde4d0fdc74d89d47ceef235fdeba299e3f926"
+  url "https://registry.npmjs.org/claude-code-templates/-/claude-code-templates-1.30.0.tgz"
+  sha256 "46a920e5380ac2e871df4c8c6d121330ddc22c2c3ec483f158c78462f1d58510"
   license "MIT"
 
   bottle do
@@ -11,13 +11,6 @@ class ClaudeCodeTemplates < Formula
   end
 
   depends_on "node"
-
-  # The 1.29.6 npm tarball still declares 1.29.4 in cli-tool/package.json,
-  # which makes `cct --version` report a stale version. Sync the bundled
-  # metadata with the formula version before `npm pack` repacks the package.
-  patch do
-    file "Patches/claude-code-templates/0001-sync-cli-tool-package-version.patch"
-  end
 
   def install
     system "npm", "install", *std_npm_args(ignore_scripts: false)
@@ -34,6 +27,7 @@ class ClaudeCodeTemplates < Formula
     assert_match version.to_s, shell_output("#{bin}/cct --version")
 
     output = shell_output("#{bin}/cct --command testing/generate-tests --yes")
-    assert_match "Successfully installed 1 components", output
+    assert_match "Installed 1 of 1", output
+    assert_path_exists testpath/".claude/commands/generate-tests.md"
   end
 end
