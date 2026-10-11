@@ -8,6 +8,10 @@ class JenkinsJobBuilder < Formula
   license "Apache-2.0"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f5e1a2af5ed6087f25bd66206e171f9667eaa90ba88388f9a4b966e7c785cb2"
+  end
+
   depends_on "certifi"
   depends_on "libyaml"
   depends_on "python@3.14"
