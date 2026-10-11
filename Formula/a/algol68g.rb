@@ -1,8 +1,9 @@
 class Algol68g < Formula
   desc "Algol 68 compiler-interpreter"
   homepage "https://algol68genie.nl/en/algol-68-genie/"
-  url "https://algol68genie.nl/algol68g-3.13.3.tar.gz"
-  sha256 "78dc53f4a712a9c8ee159b1eb7045fe4ea060c4eb2a49efb9634f83c2cb13995"
+  url "https://algol68genie.nl/algol68g-3.13.4.tar.gz"
+  mirror "https://src.fedoraproject.org/repo/pkgs/algol68g/algol68g-3.13.4.tar.gz/sha512/3280e61a4bb594c167a94b03960eb048486a425422445187ca58e66989fa45ae6c49f8584a332091d8b28f1f5e3d02fcf94654caf1a035033ff59af2e4442f98/algol68g-3.13.4.tar.gz"
+  sha256 "2fc732e6f11e63f492371f6414ae0cb2205370eb4250fb9d42b74be51b81a031"
   license "GPL-3.0-or-later"
 
   livecheck do
