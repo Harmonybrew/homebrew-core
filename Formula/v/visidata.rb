@@ -6,12 +6,9 @@ class Visidata < Formula
   url "https://files.pythonhosted.org/packages/eb/dd/682ac00672daf1325a3174d5cb5f32b9d9a2aeb42d3baa18e669278308d0/visidata-3.4.tar.gz"
   sha256 "f5afcdb6823c570760be9692f33d0642a20cd86925b4cab721d108050d0f8201"
   license "GPL-3.0-or-later"
+  revision 1
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "28bfaca48831b7ac11fe016883b48897cae83f114b489b0cc04eae959cb695c5"
-  end
-
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   pypi_packages extra_packages: "openpyxl"
 
