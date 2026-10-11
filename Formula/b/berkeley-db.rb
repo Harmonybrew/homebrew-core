@@ -5,7 +5,7 @@ class BerkeleyDb < Formula
   mirror "https://fossies.org/linux/misc/db-18.1.40.tar.gz"
   sha256 "0cecb2ef0c67b166de93732769abdeba0555086d51de1090df325e18ee8da9c8"
   license "AGPL-3.0-only"
-  revision 2
+  revision 3
 
   livecheck do
     url "https://www.oracle.com/database/technologies/related/berkeleydb-downloads.html"
@@ -16,13 +16,12 @@ class BerkeleyDb < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "44603d223339d680b0b983678db082f2557dab513690b36dbace783d31b16c20"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "de1e374e0d912cd9f3434152d98710e11bd5dcd6502ea18cd634c0570130eed5"
   end
 
   keg_only :provided_by_macos
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   # Fix -flat_namespace being used on Big Sur and later.
   patch do
