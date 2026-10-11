@@ -4,15 +4,9 @@ class Cxxtest < Formula
   desc "C++ unit testing framework similar to JUnit, CppUnit and xUnit"
   homepage "https://github.com/CxxTest/cxxtest"
   url "https://github.com/CxxTest/cxxtest/releases/download/4.4/cxxtest-4.4.tar.gz"
-  mirror "https://deb.debian.org/debian/pool/main/c/cxxtest/cxxtest_4.4.orig.tar.gz"
   sha256 "1c154fef91c65dbf1cd4519af7ade70a61d85a923b6e0c0b007dc7f4895cf7d8"
   license "LGPL-3.0-only"
-  revision 3
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "73b1b0afd0fc44d95f90c151fc9affcde49ec2c56885ffad0743168721228cfa"
-  end
+  revision 4
 
   depends_on "python@3.14"
 
