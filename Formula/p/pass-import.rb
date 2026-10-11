@@ -9,6 +9,10 @@ class PassImport < Formula
   revision 10
   head "https://github.com/roddhjav/pass-import.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "42bbaa1df098d931186addeca31cdbd13ccc1882a094ebbb9ae36c2dc0eaffcf"
+  end
+
   depends_on "certifi"
   depends_on "libyaml"
   depends_on "python@3.14"
