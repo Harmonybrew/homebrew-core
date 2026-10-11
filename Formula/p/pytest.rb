@@ -8,6 +8,10 @@ class Pytest < Formula
   license "MIT"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "952f3223cc19773d7a1a56d9065c538af9c7a8651942c48bb5765eead2682ff7"
+  end
+
   depends_on "python@3.15"
 
   resource "iniconfig" do
