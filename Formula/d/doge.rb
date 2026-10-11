@@ -4,10 +4,7 @@ class Doge < Formula
   url "https://github.com/Dj-Codeman/dog_community/archive/refs/tags/v0.2.9.tar.gz"
   sha256 "21d459f1f88d6a1e001a747b84782f180c01de8f3c39f3a1389c352b2f2edc88"
   license "EUPL-1.2"
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "930f65d687dad4c7ede4119ba6d9e9778f4abe4b2608128930399eec12565193"
-  end
+  revision 1
 
   depends_on "pandoc" => :build
   depends_on "pkgconf" => :build
