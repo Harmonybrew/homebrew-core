@@ -9,6 +9,10 @@ class Fades < Formula
   revision 3
   head "https://github.com/PyAr/fades.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "420c23a6510499db9766c2adcf92880cba7e186675a3bdc68317558d32954d4d"
+  end
+
   depends_on "python@3.14"
 
   # `flit-core` builds `packaging`; keep it first so it is staged before it
