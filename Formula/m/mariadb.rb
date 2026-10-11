@@ -17,6 +17,10 @@ class Mariadb < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0e603cca58284ee35dbb5e121263a87174d3682c258944aa3615eab2ee701ba"
+  end
+
   depends_on "bison" => :build
   depends_on "cmake" => :build
   depends_on "fmt" => :build
