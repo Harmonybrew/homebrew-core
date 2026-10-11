@@ -6,6 +6,10 @@ class Osslsigncode < Formula
   license "GPL-3.0-or-later"
   revision 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "48eefc2ba75d4a71afa9db4632fe887101128a6ec71abd71a9ce5b0ff1b44a90"
+  end
+
   depends_on "cmake" => :build
   depends_on "openssl@4"
 
