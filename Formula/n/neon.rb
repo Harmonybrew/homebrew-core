@@ -13,6 +13,10 @@ class Neon < Formula
     regex(/href=.*?neon[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e3a1d30904d2b4f91808dbb28a67f72e75893d8bfd7d77917bb87f0984a3368"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "xmlto" => :build
   depends_on "openssl@4"
