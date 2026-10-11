@@ -4,6 +4,7 @@ class C2patool < Formula
   url "https://github.com/contentauth/c2pa-rs/archive/refs/tags/c2patool-v0.27.22.tar.gz"
   sha256 "4f1a2823572a06debb4a1e41397d74582094c44bb6a189ebfa390aadb6264527"
   license any_of: ["Apache-2.0", "MIT"]
+  revision 1
   head "https://github.com/contentauth/c2pa-rs.git", branch: "main"
 
   livecheck do
@@ -12,13 +13,18 @@ class C2patool < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d527dfe14deb6324eec61c9fc2e8609d9fad85ca49614413e75fc8e266b90961"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1dfe7ddd62830bf7fec359b9276e2f0734415284a4fe6c68fe1462448873657"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "openssl@4"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
