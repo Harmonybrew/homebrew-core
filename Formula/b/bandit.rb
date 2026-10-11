@@ -9,6 +9,10 @@ class Bandit < Formula
   revision 2
   head "https://github.com/PyCQA/bandit.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "124b2ea13ac21b53afa25db316c1c948ee67964c924ae4f7a5e9e679a5fdb2a6"
+  end
+
   depends_on "libyaml"
   depends_on "python@3.15"
 
