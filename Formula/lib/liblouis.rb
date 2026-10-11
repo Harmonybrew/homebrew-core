@@ -6,6 +6,10 @@ class Liblouis < Formula
   license all_of: ["GPL-3.0-or-later", "LGPL-2.1-or-later"]
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8652f86630bdb189e2b80cade18a43ffe47f84d7c3f61dcc60560812a2e1346f"
+  end
+
   head do
     url "https://github.com/liblouis/liblouis.git", branch: "master"
 
