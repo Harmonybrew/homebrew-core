@@ -4,21 +4,17 @@ class Libtpms < Formula
   url "https://github.com/stefanberger/libtpms/archive/refs/tags/v0.10.2.tar.gz"
   sha256 "edac03680f8a4a1c5c1d609a10e3f41e1a129e38ff5158f0c8deaedc719fb127"
   license "BSD-2-Clause"
+  revision 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "286e941604b3ed58c1313913a742abfed0ed0ca8c15c9a5ae6d9f98d336d9acc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "40cb9ccf95de57c062ba1a27cf5fbc02de0ad0127b67d5cf448cef6eae76977c"
   end
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
   depends_on "pkgconf" => :build
-
-  # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
-  # dependencies/build behavior of the existing formula and bottle.
-  depends_on "openssl@3" if OS.ohos?
-  depends_on "openssl@4" unless OS.ohos?
+  depends_on "openssl@4"
 
   def install
     system "./autogen.sh", "--with-openssl", "--with-tpm2", *std_configure_args
