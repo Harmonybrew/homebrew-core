@@ -4,6 +4,7 @@ class AmqpCpp < Formula
   url "https://github.com/CopernicaMarketingSoftware/AMQP-CPP/archive/refs/tags/v4.3.27.tar.gz"
   sha256 "af649ef8b14076325387e0a1d2d16dd8395ff3db75d79cc904eb6c179c1982fe"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/CopernicaMarketingSoftware/AMQP-CPP.git", branch: "master"
 
   livecheck do
@@ -12,12 +13,11 @@ class AmqpCpp < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "15c9bc046b3cd67d392f5b958458fc3b7fa60473cae6a73b67a2a72e03abade9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4928b4a648d3c0e7b919c9d161c3cd6c4e68e13671faf7c50468ba50dad78c53"
   end
 
   depends_on "cmake" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   # Fix for CMake 4
   patch do
