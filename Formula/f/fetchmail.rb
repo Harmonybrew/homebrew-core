@@ -16,6 +16,10 @@ class Fetchmail < Formula
     regex(%r{url=.*?/branch_\d+(?:\.\d+)*?/fetchmail[._-]v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "31f334ebb39c2c28cdf4d6417e1c63edaaca09c90c80084ad6c4a8de1bcc6325"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "openssl@4"
 
