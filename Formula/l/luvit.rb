@@ -4,12 +4,11 @@ class Luvit < Formula
   url "https://github.com/luvit/luvit/archive/refs/tags/2.18.1.tar.gz"
   sha256 "b792781d77028edb7e5761e96618c96162bd68747b8fced9a6fc52f123837c2c"
   license "Apache-2.0"
-  revision 10
+  revision 11
   head "https://github.com/luvit/luvit.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6633f4737765329af3f4de1e604e93c6483476f6b666e0156b939a2ba6ae59c0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "287a65bfee4300ee45be285cfe89ff71a0a536f4f6e12cddb97ffa71a55c6a80"
   end
 
   depends_on "cmake" => :build
@@ -17,10 +16,7 @@ class Luvit < Formula
   depends_on "libuv"
   depends_on "luajit"
   # TODO: depends_on "luv"
-  # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
-  # dependencies/build behavior of the existing formula and bottle.
-  depends_on "openssl@3" if OS.ohos?
-  depends_on "openssl@4" unless OS.ohos?
+  depends_on "openssl@4"
   depends_on "pcre2"
 
   conflicts_with "lit", because: "both install `lit` binaries"
@@ -60,6 +56,20 @@ class Luvit < Formula
         get_lit_page[:content][/LUVI_VERSION:-v?(\d+(?:\.\d+)+)/i, 1]
       end
     end
+
+    # Backport changes for newer lua-openssl
+    patch do
+      url "https://github.com/luvit/luvi/commit/1ca5bab12976821f7f8283982a18f4fc2076ab75.patch?full_index=1"
+      sha256 "8474fbb57bb7a60c48e3f6cffdda837b95ebda0b06e3982306247d0b1cb817a2"
+      type :backport
+    end
+  end
+
+  # Needed for OpenSSL 4 support. Remove when the `luvi`
+  # resource has a new enough version as a submodule.
+  resource "lua-openssl" do
+    url "https://github.com/zhaozg/lua-openssl/releases/download/0.11.1-1/openssl-0.11.1-1.tar.gz"
+    sha256 "b49a010d254a44669d4bb84292a5211d805fdd57e312ee78f799c261525abcaf"
   end
 
   def install
@@ -67,6 +77,9 @@ class Luvit < Formula
     luajit = Formula["luajit"]
 
     resource("luvi").stage do
+      rm_r "deps/lua-openssl"
+      resource("lua-openssl").stage("deps/lua-openssl")
+
       # Build the bundled `luv` as `luvi` is not compatible with newer version.
       # We cannot use `-DWithSharedLibluv=OFF` as it will bundle `luajit` too.
       # TODO: Restore brew `luv` once support is available
