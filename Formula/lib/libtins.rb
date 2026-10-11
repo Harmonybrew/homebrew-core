@@ -4,11 +4,11 @@ class Libtins < Formula
   url "https://github.com/mfontanini/libtins/archive/refs/tags/v4.6.tar.gz"
   sha256 "37a9cc407929c56c2081e717347cac455287ba354016bad5bad6243d1f0a4a7a"
   license "BSD-2-Clause"
+  revision 1
   head "https://github.com/mfontanini/libtins.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "36cfb4abc18c6d98f9f4ea0676c29265bd9ceb39557dc5b3fcf84dd9b7cf9774"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "556904e38f25e83002f74e50e7a6e77cecf1afdaec91d0f414f7eb55fb70d50b"
   end
 
   depends_on "cmake" => :build
@@ -18,7 +18,6 @@ class Libtins < Formula
   uses_from_macos "libpcap"
 
   deny_network_access!
-
   def install
     args = %w[
       -DLIBTINS_BUILD_EXAMPLES=OFF
