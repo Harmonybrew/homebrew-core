@@ -18,6 +18,10 @@ class Ircii < Formula
     regex(/href=.*?ircii[._-]v?(\d{6,8})\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0a5e2cd3f38ba527ad73e99d7ddd7862e894780db4d17aecea918a6b2609e52"
+  end
+
   depends_on "openssl@4"
 
   uses_from_macos "libxcrypt"
