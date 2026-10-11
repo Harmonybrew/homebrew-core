@@ -7,6 +7,10 @@ class ActivemqCpp < Formula
   license "Apache-2.0"
   revision 3
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "052ada34bec457c89a1c846d7a7f8ebbcc1858fe60fab8c4ff0a4ce9efabae7e"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "apr"
   depends_on "openssl@4"
