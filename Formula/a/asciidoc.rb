@@ -6,15 +6,11 @@ class Asciidoc < Formula
   url "https://files.pythonhosted.org/packages/1d/e7/315a82f2d256e9270977aa3c15e8fe281fd7c40b8e2a0b97e0cb61ca8fa0/asciidoc-10.2.1.tar.gz"
   sha256 "d9f13c285981b3c7eb660d02ca0a2779981e88d48105de81bb40445e60dddb83"
   license "GPL-2.0-or-later"
-  revision 1
+  revision 2
   head "https://github.com/asciidoc-py/asciidoc-py.git", branch: "main"
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d26bde79b047281e351ca4d1f8a1707e857348811011d055faf6c7a56797e726"
-  end
-
   depends_on "docbook"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "source-highlight"
 
   uses_from_macos "libxml2"
