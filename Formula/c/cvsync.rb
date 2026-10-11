@@ -4,6 +4,7 @@ class Cvsync < Formula
   url "https://www.cvsync.org/dist/cvsync-0.24.20.tar.bz2"
   sha256 "38fe7ed5e5b8e93858cf59484e0c3e661a52fb82177f73ce29e6170d3069a2a5"
   license "BSD-3-Clause"
+  revision 1
 
   livecheck do
     url :homepage
@@ -11,14 +12,10 @@ class Cvsync < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ce5e8484f03c75ee0465667e44e95f1ce3aa2dffb8446270fcce9966e08faff"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "89bbaf33cce86b64db9f47bd27552b63509e3137583d702c9f8c1a01603496e1"
   end
 
-  # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
-  # dependencies/build behavior of the existing formula and bottle.
-  depends_on "openssl@3" if OS.ohos?
-  depends_on "openssl@4" unless OS.ohos?
+  depends_on "openssl@4"
 
   on_linux do
     depends_on "zlib-ng-compat"
