@@ -14,6 +14,10 @@ class Libewf < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c719a9ff5c4ab7024fc9da5799e2ff4024d808a58e661626fef2737f31a59393"
+  end
+
   head do
     url "https://github.com/libyal/libewf.git", branch: "main"
     depends_on "autoconf" => :build
