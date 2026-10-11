@@ -6,6 +6,7 @@ class Nginx < Formula
   url "https://nginx.org/download/nginx-1.31.6.tar.gz"
   sha256 "974ed5298a5e398e008704ed5db284e655fc270c596493dbccada452448fc9f1"
   license "BSD-2-Clause"
+  revision 1
   compatibility_version 11
   head "https://github.com/nginx/nginx.git", branch: "master"
 
@@ -15,11 +16,10 @@ class Nginx < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6b02737abf02a0c53d1fbe5ca285834e96549616e6ec39a230020480d1069c7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "69ca828e5a71663cea3c32849c7579119c4eead49c037580db7177c96c3f3f93"
   end
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
 
   uses_from_macos "xz" => :build
@@ -54,8 +54,8 @@ class Nginx < Formula
       s.gsub! "    #}\n\n}", "    #}\n    include servers/*;\n}"
     end
 
-    cc_opt = "-I#{formula_opt_include("pcre2")} -I#{formula_opt_include("openssl@3")}"
-    ld_opt = "-L#{formula_opt_lib("pcre2")} -L#{formula_opt_lib("openssl@3")}"
+    cc_opt = "-I#{formula_opt_include("pcre2")} -I#{formula_opt_include("openssl@4")}"
+    ld_opt = "-L#{formula_opt_lib("pcre2")} -L#{formula_opt_lib("openssl@4")}"
 
     args = %W[
       --prefix=#{prefix}
