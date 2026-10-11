@@ -8,6 +8,10 @@ class Cxxtest < Formula
   license "LGPL-3.0-only"
   revision 4
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b4ce5a9d9c0971e7a96aa46a8b11743467f56b09deaded5df5398108f7c36a2"
+  end
+
   depends_on "python@3.14"
 
   def install
