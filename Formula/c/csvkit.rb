@@ -8,6 +8,10 @@ class Csvkit < Formula
   license "MIT"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "58ae4167dbf09dbd8e8b9cab70bf6c5243820e47dadf126ebc83e3dca6c8d49d"
+  end
+
   depends_on "python@3.15"
 
   resource "agate" do
