@@ -8,6 +8,10 @@ class Redo < Formula
   license "Apache-2.0"
   revision 4
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a142be75d51e63bf620ba4f12ea345878632e092d934e6f7d7a9f486c061450"
+  end
+
   depends_on "python@3.14"
 
   conflicts_with "goredo", because: "both install `redo` and `redo-*` binaries"
