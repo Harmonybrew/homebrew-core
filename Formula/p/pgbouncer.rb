@@ -11,6 +11,10 @@ class Pgbouncer < Formula
     regex(/href=.*?pgbouncer[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f727fccdb41bf784989cc05ba30d13042aebf8d40db334b2d48661c72ee41176"
+  end
+
   head do
     url "https://github.com/pgbouncer/pgbouncer.git", branch: "master"
 
