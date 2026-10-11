@@ -1,44 +1,37 @@
 class GitRemoteHg < Formula
   include Language::Python::Shebang
-  include Language::Python::Virtualenv
 
   desc "Transparent bidirectional bridge between Git and Mercurial"
   homepage "https://github.com/felipec/git-remote-hg"
   url "https://github.com/felipec/git-remote-hg/archive/refs/tags/v0.7.tar.gz"
   sha256 "ada593c2462bed5083ab0fbd50b9406b8e83b04a6c882de80483e7c77ce8bf07"
   license "GPL-2.0-only"
-  revision 2
+  revision 3
   head "https://github.com/felipec/git-remote-hg.git", branch: "master"
 
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8d5feea64a8e3549a863d928317ccaf8e553d9b42ac30446fa464269468bf4a"
-  end
-
-  depends_on "mercurial" => :test
   depends_on "asciidoctor" => :build
-  depends_on "python@3.14"
+  depends_on "mercurial"
+  depends_on "python@3.15"
 
   conflicts_with "git-cinnabar", because: "both install `git-remote-hg` binaries"
 
-  # TODO: Switch back to formula after Mercurial 7.2+ is supported
-  # Currently fails with "mercurial.error.BundleUnknownFeatureError: b'changegroup'"
-  resource "mercurial" do
-    url "https://www.mercurial-scm.org/release/mercurial-7.1.2.tar.gz"
-    sha256 "ce27b9a4767cf2ea496b51468bae512fa6a6eaf0891e49f8961dc694b4dc81ca"
+  # Workaround for Mercurial 7.2+
+  patch do
+    url "https://github.com/felipec/git-remote-hg/commit/bad0a3e5e5dd8352b3ea67d6efa8584ebde5311e.patch?full_index=1"
+    sha256 "9a9e1f052571b48747d1c14bd5f09dcf4778b64bb2673ecc9987f46d03537105"
+    type :backport
+  end
+  patch do
+    url "https://github.com/felipec/git-remote-hg/commit/e7ac1caffaf7518d17e158d41f35fe1e0ba057b8.patch?full_index=1"
+    sha256 "6177d0e7800e8553ba4976c7746772f3179617a674b229905114228f1ce0c94b"
+    type :unofficial
+    resolves "https://github.com/felipec/git-remote-hg/pull/100"
   end
 
-  # The vendored Mercurial is installed with pip, which still needs to fetch the
-  # project's build system (setuptools-scm, ...) through the network during the
-  # build phase, so only deny the phases that are guaranteed to be offline.
-  deny_network_access! [:postinstall, :test]
+  deny_network_access!
 
   def install
-    venv = virtualenv_create(libexec, "python3.14")
-    venv.pip_install resource("mercurial")
-    venv_python = venv.root/"bin/python"
-
-    rewrite_shebang python_shebang_rewrite_info(venv_python), "git-remote-hg"
+    rewrite_shebang detected_python_shebang, "git-remote-hg"
     system "make", "install", "prefix=#{prefix}"
 
     ENV["XML_CATALOG_FILES"] = etc/"xml/catalog"
@@ -46,12 +39,17 @@ class GitRemoteHg < Formula
   end
 
   test do
-    system "hg", "init", "local-hg-repo"
-    (testpath/"local-hg-repo/test.txt").write "Hello"
+    mkdir "hg-repo" do
+      system "hg", "init"
+      (testpath/"hg-repo/hello.txt").write "hello world\n"
+      system "hg", "add", "hello.txt"
+      system "hg", "--config", "ui.username=brew", "commit", "-m", "initial commit"
+    end
 
-    system "hg", "--cwd", "local-hg-repo", "commit", "--config", "ui.username=Test User <user@example.com>", "-A", "-m", "Initial commit"
+    system "git", "clone", "hg::#{testpath}/hg-repo", "git-repo"
 
-    system "git", "clone", "hg::#{testpath}/local-hg-repo", "git-repo"
-    assert_path_exists testpath/"git-repo/test.txt"
+    assert_path_exists testpath/"git-repo/hello.txt"
+    assert_match "hello world", (testpath/"git-repo/hello.txt").read
+    assert_match "initial commit", shell_output("git -C git-repo log -1")
   end
 end
