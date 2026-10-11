@@ -3,10 +3,9 @@ class Glib < Formula
 
   desc "Core application library for C"
   homepage "https://docs.gtk.org/glib/"
-  url "https://download.gnome.org/sources/glib/2.88/glib-2.88.3.tar.xz"
-  sha256 "ab24d24e698dfa1e408b7bcdb508f4aafc906185a8b8ce72fdf79bbbdc9b383b"
+  url "https://download.gnome.org/sources/glib/2.90/glib-2.90.1.tar.xz"
+  sha256 "93c941aa17d5eb1d53fe838365f29a8b4e539c222a256d974ec8f30fc413e396"
   license "LGPL-2.1-or-later"
-  revision 1
   compatibility_version 1
 
   # This regex is intended to avoid the `Gnome` strategy's version filtering
@@ -18,8 +17,7 @@ class Glib < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "52ed7f46d480376c431597e97db90ffc9b1596680e7b9d622c0cf62f6caeb0d6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "511e9a811c390df2aae4cbd721f7be2c933db4cd4206bafd47a6775cdfefdbb3"
   end
 
   depends_on "bison" => :build # for gobject-introspection
