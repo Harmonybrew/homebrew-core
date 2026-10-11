@@ -1,8 +1,8 @@
 class MongoCDriver < Formula
   desc "C driver for MongoDB"
   homepage "https://github.com/mongodb/mongo-c-driver"
-  url "https://github.com/mongodb/mongo-c-driver/archive/refs/tags/2.5.5.tar.gz"
-  sha256 "0461e130ed73805fc1aff4fb7b7182e88dc1f86fef8812276e4f84e30c07aae5"
+  url "https://github.com/mongodb/mongo-c-driver/archive/refs/tags/2.5.6.tar.gz"
+  sha256 "c5434768381c84e18088078223a8075ed768c82ae6145e30a1f1b5f07cd43dc8"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/mongodb/mongo-c-driver.git", branch: "master"
@@ -12,19 +12,17 @@ class MongoCDriver < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b53b15f470ff8936c71a9a7bad60f260abd536fb5784620f4aef9f825b9bd3fe"
-  end
-
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "sphinx-doc" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "zstd"
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     File.write "VERSION_CURRENT", version.to_s if build.stable?
