@@ -1,8 +1,8 @@
 class DuaCli < Formula
   desc "View disk space usage and delete unwanted data, fast"
   homepage "https://lib.rs/crates/dua-cli"
-  url "https://github.com/Byron/dua-cli/archive/refs/tags/v2.41.1.tar.gz"
-  sha256 "68a37e947aa19d2aeed3f24180e6c52017a7c185677456acabcde38ce10cbb9e"
+  url "https://github.com/Byron/dua-cli/archive/refs/tags/v2.45.1.tar.gz"
+  sha256 "d75fd6cb1c6a470b53d55051401a903f175a8a68d92d7d12d2c538fd8e70036e"
   license "MIT"
 
   livecheck do
@@ -33,9 +33,9 @@ class DuaCli < Formula
     (testpath/"file.txt").write("01")
 
     expected = %r{
-      \e\[32m\s*0\s*B\e\[39m\ #{testpath}/empty.txt\n
-      \e\[32m\s*2\s*B\e\[39m\ #{testpath}/file.txt\n
-      \e\[32m\s*2\s*B\e\[39m\ total\n
+      \s*0\s*B\s*#{testpath}/empty.txt\n
+      \s*2\s*B\s*#{testpath}/file.txt\n
+      \s*2\s*B\s*total\n
     }x
     assert_match expected, shell_output("#{bin}/dua -A #{testpath}/*.txt")
   end
