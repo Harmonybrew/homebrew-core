@@ -17,7 +17,8 @@ class Boost < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab746f6fe6fab670c2cd5a0f59585eda9175661d6205d0cd9f52a2eea1593596"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "18452ab3a56942c1c456b0d395c3c63f2823714e1ba9f05e0a598bb4811d882f"
   end
 
   depends_on "icu4c@78"
