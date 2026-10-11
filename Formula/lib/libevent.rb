@@ -4,7 +4,7 @@ class Libevent < Formula
   url "https://github.com/libevent/libevent/releases/download/release-2.1.13-stable/libevent-2.1.13-stable.tar.gz"
   sha256 "f7e9383b8c0baa81b687e5b5eecc01beefaf1b19b64151d95ed61647fe7a315c"
   license "BSD-3-Clause"
-  revision 1
+  revision 2
   compatibility_version 1
 
   livecheck do
@@ -13,15 +13,14 @@ class Libevent < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "00d424a7123a7c49e7835eb95dd4f9a1ad20371800dca340d6d59b702ed8f8bf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "18cc8701f516a7db1b45f157945994e6733f089f39e1b0af1422d7575273b6c5"
   end
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
   depends_on "pkgconf" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   def install
     system "./autogen.sh"
