@@ -8,6 +8,10 @@ class Fonttools < Formula
   license "MIT"
   head "https://github.com/fonttools/fonttools.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "60bbb4aa61830dfeefecd010917d4a4b005825e53b908a24d8d6168cfce329f4"
+  end
+
   depends_on "python@3.14"
 
   uses_from_macos "libxml2"
