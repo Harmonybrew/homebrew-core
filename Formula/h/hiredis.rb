@@ -8,6 +8,10 @@ class Hiredis < Formula
   compatibility_version 2
   head "https://github.com/redis/hiredis.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "176f44f2b60b2798a528a507c0c5e8277dc01bcf4e759d9a142242b44bdd933f"
+  end
+
   depends_on "openssl@4"
 
   def install
