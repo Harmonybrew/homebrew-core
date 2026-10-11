@@ -7,6 +7,10 @@ class LizardAnalyzer < Formula
   sha256 "c022cf1aac8170994b175e2a700f0535088f66da7e6bdf6c59fbd3b716cd10ac"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f9ea1ff456151f27a95c9a80300f85fe118038292d5ba9a9098cac31cd14c1f"
+  end
+
   depends_on "python@3.14"
 
   conflicts_with "lizard", because: "both install `lizard` binaries"
