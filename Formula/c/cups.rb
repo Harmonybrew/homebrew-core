@@ -3,10 +3,9 @@ class Cups < Formula
   homepage "https://github.com/OpenPrinting/cups"
   # This is the author's fork of CUPS. Debian have switched to this fork:
   # https://lists.debian.org/debian-printing/2020/12/msg00006.html
-  url "https://github.com/OpenPrinting/cups/releases/download/v2.4.19/cups-2.4.19-source.tar.gz"
-  sha256 "820984b12a67f98705785aae2dd1347fe0ac097828001d4583ff64574aed6389"
+  url "https://github.com/OpenPrinting/cups/releases/download/v2.4.20/cups-2.4.20-source.tar.gz"
+  sha256 "ab4d9cd7f3e58060091d2b24972223d6401675f11c49b65abf4f6ef31dea22ff"
   license "Apache-2.0" => { with: "LLVM-exception" }
-  revision 2
   head "https://github.com/OpenPrinting/cups.git", branch: "master"
 
   livecheck do
@@ -14,18 +13,24 @@ class Cups < Formula
     regex(/^(?:release[._-])?v?(\d+(?:\.\d+)+(?:op\d*)?)$/i)
   end
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b6e5518e1f912b3ea1f0dc31e52bf37c6e09cf5cf430348f4ba9b1e68b4ba9d"
-  end
-
   keg_only :provided_by_macos
 
   depends_on "pkgconf" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  # Fix builds without DNS-SD support, upstream PR ref, https://github.com/OpenPrinting/cups/pull/1740
+  patch do
+    url "https://github.com/OpenPrinting/cups/commit/23a183b63a4c94ae7cd0f36c63ee7eb905be60fd.patch?full_index=1"
+    sha256 "8168c6048065abea242af383171b08b4b16b58d7b9831819f75b05c0d52ae0c5"
+    type :unofficial
+    resolves "https://github.com/OpenPrinting/cups/pull/1740"
+  end
+
+  allow_network_access! :test
 
   def install
     if OS.ohos?
