@@ -6,6 +6,10 @@ class Libtpms < Formula
   license "BSD-2-Clause"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "40cb9ccf95de57c062ba1a27cf5fbc02de0ad0127b67d5cf448cef6eae76977c"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
