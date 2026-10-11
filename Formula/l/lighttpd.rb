@@ -4,14 +4,11 @@ class Lighttpd < Formula
   url "https://download.lighttpd.net/lighttpd/releases-1.4.x/lighttpd-1.4.85.tar.xz"
   sha256 "18de51b393bac4a6827879e1a7ff377c169e414bae92cd245091d80fc2601d13"
   license "BSD-3-Clause"
+  revision 1
 
   livecheck do
     url :homepage
     regex(/href=.*?lighttpd[._-]v?(\d+(?:\.\d+)+)\.t/i)
-  end
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c4781c7e12c368eb5eda112cb9fc99c457b86370015b3f7298c3933ac7e1792"
   end
 
   depends_on "autoconf" => :build
@@ -19,7 +16,7 @@ class Lighttpd < Formula
   depends_on "libtool" => :build
   depends_on "pkgconf" => :build
   depends_on "openldap"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
 
   uses_from_macos "bzip2"
