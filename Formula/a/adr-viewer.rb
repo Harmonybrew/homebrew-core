@@ -8,6 +8,10 @@ class AdrViewer < Formula
   license "MIT"
   revision 6
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0463847be6fbe25810588aeafdbbc75efa8681c67be16568bc9f7d50ae908bca"
+  end
+
   depends_on "python@3.14"
 
   resource "beautifulsoup4" do
