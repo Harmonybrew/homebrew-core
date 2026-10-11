@@ -6,18 +6,14 @@ class Drogon < Formula
       tag:      "v1.9.13",
       revision: "4c5430757ea5451a7c38fbbef4b4bef7dbb47f2f"
   license "MIT"
+  revision 1
   head "https://github.com/drogonframework/drogon.git", branch: "master"
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4257806f599337e9d2f12258adf97c4aff4293bb40716595d9586902f8401b39"
-  end
 
   depends_on "cmake" => [:build, :test]
   depends_on "brotli"
   depends_on "c-ares"
   depends_on "jsoncpp"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "sqlite"
 
@@ -43,7 +39,7 @@ class Drogon < Formula
       port = free_port
       inreplace "main.cc", "5555", port.to_s
 
-      system "cmake", "-S", ".", "-B", "build"
+      system "cmake", "-S", ".", "-B", "build", "-DCMAKE_PREFIX_PATH=#{formula_opt_prefix("openssl@4")}"
       system "cmake", "--build", "build"
 
       begin
