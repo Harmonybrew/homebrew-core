@@ -8,6 +8,10 @@ class Pyupgrade < Formula
   license "MIT"
   head "https://github.com/asottile/pyupgrade.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "be7c5231640df4ed95913be64dc8c4be5f5bdb9ab9a452a7076c2b2adcda3b32"
+  end
+
   depends_on "python@3.14"
 
   resource "tokenize-rt" do
