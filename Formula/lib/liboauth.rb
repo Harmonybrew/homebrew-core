@@ -6,11 +6,7 @@ class Liboauth < Formula
   # if configured with '--enable-gpl' see COPYING.GPL and LICENSE.OpenSSL
   # otherwise read COPYING.MIT
   license "MIT"
-  revision 4
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3e1ae11b85b7bc37241d101b9a6854741c134abc585befc528aca760542d5e4"
-  end
+  revision 5
 
   depends_on "openssl@4"
 
@@ -18,6 +14,7 @@ class Liboauth < Formula
   patch :p0 do
     url "https://raw.githubusercontent.com/freebsd/freebsd-ports/121e6c77a8e6b9532ce6e45c8dd8dbf38ca4f97d/net/liboauth/files/patch-src_hash.c"
     sha256 "a7b0295dab65b5fb8a5d2a9bbc3d7596b1b58b419bd101cdb14f79aa5cc78aea"
+    type :unofficial
   end
 
   # Fix -flat_namespace being used on Big Sur and later.
