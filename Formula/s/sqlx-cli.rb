@@ -4,11 +4,7 @@ class SqlxCli < Formula
   url "https://static.crates.io/crates/sqlx-cli/sqlx-cli-0.9.0.crate"
   sha256 "93ef3857a4a0b48fcbf536b77a9122a35c7631686f2ccfbc75e616335771e8d0"
   license any_of: ["Apache-2.0", "MIT"]
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0848f3f7bc816fc88dd149868c6caa5a3fe561496dae354e1a686ec5bca6d5a"
-  end
+  revision 1
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
