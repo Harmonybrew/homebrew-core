@@ -7,6 +7,10 @@ class Atuin < Formula
   revision 1
   head "https://github.com/atuinsh/atuin.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d152089ddefd17b253184c22175bd06ee63478ff9044346ad9b54986dd39bdc"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "protobuf" => :build
   depends_on "rust" => :build
