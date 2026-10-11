@@ -6,6 +6,10 @@ class Libu2fServer < Formula
   license "BSD-2-Clause"
   revision 4
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3fad9611bbee6f54be24dcdd268bff18ad8cd5b9db6508cb02091c81f023cfd1"
+  end
+
   # https://www.yubico.com/support/terms-conditions/yubico-end-of-life-policy/eol-products/
   deprecate! date: "2025-11-22", because: :unmaintained, replacement_formula: "libfido2"
   disable! date: "2026-11-22", because: :unmaintained, replacement_formula: "libfido2"
