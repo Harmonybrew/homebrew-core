@@ -9,6 +9,10 @@ class GitRevise < Formula
   revision 1
   head "https://github.com/mystor/git-revise.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "36e3c6c3b2fbaf42826a7b17534c5a08efab3383556dfa3ae01c93c2126c1f47"
+  end
+
   depends_on "python@3.15"
 
   def install
