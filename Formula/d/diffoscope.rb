@@ -7,6 +7,10 @@ class Diffoscope < Formula
   sha256 "da858807ce2535f1bb5c3942020b01c7aef14f870257c964b70cd4e1f2333206"
   license "GPL-3.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e69b9e6cf2ae4ccfbfdd9bac8dee6e4bd6fdc7d13aff4371158ab6f0e8648e54"
+  end
+
   depends_on "libarchive"
   depends_on "libmagic" => :no_linkage
   depends_on "python@3.15"
