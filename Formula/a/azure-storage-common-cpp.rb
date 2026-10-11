@@ -11,6 +11,10 @@ class AzureStorageCommonCpp < Formula
     regex(/^azure-storage-common[._-]v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4079ed1d689c285366d662528c62ab5ef57647ca947e0bd0e75a99bbce070e9c"
+  end
+
   depends_on "cmake" => :build
   depends_on "azure-core-cpp"
   depends_on "openssl@4"
