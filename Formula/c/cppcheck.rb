@@ -1,10 +1,11 @@
 class Cppcheck < Formula
   desc "Static analysis of C and C++ code"
   homepage "https://sourceforge.net/projects/cppcheck/"
-  url "https://github.com/danmar/cppcheck/archive/refs/tags/2.22.0.tar.gz"
+  url "https://github.com/cppcheck-opensource/cppcheck/archive/refs/tags/2.22.0.tar.gz"
   sha256 "d74945deb2d50393430e07596b766f8a779512c7f60dac2a30ea64e059ece57b"
   license "GPL-3.0-or-later"
-  head "https://github.com/danmar/cppcheck.git", branch: "main"
+  revision 1
+  head "https://github.com/cppcheck-opensource/cppcheck.git", branch: "main"
 
   # There can be a notable gap between when a version is tagged and a
   # corresponding release is created, so we check the "latest" release instead
@@ -15,8 +16,7 @@ class Cppcheck < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "904b226e7406f427244e15f6f046a30a248f3259a094aceb6bdfb3d7e51c149f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6accf8bc0f92b4dcd34bc1e88c2d953ee0ec17232340612c961695ac75a18259"
   end
 
   depends_on "cmake" => :build
@@ -34,7 +34,7 @@ class Cppcheck < Formula
     # Feature can be re-enabled if upstream adds support for std::regex[^2] or `pcre2`.
     #
     # [^1]: https://salsa.debian.org/reichel/cppcheck/-/commit/82df7e7d2aaa717eb594d69861f10d2e4d383ad7
-    # [^2]: https://github.com/danmar/cppcheck/pull/7893
+    # [^2]: https://github.com/cppcheck-opensource/cppcheck/pull/7893
     args = %W[
       -DHAVE_RULES=OFF
       -DUSE_BUNDLED_TINYXML2=OFF
