@@ -12,6 +12,10 @@ class Nopoll < Formula
     regex(/href=.*?nopoll[._-]v?(\d+(?:\.\d+)+(?:\.b\d+)?)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1568922aa1d48bb9a0b75223216ea76d1439f6ba4efc0a655cb35b27c2014f3"
+  end
+
   depends_on "openssl@4"
 
   def install
