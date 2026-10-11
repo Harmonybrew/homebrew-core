@@ -7,6 +7,10 @@ class Gixy < Formula
   sha256 "5f3cb7e09e9c37f4d0d15130ca0c797e5a589acfefba92440bc5f187643ef3c2"
   license "MPL-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b8209cd38757aef80981069fedc88bfe70bc0ca44e351e2d50681c88dfcccae"
+  end
+
   depends_on "python@3.15"
 
   resource "configargparse" do
