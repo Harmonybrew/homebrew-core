@@ -4,12 +4,8 @@ class Spr < Formula
   url "https://github.com/spacedentist/spr/archive/refs/tags/v1.3.7.tar.gz"
   sha256 "6b48524abfecea16e0e7a131f0c44027375a80577cde43355f54928c4921ed6c"
   license "MIT"
+  revision 1
   head "https://github.com/spacedentist/spr.git", branch: "master"
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7cd78e1c147c5b61253eeac18e7a09b10e4f7822f0d70c2635da608737ed89e8"
-  end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
@@ -17,6 +13,12 @@ class Spr < Formula
   on_linux do
     depends_on "openssl@3"
     depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
