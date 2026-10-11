@@ -8,6 +8,10 @@ class Gitlint < Formula
   license "MIT"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "371e163ce1ce2a758ef477bb9df7d7e63b0c705c776736c999a9b50ee5d9c76b"
+  end
+
   depends_on "python@3.15"
 
   resource "arrow" do
