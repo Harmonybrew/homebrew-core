@@ -9,6 +9,10 @@ class Psutils < Formula
   revision 1
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a21e4717d0d03e629d00e00a58584e36f2c5151b29abedb66614018240315a15"
+  end
+
   depends_on "libpaper"
   depends_on "python@3.14"
 
