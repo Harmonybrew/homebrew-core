@@ -11,6 +11,10 @@ class Cvsync < Formula
     regex(/href=.*?cvsync[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "89bbaf33cce86b64db9f47bd27552b63509e3137583d702c9f8c1a01603496e1"
+  end
+
   depends_on "openssl@4"
 
   on_linux do
