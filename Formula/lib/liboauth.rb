@@ -8,6 +8,10 @@ class Liboauth < Formula
   license "MIT"
   revision 5
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a8503ffb3ab76db9ef6561840e3d113a7af359359f2aa2b86f14bb19662f6df"
+  end
+
   depends_on "openssl@4"
 
   # Patch for compatibility with OpenSSL 1.1
