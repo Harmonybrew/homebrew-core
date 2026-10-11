@@ -7,6 +7,10 @@ class LinkGrammar < Formula
   revision 1
   head "https://github.com/opencog/link-grammar.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff3a2c77b31b92db11860e9fc5ce3051cde7bbc831cbe394e4a31a5e96846251"
+  end
+
   depends_on "ant" => :build
   depends_on "autoconf" => :build
   depends_on "autoconf-archive" => :build
