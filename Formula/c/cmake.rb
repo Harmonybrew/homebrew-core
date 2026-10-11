@@ -17,6 +17,10 @@ class Cmake < Formula
     regex(/href=.*?cmake[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "74b076cecf664b1c7b3a93185d7b0cb3755ad13c83f2a7fb49362f11e4385c48"
+  end
+
   uses_from_macos "ncurses"
 
   on_linux do
