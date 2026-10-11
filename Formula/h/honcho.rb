@@ -6,13 +6,10 @@ class Honcho < Formula
   url "https://files.pythonhosted.org/packages/65/c8/d860888358bf5c8a6e7d78d1b508b59b0e255afd5655f243b8f65166dafd/honcho-2.0.0.tar.gz"
   sha256 "af3815c03c634bf67d50f114253ea9fef72ecff26e4fd06b29234789ac5b8b2e"
   license "MIT"
+  revision 1
   head "https://github.com/nickstenning/honcho.git", branch: "main"
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff2e9d53a718cab1111dd8b53d2c18fec8547acd8997a240df325a8f37e14dd7"
-  end
-
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   def install
     virtualenv_install_with_resources
