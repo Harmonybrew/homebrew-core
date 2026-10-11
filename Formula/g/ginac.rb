@@ -11,6 +11,10 @@ class Ginac < Formula
     regex(/href=.*?ginac[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7be9e5fe510ef0ffa0c88e684020145bcf1e1c82ab16ed00e0be09ef075ecc04"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "cln"
   depends_on "python@3.14"
