@@ -8,6 +8,10 @@ class AwsShell < Formula
   license "Apache-2.0"
   revision 15
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6dabcd16c3c6ba5213162bc2e7cef5af1f9480a12c503b98e6e91fede9c8f9f0"
+  end
+
   depends_on "libyaml"
   depends_on "python@3.15"
 
