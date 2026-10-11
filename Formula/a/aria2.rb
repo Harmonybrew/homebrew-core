@@ -4,17 +4,12 @@ class Aria2 < Formula
   url "https://github.com/aria2/aria2/releases/download/release-1.37.0/aria2-1.37.0.tar.xz"
   sha256 "60a420ad7085eb616cb6e2bdf0a7206d68ff3d37fb5a956dc44242eb2f79b66b"
   license "GPL-2.0-or-later"
-  revision 3
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5ea8db0de4259dca1e62402a66379cb8f4a2e9a34a0f263f6ecb8a7c9dc8a02"
-  end
+  revision 4
 
   depends_on "pkgconf" => :build
   depends_on "c-ares"
   depends_on "libssh2"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "sqlite"
 
   uses_from_macos "libxml2"
@@ -25,6 +20,14 @@ class Aria2 < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  # Apply open PR to support OpenSSL 4
+  patch do
+    url "https://github.com/aria2/aria2/commit/11b1905b1df26c7e074387b3df2c44f814355863.patch?full_index=1"
+    sha256 "97c7784eeba35e24bfc309d15b1dc6dfab1655dcd67fc2d03be439d06ad371cf"
+    type :unofficial
+    resolves "https://github.com/aria2/aria2/pull/2403"
   end
 
   # Test downloads a file from the network
