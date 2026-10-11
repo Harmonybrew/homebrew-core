@@ -9,6 +9,10 @@ class Iocextract < Formula
   revision 14
   head "https://github.com/InQuest/iocextract.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "41cb32241e4027581338994b5829473a0ebc3492daf77b2a1961779a886b4646"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "python@3.15"
 
