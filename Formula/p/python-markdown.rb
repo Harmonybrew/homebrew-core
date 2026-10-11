@@ -8,6 +8,10 @@ class PythonMarkdown < Formula
   license "BSD-3-Clause"
   head "https://github.com/Python-Markdown/markdown.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b80095d9d4c17f4d497bc0528202a5fbfb40c15ee4d537e7857a33e71d570d25"
+  end
+
   depends_on "python@3.14"
 
   def install
