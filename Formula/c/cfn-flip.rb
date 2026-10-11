@@ -8,6 +8,10 @@ class CfnFlip < Formula
   license "Apache-2.0"
   revision 4
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ad3c8776b3059b44fcbf128fe59ce8d9693861dc2a583b0dfeaacd4498d21f7"
+  end
+
   deprecate! date: "2026-07-17", because: :deprecated_upstream, replacement_formula: "rain"
   disable! date: "2027-01-17", because: :deprecated_upstream, replacement_formula: "rain"
 
