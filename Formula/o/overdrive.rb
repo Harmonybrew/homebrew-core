@@ -7,6 +7,10 @@ class Overdrive < Formula
   revision 1
   head "https://github.com/chbrown/overdrive.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3c74dd30e745fc131d5830daba77be7d715b104b31e0741914ecf0b4f71ab96"
+  end
+
   uses_from_macos "libxml2" # for xmllint
   # Harmonybrew/OHOS resolves OpenSSL from the versioned openssl@4 formula (see on_linux),
   # so only take upstream's system-OpenSSL dependency on non-OHOS platforms.
