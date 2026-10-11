@@ -8,6 +8,10 @@ class AllRepos < Formula
   license "MIT"
   revision 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3388be3a90a94e5b56af3a7d74adcee12db00abaea23383fd85ce8dc047cc190"
+  end
+
   depends_on "python@3.15"
 
   resource "identify" do
