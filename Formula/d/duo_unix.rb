@@ -6,6 +6,10 @@ class DuoUnix < Formula
   license "GPL-2.0-or-later"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0b4e258d57f37a9d1537c9842db97a5dd2f43210c4cd9b78c011246fc8560cb"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
