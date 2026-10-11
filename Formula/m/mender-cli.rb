@@ -11,6 +11,10 @@ class MenderCli < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "70406c8d64873f2df388f5a06a039b2fb6d0e20f304383e5bb28b5b71b33bf3d"
+  end
+
   depends_on "go" => :build
   depends_on "pkgconf" => :build
   depends_on "openssl@3"
