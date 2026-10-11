@@ -4,7 +4,7 @@ class Libfixbuf < Formula
   url "https://tools.netsa.cert.org/releases/libfixbuf-2.5.4.tar.gz"
   sha256 "106b8e1e560928a4dc91d8264326bd2463767570d77417535964f450de1f972e"
   license "LGPL-3.0-only"
-  revision 1
+  revision 2
 
   # NOTE: This should be updated to check the main `/fixbuf/download.html`
   # page when it links to a stable version again in the future.
@@ -14,14 +14,13 @@ class Libfixbuf < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7babb202daff04853c54ab01fdadf8140dd85ffe525f54cfbc72e694c6dc658f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "602e8a0ab40cca562aeafee8c267741ff3f6e3b381032c587294b0ec7baee1c0"
   end
 
   depends_on "pkgconf" => [:build, :test]
 
   depends_on "glib"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   on_macos do
     depends_on "gettext"
@@ -30,7 +29,7 @@ class Libfixbuf < Formula
   deny_network_access!
 
   def install
-    system "./configure", "--with-openssl=#{Formula["openssl@3"].opt_prefix}",
+    system "./configure", "--with-openssl=#{formula_opt_lib("openssl@4")}/pkgconfig",
                           "--mandir=#{man}",
                           *std_configure_args
     system "make", "install"
@@ -54,6 +53,7 @@ class Libfixbuf < Formula
       }
     C
 
+    ENV.prepend_path "PKG_CONFIG_PATH", formula_opt_lib("openssl@4")/"pkgconfig"
     flags = shell_output("pkgconf --cflags --libs libfixbuf").chomp.split
     system ENV.cc, "test.c", "-o", "test", *flags
     system "./test"
