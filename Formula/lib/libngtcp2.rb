@@ -5,17 +5,16 @@ class Libngtcp2 < Formula
   mirror "http://fresh-center.net/linux/www/ngtcp2-1.25.0.tar.xz"
   sha256 "2a34d2484ba17847a5d11965704e9dd0fac4c6d8efc75ffe1ec7de66d8c6b6fb"
   license "MIT"
-  revision 1
+  revision 2
   compatibility_version 1
   head "https://github.com/ngtcp2/ngtcp2.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d5360736e0fcabac221b2b8bc23a64b0eb94a3d70837fbe7ec32686e1934563"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6370c833d6c203657445a7f8362ffad1aba489c5a2037b287e87ac17ffe4fb33"
   end
 
   depends_on "pkgconf" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   deny_network_access!
 
