@@ -6,12 +6,13 @@ class Beautysh < Formula
   url "https://files.pythonhosted.org/packages/ae/9d/ed7b7dc146881698f5d71ce8a384f8e8f80790b1b12c73598efa81b8c3ed/beautysh-6.4.3.tar.gz"
   sha256 "2aceb602fa7e27dafd24d5bc480986e17870873c2827a2b8d720118cafac3018"
   license "MIT"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4cf2155a353ac57a1d34187834e4859261429e9e664be5fe3a07c478a5c6b036"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "798aaef68c31d9dfdd9119c207290609e420a0a598a1d996fbe529b1c7692d7c"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "colorama" do
     url "https://files.pythonhosted.org/packages/d8/53/6f443c9a4a8358a93a6792e2acffb9d9d5cb0a5cfd8802644b7b1c9a02e4/colorama-0.4.6.tar.gz"
