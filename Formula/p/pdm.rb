@@ -8,6 +8,10 @@ class Pdm < Formula
   license "MIT"
   head "https://github.com/pdm-project/pdm.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "45a134b62f0a161f7218bd3db5cd0898a09f127807fc6f07bf89d918384223c3"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "python@3.15"
 
