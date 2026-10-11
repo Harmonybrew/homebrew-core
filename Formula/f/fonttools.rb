@@ -3,14 +3,10 @@ class Fonttools < Formula
 
   desc "Library for manipulating fonts"
   homepage "https://github.com/fonttools/fonttools"
-  url "https://files.pythonhosted.org/packages/77/51/d63c7e52163ac14393a35bd14bd7c0da95f8f74be5d7cc988092f9965129/fonttools-4.65.0.tar.gz"
-  sha256 "762ba5431358d0dbd4a01982484a1d494fb267e91f974cdcf20b80eab8560f6f"
+  url "https://files.pythonhosted.org/packages/87/b6/126c659ab7e0e03e01a5f5d223abf7b2c0691ae92718085a212a3924a2a3/fonttools-4.66.1.tar.gz"
+  sha256 "64967c6ddb0d4c610dfd8cb1485981b2d27972ddfb7d4bbbd9e199d2a089c450"
   license "MIT"
   head "https://github.com/fonttools/fonttools.git", branch: "main"
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aed977cc548f2e895d4f4e7c32a5136460ebe72d09580ae1c59e16a94f12e103"
-  end
 
   depends_on "python@3.14"
 
