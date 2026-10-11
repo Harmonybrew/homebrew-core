@@ -8,6 +8,10 @@ class Conan < Formula
   license "MIT"
   head "https://github.com/conan-io/conan.git", branch: "develop2"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "827c158f14aec5ead78c8f16698133db444331c267197c6842ef88a51eca2a70"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "cmake" => :test
   depends_on "certifi" => :no_linkage
