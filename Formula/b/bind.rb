@@ -24,6 +24,10 @@ class Bind < Formula
     regex(/href=.*?bind[._-]v?(\d+\.\d*[02468](?:\.\d+)*)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5492943ee4a9034151edf267e80d86a51c082b775fdf33d52e2fe84e51610b55"
+  end
+
   head do
     url "https://gitlab.isc.org/isc-projects/bind9.git", branch: "main"
 
