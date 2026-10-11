@@ -4,10 +4,10 @@ class Ly < Formula
   url "https://files.pythonhosted.org/packages/94/a2/c21c90a3790612521feca435e1019eae6edc6a15084aab91b13b47a7486c/python_ly-0.9.10.tar.gz"
   sha256 "18ef058b4d0fa235768b6669041174370f553d6c84eb7a4495f95bb315e0f18a"
   license "GPL-2.0-or-later"
+  revision 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c8a8fe021f6e64d695e5eb71ba81f196a9155537ff9f7c86a994a5f82d41334"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8aa903d00c7fcd20aa36e5f92618f2b1fea025766b944ff6e4a9f2b99d2da07e"
   end
 
   depends_on "python@3.14"
