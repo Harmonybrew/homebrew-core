@@ -8,6 +8,10 @@ class Principalmapper < Formula
   license "AGPL-3.0-or-later"
   revision 9
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "68beca7198bdda1c757478a78a04c165f5aac7ab08313795ead106c1cdb07465"
+  end
+
   depends_on "python@3.14"
 
   resource "botocore" do
