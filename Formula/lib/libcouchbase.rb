@@ -15,6 +15,10 @@ class Libcouchbase < Formula
     strategy :github_releases
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a3306652b65d42255588481de605e068e94b71e66397a143fe477bd8a717093b"
+  end
+
   depends_on "cmake" => :build
   depends_on "libev"
   depends_on "libevent"
