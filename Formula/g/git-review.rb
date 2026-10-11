@@ -9,6 +9,10 @@ class GitReview < Formula
   revision 7
   head "https://opendev.org/opendev/git-review.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "92ca137f3a3c585c45ac88eb2b07a2b56cc31409991481b78b5a0e8b2971b492"
+  end
+
   depends_on "certifi"
   depends_on "python@3.15"
 
