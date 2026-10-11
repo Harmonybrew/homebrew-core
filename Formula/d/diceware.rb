@@ -8,6 +8,10 @@ class Diceware < Formula
   license "GPL-3.0-or-later"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "59826b1c1a19601050c9bb50d9d83df8ffb0ca354593f426dbfdb27bac3683ea"
+  end
+
   depends_on "python@3.15"
 
   def install
