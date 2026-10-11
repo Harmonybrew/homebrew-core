@@ -5,20 +5,11 @@ class Rsync < Formula
   mirror "https://rsync.samba.org/ftp/rsync/rsync-3.5.1.tar.gz"
   sha256 "c55f9c9dc10fb8bec397b399a0fdded53cc9a2d8e30891bb0d63724d25c37bef"
   license "GPL-3.0-or-later"
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a621c594a16eccb354b055718fb1808f2848209ef8ee01dd373429b1393a575"
-  end
+  revision 1
 
   depends_on "libidn2"
   depends_on "lz4"
-
-  # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
-  # dependencies/build behavior of the existing formula and bottle.
-  depends_on "openssl@3" if OS.ohos?
-  depends_on "openssl@4" unless OS.ohos?
-
+  depends_on "openssl@4"
   depends_on "popt"
   depends_on "xxhash"
   depends_on "zstd"
