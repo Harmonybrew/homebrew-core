@@ -4,6 +4,7 @@ class MenderCli < Formula
   url "https://github.com/mendersoftware/mender-cli/archive/refs/tags/2.0.0.tar.gz"
   sha256 "1fda34045cdbe9914f04d7eaebc0933f7d14c2952dd9c149f278479cd47e37fc"
   license "Apache-2.0"
+  revision 1
 
   livecheck do
     url :stable
@@ -11,8 +12,7 @@ class MenderCli < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a74e089368fb0e45a2b927dc4d1314ea18c43d233fd0588e5c18602e5a251578"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "70406c8d64873f2df388f5a06a039b2fb6d0e20f304383e5bb28b5b71b33bf3d"
   end
 
   depends_on "go" => :build
