@@ -6,11 +6,7 @@ class SaltLint < Formula
   url "https://files.pythonhosted.org/packages/e5/e9/4df64ca147c084ca1cdbea9210549758d07f4ed94ac37d1cd1c99288ef5c/salt-lint-0.9.2.tar.gz"
   sha256 "7f74e682e7fd78722a6d391ea8edc9fc795113ecfd40657d68057d404ee7be8e"
   license "MIT"
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b73cd34beb6d800057687c24632317cb42cb60f738fffb7e3f6f935ada16af5f"
-  end
+  revision 1
 
   depends_on "libyaml"
   depends_on "python@3.14"
