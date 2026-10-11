@@ -11,6 +11,10 @@ class Gerust < Formula
     depends_on "openssl@3"
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6cf8970c99e0c3b6fcc1ac7fb23794ad1a29d2bb45ee89caf3d2b32dba07477f"
+  end
+
   head do
     url "https://github.com/mainmatter/gerust.git", branch: "main"
 
