@@ -9,6 +9,10 @@ class MongoOrchestration < Formula
   revision 3
   head "https://github.com/mongodb-labs/mongo-orchestration.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "abc6b61b1e60f029c381bd138b34ad71b584508474d43ac0ba39aaf5e2e39e9e"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "python@3.14"
 
