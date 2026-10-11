@@ -15,6 +15,10 @@ class Fw < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e3763b954622dfbf364b3cc3cb0727b19c07c3921d0ac30a2db42c3aecc2b45"
+  end
+
   depends_on "rust" => :build
   depends_on "openssl@3"
 
