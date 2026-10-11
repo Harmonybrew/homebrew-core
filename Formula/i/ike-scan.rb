@@ -18,6 +18,10 @@ class IkeScan < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a7ec00c06a34379d87c41c46db4765ed6addc7c1c7dfb8f34c28dae01ba608a6"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
