@@ -1,10 +1,9 @@
 class AwsCMqtt < Formula
   desc "C99 implementation of the MQTT 3.1.1 specification"
   homepage "https://github.com/awslabs/aws-c-mqtt"
-  url "https://github.com/awslabs/aws-c-mqtt/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "28d9d9edd5f643b5a8db4e4f116c09d0781fd3715341ad3b039da3233a3d7b12"
+  url "https://github.com/awslabs/aws-c-mqtt/archive/refs/tags/v1.1.1.tar.gz"
+  sha256 "b0423915888c33b065bb3dee5569e8a70abe06c8e2345df8a736c3b18805b294"
   license "Apache-2.0"
-  revision 1
   compatibility_version 2
 
   livecheck do
