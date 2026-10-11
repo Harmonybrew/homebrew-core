@@ -1,8 +1,8 @@
 class AwsVault < Formula
   desc "Securely store and access AWS credentials in development environments"
   homepage "https://github.com/ByteNess/aws-vault"
-  url "https://github.com/ByteNess/aws-vault/archive/refs/tags/v7.15.0.tar.gz"
-  sha256 "0dce8964d9b58e67ec9fa83e8eeed78a3425d602bcecd6c2bac0b7d21583f9f4"
+  url "https://github.com/ByteNess/aws-vault/archive/refs/tags/v7.16.2.tar.gz"
+  sha256 "4d6b0f262294a6681c45dc743a628bc3854a5cc114160fcb19effccdf08eae99"
   license "MIT"
   head "https://github.com/ByteNess/aws-vault.git", branch: "main"
 
