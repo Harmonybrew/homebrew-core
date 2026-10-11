@@ -4,18 +4,14 @@ class Cpr < Formula
   url "https://github.com/libcpr/cpr/archive/refs/tags/1.14.2.tar.gz"
   sha256 "b9b529b47083bfe80bba855ca5308d12d767ae7c7b629aef5ef018c4343cf62b"
   license "MIT"
+  revision 1
   head "https://github.com/libcpr/cpr.git", branch: "master"
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d3a3e2fc985bc63909c69b08bfd77a509c39a4c0c60e0a003e6cf6419d983b3"
-  end
 
   depends_on "cmake" => :build
   uses_from_macos "curl", since: :monterey # Curl 7.68+
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
   end
 
   def install
