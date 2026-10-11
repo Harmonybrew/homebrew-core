@@ -8,6 +8,10 @@ class CodecovCli < Formula
   license "Apache-2.0"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "67feafcd0528f912155d1cebd9f38872277a9aba8ed99903ec196bdbf70d2895"
+  end
+
   depends_on "rust" => :build
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
