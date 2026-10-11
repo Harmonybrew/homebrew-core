@@ -4,6 +4,7 @@ class Dynomite < Formula
   url "https://github.com/Netflix/dynomite/archive/refs/tags/v0.6.22.tar.gz"
   sha256 "9c3c60d95b39939f3ce596776febe8aa00ae8614ba85aa767e74d41e302e704a"
   license "Apache-2.0"
+  revision 1
 
   livecheck do
     url :stable
@@ -11,8 +12,7 @@ class Dynomite < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9af192ebc3c074a7b0d533d06e6f123d048b7539cca9cec0c29d8dac44eea2c5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9bd24bf838a0bc0427fcdf8ec9730f1072b362fa00136332f787e5df1e7dc715"
   end
 
   depends_on "autoconf" => :build
