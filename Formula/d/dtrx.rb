@@ -8,6 +8,10 @@ class Dtrx < Formula
   license "GPL-3.0-or-later"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb4181dcb689ac65f918fe5570e1a85291997802ced436793de4cdd6b53b11fa"
+  end
+
   # Include a few common decompression handlers in addition to the python dep
   depends_on "p7zip"
   depends_on "python@3.15"
