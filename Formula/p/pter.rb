@@ -6,10 +6,7 @@ class Pter < Formula
   url "https://files.pythonhosted.org/packages/4b/cf/227905ded81b4516d836086cc41bd2d8200e83b9eacbbfdb594a47a4108a/pter-3.23.1.tar.gz"
   sha256 "c5afba3fdea2872f2a9664bd7e72e86f3a15029b6a1e3e23640a1f357beb1f95"
   license "MIT"
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ef664484765e87f7367e7b6603f3be160e2ce41c2bd80489cda685bc834e919"
-  end
+  revision 1
 
   depends_on "python@3.14"
 
