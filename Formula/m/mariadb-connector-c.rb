@@ -24,6 +24,10 @@ class MariadbConnectorC < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f4e581716029d07ce8411420e05334edf7e99b3f0f96e5447001ec527d6b8ab"
+  end
+
   keg_only "it conflicts with mariadb"
 
   depends_on "cmake" => :build
