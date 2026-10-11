@@ -7,6 +7,7 @@ class Openrtsp < Formula
   # Keep a mirror as upstream tarballs are removed after each version
   sha256 "22da8a0e12219f049051052317ff3774eaae888e6f94fd7be746bc236ad0d7eb"
   license "LGPL-3.0-or-later"
+  revision 1
 
   livecheck do
     url "https://download.live555.com/"
@@ -14,11 +15,10 @@ class Openrtsp < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5b07edc16c049921e71a2edb7b6bf1e4c5f33c5d0e3bb8d37cd726907316069"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bed303f4d870df3e05202a281051a4c161dec6bb5b0322a4b9d927b06cc97663"
   end
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   deny_network_access!
 
@@ -29,8 +29,8 @@ class Openrtsp < Formula
 
     # Avoid linkage to system OpenSSL
     libs = [
-      formula_opt_lib("openssl@3")/shared_library("libcrypto"),
-      formula_opt_lib("openssl@3")/shared_library("libssl"),
+      formula_opt_lib("openssl@4")/shared_library("libcrypto"),
+      formula_opt_lib("openssl@4")/shared_library("libssl"),
     ]
 
     os_flag = OS.mac? ? "macosx-bigsur" : "linux"
