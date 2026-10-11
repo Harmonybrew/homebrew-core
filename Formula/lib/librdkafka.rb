@@ -1,10 +1,9 @@
 class Librdkafka < Formula
   desc "Apache Kafka C/C++ library"
   homepage "https://github.com/confluentinc/librdkafka"
-  url "https://github.com/confluentinc/librdkafka/archive/refs/tags/v2.15.1.tar.gz"
-  sha256 "23c8575c7d1ced07246cb9cf200c11325b72201fd4134a02414ca869fbdd8ed3"
+  url "https://github.com/confluentinc/librdkafka/archive/refs/tags/v2.16.0.tar.gz"
+  sha256 "e6b61de61d3282879a88e4ee3d9f634a8b05bf78a9198dfc25c4820c0c9ed231"
   license "BSD-2-Clause"
-  revision 1
   compatibility_version 1
   head "https://github.com/confluentinc/librdkafka.git", branch: "master"
 
@@ -14,13 +13,13 @@ class Librdkafka < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa329c1730b10159b4222bd0b1276433fdb60e5a9e71830fa1f7922c857e9edb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "19d1d5d7e1e0167b91395cd5ec1c9c69f5471f58d8b9a25e2a2d010d005e3247"
   end
 
   depends_on "pkgconf" => :build
   depends_on "lz4"
   depends_on "lzlib"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "zstd"
 
   uses_from_macos "python" => :build
