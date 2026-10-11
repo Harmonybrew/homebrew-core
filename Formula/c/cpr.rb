@@ -7,6 +7,10 @@ class Cpr < Formula
   revision 1
   head "https://github.com/libcpr/cpr.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "58b866ea118668fef6a792d13768778d65dff157cfd0ff0bf9e72c85bc26ca17"
+  end
+
   depends_on "cmake" => :build
   uses_from_macos "curl", since: :monterey # Curl 7.68+
 
