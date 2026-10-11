@@ -6,6 +6,10 @@ class Cnats < Formula
   license "Apache-2.0"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "94280a7649b82f00a0b1144819a1921bb52ca0c0b520fabf5182a3615d13c88a"
+  end
+
   depends_on "cmake" => :build
   depends_on "libevent"
   depends_on "libuv"
