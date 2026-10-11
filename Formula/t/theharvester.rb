@@ -6,19 +6,15 @@ class Theharvester < Formula
   url "https://github.com/laramies/theHarvester/archive/refs/tags/4.11.1.tar.gz"
   sha256 "73a931f6e346972939203a82ae38fed24570b3137bfce5d1ae5517e8284df6df"
   license "GPL-2.0-only"
-  revision 3
+  revision 4
   head "https://github.com/laramies/theHarvester.git", branch: "master"
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad0b78b331ab5615f2056b09b4b4e2ca80603f8cad5da95dddc0cdc14c59a871"
-  end
 
   depends_on "cmake" => :build
   depends_on "certifi" => :no_linkage
   depends_on "cffi" => :no_linkage
   depends_on "libyaml"
   depends_on "pydantic" => :no_linkage
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   uses_from_macos "libffi"
   uses_from_macos "libxml2", since: :ventura
