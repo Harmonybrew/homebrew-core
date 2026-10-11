@@ -8,6 +8,10 @@ class Fred < Formula
   license "MIT"
   revision 3
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "40754fe8ce581e93acb22c4bbe9b1ee2e8e7a202ca23c65c7aae8afd28122d0d"
+  end
+
   depends_on "certifi"
   depends_on "python@3.15"
 
