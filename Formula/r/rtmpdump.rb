@@ -1,17 +1,19 @@
 class Rtmpdump < Formula
   desc "Tool for downloading RTMP streaming media"
   homepage "https://rtmpdump.mplayerhq.hu/"
-  url "https://ftp.debian.org/debian/pool/main/r/rtmpdump/rtmpdump_2.6.orig.tar.xz"
-  sha256 "f88e141ea3e126574dce24dca364f209560e13097fbba9c7f6b2f47a9a167646"
+  url "git://git.ffmpeg.org/rtmpdump.git",
+      tag:      "v2.6",
+      revision: "138fdb258d9fc26f1843fd1b891180416c9dc575"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
   compatibility_version 1
-  head "https://git.ffmpeg.org/rtmpdump.git", branch: "master"
+  head "git://git.ffmpeg.org/rtmpdump.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "79b94de8cc3f2459e2c51f0a35363c6b37fa834b1b36c1d8749144917ee83bf2"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6fda70550326ab387217c5aa104858bf5d99ca6fcd5566b274bf8f65851268e"
   end
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   on_linux do
     depends_on "zlib-ng-compat"
