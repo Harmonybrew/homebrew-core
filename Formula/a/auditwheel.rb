@@ -6,14 +6,14 @@ class Auditwheel < Formula
   url "https://files.pythonhosted.org/packages/4d/52/83393c50a4d497e6d2f62ddf0b439bf3a5eecd4e6b8ae43c219cb722224e/auditwheel-6.8.2.tar.gz"
   sha256 "d007c4fd8c9c4b5113690ab0b159e05c5aa9b2d31b69efc40875826cc095594b"
   license "MIT"
-  revision 1
+  revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4024d88f4ec8adcaa04d75388f8b33e9f498bc2e3bac90e11adaed916f221263"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf2997cae5b4f17fb97065288981b9ef91fd02106f4a7b7391f25626ed098171"
   end
 
   depends_on :linux
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "packaging" do
     url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
