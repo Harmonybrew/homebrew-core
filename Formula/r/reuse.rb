@@ -14,6 +14,10 @@ class Reuse < Formula
   revision 2
   head "https://github.com/fsfe/reuse-tool.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d29d963a2c3707ad85f7559ffdbd2a386293bb1e93cf2b0f0911199de270a9b9"
+  end
+
   depends_on "python@3.14"
 
   pypi_packages package_name: "reuse[charset-normalizer]"
