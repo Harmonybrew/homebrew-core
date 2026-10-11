@@ -6,6 +6,10 @@ class MmCommon < Formula
   license "GPL-2.0-or-later"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "68d89504f1cc646e26c4995d6d7023207a824bccacaee584be6075e9681d8fbb"
+  end
+
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "python@3.14"
