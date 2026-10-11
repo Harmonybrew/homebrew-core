@@ -6,6 +6,10 @@ class Firefoxpwa < Formula
   license "MPL-2.0"
   head "https://github.com/filips123/PWAsForFirefox.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fcadfefc38a5d2e8831c8f704f0d86a16f09aa238535454fa535a6cd8370e82"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
