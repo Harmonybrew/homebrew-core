@@ -17,7 +17,8 @@ class Boost < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab746f6fe6fab670c2cd5a0f59585eda9175661d6205d0cd9f52a2eea1593596"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "18452ab3a56942c1c456b0d395c3c63f2823714e1ba9f05e0a598bb4811d882f"
   end
 
   depends_on "icu4c@78"
@@ -30,29 +31,9 @@ class Boost < Formula
     depends_on "zlib-ng-compat"
   end
 
-  # Fix ARM unsigned char comparison with EOF (-1)
-  patch :p1 do
-    file "Patches/boost/0001-fix-unsigned-char-comp-eof.patch"
-  end
-
-  # Fix GCC 15: -Wno-maybe-uninitialized is removed, merged into -Wno-uninitialized
-  patch :p1 do
-    file "Patches/boost/0002-fix-clang-missing-no-maybe-uninitialized.patch"
-  end
-
-  # Compile check: musl libc (OHOS) lacks strfmon_l
-  def self.strfmon_l_missing?
-    _, status = Open3.capture2("cc", "-x", "c", "-o", File::NULL, "-", err: File::NULL, stdin_data: <<~EOF)
-      #include <monetary.h>
-      int main() { strfmon_l(0, 0, 0, "%n", 0.0); return 0; }
-    EOF
-    !status.success?
-  end
-
-  # OHOS / musl libc lacks strfmon_l; provide musl-based implementation
-  if strfmon_l_missing?
-    patch :p1 do
-      file "Patches/boost/0003-fix-ohos-missing-strfmon.patch"
+  if OS.ohos?
+    patch do
+      file "Patches/boost/0001-fix-ohos-missing-strfmon.patch"
     end
   end
 
