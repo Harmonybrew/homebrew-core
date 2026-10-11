@@ -4,11 +4,10 @@ class Libu2fServer < Formula
   url "https://developers.yubico.com/libu2f-server/Releases/libu2f-server-1.1.0.tar.xz"
   sha256 "8dcd3caeacebef6e36a42462039fd035e45fa85653dcb2013f45e15aad49a277"
   license "BSD-2-Clause"
-  revision 3
+  revision 4
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4fc4c4813d250ab722a678695a79e01f1122966dfc436f99046a17fdb395c3ea"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3fad9611bbee6f54be24dcdd268bff18ad8cd5b9db6508cb02091c81f023cfd1"
   end
 
   # https://www.yubico.com/support/terms-conditions/yubico-end-of-life-policy/eol-products/
@@ -20,7 +19,7 @@ class Libu2fServer < Formula
   depends_on "help2man" => :build
   depends_on "pkgconf" => :build
   depends_on "json-c"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   # Compatibility with json-c 0.14. Remove with the next release.
   patch do
