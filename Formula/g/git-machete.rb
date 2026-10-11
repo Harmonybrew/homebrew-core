@@ -7,6 +7,10 @@ class GitMachete < Formula
   sha256 "0859252d5c3280d26e08bfba5dc193d03d192351a964e6a9d8a50f1f46d8dc90"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "30f885271fce62215978c4e83d585bbee7523afc971dbb97c7d93f76c41d61d5"
+  end
+
   depends_on "python@3.15"
 
   def install
