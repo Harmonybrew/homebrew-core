@@ -9,6 +9,10 @@ class Gdtoolkit < Formula
   revision 1
   head "https://github.com/Scony/godot-gdscript-toolkit.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "52475d19ad6ea6a9902bde5414c134063d72e71e6c51d9e7162d0485f466cbaa"
+  end
+
   depends_on "libyaml"
   depends_on "python@3.15"
 
