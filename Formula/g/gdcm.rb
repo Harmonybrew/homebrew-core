@@ -4,7 +4,7 @@ class Gdcm < Formula
   url "https://github.com/malaterre/GDCM/archive/refs/tags/v3.2.7.tar.gz"
   sha256 "b7b17b70c009677cf244cc7837b88386441e097f8861fdeee83aa27d1bc1b090"
   license "BSD-3-Clause"
-  revision 1
+  revision 2
 
   livecheck do
     url :stable
@@ -12,8 +12,7 @@ class Gdcm < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce22a9816efec9de60517a02f1e54fee4bd34122ec3d8bd461e0a6f6ed47097c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "16b779964590e353e3c9efe25d7d015e456dfaa48f8fd54f495eed52d2fc63b2"
   end
 
   depends_on "cmake" => :build
@@ -24,7 +23,7 @@ class Gdcm < Formula
   depends_on "charls"
   depends_on "json-c"
   depends_on "openjpeg"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "expat"
   uses_from_macos "libxml2"
