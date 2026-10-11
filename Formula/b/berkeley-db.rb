@@ -15,6 +15,10 @@ class BerkeleyDb < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "de1e374e0d912cd9f3434152d98710e11bd5dcd6502ea18cd634c0570130eed5"
+  end
+
   keg_only :provided_by_macos
 
   depends_on "openssl@4"
