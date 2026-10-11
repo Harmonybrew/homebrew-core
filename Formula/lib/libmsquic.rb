@@ -11,6 +11,10 @@ class Libmsquic < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2f7da4dc103017e38c8b68513f40e4c8e50c93d8f7b1e368e1c2c980d944891"
+  end
+
   depends_on "cmake" => :build
   depends_on "openssl@3"
 
