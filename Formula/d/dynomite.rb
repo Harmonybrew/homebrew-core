@@ -11,6 +11,10 @@ class Dynomite < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9bd24bf838a0bc0427fcdf8ec9730f1072b362fa00136332f787e5df1e7dc715"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
