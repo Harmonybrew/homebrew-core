@@ -4,14 +4,10 @@ class Lftp < Formula
   url "https://github.com/lavv17/lftp/releases/download/v4.9.3/lftp-4.9.3.tar.gz"
   sha256 "68116cc184ab660a78a4cef323491e89909e5643b59c7b5f0a14f7c2b20e0a29"
   license "GPL-3.0-or-later"
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff2ec111a69e56bdc7dd2f64daadd3007b0aed450889ff7039fcdf2bec195112"
-  end
+  revision 1
 
   depends_on "libidn2"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "readline"
 
   uses_from_macos "ncurses"
@@ -24,13 +20,21 @@ class Lftp < Formula
     depends_on "zlib-ng-compat"
   end
 
+  # Backport support for OpenSSL 4
+  patch do
+    url "https://github.com/lavv17/lftp/commit/e5d53bcb31b1f3792c6ab321e20d566b9a4ff0a5.patch?full_index=1"
+    sha256 "64df1d1146d83f333d0caf45cb8a82288338761534dd0e0758a71132ca93a00b"
+    type :backport
+    resolves "https://github.com/lavv17/lftp/pull/776"
+  end
+
   def install
     # Fix compile with newer Clang
     # https://github.com/lavv17/lftp/issues/611
     ENV.append_to_cflags "-Wno-implicit-function-declaration" if DevelopmentTools.clang_build_version >= 1200
 
     system "./configure", "--disable-silent-rules",
-                          "--with-openssl=#{formula_opt_prefix("openssl@3")}",
+                          "--with-openssl=#{formula_opt_prefix("openssl@4")}",
                           "--with-readline=#{formula_opt_prefix("readline")}",
                           "--with-libidn2=#{formula_opt_prefix("libidn2")}",
                           *std_configure_args
