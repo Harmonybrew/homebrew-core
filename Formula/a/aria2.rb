@@ -6,6 +6,10 @@ class Aria2 < Formula
   license "GPL-2.0-or-later"
   revision 4
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8f607a2065c54b86c54a192117d506c98f8b0f4aa93b0e81ffdf7ddff55afa3"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "c-ares"
   depends_on "libssh2"
