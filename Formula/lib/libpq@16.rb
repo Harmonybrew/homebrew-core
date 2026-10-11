@@ -4,6 +4,7 @@ class LibpqAT16 < Formula
   url "https://ftp.postgresql.org/pub/source/v16.15/postgresql-16.15.tar.bz2"
   sha256 "c1575341fa7bd40f5274ea465b34390f4dc64cdd0770af327005caaeb9f6b7ed"
   license "PostgreSQL"
+  revision 1
 
   livecheck do
     url "https://ftp.postgresql.org/pub/source/"
@@ -11,8 +12,7 @@ class LibpqAT16 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1228fd1ef77647c9dbfd6303e75dbf9439a998f9530a0e3bd918bea2c090a075"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d840e46222e1df78a0b725bc9e15b00fc89014c88680443b5e20c5b64873bfad"
   end
 
   keg_only :versioned_formula
@@ -26,7 +26,7 @@ class LibpqAT16 < Formula
   # GSSAPI provided by Kerberos.framework crashes when forked.
   # See https://github.com/Homebrew/homebrew-core/issues/47494.
   depends_on "krb5"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   on_linux do
     depends_on "readline"
