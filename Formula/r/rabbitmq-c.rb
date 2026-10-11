@@ -7,6 +7,10 @@ class RabbitmqC < Formula
   revision 1
   head "https://github.com/alanxz/rabbitmq-c.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a3431aaf92db37f67539f87fb2cc325b40747d29898e44fde72df8a5e77c423"
+  end
+
   depends_on "cmake" => :build
   # HarmonyOS: xmlto calls getopt(1), which needs GNU long-option support on OHOS.
   depends_on "gnu-getopt" => :build if OS.ohos?
