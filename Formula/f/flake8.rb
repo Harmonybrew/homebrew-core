@@ -8,6 +8,10 @@ class Flake8 < Formula
   license "MIT"
   head "https://github.com/PyCQA/flake8.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd6a4f3989f116b9cbb61863c1f1742b56c7cb45437d076055976c1926064639"
+  end
+
   depends_on "python@3.15"
 
   resource "mccabe" do
