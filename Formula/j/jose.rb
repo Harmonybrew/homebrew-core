@@ -6,6 +6,10 @@ class Jose < Formula
   license "Apache-2.0"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "49c3cbff2256b8d71dbb6281a7f3ea9271bb05429d67846f5687d6ade941d71a"
+  end
+
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
