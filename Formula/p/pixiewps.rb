@@ -7,6 +7,10 @@ class Pixiewps < Formula
   revision 1
   head "https://github.com/wiire-a/pixiewps.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c167506517c20c66d83910a6c99724b4a8c3cb2a8fa6a65df4add4c0556bb627"
+  end
+
   depends_on "openssl@4"
 
   deny_network_access!
