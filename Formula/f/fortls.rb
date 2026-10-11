@@ -9,6 +9,10 @@ class Fortls < Formula
   revision 1
   head "https://github.com/fortran-lang/fortls.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce33e34341f75fc8937c0b2459b7aca739d635c1c099f636c0778e5313462d1c"
+  end
+
   depends_on "python@3.15"
 
   conflicts_with "fortran-language-server", because: "both install `fortls` binaries"
