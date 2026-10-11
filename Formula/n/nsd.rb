@@ -4,7 +4,7 @@ class Nsd < Formula
   url "https://www.nlnetlabs.nl/downloads/nsd/nsd-4.15.2.tar.gz"
   sha256 "bb4d57753c2cc2a641c92dab1021016d25fb4b972920bf4f0bbb8c40c1a9cce2"
   license "BSD-3-Clause"
-  revision 1
+  revision 2
 
   # We check the GitHub repo tags instead of
   # https://www.nlnetlabs.nl/downloads/nsd/ since the first-party site has a
@@ -19,13 +19,12 @@ class Nsd < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4156e96816cd9b44b4eaaf64d5769983f34c6fadc6c4ad160b8c6e618fbb648e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c94f1a5553ca66197a3c7cad5ddf85aa34d1a1655d4b91b424ff584f5a2b187"
   end
 
   depends_on "pkgconf" => :build
   depends_on "libevent"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   def install
     ENV.runtime_cpu_detection if Hardware::CPU.intel?
@@ -34,7 +33,7 @@ class Nsd < Formula
                           "--localstatedir=#{var}",
                           "--disable-dnstap",
                           "--with-libevent=#{formula_opt_prefix("libevent")}",
-                          "--with-ssl=#{formula_opt_prefix("openssl@3")}",
+                          "--with-ssl=#{formula_opt_prefix("openssl@4")}",
                           *std_configure_args
     system "make", "install"
   end
