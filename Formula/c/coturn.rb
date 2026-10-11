@@ -11,6 +11,10 @@ class Coturn < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2389facfb554d020a83470203d25704b922bdae7e20042b85302e15e688a40b7"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "hiredis"
   depends_on "libevent"
