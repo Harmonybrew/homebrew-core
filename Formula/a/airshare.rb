@@ -8,6 +8,10 @@ class Airshare < Formula
   license "MIT"
   revision 23
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "922b1e77a08dfcdfb1c77b3160acff2c2fcc99f80469e56bdf3ea62280ca0eaf"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "python@3.15"
 
