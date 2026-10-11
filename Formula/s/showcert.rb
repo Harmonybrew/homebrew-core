@@ -6,12 +6,8 @@ class Showcert < Formula
   url "https://files.pythonhosted.org/packages/32/d1/2728789232c766247375f98cb9d224f1db4070c5ed836468dc8c7c1359e8/showcert-0.4.16.tar.gz"
   sha256 "ae4ccd86b2fc6c5e4701be4c2b08b499966de1312bccbc58496fec69f1e1fcfc"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/yaroslaff/showcert.git", branch: "master"
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b9cd8ec4a06e3117f38fd04660ef1add0afd713c116a16a89954e331e44e8f0"
-  end
 
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
@@ -26,8 +22,8 @@ class Showcert < Formula
   end
 
   resource "pyopenssl" do
-    url "https://files.pythonhosted.org/packages/8e/11/a62e1d33b373da2b2c2cd9eb508147871c80f12b1cacde3c5d314922afdd/pyopenssl-26.0.0.tar.gz"
-    sha256 "f293934e52936f2e3413b89c6ce36df66a0b34ae1ea3a053b8c5020ff2f513fc"
+    url "https://files.pythonhosted.org/packages/74/b7/da07bae88f5a9506b4def6f2f4903cf4c3b8831e560dba8fa18ca08f758f/pyopenssl-26.3.0.tar.gz"
+    sha256 "589de7fae1c9ea670d18422ed00fc04da787bbde8e1454aea872aa57b49ad341"
   end
 
   resource "python-magic" do
