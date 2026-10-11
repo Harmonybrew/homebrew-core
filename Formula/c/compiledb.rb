@@ -9,6 +9,10 @@ class Compiledb < Formula
   revision 2
   head "https://github.com/nickdiego/compiledb.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ab7ae9d0414df1de7cb85e273f2fdadadee8fa950b057023d469d7eb9e35a16"
+  end
+
   depends_on "python@3.15"
 
   resource "bashlex" do
