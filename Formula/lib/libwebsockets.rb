@@ -13,6 +13,10 @@ class Libwebsockets < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8af506a969b3fc2bd2329fa09b06c1dc2d5c29c08407ee394b961d5123fee78a"
+  end
+
   depends_on "cmake" => :build
   depends_on "libevent"
   depends_on "libuv"
