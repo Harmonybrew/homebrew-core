@@ -8,6 +8,10 @@ class Cfv < Formula
   license "GPL-2.0-or-later"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2a699ee7bd4592b69d72b59f8fc5eb0aab6b8326fb6a3bb092c8cf876139c95"
+  end
+
   depends_on "python@3.15"
 
   def install
