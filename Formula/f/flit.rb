@@ -9,6 +9,10 @@ class Flit < Formula
   revision 1
   head "https://github.com/pypa/flit.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c584bf115e2c4b0474a809bc94d1466efabdc2b103354c2f8f2c7866bb31db36"
+  end
+
   depends_on "certifi"
   depends_on "python@3.15"
 
