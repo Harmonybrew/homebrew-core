@@ -1,8 +1,8 @@
 class Diesel < Formula
   desc "Command-line tool for Rust ORM Diesel"
   homepage "https://diesel.rs"
-  url "https://github.com/diesel-rs/diesel/archive/refs/tags/v2.3.13.tar.gz"
-  sha256 "3d1795761b4b48dc8b2c0e203c942ddfc97f767b5b59aca309f016e28cf0f6a4"
+  url "https://github.com/diesel-rs/diesel/archive/refs/tags/v2.3.14.tar.gz"
+  sha256 "af3a86104102dae8ad5d72180766bfbac837035c71510c2a177af736afcf0053"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/diesel-rs/diesel.git", branch: "main"
 
