@@ -7,6 +7,10 @@ class Pygitup < Formula
   sha256 "288db38c4b11652c865c612a1203428aecbc58f64f4a7f724b9dde3a4a1432cb"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a76dd6e3e7b38c40141f9bb92ba94faeeec72e4babab72f3bd201eb352d4f8ec"
+  end
+
   depends_on "python@3.14"
 
   resource "colorama" do
