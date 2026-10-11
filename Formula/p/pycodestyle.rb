@@ -9,6 +9,10 @@ class Pycodestyle < Formula
   revision 1
   head "https://github.com/PyCQA/pycodestyle.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4019831b541066e4b731fd607f97ea7da0c5008af777078ac81d380b27c8a48e"
+  end
+
   depends_on "python@3.15"
 
   def install
