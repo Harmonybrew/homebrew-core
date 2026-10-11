@@ -2,7 +2,7 @@ class LdidProcursus < Formula
   desc "Put real or fake signatures in a Mach-O binary"
   homepage "https://github.com/ProcursusTeam/ldid"
   license "AGPL-3.0-or-later"
-  revision 2
+  revision 3
   head "https://github.com/ProcursusTeam/ldid.git", branch: "master"
 
   stable do
@@ -16,16 +16,14 @@ class LdidProcursus < Formula
       # See ProcursusTeam/ldid#34 and ProcursusTeam/ldid#14 for more info
       url "https://github.com/ProcursusTeam/ldid/commit/f38a095aa0cc721c40050cb074116c153608a11b.patch?full_index=1"
       sha256 "848caded901d4686444aec79cdae550832cfd3633b2090ad92cd3dd8aa6e98cf"
+      type :backport
+      resolves "https://github.com/ProcursusTeam/ldid/pull/34"
     end
   end
 
   livecheck do
     url :stable
     regex(/^v?(\d+(?:\.\d+)+-procursus\d+)$/i)
-  end
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b2c7f7fc8c9af7b23022a3d7e7d311affc3ef760dc1ce4b055426c5181381dc"
   end
 
   depends_on "pkgconf" => :build
