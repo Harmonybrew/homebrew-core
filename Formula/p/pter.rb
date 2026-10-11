@@ -8,6 +8,10 @@ class Pter < Formula
   license "MIT"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b310bd2389223f6772c7cf751edf66a0f551ddc4783a5b047c5d559f3bf47efd"
+  end
+
   depends_on "python@3.14"
 
   resource "cursedspace" do
