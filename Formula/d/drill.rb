@@ -7,6 +7,10 @@ class Drill < Formula
   revision 1
   head "https://github.com/fcsonline/drill.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "47e976f718c7ca855de4a0bf2aff7472bca46ed1029dd17f5badcbb50072323c"
+  end
+
   # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
   # aws-lc-sys build path requires (upstream images have it preinstalled).
   depends_on "cmake" => :build if OS.ohos?
