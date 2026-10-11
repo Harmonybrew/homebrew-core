@@ -14,6 +14,10 @@ class Mosquitto < Formula
     regex(/href=.*?mosquitto[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bab7051cbb57cfdae8946e1a9ac571a505de4eab2c60640f1450dd19b140dc8d"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "cjson"
