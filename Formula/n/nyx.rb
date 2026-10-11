@@ -6,10 +6,10 @@ class Nyx < Formula
   url "https://files.pythonhosted.org/packages/f4/da/68419425cb0f64f996e2150045c7043c2bb61f77b5928c2156c26a21db88/nyx-2.1.0.tar.gz"
   sha256 "88521488d1c9052e457b9e66498a4acfaaa3adf3adc5a199892632f129a5390b"
   license "GPL-3.0-only"
-  revision 4
+  revision 5
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a08a11b9e24751b74fdf87b9b6663f169e0c11bc6c0fb2d30f0460feb90dbdf6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7ce7ee6b27e3e13105374fc60822046117642e4555154c63134b2b2dd13ba08"
   end
 
   # See https://gitlab.torproject.org/legacy/gitolite/nyx
@@ -27,6 +27,7 @@ class Nyx < Formula
   patch do
     url "https://github.com/torproject/nyx/commit/dcaddf2ab7f9d2ef8649f98bb6870995ebe0b893.patch?full_index=1"
     sha256 "132cf1c3d4ce6e706cc3ad9dd5cd905d3321c7e62386e18219b4eb08816d6849"
+    type :backport
   end
 
   def install
