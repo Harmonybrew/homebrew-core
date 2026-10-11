@@ -8,6 +8,10 @@ class OscCli < Formula
   license "BSD-3-Clause"
   revision 14
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "460126c08ce44a40d13aaa9f13695cfa56411d9773501b83def7335fb44cb733"
+  end
+
   deprecate! date: "2026-07-17", because: :deprecated_upstream, replacement_formula: "octl"
   disable! date: "2027-01-17", because: :deprecated_upstream, replacement_formula: "octl"
 
