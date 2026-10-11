@@ -8,6 +8,11 @@ class Rtmpdump < Formula
   compatibility_version 1
   head "git://git.ffmpeg.org/rtmpdump.git", branch: "master"
 
+  bottle do
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6fda70550326ab387217c5aa104858bf5d99ca6fcd5566b274bf8f65851268e"
+  end
+
   depends_on "openssl@4"
 
   on_linux do
