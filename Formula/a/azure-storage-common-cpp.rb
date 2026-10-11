@@ -1,10 +1,9 @@
 class AzureStorageCommonCpp < Formula
   desc "Provides common Azure Storage-related abstractions for Azure SDK"
   homepage "https://github.com/Azure/azure-sdk-for-cpp/tree/main/sdk/storage/azure-storage-common"
-  url "https://github.com/Azure/azure-sdk-for-cpp/archive/refs/tags/azure-storage-common_12.14.0.tar.gz"
-  sha256 "68b3d88d5f1358b3607b4fb76674373c91e1dd840920de05e5a82cf09fcc6e5b"
+  url "https://github.com/Azure/azure-sdk-for-cpp/archive/refs/tags/azure-storage-common_12.15.0.tar.gz"
+  sha256 "23a10c84418f6d8c07858277f3b8e7c7344008f1ab9eacabdc485fb0744903e5"
   license "MIT"
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -13,15 +12,16 @@ class AzureStorageCommonCpp < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "497b321f8ce639bbe881acf904a174a90c0072f431ecc7145d3103d4bebd0ff1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4079ed1d689c285366d662528c62ab5ef57647ca947e0bd0e75a99bbce070e9c"
   end
 
   depends_on "cmake" => :build
   depends_on "azure-core-cpp"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "libxml2"
+
+  deny_network_access!
 
   def install
     ENV["AZURE_SDK_DISABLE_AUTO_VCPKG"] = "1"
