@@ -9,6 +9,10 @@ class Honcho < Formula
   revision 1
   head "https://github.com/nickstenning/honcho.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fc5d14f1ba2fbca75ad7d432b47bb09bd4f2928caff0d7750f4316c5e37da4b"
+  end
+
   depends_on "python@3.15"
 
   def install
