@@ -6,17 +6,13 @@ class AllRepos < Formula
   url "https://files.pythonhosted.org/packages/e2/ce/2b87583b0b56193c868eb246c6765660467f241d1c4d16e5e1229bac7dfd/all_repos-1.33.0.tar.gz"
   sha256 "420ee23a9ad825914700e511ba51b88780b1c69d24aa88506a2b2e6e8bc0eb20"
   license "MIT"
-  revision 1
+  revision 2
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "131706e7b34170a19657bda2676bc2c758da20964befebb0dc478d2028909a72"
-  end
-
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "identify" do
-    url "https://files.pythonhosted.org/packages/52/63/51723b5f116cc04b061cb6f5a561790abf249d25931d515cd375e063e0f4/identify-2.6.19.tar.gz"
-    sha256 "6be5020c38fcb07da56c53733538a3081ea5aa70d36a156f83044bfbf9173842"
+    url "https://files.pythonhosted.org/packages/53/35/d70c0006c7cee65999ea94a6273e60b2094f600a3d8b71b04318253fc643/identify-2.6.20.tar.gz"
+    sha256 "ad729860a923858d26917c2f4fb0a1d83d27a75b1e090c06440c573f048f3285"
   end
 
   resource "packaging" do
