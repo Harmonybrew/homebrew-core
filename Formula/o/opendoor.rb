@@ -8,6 +8,10 @@ class Opendoor < Formula
   license "GPL-3.0-only"
   revision 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "094fd6bf335fb250a410498ca6c4e252ad738dbdb5029014221c2d34a519d8ae"
+  end
+
   depends_on "python@3.14"
 
   resource "packaging" do
