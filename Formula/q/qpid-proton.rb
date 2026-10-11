@@ -18,6 +18,10 @@ class QpidProton < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a1e04c9352b82e1c8135d172ef756a496b1f1fa12b73b7469925eef61e5b8cb"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "libuv"
