@@ -4,11 +4,7 @@ class Echtvar < Formula
   url "https://github.com/brentp/echtvar/archive/refs/tags/v0.2.4.tar.gz"
   sha256 "e4d04d16d9c8e02aa9c216d7c7173e4d35ed3a9f848d05e5908d60e74b5c128b"
   license "MIT"
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d748a9611f0c62f96aa9ec8c1dcdadf379af542320ca4e0c54b73b349f3523bd"
-  end
+  revision 1
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
