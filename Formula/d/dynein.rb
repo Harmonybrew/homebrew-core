@@ -6,6 +6,10 @@ class Dynein < Formula
 
   stable do
     # TODO: Remove stable dependencies on next release and use head dependencies
+
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a42bfc4cb75d6b831bbf2baebaad1dfb52d3954870beb2a49bd5144bfbd505b"
+  end
     url "https://github.com/awslabs/dynein/archive/refs/tags/v0.3.0.tar.gz"
     sha256 "40be5866288f565ac00494910d5dbb266ca0c34d56d50d839bc2c2aad34dc470"
 
