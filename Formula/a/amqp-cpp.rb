@@ -12,6 +12,10 @@ class AmqpCpp < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4928b4a648d3c0e7b919c9d161c3cd6c4e68e13671faf7c50468ba50dad78c53"
+  end
+
   depends_on "cmake" => :build
   depends_on "openssl@4"
 
