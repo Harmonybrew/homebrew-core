@@ -8,6 +8,10 @@ class Cogapp < Formula
   license "MIT"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "47a0d96cbcb889932b30b16418c95987dafdd772d8f4cd7f9bf52092b9b3025f"
+  end
+
   depends_on "python@3.14"
 
   conflicts_with "cocogitto", "cog", because: "both install `cog` binaries"
