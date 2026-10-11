@@ -5,6 +5,7 @@ class Neon < Formula
   mirror "https://fossies.org/linux/www/neon-0.37.1.tar.gz"
   sha256 "a99b7262525a454d1065cf76dd17240fd808dfc4ef15636990ff83a5d0d9e740"
   license "LGPL-2.0-or-later"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -12,14 +13,9 @@ class Neon < Formula
     regex(/href=.*?neon[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a392a29be557e57093e772c6ee0fab9021192720182ab3fdf718a30cd22027b6"
-  end
-
   depends_on "pkgconf" => :build
   depends_on "xmlto" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "libxml2"
 
@@ -39,7 +35,7 @@ class Neon < Formula
                           "--disable-static",
                           "--disable-nls",
                           "--with-ssl=openssl",
-                          "--with-libs=#{formula_opt_prefix("openssl@3")}",
+                          "--with-libs=#{formula_opt_prefix("openssl@4")}",
                           *std_configure_args
     system "make", "install"
   end
