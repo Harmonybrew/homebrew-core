@@ -8,6 +8,10 @@ class Autopep8 < Formula
   license "MIT"
   revision 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd0b2ccedcea23b29d22197124f7e3222354e24d6cdb60ec90d2fcf6fc576170"
+  end
+
   depends_on "python@3.15"
 
   resource "pycodestyle" do
