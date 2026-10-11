@@ -7,6 +7,7 @@ class Bind < Formula
   # "version_scheme" because someone upgraded to 9.15.0, and required a
   # downgrade.
   license "MPL-2.0"
+  revision 1
   version_scheme 1
 
   stable do
@@ -21,11 +22,6 @@ class Bind < Formula
   livecheck do
     url "https://www.isc.org/download/"
     regex(/href=.*?bind[._-]v?(\d+\.\d*[02468](?:\.\d+)*)\.t/i)
-  end
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "11421d173090ec5adcf0b09db6c96ed7ee941930a10eb81659b92fae38e31c8c"
   end
 
   head do
@@ -47,7 +43,7 @@ class Bind < Formula
   depends_on "libidn2"
   depends_on "libnghttp2"
   depends_on "libuv"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "userspace-rcu"
 
   uses_from_macos "libxml2"
@@ -78,7 +74,7 @@ class Bind < Formula
         "--localstatedir=#{var}",
         "--with-json-c",
         "--with-libidn2=#{formula_opt_prefix("libidn2")}",
-        "--with-openssl=#{formula_opt_prefix("openssl@3")}",
+        "--with-openssl=#{formula_opt_prefix("openssl@4")}",
         "--without-lmdb",
       ]
 
