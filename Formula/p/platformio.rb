@@ -9,6 +9,10 @@ class Platformio < Formula
   revision 2
   head "https://github.com/platformio/platformio-core.git", branch: "develop"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec121b434f9f8750f23ddb9c96d3dac57a3e295d5d177d56ce76938fdc0f9a1c"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "python@3.14"
 
