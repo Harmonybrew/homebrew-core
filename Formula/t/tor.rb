@@ -1,10 +1,9 @@
 class Tor < Formula
   desc "Anonymizing overlay network for TCP"
   homepage "https://www.torproject.org/"
-  url "https://www.torproject.org/dist/tor-0.4.9.13.tar.gz"
-  mirror "https://www.torservers.net/mirrors/torproject.org/dist/tor-0.4.9.13.tar.gz"
-  mirror "https://fossies.org/linux/misc/tor-0.4.9.13.tar.gz"
-  sha256 "5e748d3272cdf44a7d7741173f371c8def3d96eecb77e93c89c50663ce9cc792"
+  url "https://dist.torproject.org/tor-0.4.9.14.tar.gz"
+  mirror "https://fossies.org/linux/misc/tor-0.4.9.14.tar.gz"
+  sha256 "182449ac1c8ff43278da27b69b02040e11d03d0327db6d9126e4190ec6235e4a"
   # Complete list of licenses:
   # https://gitweb.torproject.org/tor.git/plain/LICENSE
   license all_of: [
@@ -20,15 +19,10 @@ class Tor < Formula
     regex(/href=.*?tor[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "86b2e5bd5b89a4065e65f8de7953fa4516d280af6281e7e85e2b75c204208b6c"
-  end
-
   depends_on "pkgconf" => :build
   depends_on "libevent"
   depends_on "libscrypt"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   on_linux do
     depends_on "zlib-ng-compat"
@@ -39,7 +33,7 @@ class Tor < Formula
       --disable-silent-rules
       --sysconfdir=#{etc}
       --localstatedir=#{var}
-      --with-openssl-dir=#{formula_opt_prefix("openssl@3")}
+      --with-openssl-dir=#{formula_opt_prefix("openssl@4")}
     ]
 
     system "./configure", *args, *std_configure_args
