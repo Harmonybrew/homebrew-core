@@ -7,6 +7,10 @@ class Meson < Formula
   revision 1
   head "https://github.com/mesonbuild/meson.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d20b7b8ae05f2fbced5dd716b59d2917dc6a45a5ef40f62822cfd16a73f9bc6"
+  end
+
   depends_on "ninja"
   depends_on "python@3.15"
 
