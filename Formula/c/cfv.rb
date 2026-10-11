@@ -6,12 +6,9 @@ class Cfv < Formula
   url "https://files.pythonhosted.org/packages/90/e2/4982f414f04c47c5344739ecc6dfd70fe75139d0672e0b080929aea309f9/cfv-3.2.0.tar.gz"
   sha256 "090d453fc9beeb9cf37ae8edf7ebae3d9686ac9382d4bea5df9191b429e6403c"
   license "GPL-2.0-or-later"
+  revision 1
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b6ccd95739abdc8b552d95742c26c489649f2706a4b6abc02a36ffd03d4a561"
-  end
-
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   def install
     virtualenv_install_with_resources
