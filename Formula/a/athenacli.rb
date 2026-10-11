@@ -8,6 +8,10 @@ class Athenacli < Formula
   license "BSD-3-Clause"
   revision 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "765999eaa7112fda3889d2e3484a7f55c3830d27914f076bfa659dc22938506e"
+  end
+
   depends_on "python@3.15"
 
   resource "boto3" do
