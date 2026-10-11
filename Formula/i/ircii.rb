@@ -11,6 +11,7 @@ class Ircii < Formula
     "MIT",
     :public_domain,
   ]
+  revision 1
 
   livecheck do
     url "https://ircii.warped.com/"
@@ -18,11 +19,10 @@ class Ircii < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "99b4289ac9a974209b653ffd01bb29644a20ad7e1cfc5179e7fc12be6456dd5b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0a5e2cd3f38ba527ad73e99d7ddd7862e894780db4d17aecea918a6b2609e52"
   end
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "libxcrypt"
   uses_from_macos "ncurses"
