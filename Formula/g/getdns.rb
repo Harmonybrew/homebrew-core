@@ -2,7 +2,7 @@ class Getdns < Formula
   desc "Modern asynchronous DNS API"
   homepage "https://getdnsapi.net"
   license "BSD-3-Clause"
-  revision 1
+  revision 2
   head "https://github.com/getdnsapi/getdns.git", branch: "develop"
 
   stable do
@@ -25,18 +25,21 @@ class Getdns < Formula
     strategy :github_latest
   end
 
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c92c5563af81e911a0643667aa17f14355a7ff46ef03f8a7fd98e63e0809d862"
-  end
-
   depends_on "cmake" => :build
   depends_on "libev"
   depends_on "libevent"
   depends_on "libidn2"
   depends_on "libuv"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "unbound"
+
+  # Fix build with OpenSSL 4
+  patch do
+    url "https://github.com/getdnsapi/getdns/commit/735764d84272cb46f8fd4c3ddfe0cacbda0d9323.patch?full_index=1"
+    sha256 "f94d55c5a026d95558cea54c4bed8fbbc1278637cccb5a293585661e81758ac7"
+    type :unofficial
+    resolves "https://github.com/getdnsapi/getdns/issues/550"
+  end
 
   deny_network_access!
 
