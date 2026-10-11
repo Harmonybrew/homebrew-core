@@ -6,6 +6,10 @@ class LibpahoMqtt < Formula
   license "EPL-2.0"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f08a6ee9419b3cce523534582b8b6dbb6e57fe0fcd165b60f83e0fbd7d4a18c"
+  end
+
   depends_on "cmake" => :build
   depends_on "openssl@4"
 
