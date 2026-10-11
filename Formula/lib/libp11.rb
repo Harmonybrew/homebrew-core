@@ -11,6 +11,10 @@ class Libp11 < Formula
     regex(/^libp11[._-]v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "770a0ba591ebb4118b7eb6ca4bc2a68d4281277a3748a2b88acbf0eef69405a6"
+  end
+
   head do
     url "https://github.com/OpenSC/libp11.git", branch: "master"
 
