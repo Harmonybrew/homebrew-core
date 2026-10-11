@@ -1,8 +1,8 @@
 class Arcadedb < Formula
   desc "Multi-Model DBMS: Graph, Document, Key/Value, Search, Time Series, Vector"
   homepage "https://arcadedb.com"
-  url "https://github.com/ArcadeData/arcadedb/releases/download/26.7.2/arcadedb-26.7.2.tar.gz"
-  sha256 "defdf108ae14f7c26890c317a6677f6d643286c6fbc701b92da61b0946b06358"
+  url "https://github.com/ArcadeData/arcadedb/releases/download/26.10.1/arcadedb-26.10.1.tar.gz"
+  sha256 "5ca1e7ffe2e239e080095eeb6e97531f3ff85ca58fbabe4f44bdcb630da156b4"
   license "Apache-2.0"
 
   livecheck do
