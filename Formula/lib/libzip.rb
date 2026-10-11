@@ -11,6 +11,10 @@ class Libzip < Formula
     regex(/href=.*?libzip[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "53feb8eccb40692b1956fb699e9b17e11edbfdb49dc9429dbfd8ac666a3d80d9"
+  end
+
   depends_on "cmake" => :build
   depends_on "xz"
   depends_on "zstd"
