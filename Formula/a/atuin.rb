@@ -4,11 +4,11 @@ class Atuin < Formula
   url "https://github.com/atuinsh/atuin/releases/download/v18.23.0/source.tar.gz"
   sha256 "64b4b9b0f84ef34bcfa88e992d38cc0b95d3cf1f6d470bb695d3ef0231445b26"
   license "MIT"
+  revision 1
   head "https://github.com/atuinsh/atuin.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "41ea62f48bf7ced9223c1f0221be9b7079534d0c592e9f624a491c7b228af8fd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d152089ddefd17b253184c22175bd06ee63478ff9044346ad9b54986dd39bdc"
   end
 
   depends_on "pkgconf" => :build
@@ -16,7 +16,7 @@ class Atuin < Formula
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
   end
 
   deny_network_access!
