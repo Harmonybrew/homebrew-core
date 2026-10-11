@@ -8,6 +8,10 @@ class Instalooter < Formula
   license "GPL-3.0-or-later"
   revision 20
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dfd7f5cf92fc34d4a4c055bce1df8f9ea9e9296495085552d2fec8293b061f2f"
+  end
+
   # Last release in 2018, repo description updated as "defunct"
   # https://github.com/althonos/InstaLooter/issues/374
   deprecate! date: "2026-07-10", because: :unmaintained, replacement_formula: "instaloader"
