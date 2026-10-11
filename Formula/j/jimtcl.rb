@@ -4,13 +4,14 @@ class Jimtcl < Formula
   url "https://github.com/msteveb/jimtcl/archive/refs/tags/0.84.tar.gz"
   sha256 "435095b436b38b96dd85e8cda13878144813bf52066057f76368db178dd8fea2"
   license "BSD-2-Clause"
+  revision 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff5fdad8b4d5f0ff9ec2fa0b0a51bc86b84a99ffed6e9cd8ac1d2bfec0139315"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a88ecfa519c88a149c74f7281acfee945284ce8392c48d3c3e05d2e4889571d"
   end
 
-  depends_on "openssl@3"
+  depends_on "pkgconf" => :build
+  depends_on "openssl@4"
   depends_on "readline"
 
   uses_from_macos "sqlite"
