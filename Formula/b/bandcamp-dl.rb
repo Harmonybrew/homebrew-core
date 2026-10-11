@@ -9,6 +9,10 @@ class BandcampDl < Formula
   revision 7
   head "https://github.com/evolution0/bandcamp-dl.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91a323e6778d08cf615dcd572a3e1bda61c64b08b8402f807fd509c59ff3bc15"
+  end
+
   depends_on "certifi"
   depends_on "python@3.15"
 
