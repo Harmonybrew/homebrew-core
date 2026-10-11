@@ -8,6 +8,10 @@ class OktaAwscli < Formula
   license "Apache-2.0"
   revision 10
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3dd2db789fd516ac60a6a97ee0c2e263e899e626eb457dfe706d73a68bf6f50e"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "python@3.14"
 
