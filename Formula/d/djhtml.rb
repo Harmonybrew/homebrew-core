@@ -8,6 +8,10 @@ class Djhtml < Formula
   license "GPL-3.0-or-later"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8294d7db62bc464fae26c2477acb416cae9b1501f97b38ebb502824c60cdf49"
+  end
+
   depends_on "python@3.15"
 
   def install
