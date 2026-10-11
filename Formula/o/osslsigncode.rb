@@ -4,14 +4,14 @@ class Osslsigncode < Formula
   url "https://github.com/mtrojnar/osslsigncode/archive/refs/tags/2.14.tar.gz"
   sha256 "0f033fd6069387d2e489fbd2187e62f624764eb8c2758ee94e3e793e5150b5c5"
   license "GPL-3.0-or-later"
-  revision 1
+  revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "995247315bdbb58845f1c30249c65ccb7cb72fd8613406da153389bb0d71ca97"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "48eefc2ba75d4a71afa9db4632fe887101128a6ec71abd71a9ce5b0ff1b44a90"
   end
 
   depends_on "cmake" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "curl"
   uses_from_macos "python"
