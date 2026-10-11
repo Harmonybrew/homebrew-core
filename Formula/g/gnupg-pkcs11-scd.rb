@@ -4,6 +4,7 @@ class GnupgPkcs11Scd < Formula
   url "https://github.com/alonbl/gnupg-pkcs11-scd/releases/download/gnupg-pkcs11-scd-0.11.0/gnupg-pkcs11-scd-0.11.0.tar.bz2"
   sha256 "954787e562f2b3d9294212c32dd0d81a2cd37aca250e6685002d2893bb959087"
   license "BSD-3-Clause"
+  revision 1
 
   livecheck do
     url :stable
@@ -12,7 +13,7 @@ class GnupgPkcs11Scd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd99d8674b9fc927394d80ab75685849419df4210ef1614046d9706f658d84c4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "de4e64d737316c31b442c9927d73fb0565ea95fe106fd9cda43f5f130901c292"
   end
 
   depends_on "autoconf" => :build
@@ -22,7 +23,7 @@ class GnupgPkcs11Scd < Formula
   depends_on "libassuan"
   depends_on "libgcrypt"
   depends_on "libgpg-error"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pkcs11-helper"
 
   def install
