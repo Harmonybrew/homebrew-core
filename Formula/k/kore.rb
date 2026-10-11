@@ -12,6 +12,10 @@ class Kore < Formula
     regex(/href=.*?kore[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "af257f70103c537e60d8220097bc25b7f8ec37da087cff7d7c374d2b128b0ae5"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "openssl@4"
 
