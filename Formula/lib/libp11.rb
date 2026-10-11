@@ -4,16 +4,11 @@ class Libp11 < Formula
   url "https://github.com/OpenSC/libp11/releases/download/libp11-0.4.21/libp11-0.4.21.tar.gz"
   sha256 "efdb523aef8613d447e6a2d38227d4b389866f4bcf4b503130acd7f759490847"
   license "LGPL-2.1-or-later"
-  revision 1
+  revision 2
 
   livecheck do
     url :stable
     regex(/^libp11[._-]v?(\d+(?:\.\d+)+)$/i)
-  end
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c8bc05764ac81ed7d1a5f60e8cc45110af6f0c118ea0c1cd5a33262a54589f7"
   end
 
   head do
@@ -25,7 +20,7 @@ class Libp11 < Formula
 
   depends_on "pkgconf" => :build
   depends_on "libtool"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   deny_network_access!
 
@@ -48,7 +43,7 @@ class Libp11 < Formula
   end
 
   test do
-    openssl = "openssl@3"
+    openssl = "openssl@4"
     system ENV.cc, pkgshare/"auth.c", "-I#{formula_opt_include(openssl)}",
                    "-L#{lib}", "-L#{formula_opt_lib(openssl)}",
                    "-lp11", "-lcrypto", "-o", "test"
