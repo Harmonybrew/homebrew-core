@@ -9,6 +9,10 @@ class Cookiecutter < Formula
   revision 6
   head "https://github.com/cookiecutter/cookiecutter.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f7b59f5c8be202de08c345cd6d18e755d378551be8e6da13b95f0a4869979ac"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
   depends_on "python@3.15"
