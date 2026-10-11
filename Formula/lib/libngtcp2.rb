@@ -9,6 +9,10 @@ class Libngtcp2 < Formula
   compatibility_version 1
   head "https://github.com/ngtcp2/ngtcp2.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6370c833d6c203657445a7f8362ffad1aba489c5a2037b287e87ac17ffe4fb33"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "openssl@4"
 
