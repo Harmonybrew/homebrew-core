@@ -4,23 +4,15 @@ class Wabt < Formula
   url "https://github.com/WebAssembly/wabt/releases/download/1.0.42/wabt-1.0.42.tar.xz"
   sha256 "a76cda3c174a43097863a07fc0b0c202f770f53e21806ea2636f167d1ffb1e30"
   license "Apache-2.0"
+  revision 1
 
   livecheck do
     url :stable
     strategy :github_latest
   end
 
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e77a736875e23968b28fc680f2911be53d258906af3d2e7daa1bd3a766ca3cf2"
-  end
-
   depends_on "cmake" => :build
-
-  # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
-  # dependencies/build behavior of the existing formula and bottle.
-  depends_on "openssl@3" if OS.ohos?
-  depends_on "openssl@4" unless OS.ohos?
+  depends_on "openssl@4"
 
   uses_from_macos "python" => :build
 
