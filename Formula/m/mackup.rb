@@ -9,6 +9,10 @@ class Mackup < Formula
   revision 1
   head "https://github.com/lra/mackup.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "668c3ffb8eeffda49d02b0bba1b6f56609cb34390eb458f1fea8c92590c3d45f"
+  end
+
   depends_on "python@3.15"
 
   resource "docopt-ng" do
