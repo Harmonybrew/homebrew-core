@@ -9,6 +9,10 @@ class PythonBuild < Formula
   revision 1
   head "https://github.com/pypa/build.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e3235ff4e74db1512c733cf4e21ab91450ac5ad1e3cc26dc779f7b7c4794483"
+  end
+
   depends_on "python@3.15"
 
   resource "packaging" do
