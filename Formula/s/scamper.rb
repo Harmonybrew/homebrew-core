@@ -4,14 +4,11 @@ class Scamper < Formula
   url "https://www.caida.org/catalog/software/scamper/code/scamper-cvs-20260902.tar.gz"
   sha256 "a2c5bc636d6351a395f57e121b4d813f46c001e7b831b538fd467b9cbc7625de"
   license "GPL-2.0-only"
+  revision 1
 
   livecheck do
     url "https://www.caida.org/catalog/software/scamper/code/?C=M&O=D"
     regex(/href=.*?scamper(?:-cvs)?[._-]v?(\d{6,8}[a-z]?)\.t/i)
-  end
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b9a29a61a72026da21e95145e90cb3703cd11079847f3b5c179737d4b15eb47"
   end
 
   depends_on "pkgconf" => :build
