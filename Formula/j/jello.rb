@@ -8,6 +8,10 @@ class Jello < Formula
   license "MIT"
   revision 3
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4181a71e2dcba4af447550be4e1cb391cdba144874270abd1edcaa794ebaff65"
+  end
+
   depends_on "python@3.15"
 
   resource "pygments" do
