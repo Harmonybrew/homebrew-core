@@ -25,6 +25,10 @@ class Pkcs11Helper < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "51d0d26254ac0ed732d6fa05048d8e001798d27f689858ce2878a25c1cefcedf"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
