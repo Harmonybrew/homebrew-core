@@ -9,6 +9,10 @@ class CloudflareCli4 < Formula
   revision 5
   head "https://github.com/cloudflare/python-cloudflare-cli4.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ddf5b0785040460d23209ae12882b66ab4736a20264314a722d3e1a4541c974"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
   depends_on "python@3.15"
