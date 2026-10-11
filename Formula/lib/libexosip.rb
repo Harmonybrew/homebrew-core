@@ -12,6 +12,10 @@ class Libexosip < Formula
     regex(/href=.*?libexosip2[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "94a07130e45f41201fbcaaee66b7bfaab68ba7d73e71912eec5f0cc522dba493"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "c-ares"
   depends_on "libosip"
