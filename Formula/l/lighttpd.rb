@@ -11,6 +11,10 @@ class Lighttpd < Formula
     regex(/href=.*?lighttpd[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b33cd4ba55804bc7559fd99ff27f8b796d411bb0aafa3315e90a45ab30e1543"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
