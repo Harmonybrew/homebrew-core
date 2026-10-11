@@ -9,6 +9,10 @@ class Iredis < Formula
   revision 4
   head "https://github.com/laixintao/iredis.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8033dadbc83630a6d459777e9d51735728e0deac3d113597ac684fada1123df"
+  end
+
   depends_on "python@3.15"
 
   resource "click" do
