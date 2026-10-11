@@ -1,8 +1,8 @@
 class Dtop < Formula
   desc "Terminal dashboard for Docker monitoring across multiple hosts"
   homepage "https://dtop.dev/"
-  url "https://github.com/amir20/dtop/archive/refs/tags/v0.9.4.tar.gz"
-  sha256 "17a955a1110baffb4dcd26ac07bc46707bdd8721414414fd91e57ba19de5ec87"
+  url "https://github.com/amir20/dtop/archive/refs/tags/v0.10.0.tar.gz"
+  sha256 "04089af1dfdc3c37b961887caca9108a2ed7c70805121fdebfa6227b0f759ae0"
   license "MIT"
   head "https://github.com/amir20/dtop.git", branch: "master"
 
