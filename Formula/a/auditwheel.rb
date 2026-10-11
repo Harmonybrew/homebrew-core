@@ -8,6 +8,10 @@ class Auditwheel < Formula
   license "MIT"
   revision 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf2997cae5b4f17fb97065288981b9ef91fd02106f4a7b7391f25626ed098171"
+  end
+
   depends_on :linux
   depends_on "python@3.15"
 
