@@ -2,8 +2,8 @@ class Docker < Formula
   desc "Pack, ship and run any application as a lightweight container"
   homepage "https://www.docker.com/"
   url "https://github.com/docker/cli.git",
-      tag:      "v29.8.1",
-      revision: "4a63305d74332de5ceba7fcbccbc3cbb7412f5ba"
+      tag:      "v29.9.0",
+      revision: "f415da838bed6a0e12ca6cb86ba198fdac6beb9c"
   license "Apache-2.0"
   head "https://github.com/docker/cli.git", branch: "master"
 
