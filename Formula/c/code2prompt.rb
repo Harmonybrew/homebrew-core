@@ -4,12 +4,8 @@ class Code2prompt < Formula
   url "https://github.com/mufeedvh/code2prompt/archive/refs/tags/v4.2.0.tar.gz"
   sha256 "de0fe811914bee2d03a0025e734d702d1cb50472dd75c42017cc65ac9435e481"
   license "MIT"
+  revision 1
   head "https://github.com/mufeedvh/code2prompt.git", branch: "main"
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3605a0c7e2bbd03a46163e34fc721815040115d7ab274d6f49ab99b4af66fb57"
-  end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
@@ -17,6 +13,12 @@ class Code2prompt < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
