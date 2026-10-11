@@ -6,10 +6,7 @@ class Raven < Formula
   url "https://files.pythonhosted.org/packages/d8/b6/4bc5aecae28382720fca4e9492a623e3d821d96e8f4d06e4335c77779ebd/raven_cycode-1.0.9.tar.gz"
   sha256 "a7cb02102b43dbaad3b50970f92090b86a3b3bb65aae9976a3887f4c8c935238"
   license "Apache-2.0"
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "722dff636faa9e36523ac0577c0ea38895ed82a58f65e7158cd638f27b68e4c3"
-  end
+  revision 1
 
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
