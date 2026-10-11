@@ -8,6 +8,10 @@ class Djlint < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/djlint/djLint.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d076ecd0dc79ed2d8b83fc407a770610f047aaf62d8def48c70ede745ce779a4"
+  end
+
   depends_on "libyaml"
   depends_on "python@3.15"
 
