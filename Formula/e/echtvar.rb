@@ -6,6 +6,10 @@ class Echtvar < Formula
   license "MIT"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cba1839253885024fb92245f070e1a53c54384babf8899a8f070bd55832183d9"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
