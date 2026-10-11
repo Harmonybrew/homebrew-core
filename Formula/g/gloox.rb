@@ -11,6 +11,10 @@ class Gloox < Formula
     regex(/Latest stable version.*?href=.*?gloox[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "434175ee99d5384b29dd10e5f08926bfdcac7f44ec3eba5f30f03ed44e7ac584"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "libidn"
   depends_on "openssl@3"
