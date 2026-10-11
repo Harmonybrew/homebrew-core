@@ -4,6 +4,7 @@ class Liboqs < Formula
   url "https://github.com/open-quantum-safe/liboqs/archive/refs/tags/0.16.0.tar.gz"
   sha256 "162d5b510518ee5f285f82fa1f16402a885176e818bf1b1a4c3c91c9a2f01eae"
   license "MIT"
+  revision 1
 
   livecheck do
     url :stable
@@ -11,21 +12,23 @@ class Liboqs < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "91ad23f70d0bc4f47b8c370586ea035482408bb85def133644f0ad3904029ef9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b8b604c15874ac85205a779047a70cb89c19a18e34b4e459ff7720e5a2d5e85"
   end
 
   depends_on "cmake" => :build
   depends_on "doxygen" => :build
   depends_on "ninja" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   deny_network_access!
 
+  def openssl = "openssl@4"
+
   def install
     args = %W[
+      -DBUILD_SHARED_LIBS=ON
       -DOQS_USE_OPENSSL=ON
-      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@3")}
+      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix(openssl)}
     ]
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
@@ -38,8 +41,8 @@ class Liboqs < Formula
   test do
     cp pkgshare/"tests/example_kem.c", "test.c"
     system ENV.cc, "test.c",
-                  "-I#{formula_opt_include("openssl@3")}", "-I#{include}",
-                  "-L#{formula_opt_lib("openssl@3")}", "-L#{lib}",
+                  "-I#{formula_opt_include(openssl)}", "-I#{include}",
+                  "-L#{formula_opt_lib(openssl)}", "-L#{lib}",
                   "-loqs", "-lssl", "-lcrypto", "-o", "test"
     assert_match "operations completed", shell_output("./test")
   end
