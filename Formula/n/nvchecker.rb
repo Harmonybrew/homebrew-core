@@ -7,6 +7,10 @@ class Nvchecker < Formula
   sha256 "7c5d04d55e3faffa2f7e7a81165a2f6b68786f4b185d4e1e2ec7af03a524e784"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3136914a116a4b5893cbe8b113660024bb6906b2e0eb8c1250aa8fe8c41b063"
+  end
+
   depends_on "curl"
   depends_on "openssl@4"
   depends_on "python@3.14"
