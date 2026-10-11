@@ -16,6 +16,10 @@ class Dmg2img < Formula
     regex(/href=.*?dmg2img[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "83d8c56b3c65606d70b3ee0390ff0dd0b7b18f58a50fdeea8d8c6cde3337f825"
+  end
+
   depends_on "openssl@4"
 
   uses_from_macos "bzip2"
