@@ -7,6 +7,10 @@ class CodebergCli < Formula
   revision 1
   head "https://codeberg.org/Aviac/codeberg-cli.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b600f6ba6efca53c0a2ebd5d48c28cb648de0738b663af1d5a6e2c600e5b7096"
+  end
+
   deprecate! date: "2026-05-13", because: :repo_archived, replacement_formula: "forgejo-cli"
   disable! date: "2027-05-13", because: :repo_archived, replacement_formula: "forgejo-cli"
 
