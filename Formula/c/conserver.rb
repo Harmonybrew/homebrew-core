@@ -11,6 +11,10 @@ class Conserver < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f113fe1cb10ba89bbf51c53bcda983fccef1e637bbbc2db1498d4b69e24c2e22"
+  end
+
   depends_on "openssl@4"
 
   uses_from_macos "krb5"
