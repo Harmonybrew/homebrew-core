@@ -28,6 +28,10 @@ class Ncrack < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cadfe22616f16ef00d16be7158a13b5988c9299b00ded8c96fe585726eeaa0a1"
+  end
+
   depends_on "openssl@4"
 
   on_linux do
