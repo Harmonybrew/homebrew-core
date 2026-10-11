@@ -16,6 +16,10 @@ class Jdtls < Formula
 
   no_autobump! because: :incompatible_version_format
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d35e73c8886decea4cabf7191ea74400c7854815704d73365204484ccb1a8bca"
+  end
+
   depends_on "openjdk"
   depends_on "python@3.14"
 
