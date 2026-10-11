@@ -8,6 +8,10 @@ class EcsDeploy < Formula
   license "BSD-3-Clause"
   revision 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b98159414caf29b0b15ca442d218239aba819e010fe8a4d114b65996559919c"
+  end
+
   depends_on "certifi"
   depends_on "python@3.15"
 
