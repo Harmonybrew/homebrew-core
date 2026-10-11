@@ -11,6 +11,10 @@ class Libgit2AT18 < Formula
     regex(/^v?(1\.8(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "63cf3066453b994c1fb46881ef4956c23cdf38cd3680200338eb4329ddd25073"
+  end
+
   keg_only :versioned_formula
 
   depends_on "cmake" => :build
