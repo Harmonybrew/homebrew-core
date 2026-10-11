@@ -9,6 +9,10 @@ class Breezy < Formula
   revision 2
   head "https://github.com/breezy-team/breezy.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "51e40749f808ef3d0c0efbd082b28584aa5a6793819947b89a5b1e74efc627da"
+  end
+
   depends_on "gettext" => :build
   depends_on "rust" => :build
   depends_on "libyaml"
