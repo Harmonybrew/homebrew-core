@@ -11,6 +11,10 @@ class Gkrellm < Formula
     regex(/href=.*?gkrellm[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2d642c4b13fb46047e443ae77f886543fd50df8d5d1bad771fb5b29c9ef6854"
+  end
+
   # Can be undeprecated if upstream moves to GTK 3 / cairo:
   # https://git.srcbox.net/gkrellm/gkrellm/issues/1
   deprecate! date: "2026-08-28", because: "needs EOL `gtk+`"
