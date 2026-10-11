@@ -23,6 +23,10 @@ class Podofo < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a42b2a3db78e2a88b134ccec073da2cbd7075db1dece2993e5808c100b882e5"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
 
