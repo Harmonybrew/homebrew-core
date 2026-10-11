@@ -6,13 +6,14 @@ class Pycodestyle < Formula
   url "https://github.com/PyCQA/pycodestyle/archive/refs/tags/2.15.0.tar.gz"
   sha256 "3cb6afba1667f13b4ca7884154299108ef8e633a36526e29412a5cec7b5db4bd"
   license "MIT"
+  revision 1
   head "https://github.com/PyCQA/pycodestyle.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ceab973f3e8e526d13396f559c2a4145134484503d2d43489e268b2465d2cc7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4019831b541066e4b731fd607f97ea7da0c5008af777078ac81d380b27c8a48e"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   def install
     virtualenv_install_with_resources
