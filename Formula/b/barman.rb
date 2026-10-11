@@ -8,6 +8,10 @@ class Barman < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/EnterpriseDB/barman.git", branch: "REL_3_X_master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "17b3e6f41bff44a3528fe86084dcd38000aa46b391bdeac077893af77c8c5c42"
+  end
+
   depends_on "rust" => :build # for uv_build > maturin
   depends_on "libpq"
   depends_on "python@3.15"
