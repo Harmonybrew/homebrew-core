@@ -6,12 +6,13 @@ class CmakeLint < Formula
   url "https://files.pythonhosted.org/packages/9f/46/9b6c39837be138179347611ec8cb79bf00ff3b54966ee8b63e031a05cf76/cmakelint-1.4.3.tar.gz"
   sha256 "98a1e485318b41eeaf4dee3469ca3039d4745985353ecea208d6dd2c1204c71d"
   license "Apache-2.0"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8cf6def7259b6cd6273157067ee920bbc3357ed8378f40d795ac4c800115f2fb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "18fd177721b6c1e825bb8e5ffe3dbfe23eb6b0c0567c929cb11be83e3af652ce"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   def install
     virtualenv_install_with_resources
