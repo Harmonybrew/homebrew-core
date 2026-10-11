@@ -4,6 +4,7 @@ class Gloox < Formula
   url "https://camaya.net/download/gloox-1.0.28.tar.bz2"
   sha256 "591bd12c249ede0b50a1ef6b99ac0de8ef9c1ba4fd2e186f97a740215cc5966c"
   license "GPL-3.0-only" => { with: "openvpn-openssl-exception" }
+  revision 1
 
   livecheck do
     url :homepage
@@ -11,8 +12,7 @@ class Gloox < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "35b6f7bdb4f12d8afd19a0f9dd9cf2ee68aa89f3085b2c5257b01571f1a8e42b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "434175ee99d5384b29dd10e5f08926bfdcac7f44ec3eba5f30f03ed44e7ac584"
   end
 
   depends_on "pkgconf" => :build
