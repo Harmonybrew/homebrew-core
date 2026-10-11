@@ -8,6 +8,10 @@ class Codespell < Formula
   license "GPL-2.0-only"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "43c723e08316ee4ddc425efca4c5ea865be58d605e15564c10dbea23b47f0115"
+  end
+
   depends_on "python@3.15"
 
   def install
