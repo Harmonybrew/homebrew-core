@@ -4,11 +4,7 @@ class Findomain < Formula
   url "https://github.com/Findomain/Findomain/archive/refs/tags/10.0.1.tar.gz"
   sha256 "2562943c29a9b3ce1b76685d9e7de1ad5109f80a35c6941e7853b31fb92641fa"
   license "GPL-3.0-or-later"
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "81170eb221b514ca8fbe820024397ebf9dd93ca590df94fce4a7fec25d37e712"
-  end
+  revision 1
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
