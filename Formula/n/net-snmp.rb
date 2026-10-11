@@ -13,6 +13,10 @@ class NetSnmp < Formula
     regex(%r{url=.*?/net-snmp[._-]v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ba2eefb9549272cf8182a71aabaab70d194e0e91c13af4b4d7172a51763c72b"
+  end
+
   keg_only :provided_by_macos
 
   depends_on "openssl@4"
