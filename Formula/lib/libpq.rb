@@ -4,17 +4,12 @@ class Libpq < Formula
   url "https://ftp.postgresql.org/pub/source/v18.6/postgresql-18.6.tar.bz2"
   sha256 "555610c24d53e4316da5b7d3fc25c279d96856d5e0e23ee308c328c5fa881d9f"
   license "PostgreSQL"
-  revision 1
+  revision 2
   compatibility_version 1
 
   livecheck do
     url "https://ftp.postgresql.org/pub/source/"
     regex(%r{href=["']?v?(\d+(?:\.\d+)+)/?["' >]}i)
-  end
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "99f152b289e2acb9ad8c3ee87f6cd63a19813487bcb1ca0dc8e2f19d5551877c"
   end
 
   keg_only "it conflicts with PostgreSQL"
@@ -26,7 +21,7 @@ class Libpq < Formula
   # GSSAPI provided by Kerberos.framework crashes when forked.
   # See https://github.com/Homebrew/homebrew-core/issues/47494.
   depends_on "krb5"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   # HarmonyOS runs on musl libc, which does not provide libintl, so gettext is
   # required there (upstream does not need it on macOS/glibc Linux).
   depends_on "gettext" if OS.ohos?
