@@ -6,6 +6,10 @@ class Nuraft < Formula
   license "Apache-2.0"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d16fc2244c7dc6704077d986a7eeb9204f765e4db3a20c97ce4baf3442058eb"
+  end
+
   depends_on "cmake" => :build
 
   depends_on "asio"
