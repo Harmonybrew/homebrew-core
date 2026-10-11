@@ -9,6 +9,10 @@ class Doitlive < Formula
   revision 1
   head "https://github.com/sloria/doitlive.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "89e401f90e01b522963f3ff49748e6089e19cb12bc180a7501e43e1a7cda2b85"
+  end
+
   depends_on "python@3.14"
 
   resource "click" do
