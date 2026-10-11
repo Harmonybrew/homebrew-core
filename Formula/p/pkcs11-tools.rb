@@ -4,15 +4,11 @@ class Pkcs11Tools < Formula
   url "https://github.com/Mastercard/pkcs11-tools/releases/download/v3.1.0/pkcs11-tools-3.1.0.tar.gz"
   sha256 "ef6d07b5527214cf8dcbed4f017569146f74dd6eb6aa9d5e7297418299b7947d"
   license "Apache-2.0"
+  revision 1
 
   livecheck do
     url :stable
     strategy :github_latest
-  end
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4cd4c73040c1ef02f591fbbe20199bca8bb2960889130f075fb72c1ff06686f"
   end
 
   depends_on "pkgconf" => :build
