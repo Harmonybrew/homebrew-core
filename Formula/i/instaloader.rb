@@ -8,6 +8,10 @@ class Instaloader < Formula
   license "MIT"
   revision 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9633afb05e7fae31876fe7876cf8dfc9d4cb1b60206a11c9163826d04837c8c7"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "python@3.15"
 
