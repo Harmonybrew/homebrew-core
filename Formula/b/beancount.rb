@@ -9,6 +9,10 @@ class Beancount < Formula
   revision 1
   head "https://github.com/beancount/beancount.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "892609d78e1d50a806a98eab7afca48a42da6a5ea17a3e95e378adbbbde876b4"
+  end
+
   depends_on "bison" => :build
   depends_on "meson" => :build
   depends_on "ninja" => :build
