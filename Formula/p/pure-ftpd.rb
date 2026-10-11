@@ -11,6 +11,10 @@ class PureFtpd < Formula
     regex(/href=.*?pure-ftpd[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "77b2b4e5e7320a7c0220b5f3288abc5b7beb391f2bff83ea708ba7346503faf9"
+  end
+
   depends_on "libsodium"
   depends_on "openssl@4"
 
