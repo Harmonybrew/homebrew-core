@@ -5,17 +5,12 @@ class TomcatNative < Formula
   mirror "https://archive.apache.org/dist/tomcat/tomcat-connectors/native/2.0.16/source/tomcat-native-2.0.16-src.tar.gz"
   sha256 "785fdd99a202f442b085bc718d2fbeb393b85979aa4a2943302118c4acd68630"
   license "Apache-2.0"
-  revision 1
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdab1c362e97d6c2df93b470f0aec7bdbda73ea7b3eaa59ec434749449ea9336"
-  end
+  revision 2
 
   depends_on "tomcat" => :test
   depends_on "apr"
   depends_on "openjdk"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   allow_network_access! :test
 
@@ -23,7 +18,7 @@ class TomcatNative < Formula
     cd "native" do
       system "./configure", "--with-apr=#{formula_opt_prefix("apr")}",
                             "--with-java-home=#{formula_opt_prefix("openjdk")}",
-                            "--with-ssl=#{formula_opt_prefix("openssl@3")}",
+                            "--with-ssl=#{formula_opt_prefix("openssl@4")}",
                             *std_configure_args
       system "make"
       system "make", "install"
