@@ -4,10 +4,10 @@ class DuoUnix < Formula
   url "https://github.com/duosecurity/duo_unix/archive/refs/tags/duo_unix-2.3.0.tar.gz"
   sha256 "f8c53a1beb54f40765c1f5708a6cf6fd4abd94c645d5fdc52e222223d2040092"
   license "GPL-2.0-or-later"
+  revision 1
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "738e0ef1caa4b6945854388bb26d40bae7f11165b1f5333ae2d856b24143f900"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0b4e258d57f37a9d1537c9842db97a5dd2f43210c4cd9b78c011246fc8560cb"
   end
 
   depends_on "autoconf" => :build
