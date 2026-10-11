@@ -23,6 +23,10 @@ class CassandraCppDriver < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d30f87ad3d0574b3c7c7c082018fe7cb6ed5c72bad966d6fe1ee14c02aaa86a3"
+  end
+
   depends_on "cmake" => :build
   depends_on "libuv"
   depends_on "openssl@4"
