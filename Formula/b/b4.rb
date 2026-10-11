@@ -8,6 +8,10 @@ class B4 < Formula
   license "GPL-2.0-or-later"
   revision 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "59f7bf1ac5bd674ac90c439338a260bceba12855ed7191a23253be23cfb0677c"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "cffi" => :no_linkage
   depends_on "libgit2"
