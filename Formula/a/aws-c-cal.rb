@@ -7,6 +7,10 @@ class AwsCCal < Formula
   revision 2
   compatibility_version 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "47be9919ae7de91dd2929927fc1026b0c9792c0bf3c14b486f0b2494f92cccd4"
+  end
+
   depends_on "cmake" => :build
   depends_on "aws-c-common"
   depends_on "openssl@4"
