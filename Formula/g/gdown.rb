@@ -8,6 +8,10 @@ class Gdown < Formula
   license "MIT"
   head "https://github.com/wkentaro/gdown.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d636b1d46ab6afbc1fba0ca57828c19393983e49a541ab5622f580be5343c6ca"
+  end
+
   depends_on "certifi"
   depends_on "python@3.15"
 
