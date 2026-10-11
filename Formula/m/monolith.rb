@@ -1,22 +1,20 @@
 class Monolith < Formula
   desc "CLI tool for saving complete web pages as a single HTML file"
   homepage "https://github.com/Y2Z/monolith"
-  url "https://github.com/Y2Z/monolith/archive/refs/tags/v2.10.1.tar.gz"
-  sha256 "1afafc94ba693597f591206938e998fcf2c78fd6695e7dfd8c19e91061f7b44a"
+  url "https://github.com/Y2Z/monolith/archive/refs/tags/v2.11.3.tar.gz"
+  sha256 "cbd9f133867164fa80ad4de8dd8b0f1e93c8129c949d26d7548e0f18a03ec6bc"
   license "CC0-1.0"
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "86947847ca72beca2d5b2c7b3dd27d0cf0543ae99b5ae3063092f99b51a38112"
-  end
-
+  # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
+  # aws-lc-sys build path requires (upstream images have it preinstalled).
+  depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
-  on_linux do
-    depends_on "openssl@3"
-  end
-
   def install
+    # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
+
     system "cargo", "install", *std_cargo_args
   end
 
