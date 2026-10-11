@@ -9,6 +9,10 @@ class Asciidoc < Formula
   revision 2
   head "https://github.com/asciidoc-py/asciidoc-py.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8169d77853dbad9ed3a30f51b30f99a1c3822770817caf64b1c30089cb1020c"
+  end
+
   depends_on "docbook"
   depends_on "python@3.15"
   depends_on "source-highlight"
