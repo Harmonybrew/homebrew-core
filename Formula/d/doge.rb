@@ -6,6 +6,10 @@ class Doge < Formula
   license "EUPL-1.2"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "24d9799f35bc7894032a5efa4f3525a631efd0a0c243a794b5e24175f1f9e7d3"
+  end
+
   depends_on "pandoc" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
