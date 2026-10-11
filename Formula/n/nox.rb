@@ -8,6 +8,10 @@ class Nox < Formula
   license "Apache-2.0"
   revision 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b53c0e9d894e25ba7b0b49635da0fa411390ac529651db8543f8565576fb18f8"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "python@3.15"
 
