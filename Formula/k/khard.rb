@@ -7,6 +7,10 @@ class Khard < Formula
   sha256 "99f8ce6ab338eafb4840d82881a155b3f13031505123efc92ea42e88e900c6dd"
   license "GPL-3.0-only"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a342d09960e79133d7cafb2b8b48d3fc950a7fbc563da441b295e8127432d55e"
+  end
+
   depends_on "python@3.14"
 
   resource "configobj" do
