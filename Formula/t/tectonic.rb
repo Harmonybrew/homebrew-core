@@ -4,7 +4,7 @@ class Tectonic < Formula
   url "https://github.com/tectonic-typesetting/tectonic/archive/refs/tags/tectonic@0.17.0.tar.gz"
   sha256 "30adda98f67dd5389844f6023adeeb54b5475c17a54b777900644468fbc9765d"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/tectonic-typesetting/tectonic.git", branch: "master"
 
   # As of writing, only the tags starting with `tectonic@` are release versions.
@@ -13,11 +13,6 @@ class Tectonic < Formula
   livecheck do
     url :stable
     regex(/^tectonic@v?(\d+(?:\.\d+)+)$/i)
-  end
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "517e6bc68e8aa032b15e0bb5fa6f11528d72a900c5aefd3b109f1a8858934514"
   end
 
   # Harmonybrew: the OHOS/musl build needs cmake; upstream does not depend on it.
@@ -30,13 +25,9 @@ class Tectonic < Formula
   depends_on "icu4c@78"
   depends_on "libpng"
 
-  # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
-  # dependencies/build behavior of the existing formula and bottle.
-  depends_on "openssl@3" if OS.ohos?
-
   on_linux do
     depends_on "fontconfig"
-    depends_on "openssl@4" unless OS.ohos?
+    depends_on "openssl@4"
     depends_on "zlib-ng-compat"
   end
 
@@ -57,12 +48,7 @@ class Tectonic < Formula
 
     # Ensure that the `openssl` crate picks up the intended library.
     # https://crates.io/crates/openssl#manual-configuration
-    # Harmonybrew: OHOS keeps openssl@3; upstream uses openssl@4 on Linux.
-    if OS.ohos?
-      ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
-    elsif OS.linux?
-      ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
-    end
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4") if OS.linux?
 
     system "cargo", "install", *std_cargo_args(features: "external-harfbuzz")
     bin.install_symlink bin/"tectonic" => "nextonic"
