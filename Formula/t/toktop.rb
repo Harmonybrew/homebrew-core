@@ -4,17 +4,20 @@ class Toktop < Formula
   url "https://github.com/htin1/toktop/archive/refs/tags/v0.1.5.tar.gz"
   sha256 "9e01566757971e7cf42dd881ea9e8a8a53bbda4dade210a3c80df71638418ee4"
   license "MIT"
+  revision 1
   head "https://github.com/htin1/toktop.git", branch: "main"
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c81fbd1a6d59bda26e138e04ace4617688a60ab650644126a4ad63491f1cafa"
-  end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
   on_linux do
     depends_on "openssl@3"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
