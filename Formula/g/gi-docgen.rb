@@ -9,6 +9,10 @@ class GiDocgen < Formula
   revision 3
   head "https://gitlab.gnome.org/GNOME/gi-docgen.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "36401ac014f74fd1ae10d64798283ae3bd9f21b94e7e20a710cd2dde81e69e76"
+  end
+
   depends_on "python@3.15"
 
   resource "jinja2" do
