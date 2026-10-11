@@ -4,7 +4,7 @@ class Nmap < Formula
   url "https://nmap.org/dist/nmap-7.991.tar.bz2"
   sha256 "a5d507f29437bef3bedd4771ff9aaa8fc1c2a109ddba1f5b1cf12027456929be"
   license :cannot_represent
-  revision 1
+  revision 2
   compatibility_version 1
   head "https://svn.nmap.org/nmap/"
 
@@ -13,17 +13,12 @@ class Nmap < Formula
     regex(/href=.*?nmap[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "de2bb8194ee0bba95d709c7bf7d1c0722a7d3614ed175aba3e0c029044ceae97"
-  end
-
   depends_on "python-setuptools" => :build
   depends_on "liblinear"
   depends_on "libssh2"
   # Check supported Lua version at https://github.com/nmap/nmap/tree/master/liblua.
   depends_on "lua"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pcre2"
   depends_on "python@3.14" # for ndiff
 
@@ -56,7 +51,7 @@ class Nmap < Formula
     args = %W[
       --with-liblua=#{formula_opt_prefix("lua")}
       --with-libpcre=#{formula_opt_prefix("pcre2")}
-      --with-openssl=#{formula_opt_prefix("openssl@3")}
+      --with-openssl=#{formula_opt_prefix("openssl@4")}
       --with-libpcap=#{libpcap_path}
       --without-nmap-update
       --disable-universal
