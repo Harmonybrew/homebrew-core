@@ -9,6 +9,10 @@ class Cutadapt < Formula
   license "MIT"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c59778174aa318910d40fd7d377adcf411c8b6157c09731ee467a0614bbfa06c"
+  end
+
   depends_on "python@3.14"
 
   on_intel do
