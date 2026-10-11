@@ -4,16 +4,12 @@ class Cnats < Formula
   url "https://github.com/nats-io/nats.c/archive/refs/tags/v3.14.0.tar.gz"
   sha256 "1f8b450bc295d0c94be201e34713ca0b515aae2c0d1b279273c3e6e0e72fe005"
   license "Apache-2.0"
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a614442d43147b10b63d9e39c0b26b66911a19596e97a64bd80ecc799444994b"
-  end
+  revision 1
 
   depends_on "cmake" => :build
   depends_on "libevent"
   depends_on "libuv"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "protobuf-c"
 
   deny_network_access!
