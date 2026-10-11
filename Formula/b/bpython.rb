@@ -9,6 +9,10 @@ class Bpython < Formula
   revision 7
   head "https://github.com/bpython/bpython.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7166cab375b1386a1e6e453ad2656468c98f8bad2cb9c75324d45257f73fbed"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "python@3.15"
 
