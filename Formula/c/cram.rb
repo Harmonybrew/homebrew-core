@@ -8,6 +8,10 @@ class Cram < Formula
   license "GPL-2.0-or-later"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dc6f7a86e24638df2ef0c9f5dd077921e3e64edd2a6ef9eb23a46d1c599db529"
+  end
+
   depends_on "python@3.15"
 
   def install
