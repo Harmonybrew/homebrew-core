@@ -9,6 +9,10 @@ class Doc8 < Formula
   revision 2
   head "https://github.com/PyCQA/doc8.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b9eba04e021612395d86daf62df9fe74c00c592dee5be82292a658a2e1f45a2"
+  end
+
   depends_on "python@3.15"
 
   resource "docutils" do
