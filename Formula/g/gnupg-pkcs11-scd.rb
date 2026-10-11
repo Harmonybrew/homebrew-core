@@ -12,6 +12,10 @@ class GnupgPkcs11Scd < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "de4e64d737316c31b442c9927d73fb0565ea95fe106fd9cda43f5f130901c292"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
