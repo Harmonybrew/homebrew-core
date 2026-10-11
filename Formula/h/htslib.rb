@@ -4,7 +4,7 @@ class Htslib < Formula
   url "https://github.com/samtools/htslib/releases/download/1.24/htslib-1.24.tar.bz2"
   sha256 "28a8de191381c7a97a35675ceac76fa1ea95e7b678d6a2e9d600a7874e4077de"
   license all_of: ["MIT", "BSD-3-Clause"]
-  revision 1
+  revision 2
   compatibility_version 1
 
   livecheck do
@@ -13,7 +13,7 @@ class Htslib < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9d9b259735919e1d32ee955887883583f9af8b412b36dba16fa387a53ecb555"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed5d5d525b57c2abad1ccdbcf5646bf88cde57dd9eac10681563cc94e70fc7ba"
   end
 
   depends_on "libdeflate"
@@ -23,9 +23,11 @@ class Htslib < Formula
   uses_from_macos "curl"
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     system "./configure", "--enable-libcurl", "--with-libdeflate", *std_configure_args
