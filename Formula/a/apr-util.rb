@@ -7,6 +7,10 @@ class AprUtil < Formula
   license "Apache-2.0"
   revision 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d535814705c361596cd89628b67447a9f8ff81cf96c3db312dc3cfbe6bb5fd6"
+  end
+
   keg_only :shadowed_by_macos, "Apple's CLT provides apr (but not apr-util)"
 
   depends_on "apr"
