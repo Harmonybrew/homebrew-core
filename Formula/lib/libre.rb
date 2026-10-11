@@ -5,6 +5,10 @@ class Libre < Formula
   sha256 "707b6194dd3b8d3fb1641ca08a0999aaac1d38d36b5c45514777a13ded311923"
   license "BSD-3-Clause"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27f286b08d8f9c6808e7aff4de7d7650229393da65401d43471baf020b7f25ba"
+  end
+
   depends_on "cmake" => :build
   depends_on "openssl@4"
 
