@@ -13,6 +13,10 @@ class Cups < Formula
     regex(/^(?:release[._-])?v?(\d+(?:\.\d+)+(?:op\d*)?)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "16530fa2c26943b80b7dababb22f40b1ee9cc65338bd9854543bb0f117ba53ed"
+  end
+
   keg_only :provided_by_macos
 
   depends_on "pkgconf" => :build
