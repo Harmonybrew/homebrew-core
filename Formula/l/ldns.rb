@@ -14,6 +14,10 @@ class Ldns < Formula
     regex(/^(?:release-)?v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "98d97fab617a1c5f620e7dc59d9fd8e2e248fbe8b02312a3bcbf6cb991651122"
+  end
+
   depends_on "swig" => :build
   depends_on "openssl@4"
   depends_on "python@3.14"
