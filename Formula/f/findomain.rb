@@ -6,6 +6,10 @@ class Findomain < Formula
   license "GPL-3.0-or-later"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f650c590f190d1e36fc135930c85b6a41b0bada9eaef7f6120ee6b2fd9fca947"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "openssl@3"
