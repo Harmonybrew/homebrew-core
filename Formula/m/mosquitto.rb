@@ -7,6 +7,7 @@ class Mosquitto < Formula
   # EDL-1.0 is pretty the same as BSD-3-Clause,
   # see discussions in https://github.com/spdx/license-list-XML/issues/1149
   license any_of: ["EPL-1.0", "BSD-3-Clause"]
+  revision 1
 
   livecheck do
     url "https://mosquitto.org/download/"
@@ -14,15 +15,14 @@ class Mosquitto < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "097cdaa828c44c4af7f513495ec11fceb08e60ec2bc640fa6bca62849540843b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bab7051cbb57cfdae8946e1a9ac571a505de4eab2c60640f1450dd19b140dc8d"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "cjson"
   depends_on "libwebsockets"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "libxslt" => :build
   uses_from_macos "libedit"
