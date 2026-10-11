@@ -8,6 +8,10 @@ class Cpplint < Formula
   license "Apache-2.0"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5337749a1d6ba3eb2c10600692ac312aeabafdda08beaf3d73be0de7eba3d7e5"
+  end
+
   depends_on "python@3.15"
 
   def install
