@@ -15,6 +15,10 @@ class Cppcheck < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6accf8bc0f92b4dcd34bc1e88c2d953ee0ec17232340612c961695ac75a18259"
+  end
+
   depends_on "cmake" => :build
   depends_on "python@3.14" => [:build, :test]
   depends_on "tinyxml2"
