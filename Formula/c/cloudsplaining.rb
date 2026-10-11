@@ -9,6 +9,10 @@ class Cloudsplaining < Formula
   revision 1
   head "https://github.com/salesforce/cloudsplaining.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a887bb13ab47fd739fc89b6fabd454f6fdec206a61d51634513c77cb69c70bbe"
+  end
+
   depends_on "rust" => :build # for orjson
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
