@@ -9,6 +9,10 @@ class GitRemoteCodecommit < Formula
   revision 8
   head "https://github.com/aws/git-remote-codecommit.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ff8ce88686b419987c3849dbe6beb61ea84e01886e3ac7c413c8bbc69a78f02"
+  end
+
   depends_on "python@3.14"
 
   resource "botocore" do
