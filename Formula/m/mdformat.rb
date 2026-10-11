@@ -8,6 +8,10 @@ class Mdformat < Formula
   license "MIT"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e73380332948cb4467c03ea2d72fcdb69f960566b10bd410969f51bfd85ff32c"
+  end
+
   depends_on "python@3.15"
 
   resource "markdown-it-py" do
