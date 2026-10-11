@@ -9,6 +9,10 @@ class Dnsgen < Formula
   revision 10
   head "https://github.com/AlephNullSK/dnsgen.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9891c9cff218590a19624ba0fde10cd91bddeb7a5a0770e2d991ce11f6e0f484"
+  end
+
   depends_on "certifi"
   depends_on "python@3.15"
 
