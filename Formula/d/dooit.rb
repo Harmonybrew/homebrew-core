@@ -9,6 +9,10 @@ class Dooit < Formula
   revision 2
   head "https://github.com/dooit-org/dooit.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "451e7678b022225bda6e784d2b80b7ce19689063c02012f32c7b9045b7bba2a8"
+  end
+
   depends_on "cmake" => :build
   depends_on "libyaml"
   depends_on "python@3.15"
