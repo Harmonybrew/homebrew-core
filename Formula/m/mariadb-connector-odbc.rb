@@ -1,9 +1,9 @@
 class MariadbConnectorOdbc < Formula
   desc "Database driver using the industry standard ODBC API"
   homepage "https://mariadb.org/download/?tab=connector&prod=connector-odbc"
-  url "https://archive.mariadb.org/connector-odbc-3.2.9/mariadb-connector-odbc-3.2.9-src.tar.gz"
-  mirror "https://fossies.org/linux/misc/mariadb-connector-odbc-3.2.9-src.tar.gz/"
-  sha256 "5062f491f7189ba32352a9834777886dfbc64a107bb0e2e50921dd6ae2bd18ad"
+  url "https://archive.mariadb.org/connector-odbc-3.2.10/mariadb-connector-odbc-3.2.10-src.tar.gz"
+  mirror "https://fossies.org/linux/misc/mariadb-connector-odbc-3.2.10-src.tar.gz/"
+  sha256 "ee8b3472f9d7c19b50458893a958556a38f3d7900f91f97012a59bc2ab6f8869"
   license "LGPL-2.1-or-later"
 
   livecheck do
@@ -18,13 +18,12 @@ class MariadbConnectorOdbc < Formula
   end
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3b735282d8ac29adbf0e5733080127352194354746ccc5f97634309ea748454"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c0c907323e8ebea830295ade28e705b8aa30a1c33df2bb070d78aba9bd2a97f"
   end
 
   depends_on "cmake" => :build
   depends_on "mariadb-connector-c"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "unixodbc"
 
   deny_network_access!
@@ -36,7 +35,7 @@ class MariadbConnectorOdbc < Formula
     args = [
       "-DMARIADB_LINK_DYNAMIC=1",
       "-DWITH_SSL=OPENSSL",
-      "-DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@3")}",
+      "-DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@4")}",
       "-DWITH_IODBC=0",
       "-DICONV_INCLUDE_DIR=/usr/include",
     ]
