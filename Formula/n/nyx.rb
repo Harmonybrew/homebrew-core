@@ -8,6 +8,10 @@ class Nyx < Formula
   license "GPL-3.0-only"
   revision 5
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7ce7ee6b27e3e13105374fc60822046117642e4555154c63134b2b2dd13ba08"
+  end
+
   # See https://gitlab.torproject.org/legacy/gitolite/nyx
   deprecate! date: "2026-03-29", because: :repo_archived
   disable! date: "2027-03-29", because: :repo_archived
