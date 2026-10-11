@@ -11,6 +11,10 @@ class LibpqAT16 < Formula
     regex(%r{href=["']?v?(16(?:\.\d+)+)/?["' >]}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d840e46222e1df78a0b725bc9e15b00fc89014c88680443b5e20c5b64873bfad"
+  end
+
   keg_only :versioned_formula
 
   # https://endoflife.date/postgresql
