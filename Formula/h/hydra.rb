@@ -7,6 +7,10 @@ class Hydra < Formula
   revision 2
   head "https://github.com/vanhauser-thc/thc-hydra.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b677a12db5ee01939051853ef2302a6f5bc3102dae1d51deb5f1bc573b500037"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "libssh"
   depends_on "mariadb-connector-c"
