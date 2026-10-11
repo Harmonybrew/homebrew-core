@@ -13,6 +13,10 @@ class Libfixbuf < Formula
     regex(/["'][^"']*?libfixbuf[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "602e8a0ab40cca562aeafee8c267741ff3f6e3b381032c587294b0ec7baee1c0"
+  end
+
   depends_on "pkgconf" => [:build, :test]
 
   depends_on "glib"
