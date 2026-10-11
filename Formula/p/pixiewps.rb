@@ -4,14 +4,14 @@ class Pixiewps < Formula
   url "https://github.com/wiire-a/pixiewps/releases/download/v1.4.2/pixiewps-1.4.2.tar.xz"
   sha256 "c4dc0569e476ebdbd85992da2d1ff799db97ed0040da9dc44e13d08a97a9de1e"
   license "GPL-3.0-or-later"
+  revision 1
   head "https://github.com/wiire-a/pixiewps.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "93f3bd66b7c14a0dc534ea0622de9de6bc0fd01590d1aacbef91fe750ad06c21"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c167506517c20c66d83910a6c99724b4a8c3cb2a8fa6a65df4add4c0556bb627"
   end
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   deny_network_access!
 
