@@ -9,6 +9,10 @@ class PyqtBuilder < Formula
   compatibility_version 1
   head "https://github.com/Python-PyQt/PyQt-builder.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "72f00dba3b7e1cca1c79ba6d5b7b9882aa201a24b487822066424babbc83934c"
+  end
+
   depends_on "python@3.14"
 
   resource "packaging" do
