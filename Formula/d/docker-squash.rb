@@ -8,6 +8,10 @@ class DockerSquash < Formula
   license "MIT"
   revision 7
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5cda1a16be4ad3934193260a62cfb2579a9921a69ee70402e6788615c6db853"
+  end
+
   depends_on "certifi"
   depends_on "python@3.14"
 
