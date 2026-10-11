@@ -3,16 +3,11 @@ class GitMachete < Formula
 
   desc "Git repository organizer & rebase workflow automation tool"
   homepage "https://github.com/VirtusLab/git-machete"
-  url "https://files.pythonhosted.org/packages/1c/12/c58bae8e3171831e0bf9f474434aad9860fad2ea0f228bc4c8d9586d527a/git_machete-3.45.0.tar.gz"
-  sha256 "981d22bcaab519398332b57ab6a175fcdd668b657717f03d65d016b6cbea9c5e"
+  url "https://files.pythonhosted.org/packages/27/32/80a8f8a3c131c8956999957f22cb80a4f12a57cafa94f1b3e3bcc7ff2c72/git_machete-3.46.1.tar.gz"
+  sha256 "0859252d5c3280d26e08bfba5dc193d03d192351a964e6a9d8a50f1f46d8dc90"
   license "MIT"
-  revision 1
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a526ee8da892fc4cc366e2fc5f5d112602d3883a0b67faec5ae3fcb6d9ab7c3"
-  end
-
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   def install
     virtualenv_install_with_resources
