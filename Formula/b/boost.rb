@@ -30,29 +30,9 @@ class Boost < Formula
     depends_on "zlib-ng-compat"
   end
 
-  # Fix ARM unsigned char comparison with EOF (-1)
-  patch :p1 do
-    file "Patches/boost/0001-fix-unsigned-char-comp-eof.patch"
-  end
-
-  # Fix GCC 15: -Wno-maybe-uninitialized is removed, merged into -Wno-uninitialized
-  patch :p1 do
-    file "Patches/boost/0002-fix-clang-missing-no-maybe-uninitialized.patch"
-  end
-
-  # Compile check: musl libc (OHOS) lacks strfmon_l
-  def self.strfmon_l_missing?
-    _, status = Open3.capture2("cc", "-x", "c", "-o", File::NULL, "-", err: File::NULL, stdin_data: <<~EOF)
-      #include <monetary.h>
-      int main() { strfmon_l(0, 0, 0, "%n", 0.0); return 0; }
-    EOF
-    !status.success?
-  end
-
-  # OHOS / musl libc lacks strfmon_l; provide musl-based implementation
-  if strfmon_l_missing?
-    patch :p1 do
-      file "Patches/boost/0003-fix-ohos-missing-strfmon.patch"
+  if OS.ohos?
+    patch do
+      file "Patches/boost/0001-fix-ohos-missing-strfmon.patch"
     end
   end
 
