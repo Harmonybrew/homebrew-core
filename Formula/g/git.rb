@@ -19,6 +19,10 @@ class Git < Formula
     regex(/href=.*?git[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "507b623fb3ca19cb5b4f27b8b5f6688ce30311581e704d5601c33965f0b68a73"
+  end
+
   depends_on "gettext" => :build
   depends_on "pkgconf" => :build
   depends_on "pcre2"
