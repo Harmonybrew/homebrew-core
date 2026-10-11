@@ -6,17 +6,17 @@ class Autopep8 < Formula
   url "https://files.pythonhosted.org/packages/50/d8/30873d2b7b57dee9263e53d142da044c4600a46f2d28374b3e38b023df16/autopep8-2.3.2.tar.gz"
   sha256 "89440a4f969197b69a995e4ce0661b031f455a9f776d2c5ba3dbd83466931758"
   license "MIT"
-  revision 1
+  revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa17592fdd1ecb7dfcd094fb60d74e37e4e6fede312210872e8f2e237db27e3f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd0b2ccedcea23b29d22197124f7e3222354e24d6cdb60ec90d2fcf6fc576170"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "pycodestyle" do
-    url "https://files.pythonhosted.org/packages/11/e0/abfd2a0d2efe47670df87f3e3a0e2edda42f055053c85361f19c0e2c1ca8/pycodestyle-2.14.0.tar.gz"
-    sha256 "c4b5b517d278089ff9d0abdec919cd97262a3367449ea1c8b49b91529167b783"
+    url "https://files.pythonhosted.org/packages/86/df/178e41c9ed0ff33c23b3f3757e4e658c889f9abc5ad76ece6cd607b12e9c/pycodestyle-2.15.0.tar.gz"
+    sha256 "318f5db083869b4c4dad922d0b11124fb27ab181b6730b93371da671e31bd50e"
   end
 
   def install
