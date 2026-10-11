@@ -7,6 +7,10 @@ class CyrusSasl < Formula
   license "BSD-3-Clause-Attribution"
   revision 4
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8289d705509a86037fa0aa6d216a3e4f4d218aac153e4f1578f8f4b642fa419e"
+  end
+
   head do
     url "https://github.com/cyrusimap/cyrus-sasl.git", branch: "master"
 
