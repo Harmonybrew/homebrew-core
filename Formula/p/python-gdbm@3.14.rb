@@ -9,6 +9,10 @@ class PythonGdbmAT314 < Formula
     formula "python@3.14"
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c5daa971a7c6b9dba71d1034f72f4000e1d78fdcf35b00f5419f9dfac960e85"
+  end
+
   # https://devguide.python.org/versions/#versions
   deprecate! date: "2030-11-01", because: :deprecated_upstream
   disable! date: "2031-11-01", because: :deprecated_upstream
