@@ -11,6 +11,10 @@ class Megatools < Formula
     regex(/href=.*?megatools[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "11da384376eaa8a44cb332780c7e237b6d196fd731c0281ea44395f15929498c"
+  end
+
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
