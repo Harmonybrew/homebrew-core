@@ -12,6 +12,10 @@ class C2patool < Formula
     regex(/^c2patool[._-]v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1dfe7ddd62830bf7fec359b9276e2f0734415284a4fe6c68fe1462448873657"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "openssl@4"
