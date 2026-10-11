@@ -8,6 +8,10 @@ class CmakeLint < Formula
   license "Apache-2.0"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "18fd177721b6c1e825bb8e5ffe3dbfe23eb6b0c0567c929cb11be83e3af652ce"
+  end
+
   depends_on "python@3.15"
 
   def install
