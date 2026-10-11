@@ -8,6 +8,10 @@ class Pygit2 < Formula
   compatibility_version 1
   head "https://github.com/libgit2/pygit2.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a77f501966f22bf32cc9691bb7573072598d76f628673b06aab1a9cc6aa4443f"
+  end
+
   depends_on "python@3.14" => [:build, :test]
   depends_on "python@3.15" => [:build, :test]
   depends_on "cffi"
