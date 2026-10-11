@@ -7,6 +7,10 @@ class Flawz < Formula
   revision 1
   head "https://github.com/orhun/flawz.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27712d9a2571992e703a25b65ce0c1c55d451b3c1cdddfccf6b75ed30f62f591"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
