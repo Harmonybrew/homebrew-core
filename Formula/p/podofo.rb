@@ -15,6 +15,7 @@ class Podofo < Formula
       "MPL-2.0",
     ],
   ]
+  revision 1
   head "https://github.com/podofo/podofo.git", branch: "master"
 
   livecheck do
@@ -23,8 +24,7 @@ class Podofo < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "57090be6330e20558c02f09f9dc9f853722c3d0b22896ad6c333c74dba9fa2f1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a42b2a3db78e2a88b134ccec073da2cbd7075db1dece2993e5808c100b882e5"
   end
 
   depends_on "cmake" => :build
@@ -35,7 +35,7 @@ class Podofo < Formula
   depends_on "jpeg-turbo"
   depends_on "libpng"
   depends_on "libtiff"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "libxml2"
 
