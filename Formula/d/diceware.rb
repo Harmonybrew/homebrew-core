@@ -6,12 +6,9 @@ class Diceware < Formula
   url "https://files.pythonhosted.org/packages/8b/ba/db6c087f044f6a753a85c0d8b25848122018ced2130061298c0c08940a54/diceware-1.0.1.tar.gz"
   sha256 "54b690809f0c56ab3085a18e15a0c3804d4a0d127f38aef0b5cf5f859d0f6639"
   license "GPL-3.0-or-later"
+  revision 1
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d155216e699d73c89e80e297a14e4c00420504b3548c62be9171b435eed0073a"
-  end
-
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   def install
     venv = virtualenv_install_with_resources
