@@ -6,11 +6,8 @@ class Psutils < Formula
   url "https://files.pythonhosted.org/packages/a0/6b/735ab226ab8e2ee6b99182312c7346a2e4bd3e825cfdf127f22ce75e853f/psutils-3.3.17.tar.gz"
   sha256 "3ff76cc9f9fb535ec553d1591de56d6dbaa0d9f4df86778f6a49731ebd764cdf"
   license "GPL-3.0-or-later"
+  revision 1
   compatibility_version 1
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "657b49d9b5f48cf6e6b901bf3527ba2a6abefcea61d1d3cf4206f9b3effc2307"
-  end
 
   depends_on "libpaper"
   depends_on "python@3.14"
@@ -21,8 +18,8 @@ class Psutils < Formula
   end
 
   resource "pypdf" do
-    url "https://files.pythonhosted.org/packages/c2/c3/9fa0666f280552bd3833562d985b785fce1ddb3804937edd2fd6a3f2bdb3/pypdf-6.18.0.tar.gz"
-    sha256 "ae58b7d93c22c169ffb02c3b06321c45c4f223b4916536568adb57d789d95d01"
+    url "https://files.pythonhosted.org/packages/1f/ac/63d71aaedb59acbcdef491e6ca6469165e3771c9c74358204818fd9bc5a6/pypdf-6.19.0.tar.gz"
+    sha256 "bbc43aca292369ccc6cbc8a921991ecf2538a3587ab5a116eff06c321d647155"
   end
 
   def install
