@@ -1,14 +1,10 @@
 class Pycparser < Formula
   desc "C parser in Python"
   homepage "https://github.com/eliben/pycparser"
-  url "https://files.pythonhosted.org/packages/ac/d3/eb1d3bc30dda12f7e69640ae2ac8cb10240b71fb73024ad528b7d2ae73da/pycparser-3.1.tar.gz"
-  sha256 "b3fc6dec06a8b2fefa0ed4ff92285306a5e3be9987bc5603c9edbdc4e492418f"
+  url "https://files.pythonhosted.org/packages/da/a8/c5fdbeee588bb8ada9458774f43adf1bdd30bd59157055142183e769a024/pycparser-3.11.tar.gz"
+  sha256 "d875f09c3507d00e1aba0eecc6dcadc1352f30fff09dc6bff2f1c2935e97c2bc"
   license "BSD-3-Clause"
   compatibility_version 1
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8774d33f1bc9e8c6343aa5e0305c738ec7c9c82046d78de0c329d2be2910104"
-  end
 
   depends_on "python-setuptools" => :build
   depends_on "python@3.15" => [:build, :test]
