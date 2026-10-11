@@ -8,6 +8,10 @@ class Goolabs < Formula
   license "MIT"
   revision 19
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1e867d30eb7cfdf09b1e64f098921fb9fb3c9a41b0be4d792fa9902229ad2c5"
+  end
+
   depends_on "certifi"
   depends_on "python@3.15"
 
