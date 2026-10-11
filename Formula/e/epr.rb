@@ -9,6 +9,10 @@ class Epr < Formula
   revision 2
   head "https://github.com/wustho/epr.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee97107b7935f67475775558caf63e16b69aadaca1b44e3ba91a9ce020022ed5"
+  end
+
   depends_on "python@3.15"
 
   def install
