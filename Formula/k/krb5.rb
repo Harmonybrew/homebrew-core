@@ -33,6 +33,10 @@ class Krb5 < Formula
     regex(/Current release: .*?>krb5[._-]v?(\d+(?:\.\d+)+)</i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4bbb247b7b1de27b664ff450cc459ad775c1c85c8e49e332074321fb18bad8c9"
+  end
+
   keg_only :provided_by_macos
 
   depends_on "openssl@4"
