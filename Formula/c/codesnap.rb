@@ -6,6 +6,10 @@ class Codesnap < Formula
   license "MIT"
   head "https://github.com/codesnap-rs/codesnap.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "36e744d0c832f68bdbdae66783e99cdb64d57c2aee524c1b066df5868828cdc0"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
