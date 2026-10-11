@@ -12,6 +12,10 @@ class Htslib < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed5d5d525b57c2abad1ccdbcf5646bf88cde57dd9eac10681563cc94e70fc7ba"
+  end
+
   depends_on "libdeflate"
   depends_on "xz"
 
