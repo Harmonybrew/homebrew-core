@@ -8,6 +8,10 @@ class Grip < Formula
   license "MIT"
   revision 21
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c470fc375829525ce10ec8b71722ce26f5d27e4bc9a7dc09276e0d54ece02a9f"
+  end
+
   depends_on "certifi"
   depends_on "python@3.14"
 
