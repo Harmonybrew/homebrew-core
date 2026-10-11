@@ -13,6 +13,10 @@ class Nmap < Formula
     regex(/href=.*?nmap[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f65f8cfbfbbd4cf2f56eda95186ab234fbfd6bfd12d0d9e917ebc96d3d337ec"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "liblinear"
   depends_on "libssh2"
