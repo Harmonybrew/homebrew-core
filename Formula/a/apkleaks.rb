@@ -8,6 +8,10 @@ class Apkleaks < Formula
   license "Apache-2.0"
   revision 3
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a04954ce5d59d73cfa609ac33fd914669ab3c76134a68c2f0ca3ed5bde9a6885"
+  end
+
   depends_on "jadx"
   depends_on "python@3.15"
 
