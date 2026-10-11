@@ -3,9 +3,9 @@ class Jdtls < Formula
 
   desc "Java language specific implementation of the Language Server Protocol"
   homepage "https://github.com/eclipse-jdtls/eclipse.jdt.ls"
-  url "https://www.eclipse.org/downloads/download.php?file=/jdtls/milestones/1.58.0/jdt-language-server-1.58.0-202604151538.tar.gz"
-  version "1.58.0"
-  sha256 "2a5bbe55ec91b4325392050dc422cead3220a2459b3766be35e1fff45b4a50d9"
+  url "https://www.eclipse.org/downloads/download.php?file=/jdtls/milestones/1.61.0/jdt-language-server-1.61.0-202609031315.tar.gz"
+  version "1.61.0"
+  sha256 "338e7e73d61836651ba2453919a0d34fa763eb4e7c03342092309bffb8934c64"
   license "EPL-2.0"
   version_scheme 1
 
@@ -15,10 +15,6 @@ class Jdtls < Formula
   end
 
   no_autobump! because: :incompatible_version_format
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "75e814e878133aa72a85ae553bb0129db1ba24e3441e6d6d0276a1cf7bc499ab"
-  end
 
   depends_on "openjdk"
   depends_on "python@3.14"
