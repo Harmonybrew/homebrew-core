@@ -6,10 +6,7 @@ class Pyp < Formula
   url "https://files.pythonhosted.org/packages/0c/65/c275ff380e4412438577eab23810dd7a1ba2cf54a6ba558a3d22cf0fb68b/pypyp-1.3.0.tar.gz"
   sha256 "97c78f8fd6d4550bf67bb5001a4c5c1fa58184d9bd8256abac3e240fa38aa05c"
   license "MIT"
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab4922743e168e4e084fe43e6ddefb4bc8e1606d4275e500b879c5c442081402"
-  end
+  revision 1
 
   depends_on "python@3.14"
 
