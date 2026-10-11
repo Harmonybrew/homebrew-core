@@ -17,6 +17,10 @@ class MariadbConnectorOdbc < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c0c907323e8ebea830295ade28e705b8aa30a1c33df2bb070d78aba9bd2a97f"
+  end
+
   depends_on "cmake" => :build
   depends_on "mariadb-connector-c"
   depends_on "openssl@4"
