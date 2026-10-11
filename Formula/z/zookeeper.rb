@@ -5,12 +5,8 @@ class Zookeeper < Formula
   mirror "https://archive.apache.org/dist/zookeeper/zookeeper-3.9.6/apache-zookeeper-3.9.6.tar.gz"
   sha256 "9277edd177f795c68b3a92cb411a79076b12ad3184fbf900c0d7cec9a0a52e0a"
   license "Apache-2.0"
+  revision 2
   head "https://gitbox.apache.org/repos/asf/zookeeper.git", branch: "master"
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c34cf1846c332aa89c9a8b82ba1c5d4dca127aa6c5d4b13704cbe6be20dc56d"
-  end
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
@@ -20,11 +16,7 @@ class Zookeeper < Formula
   depends_on "pkgconf" => :build
 
   depends_on "openjdk"
-
-  # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
-  # dependencies/build behavior of the existing formula and bottle.
-  depends_on "openssl@3" if OS.ohos?
-  depends_on "openssl@4" unless OS.ohos?
+  depends_on "openssl@4"
 
   deny_network_access!
 
@@ -41,9 +33,7 @@ class Zookeeper < Formula
   end
 
   def install
-    # Harmonybrew: OHOS builds link against the existing openssl@3 (see depends_on).
-    openssl = OS.ohos? ? "openssl@3" : "openssl@4"
-    system "mvn", "install", "-Pfull-build", "-DskipTests", "-Dc-client-openssl=#{formula_opt_prefix(openssl)}"
+    system "mvn", "install", "-Pfull-build", "-DskipTests", "-Dc-client-openssl=#{formula_opt_prefix("openssl@4")}"
 
     system "tar", "-xf", "zookeeper-assembly/target/apache-zookeeper-#{version}-bin.tar.gz"
     binpfx = "apache-zookeeper-#{version}-bin"
