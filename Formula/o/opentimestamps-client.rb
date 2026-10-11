@@ -9,6 +9,10 @@ class OpentimestampsClient < Formula
   revision 4
   head "https://github.com/opentimestamps/opentimestamps-client.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b266da638526a98d2e5f0e03b0280c065302008c01d3667e99c4ea4f81fee47"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "python@3.14"
 
