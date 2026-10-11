@@ -1,24 +1,15 @@
 class Himalaya < Formula
   desc "CLI email client written in Rust"
   homepage "https://pimalaya.org"
-  url "https://github.com/pimalaya/himalaya/archive/refs/tags/v2.1.0.tar.gz"
-  sha256 "491c7e51aa58874e2b70b4a0377e1770a1d3522392b9a9b867f965ac9d75aaa5"
+  url "https://github.com/pimalaya/himalaya/archive/refs/tags/v2.2.1.tar.gz"
+  sha256 "261b6d3bce4f0de6399b347525fc3c687f309d83840b4e10a58ab7ad70c03544"
   license "MIT"
-  revision 1
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "66029fa9fae55faba94822a1ab383e5703472ffbd728721153cb22b0d6c6c439"
-  end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
   on_linux do
-    # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
-    # dependencies/build behavior of the existing formula and bottle.
-    depends_on "openssl@3" if OS.ohos?
-    depends_on "openssl@4" unless OS.ohos?
+    depends_on "openssl@4"
   end
 
   deny_network_access!
@@ -30,7 +21,7 @@ class Himalaya < Formula
   def install
     system "cargo", "install", *std_cargo_args
 
-    system bin/"himalaya", "man", buildpath
+    system bin/"himalaya", "manual", "--dir", buildpath
     man1.install Dir["*.1"]
     generate_completions_from_executable(bin/"himalaya", "completion")
   end
