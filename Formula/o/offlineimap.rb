@@ -9,6 +9,10 @@ class Offlineimap < Formula
   revision 1
   head "https://github.com/OfflineIMAP/offlineimap3.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1022f4f1d40e31d57248bcfa8806fae748d1299103c3b556439a538473ad7621"
+  end
+
   depends_on "certifi"
   depends_on "python@3.14"
 
