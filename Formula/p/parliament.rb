@@ -9,6 +9,10 @@ class Parliament < Formula
   revision 5
   head "https://github.com/duo-labs/parliament.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a5fe43d0bb296a6f3765a62af1b97c4dcd9fa2e63405db88788796b885301a7"
+  end
+
   depends_on "libyaml"
   depends_on "python@3.14"
 
