@@ -8,6 +8,10 @@ class Datasette < Formula
   license "Apache-2.0"
   head "https://github.com/simonw/datasette.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e9c6f79538ee6e32a8cb0d1967d952793bfc8eaab12ee87045e03e9134a8668"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
   depends_on "python@3.15"
