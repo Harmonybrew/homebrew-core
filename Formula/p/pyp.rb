@@ -8,6 +8,10 @@ class Pyp < Formula
   license "MIT"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d078407f505d57a4431e5fbbc95bbc6bde03b9858aa574ca94fc9aaefd90f64e"
+  end
+
   depends_on "python@3.14"
 
   def install
