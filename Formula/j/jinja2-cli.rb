@@ -6,10 +6,7 @@ class Jinja2Cli < Formula
   url "https://files.pythonhosted.org/packages/91/b3/19afd8cfe9b6664fcc200befbc71a393cbbe343bb76a6acbeff1709d0c83/jinja2_cli-1.0.1.tar.gz"
   sha256 "cca3e59494558640af52add7b8636cfa82eba72871a21cbbdc0a6f2000a4e5b7"
   license "BSD-2-Clause"
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f2da6794d44dc4c9eac598bcb906da76bf600dbce9c782661dcba20a14bfb5f"
-  end
+  revision 1
 
   depends_on "rust" => :build
   depends_on "libyaml"
