@@ -8,6 +8,10 @@ class LinodeCli < Formula
   license "BSD-3-Clause"
   head "https://github.com/linode/linode-cli.git", branch: "dev"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e5a0bb69c6f1e611711ccc1ef248b3d0d04857075ad90d9478688576ee9922ef"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
   depends_on "python@3.14"
