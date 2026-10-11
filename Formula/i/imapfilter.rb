@@ -6,6 +6,10 @@ class Imapfilter < Formula
   license "MIT"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aea41e53cef39755a4caab63c6aa8ac9b7766cf369c137de664555d49ce23acc"
+  end
+
   depends_on "lua"
   depends_on "openssl@4"
   depends_on "pcre2"
