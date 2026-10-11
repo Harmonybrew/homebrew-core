@@ -2,6 +2,7 @@ class IkeScan < Formula
   desc "Discover and fingerprint IKE hosts"
   homepage "https://github.com/royhills/ike-scan"
   license "GPL-3.0-or-later" => { with: "openvpn-openssl-exception" }
+  revision 1
   head "https://github.com/royhills/ike-scan.git", branch: "master"
 
   stable do
@@ -17,15 +18,10 @@ class IkeScan < Formula
     end
   end
 
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cda16b8f9fa3bbaf47c4509c3b4ee164c202fdd7ef378293bce5e6fb8dff87ac"
-  end
-
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   deny_network_access!
 
@@ -34,7 +30,7 @@ class IkeScan < Formula
     ENV["ac_cv_prog_cc_c23"] = "no"
     system "autoreconf", "--force", "--install", "--verbose"
     system "./configure", "--mandir=#{man}",
-                          "--with-openssl=#{formula_opt_prefix("openssl@3")}",
+                          "--with-openssl=#{formula_opt_prefix("openssl@4")}",
                           *std_configure_args
     system "make", "install"
   end
