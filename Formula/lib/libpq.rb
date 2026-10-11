@@ -12,6 +12,10 @@ class Libpq < Formula
     regex(%r{href=["']?v?(\d+(?:\.\d+)+)/?["' >]}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad101dad4c8d29268210191cf36ba51f37cc3888fdabd86707b3ea8c1e060a6c"
+  end
+
   keg_only "it conflicts with PostgreSQL"
 
   depends_on "docbook" => :build
