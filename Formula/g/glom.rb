@@ -8,6 +8,10 @@ class Glom < Formula
   license "BSD-3-Clause"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4fe4ab08c0ccd6370108366a7c60321e25651d4fe323e430316ee6a0694601ae"
+  end
+
   depends_on "python@3.15"
 
   resource "attrs" do
