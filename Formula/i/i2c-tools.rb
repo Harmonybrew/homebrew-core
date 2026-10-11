@@ -11,6 +11,10 @@ class I2cTools < Formula
     regex(/href=.*?i2c-tools[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4494b0560729e4fd7e3f52f192f73071e0cc1bc3e3b325ada5e9f1b6da7cd935"
+  end
+
   depends_on "python@3.14" => [:build, :test]
   depends_on :linux
 
