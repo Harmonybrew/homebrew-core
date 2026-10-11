@@ -13,6 +13,10 @@ class Capnp < Formula
     regex(/href=.*?capnproto-c\+\+[._-]v?(\d+(\.\d+)*)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "25a36213317d1fe512910b390900d24a3037253df6b6263d63d8706ff7c1b6a0"
+  end
+
   depends_on "cmake" => :build
 
   on_linux do
