@@ -4,7 +4,7 @@ class AzureCoreCpp < Formula
   url "https://github.com/Azure/azure-sdk-for-cpp/archive/refs/tags/azure-core_1.16.4.tar.gz"
   sha256 "25f8badf23c66ae82debd95e0d074d6269b276e5fa2ce5d4d3cff38fda9ab8c2"
   license "MIT"
-  revision 1
+  revision 2
   compatibility_version 2
 
   livecheck do
@@ -12,15 +12,20 @@ class AzureCoreCpp < Formula
     regex(/^azure-core[._-]v?(\d+(?:\.\d+)+)$/i)
   end
 
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "58b58fc78cdadae43e89b75786475903a9c8ac57376ba32a6a1ee5f17bdc89e7"
-  end
-
   depends_on "cmake" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "curl"
+
+  # Fix Linux build with OpenSSL 4.0 where X509 name getters return const
+  patch do
+    url "https://github.com/Azure/azure-sdk-for-cpp/commit/df5f5783fbe525a06b0146fbeea6515d25376cb2.patch?full_index=1"
+    sha256 "f351cc0bcc32523bededc4e1e3099c07ef582a8c4234cbf8e8b60bb4f714920a"
+    type :unofficial
+    resolves "https://github.com/Azure/azure-sdk-for-cpp/pull/7456"
+  end
+
+  deny_network_access!
 
   def install
     ENV["AZURE_SDK_DISABLE_AUTO_VCPKG"] = "1"
