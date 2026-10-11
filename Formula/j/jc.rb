@@ -7,6 +7,10 @@ class Jc < Formula
   sha256 "576b5615b5677c7bf4aacf97dcc6c6b4bf437bbc420c7db77b43ae1785372c9e"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "848186b8cb86d55a187db93a49547d667b083d58865785fd8bd99e143084fca9"
+  end
+
   depends_on "libyaml"
   depends_on "python@3.15"
 
