@@ -2,14 +2,10 @@ class CodebergCli < Formula
   desc "CLI for Codeberg"
   homepage "https://codeberg.org/Aviac/codeberg-cli"
   url "https://codeberg.org/Aviac/codeberg-cli/archive/v0.5.5.tar.gz"
-  sha256 "09902e3511c24316e9aab4cbd51492d00eb978ee81429e873de80bc9a485c549"
+  sha256 "d824fa482f122cb6b7189ec5ab75bc2c672a623de65cca8884bbbac54e062af2"
   license "AGPL-3.0-or-later"
+  revision 1
   head "https://codeberg.org/Aviac/codeberg-cli.git", branch: "main"
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "efcb12c5070ef82f9cc11965bbf165369de5629c0623b1cc29d2b2112dee785d"
-  end
 
   deprecate! date: "2026-05-13", because: :repo_archived, replacement_formula: "forgejo-cli"
   disable! date: "2027-05-13", because: :repo_archived, replacement_formula: "forgejo-cli"
