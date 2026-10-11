@@ -13,6 +13,10 @@ class Pyenv < Formula
     regex(/^v?(\d+(?:\.\d+)+(-\d+)?)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "21b9ce7857e9c66928484b38c92dff2db202cd783fa5db59b46961a3dc325e41"
+  end
+
   depends_on "autoconf"
   depends_on "openssl@4"
   depends_on "pkgconf"
