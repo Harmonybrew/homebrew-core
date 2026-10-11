@@ -9,6 +9,10 @@ class Ptpython < Formula
   revision 3
   head "https://github.com/prompt-toolkit/ptpython.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "39ed2196103074f1a704cd219f4fa40d9c553b5f3e8ed942064fc0b78c326bd3"
+  end
+
   depends_on "python@3.15"
 
   resource "appdirs" do
