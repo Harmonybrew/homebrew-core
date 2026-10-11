@@ -8,6 +8,10 @@ class MkdocsMaterial < Formula
   license "MIT"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "458d4a79d9cfd36d9d8c377ad9a3dc15799119c59dedd3bf435be731817014d9"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
   depends_on "python@3.15"
