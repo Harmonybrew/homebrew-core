@@ -7,6 +7,10 @@ class Luvit < Formula
   revision 11
   head "https://github.com/luvit/luvit.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "287a65bfee4300ee45be285cfe89ff71a0a536f4f6e12cddb97ffa71a55c6a80"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "libuv"
