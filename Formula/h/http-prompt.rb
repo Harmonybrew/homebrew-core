@@ -9,6 +9,10 @@ class HttpPrompt < Formula
   revision 19
   head "https://github.com/httpie/http-prompt.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "20355a9d27d26cdcf21e5ba489bc95149c301982a3e7f6c958a5d137e44ded32"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
   depends_on "python@3.15"
