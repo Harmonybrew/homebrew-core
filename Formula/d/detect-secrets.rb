@@ -9,6 +9,10 @@ class DetectSecrets < Formula
   revision 10
   head "https://github.com/Yelp/detect-secrets.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c5352c6bca9c125b773a656ed0411e0b0d31e8b7941fab8f0690f8250c8554b"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
   depends_on "python@3.15"
