@@ -6,14 +6,14 @@ class GitRevise < Formula
   url "https://files.pythonhosted.org/packages/b7/51/771e8ecd76847a6e822d40e070604eb3d916bf25f73b369417a9789103d5/git_revise-0.8.0.tar.gz"
   sha256 "3239b1809cd659b33f6f323d3bfca5c7e3a9eb2eace223cf63b346f91c8c831c"
   license "MIT"
+  revision 1
   head "https://github.com/mystor/git-revise.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e20e5a0f0fd282d8488c5e6e00efe20090e99882d3a2cb672181567813a3ffbc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "36e3c6c3b2fbaf42826a7b17534c5a08efab3383556dfa3ae01c93c2126c1f47"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   def install
     virtualenv_install_with_resources
