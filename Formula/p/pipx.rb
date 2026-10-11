@@ -8,6 +8,10 @@ class Pipx < Formula
   license "MIT"
   head "https://github.com/pypa/pipx.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0bf24810882900f8a79e26b32c2736f67105a5a8f38e097dcd83116b66c5533"
+  end
+
   depends_on "python@3.15"
 
   resource "argcomplete" do
