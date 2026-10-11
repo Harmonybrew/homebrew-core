@@ -6,6 +6,10 @@ class Pycparser < Formula
   license "BSD-3-Clause"
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8a35297812729632caa94ab836cc31f6d858c5fc182c38a6adb4acc88b9f8de"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "python@3.15" => [:build, :test]
 
