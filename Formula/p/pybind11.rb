@@ -4,6 +4,7 @@ class Pybind11 < Formula
   url "https://github.com/pybind/pybind11/archive/refs/tags/v3.1.0.tar.gz"
   sha256 "ef712655692a2e9bf7bb7874c022564a45f91d847ddee987e720cd9e28849665"
   license "BSD-3-Clause"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -12,12 +13,12 @@ class Pybind11 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d33296764f6485ccdd578da732e43b90d5bab60d5658c89d266b1d6011a56ea"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e2ed66b4780d8e53d4e52e74b30d3103d80eb5fed56233afb3f918da94fe116"
   end
 
   depends_on "cmake" => :build
-  depends_on "python@3.13" => [:build, :test]
   depends_on "python@3.14" => [:build, :test]
+  depends_on "python@3.15" => [:build, :test]
 
   def pythons
     deps.map(&:to_formula)
