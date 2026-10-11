@@ -8,6 +8,10 @@ class Regipy < Formula
   license "MIT"
   head "https://github.com/mkorman90/regipy.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c5638cad54301aac7bd5900fa9ac10e2a5bfc1cd928fd8063597bb7c787d584"
+  end
+
   depends_on "python@3.14"
 
   pypi_packages package_name: "regipy[cli]"
