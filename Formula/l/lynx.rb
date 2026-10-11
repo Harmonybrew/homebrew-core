@@ -5,15 +5,11 @@ class Lynx < Formula
   mirror "https://fossies.org/linux/www/lynx2.9.3.tar.bz2"
   sha256 "174b7f2866a60f3247ba75f5c7dbb10b124aede4a1359312de15f3bfebd2050f"
   license "GPL-2.0-only" # with non-SPDX exception in COPYHEADER to use OpenSSL and other libs
+  revision 1
 
   livecheck do
     url "https://invisible-mirror.net/archives/lynx/tarballs/?C=M&O=D"
     regex(/href=.*?lynx[._-]?v?(\d+(?:\.\d+)+(?:rel\.?\d+)?)\.t/i)
-  end
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a88d3505dae2943d2019044991bd2d7ecb6915813f13d104b0a5a3df698d04cb"
   end
 
   # Move to brew ncurses to fix screen related bugs
