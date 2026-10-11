@@ -9,6 +9,10 @@ class PreCommit < Formula
   revision 1
   head "https://github.com/pre-commit/pre-commit.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d59cebf38cbe6056ce37c258c00848f0c1e8ec049bb8855ae6efcbfeca769359"
+  end
+
   depends_on "libyaml"
   depends_on "python@3.15"
 
