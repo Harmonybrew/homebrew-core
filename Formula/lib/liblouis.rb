@@ -4,10 +4,10 @@ class Liblouis < Formula
   url "https://github.com/liblouis/liblouis/releases/download/v3.39.0/liblouis-3.39.0.tar.gz"
   sha256 "629fa8cb0dfd9ad457c5bf47a42f0953b673e62c8ad6b1d03ddc4e2bd20008f1"
   license all_of: ["GPL-3.0-or-later", "LGPL-2.1-or-later"]
+  revision 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "40937de00c561f203229ca7fb29731d1cd2143778cf99a29b24dae2a10fc4478"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8652f86630bdb189e2b80cade18a43ffe47f84d7c3f61dcc60560812a2e1346f"
   end
 
   head do
