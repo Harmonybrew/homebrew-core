@@ -12,6 +12,10 @@ class Freetds < Formula
     regex(/href=.*?freetds[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5994f1551f176203e269b304b1a8878c17a53a6dbd49031350167d1d2c5cb43d"
+  end
+
   head do
     url "https://github.com/FreeTDS/freetds.git", branch: "master"
 
