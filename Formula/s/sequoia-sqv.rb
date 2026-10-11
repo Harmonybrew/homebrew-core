@@ -4,17 +4,13 @@ class SequoiaSqv < Formula
   url "https://gitlab.com/sequoia-pgp/sequoia-sqv/-/archive/v1.5.0/sequoia-sqv-v1.5.0.tar.bz2"
   sha256 "695749c7b8dc006c0d5ade1830bf6263453eff8211d1e18402f6686327124800"
   license "LGPL-2.0-or-later"
+  revision 1
   head "https://gitlab.com/sequoia-pgp/sequoia-sqv.git", branch: "main"
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "51c70c6c975b133d1c4e79549db96e7bb43acf4ba27ce94cb569a030a3ba7617"
-  end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   # Upstream pulls the macOS-provided LLVM for libclang. Our OHOS build has never
   # needed it, so keep it off the OHOS dependency set.
@@ -28,7 +24,7 @@ class SequoiaSqv < Formula
   end
 
   def install
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
     ENV["ASSET_OUT_DIR"] = buildpath
     system "cargo", "install", "--no-default-features", *std_cargo_args(features: "crypto-openssl")
 
