@@ -5,6 +5,10 @@ class CppHttplib < Formula
   sha256 "f42fc046e55f968a9dd43b272251f033b08538d3e359235608f980f551053215"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b8ddd224635f8aa9411ffff67ec1c58463d22c89cd519d16848459db0e4ca46"
+  end
+
   depends_on "cmake" => :build
   depends_on "openssl@4" => :build
 
