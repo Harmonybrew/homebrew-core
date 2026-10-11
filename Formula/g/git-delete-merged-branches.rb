@@ -8,6 +8,10 @@ class GitDeleteMergedBranches < Formula
   license "GPL-3.0-or-later"
   revision 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f57bba97478edc71599a5288eda426affc86c5aa67df7feb0be2bd2e6e726606"
+  end
+
   depends_on "python@3.15"
 
   conflicts_with "git-extras", because: "both install `git-delete-merged-branches` binaries"
