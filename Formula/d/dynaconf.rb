@@ -8,6 +8,10 @@ class Dynaconf < Formula
   license "MIT"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6bd44d2e05095aded14a7503ce8ada73fd24031c3d54118dcb06dec2a62498a"
+  end
+
   depends_on "python@3.14"
 
   def install
