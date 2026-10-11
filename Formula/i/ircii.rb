@@ -11,18 +11,14 @@ class Ircii < Formula
     "MIT",
     :public_domain,
   ]
+  revision 1
 
   livecheck do
     url "https://ircii.warped.com/"
     regex(/href=.*?ircii[._-]v?(\d{6,8})\.t/i)
   end
 
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "99b4289ac9a974209b653ffd01bb29644a20ad7e1cfc5179e7fc12be6456dd5b"
-  end
-
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "libxcrypt"
   uses_from_macos "ncurses"
