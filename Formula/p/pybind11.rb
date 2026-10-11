@@ -12,6 +12,10 @@ class Pybind11 < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e2ed66b4780d8e53d4e52e74b30d3103d80eb5fed56233afb3f918da94fe116"
+  end
+
   depends_on "cmake" => :build
   depends_on "python@3.14" => [:build, :test]
   depends_on "python@3.15" => [:build, :test]
