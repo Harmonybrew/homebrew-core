@@ -9,6 +9,10 @@ class OnionLocation < Formula
   revision 3
   head "https://codeberg.org/Freso/python-onion-location.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f9a87fe0b4b11ad4e7580249c87133b08720136f6ed88211be53c00b51ea4d1"
+  end
+
   depends_on "python@3.14"
 
   uses_from_macos "libxml2"
