@@ -9,6 +9,10 @@ class MemtierBenchmark < Formula
     any_of: ["CC0-1.0", "BSD-2-Clause"], # deps/hdr_histogram/LICENSE.txt
   ]
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2de558b80ed49ed407874175609a213e5fd108e949c072ba9aaff84ce14166b2"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
