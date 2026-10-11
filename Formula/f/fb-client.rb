@@ -14,6 +14,10 @@ class FbClient < Formula
     regex(%r{Latest release:.*?href=.*?/fb[._-]v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c629cd745392bd419be04ac5fffdd270a957805a191063ee6509075be708951"
+  end
+
   depends_on "curl"
   depends_on "openssl@4"
   depends_on "python@3.15"
