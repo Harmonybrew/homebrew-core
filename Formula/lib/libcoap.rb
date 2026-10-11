@@ -5,17 +5,30 @@ class Libcoap < Formula
   version "4.3.5b"
   sha256 "383a17d8466cee7c1cb1d4dfbffad2651004850b29eb590e9591c7bedd46741d"
   license "BSD-2-Clause"
+  revision 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4eb7e3f804de285fc6d2c839f157891449b59b326593e04fb887f42f0bc710d0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a929ea6026651827be5a2ac354398f2bb8e4414ed7bf9c6a06370bdd15f37f95"
   end
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
   depends_on "pkgconf" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
+
+  # Backport support for OpenSSL 4
+  patch do
+    url "https://github.com/obgm/libcoap/commit/83ceb9687cfcc3c4683e8b1423ac00ba01c5be3c.patch?full_index=1"
+    sha256 "4d22e9267fe8fe8d23424df1ec1fac1ccfffd50d07010d2f459402feb71abcdf"
+    type :backport
+  end
+  patch do
+    url "https://github.com/obgm/libcoap/commit/5ea8b7d5e956d1574d78115da007bf23d118f1ae.patch?full_index=1"
+    sha256 "58f7d528e62c7a887201f7c47ae91dbe8b09b0f5cdc5a26fb3c685bb4815ea69"
+    type :backport
+    resolves "https://github.com/obgm/libcoap/pull/2048"
+  end
 
   # `test do` block runs a local coap-server
   allow_network_access! :test
