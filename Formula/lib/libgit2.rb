@@ -13,6 +13,10 @@ class Libgit2 < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a3638718d99037e79be5eff46f8adad2f8309f766a449a727caa975346fe0854"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "libssh2"
