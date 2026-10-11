@@ -5,17 +5,16 @@ class AprUtil < Formula
   mirror "https://archive.apache.org/dist/apr/apr-util-1.6.5.tar.bz2"
   sha256 "96de1dd6f6a0476d2d2e7964926d8c1ddc3bb0e210e1b1812d3ba5a454a392e2"
   license "Apache-2.0"
-  revision 1
+  revision 2
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a18644f6bc5f49a762aa7825008504f2fd0707332fde7ba7da05f6a1ac7320d2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d535814705c361596cd89628b67447a9f8ff81cf96c3db312dc3cfbe6bb5fd6"
   end
 
   keg_only :shadowed_by_macos, "Apple's CLT provides apr (but not apr-util)"
 
   depends_on "apr"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "expat"
   uses_from_macos "libxcrypt"
@@ -28,7 +27,7 @@ class AprUtil < Formula
   def install
     system "./configure", "--with-apr=#{formula_opt_prefix("apr")}",
                           "--with-crypto",
-                          "--with-openssl=#{formula_opt_prefix("openssl@3")}",
+                          "--with-openssl=#{formula_opt_prefix("openssl@4")}",
                           "--without-pgsql",
                           *std_configure_args
     system "make"
