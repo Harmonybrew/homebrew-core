@@ -4,10 +4,10 @@ class Libdpp < Formula
   url "https://github.com/brainboxdotcc/DPP/archive/refs/tags/v10.1.6.tar.gz"
   sha256 "65cf9e5fbc7b40e3fadaf742fa87da9cdede46651e35007c7b45cb765bfc17ba"
   license "Apache-2.0"
+  revision 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "81e51e76349f2e26cf680611084934185bcf156c0f8f2443a37af916af9bccc7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd3efb2aee0d4c87d538acd9c0db7b9ebec59db6425f87066ece33a61977bee4"
   end
 
   depends_on "cmake" => :build
