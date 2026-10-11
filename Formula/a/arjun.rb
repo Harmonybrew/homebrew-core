@@ -8,6 +8,10 @@ class Arjun < Formula
   license "AGPL-3.0-only"
   revision 8
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "043808802c0f7e1d6bbfea71c110a47ba70361870a9e5fca3946b15db2698157"
+  end
+
   depends_on "certifi"
   depends_on "python@3.15"
 
