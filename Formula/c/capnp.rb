@@ -4,7 +4,7 @@ class Capnp < Formula
   url "https://github.com/capnproto/capnproto/archive/refs/tags/v1.5.0.tar.gz"
   sha256 "d5ebdf858e9885c33d4b3f765006d68bd66e9b002bf4d607ff4317ef9c1aac6a"
   license "MIT"
-  revision 1
+  revision 2
   compatibility_version 3
   head "https://github.com/capnproto/capnproto.git", branch: "v2"
 
@@ -14,16 +14,17 @@ class Capnp < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ecba48e9a836e7bff39950f924b763b9be5707613b0a8f09cdb8d2ad051a6ce"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "25a36213317d1fe512910b390900d24a3037253df6b6263d63d8706ff7c1b6a0"
   end
 
   depends_on "cmake" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     # Build shared library
