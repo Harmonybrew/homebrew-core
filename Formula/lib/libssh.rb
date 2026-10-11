@@ -7,6 +7,10 @@ class Libssh < Formula
   compatibility_version 1
   head "https://git.libssh.org/projects/libssh.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eef3ed9a41f6e1dac77c456c9d9242ab91fe9af7a9bc1ded8ccca4567b4a9292"
+  end
+
   depends_on "cmake" => :build
   depends_on "openssl@4"
 
