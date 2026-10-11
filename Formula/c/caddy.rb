@@ -1,8 +1,8 @@
 class Caddy < Formula
   desc "Powerful, enterprise-ready, open source web server with automatic HTTPS"
   homepage "https://caddyserver.com/"
-  url "https://github.com/caddyserver/caddy/archive/refs/tags/v2.11.4.tar.gz"
-  sha256 "2c3d02078286a6282cdb4d1d8744077788d556659dac0b64d8ed5886a7e5aeb9"
+  url "https://github.com/caddyserver/caddy/archive/refs/tags/v2.11.7.tar.gz"
+  sha256 "86e39de5fa0bc433a9cd574a00e7751059903401f3389c61f8937fd0ad0180f5"
   license "Apache-2.0"
   head "https://github.com/caddyserver/caddy.git", branch: "master"
 
@@ -14,8 +14,8 @@ class Caddy < Formula
   depends_on "go" => :build
 
   resource "xcaddy" do
-    url "https://github.com/caddyserver/xcaddy/archive/refs/tags/v0.4.5.tar.gz"
-    sha256 "53c6a9e29965aaf19210ac6470935537040e782101057a199098feb33c2674f8"
+    url "https://github.com/caddyserver/xcaddy/archive/refs/tags/v0.4.7.tar.gz"
+    sha256 "a8a092d076ea70a42198d4b35c0872da893c6d32c2d02c9df5b8935ee8ffb7ec"
 
     livecheck do
       url :url
