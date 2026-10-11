@@ -1,0 +1,88 @@
+diff -Naur a/src/ast/euf/euf_egraph.h b/src/ast/euf/euf_egraph.h
+--- a/src/ast/euf/euf_egraph.h	2026-08-16 03:25:33.000000000 +0000
++++ b/src/ast/euf/euf_egraph.h	2026-10-13 03:10:44.981028876 +0000
+@@ -154,7 +154,10 @@
+             update_record(enode* n, unsigned id, add_th_var) :
+                 tag(tag_t::is_add_th_var), r1(n), n1(nullptr), r2_num_parents(id) {}
+             update_record(enode* n, theory_id id, theory_var v, replace_th_var) :
+-	        tag(tag_t::is_replace_th_var), r1(n), n1(nullptr), m_th(id, v) {}
++	        tag(tag_t::is_replace_th_var), r1(n), n1(nullptr) {
++                m_th.m_th_id = static_cast<unsigned>(id);
++                m_th.m_old_th_var = static_cast<unsigned>(v);
++            }
+             update_record(new_th_eq) :
+                 tag(tag_t::is_new_th_eq), r1(nullptr), n1(nullptr), r2_num_parents(0) {}
+             update_record(unsigned qh, new_th_eq_qhead):
+@@ -174,7 +177,9 @@
+             update_record(enode* n, set_relevant) :
+                 tag(tag_t::is_set_relevant), r1(n), n1(nullptr), r2_num_parents(UINT_MAX) {}
+             update_record(unsigned th_id, plugin_undo) :
+-                tag(tag_t::is_plugin_undo), r1(nullptr), n1(nullptr), m_th(th_id) {}
++                tag(tag_t::is_plugin_undo), r1(nullptr), n1(nullptr) {
++                m_th.m_th_id = th_id;
++            }
+         };
+         ast_manager&           m;
+         svector<to_merge>      m_to_merge;
+diff -Naur a/src/ast/expr2var.cpp b/src/ast/expr2var.cpp
+--- a/src/ast/expr2var.cpp	2026-08-16 03:25:33.000000000 +0000
++++ b/src/ast/expr2var.cpp	2026-10-13 03:10:44.831028527 +0000
+@@ -33,11 +33,11 @@
+     if (idx == UINT_MAX) {
+         m().inc_ref(n);
+         idx = m_mapping.size();
+-        m_mapping.push_back(key_value(n, v));
++        m_mapping.push_back(key_value{n, v});
+         m_id2map.setx(n->get_id(), idx, UINT_MAX);
+     }
+     else {
+-        m_mapping[idx] = key_value(n, v);
++        m_mapping[idx] = key_value{n, v};
+     }
+ 
+     m_recent_exprs.push_back(n);
+diff -Naur a/src/smt/smt_conflict_resolution.h b/src/smt/smt_conflict_resolution.h
+--- a/src/smt/smt_conflict_resolution.h	2026-08-16 03:25:33.000000000 +0000
++++ b/src/smt/smt_conflict_resolution.h	2026-10-13 03:10:45.136029237 +0000
+@@ -94,7 +94,7 @@
+                 } m_pair;
+             };
+             tp_elem(literal l):m_kind(LITERAL), m_lidx(l.index()) {}
+-            tp_elem(enode * lhs, enode * rhs):m_kind(EQUALITY), m_pair(lhs, rhs) {}
++            tp_elem(enode * lhs, enode * rhs):m_kind(EQUALITY) { m_pair.m_lhs = lhs; m_pair.m_rhs = rhs; }
+         tp_elem(justification * js):m_kind(JUSTIFICATION), m_js(js) { SASSERT(js);}
+         };
+ 
+diff -Naur a/src/smt/theory_finite_set_size.cpp b/src/smt/theory_finite_set_size.cpp
+--- a/src/smt/theory_finite_set_size.cpp	2026-08-16 03:25:33.000000000 +0000
++++ b/src/smt/theory_finite_set_size.cpp	2026-10-13 03:10:45.291029597 +0000
+@@ -156,7 +156,7 @@
+                 if (v == l_false)
+                     S = m.mk_not(S);
+                 auto is_in = m.mk_implies(X, S);
+-                in lit(p, v == l_true);
++                in lit{p, v == l_true};
+                 std::ostringstream strm;
+                 strm << "|" << (v == l_false ? "~":"") << enode_pp(p, ctx) << "|";
+                 symbol name = symbol(strm.str());
+diff -Naur a/src/util/symbol_table.h b/src/util/symbol_table.h
+--- a/src/util/symbol_table.h	2026-08-16 03:25:33.000000000 +0000
++++ b/src/util/symbol_table.h	2026-10-13 03:10:44.678028171 +0000
+@@ -108,7 +108,7 @@
+     }
+ 
+     bool find(symbol key, T & result) const {
+-        key_data dummy(key);
++        key_data dummy{key};
+         hash_entry * e = m_sym_table.find_core(dummy);
+         if (e == nullptr) {
+             return false;
+@@ -127,7 +127,7 @@
+     
+     void insert(symbol key, const T & data) {
+         if (get_scope_level() > 0) {
+-            key_data dummy(key);
++            key_data dummy{key};
+             hash_entry * e = m_sym_table.find_core(dummy);
+             if (e != nullptr) {
+                 m_trail_stack.push_back(e->m_data);

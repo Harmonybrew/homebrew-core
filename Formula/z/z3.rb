@@ -1,10 +1,9 @@
 class Z3 < Formula
   desc "High-performance theorem prover"
   homepage "https://github.com/Z3Prover/z3"
-  url "https://github.com/Z3Prover/z3/archive/refs/tags/z3-4.15.4.tar.gz"
-  sha256 "dae526252cb0585c8c863292ebec84cace4901a014b190a73f14087dd08d252b"
+  url "https://github.com/Z3Prover/z3/archive/refs/tags/z3-5.1.0.tar.gz"
+  sha256 "c433e1add0431c5edf1644bd9951c40588024d2d288f0e4215e5fcb6e3b4277d"
   license "MIT"
-  revision 1
   compatibility_version 4
   head "https://github.com/Z3Prover/z3.git", branch: "master"
 
@@ -16,17 +15,32 @@ class Z3 < Formula
 
   no_autobump! because: "newer version requires c++20 support"
 
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdbf866f3ca1037ead3edf8559a39a12e16da712e0d6779fb6bd840e52637190"
-  end
-
   depends_on "cmake" => :build
   # Has Python bindings but are supplementary to the main library
   # which does not need Python.
   depends_on "python@3.14" => [:build, :test]
 
+  # The following macOS conditional should be the inverse of LLVM's Z3 conditional
+  on_ventura :or_older do
+    fails_with :clang do
+      cause "Requires C++20 std::format, https://developer.apple.com/xcode/cpp/#c++20"
+    end
+  end
+
+  fails_with :gcc do
+    version "12"
+    cause "Requires C++20 std::format, https://gcc.gnu.org/gcc-13/changes.html#libstdcxx"
+  end
+
   deny_network_access!
+
+  if OS.ohos?
+    # The Clang 15 shipped with OHOS does not implement C++20 parenthesized
+    # aggregate initialization (P0960), which z3 5.1.0 relies on.
+    patch do
+      file "Patches/z3/0001-ohos-clang15-support.patch"
+    end
+  end
 
   def install
     args = %W[
@@ -43,6 +57,12 @@ class Z3 < Formula
       -DPYTHON_EXECUTABLE=#{python3}
       -DCMAKE_INSTALL_PYTHON_PKG_DIR=#{Language::Python.site_packages(python3)}
     ]
+
+    if OS.ohos?
+      # OHOS libc++ 15 provides std::format only behind its experimental flag.
+      args << "-DCMAKE_CXX_FLAGS=-D_LIBCPP_ENABLE_EXPERIMENTAL"
+      args << "-DCMAKE_CXX_STANDARD_LIBRARIES=-lc++experimental"
+    end
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
