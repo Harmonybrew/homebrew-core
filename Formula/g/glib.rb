@@ -16,6 +16,10 @@ class Glib < Formula
     regex(/glib[._-]v?(\d+\.\d*[02468](?:\.\d+)*)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "511e9a811c390df2aae4cbd721f7be2c933db4cd4206bafd47a6775cdfefdbb3"
+  end
+
   depends_on "bison" => :build # for gobject-introspection
   depends_on "gettext" => :build
   depends_on "meson" => :build
