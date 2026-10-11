@@ -9,6 +9,10 @@ class Papis < Formula
   revision 1
   head "https://github.com/papis/papis.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "98c86dcecadb55a61e8d36140fd140bd5d40092507f2c22c1d1caed1f89d3281"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
   depends_on "python@3.14"
