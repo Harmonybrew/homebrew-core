@@ -9,6 +9,10 @@ class Pygments < Formula
   revision 2
   head "https://github.com/pygments/pygments.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "55f573b85f0dc961af3a92acd4be552cf257e0c769e34320328ccb488237849d"
+  end
+
   depends_on "python@3.15"
 
   def install
