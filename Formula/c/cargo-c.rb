@@ -12,6 +12,10 @@ class CargoC < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7684326c6f7f2e70dfabcab9468da7409adfa2ba115ef6d2cc4e6a732b0fe9d5"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "libgit2"
