@@ -11,6 +11,10 @@ class Gdcm < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "16b779964590e353e3c9efe25d7d015e456dfaa48f8fd54f495eed52d2fc63b2"
+  end
+
   depends_on "cmake" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
