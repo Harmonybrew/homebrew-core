@@ -7,6 +7,10 @@ class Gersemi < Formula
   sha256 "3acab643bec6c8174fb90ece56d76a8381847f77873a1a6ae3211f5b40472c25"
   license "MPL-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fbd8e6679da49ca404960f8d5512619d6a9ba30150e45f6693aeaa1d364158f1"
+  end
+
   depends_on "rust" => :build
   depends_on "libyaml"
   depends_on "python@3.14"
