@@ -9,22 +9,14 @@ class Dmg2img < Formula
     "GPL-2.0-only",
     "MIT", # vfdecrypt
   ]
-  revision 1
+  revision 2
 
   livecheck do
     url :homepage
     regex(/href=.*?dmg2img[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2bb8c0ef61e014a9bd02c93cef9ad6baf6fbe70760cbd90922714215b635ca5"
-  end
-
-  # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
-  # dependencies/build behavior of the existing formula and bottle.
-  depends_on "openssl@3" if OS.ohos?
-  depends_on "openssl@4" unless OS.ohos?
+  depends_on "openssl@4"
 
   uses_from_macos "bzip2"
 
