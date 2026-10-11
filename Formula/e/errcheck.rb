@@ -1,8 +1,8 @@
 class Errcheck < Formula
   desc "Finds silently ignored errors in Go code"
   homepage "https://github.com/kisielk/errcheck"
-  url "https://github.com/kisielk/errcheck/archive/refs/tags/v1.20.0.tar.gz"
-  sha256 "d16b7757bf57dea5bbcfce42badd1bbfadd4c112b2da90b4ccaeb81c6c438c1e"
+  url "https://github.com/kisielk/errcheck/archive/refs/tags/v1.30.0.tar.gz"
+  sha256 "0c7b3bfdc9cc659d87c6ed72eb8980e4740e2990a6243a6e67743394ea1c20ff"
   license "MIT"
 
   bottle do
