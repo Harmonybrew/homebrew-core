@@ -14,6 +14,10 @@ class GtkDoc < Formula
     regex(/gtk-doc[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2083df7dc39969dd32f6896d00d830de68e6845dea525a50f6ea69c5fdd17af8"
+  end
+
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
