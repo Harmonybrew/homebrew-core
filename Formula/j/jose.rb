@@ -4,21 +4,17 @@ class Jose < Formula
   url "https://github.com/latchset/jose/releases/download/v15/jose-15.tar.xz"
   sha256 "1d055c445392aa48d709ecd6e56220384ae2b480496e270818bddf1f219c8659"
   license "Apache-2.0"
+  revision 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1f5952fced4791192f11c9976f0d355a08d9c7711d3650f6ab7d8cb3b04b25e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "49c3cbff2256b8d71dbb6281a7f3ea9271bb05429d67846f5687d6ade941d71a"
   end
 
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
   depends_on "jansson"
-
-  # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
-  # dependencies/build behavior of the existing formula and bottle.
-  depends_on "openssl@3" if OS.ohos?
-  depends_on "openssl@4" unless OS.ohos?
+  depends_on "openssl@4"
 
   on_linux do
     depends_on "zlib-ng-compat"
