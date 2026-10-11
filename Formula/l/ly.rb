@@ -6,6 +6,10 @@ class Ly < Formula
   license "GPL-2.0-or-later"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8aa903d00c7fcd20aa36e5f92618f2b1fea025766b944ff6e4a9f2b99d2da07e"
+  end
+
   depends_on "python@3.14"
 
   def install
