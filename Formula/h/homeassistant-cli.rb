@@ -9,6 +9,10 @@ class HomeassistantCli < Formula
   revision 3
   head "https://github.com/home-assistant-ecosystem/home-assistant-cli.git", branch: "dev"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c6f21d82f9df40e9b4ba92a28eb72dfb7903f2d7525f271f91d25835daaabdf"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "python@3.15"
 
