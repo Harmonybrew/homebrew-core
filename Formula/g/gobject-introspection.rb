@@ -10,6 +10,10 @@ class GobjectIntrospection < Formula
   revision 4
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a635ba816d28c5c19e84f21b48db5922cbbfb5422cb8c185f3c84423f2cf3439"
+  end
+
   depends_on "bison" => :build
   depends_on "meson" => :build
   depends_on "ninja" => :build
