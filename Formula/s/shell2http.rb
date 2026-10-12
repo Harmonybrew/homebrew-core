@@ -1,14 +1,13 @@
 class Shell2http < Formula
   desc "Executing shell commands via HTTP server"
   homepage "https://github.com/msoap/shell2http"
-  url "https://github.com/msoap/shell2http/archive/refs/tags/v1.17.0.tar.gz"
-  sha256 "17fab67e34e767accfbc59ab504971c704f54d79b57a023e6b5efa5556994624"
+  url "https://github.com/msoap/shell2http/archive/refs/tags/v1.18.0.tar.gz"
+  sha256 "0182c5d5a4574f7c932172001378132d99ed9b41432d159d70e3a19ef3c29145"
   license "MIT"
   head "https://github.com/msoap/shell2http.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f75239bcf314c8c38c0807bf5927c8f88d48388b8cefb46cd8de673d46aef6e4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "92f9a3ff2c9ed0ff0052070267e545bbeb98cf478afa6cb5d824546d5c21265d"
   end
 
   depends_on "go" => :build
