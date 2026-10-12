@@ -7,6 +7,10 @@ class Toktop < Formula
   revision 1
   head "https://github.com/htin1/toktop.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3a6faa03b071ef54b22f0db13f49e25d4b2711315d70cf2322b36cddbdd73dc"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
