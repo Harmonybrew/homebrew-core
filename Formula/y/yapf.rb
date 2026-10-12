@@ -9,6 +9,10 @@ class Yapf < Formula
   revision 1
   head "https://github.com/google/yapf.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d89743c7f5ee3e547b28ae20a922e9a9581508747e25dc0e3ce36e3d247eb8a"
+  end
+
   depends_on "python@3.15"
 
   resource "platformdirs" do
