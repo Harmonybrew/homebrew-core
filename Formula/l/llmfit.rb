@@ -7,7 +7,7 @@ class Llmfit < Formula
   head "https://github.com/AlexsJones/llmfit.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f697fe6770f1eedf7ec570dfda53386a1b24c86ac2f0e2a1ab37065131753948"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8db1d493902f340ca17bf1fecb63365fc48332d1059fa54b74bc68d8be9b19f8"
   end
 
   depends_on "rust" => :build
