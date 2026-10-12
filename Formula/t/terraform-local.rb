@@ -8,6 +8,10 @@ class TerraformLocal < Formula
   license "Apache-2.0"
   revision 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4bb23d13869a1c2c2d7e66ed8b3cb0c69cb803464873a204f42d229604503ed"
+  end
+
   depends_on "python@3.14"
 
   resource "boto3" do
