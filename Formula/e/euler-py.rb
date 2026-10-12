@@ -20,6 +20,10 @@ class EulerPy < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7e82a863a24eec751f1deba50233e133da08d7f0f967fc952b9bbf863b040e0d"
+  end
+
   depends_on "python@3.14"
 
   # Manually updated
