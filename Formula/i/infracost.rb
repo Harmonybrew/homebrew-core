@@ -1,8 +1,8 @@
 class Infracost < Formula
   desc "Cost estimates for Terraform, Terragrunt, and CloudFormation"
   homepage "https://www.infracost.io/docs/"
-  url "https://github.com/infracost/cli/archive/refs/tags/v2.16.3.tar.gz"
-  sha256 "a8145d35e005ed67c8faf95ea558ec085bbed6550b1b70277e38f0d902b2f19c"
+  url "https://github.com/infracost/cli/archive/refs/tags/v2.17.0.tar.gz"
+  sha256 "24a40a77f7e47653633ac1769b7b9fc6cfc0b461f9796b90d27d7174832c23c3"
   license "Apache-2.0"
   head "https://github.com/infracost/cli.git", branch: "main"
 
@@ -12,8 +12,7 @@ class Infracost < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85573e391ddb0e3531053ee0cc57c2d6e5bf14d524d7359aace617a762b7ed32"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "51d544e2bd245b69b7d35e6738140415f71016c216c33eb6a3091d859149ad78"
   end
 
   depends_on "go" => :build
