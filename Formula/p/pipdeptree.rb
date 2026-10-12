@@ -7,6 +7,10 @@ class Pipdeptree < Formula
   sha256 "e6361a93fcc230669a6a47ce4a55ed812ad508ed4720aad90242b0f038643018"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "780f7dbf6e4f23209048cfcf742da33f6ebc79510a55df2ecf0d581aab31c045"
+  end
+
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "rust" => :build
