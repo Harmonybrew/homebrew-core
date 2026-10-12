@@ -7,7 +7,7 @@ class Diesel < Formula
   head "https://github.com/diesel-rs/diesel.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a307a0c205b19132aea2b66607ca1c60442e69fc56323fea2d9905ae6ba510d9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c741c4f86a2adb1716f576ca3ba1f1a81632c6831b221cbe1bc34b70eb9ee2c6"
   end
 
   depends_on "rust" => [:build, :test]
