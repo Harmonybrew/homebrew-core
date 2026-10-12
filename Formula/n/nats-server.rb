@@ -1,8 +1,8 @@
 class NatsServer < Formula
   desc "Lightweight cloud messaging system"
   homepage "https://nats.io"
-  url "https://github.com/nats-io/nats-server/archive/refs/tags/v2.15.0.tar.gz"
-  sha256 "24ce9fe9a069d049f6050231b81f2c9e00ad4f456801c002fb9a5bf15ebd6cc2"
+  url "https://github.com/nats-io/nats-server/archive/refs/tags/v2.15.1.tar.gz"
+  sha256 "41b25fcb78a174f3afce4ec1eca0c1035439abf580f0a0569dbb03bd0d955e08"
   license "Apache-2.0"
   head "https://github.com/nats-io/nats-server.git", branch: "main"
 
@@ -12,8 +12,7 @@ class NatsServer < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a0cf67cb892c2dfe1bd725ad6d86b84cfe8ebf3a1d21b502f489f5df678d7c9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a91d0125661f9eee5f88d083c79478446e7f575cf03683b8080753c8a905d1b"
   end
 
   depends_on "go" => :build
