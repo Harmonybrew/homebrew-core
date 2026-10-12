@@ -7,8 +7,7 @@ class Sqruff < Formula
   head "https://github.com/quarylabs/sqruff.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e73f687e9391cce0cc13c4144f486926cb3eeb65a384d9ec7020da66de941ecf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7223060798c7f844ca967b40a75c70262fa6ab2e706f8fd300709b831cb5cb7"
   end
 
   depends_on "rust" => :build
