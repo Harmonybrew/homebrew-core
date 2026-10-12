@@ -6,6 +6,10 @@ class Yafc < Formula
   license "GPL-2.0-or-later"
   revision 6
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "670873519c6fae888bb76521894dc9855a3b9bec2bba6326cb400816cbe30a31"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "libssh"
   depends_on "openssl@4"
