@@ -5,6 +5,7 @@ class Socat < Formula
   mirror "http://www.dest-unreach.org/socat/download/socat-1.8.1.3.tar.gz"
   sha256 "06602ffd591e98c75b3dc1d66f0f19136cc666b0b2d95caad987d6ab2cb28097"
   license "GPL-2.0-only"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -13,11 +14,18 @@ class Socat < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4d6eeae93863a91db86ab688338e46a46df8c083e8d379f4769d7d812ceb946"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a5cb7482ff1d482884bb2ca85aee6e214ca05c3cc5b7f2793aee3c1346cc37f"
   end
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
+
+  # Apply Fedora patch to support OpenSSL 4.0. Same change is used by Debian
+  # (10-Use-OpenSSL-ASN1_STRING-accessor-functions-instead-o.patch)
+  patch do
+    url "https://src.fedoraproject.org/rpms/socat/raw/c0b6576097257ad24cd6f72948bada8bca9a588c/f/socat-1.8.1.0-openssl4.patch"
+    sha256 "66258fb1b1f65236ad8da8cbfb689485356423e7f280dc8e524dc012c11a5687"
+    type :unofficial
+  end
 
   # Test connects to a remote host
   allow_network_access! :test
