@@ -15,6 +15,10 @@ class Ghc < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef8cea25f6cf190e82dec981d6e27a95f8fecc177bd5b5450b053e597a43e029"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "python@3.14" => :build
