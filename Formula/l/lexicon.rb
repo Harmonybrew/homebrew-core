@@ -9,6 +9,10 @@ class Lexicon < Formula
   revision 2
   head "https://github.com/dns-lexicon/dns-lexicon.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ac4de4fbb15e3241aeb304448a1c4e674b1afd122353f32a1f23c1c26479367"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "libyaml"
