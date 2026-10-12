@@ -7,6 +7,10 @@ class Soapysdr < Formula
   compatibility_version 1
   head "https://github.com/pothosware/SoapySDR.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d2e3dea3c554ac6fd3a1278681b53995968042290b24d6da4a1fe7a3390bc7ed"
+  end
+
   depends_on "cmake" => :build
   depends_on "swig" => :build
   depends_on "python@3.14"
