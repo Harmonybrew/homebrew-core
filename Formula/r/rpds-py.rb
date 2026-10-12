@@ -8,6 +8,10 @@ class RpdsPy < Formula
   license "MIT"
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "251d0e0e2230b8a9103fd5805afb430fed1102fbad7f40e8fece68d1fbce5370"
+  end
+
   depends_on "maturin" => :build
   depends_on "python@3.14" => [:build, :test]
   depends_on "python@3.15" => [:build, :test]
