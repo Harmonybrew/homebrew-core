@@ -1,10 +1,9 @@
 class Orientdb < Formula
   desc "Graph database"
   homepage "https://orientdb.dev"
-  url "https://search.maven.org/remotecontent?filepath=com/orientechnologies/orientdb-community/3.2.56/orientdb-community-3.2.56.zip"
-  sha256 "d8695bfdd830504561d2e7ac0905cd6d4fbdfb25521d81c1691ef3bb14107e97"
+  url "https://search.maven.org/remotecontent?filepath=com/orientechnologies/orientdb-community/3.2.57/orientdb-community-3.2.57.zip"
+  sha256 "cb6fd0460b0665f1e81e8eb96ded8e9d49a2738408ea8268034d918cca0178ba"
   license "Apache-2.0"
-  revision 1
 
   livecheck do
     url "https://orientdb.dev/downloads/"
@@ -12,8 +11,7 @@ class Orientdb < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a03bcdc16295ea3dbac931c957a5fe9e928bee5f2711fe1e5e3f830ab90ca433"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "adc85fc2036e2e71273305f4676a1b608ad7aaa3de86f8ce0a7725e3125be94d"
   end
 
   depends_on "maven" => :build
