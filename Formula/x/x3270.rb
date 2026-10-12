@@ -10,6 +10,10 @@ class X3270 < Formula
     regex(/href=.*?suite3270[._-]v?(\d+(?:\.\d+)+(?:ga\d+)?)(?:-src)?\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e0c6c45a469b2552b7d2b0c1a659a6c50367f72d357e1804ff3179642bb00ec"
+  end
+
   depends_on "openssl@4"
   depends_on "readline"
 
