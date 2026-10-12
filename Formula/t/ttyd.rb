@@ -7,6 +7,10 @@ class Ttyd < Formula
   revision 13
   head "https://github.com/tsl0922/ttyd.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c85edd6d0ea83bd96c48451711d155529efbd4076cacf52eca134f5026f8f6a2"
+  end
+
   depends_on "cmake" => :build
   depends_on "json-c"
   depends_on "libevent"
