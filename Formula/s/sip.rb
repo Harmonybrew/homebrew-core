@@ -8,6 +8,10 @@ class Sip < Formula
   license "BSD-2-Clause"
   head "https://github.com/Python-SIP/sip.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0b5f77af708ce07c0055e7fdb1bd3651ea806b5223aad842734d67f5021cd19"
+  end
+
   depends_on "python@3.14"
 
   resource "packaging" do
