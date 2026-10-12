@@ -1,14 +1,13 @@
 class SpiffeHelper < Formula
   desc "Tool that can be used to retrieve and manage SVIDs on behalf of a workload"
   homepage "https://github.com/spiffe/spiffe-helper"
-  url "https://github.com/spiffe/spiffe-helper/archive/refs/tags/v0.12.1.tar.gz"
-  sha256 "f764d5ca5a76294bbaa54ae600970da57e231521debd889e3ae58df78516506d"
+  url "https://github.com/spiffe/spiffe-helper/archive/refs/tags/v0.12.2.tar.gz"
+  sha256 "ccfcce0ae20ab613fb73048189931f52deb996f999561cb1f1681f65fb0705cb"
   license "Apache-2.0"
   head "https://github.com/spiffe/spiffe-helper.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "12ff939c6abcf7889c88364249e4f5e8c0a5ad707417f1612a37f7bd995fa713"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d37543552728eef63511bbf82db3770db538a110161da2dda80fea76b512304"
   end
 
   depends_on "go" => :build
