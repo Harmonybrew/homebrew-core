@@ -6,7 +6,7 @@ class Solhint < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c484c4403cf3b4bb132b10557b468be503ead487e1b6d111c1dd3234374e920"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b5706359bc25f2b8b937bdd699612c9750c67a5fc5988911e6e6387082ee7f0"
   end
 
   depends_on "node"
