@@ -5,6 +5,10 @@ class Himalaya < Formula
   sha256 "261b6d3bce4f0de6399b347525fc3c687f309d83840b4e10a58ab7ad70c03544"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "55e3f69eb19858320408c6f94df6faff2aad1ff9483989389760a514705a1367"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
