@@ -7,6 +7,10 @@ class SequoiaSqv < Formula
   revision 1
   head "https://gitlab.com/sequoia-pgp/sequoia-sqv.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a68cd451693609895cc42df98c38a9c2c15659ee663b3acb1cf0ffa006450b5"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
