@@ -1,14 +1,13 @@
 class Kagent < Formula
   desc "Kubernetes native framework for building AI agents"
   homepage "https://kagent.dev"
-  url "https://github.com/kagent-dev/kagent/archive/refs/tags/v0.10.2.tar.gz"
-  sha256 "452f6c79a5edf1f310bd80b5f8b893c9a4111cd3ba61e45b2c7feda9daf4695c"
+  url "https://github.com/kagent-dev/kagent/archive/refs/tags/v0.10.3.tar.gz"
+  sha256 "258cd2ffd24221a6c00dab916d07639f164b96400ccbdfb6db2257ea1e655e5f"
   license "Apache-2.0"
   head "https://github.com/kagent-dev/kagent.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f59b454157e27b0811f8bd9973c7d6ac84015c6b42393e7aae2532b5b6833908"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dc72b7e542106389aeedabefe7cc5d9db5191163dd906e3eec0c8b6ead67b661"
   end
 
   depends_on "go" => :build
