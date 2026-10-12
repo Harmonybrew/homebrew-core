@@ -7,8 +7,7 @@ class Catch2 < Formula
   head "https://github.com/catchorg/Catch2.git", branch: "devel"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc7ba63c7b7b88a61acf206fa3ecb62be8ca2d96956c15bd5e46fe0f96f3296b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ee05e7dbcca50e5aa1415467634bec40aebbaac3605dfb819185d712a6f694d"
   end
 
   depends_on "cmake" => :build
