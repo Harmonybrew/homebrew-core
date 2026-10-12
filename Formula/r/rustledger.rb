@@ -1,8 +1,8 @@
 class Rustledger < Formula
   desc "Fast, pure Rust implementation of Beancount double-entry accounting"
   homepage "https://rustledger.github.io"
-  url "https://github.com/rustledger/rustledger/archive/refs/tags/v0.15.0.tar.gz"
-  sha256 "b9e1289a32aa4f21064a54f8d2fbbc2011b93dc32e5dda5c91f5ffbdf1e00e7b"
+  url "https://github.com/rustledger/rustledger/archive/refs/tags/v0.24.0.tar.gz"
+  sha256 "0624377cf985722ae367747d586931e746a4c7c09bb962474cf73320d6e5d1ff"
   license "GPL-3.0-only"
   head "https://github.com/rustledger/rustledger.git", branch: "main"
 
@@ -12,8 +12,7 @@ class Rustledger < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eec8cf59b3d7611e83c21ee912a1a25750b5d79e2f3c705c9af8d896dbadc194"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "06456b2134f051fcd5acef77e76ecc92afceae6150253db9992ee5194dde477c"
   end
 
   depends_on "rust" => :build
