@@ -4,6 +4,7 @@ class Xaric < Formula
   url "https://xaric.org/software/xaric/releases/xaric-0.13.10.tar.gz"
   sha256 "8f270165f3b12cffb5bacf2dcdd507e2939bd4815936cf670a1fb68142b341b0"
   license "GPL-2.0-or-later"
+  revision 1
 
   livecheck do
     url "https://xaric.org/software/xaric/releases/"
@@ -11,8 +12,7 @@ class Xaric < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2cb199f73e86152ea1d0cad950f881d7c826563a0049bc668c22a63fd4cb6b36"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b975a53c01fdade8fc156bf2b673f0a692439d5ee1246936b363b3313c67b2b"
   end
 
   depends_on "openssl@4"
