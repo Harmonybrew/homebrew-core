@@ -9,7 +9,7 @@ class Coreutils < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5541d20cd090326f3522140e905429f8e15218050b812c21d886684b8ecae449"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7442ff41fe084a6bd1c2a01c97ac99de4a93656c1c055437bda39a497fcb11fe"
   end
 
   head do
