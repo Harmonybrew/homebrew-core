@@ -1,14 +1,13 @@
 class Jet < Formula
   desc "Type safe SQL builder with code generation and auto query result data mapping"
   homepage "https://github.com/go-jet/jet"
-  url "https://github.com/go-jet/jet/archive/refs/tags/v2.16.0.tar.gz"
-  sha256 "1a2643f234345faca6d4ceeedef45db70235f92ff09bb67636496baa95235803"
+  url "https://github.com/go-jet/jet/archive/refs/tags/v2.16.1.tar.gz"
+  sha256 "b718fe71acf9f87a5e8c464b8b1ff611a48984d3b77e6a838db14e6014ef9bed"
   license "Apache-2.0"
   head "https://github.com/go-jet/jet.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8046a328fb1a4184743495826002e41e6badfa5e0eef20002071bd95eb21e4ee"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fc07d71dedeefe099204f27d6f279da9f469f27f4648615e46a9cc27d53ce7e0"
   end
 
   depends_on "go" => :build
