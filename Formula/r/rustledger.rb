@@ -12,8 +12,7 @@ class Rustledger < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eec8cf59b3d7611e83c21ee912a1a25750b5d79e2f3c705c9af8d896dbadc194"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "06456b2134f051fcd5acef77e76ecc92afceae6150253db9992ee5194dde477c"
   end
 
   depends_on "rust" => :build
