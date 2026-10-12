@@ -2,15 +2,13 @@ class ChartTesting < Formula
   desc "Testing and linting Helm charts"
   homepage "https://github.com/helm/chart-testing"
   url "https://github.com/helm/chart-testing.git",
-      tag:      "v3.14.0",
-      revision: "2651b49048950c5473b1f533c900d17614bc6aa0"
+      tag:      "v3.15.0",
+      revision: "c65afcebd6649d48179fc8b30db34fa9b1459cce"
   license "Apache-2.0"
-  revision 1
   head "https://github.com/helm/chart-testing.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "01dcd15dfe9b3716a92da267b52810af93eaa58989b1bc56de1037c1a6811862"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "377b59c7e7f751ed288c1af1c926acb73aac512cec6db60eec51506a5359198a"
   end
 
   depends_on "go" => :build
