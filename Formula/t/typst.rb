@@ -13,6 +13,10 @@ class Typst < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c6758bcde059b196ab5030f2209e09bde3ce47a6c7070f1191056b57477d08f"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
