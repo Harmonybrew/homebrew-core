@@ -1,13 +1,12 @@
 class Defuddle < Formula
   desc "Extract article content and metadata from web pages"
   homepage "https://defuddle.md"
-  url "https://registry.npmjs.org/defuddle/-/defuddle-0.19.4.tgz"
-  sha256 "affb9cbb19ae0f072c833a0dba45ef71ecb512118b9258a49bacd1d8b124fd30"
+  url "https://registry.npmjs.org/defuddle/-/defuddle-0.19.5.tgz"
+  sha256 "1cbe156e923f38be0e3dc36bb22d1e20d708349b17fd26bb8136b221451f4ae4"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "42e490b46888992d5b8b7f6efdeac18d1f27ef4e6e38a47ed72bc7ed3195235a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5cae36dafa3e58f842d59f3e53fba267e4da5c1518fbb8202bad751a4d4e089f"
   end
 
   depends_on "node"
