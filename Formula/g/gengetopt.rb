@@ -7,7 +7,7 @@ class Gengetopt < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "336bd5ed1a81df070e8bc98a02252fc1eab0de529b103973f4795d70f54fb3b0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "668730b2b6c6bee14be2205722cec0d37bc01df9a3577a91041d74aca8974feb"
   end
 
   on_system :linux, macos: :ventura_or_newer do
