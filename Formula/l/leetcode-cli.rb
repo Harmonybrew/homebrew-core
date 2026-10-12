@@ -4,21 +4,22 @@ class LeetcodeCli < Formula
   url "https://github.com/clearloop/leetcode-cli/archive/refs/tags/v0.5.5.tar.gz"
   sha256 "52bc5bac21dc52a0d498c8b817f9e04c7267ba9febb08d4ed0a158e91893d6cf"
   license "MIT"
+  revision 1
   head "https://github.com/clearloop/leetcode-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e98853967a7356b2ebec127f1a5faa3bc4597d08bb1c457ed5c9d825429f2028"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "845d43cfd4565dfc9e301dda211a37abcaf69553671caad4d8e10d0120c5a657"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "sqlite"
 
   def install
     # Ensure that the `openssl` crate picks up the intended library.
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
 
     system "cargo", "install", *std_cargo_args
 
