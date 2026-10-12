@@ -15,6 +15,10 @@ class Tectonic < Formula
     regex(/^tectonic@v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2ed3b43a895ab60a1de3fe69a378f21e6096e049000ef1513b78816e05725c4"
+  end
+
   # Harmonybrew: the OHOS/musl build needs cmake; upstream does not depend on it.
   depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
