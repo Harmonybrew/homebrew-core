@@ -22,6 +22,10 @@ class Redis < Formula
     regex(/href=.*?redis[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bcf0defb26260eb63fc52dde0cddcf2b7ed84722ad7e94b3d260e16772ac7b2a"
+  end
+
   # OHOS: these are only needed to build the bundled modules, which do not
   # compile against OHOS's libc++ yet (see install).
   unless OS.ohos?
