@@ -4,19 +4,19 @@ class Libetpan < Formula
   url "https://github.com/dinhvh/libetpan/archive/refs/tags/1.10.1.tar.gz"
   sha256 "87bacdc62661a2a7aa5fe9f1f28d2f7c7a53256633ac5129903916c59f80c4c2"
   license "BSD-3-Clause"
+  revision 1
   compatibility_version 2
   head "https://github.com/dinhvh/libetpan.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d10e4320dd16611c4a15185191f715baa2b79fe6d775b374b4472fc482594aff"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "11e8081c2c741f9f386b5cb8fdec8bd7a6d082b73969866c1d2e8446b8d7577d"
   end
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
   depends_on "pkgconf" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "cyrus-sasl"
 
@@ -24,14 +24,21 @@ class Libetpan < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    # autoconf 2.71+ probes -std=gnu23 first on modern compilers, which rejects K&R. Force gnu17.
-    ENV.append "CFLAGS", "-std=gnu17"
+  deny_network_access!
 
-    if OS.mac?
-      # Keep macOS-native TLS (CFNetwork/Security) compiled in.
-      ENV.append "CPPFLAGS", "-DHAVE_CFNETWORK=1"
-      ENV.append "LDFLAGS", "-framework CoreFoundation -framework CoreServices -framework Security"
+  def install
+    if build.stable?
+      odie "Remove workarounds!" if version > "1.10.1"
+
+      # autoconf 2.71+ probes -std=gnu23 first on modern compilers, which rejects K&R. Force gnu17.
+      ENV.append "CFLAGS", "-std=gnu17"
+
+      # https://github.com/dinhvh/libetpan/commit/9919beeea09850364ea966b0d9fb640858bd2b27
+      if OS.mac?
+        # Keep macOS-native TLS (CFNetwork/Security) compiled in.
+        ENV.append "CPPFLAGS", "-DHAVE_CFNETWORK=1"
+        ENV.append "LDFLAGS", "-framework CoreFoundation -framework CoreServices -framework Security"
+      end
     end
 
     system "./autogen.sh", "--disable-db", "--disable-silent-rules", *std_configure_args
