@@ -1,12 +1,12 @@
 class FirebaseCli < Formula
   desc "Firebase command-line tools"
   homepage "https://firebase.google.com/docs/cli/"
-  url "https://registry.npmjs.org/firebase-tools/-/firebase-tools-15.32.0.tgz"
-  sha256 "bbed008bb9d5c6e71805e96dfd1edf5b1c903602f911550cd04dfa506aa9eaf5"
+  url "https://registry.npmjs.org/firebase-tools/-/firebase-tools-15.33.0.tgz"
+  sha256 "c03911a30482eac34da1f9d12379a2fa13ba3aaaac66fbbff452c62f20440505"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b72fc7dc735f5113e3f3c2aed55c953eda324a0f9b49df8c81d83bb654f9160"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "12884c393658a3c1fa38d6dd83c1eccf3ddcbf88b4f12e6806ca98b215d0dc82"
   end
 
   depends_on "node"
