@@ -7,7 +7,7 @@ class Rip2 < Formula
   head "https://github.com/MilesCranmer/rip2.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6dd12268f6ca29dff9454acefb1d076f67424b99aa221e6dbda27edb10d8c811"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "89fb9b88aa74b20abeca2b6a0a69398ed472c1dfae01645d41b8e0e772a68f8e"
   end
 
   depends_on "rust" => :build
