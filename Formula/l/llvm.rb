@@ -6,8 +6,8 @@ class Llvm < Formula
   head "https://github.com/llvm/llvm-project.git", branch: "main"
 
   stable do
-    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.2/llvm-project-23.1.2.src.tar.xz"
-    sha256 "c98bbef08a2b4c2613cd50e9aa9ae7b69b1fe6c16b2c40373bc0ab6116fdf78a"
+    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.3/llvm-project-23.1.3.src.tar.xz"
+    sha256 "c44186a7762ed28954be72e5ff6df9808e0779d4f1bf014ecc4e7e211d31ee34"
   end
 
   livecheck do
@@ -16,8 +16,7 @@ class Llvm < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "997f62a02927764a674790fa0b6e8f8473ac6bfab28cd374c29a8c6b6278b4d2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4b6b04934bb9d08a1e37bfc01a62246cc1c7f7364e6fd7e5b82b7fd1954eecb"
   end
 
   # https://llvm.org/docs/GettingStarted.html#requirement
