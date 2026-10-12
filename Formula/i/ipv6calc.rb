@@ -1,8 +1,8 @@
 class Ipv6calc < Formula
   desc "Small utility for manipulating IPv6 addresses"
   homepage "https://www.deepspace6.net/projects/ipv6calc.html"
-  url "https://github.com/pbiering/ipv6calc/archive/refs/tags/4.4.0.tar.gz"
-  sha256 "6863540b173804e5b99cb2c1b14e600170ce9af0b462fcad41584c316d19a310"
+  url "https://github.com/pbiering/ipv6calc/archive/refs/tags/4.4.1.tar.gz"
+  sha256 "c8227af9f8149304006070bd1e1783e4b1f8abb37f3d34822c7ea82b05154808"
   license "GPL-2.0-only"
 
   # Upstream creates stable version tags (e.g., `v1.2.3`) before a release but
@@ -14,7 +14,7 @@ class Ipv6calc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "42b963e58bb43ba40520b43f2eeb6197ff7ff58be4467b568d17d5d65b34c3e4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "30231ac1d5e8bb6cf0f8620a97da69d6ef5f68bcbfbb41058b5dbe33b474182d"
   end
 
   uses_from_macos "perl"
