@@ -8,6 +8,10 @@ class AwsElasticbeanstalk < Formula
   license "Apache-2.0"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "81bf2cc0cec20b8f1fec8b19688e8641b58ed5073eeb789b732e86fa941c9cc8"
+  end
+
   # `pkgconf` and `rust` are for bcrypt
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
