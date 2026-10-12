@@ -8,6 +8,10 @@ class Archgw < Formula
   license "Apache-2.0"
   revision 5
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "83846e779122f61417e080cae8b3de258f1620e36d8abb6dad091bfff0109d58"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
   depends_on "python@3.15"
