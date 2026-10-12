@@ -8,6 +8,10 @@ class PythonPackaging < Formula
   license any_of: ["Apache-2.0", "BSD-2-Clause"]
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a3a8438713d2ca0d064ca51899151f06da5799699f8861f22f6de92d4dc754ab"
+  end
+
   depends_on "python@3.15" => [:build, :test]
 
   allow_network_access! :build
