@@ -12,8 +12,7 @@ class ExtraCmakeModules < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b41695827807f015bd54b9a42ae0208ac9eebc6ceda7bd9378b5e14e200c537"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "80adeeaabeca41cf8d1093c35a2d0144c6e47482f140a05bc9cdcfd09e5b3153"
   end
 
   depends_on "cmake" => [:build, :test]
