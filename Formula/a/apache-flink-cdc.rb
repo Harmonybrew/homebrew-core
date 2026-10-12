@@ -1,16 +1,15 @@
 class ApacheFlinkCdc < Formula
   desc "Flink CDC is a streaming data integration tool"
   homepage "https://nightlies.apache.org/flink/flink-cdc-docs-stable/"
-  url "https://www.apache.org/dyn/closer.lua?path=flink/flink-cdc-3.6.0/flink-cdc-3.6.0-2.2-bin.tar.gz"
-  mirror "https://archive.apache.org/dist/flink/flink-cdc-3.6.0/flink-cdc-3.6.0-2.2-bin.tar.gz"
-  version "3.6.0"
-  sha256 "a361cd61c32be7f5056878ee98439ea8c9b50846bb9bcc08b5b305249dac045b"
+  url "https://www.apache.org/dyn/closer.lua?path=flink/flink-cdc-3.7.0/flink-cdc-3.7.0-2.2-bin.tar.gz"
+  mirror "https://archive.apache.org/dist/flink/flink-cdc-3.7.0/flink-cdc-3.7.0-2.2-bin.tar.gz"
+  version "3.7.0"
+  sha256 "0f282635bae64818ee6792db312fe517955980028e51174b8348c57bd00ea592"
   license "Apache-2.0"
   head "https://github.com/apache/flink-cdc.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b8377ad80668a3f154ab308010a61e97b23e3d06719c5a589a4d1913471d237"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ebd230109e42755e05ee305e183a8211fc55eab9db0cdf037081cb58d70d6df"
   end
 
   depends_on "apache-flink" => :test
