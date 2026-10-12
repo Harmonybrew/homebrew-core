@@ -9,6 +9,10 @@ class Pocsuite3 < Formula
   revision 12
   head "https://github.com/knownsec/pocsuite3.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a42a14fdf01a97780a2d55c068ed6a84f8571312c8b021daf29183b637f6c680"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
