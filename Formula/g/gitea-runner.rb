@@ -1,13 +1,12 @@
 class GiteaRunner < Formula
   desc "Official Actions runner for Gitea"
   homepage "https://gitea.com/gitea/runner"
-  url "https://gitea.com/gitea/runner/archive/v4.0.0.tar.gz"
-  sha256 "9cc055e08861040b7e485e1a955198ff0f1dc601abea5be2533b995dc12e2d87"
+  url "https://gitea.com/gitea/runner/archive/v5.0.0.tar.gz"
+  sha256 "1361cc61e3867a43346efe30223b07b59a84db9bf0ae2a3a9434ebd35ebae1e7"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "44078dc09637da6ab50b7315ae46b66a683319a4fa234fa390d4e6e30cfcf43b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5075261394db86eec0d96dfe80132cc299252f31e50d74d0ff0c3c83fd351b83"
   end
 
   depends_on "go" => :build
