@@ -6,6 +6,10 @@ class XcbProto < Formula
   license "MIT"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "362912e429613ff0429add269c8e8f1577c3312a7c78d895f2f59bc5e35e8fd1"
+  end
+
   depends_on "pkgconf" => [:build, :test]
   depends_on "python@3.14" => [:build, :test]
 
