@@ -15,6 +15,10 @@ class AwscliAT1 < Formula
     throttle 10
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb78221034c049d14d931d50af3da0e74f3047dbdc078c5ab2e7031f66baa046"
+  end
+
   keg_only :versioned_formula
 
   # https://aws.amazon.com/blogs/developer/cli-v1-maintenance-mode-announcement/
