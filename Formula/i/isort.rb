@@ -8,6 +8,10 @@ class Isort < Formula
   license "MIT"
   head "https://github.com/PyCQA/isort.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a8c9784b48ebee9c0b108e9b28ad53ff38495baacb7edf657732331760840b3"
+  end
+
   depends_on "rust" => :build
   depends_on "python@3.15"
 
