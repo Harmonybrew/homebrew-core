@@ -8,6 +8,10 @@ class Sceptre < Formula
   license "Apache-2.0"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c1b95dd73edbdd2692b82d961ff9ef71ae2657eab4310700a1b2574de1b6b92"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
   depends_on "python@3.14"
