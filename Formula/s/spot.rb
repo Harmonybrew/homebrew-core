@@ -11,6 +11,10 @@ class Spot < Formula
     regex(/href=.*?spot[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8798d8b258def1894de8641484c7d0ad0ac22bec45d30ec011249b2161f4419a"
+  end
+
   depends_on "python@3.14" => :build
 
   def install
