@@ -6,7 +6,7 @@ class Pure < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "18321d0f62256d98610c56d792feb60a3e34c3fd5e654079c780d5f5e523c1c6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "215630a6fb13ab25a84fe3eea881cc45b38cfd92f026fb83f4e33087ebb8ad36"
   end
 
   depends_on "zsh" => :test
