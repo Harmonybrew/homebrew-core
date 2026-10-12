@@ -7,6 +7,10 @@ class Sqlfluff < Formula
   sha256 "4d2607466624c8e6275d2bcafd3202c940a4bc6622955909b9a68411b03cd443"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c564bd98a5bbaa7ce4e6038279e98c94ddf48cd502a34aea838dbfbf23d65ca"
+  end
+
   depends_on "libyaml"
   depends_on "python@3.14"
 
