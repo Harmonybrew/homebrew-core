@@ -6,6 +6,10 @@ class SofiaSip < Formula
   license "LGPL-2.1-or-later"
   revision 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ce0378f8c9743c476dc3509ed6c98f5955a24d20376bcf63a2b4be9df31681c"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
