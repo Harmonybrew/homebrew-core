@@ -9,6 +9,10 @@ class Vdirsyncer < Formula
   revision 2
   head "https://github.com/pimutils/vdirsyncer.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f2760a2288bf313cd9d5f3bd717cc2cd96af8e87c88d9dcc3429c80719e972ce"
+  end
+
   depends_on "certifi"
   depends_on "python@3.14"
 
