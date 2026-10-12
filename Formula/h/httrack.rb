@@ -5,6 +5,10 @@ class Httrack < Formula
   sha256 "4a017e8311035ec02ee2947e14022a5f1291c86c7e67e98ee762c9486f0db39d"
   license "GPL-3.0-or-later" => { with: "openvpn-openssl-exception" }
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "930f41f82d9773fbbb98c1f705769b16a6747becb897f9a6a45f3c05e0237a8d"
+  end
+
   depends_on "openssl@4"
 
   on_linux do
