@@ -9,6 +9,10 @@ class Watson < Formula
   revision 14
   head "https://github.com/jazzband/Watson.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "33b606ed6afebf191226fd1748677519cf293ff6409bf3aada078c51db85b40a"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "python@3.14"
 
