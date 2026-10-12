@@ -13,8 +13,7 @@ class Libpng < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "88185ebb9db07212f83d275b91bb27eb28c158f1d638abd7fbdf95058ef6ee73"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce5525af4a5def8d560cc272b85ec1130edd002f8be98667546de26dde25940a"
   end
 
   head do
