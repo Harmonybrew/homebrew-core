@@ -12,6 +12,10 @@ class Lynx < Formula
     regex(/href=.*?lynx[._-]?v?(\d+(?:\.\d+)+(?:rel\.?\d+)?)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4b86ea2465ff45e067d6378909756baef127680bae8db918c508b7051fbf3b2"
+  end
+
   # Move to brew ncurses to fix screen related bugs
   depends_on "ncurses"
   depends_on "openssl@4"
