@@ -12,8 +12,7 @@ class Entr < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "914c466b40bb4059db566078078f55f163dbe9394b8f28ad9e729cd82417636f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "865947ec68203c1e52bc470dc662aeb5125309d3a64e155f61025569dbfb7443"
   end
 
   deny_network_access!
