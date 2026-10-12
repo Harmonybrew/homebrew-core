@@ -8,6 +8,10 @@ class Howdoi < Formula
   license "MIT"
   revision 24
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f26c11944567e6e302820994e824005b23dab65cc7d63bb24be0d8dc49a814e"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "libsodium" # for pynacl
