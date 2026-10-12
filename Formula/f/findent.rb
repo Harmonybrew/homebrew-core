@@ -1,9 +1,9 @@
 class Findent < Formula
   desc "Indent and beautify Fortran sources and generate dependency information"
   homepage "https://www.ratrabbit.nl/ratrabbit/findent/index.html"
-  url "https://downloads.sourceforge.net/project/findent/findent-4.4.0.tar.gz"
-  mirror "https://www.ratrabbit.nl/downloads/findent/findent-4.4.0.tar.gz"
-  sha256 "52b416e21305fed42cb8f9bfd18b368fb50e747c0e5d9ab372dded3b9ea16089"
+  url "https://downloads.sourceforge.net/project/findent/findent-4.4.1.tar.gz"
+  mirror "https://www.ratrabbit.nl/downloads/findent/findent-4.4.1.tar.gz"
+  sha256 "4a44b52cb111c4fdf88752430d20041150fbb5b60f9edac3a2fd513ddc96d1ed"
   license "BSD-3-Clause"
 
   livecheck do
@@ -12,7 +12,7 @@ class Findent < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c9d83409ed3ee966e766d4cdb81f71dab2b72f3b3da19a0e8869ca3312473ee"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0564712f3bfdd2005dbe0a3e62dca3ead596ac71e2f17da086f3c1918af48d3"
   end
 
   def install
