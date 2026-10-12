@@ -6,9 +6,10 @@ class Unoserver < Formula
   url "https://files.pythonhosted.org/packages/6e/7c/9250bf071eb9d0012998b774bbf5743a09c715ab5dfd50460c8ba09c2564/unoserver-3.7.tar.gz"
   sha256 "b05f9578506ac7374ae1b314c3a79528636c542ac78220a9ce99110584ca424b"
   license "MIT"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f6dcea694ca31b1707c1df760c3040c9153a2f1eacf6dbe401a4dc1cc644547"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7c1eec3a9555f5f140d23bf0bcad33af278e8870f8a6c095dad44b8f1e93341"
   end
 
   depends_on "python@3.14"
