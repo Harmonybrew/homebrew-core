@@ -7,8 +7,7 @@ class Mihomo < Formula
   head "https://github.com/MetaCubeX/mihomo.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "01eabdaccc259bce11b3d7bbc37af95b8ca56747118d4caeb8d59db4e5f8582f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "780e334a5e55de4f820acba8d5ea01c86b30f7fd0c80e499ae1aff4a2d9221af"
   end
 
   depends_on "go" => :build
