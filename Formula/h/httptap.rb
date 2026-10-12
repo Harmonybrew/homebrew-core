@@ -7,6 +7,10 @@ class Httptap < Formula
   sha256 "ba7bda55669fbaadd82b9cf75add4bf378306eb7fb0c2b2caef097fa14de24d2"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fd9b96931e541833aefba945d88bbd904bc2c19a0746eaea7a66e744b207976"
+  end
+
   depends_on "rust" => :build
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
