@@ -6,7 +6,7 @@ class NpmCheckUpdates < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "20a59675d64491ec4fd1363490ac7a6e67d57870676f0b032197bfbc8f1731c6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b86e2d2fad8c94e9f495d965da018dfba0dcdb2142210cf346f997f9b1ce714"
   end
 
   depends_on "node"
