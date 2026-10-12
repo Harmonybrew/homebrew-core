@@ -11,8 +11,7 @@ class Gradle < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d310553eaf8e5403956148334dcf44763f1dd0eb4a7d09c93acb79045bed14b2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "304754c56db2bc176dbdb842551945d9c634dd60a49d6ecec7451299a0e0c656"
   end
 
   depends_on "gradle-completion"
