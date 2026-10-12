@@ -1,13 +1,12 @@
 class Mailpit < Formula
   desc "Web and API based SMTP testing"
   homepage "https://mailpit.axllent.org/"
-  url "https://github.com/axllent/mailpit/archive/refs/tags/v1.31.3.tar.gz"
-  sha256 "51aecda92a1805f5344c30bc079f23562ae659d7f58230dbd1f2b9274414198e"
+  url "https://github.com/axllent/mailpit/archive/refs/tags/v1.31.5.tar.gz"
+  sha256 "30f86f4fd9b5838ad146d8b3ac7495cfc86b89bb619d206a794945b4f3da052c"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "08f661e78d4cd357817ce26036937d76383ce5c8393a85cbc89223811f9d28df"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "82192a6c4425e7cf8ab2e087d1676519938ea63046d2d5efbc565177cb32c283"
   end
 
   depends_on "go" => :build
