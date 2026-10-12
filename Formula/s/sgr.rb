@@ -8,6 +8,10 @@ class Sgr < Formula
   license "Apache-2.0"
   revision 17
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a321af5854c1febc60c4e8c25e6ecda135986f47bebddb0afe73fcc64855a53d"
+  end
+
   deprecate! date: "2025-06-21", because: :unmaintained
   disable! date: "2026-06-21", because: :unmaintained
 
