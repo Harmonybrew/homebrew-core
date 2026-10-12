@@ -1,8 +1,8 @@
 class MongoCDriverAT1 < Formula
   desc "C driver for MongoDB"
   homepage "https://github.com/mongodb/mongo-c-driver"
-  url "https://github.com/mongodb/mongo-c-driver/archive/refs/tags/1.30.12.tar.gz"
-  sha256 "adae21ca3457b1b280b2e844d6aa85d6a781e645b8f85e8e05f1b2c23d6c0280"
+  url "https://github.com/mongodb/mongo-c-driver/archive/refs/tags/1.30.13.tar.gz"
+  sha256 "016e3aff605655ea2c9d01e6d6e44f83cb90c718c223f0569b57b100cd279715"
   license "Apache-2.0"
 
   livecheck do
@@ -11,8 +11,7 @@ class MongoCDriverAT1 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b8573da85cf401ce436fe8e257d761a8564189a6a2805c1ab4001a47027d677"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "95ca918cb91de94af79194e3c22989fba64a10a958ab99209ac59c5b94c51e3c"
   end
 
   keg_only :versioned_formula
@@ -26,10 +25,7 @@ class MongoCDriverAT1 < Formula
   depends_on "zstd"
 
   on_linux do
-    # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
-    # dependency graph/build behavior of the existing formula and bottle.
-    depends_on "openssl@3" if OS.ohos?
-    depends_on "openssl@4" unless OS.ohos?
+    depends_on "openssl@4"
     depends_on "zlib-ng-compat"
   end
 
