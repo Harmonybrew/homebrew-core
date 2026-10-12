@@ -12,8 +12,7 @@ class Druid < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0340faec183ba31c5b2f03df12716086007e0a516e94212707c9b9b4c482912f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2109779ebfc38a6facfbec2fc2066d1a5f55ec4a9be778882e455fd250351137"
   end
 
   depends_on "zookeeper" => :test
