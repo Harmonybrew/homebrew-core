@@ -1,15 +1,13 @@
 class Catch2 < Formula
   desc "Modern, C++-native, test framework"
   homepage "https://github.com/catchorg/Catch2"
-  url "https://github.com/catchorg/Catch2/archive/refs/tags/v3.16.0.tar.gz"
-  sha256 "0957cae5821b17ce07f0833aaa52b5137643a8382203221f363a8303c109af34"
+  url "https://github.com/catchorg/Catch2/archive/refs/tags/v3.16.1.tar.gz"
+  sha256 "d16bd1b8b2364918bd472cb216394acb93bde6784890df0d91bccfb3f28d777d"
   license "BSL-1.0"
-  revision 1
   head "https://github.com/catchorg/Catch2.git", branch: "devel"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc7ba63c7b7b88a61acf206fa3ecb62be8ca2d96956c15bd5e46fe0f96f3296b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ee05e7dbcca50e5aa1415467634bec40aebbaac3605dfb819185d712a6f694d"
   end
 
   depends_on "cmake" => :build
