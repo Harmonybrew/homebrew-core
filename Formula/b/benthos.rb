@@ -7,8 +7,7 @@ class Benthos < Formula
   head "https://github.com/redpanda-data/benthos.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "324d6177b5b486e56569859d5cabe11963820703078e873d9e15b7b631562c18"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b565b40f09547bbbd1af2c0a719d7be70d7926479b5c15a2fc798d1b66efe1dd"
   end
 
   depends_on "go" => :build
