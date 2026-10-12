@@ -8,6 +8,10 @@ class Twtxt < Formula
   license "MIT"
   revision 10
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b6982983696c0085f8375588663153af91dbf9bfbbe5c0c5c866ef681a3dff1"
+  end
+
   depends_on "python@3.14"
 
   resource "aiohappyeyeballs" do
