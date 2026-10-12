@@ -12,8 +12,7 @@ class Greenmask < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3c5ef53cedfb30a751994db1ce4681fc1acc245b093e62eed38ae66239ea50a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "682ecff22621ef3d898c1e63443dd351cd6fac009478bd98fbd405d76abe8381"
   end
 
   depends_on "go" => :build
