@@ -11,6 +11,10 @@ class Sproxy < Formula
     regex(/href=.*?sproxy[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d78206a2765a17ce7ce7c7211f37c2699fb94682edad24f2ccb4a82b50510a6"
+  end
+
   deprecate! date: "2026-07-09", because: :repo_removed
   disable! date: "2027-01-09", because: :repo_removed
 
