@@ -9,6 +9,10 @@ class Charmcraft < Formula
   revision 2
   head "https://github.com/canonical/charmcraft.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7e301dd458ea150442f3f64cadd0c235d5bb23506bf0f3abd4eaf36008458cf5"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "libsodium"
