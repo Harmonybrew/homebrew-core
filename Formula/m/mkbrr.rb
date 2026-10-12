@@ -7,8 +7,7 @@ class Mkbrr < Formula
   head "https://github.com/autobrr/mkbrr.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8372ede2570d5f001436955c61174c6a81fbe247d45b1da2ba34bc5faa5e4c7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a4181902a46f5ad06b115145a98d3bd133230eeb8f087e3121ecb2277499b3d"
   end
 
   depends_on "go" => :build
