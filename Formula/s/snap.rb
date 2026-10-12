@@ -11,8 +11,7 @@ class Snap < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "db9b7097da73b07c275b6380d66ffcbe45572c5595e03b393dccf0f0b9f45af3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "87a66d988f7632bd22986c0efc22de774ac5b1e46072ff7a3d0ad0ccc999f57d"
   end
 
   depends_on "go" => :build
