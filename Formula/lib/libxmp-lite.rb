@@ -1,12 +1,12 @@
 class LibxmpLite < Formula
   desc "Lite libxmp"
   homepage "https://xmp.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/xmp/libxmp/4.7.3/libxmp-lite-4.7.3.tar.gz"
-  sha256 "e199da3f7552f5ac688a091b8d28ea3c9ffd2beb845d15aac17d4d264f851d71"
+  url "https://downloads.sourceforge.net/project/xmp/libxmp/4.7.4/libxmp-lite-4.7.4.tar.gz"
+  sha256 "d4b6108b6e8c7ecc106403bc4bab28fb46686867a7b5247567371ad557634c12"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e03cfe78c6dceb1b2aa1b22f5d78ab4ed3604fe0887666b7c7a1c07505573686"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "286bf7569b5bf8b8bfda516841f8ac0de9c9a4b437ff4c6b896e6b2b39caef67"
   end
 
   def install
