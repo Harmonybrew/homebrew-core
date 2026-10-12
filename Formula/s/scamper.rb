@@ -11,6 +11,10 @@ class Scamper < Formula
     regex(/href=.*?scamper(?:-cvs)?[._-]v?(\d{6,8}[a-z]?)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "014dc874af8c834b1213553a166fb4034703212740a902f13b91762ebad91da3"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "openssl@4"
   depends_on "xz" # for LZMA
