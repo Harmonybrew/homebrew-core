@@ -16,8 +16,7 @@ class Dnscontrol < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "45ffee2cbefb88d6671ca665250f63206cc9c8228e79c277c01f6ad8f81cb5fb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "81ffac4d41795faa501f3374be4aa6bdfe6782b735d624367354dd60a91039fe"
   end
 
   depends_on "go" => :build
