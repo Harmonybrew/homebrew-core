@@ -9,6 +9,10 @@ class Vulture < Formula
   revision 1
   head "https://github.com/jendrikseipp/vulture.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "65ec55f360bba1cb93f0ecc0f2d2380858b184a4f9509ae579252e881090fa6b"
+  end
+
   depends_on "python@3.15"
 
   def install
