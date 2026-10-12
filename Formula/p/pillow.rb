@@ -8,6 +8,10 @@ class Pillow < Formula
   compatibility_version 1
   head "https://github.com/python-pillow/Pillow.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b8f1db9d67c1f0327201638ffd25e32e7dfcd30a89c81985722e15705f0d42f"
+  end
+
   depends_on "cmake" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
