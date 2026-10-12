@@ -9,6 +9,10 @@ class Wik < Formula
   revision 3
   head "https://github.com/yashsinghcodes/wik.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec7d097b9d28c22b2e802f57245ce3c3edb6dbed74437bf90ce498b9c03ac4b6"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "python@3.14"
 
