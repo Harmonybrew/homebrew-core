@@ -7,8 +7,7 @@ class Kubeone < Formula
   head "https://github.com/kubermatic/kubeone.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "59b7863b669784be43c3b978eba85b1652d156516eb733b6e825419ff5f4c5cb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "07b0e50ea1100b4836ac870db7ce371aa7cfe9b0d712674dbb3f2ea33c6670c8"
   end
 
   depends_on "go" => :build
