@@ -4,6 +4,7 @@ class Sccache < Formula
   url "https://github.com/mozilla/sccache/archive/refs/tags/v0.18.0.tar.gz"
   sha256 "14e37fc2cb4f21c188789d518e170181b7cd1ba523152880cdf8009269d79732"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/mozilla/sccache.git", branch: "main"
 
   livecheck do
@@ -24,6 +25,14 @@ class Sccache < Formula
 
   on_linux do
     depends_on "openssl@3" # Uses Secure Transport on macOS
+  end
+
+  if OS.ohos?
+    # OpenHarmony does not permit binding filesystem Unix sockets, which the
+    # server startup notification relies on; use an abstract socket there.
+    patch do
+      file "Patches/sccache/0001-abstract-socket-for-server-startup-notify.patch"
+    end
   end
 
   # `test do` block starts a local sccache server
