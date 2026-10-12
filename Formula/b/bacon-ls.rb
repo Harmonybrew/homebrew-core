@@ -1,13 +1,13 @@
 class BaconLs < Formula
   desc "Rust diagnostic provider based on Bacon"
   homepage "https://github.com/crisidev/bacon-ls"
-  url "https://github.com/crisidev/bacon-ls/archive/refs/tags/0.31.0.tar.gz"
-  sha256 "dce1cd99b8a4ad8337338997477437917126bbccf10e7c3161dd538c14c746fd"
+  url "https://github.com/crisidev/bacon-ls/archive/refs/tags/0.32.0.tar.gz"
+  sha256 "45c0ff8fecb33ce96c7e464566d338e500e37673a82bb3c80bb96fcea4c502fd"
   license "MIT"
   head "https://github.com/crisidev/bacon-ls.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "079812838eb19aaf2d78626b59d08a8c8f760acdfbedea276f14ce294e9934e3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "548be2756b1fcadf2c9927849790df96b5086cd5288945134e8a43962432bb8e"
   end
 
   depends_on "rust" => :build
