@@ -7,8 +7,7 @@ class Conftest < Formula
   head "https://github.com/open-policy-agent/conftest.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4a27283e31d9da67809b999ca2ceb3bfd596ef4d7d3009862d436c44dab487f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "461aedad507f35497d27600a4c8c77975581af903a2a05c0317d8a1571bda52f"
   end
 
   depends_on "go" => :build
