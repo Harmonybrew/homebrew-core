@@ -2,8 +2,8 @@ class LaceworkCli < Formula
   desc "CLI for managing Lacework"
   homepage "https://github.com/lacework/go-sdk"
   url "https://github.com/lacework/go-sdk.git",
-      tag:      "v2.19.1",
-      revision: "ce6c365de09686761e71f43d5890051f193883f6"
+      tag:      "v2.19.4",
+      revision: "21f3a257f1af6609a364fc043b00cf1a24a5d45b"
   license "Apache-2.0"
   head "https://github.com/lacework/go-sdk.git", branch: "main"
 
@@ -16,8 +16,7 @@ class LaceworkCli < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1162bafd08f6a33c7a70e033629bd2d78900716bbd4bd1e4f067ab5828d66e1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6bdb78d208d10d46cabd3549ea01e8d3557b3f01ec82b1de80c6fedcd7aaec3"
   end
 
   depends_on "go" => :build
