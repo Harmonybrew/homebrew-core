@@ -1,21 +1,12 @@
 class Httrack < Formula
   desc "Website copier/offline browser"
   homepage "https://www.httrack.com/"
-  # Always use mirror.httrack.com when you link to a new version of HTTrack, as
-  # link to download.httrack.com will break on next HTTrack update.
-  url "https://mirror.httrack.com/historical/httrack-3.49.2.tar.gz"
-  sha256 "3477a0e5568e241c63c9899accbfcdb6aadef2812fcce0173688567b4c7d4025"
+  url "https://github.com/xroche/httrack/releases/download/3.50.5/httrack-3.50.5.tar.gz"
+  sha256 "4a017e8311035ec02ee2947e14022a5f1291c86c7e67e98ee762c9486f0db39d"
   license "GPL-3.0-or-later" => { with: "openvpn-openssl-exception" }
-  revision 2
-
-  livecheck do
-    url "https://mirror.httrack.com/historical/"
-    regex(/href=.*?httrack[._-]v?(\d+(?:\.\d+)+)\./i)
-  end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d45accdd4077b9fb1c042e70967c7296d61b524a1c2ec82464e6aeff4be48be4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "930f41f82d9773fbbb98c1f705769b16a6747becb897f9a6a45f3c05e0237a8d"
   end
 
   depends_on "openssl@4"
@@ -24,20 +15,16 @@ class Httrack < Formula
     depends_on "zlib-ng-compat"
   end
 
-  # Fix -flat_namespace being used on Big Sur and later.
-  patch do
-    url "https://raw.githubusercontent.com/Homebrew/homebrew-core/1cf441a0/Patches/libtool/configure-pre-0.4.2.418-big_sur.diff"
-    sha256 "83af02f2aa2b746bb7225872cab29a253264be49db0ecebb12f841562d9a2923"
-  end
-
   allow_network_access! :test
 
   def install
     ENV.deparallelize
+    ENV.append "LDFLAGS", "-Wl,-rpath,#{lib}" if OS.mac?
+
     system "./configure", "--disable-dependency-tracking", "--prefix=#{prefix}"
     system "make", "install"
-    # Don't need Gnome integration
-    rm_r(Dir["#{share}/{applications,pixmaps}"])
+    # Gnome integration is inert on macOS, but Linux desktops use it
+    rm_r(Dir["#{share}/{applications,pixmaps,icons,metainfo}"]) if OS.mac?
   end
 
   test do
