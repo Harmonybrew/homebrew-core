@@ -9,6 +9,10 @@ class Twine < Formula
   revision 1
   head "https://github.com/pypa/twine.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3bf75fae3d4259d4c757a07a1c18121a87783f357529eb632d2b1cd86702f7f"
+  end
+
   depends_on "rust" => :build
   depends_on "certifi" => :no_linkage
   depends_on "python@3.15"
