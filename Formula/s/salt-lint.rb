@@ -8,6 +8,10 @@ class SaltLint < Formula
   license "MIT"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e5dea6e38d20e38eb21e53fbbdf33a755243057d30cf370c534a2070ef5ab01"
+  end
+
   depends_on "libyaml"
   depends_on "python@3.14"
 
