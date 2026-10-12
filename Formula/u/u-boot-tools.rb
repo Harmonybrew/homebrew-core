@@ -4,6 +4,7 @@ class UBootTools < Formula
   url "https://ftp.denx.de/pub/u-boot/u-boot-2026.07.tar.bz2"
   sha256 "78e8bfc382fe388f9b55aa1daf8c563522a037779b5d4c349d1415e381f1243e"
   license all_of: ["GPL-2.0-only", "GPL-2.0-or-later", "BSD-3-Clause"]
+  revision 1
 
   livecheck do
     url "https://ftp.denx.de/pub/u-boot/"
@@ -11,7 +12,7 @@ class UBootTools < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "75adeaec858254de0a3c493fdb21c7f6fd2f2952e41a9cbbf6aaf634a0a3e297"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdd97669426da9125fccffa42a73cf7c078dbe46a2cec6db9d3d4b323d7a5c41"
   end
 
   depends_on "coreutils" => :build # Makefile needs $(gdate)
