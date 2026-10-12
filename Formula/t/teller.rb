@@ -7,6 +7,10 @@ class Teller < Formula
   revision 1
   head "https://github.com/tellerops/teller.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b7e44964a3623185c04537ec6515441abde49e2c4683b1afd0eca695ebe79a82"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "protobuf" => :build
   depends_on "rust" => :build
