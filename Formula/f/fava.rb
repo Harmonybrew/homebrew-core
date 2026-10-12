@@ -8,6 +8,10 @@ class Fava < Formula
   license "MIT"
   head "https://github.com/beancount/fava.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27c83972f97f66318b106c8fb71dd1e26bf7cc8efe041caf2c45af807bf3c098"
+  end
+
   depends_on "bison" => :build # for beancount
   depends_on "meson" => :build # for beancount
   depends_on "ninja" => :build # for beancount
