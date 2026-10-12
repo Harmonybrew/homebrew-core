@@ -8,6 +8,10 @@ class Virtualenvwrapper < Formula
   license "MIT"
   revision 4
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7dad0388851db03eb61a10fa6e638a4889c4eee77c235e78deae2071d211c182"
+  end
+
   depends_on "python@3.14"
 
   resource "distlib" do
