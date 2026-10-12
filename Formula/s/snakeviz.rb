@@ -8,6 +8,10 @@ class Snakeviz < Formula
   license "BSD-3-Clause"
   revision 4
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "88edbd8e16517173270a10d60de7e9d77a7d6945b841a05d6922531d9a76b64c"
+  end
+
   depends_on "python@3.14"
 
   resource "tornado" do
