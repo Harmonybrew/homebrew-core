@@ -11,6 +11,10 @@ class Snobol4 < Formula
     regex(/href=.*?snobol4[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "210c7d415eddb088f85089ce1857a9bf2790c75f40b94bfe2906beca973186e3"
+  end
+
   depends_on "openssl@4"
 
   uses_from_macos "m4" => :build
