@@ -1,8 +1,8 @@
 class Goenv < Formula
   desc "Go version management"
   homepage "https://github.com/go-nv/goenv"
-  url "https://github.com/go-nv/goenv/archive/refs/tags/3.2.1.tar.gz"
-  sha256 "29030c8362c6f07ada11244f4e0926a170aa9631a33c4d08f534ddd4f72ca58f"
+  url "https://github.com/go-nv/goenv/archive/refs/tags/3.2.2.tar.gz"
+  sha256 "b5b39ce5b711a64e75a2d7df27a867645338002a2184beb49cb7984755ed6975"
   license "MIT"
   version_scheme 1
   # TODO: Uncomment when default branch is changed from 'master' to 'main'
@@ -14,8 +14,7 @@ class Goenv < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "92b19abf7615907227ac7ec18001e90cfba475f8189c666a80d95efcf0d91e41"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f78d8a4fa43c634968b882e4bf5eee03e81c2cee1d56457026e6adb22f61a2b"
   end
 
   depends_on "go" => :build
