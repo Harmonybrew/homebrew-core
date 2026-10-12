@@ -6,6 +6,10 @@ class Scrypt < Formula
   license "BSD-2-Clause"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0df0da22141bc2eb58c898424f67ac0a01b655a73a983424b88ca40b6e09dd07"
+  end
+
   head do
     url "https://github.com/Tarsnap/scrypt.git", branch: "master"
 
