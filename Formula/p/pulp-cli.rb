@@ -8,6 +8,10 @@ class PulpCli < Formula
   license "GPL-2.0-or-later"
   head "https://github.com/pulp/pulp-cli.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9daced96336e958bd0b14953f17a559984e16161ad37cb5c5648cb107eb9a1e8"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
   depends_on "pydantic" => :no_linkage
