@@ -8,6 +8,10 @@ class Poetry < Formula
   license "MIT"
   head "https://github.com/python-poetry/poetry.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a6122e1ac288bfca005b2a418137e634574ea296d18c748d1450c7e558a1b54"
+  end
+
   depends_on "cmake" => :build # for rapidfuzz
   depends_on "ninja" => :build # for rapidfuzz
   depends_on "rust" => :build # for cachecontrol
