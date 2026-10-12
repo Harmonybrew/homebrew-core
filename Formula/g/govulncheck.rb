@@ -1,8 +1,8 @@
 class Govulncheck < Formula
   desc "Database client and tools for the Go vulnerability database"
   homepage "https://github.com/golang/vuln"
-  url "https://github.com/golang/vuln/archive/refs/tags/v1.8.0.tar.gz"
-  sha256 "f02847e4ab2d18159fd28d22a7001f2c1bbc2eb62ba884831ae35ea89f81b882"
+  url "https://github.com/golang/vuln/archive/refs/tags/v1.9.0.tar.gz"
+  sha256 "e5a0151c6516d7485750058984280fcf9332c4693f968164192fe92f454a04bb"
   license "BSD-3-Clause"
   head "https://github.com/golang/vuln.git", branch: "master"
 
