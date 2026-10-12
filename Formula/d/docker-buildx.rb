@@ -1,14 +1,13 @@
 class DockerBuildx < Formula
   desc "Docker CLI plugin for extended build capabilities with BuildKit"
   homepage "https://docs.docker.com/buildx/working-with-buildx/"
-  url "https://github.com/docker/buildx/archive/refs/tags/v0.37.1.tar.gz"
-  sha256 "c8eb34392910bf18a858d4099e841deec2f7ea433bb3ed230082f55b69f19118"
+  url "https://github.com/docker/buildx/archive/refs/tags/v0.38.0.tar.gz"
+  sha256 "f4705415fe4e011f19c6fe0fa324fef81236791815c51bb6210b3bbbca5b1319"
   license "Apache-2.0"
   head "https://github.com/docker/buildx.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5618b7cae900be4d654b37eb968e1713886ae273c29592d9ad7c27dc5bf1742"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a4d980796c51b7bc55c05b453caacaf88b63a75c16aa1b14c2b7cc05929b67a"
   end
 
   depends_on "go" => :build
