@@ -1,8 +1,8 @@
 class Snap < Formula
   desc "Tool to work with .snap files"
   homepage "https://snapcraft.io/"
-  url "https://github.com/canonical/snapd/releases/download/2.77.1/snapd_2.77.1.vendor.tar.xz"
-  sha256 "10c824694cd9c9954ba7a826d245458d8fa1006d49937fe480dc9f36b57b1efc"
+  url "https://github.com/canonical/snapd/releases/download/2.78/snapd_2.78.vendor.tar.xz"
+  sha256 "197d5e5870ae7f3681276cea37339d5ee528ddfaf47f53509f858fdad46e4aed"
   license "GPL-3.0-only"
 
   livecheck do
@@ -11,8 +11,7 @@ class Snap < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "db9b7097da73b07c275b6380d66ffcbe45572c5595e03b393dccf0f0b9f45af3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "87a66d988f7632bd22986c0efc22de774ac5b1e46072ff7a3d0ad0ccc999f57d"
   end
 
   depends_on "go" => :build
