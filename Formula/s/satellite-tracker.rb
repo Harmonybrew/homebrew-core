@@ -5,6 +5,10 @@ class SatelliteTracker < Formula
   sha256 "2cfb81377db86b39faba1159fbbc81481eeb9418ae8c943a49d1aba5bc2b1473"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5335560aeafd2ee92f22d07197cf57254fdf604d1ac491816ee29d8927131446"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
