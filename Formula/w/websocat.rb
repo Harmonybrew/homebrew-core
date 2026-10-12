@@ -4,6 +4,7 @@ class Websocat < Formula
   url "https://github.com/vi/websocat/archive/refs/tags/v1.14.1.tar.gz"
   sha256 "5c976c535800ca635b72839fe49d0fe4ad2479db8744c5a00f0cf911e4832e2d"
   license "MIT"
+  revision 1
 
   livecheck do
     url :stable
@@ -11,18 +12,21 @@ class Websocat < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7901ddd09acd2d0380c11b4869372d1922006517f7f339b339c85258edcb4c11"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "50c4a7722963036ad11b66be8d0651323f8ee5e281b5c5b6dec8be35fb2407b8"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
   on_linux do
-    # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
-    # dependencies/build behavior of the existing formula and bottle.
-    depends_on "openssl@3" if OS.ohos?
-    depends_on "openssl@4" unless OS.ohos?
+    depends_on "openssl@4"
+  end
+
+  # Backport support for OpenSSL 4
+  patch do
+    url "https://github.com/vi/websocat/commit/aa8fadaa212c2287067b722d4440b4f4118b39ea.patch?full_index=1"
+    sha256 "5957930d4c4df80305b3ac15412f7be18438025132d1f77208d77499eb0e6f0d"
+    type :backport
   end
 
   deny_network_access!
