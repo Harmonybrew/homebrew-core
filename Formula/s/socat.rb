@@ -13,6 +13,10 @@ class Socat < Formula
     regex(/href=.*?socat[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a5cb7482ff1d482884bb2ca85aee6e214ca05c3cc5b7f2793aee3c1346cc37f"
+  end
+
   depends_on "openssl@4"
 
   # Apply Fedora patch to support OpenSSL 4.0. Same change is used by Debian
