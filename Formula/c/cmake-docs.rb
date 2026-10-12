@@ -1,12 +1,11 @@
 class CmakeDocs < Formula
   desc "Documentation for CMake"
   homepage "https://www.cmake.org/"
-  url "https://github.com/Kitware/CMake/releases/download/v4.4.3/cmake-4.4.3.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/cmake-4.4.3.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/legacy/cmake-4.4.3.tar.gz"
-  sha256 "c46400618b4f1f2b43507f24fb22f3ae830c3416cf23b776e16e1d413aa892f0"
+  url "https://github.com/Kitware/CMake/releases/download/v4.4.4/cmake-4.4.4.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/cmake-4.4.4.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/legacy/cmake-4.4.4.tar.gz"
+  sha256 "bd24c30d80a7744ae84b845ff080cc8453b06c622ef01066564108e9cefc44cf"
   license "BSD-3-Clause"
-  revision 1
   head "https://gitlab.kitware.com/cmake/cmake.git", branch: "master"
 
   livecheck do
@@ -14,8 +13,7 @@ class CmakeDocs < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0942eab67e6b17399f41944196147f133991dd1d6ea562150ba007830c339640"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bed203f0430e1e7e5a184d8307d23cffee8de84484ffa3ab46efef5955af3ae7"
   end
 
   depends_on "cmake" => :build
