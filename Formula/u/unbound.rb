@@ -16,6 +16,10 @@ class Unbound < Formula
     regex(/^(?:release-)?v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4958a944566e4cb15637894215249e98a968373f9dd1a329a45ff6e6083e3156"
+  end
+
   depends_on "libevent"
   depends_on "libnghttp2"
   depends_on "openssl@4"
