@@ -3,8 +3,8 @@ class Solargraph < Formula
   homepage "https://solargraph.org"
   # Must be git, because solargraph.gemspec uses git ls-files
   url "https://github.com/castwide/solargraph.git",
-      tag:      "v0.60.4",
-      revision: "6dcb73338b372b25935406656e696c3ec1179e23"
+      tag:      "v0.61.0",
+      revision: "01e9bd8277634144b5fb4fe8d83eb24a9ee251c0"
   license "MIT"
 
   bottle do
@@ -18,8 +18,19 @@ class Solargraph < Formula
     depends_on "zlib-ng-compat"
   end
 
+  if OS.ohos?
+    # Nokogiri is pulled in transitively through `reverse_markdown` and builds
+    # against a bundled libxml2 whose `config.sub` predates the `ohos` triple,
+    # so the packaged build cannot be configured. Build it against the
+    # `libxml2` and `libxslt` formulae instead.
+    depends_on "libxml2"
+    depends_on "libxslt"
+    depends_on "pkgconf" => :build
+  end
+
   def install
     ENV["GEM_HOME"] = libexec
+    ENV["NOKOGIRI_USE_SYSTEM_LIBRARIES"] = "1" if OS.ohos?
     system "gem", "build", "#{name}.gemspec"
     system "gem", "install", "#{name}-#{version}.gem"
     bin.install libexec/"bin/#{name}"
