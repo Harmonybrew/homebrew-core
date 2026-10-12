@@ -4,23 +4,17 @@ class Flawz < Formula
   url "https://github.com/orhun/flawz/archive/refs/tags/v0.4.1.tar.gz"
   sha256 "641264999d2a5d662bc3d9c3994fcc580b92a2e9051c79fbcb8fdb2220924f30"
   license any_of: ["Apache-2.0", "MIT"]
+  revision 1
   head "https://github.com/orhun/flawz.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d09ce45da76ac5bb3fb6902169c0ff75207fa7a0eeb01a395afa22a03b0653a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27712d9a2571992e703a25b65ce0c1c55d451b3c1cdddfccf6b75ed30f62f591"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
   uses_from_macos "sqlite"
-
-  on_linux do
-    # HarmonyOS: keep the OpenSSL dependency the OHOS build has always declared;
-    # upstream dropped it, but the OHOS dependency set must not change.
-    depends_on "openssl@3" if OS.ohos?
-  end
 
   deny_network_access!
 
