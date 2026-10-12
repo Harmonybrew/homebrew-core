@@ -8,6 +8,10 @@ class Jupytext < Formula
   license "MIT"
   head "https://github.com/mwouts/jupytext.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2c54ace9fa5fda23ce22ad613ef191e630b01676b4a43a99959217c0fde229b"
+  end
+
   depends_on "libyaml"
   depends_on "python@3.14"
   depends_on "rpds-py" => :no_linkage
