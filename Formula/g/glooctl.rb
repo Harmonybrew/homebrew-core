@@ -16,8 +16,7 @@ class Glooctl < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c158dc531826a4ee01dafdeb35386f5b24c4f40c28d17f7db3e1343261751c8d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e074dea229303b169d75337f3c1c07cb1cd3aa6e654ad080dd9fa46d0839121"
   end
 
   deprecate! date: "2026-12-31", because: :deprecated_upstream
