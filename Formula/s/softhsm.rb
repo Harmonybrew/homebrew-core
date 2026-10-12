@@ -22,6 +22,10 @@ class Softhsm < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "386472a694d17e224a6dcc53afab20a1edb644ca4112cd2e9b0470b2474e44de"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
