@@ -1,8 +1,8 @@
 class Kustomize < Formula
   desc "Template-free customization of Kubernetes YAML manifests"
   homepage "https://github.com/kubernetes-sigs/kustomize"
-  url "https://github.com/kubernetes-sigs/kustomize/archive/refs/tags/kustomize/v5.8.1.tar.gz"
-  sha256 "4ea5a974c46ad6efcde4fd9c339ab1bd278a80b6872dda2d1a366936e4638475"
+  url "https://github.com/kubernetes-sigs/kustomize/archive/refs/tags/kustomize/v5.8.3.tar.gz"
+  sha256 "c823ae7b7e1461d82dfe7e592823796c6a98d9633cdbe33c64508b65c9911a57"
   license "Apache-2.0"
   head "https://github.com/kubernetes-sigs/kustomize.git", branch: "master"
 
@@ -12,8 +12,7 @@ class Kustomize < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a06573704220cb1173fa78397fa739f444f72e5d9168f0a6cadaf36769c64627"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb2f0e6e9162a71425a1afa4410a0b37ead243aea5142c6d7c1a2df855efd484"
   end
 
   depends_on "go" => :build
