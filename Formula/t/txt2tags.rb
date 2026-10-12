@@ -8,6 +8,10 @@ class Txt2tags < Formula
   license "GPL-2.0-or-later"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7bc71ef1f59332557dd834ab6736e07270ca64891bbf7b8a402a4b6bf0a641d9"
+  end
+
   depends_on "python@3.14"
 
   def install
