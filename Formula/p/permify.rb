@@ -7,8 +7,7 @@ class Permify < Formula
   head "https://github.com/Permify/permify.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "383aa72fa3021be97f1e86b7bb154f46d2b2e3be79b0f91f9c3880d548d4b006"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1616df5b5dc58d619a9b098beee98f490dccaf28e25f7fde38042983cb348ad4"
   end
 
   depends_on "go" => :build
