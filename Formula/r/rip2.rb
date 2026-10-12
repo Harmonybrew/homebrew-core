@@ -1,13 +1,13 @@
 class Rip2 < Formula
   desc "Safe and ergonomic alternative to rm"
   homepage "https://github.com/MilesCranmer/rip2"
-  url "https://github.com/MilesCranmer/rip2/archive/refs/tags/v0.9.6.tar.gz"
-  sha256 "657ded2ee364e0d548697c0de28ae4e8d9564c0b5c63fd16b6718edba9a33554"
+  url "https://github.com/MilesCranmer/rip2/archive/refs/tags/v0.9.7.tar.gz"
+  sha256 "8f3dbd77775e4b632e99eff6cd3b0ac4e9f886d7e879d8648484cf3e7d0e0cee"
   license "GPL-3.0-or-later"
   head "https://github.com/MilesCranmer/rip2.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6dd12268f6ca29dff9454acefb1d076f67424b99aa221e6dbda27edb10d8c811"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "89fb9b88aa74b20abeca2b6a0a69398ed472c1dfae01645d41b8e0e772a68f8e"
   end
 
   depends_on "rust" => :build
