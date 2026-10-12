@@ -16,8 +16,7 @@ class Scorecard < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "48ad955712009c48cd35f05c875245717bf54fc9bff4c5c723e5b5be29afd9e0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eec1c570f47e75f73013e5fb5323bd85fe7e57cfe4b1cf2d438eff1ccd79ef3c"
   end
 
   depends_on "go" => :build
