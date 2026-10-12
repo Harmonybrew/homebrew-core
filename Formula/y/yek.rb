@@ -12,6 +12,10 @@ class Yek < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c843779b43535e89d7f8fdfed0fedb876041b5423f3a74814dae35297db117d4"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
