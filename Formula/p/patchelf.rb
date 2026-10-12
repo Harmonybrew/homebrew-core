@@ -1,10 +1,9 @@
 class Patchelf < Formula
   desc "Modify dynamic ELF executables"
   homepage "https://github.com/NixOS/patchelf"
-  url "https://github.com/NixOS/patchelf/releases/download/0.19.1/patchelf-0.19.1.tar.bz2"
-  sha256 "2cce01de93653829f6ab68a20c2ec275e1c00a946110704a27e928d2e6e88716"
+  url "https://github.com/NixOS/patchelf/releases/download/0.19.2/patchelf-0.19.2.tar.bz2"
+  sha256 "d4ad9a4e5c689e09119ce2f30a94b0e8b4f98c78590123ea21665e34c6928801"
   license "GPL-3.0-or-later"
-  revision 1
 
   livecheck do
     url :stable
@@ -12,8 +11,7 @@ class Patchelf < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c64923f5199a947e0c0fc453440e286c6c904fc8c1aff9815780d60b6d0f26e3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9bf1d4a98c1f3cde11039b5d12f49c6c826f6c27f4195d58eeb109bbaa3d3f22"
   end
 
   head do
