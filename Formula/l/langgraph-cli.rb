@@ -7,6 +7,10 @@ class LanggraphCli < Formula
   sha256 "ad11ee1271176a48bf60a20b8356f59b2aac42f7166e5e4a0f040f3aab2186f6"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "107ea97aebb3cbdbfab9bf11d1876d35d2cdc0b59aee50f4390cc656272bff21"
+  end
+
   depends_on "rust" => :build # for orjson
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
