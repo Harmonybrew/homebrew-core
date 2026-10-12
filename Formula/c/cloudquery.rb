@@ -12,8 +12,7 @@ class Cloudquery < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "554bb5d6680e81d5b04de4e38d5b4808afb65b1b7de0e231777d112e24aa7862"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "13c250a54791c5d0014d50381c78e3d674706a68bcbcf93a44f45e255e9a391c"
   end
 
   depends_on "go" => :build
