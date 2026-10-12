@@ -7,6 +7,10 @@ class Tdlib < Formula
   revision 1
   head "https://github.com/tdlib/td.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "badaa5b3ad36e916e1d4637f5717240931015e520efd75ca801098a978a481ee"
+  end
+
   depends_on "cmake" => :build
   depends_on "gperf" => :build
   depends_on "openssl@4"
