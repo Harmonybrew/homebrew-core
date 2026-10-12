@@ -9,6 +9,10 @@ class SshMitm < Formula
   revision 1
   head "https://github.com/ssh-mitm/ssh-mitm.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cae4dadf27442e48061d200b54578bf41cd041b589305789bbf9b71844c53515"
+  end
+
   # `pkgconf` and `rust` are for bcrypt
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
