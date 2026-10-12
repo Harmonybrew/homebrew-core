@@ -7,8 +7,7 @@ class Gotpm < Formula
   head "https://github.com/google/go-tpm-tools.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "69cf6423b0b0ffc5b085a8457d6d57ae223327f0d32a7635ef2c523d8a5c7e37"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e502048dd3f9a81a44e72fa9f27b88402169ff296fb2e6b2998ae808e09d4e3e"
   end
 
   depends_on "go" => :build
