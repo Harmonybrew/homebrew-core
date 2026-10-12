@@ -1,12 +1,12 @@
 class Flyway < Formula
   desc "Database version control to control migrations"
   homepage "https://www.red-gate.com/products/flyway/community/"
-  url "https://github.com/flyway/flyway/releases/download/flyway-13.8.1/flyway-commandline-13.8.1.tar.gz"
-  sha256 "5a3f053a5fa8cb75abcfb5d80f649a1a03fb910f6cf77bcc2dfbc477339c3ad3"
+  url "https://github.com/flyway/flyway/releases/download/flyway-13.10.0/flyway-commandline-13.10.0.tar.gz"
+  sha256 "4ba7995fb74cf3967d215cc792348ff2dbd61736af93a6fa8a5a2ae7bcb948b1"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3f3599fdb6328473fd821e551e05e1d9c8511a4c945a9c0a4bdea1cc1666bfa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c63a2e1d5f2d41962252486d4b008bc3216fd5b6f01e4b7d7f9c568798b47f1b"
   end
 
   depends_on "openjdk"
