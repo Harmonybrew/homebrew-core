@@ -4,10 +4,11 @@ class TomlBombadil < Formula
   url "https://github.com/oknozor/toml-bombadil/archive/refs/tags/4.2.0.tar.gz"
   sha256 "b911678642a1229908dfeabbdd7f799354346c0e37f3ac999277655e01b6f229"
   license "MIT"
+  revision 1
   head "https://github.com/oknozor/toml-bombadil.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "518a26f8f76fcf355d80de4252a2983866650fd8339b77338430ae546eeb5c1d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ffa1acdd74c4360e27d832a77a18fc8dce9f07a583637f6ae9f14841ae2c1aa"
   end
 
   depends_on "pkgconf" => :build
@@ -16,6 +17,12 @@ class TomlBombadil < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
