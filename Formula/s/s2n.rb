@@ -11,6 +11,10 @@ class S2n < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fbc02b7118b9a6b4e165e19bf21ff29687a4b06d680a20182ac53d01b2688a3e"
+  end
+
   depends_on "cmake" => :build
   depends_on "openssl@4"
 
