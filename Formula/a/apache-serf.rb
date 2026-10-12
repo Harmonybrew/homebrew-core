@@ -26,6 +26,10 @@ class ApacheSerf < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "82269f89b4cb65ac10824d2c4110db75b4a0664589340c450b14ce1fc22f8ccd"
+  end
+
   depends_on "scons" => :build
   depends_on "pkgconf" => :test
   depends_on "apr"
