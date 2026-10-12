@@ -4,10 +4,11 @@ class Teller < Formula
   url "https://github.com/tellerops/teller/archive/refs/tags/v2.0.7.tar.gz"
   sha256 "1d4275ede4366a31efc94039c58da4cec87466d09cc01444c3c18e9432716d23"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/tellerops/teller.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d1c3de3852055ef22a0bb28f72ee97fd2d86f6c24389226be2312fc85c79094"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b7e44964a3623185c04537ec6515441abde49e2c4683b1afd0eca695ebe79a82"
   end
 
   depends_on "pkgconf" => :build
@@ -16,6 +17,12 @@ class Teller < Formula
 
   on_linux do
     depends_on "openssl@3"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
