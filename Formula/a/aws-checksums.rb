@@ -7,8 +7,7 @@ class AwsChecksums < Formula
   compatibility_version 2
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "13a0aab8bfd7233fa7e6bee0018361b9e6d290d6bdc0b30040e8d9afbf4e5bd5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d22e56eeb3afd1598795caa91cbdb0403b280c8a0fa8601d14c64c9b134e7237"
   end
 
   depends_on "cmake" => :build
