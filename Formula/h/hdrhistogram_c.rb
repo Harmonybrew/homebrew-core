@@ -7,7 +7,7 @@ class HdrhistogramC < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8035ca9f9cdae1eb084f6cf08e7fa0b0a6fbba0d70d97d9fb17f71c117a45be6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2366a0832ebad471bee74ea5fd9dde731c4ab285a6366184a7bb06714724b0e"
   end
 
   depends_on "cmake" => :build
