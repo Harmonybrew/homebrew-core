@@ -15,8 +15,7 @@ class Hubble < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aca9c8d1697d90ab1224b56f7cdf2084b01b0ca793dc2bbb733c45bc88d386aa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "04b1f9453c063897c7bbcfa164a910143f26439a9b5d0deb29366fcc0577efdc"
   end
 
   depends_on "go" => :build
