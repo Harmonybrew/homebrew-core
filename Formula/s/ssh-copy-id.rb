@@ -1,12 +1,11 @@
 class SshCopyId < Formula
   desc "Add a public key to a remote machine's authorized_keys file"
   homepage "https://www.openssh.com/"
-  url "https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.5p1.tar.gz"
-  mirror "https://cloudflare.cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.5p1.tar.gz"
-  version "10.5p1"
-  sha256 "d44d28a839ea9daf969cc69150fde59910b2b39361dad81a3bd6cbd19218db11"
+  url "https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.6p1.tar.gz"
+  mirror "https://cloudflare.cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.6p1.tar.gz"
+  version "10.6p1"
+  sha256 "a9dc9565dffe8640f64d863cd29a32bc4a3dbdec0566a7fc44c5d6ee767d5f39"
   license "SSH-OpenSSH"
-  revision 1
   head "https://github.com/openssh/openssh-portable.git", branch: "master"
 
   livecheck do
@@ -14,7 +13,7 @@ class SshCopyId < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f776a81a0d4f0671f7e762e5161876aaf47eeaab3734ca9f7a84556974aeb58"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b4ac09bdda82846f0dd99bba6f04fdbe97433f4e3de64b3582f0d9eb781a3cc"
   end
 
   keg_only :provided_by_macos
