@@ -1,13 +1,13 @@
 class Libxmp < Formula
   desc "C library for playback of module music (MOD, S3M, IT, etc)"
   homepage "https://xmp.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/xmp/libxmp/4.7.3/libxmp-4.7.3.tar.gz"
-  sha256 "b6a98797e4fb9c9a705f5d53112aa5214561857e929a644928b9e658930d9440"
+  url "https://downloads.sourceforge.net/project/xmp/libxmp/4.7.4/libxmp-4.7.4.tar.gz"
+  sha256 "a25583aa3b031c78ba0b4e83387fa596fb05742622e60f60d1540ee2af79b8d9"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f805236895b8d4db8f88cefaabecb265eabde513bdb23bccb2b86197bb07bc6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "03871d439a4c86a5183d9e2df54d5ba185c5954f03efd8179baf228e58a111aa"
   end
 
   head do
