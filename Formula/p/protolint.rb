@@ -7,8 +7,7 @@ class Protolint < Formula
   head "https://github.com/yoheimuta/protolint.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d55507b22ddd0fd7066c3735331607b09f72a0802d47f0e0d9f8e1f7619e78c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "20500d4e36a38ed68768661f68d0b8530def8e865fb089e367d04f0ea427d455"
   end
 
   depends_on "go" => :build
