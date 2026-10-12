@@ -16,6 +16,10 @@ class Rockcraft < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a22b00c47f3a9215ec9dde8691c25d8e0865ce82969958f67fa7d33d3a80f40c"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "cryptography"
   depends_on "libsodium"
