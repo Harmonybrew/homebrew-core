@@ -7,6 +7,10 @@ class LanguagetoolRust < Formula
   revision 1
   head "https://github.com/jeertmans/languagetool-rust.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad456b742ed8bf20173512048fb6b230350c4542f59a876237d49af7fc4f0d42"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
