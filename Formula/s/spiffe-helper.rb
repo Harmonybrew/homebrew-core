@@ -7,8 +7,7 @@ class SpiffeHelper < Formula
   head "https://github.com/spiffe/spiffe-helper.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "12ff939c6abcf7889c88364249e4f5e8c0a5ad707417f1612a37f7bd995fa713"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d37543552728eef63511bbf82db3770db538a110161da2dda80fea76b512304"
   end
 
   depends_on "go" => :build
