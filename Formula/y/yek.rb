@@ -4,6 +4,7 @@ class Yek < Formula
   url "https://github.com/mohsen1/yek/archive/refs/tags/v0.25.5.tar.gz"
   sha256 "e74cdfc577bdfb6577324afc086546ff306c7c43053f526e7ae30031c4433ab4"
   license "MIT"
+  revision 1
   head "https://github.com/mohsen1/yek.git", branch: "main"
 
   livecheck do
@@ -12,8 +13,7 @@ class Yek < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1daba9e33078bf7981ab54a9618d8d576673c4f1b840cfe96b5379a8902647aa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c843779b43535e89d7f8fdfed0fedb876041b5423f3a74814dae35297db117d4"
   end
 
   depends_on "pkgconf" => :build
@@ -23,6 +23,12 @@ class Yek < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
