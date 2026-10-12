@@ -1,13 +1,12 @@
 class Genact < Formula
   desc "Nonsense activity generator"
   homepage "https://svenstaro.github.io/genact/"
-  url "https://github.com/svenstaro/genact/archive/refs/tags/v1.5.1.tar.gz"
-  sha256 "07d62d0c7a41e83bf4ab8b76a1c0754556697faf5aa023b4e34906ff52323a7d"
+  url "https://github.com/svenstaro/genact/archive/refs/tags/v1.6.0.tar.gz"
+  sha256 "bff905d0717cd8d5567cca3a81b718b64e0c965b6a49b119bb83b6726858e31d"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e4a83fe4f9b4ebbdd6b1769cff47569d12e8064265ddec5da8a8042ee995582"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "489cf41b34f51faa6228d9a1e77f37dc69b60cbfb34f855a2adca485d9eb1f85"
   end
 
   depends_on "rust" => :build
