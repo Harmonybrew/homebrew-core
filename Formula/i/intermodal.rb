@@ -4,9 +4,10 @@ class Intermodal < Formula
   url "https://github.com/casey/intermodal/archive/refs/tags/v0.1.16.tar.gz"
   sha256 "3a072929379ddba929d85a579888ac51cf22e44897b7dc84af7612f49d3874d7"
   license "CC0-1.0"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b3d62970806e8a6fa932cdb65450bb39abec2f7e1489207a75851ce7c1d0791"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0643436d29ae7efff8d5943c6a5bb65677e482735232c419dada7e3339b6f64"
   end
 
   depends_on "help2man" => :build
@@ -15,6 +16,12 @@ class Intermodal < Formula
 
   on_linux do
     depends_on "openssl@3"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
