@@ -7,8 +7,7 @@ class Dblab < Formula
   head "https://github.com/danvergara/dblab.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "efcfa27736afb210721ef9fe53f95d68237084ca37ffea572560afe50ab3593d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "743fd2d3c1c5301d1d0715dc2955ecedf932cfa237ad13b7df711fa02e15b1a9"
   end
 
   depends_on "go" => :build
