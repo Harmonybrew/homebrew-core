@@ -1,14 +1,13 @@
 class OsvScanner < Formula
   desc "Vulnerability scanner which uses the OSV database"
   homepage "https://google.github.io/osv-scanner/"
-  url "https://github.com/google/osv-scanner/archive/refs/tags/v2.6.0.tar.gz"
-  sha256 "848ead2e06aa6e6150cecc2d82b867da7636d241e50b88f0922511acdac00a00"
+  url "https://github.com/google/osv-scanner/archive/refs/tags/v2.7.0.tar.gz"
+  sha256 "acd8ebbf345a9a04eb299cb8e1339512fd4f2ad402f8f40972edcffa3eb45109"
   license "Apache-2.0"
   head "https://github.com/google/osv-scanner.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ccaa00de1c0f51a379323c950f4299a1dbb0360ac9d240a4fe4d1f3a740e9a9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "daf3d2dc9d9cf5fba04430f9122d79c64acde65600b1d09d0032524bea2c9713"
   end
 
   depends_on "go" => [:build, :test]
