@@ -6,6 +6,10 @@ class Subversion < Formula
   sha256 "dfb7b1e5270c7def971ccbd5938b0c03b1b5bd60b6674a2d8a74a9560839fb8c"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "42276b568d234749b11f0f25d12e24115f0b0bdd55987f8f8411d7976284688b"
+  end
+
   head do
     url "https://github.com/apache/subversion.git", branch: "trunk"
 
