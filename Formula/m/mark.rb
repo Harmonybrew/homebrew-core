@@ -7,7 +7,7 @@ class Mark < Formula
   head "https://github.com/kovetskiy/mark.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e1082737c328c9d9d87839bd2b606cdcab575bf67397d9dbcc67c91c5b806db"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f204d48f922487fb81d1202bde9f067e66d7e7e9caf93ba5749ff1c643ad44bb"
   end
 
   depends_on "go" => :build
