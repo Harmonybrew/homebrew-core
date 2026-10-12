@@ -7,6 +7,10 @@ class Stubby < Formula
   revision 2
   head "https://github.com/getdnsapi/stubby.git", branch: "develop"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0a7e33fb13d3f1124ae5ffe6b0ea90fb5d2aecdd3e1ae8a9f0445573afdfbdc"
+  end
+
   depends_on "cmake" => :build
   depends_on "libtool" => :build
   depends_on "getdns"
