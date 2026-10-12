@@ -1,14 +1,13 @@
 class Sesh < Formula
   desc "Smart session manager for the terminal"
   homepage "https://github.com/joshmedeski/sesh"
-  url "https://github.com/joshmedeski/sesh/archive/refs/tags/v2.31.0.tar.gz"
-  sha256 "493cef6a9e48ddb12ffb0855d54f734f6d440073f76168820a495d5196852996"
+  url "https://github.com/joshmedeski/sesh/archive/refs/tags/v2.32.0.tar.gz"
+  sha256 "0d4f7dbd1889b5862fae56941595f902dcfe03d66d6b07fe6bd4959bee5a7ce5"
   license "MIT"
   head "https://github.com/joshmedeski/sesh.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4eea65508b29edc6a59013b57f3e1f1b5d36808a907c82eccd9923fcd38518ae"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "871cd55e0fc15edd43d6f62e66d3ac6b0fcb4a65b1e5697ee00f283abff330f4"
   end
 
   depends_on "go" => :build
