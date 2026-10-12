@@ -9,6 +9,10 @@ class Awscli < Formula
   compatibility_version 1
   head "https://github.com/aws/aws-cli.git", branch: "v2"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ebab7f44b270cc9d5e239291724ae3530ac3854804f92c69cad95c649ffe3748"
+  end
+
   depends_on "aws-c-auth"
   depends_on "aws-c-cal"
   depends_on "aws-c-common"
