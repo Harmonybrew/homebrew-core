@@ -1,11 +1,10 @@
 class Druid < Formula
   desc "High-performance, column-oriented, distributed data store"
   homepage "https://druid.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=druid/37.0.0/apache-druid-37.0.0-bin.tar.gz"
-  mirror "https://archive.apache.org/dist/druid/37.0.0/apache-druid-37.0.0-bin.tar.gz"
-  sha256 "c5e602be6ef435643bf5f58271353925798c818c23d79aac07766338c9ca0dd0"
+  url "https://www.apache.org/dyn/closer.lua?path=druid/38.0.0/apache-druid-38.0.0-bin.tar.gz"
+  mirror "https://archive.apache.org/dist/druid/38.0.0/apache-druid-38.0.0-bin.tar.gz"
+  sha256 "a1c0ecab53df71b72fabfab4cfb894584da9f645c1c2349547436cb9c3f01f26"
   license "Apache-2.0"
-  revision 1
 
   livecheck do
     url "https://druid.apache.org/downloads/"
@@ -13,8 +12,7 @@ class Druid < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0340faec183ba31c5b2f03df12716086007e0a516e94212707c9b9b4c482912f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2109779ebfc38a6facfbec2fc2066d1a5f55ec4a9be778882e455fd250351137"
   end
 
   depends_on "zookeeper" => :test
