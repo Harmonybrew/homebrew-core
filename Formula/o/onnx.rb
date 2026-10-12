@@ -7,7 +7,7 @@ class Onnx < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c73539bce3fd682471f771549853e0d00095bfd7a106bf42aeee99deea606dc7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26a53f2b783411ad591ac2f9efc61a494181e154f4c1831d09d0cff81e8ddeff"
   end
 
   depends_on "cmake" => [:build, :test]
