@@ -1,12 +1,12 @@
 class Retire < Formula
   desc "Scanner detecting the use of JavaScript libraries with known vulnerabilities"
   homepage "https://retirejs.github.io/retire.js/"
-  url "https://registry.npmjs.org/retire/-/retire-5.7.0.tgz"
-  sha256 "b48a548d44b2fbd71a4a0094281a9df10aac2ed81c1fae6bfeb1fa0c9a9b268a"
+  url "https://registry.npmjs.org/retire/-/retire-6.1.0.tgz"
+  sha256 "ccdc61dfe4866538c5620d511a74b44bedc447924af9e53e3686e1d655c25231"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b73b4c2e6eca62333297bed4e640f16be10e964325ab586932f0a4411e644400"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d953c3a845b00595d12d17119a32f20099dba73863436406bb955b2fbadd8d9c"
   end
 
   depends_on "node"
