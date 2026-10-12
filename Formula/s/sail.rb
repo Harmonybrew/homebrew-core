@@ -8,6 +8,10 @@ class Sail < Formula
   license "GPL-3.0-only"
   revision 4
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "00c5db6c75455a257824d9b59b17bdfcea0eb13561a80aa827e28a3c18fb6ffa"
+  end
+
   # `pkgconf` and `rust` are for bcrypt
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
