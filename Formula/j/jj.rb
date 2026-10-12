@@ -8,8 +8,7 @@ class Jj < Formula
   head "https://github.com/jj-vcs/jj.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1399994675086c96a2b6dba9fe0870cf37119f6c31649360513d0cc2361bf18"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ee2254a54ec54f558efb4bafefbee7fe9db0fc1583ef47698296531e32b7e18"
   end
 
   depends_on "rust" => :build
