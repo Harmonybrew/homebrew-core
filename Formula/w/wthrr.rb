@@ -7,6 +7,10 @@ class Wthrr < Formula
   revision 1
   head "https://github.com/ttytm/wthrr-the-weathercrab.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fe1563ddd5cc1cea0218849f795436433639927aa900ec930e345c7fc89f5fa"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
