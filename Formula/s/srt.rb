@@ -13,6 +13,10 @@ class Srt < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6b6d0ec54dde75dfb5a462426982c476311e58d9dafd194c020405385ad67e4"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "openssl@4"
