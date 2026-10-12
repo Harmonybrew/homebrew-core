@@ -9,6 +9,10 @@ class Scrapy < Formula
   revision 1
   head "https://github.com/scrapy/scrapy.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "70c5bcc71568e70ae6bbb265ba837c692c95c918f7520dcaff9aaf732e15830e"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "python@3.14"
