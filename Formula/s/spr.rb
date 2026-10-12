@@ -7,6 +7,10 @@ class Spr < Formula
   revision 1
   head "https://github.com/spacedentist/spr.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "deaa83218d1f7a4f6a45d4a6f5eac5c6d903e33a14766ba9dc8107c04daec04c"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
