@@ -7,6 +7,10 @@ class Notifiers < Formula
   sha256 "0843dd4ecd092d0c952c011c3b1b16d42f61b51950908a1c2337bef83f4455f3"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9bb803aa1a874eccfe4ed6436ff8d7c0384b7cebe891ac2f7e9ee11d61a840ac"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.14"
