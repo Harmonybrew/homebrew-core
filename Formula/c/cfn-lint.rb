@@ -7,6 +7,10 @@ class CfnLint < Formula
   sha256 "7e859164badf01d2bd62c6d362284ab6e814d036f0a64249ba6a05287d787d68"
   license "MIT-0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fdb69ca345a096a9ee08c7da08dc4225a9df581bccffb9835a632cb1cd4d442"
+  end
+
   depends_on "libyaml"
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.14"
