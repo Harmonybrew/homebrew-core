@@ -16,8 +16,7 @@ class CadenceWorkflow < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b7aaaf6fe3305d28856d665d02639c6090436e94fc271425a24ca89d1f58096"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e3c57d0e777b2e56c464783506aa08254f40203bc621d14f3c38c11004e4788c"
   end
 
   depends_on "go" => :build
