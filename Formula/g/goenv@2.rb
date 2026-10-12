@@ -11,7 +11,7 @@ class GoenvAT2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "583c87ac9b91d1e126a1a4fc62d1d037526094128bbed9d50a8404499b1c9543"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8831e21c1984bfab7ede06c53d036b857e19cef39efab14d515029e9e7f7101c"
   end
 
   keg_only :versioned_formula
