@@ -4,6 +4,7 @@ class Spot < Formula
   url "https://www.lrde.epita.fr/dload/spot/spot-2.16.tar.gz"
   sha256 "688463cb2fa393c51d9cf938fb01a716b91e4c8122aeb52fd116a3bbfddab869"
   license "GPL-3.0-or-later"
+  revision 1
 
   livecheck do
     url "https://www.lrde.epita.fr/dload/spot/"
@@ -11,7 +12,7 @@ class Spot < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "435c8821db2cf9497a9f0c82ece250c9921a71f8758594c949e675a572e9e17d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8798d8b258def1894de8641484c7d0ad0ac22bec45d30ec011249b2161f4419a"
   end
 
   depends_on "python@3.14" => :build
