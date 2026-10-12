@@ -12,8 +12,7 @@ class Kustomize < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a06573704220cb1173fa78397fa739f444f72e5d9168f0a6cadaf36769c64627"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb2f0e6e9162a71425a1afa4410a0b37ead243aea5142c6d7c1a2df855efd484"
   end
 
   depends_on "go" => :build
