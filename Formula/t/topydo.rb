@@ -8,6 +8,10 @@ class Topydo < Formula
   license "GPL-3.0-or-later"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "38532901fe654c6d012c4a4791b91c0f25b0e213daa8c821285ee1ef8e579cf2"
+  end
+
   depends_on "python@3.14"
 
   pypi_packages package_name: "topydo[columns,prompt]"
