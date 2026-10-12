@@ -6,7 +6,7 @@ class Latexindent < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b48b01e0963c8847107118221626dcbf1526c1897d4ab1d286cf21e747b7ef3f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "adb42ae4a99b93a220c7843255685e714e7f5dd4d7858e2939739013f3aad8bd"
   end
 
   depends_on "perl"
