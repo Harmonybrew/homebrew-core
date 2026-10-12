@@ -9,6 +9,10 @@ class PipAudit < Formula
   revision 1
   version_scheme 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbc7e6ddc3d45458b2259f0ca7bf450d86a8f7eaff2d55cb2be07fb812f21aad"
+  end
+
   depends_on "rust" => :build
   depends_on "certifi" => :no_linkage
   depends_on "python@3.14"
