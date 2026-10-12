@@ -1,11 +1,10 @@
 class Libmd < Formula
   desc "Message Digest functions from BSD systems"
   homepage "https://www.hadrons.org/software/libmd/"
-  url "https://archive.hadrons.org/software/libmd/libmd-1.2.0.tar.xz"
-  mirror "https://libbsd.freedesktop.org/releases/libmd-1.2.0.tar.xz"
-  sha256 "ac15ffb8430502fbaccdec66c5a82ee0eab0b0f36220df56710feadfeb13d0a0"
+  url "https://archive.hadrons.org/software/libmd/libmd-1.3.0.tar.xz"
+  mirror "https://libbsd.freedesktop.org/releases/libmd-1.3.0.tar.xz"
+  sha256 "fc0f1eb6b6766470326f2c014693809190e67dba84274a6fbae9d4912d066706"
   license all_of: ["BSD-3-Clause", "BSD-2-Clause", "ISC", "Beerware", :public_domain]
-  revision 1
 
   livecheck do
     url "https://archive.hadrons.org/software/libmd/"
@@ -13,7 +12,7 @@ class Libmd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c1a78b7b98a5f140ef9d65d69c259704e721ef14db247f2bd06d3e1886d1e24b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb8cddaa13284a78bc6f2069b834fd320c5f316ff81e45b11d8da997b439ab95"
   end
 
   head do
