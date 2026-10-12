@@ -7,8 +7,7 @@ class Cfssl < Formula
   head "https://github.com/cloudflare/cfssl.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff5083b3fde0ddb11cdbf8ea65507c8787ff0ebf7f9525135fb668e25bbadaf0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ea729fce59e09fc2a184cce2a10f4669ffa4de2b05e4c1722a1de5d2b16d102"
   end
 
   depends_on "go" => :build
