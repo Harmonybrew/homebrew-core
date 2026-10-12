@@ -8,6 +8,10 @@ class Yamlfix < Formula
   license "GPL-3.0-or-later"
   revision 3
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c990a6425bc992731f90255f2e8bedc77fc8bb8a3d771fd688febdb90e26f4e3"
+  end
+
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.14"
 
