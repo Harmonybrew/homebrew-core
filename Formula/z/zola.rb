@@ -6,6 +6,10 @@ class Zola < Formula
   license "EUPL-1.2"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "454c64a5e357a9d220e273f2cdbf19c98e55aed906b84a63d36f329f0d9721e8"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   # Harmonybrew: OHOS builds need cmake to build the bundled aws-lc-sys; upstream does not depend on it.
