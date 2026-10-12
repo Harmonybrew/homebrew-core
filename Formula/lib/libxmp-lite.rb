@@ -6,7 +6,7 @@ class LibxmpLite < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e03cfe78c6dceb1b2aa1b22f5d78ab4ed3604fe0887666b7c7a1c07505573686"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "286bf7569b5bf8b8bfda516841f8ac0de9c9a4b437ff4c6b896e6b2b39caef67"
   end
 
   def install
