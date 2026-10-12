@@ -5,6 +5,10 @@ class XmlrpcC < Formula
   sha256 "509c3a3bffb77c81e2c364175ac70b95b799e5b695cc37d4bf833ec28fdfe0b6"
   license "BSD-3-Clause"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7912a4992d8f6d9db74d6328bb2043b446ae41ee0c9d1035321162f5256aa39c"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "openssl@4"
 
