@@ -1,8 +1,8 @@
-diff --git a/internal/cli/upgrade.go b/internal/cli/upgrade.go
-index 35ab7a1..885c169 100644
---- a/internal/cli/upgrade.go
-+++ b/internal/cli/upgrade.go
-@@ -178,6 +178,8 @@ var loadCLIUpgradeConfig = config.Load
+diff --git a/internal/frontend/cli/upgrade.go b/internal/frontend/cli/upgrade.go
+index 3046cb1..4235d1d 100644
+--- a/internal/frontend/cli/upgrade.go
++++ b/internal/frontend/cli/upgrade.go
+@@ -179,6 +179,8 @@ var loadCLIUpgradeConfig = config.Load
  
  // upgradeCommand handles `reasonix upgrade` (and `reasonix update`).
  func upgradeCommand(args []string, version string) int {
