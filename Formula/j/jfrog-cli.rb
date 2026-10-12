@@ -1,10 +1,9 @@
 class JfrogCli < Formula
   desc "Command-line interface for JFrog products"
   homepage "https://docs.jfrog.com/integrations/docs/jfrog-cli"
-  url "https://github.com/jfrog/jfrog-cli/archive/refs/tags/v2.124.0.tar.gz"
-  sha256 "05a232abe46627a40df4d509e8ab7da1d8532bd5f50317b9189ae26fa572e23b"
+  url "https://github.com/jfrog/jfrog-cli/archive/refs/tags/v2.126.0.tar.gz"
+  sha256 "784bb49b17f74b70a2a28752c843ac7b7b1bfd4bc3bc43a29d622e0933390ca7"
   license "Apache-2.0"
-  revision 1
   head "https://github.com/jfrog/jfrog-cli.git", branch: "master"
 
   # There can be a notable gap between when a version is tagged and a
@@ -16,8 +15,7 @@ class JfrogCli < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "63a4733805d2a4a547a5c66bec44419e776cdfcee555c183abba5374f0c013ca"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2d4401d8edafb2d113809c947fcadc343ddc6430c5099557590a039734a5a94"
   end
 
   depends_on "go" => :build
