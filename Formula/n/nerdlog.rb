@@ -7,8 +7,7 @@ class Nerdlog < Formula
   head "https://github.com/dimonomid/nerdlog.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce2a15692fa890fdebf1b4d6a0088ef4995e6dadf5b6df708c78645a217ca5ba"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b69e4f500f3b282c2b642e8269180f815926c44365c8d6c11190b352bb708e6"
   end
 
   depends_on "go" => :build
