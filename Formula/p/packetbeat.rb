@@ -8,7 +8,7 @@ class Packetbeat < Formula
   head "https://github.com/elastic/beats.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "39a776df075d15f5a7fe5543bf1c92a68a093e8e74597ffda7dc2948f896fe91"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9d9221579da95f3089dd6e7c3efae23119a6ab0c9d1fb5ef388345a948aee19"
   end
 
   depends_on "go" => :build
