@@ -7,7 +7,7 @@ class BaconLs < Formula
   head "https://github.com/crisidev/bacon-ls.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "079812838eb19aaf2d78626b59d08a8c8f760acdfbedea276f14ce294e9934e3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "548be2756b1fcadf2c9927849790df96b5086cd5288945134e8a43962432bb8e"
   end
 
   depends_on "rust" => :build
