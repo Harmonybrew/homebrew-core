@@ -9,6 +9,10 @@ class Credstash < Formula
   revision 16
   head "https://github.com/fugue/credstash.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cb4e81f9a2adfc98d9e4c3a73d63638a52bcb17a057d94df341e411f9ee21314"
+  end
+
   depends_on "cryptography" => :no_linkage
   depends_on "python@3.15"
 
