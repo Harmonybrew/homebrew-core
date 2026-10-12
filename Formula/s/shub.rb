@@ -9,6 +9,10 @@ class Shub < Formula
   revision 1
   head "https://github.com/scrapinghub/shub.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "09ce9c912e6ab1487139099a4f9cbba4e63eb4c457a6843a1166d8a0aff40fee"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
   depends_on "python@3.14"
