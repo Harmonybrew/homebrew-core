@@ -16,8 +16,7 @@ class Fortio < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "81dca85ee767a4d8206ce80e8f1ad812b9918eaac1994d63ccc48d2f931350f5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "12a6d932148f91272ebb11f35cdfd6ad6d7115a7ecc4a96d6766bd178585a372"
   end
 
   depends_on "go" => :build
