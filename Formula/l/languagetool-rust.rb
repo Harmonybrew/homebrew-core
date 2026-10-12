@@ -4,10 +4,11 @@ class LanguagetoolRust < Formula
   url "https://github.com/jeertmans/languagetool-rust/archive/refs/tags/v3.0.1.tar.gz"
   sha256 "fc3dfcb73f21c58bb143b5f31495892755bc1e945aa64f522f3640e1cf77de31"
   license "MIT"
+  revision 1
   head "https://github.com/jeertmans/languagetool-rust.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cabd1ee86f29c064ee1dcaa5de745f617f72597f6b9d981da8e81c51ee489cab"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad456b742ed8bf20173512048fb6b230350c4542f59a876237d49af7fc4f0d42"
   end
 
   depends_on "pkgconf" => :build
@@ -15,6 +16,12 @@ class LanguagetoolRust < Formula
 
   on_linux do
     depends_on "openssl@3"
+  end
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
