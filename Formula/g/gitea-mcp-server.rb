@@ -1,8 +1,8 @@
 class GiteaMcpServer < Formula
   desc "Interactive with Gitea instances with MCP"
   homepage "https://gitea.com/gitea/gitea-mcp"
-  url "https://gitea.com/gitea/gitea-mcp/archive/v1.7.0.tar.gz"
-  sha256 "1ebf82dfc7ffafeadeec9bc8a28d628c86a440008f4f1b75678191bbeb074948"
+  url "https://gitea.com/gitea/gitea-mcp/archive/v1.8.1.tar.gz"
+  sha256 "6540170e363376fb241f59a4e2d3836f99fa1682ff9ae084fc45ad52ece77756"
   license "MIT"
   head "https://gitea.com/gitea/gitea-mcp.git", branch: "main"
 
