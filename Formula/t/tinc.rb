@@ -5,6 +5,7 @@ class Tinc < Formula
   mirror "http://tinc-vpn.org/packages/tinc-1.0.37.tar.gz"
   sha256 "f63b7e21c32c4c637576d85f36bdd28ea678b5aa17fad02427645dea30e52ac7"
   license "GPL-2.0-or-later" => { with: "openvpn-openssl-exception" }
+  revision 1
 
   livecheck do
     url "https://www.tinc-vpn.org/download/"
@@ -12,8 +13,7 @@ class Tinc < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "754bf3b6f2445904bfa960f45c26796a958c890dc6da6c56f29b51cc58059567"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c35783e9de8c18b1c6337ce4a2116f56524f2d8d830dc1a6d11405c261112aa0"
   end
 
   depends_on "lzo"
