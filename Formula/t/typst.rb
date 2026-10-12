@@ -4,6 +4,7 @@ class Typst < Formula
   url "https://github.com/typst/typst/archive/refs/tags/v0.15.1.tar.gz"
   sha256 "c07909e01a2a6941e52c9b616e48c209c755eed416d62bcf5583c37a4aca01a3"
   license "Apache-2.0"
+  revision 1
   version_scheme 1
   head "https://github.com/typst/typst.git", branch: "main"
 
@@ -13,18 +14,14 @@ class Typst < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "335d7ab28d6cf44d7ef50064a7cf1ab9b02975eb4a1721b06a05bb58f702adbc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c6758bcde059b196ab5030f2209e09bde3ce47a6c7070f1191056b57477d08f"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
   on_linux do
-    # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
-    # dependencies/build behavior of the existing formula and bottle.
-    depends_on "openssl@3" if OS.ohos?
-    depends_on "openssl@4" unless OS.ohos?
+    depends_on "openssl@4"
   end
 
   deny_network_access!
