@@ -8,6 +8,10 @@ class Sqlparse < Formula
   license "BSD-3-Clause"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9925b14bd651c775c07e4a1f5b863ec015d041f0ef47181b72232a5ea3eba16c"
+  end
+
   depends_on "python@3.14"
 
   def install
