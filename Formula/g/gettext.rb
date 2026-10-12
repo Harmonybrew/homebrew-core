@@ -11,6 +11,10 @@ class Gettext < Formula
   revision 2
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f773039c3f34ed253c9d84dece4497aa3b7f40b9b04e4fd8c2703d14f95d9c9a"
+  end
+
   # OHOS: `spit` (an LLM/ollama helper, new in gettext 1.0) is not built in C
   # there. Upstream only compiles it in C when `libcurl` and `json-c` are
   # present, and depending on `curl` is impossible here: its dependency tree
