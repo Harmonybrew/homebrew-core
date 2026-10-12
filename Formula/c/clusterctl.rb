@@ -17,8 +17,7 @@ class Clusterctl < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7416d50f210b05378a9ec98ba512704697a861e53e79b25c80f9c23088281ca"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "72a1f6676db83c05b24619f2ddb7eaef97e51e42de704390ac39a43580c1486e"
   end
 
   depends_on "go" => :build
