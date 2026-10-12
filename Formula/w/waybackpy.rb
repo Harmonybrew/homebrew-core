@@ -8,6 +8,10 @@ class Waybackpy < Formula
   license "MIT"
   revision 14
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27c085097d650d744fc79e835c276df74d9e700139a6263536fddea76502a9e7"
+  end
+
   depends_on "certifi"
   depends_on "python@3.14"
 
