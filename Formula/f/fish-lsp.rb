@@ -6,7 +6,7 @@ class FishLsp < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f83e47d32b2bb4701a3d83ac0ae6ac8b766bfd75cfc51bd3bca23ce8d085bce1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "46c3a90aa397aecc8d8f57c7957bc32b1367d604f85c049317f6241cf3f3e4f1"
   end
 
   depends_on "fish" => [:build, :test]
