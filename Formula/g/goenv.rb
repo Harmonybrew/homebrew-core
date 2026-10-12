@@ -14,8 +14,7 @@ class Goenv < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "92b19abf7615907227ac7ec18001e90cfba475f8189c666a80d95efcf0d91e41"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f78d8a4fa43c634968b882e4bf5eee03e81c2cee1d56457026e6adb22f61a2b"
   end
 
   depends_on "go" => :build
