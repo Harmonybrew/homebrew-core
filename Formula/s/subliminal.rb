@@ -9,6 +9,10 @@ class Subliminal < Formula
   revision 2
   head "https://github.com/Diaoul/subliminal.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1efe8fc07756e6999454da1add771dc148ab97472b9b7a6b76a1fbf972060e4b"
+  end
+
   depends_on "rust" => :build # for rebulk > uv_build > maturin
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
