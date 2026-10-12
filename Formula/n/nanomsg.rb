@@ -12,8 +12,7 @@ class Nanomsg < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1fec59a6e115ec81e35c1c26462063eff0436ea609981b25484b6c694afe3ba8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b7b367d9b557d15a04faca42cb8813d5b4eff78bd51c74299cc46701eb7fcc9"
   end
 
   depends_on "cmake" => :build
