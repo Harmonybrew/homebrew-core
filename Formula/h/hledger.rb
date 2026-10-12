@@ -1,8 +1,8 @@
 class Hledger < Formula
   desc "Easy plain text accounting with command-line, terminal and web UIs"
   homepage "https://hledger.org/"
-  url "https://github.com/simonmichael/hledger/archive/refs/tags/1.99.4.tar.gz"
-  sha256 "e385bad64bd7dbdeb7a64928e0720b5325e3e52498b895abe88b6a4092624486"
+  url "https://github.com/simonmichael/hledger/archive/refs/tags/1.99.5.tar.gz"
+  sha256 "f30ce299f709039ec68c3b0b43b4db70b4e6f872207dae42fcd8ffccf96884d3"
   license "GPL-3.0-or-later"
   head "https://github.com/simonmichael/hledger.git", branch: "main"
 
