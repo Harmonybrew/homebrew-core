@@ -4,19 +4,16 @@ class Tdlib < Formula
   url "https://github.com/tdlib/td/archive/refs/tags/v1.8.0.tar.gz"
   sha256 "30d560205fe82fb811cd57a8fcbc7ac853a5b6195e9cb9e6ff142f5e2d8be217"
   license "BSL-1.0"
+  revision 1
   head "https://github.com/tdlib/td.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "add6296a472a3158c28d5a2c2115d538f626d750c5a518a130b50ece8e2c7664"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "badaa5b3ad36e916e1d4637f5717240931015e520efd75ca801098a978a481ee"
   end
 
   depends_on "cmake" => :build
   depends_on "gperf" => :build
-  # Harmonybrew: OHOS builds keep openssl@3 to avoid changing the evaluated
-  # dependencies/build behavior of the existing formula and bottle.
-  depends_on "openssl@3" if OS.ohos?
-  depends_on "openssl@4" unless OS.ohos?
+  depends_on "openssl@4"
   depends_on "readline"
 
   on_linux do
