@@ -12,6 +12,10 @@ class Tinc < Formula
     regex(/href=.*?tinc[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c35783e9de8c18b1c6337ce4a2116f56524f2d8d830dc1a6d11405c261112aa0"
+  end
+
   depends_on "lzo"
   depends_on "openssl@4"
 
