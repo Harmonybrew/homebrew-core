@@ -6,6 +6,10 @@ class Gurk < Formula
   license "AGPL-3.0-only"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fc4321ee661cf844f78ba98d130a04639079cd15af1eceafc8ea01a7d7a014ca"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "protobuf" => :build
   depends_on "rust" => :build
