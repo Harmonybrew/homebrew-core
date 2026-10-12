@@ -7,8 +7,7 @@ class AwsSpiffeWorkloadHelper < Formula
   head "https://github.com/spiffe/aws-spiffe-workload-helper.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce6c3d3e4b9b8bbe9f860503deb047b25b0982108e59119b6cf05acf81247626"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f348aa7d0c2aa7198255d3bde260aa34d343dca820bfd741e3d3c935fcc3a1a9"
   end
 
   depends_on "go" => :build
