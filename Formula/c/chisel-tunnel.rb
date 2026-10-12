@@ -7,8 +7,7 @@ class ChiselTunnel < Formula
   head "https://github.com/jpillora/chisel.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c557e6dad3a24647a3211ac46e7f0279c587dc3b944bfa66d830716fe22f8646"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c6f29e21d0da3773a2af8ffd7164e6d365bdb96c2b73a5edaf8a96ed69db09c"
   end
 
   depends_on "go" => :build
