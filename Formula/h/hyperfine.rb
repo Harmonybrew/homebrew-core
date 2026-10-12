@@ -7,8 +7,7 @@ class Hyperfine < Formula
   head "https://github.com/sharkdp/hyperfine.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c80b914f97951af7f6184fd4eb5034e7b67bf8d2c15f01b2649f8ca19e35a9ac"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "85f8ffd9fb6d70fa4548e5214a816f5e518748bf56145b997e35c2e4d53c0859"
   end
 
   depends_on "rust" => :build
