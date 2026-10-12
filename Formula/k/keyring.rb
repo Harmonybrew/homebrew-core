@@ -8,6 +8,10 @@ class Keyring < Formula
   license "MIT"
   revision 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c084ccf5c0e8d5adff584e00b0b6b0755944355ef7ccf68d5c84d3ce58ad00b6"
+  end
+
   depends_on "python@3.15"
 
   on_linux do
