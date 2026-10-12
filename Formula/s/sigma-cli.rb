@@ -9,6 +9,10 @@ class SigmaCli < Formula
   revision 1
   head "https://github.com/SigmaHQ/sigma-cli.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d87893c716e15bdd618df79c1295cbc519c1e317b6f669595407680d353d5013"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
   depends_on "python@3.14"
