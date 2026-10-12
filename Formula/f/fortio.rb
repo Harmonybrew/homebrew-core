@@ -2,8 +2,8 @@ class Fortio < Formula
   desc "HTTP and gRPC load testing and visualization tool and server"
   homepage "https://fortio.org/"
   url "https://github.com/fortio/fortio.git",
-      tag:      "v1.75.3",
-      revision: "5c19725ff61c9f7ad944b91ec32d96a399341d87"
+      tag:      "v1.76.0",
+      revision: "67ce9fa2a3a62fdb2f7a0d2b50acda1f7002d32b"
   license "Apache-2.0"
   head "https://github.com/fortio/fortio.git", branch: "master"
 
@@ -16,8 +16,7 @@ class Fortio < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "81dca85ee767a4d8206ce80e8f1ad812b9918eaac1994d63ccc48d2f931350f5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "12a6d932148f91272ebb11f35cdfd6ad6d7115a7ecc4a96d6766bd178585a372"
   end
 
   depends_on "go" => :build
