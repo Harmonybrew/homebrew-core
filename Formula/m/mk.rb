@@ -9,6 +9,10 @@ class Mk < Formula
   revision 9
   head "https://github.com/pycontribs/mk.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "11017b7131dc34d2f6d186ad8dbab9ff5288dcc0b1b20c7d57e1295a26ae477c"
+  end
+
   depends_on "rust" => :build
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
