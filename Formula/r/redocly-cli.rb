@@ -6,7 +6,7 @@ class RedoclyCli < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d1d4f2c712563f00f41560c89d8a8ff3b4371fcd23642c584a5c70d195653e5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5df0e92bc8cc9016cebb94f573bcbd98670783025036230a44cb3d9b6c273a7"
   end
 
   depends_on "node"
