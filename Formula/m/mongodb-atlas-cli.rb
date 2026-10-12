@@ -1,8 +1,8 @@
 class MongodbAtlasCli < Formula
   desc "Atlas CLI enables you to manage your MongoDB Atlas"
   homepage "https://www.mongodb.com/docs/atlas/cli/stable/"
-  url "https://github.com/mongodb/mongodb-atlas-cli/archive/refs/tags/atlascli/v1.59.0.tar.gz"
-  sha256 "133c1ab38830bf4503382feda58271ad1aa8709c7a5fbe830faadec4cd102bc8"
+  url "https://github.com/mongodb/mongodb-atlas-cli/archive/refs/tags/atlascli/v1.59.1.tar.gz"
+  sha256 "11d506247430b7ad915b8b089203947a4b55edb5d416a4b176a715978704d538"
   license "Apache-2.0"
   head "https://github.com/mongodb/mongodb-atlas-cli.git", branch: "master"
 
@@ -12,8 +12,7 @@ class MongodbAtlasCli < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85f528c9219f197746ffae710a575c640edc280fe7bccaf6cf5ffbff43014c7f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab5f9bf48bc77edf5d437bef4087f85e30a8a7703a76dd22260872cc5af11d38"
   end
 
   depends_on "go" => :build
