@@ -7,7 +7,7 @@ class Gravity < Formula
   head "https://github.com/marcobambini/gravity.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "901d50075738aaf677fad2dc9965a1e79b3a39abef7567c364a2191dda93cf7c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6577610125174a65561ee81e05b3df2f5c290cb573a3801ee421fe9789098a2f"
   end
 
   def install
