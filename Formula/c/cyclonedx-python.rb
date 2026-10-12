@@ -8,6 +8,10 @@ class CyclonedxPython < Formula
   license "Apache-2.0"
   head "https://github.com/CycloneDX/cyclonedx-python.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b45857ab40167e7e90759248202f9c97fb8b631856b2eb8eeaaa48be6665451f"
+  end
+
   depends_on "python@3.15"
   depends_on "rpds-py" => :no_linkage
 
