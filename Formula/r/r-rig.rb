@@ -1,8 +1,8 @@
 class RRig < Formula
   desc "R Installation Manager"
   homepage "https://github.com/r-lib/rig"
-  url "https://github.com/r-lib/rig/archive/refs/tags/v0.8.1.tar.gz"
-  sha256 "a0f00e7c84573c15819cf7d907dd8668ad67a31784b07e1edd59039e514675fd"
+  url "https://github.com/r-lib/rig/archive/refs/tags/v0.11.0.tar.gz"
+  sha256 "7db832e504371b12fd0d43611ccb4530572da3b679133a8ce33577752d374604"
   license "MIT"
 
   livecheck do
@@ -16,10 +16,21 @@ class RRig < Formula
   end
 
   depends_on "rust" => :build
+  # cmake is needed to build the bundled aws-lc-sys on OHOS.
+  depends_on "cmake" => :build if OS.ohos?
 
   conflicts_with "rig", because: "both install `rig` binary"
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
+    # aws-lc-sys jitter entropy is not available on OHOS.
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
+
     system "cargo", "install", *std_cargo_args
   end
 
