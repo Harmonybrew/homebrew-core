@@ -8,6 +8,10 @@ class Checkdmarc < Formula
   license "Apache-2.0"
   head "https://github.com/domainaware/checkdmarc.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8f45b9b557fb915f14b723cf6671b22d30bbe32217d2e09c970201d4607e896"
+  end
+
   depends_on "rust" => :build # for dnspython > uv_build > maturin
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
