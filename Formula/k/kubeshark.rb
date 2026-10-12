@@ -1,8 +1,8 @@
 class Kubeshark < Formula
   desc "API Traffic Analyzer providing real-time visibility into Kubernetes network"
   homepage "https://kubeshark.com"
-  url "https://github.com/kubeshark/kubeshark/archive/refs/tags/v53.4.0.tar.gz"
-  sha256 "cd1311df1ee5bb0da6a3b0ceb96b4553a50a3d830eb9fca3e09dbdadec214d22"
+  url "https://github.com/kubeshark/kubeshark/archive/refs/tags/v53.5.0.tar.gz"
+  sha256 "da2c0199606365050dbeb8750b7c3d27bc3604b588e089cb9608527637825043"
   license "Apache-2.0"
   head "https://github.com/kubeshark/kubeshark.git", branch: "master"
 
@@ -15,8 +15,7 @@ class Kubeshark < Formula
   end
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b3f7e85a4907f0c53812ec503e74902bc5e089f4d9314601395b16cf6c66352"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b077b3215d98b8428f688e2055a36feef405f153eeda368df31893b268c4068f"
   end
 
   depends_on "go" => :build
