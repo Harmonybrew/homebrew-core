@@ -15,6 +15,10 @@ class Yara < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4eeaf639ff783c360fda677a76d7abee8c6d3d08a0be1c9f9835d523775880c"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
