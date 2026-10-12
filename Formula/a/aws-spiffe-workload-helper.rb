@@ -1,14 +1,13 @@
 class AwsSpiffeWorkloadHelper < Formula
   desc "Helper for providing AWS credentials to workloads using their SPIFFE identity"
   homepage "https://github.com/spiffe/aws-spiffe-workload-helper"
-  url "https://github.com/spiffe/aws-spiffe-workload-helper/archive/refs/tags/v0.0.5.tar.gz"
-  sha256 "480071226243042f639422639edd38571199c4ab752f90f3ef71cdc71bef49b7"
+  url "https://github.com/spiffe/aws-spiffe-workload-helper/archive/refs/tags/v0.0.6.tar.gz"
+  sha256 "83dfbfb0288dc79ed75968e86fb5ffe0bdd99f94a4ccbae0bf4677cf4b010bd5"
   license "Apache-2.0"
   head "https://github.com/spiffe/aws-spiffe-workload-helper.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce6c3d3e4b9b8bbe9f860503deb047b25b0982108e59119b6cf05acf81247626"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f348aa7d0c2aa7198255d3bde260aa34d343dca820bfd741e3d3c935fcc3a1a9"
   end
 
   depends_on "go" => :build
