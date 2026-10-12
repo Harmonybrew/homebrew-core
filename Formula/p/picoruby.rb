@@ -8,6 +8,10 @@ class Picoruby < Formula
   revision 1
   head "https://github.com/picoruby/picoruby.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a7add761aca606c40fe473e71c8c38b1539860da56d939d617800c00e81ca6c"
+  end
+
   depends_on "ruby" => :build # for numbered block parameter `_1'
   depends_on "openssl@4"
 
