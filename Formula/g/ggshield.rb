@@ -8,6 +8,10 @@ class Ggshield < Formula
   license "MIT"
   head "https://github.com/GitGuardian/ggshield.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5deb06ef5d29fcab1bc05e9bdb2a476cf8a286c974faf22981c65a814cc91aa5"
+  end
+
   depends_on "pkgconf" => :build # for `rfc3161_client`
   depends_on "rust" => :build # for `rfc3161_client`
   depends_on "certifi" => :no_linkage
