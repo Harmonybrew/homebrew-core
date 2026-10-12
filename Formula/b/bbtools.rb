@@ -1,8 +1,8 @@
 class Bbtools < Formula
   desc "Brian Bushnell's tools for manipulating reads"
   homepage "https://bbmap.org/"
-  url "https://downloads.sourceforge.net/bbmap/BBMap_40.02.tar.gz"
-  sha256 "d5d571f22ccfb6e9892b58a8af3dc5eb1c804a5e67732f863e2fba6d50a5369d"
+  url "https://downloads.sourceforge.net/bbmap/BBMap_40.03.tar.gz"
+  sha256 "b58cc0d5b6b33af9bd36f1f95e130fb6df75021959b8c41ed24439179515fbeb"
   license "BSD-3-Clause"
 
   # Check for the patched versions
@@ -12,7 +12,7 @@ class Bbtools < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4c9222ab91f71ddf62b069f47ca6b24bec6117d6de5a625aed73d9ca2895b0b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e96f4d0531fdc8352042812e97a9fa2fa38c051aa2cd6bfea55af9722d9eb345"
   end
 
   depends_on "openjdk"
