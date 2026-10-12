@@ -1,0 +1,40 @@
+diff -r -u a/mapmalloc.c b/mapmalloc.c
+--- a/mapmalloc.c	2005-02-20 00:00:00.000000000 +0800
++++ b/mapmalloc.c	2026-10-12 00:00:00.000000000 +0800
+@@ -434,6 +434,36 @@
+ }
+ #endif	/* notdef */
+ 
++#if defined __OHOS__
++/*
++ * OHOS does not let the data segment grow: brk() and sbrk() fail with ENOMEM
++ * from the very first call, while ex allocates its edit buffer with sbrk().
++ * Hand out contiguous memory from one large anonymous mapping instead.
++ */
++#define	CORE_ARENA_SIZE	((size_t)256 * 1024 * 1024)
++
++static	char *core_arena;
++static	size_t core_used;
++
++void *
++sbrk(intptr_t inc)
++{
++	if (core_arena == NULL)
++	{
++		core_arena = map(NULL, CORE_ARENA_SIZE);
++		if (core_arena == MAP_FAILED)
++		{
++			core_arena = NULL;
++			return (void *)-1;
++		}
++	}
++	if (core_used + (size_t)inc > CORE_ARENA_SIZE)
++		return (void *)-1;
++	core_used += (size_t)inc;
++	return core_arena + core_used - (size_t)inc;
++}
++#endif	/* __OHOS__ */
++
+ char *poolsbrk(intptr_t val) { return NULL; }
+ 
+ #endif	/* VMUNIX */
