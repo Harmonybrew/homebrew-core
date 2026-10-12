@@ -15,8 +15,7 @@ class DockerCompose < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f505a733479b4c4dfbcdd19166ad770da7928bc0dbf6bdc4f02561fb965670c0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "686752ba335ed96d38bea95f24657ca16994f733c896c6d56dbc0b9786ae71d4"
   end
 
   depends_on "go" => :build
