@@ -12,8 +12,7 @@ class Certstrap < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d19def689c4db11edd7dd508c36c73f1d7cc94909e1f40c3bb24cce3f79400a7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "191db0fe6d9c3355d475595f8719c134d7dca89bec8dbfc22d62f27fbf538683"
   end
 
   depends_on "go" => :build
