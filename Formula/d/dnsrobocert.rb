@@ -9,6 +9,10 @@ class Dnsrobocert < Formula
   revision 1
   head "https://github.com/adferrand/dnsrobocert.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0d47266da9521aaedc0a9122ecc1d7b82034e620dff183d7ab5177e03be2a7b"
+  end
+
   depends_on "rust" => :build
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
