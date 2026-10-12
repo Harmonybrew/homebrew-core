@@ -8,6 +8,10 @@ class Urlwatch < Formula
   license "BSD-3-Clause"
   revision 10
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5484d860ed3bdb18981a2b47913c52b37ae5d2886b0e2d67f36da66544589901"
+  end
+
   depends_on "certifi"
   depends_on "libyaml"
   depends_on "python@3.14"
