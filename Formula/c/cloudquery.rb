@@ -1,8 +1,8 @@
 class Cloudquery < Formula
   desc "Data movement tool to sync data from any source to any destination"
   homepage "https://www.cloudquery.io"
-  url "https://github.com/cloudquery/cloudquery/archive/refs/tags/cli-v6.43.0.tar.gz"
-  sha256 "6f817f48c91360e115b0b12aedc2b4b8b2f974c5441be577ac8ff7099a68c3af"
+  url "https://github.com/cloudquery/cloudquery/archive/refs/tags/cli-v6.47.0.tar.gz"
+  sha256 "6045f20d300519e61c50db16000877eac50e8da97e8aa1072e3f6d8850520ced"
   license "MPL-2.0"
   head "https://github.com/cloudquery/cloudquery.git", branch: "main"
 
@@ -12,8 +12,7 @@ class Cloudquery < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "554bb5d6680e81d5b04de4e38d5b4808afb65b1b7de0e231777d112e24aa7862"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "13c250a54791c5d0014d50381c78e3d674706a68bcbcf93a44f45e255e9a391c"
   end
 
   depends_on "go" => :build
