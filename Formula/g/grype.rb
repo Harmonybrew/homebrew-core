@@ -1,14 +1,13 @@
 class Grype < Formula
   desc "Vulnerability scanner for container images and filesystems"
   homepage "https://github.com/anchore/grype"
-  url "https://github.com/anchore/grype/archive/refs/tags/v0.119.0.tar.gz"
-  sha256 "be9c904938d9702e432e3c24ea2288913678af33968405980d2061d6159248b2"
+  url "https://github.com/anchore/grype/archive/refs/tags/v0.120.1.tar.gz"
+  sha256 "4e90b488a42818aaf40dc7119f85c533302953778f8fac96e281bed5d06c8a68"
   license "Apache-2.0"
   head "https://github.com/anchore/grype.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb0bdc41750e6cadede2b26ad02c1801d6dc006f039cb21d2943b3bf1ce9eb2f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "123fdbce05d9109a467b0129cd16c007d7dfe4bb6cfb7cfb97b0275463d32ee1"
   end
 
   depends_on "go" => :build
