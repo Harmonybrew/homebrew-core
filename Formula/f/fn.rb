@@ -1,14 +1,13 @@
 class Fn < Formula
   desc "Command-line tool for the fn project"
   homepage "https://fnproject.io"
-  url "https://github.com/fnproject/cli/archive/refs/tags/0.6.70.tar.gz"
-  sha256 "152d807a9d411490c3ca61cf5a8c36ea9d66965ab08973e10310b0594992eb73"
+  url "https://github.com/fnproject/cli/archive/refs/tags/0.6.71.tar.gz"
+  sha256 "766066f247a133b7204750409779fcf4f5f8782dbba1ff1c29300e3e84f9a1c6"
   license "Apache-2.0"
   head "https://github.com/fnproject/cli.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0df29507befa644216a09ba7b21bd6f853e578624184641e29549115e8b7197d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba666b3a6f472f9a8a5cd837f74ec8c9975339c02377fe015c62cf4602ae8dd3"
   end
 
   depends_on "go" => [:build, :test]
