@@ -9,6 +9,10 @@ class ShallowBackup < Formula
   revision 3
   head "https://github.com/alichtman/shallow-backup.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e7b2e41712a55fb3b3849ecca40626d084c243a1e69f153e4f9542893cfa383"
+  end
+
   depends_on "maturin" => :build # for `editor`
   depends_on "rust" => :build # for `editor`
   depends_on "python@3.14"
