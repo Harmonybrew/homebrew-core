@@ -6,14 +6,14 @@ class Twoping < Formula
   url "https://www.finnie.org/software/2ping/2ping-4.6.1.tar.gz"
   sha256 "c8352b6653c3194af1f869107655df3f98ab18b560e8bce86eabac08d73c72eb"
   license "MPL-2.0"
-  revision 1
+  revision 2
   head "https://github.com/rfinnie/2ping.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ddf4cb33f002c57448ef0981fe65e058c9193eea313cc2154b831dbda23014ec"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f8dfd17a801679396f8a4cc89b5039dfbf617d17d8b1adb1d43bdd39682270d"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   def install
     virtualenv_install_with_resources
