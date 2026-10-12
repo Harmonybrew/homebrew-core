@@ -7,8 +7,7 @@ class GiteaMcpServer < Formula
   head "https://gitea.com/gitea/gitea-mcp.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "329cc56f3157c7a32f6b502bd64363b2b4c725de29d89b3293c19aed204340dc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba6af2d435264e32a5b304245da4321b8d9844fa3c84019ddc6f9269260a35a2"
   end
 
   depends_on "go" => :build
