@@ -8,6 +8,10 @@ class Certsync < Formula
   license "MIT"
   revision 11
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b101e3a226677fc4ecf17f0e797694ea436b1c3b9ae981132ea27664fb6b4855"
+  end
+
   depends_on "rust" => :build # for dnspython > uv_build > maturin
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
