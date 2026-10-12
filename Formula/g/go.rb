@@ -1,13 +1,12 @@
 class Go < Formula
   desc "Open source programming language to build simple/reliable/efficient software"
   homepage "https://go.dev/"
-  url "https://go.dev/dl/go1.27.1.src.tar.gz"
-  mirror "https://fossies.org/linux/misc/go1.27.1.src.tar.gz"
-  sha256 "4e408abae126d916b6164627193f2c54f0e3ca1312d693b86db45f862ab238b1"
+  url "https://go.dev/dl/go1.27.2.src.tar.gz"
+  mirror "https://fossies.org/linux/misc/go1.27.2.src.tar.gz"
+  sha256 "03495da2ba64894d40f5c4992e49454fa78b50690604ff92b6afff5081b76e62"
   license "BSD-3-Clause"
   compatibility_version 11
   head "https://go.googlesource.com/go.git", branch: "master"
-  revision 3
 
   livecheck do
     url "https://go.dev/dl/?mode=json"
@@ -23,8 +22,7 @@ class Go < Formula
   end
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "237e8d78386cfb98dec86932a2e1aacc1457a48ed3011275f0e0cc309fef659a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3844254bc37130e718fa3b8925df0d2bccea3a570e83401797e81d756fdcafee"
   end
 
   on_macos do
