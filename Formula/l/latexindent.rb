@@ -1,12 +1,12 @@
 class Latexindent < Formula
   desc "Add indentation to LaTeX files"
   homepage "https://latexindentpl.readthedocs.io"
-  url "https://github.com/cmhughes/latexindent.pl/archive/refs/tags/V4.0.2.tar.gz"
-  sha256 "06b70cd1cc2ca6509c66a9f0a29a01d38ff22122b2fd559549f6df075bad1693"
+  url "https://github.com/cmhughes/latexindent.pl/archive/refs/tags/V4.0.3.tar.gz"
+  sha256 "80aef9350a404b03b2cb367e6f1321976b906aaa0ca61fcfaa4c82c82204bbf5"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b48b01e0963c8847107118221626dcbf1526c1897d4ab1d286cf21e747b7ef3f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "adb42ae4a99b93a220c7843255685e714e7f5dd4d7858e2939739013f3aad8bd"
   end
 
   depends_on "perl"
