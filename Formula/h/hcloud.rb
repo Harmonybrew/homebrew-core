@@ -1,8 +1,8 @@
 class Hcloud < Formula
   desc "Command-line interface for Hetzner Cloud"
   homepage "https://github.com/hetznercloud/cli"
-  url "https://github.com/hetznercloud/cli/archive/refs/tags/v1.69.0.tar.gz"
-  sha256 "0bd434b8a997479ae0f3760903a52e3df8ef766a6e7a335bedc2ed7e4267cde2"
+  url "https://github.com/hetznercloud/cli/archive/refs/tags/v1.70.1.tar.gz"
+  sha256 "5b8f1d258a2f96d65f0fbd26ce41b35e6d529432b4bde77fc8b26245d4d01a7d"
   license "MIT"
   head "https://github.com/hetznercloud/cli.git", branch: "main"
 
