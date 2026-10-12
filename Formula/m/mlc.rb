@@ -4,11 +4,11 @@ class Mlc < Formula
   url "https://github.com/becheran/mlc/archive/refs/tags/v1.2.2.tar.gz"
   sha256 "6584889f81406f905d38bf624815861948abe62a13259a7a6805a00109f89648"
   license "MIT"
+  revision 1
   head "https://github.com/becheran/mlc.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "267c96daea4af4d612d6779c8b2a8c421a25af36fe1da2bd41fe870d666532f0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "89036047625f5b82a7db6c1f79fac5988c49f27c98a3ea4258076b6f251d81f0"
   end
 
   # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
@@ -18,7 +18,13 @@ class Mlc < Formula
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
@@ -32,7 +38,7 @@ class Mlc < Formula
     # HarmonyOS: only the OHOS superenv shim overrides `-O0`.
     ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
 
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
 
     system "cargo", "install", *std_cargo_args
   end
