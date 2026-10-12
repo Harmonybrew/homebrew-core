@@ -9,6 +9,10 @@ class Drogon < Formula
   revision 1
   head "https://github.com/drogonframework/drogon.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7e5a343f8823f83bb87c1d45ae0b49edbd36809f9c9140a9301d7ee7f9caad7f"
+  end
+
   depends_on "cmake" => [:build, :test]
   depends_on "brotli"
   depends_on "c-ares"
