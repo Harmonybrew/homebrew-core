@@ -9,8 +9,7 @@ class ApacheFlinkCdc < Formula
   head "https://github.com/apache/flink-cdc.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b8377ad80668a3f154ab308010a61e97b23e3d06719c5a589a4d1913471d237"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ebd230109e42755e05ee305e183a8211fc55eab9db0cdf037081cb58d70d6df"
   end
 
   depends_on "apache-flink" => :test
