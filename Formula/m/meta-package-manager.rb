@@ -9,6 +9,10 @@ class MetaPackageManager < Formula
   license "GPL-2.0-or-later"
   head "https://github.com/kdeldycke/meta-package-manager.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "25dd47c72b797dca3cb7ff79147ecaf46aa2b2e14497a8e0ff968066f4c7f558"
+  end
+
   depends_on "rust" => :build
 
   depends_on "certifi" => :no_linkage
