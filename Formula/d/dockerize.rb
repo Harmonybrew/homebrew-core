@@ -7,8 +7,7 @@ class Dockerize < Formula
   head "https://github.com/jwilder/dockerize.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea467ce2cd3b2b8476cdfc5e6b396fd15cc7150753c318ece5f856fd1887df33"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0675d37f31c5a278d38d6cb704e60c5bb14f23acc2cf696d75d660190b643c63"
   end
 
   depends_on "go" => :build
