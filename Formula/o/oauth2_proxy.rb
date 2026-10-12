@@ -1,14 +1,13 @@
 class Oauth2Proxy < Formula
   desc "Reverse proxy for authenticating users via OAuth 2 providers"
   homepage "https://oauth2-proxy.github.io/oauth2-proxy/"
-  url "https://github.com/oauth2-proxy/oauth2-proxy/archive/refs/tags/v7.15.4.tar.gz"
-  sha256 "52e46276359e8e06cc53e9636f605784b9d6f21819c2592d07f9cf5c1eb78779"
+  url "https://github.com/oauth2-proxy/oauth2-proxy/archive/refs/tags/v7.15.5.tar.gz"
+  sha256 "cf8055fecef1f89bcc89834d3342009b4067e80b1994e6bb5c2456d8ff68995b"
   license "MIT"
   head "https://github.com/oauth2-proxy/oauth2-proxy.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3dcd8189a0642b26a390fdbe1ca012e14ff5158a0a8d0b85d808cb343439eb74"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3ff18b8b0c13724cf8fb34fcea2d04c931dafc3e82e10593dafc1f538340c65"
   end
 
   depends_on "go" => :build
