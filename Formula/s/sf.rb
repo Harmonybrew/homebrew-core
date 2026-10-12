@@ -1,8 +1,8 @@
 class Sf < Formula
   desc "Command-line toolkit for Salesforce development"
   homepage "https://developer.salesforce.com/tools/salesforcecli", browsed: "2026-09-05"
-  url "https://registry.npmjs.org/@salesforce/cli/-/cli-2.151.7.tgz"
-  sha256 "1a55421fa53c38d782f7c58825cd309ca1d5b63eec056bb1c12b7a1f61a8d58e"
+  url "https://registry.npmjs.org/@salesforce/cli/-/cli-2.153.5.tgz"
+  sha256 "a43eddcdce012f8356d32702bec5dc0d1fef77076f964911c67a2a94ec5eb532"
   license "BSD-3-Clause"
 
   livecheck do
