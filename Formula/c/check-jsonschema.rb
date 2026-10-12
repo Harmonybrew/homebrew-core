@@ -8,6 +8,10 @@ class CheckJsonschema < Formula
   license "Apache-2.0"
   head "https://github.com/python-jsonschema/check-jsonschema.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "65db081e1398c6ccafc55991498524c16a617e287733f9f5d8653b62ae7aca13"
+  end
+
   depends_on "rust" => :build # for regress
   depends_on "certifi" => :no_linkage
   depends_on "python@3.15"
