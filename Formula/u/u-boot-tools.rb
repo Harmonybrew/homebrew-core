@@ -11,6 +11,10 @@ class UBootTools < Formula
     regex(/href=.*?u-boot[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdd97669426da9125fccffa42a73cf7c078dbe46a2cec6db9d3d4b323d7a5c41"
+  end
+
   depends_on "coreutils" => :build # Makefile needs $(gdate)
   depends_on "openssl@3"
 
