@@ -6,8 +6,7 @@ class IcebergCli < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e343b3c25e2d6c2f0c2c7bbf87c44865d9f58952e5c4f1549d67fa42d63187f4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a383ee3db567f068309ae11b030c19bce4e6fa68e342ed8d50f787bf1cd11dcc"
   end
 
   depends_on "go" => :build
