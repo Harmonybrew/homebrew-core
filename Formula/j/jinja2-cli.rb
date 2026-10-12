@@ -8,6 +8,10 @@ class Jinja2Cli < Formula
   license "BSD-2-Clause"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e36aeceb1859dc0984641344cb3903cb0772a600e9431662105c5ddc15bb976"
+  end
+
   depends_on "rust" => :build
   depends_on "libyaml"
   depends_on "python@3.14"
