@@ -6,6 +6,10 @@ class SqlxCli < Formula
   license any_of: ["Apache-2.0", "MIT"]
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f538df5b599f7ef8b11eb9e45f20616f463aaf88fdf7cfd7e83f432719904642"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
