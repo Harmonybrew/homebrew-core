@@ -7,8 +7,7 @@ class Railway < Formula
   head "https://github.com/railwayapp/cli.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "34fcf160c97671e1d08a2ef2d2b0aa1de9da4f47a09eb76e44064dd6e420610b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "37eaa8b1ab5ea01e4ec5bcab502b64060d532d7a56eb42f5230441fde29ee306"
   end
 
   depends_on "rust" => :build
