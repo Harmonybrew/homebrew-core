@@ -1,10 +1,9 @@
 class Jetty < Formula
   desc "Java servlet engine and webserver"
   homepage "https://jetty.org/"
-  url "https://search.maven.org/remotecontent?filepath=org/eclipse/jetty/jetty-home/12.1.13/jetty-home-12.1.13.tar.gz"
-  sha256 "14179049118d492b6b91f52d0f0d7d26f26af747ac8defe7a41fdd0a1bbab775"
+  url "https://search.maven.org/remotecontent?filepath=org/eclipse/jetty/jetty-home/12.1.14/jetty-home-12.1.14.tar.gz"
+  sha256 "f269b7b98691a48647e54ca5bce9d1042c0eb5f12a0887879974f418f70baa23"
   license any_of: ["Apache-2.0", "EPL-2.0"]
-  revision 1
 
   livecheck do
     url "https://search.maven.org/remotecontent?filepath=org/eclipse/jetty/jetty-home/maven-metadata.xml"
@@ -12,8 +11,7 @@ class Jetty < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "94c63a448084f116c88ab1bcd25f75e6d4ca29a404986f0e4b9a2a97bc993d4b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "df6507292b6fdef25cfade8b5b0d334e2eed7c077d76073b6389cd1897a28fc7"
   end
 
   depends_on "openjdk"
