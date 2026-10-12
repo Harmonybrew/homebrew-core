@@ -8,6 +8,10 @@ class Litecli < Formula
   license "BSD-3-Clause"
   revision 3
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6952d27a5659c66da2d6439784f20e4e5f292082ee5e70b667673c88ce11dafe"
+  end
+
   depends_on "rust" => :build # for jiter
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
