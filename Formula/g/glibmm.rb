@@ -15,8 +15,7 @@ class Glibmm < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bbb2afd79248722f306eea7be779e884456f6b7ee4ad47b3bfbaf1ab99c14ced"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f264b5a9e03e9f82bf4614f5b2121a386745492213913e2a4c88103f458cd03f"
   end
 
   depends_on "meson" => :build
