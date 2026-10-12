@@ -8,6 +8,10 @@ class Sqlite3ToMysql < Formula
   license "MIT"
   head "https://github.com/techouse/sqlite3-to-mysql.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3adec9c2b6c487f83f7eb7aa6bd13e6b37db57731b0db3fe0e972bc5a4046ca"
+  end
+
   depends_on "python@3.15"
 
   uses_from_macos "sqlite"
