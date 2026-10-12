@@ -29,6 +29,10 @@ class Ruby < Formula
     regex(/href=.*?ruby[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "548a0e20608c6df4a32d80ec7b5aff708e1a6aaefb13e0864eec84495dd65d7d"
+  end
+
   head do
     url "https://github.com/ruby/ruby.git", branch: "master"
 
