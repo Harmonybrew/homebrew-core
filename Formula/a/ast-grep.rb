@@ -1,15 +1,13 @@
 class AstGrep < Formula
   desc "Code searching, linting, rewriting"
   homepage "https://ast-grep.github.io/"
-  url "https://github.com/ast-grep/ast-grep/archive/refs/tags/0.45.3.tar.gz"
-  sha256 "0ad252ce2535493e105bd4b2dd6db2829439732d15599825aecb0b02fc9e606f"
+  url "https://github.com/ast-grep/ast-grep/archive/refs/tags/0.50.0.tar.gz"
+  sha256 "530ecaf2d9d048bd6aa07645d1c273ea2eded0a0707c7a807240063fc7bcf88f"
   license "MIT"
-  revision 1
   head "https://github.com/ast-grep/ast-grep.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "053dbd956b6228a00d36a6f5ad0c42a891cf6a33687a6a1dd99e447ff52036ce"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e2739f9c7ede2fbadd4abb68cadb5ba03b8cb3b9610e2b1f6e2dc8cf2211461"
   end
 
   depends_on "rust" => :build
