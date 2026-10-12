@@ -16,6 +16,10 @@ class Leetup < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "518159b94c28e282c6789b4086bc609bde8e79f1e4f01d37d36dc309b4c9f429"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
