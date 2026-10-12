@@ -1,14 +1,13 @@
 class Nerdlog < Formula
   desc "TUI log viewer with timeline histogram and no central server"
   homepage "https://dmitryfrank.com/projects/nerdlog/article"
-  url "https://github.com/dimonomid/nerdlog/archive/refs/tags/v1.12.0.tar.gz"
-  sha256 "67cb9bcac2ae8c5fdd0b43232b1ef48c9d3966ba6b1b246fddd3154b31aa1f86"
+  url "https://github.com/dimonomid/nerdlog/archive/refs/tags/v1.13.0.tar.gz"
+  sha256 "425acc1b3461de136645040ba07153ee8157c58792c4983aec79240bcec2ccbd"
   license "BSD-2-Clause"
   head "https://github.com/dimonomid/nerdlog.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce2a15692fa890fdebf1b4d6a0088ef4995e6dadf5b6df708c78645a217ca5ba"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b69e4f500f3b282c2b642e8269180f815926c44365c8d6c11190b352bb708e6"
   end
 
   depends_on "go" => :build
