@@ -1,10 +1,9 @@
 class Solhint < Formula
   desc "Linter for Solidity code"
   homepage "https://protofire.github.io/solhint/"
-  url "https://registry.npmjs.org/solhint/-/solhint-6.2.4.tgz"
-  sha256 "c3060df2c802f344bfcdde6d5181aae393baa16f0fa5e29022a0168fc4d5baf6"
+  url "https://registry.npmjs.org/solhint/-/solhint-6.2.5.tgz"
+  sha256 "1cf4d8f03a5600e171fad6147e603ddd5672f3763abacdc8f2412dea40ab435e"
   license "MIT"
-  revision 1
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "3c484c4403cf3b4bb132b10557b468be503ead487e1b6d111c1dd3234374e920"
