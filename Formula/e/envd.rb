@@ -1,14 +1,13 @@
 class Envd < Formula
   desc "Reproducible development environment for AI/ML"
   homepage "https://envd.tensorchord.ai"
-  url "https://github.com/tensorchord/envd/archive/refs/tags/v1.3.5.tar.gz"
-  sha256 "a356b852f6a3c808666cd9e1afcebcc183c59f1b9f755291005cead411dc53d1"
+  url "https://github.com/tensorchord/envd/archive/refs/tags/v1.3.6.tar.gz"
+  sha256 "795776d46263d2a21312cd3b4eabc6d3cc19560f82b02aee1dd066045eb7b5d2"
   license "Apache-2.0"
   head "https://github.com/tensorchord/envd.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "19031d68f0478a92ab13a044c662c4e17302fd1108916c60127878621787c31e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff99f3b6986bc3f65c638a52b6881cf38525e32208e290868da33354f46dcbcf"
   end
 
   depends_on "go" => :build
