@@ -6,6 +6,10 @@ class Observerward < Formula
   license "GPL-3.0-only"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ed03f8d792232f615e1a6ef5ae83770234a4ce140d51775127594ae45fa0f0d"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "protobuf" => :build
   depends_on "rust" => :build
