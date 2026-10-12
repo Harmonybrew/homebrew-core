@@ -9,6 +9,10 @@ class SlitherAnalyzer < Formula
   revision 2
   head "https://github.com/crytic/slither.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bbfe60b0e8f05f1419895c76d2171d55ff0128a6535d0d63456033aa79a6644e"
+  end
+
   depends_on "rust" => :build # for cbor2
   depends_on "certifi" => :no_linkage
   depends_on "pydantic" => :no_linkage
