@@ -1,26 +1,45 @@
 class Gerust < Formula
   desc "Project generator for Rust backend projects"
   homepage "https://gerust.rs/"
-  url "https://github.com/mainmatter/gerust/archive/refs/tags/v0.0.6.tar.gz"
-  sha256 "1036cc5461e91f775bf499575f2352cba8a91ac2c97d2b312bdc19601d300038"
   license "MIT"
-  head "https://github.com/mainmatter/gerust.git", branch: "main"
+  revision 1
+
+  stable do
+    url "https://github.com/mainmatter/gerust/archive/refs/tags/v0.0.6.tar.gz"
+    sha256 "1036cc5461e91f775bf499575f2352cba8a91ac2c97d2b312bdc19601d300038"
+
+    depends_on "openssl@3"
+  end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dc634d7b8a7eb2b151dbf7ca50bcd8d31816916914a4ad379c59828fba8e5399"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6cf8970c99e0c3b6fcc1ac7fb23794ad1a29d2bb45ee89caf3d2b32dba07477f"
+  end
+
+  head do
+    url "https://github.com/mainmatter/gerust.git", branch: "main"
+
+    depends_on "aws-lc"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    if build.stable?
+      ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    else
+      ENV["AWS_LC_SYS_USE_SYSTEM"] = "1"
+    end
 
     system "cargo", "install", *std_cargo_args
   end
