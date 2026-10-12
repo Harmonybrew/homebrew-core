@@ -8,7 +8,7 @@ class AircrackNg < Formula
     "GPL-2.0-or-later",
     "GPL-2.0-or-later" => { with: "cryptsetup-OpenSSL-exception" },
   ]
-  revision 3
+  revision 4
 
   livecheck do
     url :homepage
@@ -16,8 +16,7 @@ class AircrackNg < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a238d155a1227657baf70e3f4b3cda1870c2856d26452161c9a4329255156fdb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d547cf407d90fc8baf9c0c5953502605ef3d3085c3107e16a90b85ef0a66f3fa"
   end
 
   depends_on "autoconf" => :build
@@ -53,7 +52,11 @@ class AircrackNg < Formula
 
   # Remove root requirement from OUI update script. See:
   # https://github.com/Homebrew/homebrew/pull/12755
-  patch :DATA
+  patch do
+    url "https://raw.githubusercontent.com/Homebrew/homebrew-core/ea8bad7b/Patches/aircrack-ng/remove-root-requirement.patch"
+    sha256 "8e40c434c77ce46710993f152c045d08500be21f0683d7b0da7a81f16c96bb2c"
+    type :unofficial
+  end
 
   deny_network_access!
 
@@ -78,33 +81,3 @@ class AircrackNg < Formula
     assert_match expected_simd, shell_output("#{bin}/aircrack-ng --simd-list")
   end
 end
-
-__END__
---- a/scripts/airodump-ng-oui-update
-+++ b/scripts/airodump-ng-oui-update
-@@ -20,25 +20,6 @@ fi
-
- AIRODUMP_NG_OUI="${OUI_PATH}/airodump-ng-oui.txt"
- OUI_IEEE="${OUI_PATH}/oui.txt"
--USERID=""
--
--
--# Make sure the user is root
--if [ x"`which id 2> /dev/null`" != "x" ]
--then
--	USERID="`id -u 2> /dev/null`"
--fi
--
--if [ x$USERID = "x" -a x$(id -ru) != "x" ]
--then
--	USERID=$(id -ru)
--fi
--
--if [ x$USERID != "x" -a x$USERID != "x0" ]
--then
--	echo Run it as root ; exit ;
--fi
--
-
- if [ ! -d "${OUI_PATH}" ]; then
- 	mkdir -p ${OUI_PATH}
