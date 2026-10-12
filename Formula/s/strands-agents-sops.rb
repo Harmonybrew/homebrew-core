@@ -8,6 +8,10 @@ class StrandsAgentsSops < Formula
   license "Apache-2.0"
   head "https://github.com/strands-agents/agent-sop.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c7b0f43b7da9d4e705c5f024917f23de958579b6bc24bedd8352244b6fe36c2"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "pydantic" => :no_linkage
