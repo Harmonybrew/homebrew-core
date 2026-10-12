@@ -7,8 +7,7 @@ class Oasis < Formula
   head "https://github.com/oasisprotocol/cli.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9be856709455d474303d89ab0251de6e3a537861dbd4cc76ce13ef2041307869"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cea57865fcc8ac043e87083ace58ce3e548c59b3909da9f4575ed703445cf647"
   end
 
   depends_on "go" => :build
