@@ -7,8 +7,7 @@ class Pyscn < Formula
   head "https://github.com/ludo-technologies/pyscn.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2745ac42d257bfa1a177461f27ab77dce53e7061728356c6e8db45bdb21447c4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2274899c016d740ba36c92302b8516ed5b80c58db5abd541aca2d3bc855f9b7"
   end
 
   depends_on "go" => :build
