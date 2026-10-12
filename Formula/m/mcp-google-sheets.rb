@@ -8,6 +8,10 @@ class McpGoogleSheets < Formula
   license "MIT"
   revision 3
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb31e477d47b604104dd9658be15fccc9bca2870ba1811bf1bf6c9f6716f1fc0"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "pydantic" => :no_linkage
