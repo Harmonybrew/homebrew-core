@@ -9,6 +9,10 @@ class Tvnamer < Formula
   revision 15
   head "https://github.com/dbr/tvnamer.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d63e356b80bd8e31de607ac6d6fa76c53430cc1469f7de8d3cf42779e6f83f7c"
+  end
+
   depends_on "certifi"
   depends_on "python@3.14"
 
