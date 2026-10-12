@@ -2,14 +2,13 @@ class Eksctl < Formula
   desc "Simple command-line tool for creating clusters on Amazon EKS"
   homepage "https://eksctl.io"
   url "https://github.com/eksctl-io/eksctl.git",
-      tag:      "0.230.0",
-      revision: "6ee3b761771c4ae78c76c82bbf2ea168afd61a9e"
+      tag:      "0.231.0",
+      revision: "f671416a1ca0f8eb407dd0056de22044283926b2"
   license "Apache-2.0"
   head "https://github.com/eksctl-io/eksctl.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8aaad952340b5475dc3b6f6506255ee7f7a62960092c4d2e34b7e9af92b9cca0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec97630ee718b5a4332d91d57be209c0b3790c43e2711f01d4823552105dcc8b"
   end
 
   depends_on "go" => :build
