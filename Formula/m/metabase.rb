@@ -14,8 +14,7 @@ class Metabase < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "798b7541d3c0b1b9d2cdbb6046da91dd7e11e7d80e0f92de6ba34714277b1db8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "90c15a9d9244f1c3b56d3b224de30e285456400e57b6c4cae1f7ddd484878650"
   end
 
   depends_on "openjdk"
