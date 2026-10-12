@@ -11,8 +11,7 @@ class Jetty < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "94c63a448084f116c88ab1bcd25f75e6d4ca29a404986f0e4b9a2a97bc993d4b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "df6507292b6fdef25cfade8b5b0d334e2eed7c077d76073b6389cd1897a28fc7"
   end
 
   depends_on "openjdk"
