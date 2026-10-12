@@ -11,6 +11,10 @@ class Websocat < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "50c4a7722963036ad11b66be8d0651323f8ee5e281b5c5b6dec8be35fb2407b8"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
