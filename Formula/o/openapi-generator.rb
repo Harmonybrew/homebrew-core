@@ -1,10 +1,9 @@
 class OpenapiGenerator < Formula
   desc "Generate clients, server & docs from an OpenAPI spec (v2, v3)"
   homepage "https://openapi-generator.tech/"
-  url "https://search.maven.org/remotecontent?filepath=org/openapitools/openapi-generator-cli/7.25.0/openapi-generator-cli-7.25.0.jar"
-  sha256 "41ce4f6b07f196676439d710759fa1ced7a08066d06ff1bf314681470289efae"
+  url "https://search.maven.org/remotecontent?filepath=org/openapitools/openapi-generator-cli/7.26.0/openapi-generator-cli-7.26.0.jar"
+  sha256 "1760050094997b9cc790cc1350be095f15da8c08a996b184d3eadc4ccda5e35e"
   license "Apache-2.0"
-  revision 1
 
   livecheck do
     url "https://search.maven.org/remotecontent?filepath=org/openapitools/openapi-generator-cli/maven-metadata.xml"
@@ -12,7 +11,7 @@ class OpenapiGenerator < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "32078f14d89b7d975efd0b4832c047341f9e7c8a8488cfd1672174d0bfbb69f2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa5d9b51cce5ada301871daeea79d422335ea8dacfd2e40cfa6e7d9b54b070bf"
   end
 
   head do
