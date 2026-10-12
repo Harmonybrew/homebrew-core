@@ -9,6 +9,10 @@ class Wtfis < Formula
   revision 2
   head "https://github.com/pirxthepilot/wtfis.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ae565b3336ef2c0b468c27a453a10c5d4accec49129759c6bcc0eb1b0250b1e"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.14"
