@@ -6,32 +6,42 @@ class PythonPackaging < Formula
   url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
   sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
   license any_of: ["Apache-2.0", "BSD-2-Clause"]
+  revision 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8dbd3d8204067235b4787e3851e402d6f94489a432e4b7070b3c29b0b22806ea"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a3a8438713d2ca0d064ca51899151f06da5799699f8861f22f6de92d4dc754ab"
   end
 
-  depends_on "python@3.13" => [:build, :test]
-  depends_on "python@3.14" => [:build, :test]
+  depends_on "python@3.15" => [:build, :test]
 
   allow_network_access! :build
 
-  def pythons
-    deps.map(&:to_formula)
-        .select { |f| f.name.start_with?("python@") }
-        .map { |f| f.opt_libexec/"bin/python" }
-  end
-
   def install
-    pythons.each do |python|
-      system python, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."
+    system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."
+
+    # Pure python installation can be used on different Python versions
+    # Add symlinks to use on all externally-managed pythons
+    extra_pythons = Keg.for(python3).to_formula.versioned_formulae.select { |f| f.version >= "3.12" }
+    extra_site_packages_list = extra_pythons.map { |f| lib/"python#{f.version.major_minor}/site-packages" }
+    extra_site_packages_list << (lib/"python#{Formula["python-freethreading"].version.major_minor}t/site-packages")
+    site_packages = prefix/Language::Python.site_packages(python3)
+    site_packages.find.select(&:file?).each do |path|
+      extra_site_packages_list.each do |extra_site_packages|
+        (extra_site_packages/path.relative_path_from(site_packages)).dirname.install_symlink path
+      end
     end
   end
 
   test do
-    pythons.each do |python|
-      system python, "-c", "import packaging"
-    end
+    system python3, "-c", <<~PYTHON
+      from packaging.version import Version, parse
+      v1 = parse("1.0a5")
+      v2 = Version("1.0")
+      assert v1 < v2
+    PYTHON
+
+    # Check that the wheel is safe to use on all pythons
+    wheel = prefix/Language::Python.site_packages(python3)/"packaging-#{version}.dist-info/WHEEL"
+    assert_match(/^Tag: py3-none-any$/, wheel.read)
   end
 end
