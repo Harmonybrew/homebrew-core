@@ -8,6 +8,10 @@ class Beanquery < Formula
   license "GPL-2.0-only"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "60646092c2d1caf9e42596bd3a911e7465325c74105c53bccc1637cac13351e6"
+  end
+
   depends_on "bison" => :build # for beancount
   depends_on "meson" => :build
   depends_on "ninja" => :build
