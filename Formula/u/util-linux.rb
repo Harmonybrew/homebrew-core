@@ -24,10 +24,6 @@ class UtilLinux < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1100d9a4b23d1bd5ae894a1e654399ec5c420e8639673bc79c9f489f4867fe4"
-  end
-
   keg_only :shadowed_by_macos, "macOS provides the uuid.h header"
 
   depends_on "pkgconf" => :build
@@ -36,7 +32,12 @@ class UtilLinux < Formula
   uses_from_macos "ncurses"
   uses_from_macos "sqlite"
 
-  depends_on "gettext"
+  on_macos do
+    depends_on "gettext" # for libintl
+  end
+
+  # OHOS: the libc has no libintl, so gettext is needed at runtime there too.
+  depends_on "gettext" if OS.ohos?
 
   on_linux do
     depends_on "readline"
@@ -55,29 +56,21 @@ class UtilLinux < Formula
     sha256 "2fb01154faa3fd8b0fce27eb88049ed9c8f839e706e412399c19c087f7f3b5e1"
   end
 
-  # OHOS compatibility patches:
-  #   shells.c     → stub getusershell/setusershell/endusershell (libc missing)
-  #   ipc*.c       → mq_* functions unavailable (header exists, libc lacks them)
-  #   lsmem/chmem  → versionsort glibc extension stub
-  #   lsfd/file.c  → mqueue probe unavailable on OHOS
-  patch do
-    file "Patches/util-linux/0001-adapt-to-ohos.patch"
+  if OS.ohos?
+    # OHOS compatibility patches:
+    #   shells.c     → stub getusershell/setusershell/endusershell (libc missing)
+    #   ipc*.c       → mq_* functions unavailable (header exists, libc lacks them)
+    #   lsmem/chmem  → versionsort glibc extension stub
+    #   lsfd/file.c  → mqueue probe unavailable on OHOS
+    patch do
+      file "Patches/util-linux/0001-adapt-to-ohos.patch"
+    end
   end
 
+  deny_network_access!
+
   def install
-    # Bypass gtk-doc dependency
-    ENV["GTKDOCIZE"] = "/bin/true"
-
-    # versionsort and strverscmp are glibc extensions; OHOS libc doesn't provide them.
-    # Fall back to POSIX alphasort / strcmp (no version-sort semantics, but compiles).
-    ENV.append_to_cflags "-Dversionsort=alphasort"
-    ENV.append_to_cflags "-Dstrverscmp=strcmp"
-
-    args = %W[
-      --disable-silent-rules
-      --disable-asciidoc
-      --with-bashcompletiondir=#{bash_completion}
-    ]
+    args = %W[--disable-silent-rules --disable-asciidoc --with-bashcompletiondir=#{bash_completion}]
 
     if OS.mac?
       # Support very old ncurses used on macOS 13 and earlier
@@ -92,39 +85,34 @@ class UtilLinux < Formula
       args << "--disable-libmount" # does not build on macOS
       args << "--enable-libuuid" # conflicts with ossp-uuid
     else
-      # OHOS / Linux: let configure auto-detect what can build.
-      # Only disable things that are guaranteed to fail at compile time
-      # or would conflict with other packages.
-
-      # ---- Libraries ----
-      args << "--enable-libuuid" # conflicts with ossp-uuid
-      args << "--disable-liblastlog2"
-
-      # ---- PAM-dependent (login/auth) ----
+      args << "--disable-use-tty-group" # Fix chgrp: changing group of 'wall': Operation not permitted
+      args << "--disable-kill" # Conflicts with coreutils.
+      args << "--without-systemd" # Do not install systemd files
+      args << "--disable-chfn-chsh"
       args << "--disable-login"
       args << "--disable-su"
       args << "--disable-runuser"
-      args << "--disable-chfn-chsh"
+      args << "--disable-makeinstall-chown"
+      args << "--disable-makeinstall-setuid"
+      args << "--without-python"
+    end
+
+    if OS.ohos?
+      # OHOS: `versionsort` and `strverscmp` are glibc extensions the OHOS libc lacks;
+      # fall back to POSIX `alphasort`/`strcmp` so the call sites still compile.
+      ENV.append_to_cflags "-Dversionsort=alphasort"
+      ENV.append_to_cflags "-Dstrverscmp=strcmp"
+
+      # OHOS: only build what the OHOS libc can support, and avoid conflicting
+      # with other formulae.
+      args << "--enable-libuuid"          # conflicts with ossp-uuid
+      args << "--disable-liblastlog2"
       args << "--disable-sulogin"
       args << "--disable-nologin"
       args << "--disable-newgrp"
       args << "--disable-vipw"
-
-      # ---- Compile failures on OHOS ----
-      args << "--disable-wall"          # getutxent() returns int instead of struct utmpx*
-
-      # ---- Conflicts ----
-      args << "--disable-kill"         # conflicts with coreutils
-
-      # ---- Install-time hardening (no setuid on OHOS) ----
-      args << "--disable-use-tty-group"
-      args << "--disable-makeinstall-chown"
-      args << "--disable-makeinstall-setuid"
-
-      # ---- Systemd / udev / python (not on OHOS) ----
-      args << "--without-systemd"
+      args << "--disable-wall"            # getutxent() returns int instead of struct utmpx *
       args << "--without-udev"
-      args << "--without-python"
     end
 
     system "./configure", *args, *std_configure_args
@@ -135,11 +123,31 @@ class UtilLinux < Formula
   end
 
   def caveats
-    if OS.linux?
+    linux_only_bins = %w[
+      addpart agetty
+      blkdiscard blkzone blockdev
+      chcpu chmem choom chrt ctrlaltdel
+      delpart dmesg
+      eject
+      fallocate fdformat fincore findmnt fsck fsfreeze fstrim
+      hwclock
+      ionice ipcrm ipcs
+      kill
+      last ldattach losetup lsblk lscpu lsipc lslocks lslogins lsmem lsns
+      mount mountpoint
+      nsenter
+      partx pivot_root prlimit
+      raw readprofile resizepart rfkill rtcwake
+      script scriptlive setarch setterm sulogin swapoff swapon switch_root
+      taskset
+      umount unshare utmpdump uuidd
+      wall wdctl
+      zramctl
+    ]
+    on_macos do
       <<~EOS
-        Some util-linux kernel-dependent components may not work if the
-        kernel or hardware does not support them (e.g. /proc, /sys,
-        /dev/rtc, PAM, etc.).
+        The following tools are not supported for macOS, and are therefore not included:
+        #{Formatter.columns(linux_only_bins)}
       EOS
     end
   end
