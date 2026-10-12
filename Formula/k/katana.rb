@@ -7,8 +7,7 @@ class Katana < Formula
   head "https://github.com/projectdiscovery/katana.git", branch: "dev"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8cee6719ba03e18859d1da8e6e2d55773abfecba3279b5080343e46d22146c37"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d19c645a608b520315d95ad531f387776e08a9122b188e820bc0d065187449d6"
   end
 
   depends_on "go" => :build
