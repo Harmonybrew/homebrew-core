@@ -8,6 +8,10 @@ class Sshuttle < Formula
   license "LGPL-2.1-or-later"
   head "https://github.com/sshuttle/sshuttle.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "826a3b20b41a275aef2b33bb3a39ae6697df7697d4da48beaee939dd966ec622"
+  end
+
   depends_on "python@3.15"
 
   def install
