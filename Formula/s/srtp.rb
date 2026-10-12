@@ -13,6 +13,10 @@ class Srtp < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "142d13d44fa14d6248ba10b45ef080b8937dda97fb1dbc5f604f1483ea432ba7"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "openssl@4"
 
