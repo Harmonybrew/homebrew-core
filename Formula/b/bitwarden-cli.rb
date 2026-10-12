@@ -1,8 +1,8 @@
 class BitwardenCli < Formula
   desc "Secure and free password manager for all of your devices"
   homepage "https://bitwarden.com/"
-  url "https://github.com/bitwarden/clients/archive/refs/tags/cli-v2026.9.0.tar.gz"
-  sha256 "e62ee385ae1256521f85646cfe35372c6580949f353d35642c41b51ea74bc786"
+  url "https://github.com/bitwarden/clients/archive/refs/tags/cli-v2026.9.1.tar.gz"
+  sha256 "05e4d8ac066fe3b49b309d465873c5be76f1694277bf50af0d75913d25029cde"
   license "GPL-3.0-only"
   head "https://github.com/bitwarden/clients.git", branch: "main"
 
@@ -12,7 +12,7 @@ class BitwardenCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aae5ff0cd59d0464e75d0e250738f56908c5c87fa992b364267aa60161b86ae8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "121b52f520e4b5bc3e813940711eac594851703fa7f434cb1076724df19a24d1"
   end
 
   depends_on "node"
