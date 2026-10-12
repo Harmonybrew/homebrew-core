@@ -11,6 +11,10 @@ class Wabt < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2705174cf906889ce9cb290a662aec46f816aeb521be5ff3f0db17210b5250e5"
+  end
+
   depends_on "cmake" => :build
   depends_on "openssl@4"
 
