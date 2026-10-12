@@ -8,6 +8,10 @@ class Virtualenv < Formula
   license "MIT"
   head "https://github.com/pypa/virtualenv.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2e9f2281daf520bf7507354ed5feb142d9d864e34a4184849b53cc1db959830"
+  end
+
   depends_on "python@3.15"
 
   resource "distlib" do
