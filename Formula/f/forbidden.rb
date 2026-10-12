@@ -9,6 +9,10 @@ class Forbidden < Formula
   revision 8
   head "https://github.com/ivan-sincek/forbidden.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "996a23255f158ca293d6b79f86805cc7dd0f2db1846a97fdb00fe5419bda7541"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "cffi" => :no_linkage
   depends_on "cryptography" => :no_linkage
