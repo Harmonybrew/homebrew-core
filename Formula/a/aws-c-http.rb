@@ -6,6 +6,10 @@ class AwsCHttp < Formula
   license "Apache-2.0"
   compatibility_version 3
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "28107a5e45b3309f7fe734dbbe021882df63bd58141322ed80125be0adff80dc"
+  end
+
   depends_on "cmake" => :build
   depends_on "aws-c-cal"
   depends_on "aws-c-common"
