@@ -7,8 +7,7 @@ class K8sgpt < Formula
   head "https://github.com/k8sgpt-ai/k8sgpt.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6f7120f8fa8da7b91ef3ba6c63967fbed8daa63d3cf2f1f538a01afd630ccbd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "56603ae1bac9b7bf2849aecdd2cf70328b0fb9fb4c15cc4cd93adcd7bbe91952"
   end
 
   depends_on "go" => :build
