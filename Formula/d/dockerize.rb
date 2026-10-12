@@ -1,14 +1,13 @@
 class Dockerize < Formula
   desc "Utility to simplify running applications in docker containers"
   homepage "https://github.com/jwilder/dockerize"
-  url "https://github.com/jwilder/dockerize/archive/refs/tags/v0.15.1.tar.gz"
-  sha256 "6719249089aa1dba9815421a70559cdefab86d633647fbcdecc3aea7b5698beb"
+  url "https://github.com/jwilder/dockerize/archive/refs/tags/v0.15.2.tar.gz"
+  sha256 "284de769d51bd97da1c4f0ae2f20fc5194385b0a820d893cb4e92bd8e1a29511"
   license "MIT"
   head "https://github.com/jwilder/dockerize.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea467ce2cd3b2b8476cdfc5e6b396fd15cc7150753c318ece5f856fd1887df33"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0675d37f31c5a278d38d6cb704e60c5bb14f23acc2cf696d75d660190b643c63"
   end
 
   depends_on "go" => :build
