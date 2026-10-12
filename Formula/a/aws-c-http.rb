@@ -1,15 +1,13 @@
 class AwsCHttp < Formula
   desc "C99 implementation of the HTTP/1.1 and HTTP/2 specifications"
   homepage "https://github.com/awslabs/aws-c-http"
-  url "https://github.com/awslabs/aws-c-http/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "ae992d9f24a88430cdd4b7538fab565e71faedb1f156f38d6a74f2a77269417f"
+  url "https://github.com/awslabs/aws-c-http/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "1540c7b51be730ee1efecabe2b6fc95c5021ab3458a8da98beb12bfd3e8eb6e9"
   license "Apache-2.0"
-  revision 1
-  compatibility_version 2
+  compatibility_version 3
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a9b8e0c921a4ef714b8118dab4897566cc66232563d99dfa96adc7b03b6f04a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "28107a5e45b3309f7fe734dbbe021882df63bd58141322ed80125be0adff80dc"
   end
 
   depends_on "cmake" => :build
@@ -18,13 +16,14 @@ class AwsCHttp < Formula
   depends_on "aws-c-compression"
   depends_on "aws-c-io"
 
-  on_macos do
-    depends_on "openssl@3"
-    depends_on "s2n"
-  end
+  deny_network_access!
 
   def install
-    system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args
+    args = ["-DBUILD_SHARED_LIBS=ON"]
+    # Avoid linkage to OpenSSL
+    args << "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac?
+
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end
