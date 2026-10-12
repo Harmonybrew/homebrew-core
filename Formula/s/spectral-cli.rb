@@ -1,12 +1,12 @@
 class SpectralCli < Formula
   desc "JSON/YAML linter and support OpenAPI v3.1/v3.0/v2.0, and AsyncAPI v2.x"
   homepage "https://stoplight.io/open-source/spectral"
-  url "https://registry.npmjs.org/@stoplight/spectral-cli/-/spectral-cli-6.16.3.tgz"
-  sha256 "12e15e818dbaa8a148fa72030e5f9f9b87a0383794c9b5f8e934f63dd12a95f2"
+  url "https://registry.npmjs.org/@stoplight/spectral-cli/-/spectral-cli-6.17.0.tgz"
+  sha256 "fdff616155068111f5fe00cd06ae8fdb640630f1082ad1e59187d466af7039bf"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "66ee7420036b9e7888c5cbe67f22158bc6d48b0e7e38e82bfdda1e1d53b75d1f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd98073d2d84fe4e8b7252d01b40a78a686b3daa2db56ebfcfea8531661efe22"
   end
 
   depends_on "node"
