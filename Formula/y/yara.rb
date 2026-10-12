@@ -4,7 +4,7 @@ class Yara < Formula
   url "https://github.com/VirusTotal/yara/archive/refs/tags/v4.5.8.tar.gz"
   sha256 "c322414975ff6f701149856613afdcd92a7e6939c284c798ae3c85618197efaa"
   license "BSD-3-Clause"
-  revision 1
+  revision 2
   head "https://github.com/VirusTotal/yara.git", branch: "master"
 
   # Upstream sometimes creates releases that use a stable tag (e.g., `v1.2.3`)
@@ -16,8 +16,7 @@ class Yara < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3129272aa76f14e8bc459859363093cc285a25049867aab263c8c7a32a60df14"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4eeaf639ff783c360fda677a76d7abee8c6d3d08a0be1c9f9835d523775880c"
   end
 
   depends_on "autoconf" => :build
@@ -26,7 +25,7 @@ class Yara < Formula
   depends_on "pkgconf" => :build
   depends_on "jansson"
   depends_on "libmagic"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "protobuf-c"
 
   def install
