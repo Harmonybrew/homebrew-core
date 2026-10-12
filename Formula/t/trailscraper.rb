@@ -9,6 +9,10 @@ class Trailscraper < Formula
   revision 4
   head "https://github.com/flosell/trailscraper.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e0807559f621e67bf6256c0aa92b3289799d2541ef5bf0edbe9c321ca889632"
+  end
+
   depends_on "python@3.14"
 
   resource "boto3" do
