@@ -18,6 +18,10 @@ class Gyb < Formula
     regex(/^v?(\d{,3}(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "819a61da5e7c537ae30fe5825152aa599ae4c4a64d7c24d1c693cc4f22614642"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "python@3.15"
