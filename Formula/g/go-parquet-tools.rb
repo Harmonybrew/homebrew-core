@@ -1,8 +1,8 @@
 class GoParquetTools < Formula
   desc "Utility to deal with Parquet data"
   homepage "https://github.com/hangxie/parquet-tools"
-  url "https://github.com/hangxie/parquet-tools/archive/refs/tags/v1.55.3.tar.gz"
-  sha256 "69504539c6c592cc69e507da95e87db6ae0c8f939d7ffe9e3bee89e0a601a4bb"
+  url "https://github.com/hangxie/parquet-tools/archive/refs/tags/v1.56.2.tar.gz"
+  sha256 "102fe448bdcc1431792685987d517bf11822b53ec4effb15a4baf137319225bf"
   license "BSD-3-Clause"
   head "https://github.com/hangxie/parquet-tools.git", branch: "main"
 
