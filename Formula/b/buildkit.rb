@@ -15,8 +15,7 @@ class Buildkit < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5602c004dbd15b6c458e9d2c7265a3703af74ce4596694741fa7980d10651a5d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e71e3d5bacbdb98d92e3a9e23c04e903ad1aaafa8e4479cf5856831f60fde502"
   end
 
   depends_on "go" => :build
