@@ -6,7 +6,7 @@ class Shiki < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a4f9928d482d66f2fb18b65165b70f6e4769425a9147758ca1b4b4ebe1425e5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "379db23ae72dc5929436d8fbfd5e0ffe86ee1ec3108f8c16f905b7d5cb4e6440"
   end
 
   depends_on "node"
