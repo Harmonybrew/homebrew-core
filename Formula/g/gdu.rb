@@ -7,8 +7,7 @@ class Gdu < Formula
   head "https://github.com/dundee/gdu.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f7188db7d0989c304e7a434d199e5ac747326435d0a6aa8084a059e8a1ce081"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ead4ff58be6646fad16d9dda06647cf04a6255a9305317d52ab1d7f9078c0c7"
   end
 
   depends_on "go" => :build
