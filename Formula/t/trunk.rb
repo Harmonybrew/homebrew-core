@@ -7,6 +7,10 @@ class Trunk < Formula
   revision 1
   head "https://github.com/trunk-rs/trunk.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b550271c38007894efbe4e4a09b2c3970016a95fbf899280fcacded4f2a37a28"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "openssl@3"
