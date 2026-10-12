@@ -1,8 +1,8 @@
 class Murex < Formula
   desc "Bash-like shell designed for greater command-line productivity and safer scripts"
   homepage "https://murex.rocks"
-  url "https://github.com/lmorg/murex/archive/refs/tags/v7.2.1001.tar.gz"
-  sha256 "264a1b3ffca3fce8d8c1b0757e0498dc544fd5388694c405c6e4e42c6f87a82c"
+  url "https://github.com/lmorg/murex/archive/refs/tags/v7.3.1231.tar.gz"
+  sha256 "318a283faf9de54ef5caec711cb26a38bbd22f243f5940dceebc8c7b5f80c791"
   license "GPL-2.0-only"
   head "https://github.com/lmorg/murex.git", branch: "master"
 
@@ -12,8 +12,7 @@ class Murex < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2155c8e12286b6c476be421078adc168f8afd0f5c2e5e27c48de7088ff188472"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "207c8eb19a2d53556e51fefa6dde929e09fdb284b1cf784d8f616631c26f74ce"
   end
 
   depends_on "go" => :build
