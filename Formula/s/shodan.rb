@@ -9,6 +9,10 @@ class Shodan < Formula
   revision 11
   head "https://github.com/achillean/shodan-python.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "31960b9fe63a954c4f57c1b84c7a7f3effa54b11521e0aaaf0a0fabc19dd6d70"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "python@3.14"
 
