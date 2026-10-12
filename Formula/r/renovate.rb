@@ -1,8 +1,8 @@
 class Renovate < Formula
   desc "Automated dependency updates. Flexible so you don't need to be"
   homepage "https://github.com/renovatebot/renovate"
-  url "https://registry.npmjs.org/renovate/-/renovate-44.121.0.tgz"
-  sha256 "1623be99bb1b2adf6d1a93650281964efeb7ced66946e474fbff87e5b007d49e"
+  url "https://registry.npmjs.org/renovate/-/renovate-44.151.0.tgz"
+  sha256 "bd9f2b7d348be8aa5f47b661727f1834e2359bd29d3becd0647884da42d80e64"
   license "AGPL-3.0-only"
 
   # livecheck needs to surface multiple versions for version throttling but
@@ -26,7 +26,13 @@ class Renovate < Formula
   uses_from_macos "git", since: :monterey # needs git >= 2.33.0 (Apple Git-136)
 
   def install
-    system "npm", "install", *std_npm_args
+    # `std_npm_args` adds `--min-release-age=1` (Homebrew's one-day release
+    # cooldown). Renovate pins exact dependency versions and publishes several
+    # times a day, so a freshly published dependency (e.g.
+    # `@renovatebot/base-image`) has no version old enough to satisfy the gate
+    # and `npm install` fails with ETARGET. Passing `--min-release-age=0` last
+    # disables the gate for this install.
+    system "npm", "install", *std_npm_args, "--min-release-age=0"
     bin.install_symlink libexec.glob("bin/*")
   end
 
