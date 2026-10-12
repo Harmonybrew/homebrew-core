@@ -9,6 +9,10 @@ class Showcert < Formula
   revision 2
   head "https://github.com/yaroslaff/showcert.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b679f9bf589a908fffacb29ad4e6d48cba88796951165f0e3f2ec88559e5b5fc"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "libmagic" => :no_linkage
