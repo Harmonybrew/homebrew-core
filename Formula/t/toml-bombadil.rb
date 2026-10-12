@@ -7,6 +7,10 @@ class TomlBombadil < Formula
   revision 1
   head "https://github.com/oknozor/toml-bombadil.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ffa1acdd74c4360e27d832a77a18fc8dce9f07a583637f6ae9f14841ae2c1aa"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "openssl@3"
