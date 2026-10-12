@@ -9,6 +9,10 @@ class PolicySentry < Formula
   revision 3
   head "https://github.com/salesforce/policy_sentry.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c1f281ae4b28f918baa1f6dd2398d623b5a8c4ae1ebbea4fc62fd7aff6150d6"
+  end
+
   depends_on "rust" => :build # for orjson
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
