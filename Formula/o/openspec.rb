@@ -6,7 +6,7 @@ class Openspec < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d84b0a149d4fd295ff1de8c4fe504689d8688c300b161c0a8d56f8c9854a4678"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "018dd4074c6c0a828fda55c350b6a6eea6e89518e8c7d32d0374ed674f4f2ab5"
   end
 
   depends_on "node"
