@@ -24,6 +24,11 @@ class UtilLinux < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "12d222b20ab9f91cf2ec558b5d19d96d0eb64829704dfe455a960ab51f4f9fa6"
+  end
+
   keg_only :shadowed_by_macos, "macOS provides the uuid.h header"
 
   depends_on "pkgconf" => :build
