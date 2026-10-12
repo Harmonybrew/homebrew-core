@@ -6,7 +6,7 @@ class Newman < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "55bc2d860f045adc4c28c926464dcffc555b564720887d2f89e145b45a6c0329"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8c64f5e7819814add3b865e0cee430fd6c46514cb4153e5db7de363cb6e075e"
   end
 
   depends_on "node"
