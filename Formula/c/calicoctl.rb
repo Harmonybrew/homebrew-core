@@ -14,8 +14,7 @@ class Calicoctl < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae2d961dabf7b3d905ec95f2f3822259a36f582d225d6063145fcd51a858f6db"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "70a58cfce6c232199d4a891e760e5159de868bc10f362a79ea984f3df85934a0"
   end
 
   depends_on "go" => :build
