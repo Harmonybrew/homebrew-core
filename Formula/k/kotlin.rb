@@ -14,8 +14,7 @@ class Kotlin < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7bb6f2f2d618086150227f84ab4ce9e3aaa5d19f4e4688ce3085f65eaeb33516"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ccb3ba10e08fcf2220ab187e78f60905f36f717c006a7069be31c81c77ff626"
   end
 
   depends_on "openjdk"
