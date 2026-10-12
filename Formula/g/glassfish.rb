@@ -12,8 +12,7 @@ class Glassfish < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa9d53d66e731a55b71c058c91c37fd39ef63bf62a0894fe79bae04a069d2a66"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed40a07ab773e5b7545e9a926a7d153f6eb04f99976a3d844765f6955852c011"
   end
 
   depends_on "openjdk@25"
