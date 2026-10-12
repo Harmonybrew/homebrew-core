@@ -7,8 +7,7 @@ class Iniparser < Formula
   head "https://gitlab.com/iniparser/iniparser.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eac4d5d867f0ef84edc7524ce7e1004a4aac34b4f1f4a0e023e90a4543576f4b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "600d21e950172c25e721bf9fdae6bb0bbfefec0d05fa5e9e0cb07e5c53696868"
   end
 
   depends_on "cmake" => :build
