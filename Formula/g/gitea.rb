@@ -1,8 +1,8 @@
 class Gitea < Formula
   desc "Painless self-hosted all-in-one software development service"
   homepage "https://about.gitea.com/"
-  url "https://dl.gitea.com/gitea/1.27.3/gitea-src-1.27.3.tar.gz"
-  sha256 "3283ae40dd1f7b09450bb5a56455e78106fe17f4211d254c7c0179b8927bf382"
+  url "https://dl.gitea.com/gitea/28.1.0/gitea-src-28.1.0.tar.gz"
+  sha256 "c833707707b6938e52da2f593c9b26b87f20c011b748e2176f608bdee436e62d"
   license "MIT"
 
   livecheck do
@@ -13,8 +13,7 @@ class Gitea < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d1228be9b0403acd490001efc4070d1e4089dc3a825597520ceafd31c22c8e5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "92305ecd793b7bb42ee5ed085f7fb0d2e392aa17788a5e69341a02e45181ff4c"
   end
 
   head do
