@@ -8,8 +8,7 @@ class Libplist < Formula
   head "https://github.com/libimobiledevice/libplist.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "30aff927d694062117991f4d5a07a6edfa97ec7b96e79769883391ffe3515140"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "573cc7123062862c42fa30e7c4f43db2aac863e11eb6d7bd5b5b799400227483"
   end
 
   depends_on "autoconf" => :build
