@@ -8,6 +8,10 @@ class Visidata < Formula
   license "GPL-3.0-or-later"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ab996ac3a81230efb78c53886c9a03d535e30e0a32fad8aa7177aa06006a171"
+  end
+
   depends_on "python@3.15"
 
   pypi_packages extra_packages: "openpyxl"
