@@ -2,14 +2,13 @@ class Revive < Formula
   desc "Fast, configurable, extensible, flexible, and beautiful linter for Go"
   homepage "https://revive.run"
   url "https://github.com/mgechev/revive.git",
-      tag:      "v1.17.0",
-      revision: "916b341d054fb1f13280f583c6bffcbd297a550e"
+      tag:      "v1.17.1",
+      revision: "a13d6ab1804751f8f4f964fb1154d057fc9c9ff6"
   license "MIT"
   head "https://github.com/mgechev/revive.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bacd4bf6381cd348811a29760aeba625602a24206ee199ab230ca975d748d756"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "35ec8c1035b4f005d2a663507f63210f44dc6efd8ce0f79c6dde6c24bda79989"
   end
 
   depends_on "go" => [:build, :test]
