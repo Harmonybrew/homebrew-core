@@ -7,6 +7,10 @@ class Llm < Formula
   sha256 "e59ad30875a99be2eea0c880543b1ebfe40eea24ae55d4008eb1e12c77964626"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7e8a6627f1356fa9b997ccc837437355a6ac1de88e9481fdc2a351369146e210"
+  end
+
   depends_on "rust" => :build # for jiter
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
