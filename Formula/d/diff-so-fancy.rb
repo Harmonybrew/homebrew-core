@@ -7,8 +7,7 @@ class DiffSoFancy < Formula
   head "https://github.com/so-fancy/diff-so-fancy.git", branch: "next"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "444823075bea32d56a37b1350ea681b38a95003c64e3ef20d4e910ab8e429c93"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f019150ce280f2bd679f2bd7b849cf5980e8cf4fd0e9c7bde7a14be7dbc2255"
   end
 
   def install
