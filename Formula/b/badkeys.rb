@@ -8,6 +8,10 @@ class Badkeys < Formula
   license "MIT"
   head "https://github.com/badkeys/badkeys.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ffd0b4689da9d3dbfbbb97e9cf1484160c593ee8ac4db3c1dc6be7ac4b9404fd"
+  end
+
   depends_on "cryptography" => :no_linkage
   depends_on "gmp"
   depends_on "libmpc"
