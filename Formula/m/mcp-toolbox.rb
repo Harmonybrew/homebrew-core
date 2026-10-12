@@ -1,13 +1,12 @@
 class McpToolbox < Formula
   desc "MCP server for databases"
   homepage "https://github.com/googleapis/mcp-toolbox"
-  url "https://github.com/googleapis/genai-toolbox/archive/refs/tags/v1.13.1.tar.gz"
-  sha256 "56279f3cfa9a021b37277239a29846df6bd941f5914a23f54d79aa5a47dcdcd5"
+  url "https://github.com/googleapis/genai-toolbox/archive/refs/tags/v1.14.0.tar.gz"
+  sha256 "3dc8b7578b0549af3c7fb437cadb616d7fe9d56906692818edaac133fe6125ce"
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "978db05b2c8c51596e11235099c9dad11f5e7206b3fb247cefbff7911acf30ea"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b9f56ad98acadd5c3a1713a0958c3a3e720b7aad10a5bf3a48770211eae1544a"
   end
 
   depends_on "go" => :build
