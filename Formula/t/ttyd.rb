@@ -4,12 +4,11 @@ class Ttyd < Formula
   url "https://github.com/tsl0922/ttyd/archive/refs/tags/1.7.7.tar.gz"
   sha256 "039dd995229377caee919898b7bd54484accec3bba49c118e2d5cd6ec51e3650"
   license "MIT"
-  revision 12
+  revision 13
   head "https://github.com/tsl0922/ttyd.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d009f70e2c3ccae5ebb848f300fd77b6f2209ecd6764867cffdc12da0bf04c6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c85edd6d0ea83bd96c48451711d155529efbd4076cacf52eca134f5026f8f6a2"
   end
 
   depends_on "cmake" => :build
@@ -17,7 +16,7 @@ class Ttyd < Formula
   depends_on "libevent"
   depends_on "libuv"
   depends_on "libwebsockets"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "vim" # needed for xxd
 
@@ -29,7 +28,7 @@ class Ttyd < Formula
 
   def install
     system "cmake", "-S", ".", "-B", "build",
-                    "-DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@3")}",
+                    "-DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@4")}",
                     "-Dlibwebsockets_DIR=#{formula_opt_lib("libwebsockets")}/cmake/libwebsockets",
                     *std_cmake_args
     system "cmake", "--build", "build"
