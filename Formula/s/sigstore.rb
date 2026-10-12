@@ -9,6 +9,10 @@ class Sigstore < Formula
   revision 2
   head "https://github.com/sigstore/sigstore-python.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf8dd90cdd45b4bfb2dbc0d75b973fd122b6e40e0df84491803477875331a008"
+  end
+
   depends_on "pkgconf" => :build # for rfc3161-client
   depends_on "rust" => :build # for rfc3161-client
   depends_on "certifi" => :no_linkage
