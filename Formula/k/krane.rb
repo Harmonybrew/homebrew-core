@@ -6,7 +6,7 @@ class Krane < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "12aa60b2bbb7c43e29aa318662e9ff528e00d972cddd4339814db3a419aa45b8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "94258456991bda8bf96489bdb0ca37f1ac76c6ea88dcfe85125a0075f6a019f5"
   end
 
   depends_on "kubernetes-cli"
