@@ -1,11 +1,10 @@
 class Glassfish < Formula
   desc "Java EE application server"
   homepage "https://glassfish.org/"
-  url "https://download.eclipse.org/ee4j/glassfish/glassfish-8.0.4.zip"
-  mirror "https://github.com/eclipse-ee4j/glassfish/releases/download/8.0.4/glassfish-8.0.4.zip"
-  sha256 "2412176ccb3e773a95472318cbd519b67c093bc1a75d4f374238b0e54397d364"
+  url "https://download.eclipse.org/ee4j/glassfish/glassfish-8.0.5.zip"
+  mirror "https://github.com/eclipse-ee4j/glassfish/releases/download/8.0.5/glassfish-8.0.5.zip"
+  sha256 "19a948687603935766fbfdc24b7a67d0e6a7516dcde63cfab0b18891c45e1584"
   license "EPL-2.0"
-  revision 1
 
   livecheck do
     url "https://download.eclipse.org/ee4j/glassfish/"
@@ -13,8 +12,7 @@ class Glassfish < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa9d53d66e731a55b71c058c91c37fd39ef63bf62a0894fe79bae04a069d2a66"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed40a07ab773e5b7545e9a926a7d153f6eb04f99976a3d844765f6955852c011"
   end
 
   depends_on "openjdk@25"
