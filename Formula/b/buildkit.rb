@@ -1,8 +1,8 @@
 class Buildkit < Formula
   desc "Concurrent, cache-efficient, and Dockerfile-agnostic builder toolkit"
   homepage "https://github.com/moby/buildkit"
-  url "https://github.com/moby/buildkit/archive/refs/tags/v0.33.0.tar.gz"
-  sha256 "c365476e1b10e27a2ab809e3a7a6dcd0647a60fa6e8917799b894d4127af7306"
+  url "https://github.com/moby/buildkit/archive/refs/tags/v0.34.0.tar.gz"
+  sha256 "b51e3a6bb7e0a0381adef47bffb8527817409f477fc5d26054517af29a11ff65"
   license "Apache-2.0"
   head "https://github.com/moby/buildkit.git", branch: "master"
 
@@ -15,8 +15,7 @@ class Buildkit < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5602c004dbd15b6c458e9d2c7265a3703af74ce4596694741fa7980d10651a5d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e71e3d5bacbdb98d92e3a9e23c04e903ad1aaafa8e4479cf5856831f60fde502"
   end
 
   depends_on "go" => :build
