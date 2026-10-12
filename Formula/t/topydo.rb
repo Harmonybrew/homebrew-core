@@ -6,9 +6,10 @@ class Topydo < Formula
   url "https://files.pythonhosted.org/packages/11/6a/8278ac5a59ec633322dcdff278bf74ce8c9d513370cf41d1ecfa5e0376d0/topydo-0.16.tar.gz"
   sha256 "64a12a990ee39950f0a6e14a5c18e6b35c9e4e4f11cfa40c613d5feb4f086b75"
   license "GPL-3.0-or-later"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d6a04d64e48387a3a47ed16b0ae2fd4cc739ed641739e9ca632532d0961bbbd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "38532901fe654c6d012c4a4791b91c0f25b0e213daa8c821285ee1ef8e579cf2"
   end
 
   depends_on "python@3.14"
