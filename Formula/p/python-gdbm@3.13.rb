@@ -1,18 +1,16 @@
 class PythonGdbmAT313 < Formula
   desc "Python interface to gdbm"
   homepage "https://www.python.org/"
-  url "https://www.python.org/ftp/python/3.13.15/Python-3.13.15.tgz"
-  sha256 "c28d9d213c09b5b5ab2c29812950e12f746999e099b82894231be954b26baed9"
+  url "https://www.python.org/ftp/python/3.13.16/Python-3.13.16.tgz"
+  sha256 "cfac63bddf956deafb1172ca131ae5dcaafd6f95056086e233fca205593ed427"
   license "Python-2.0"
-  revision 1
 
   livecheck do
     formula "python@3.13"
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4038bce1a56f192d3d9d75dc5a370859a72bd643be46b368098c73958661405"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7db40b08360f40d7968f71d7abab75608a2146d1f4047efacf12d56fd0897f6c"
   end
 
   # https://devguide.python.org/versions/#versions
