@@ -1,12 +1,12 @@
 class E2b < Formula
   desc "CLI to manage E2B sandboxes and templates"
   homepage "https://e2b.dev"
-  url "https://registry.npmjs.org/@e2b/cli/-/cli-2.20.0.tgz"
-  sha256 "d68852c4f9a65af33e98c0d66f589a946a5adda82e5325f2a09b54d5fc6fccd4"
+  url "https://registry.npmjs.org/@e2b/cli/-/cli-2.21.2.tgz"
+  sha256 "7e5031ce254e327b9904031938b0a3885603edc6f6b06bf612a1207dea0bd0a1"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ed4fffe28d414837309a1d75781a6677a13fac9406769ace3d939de2d3d6c2f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5445a7c310bdad029b259e3d5e2615107026c75d33ba313877b484cffab84f7a"
   end
 
   depends_on "node"
