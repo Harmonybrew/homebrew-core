@@ -7,6 +7,7 @@ class Ffmpeg < Formula
   # to configure to activate them. In this case, FFmpeg's license changes to GPL v2+.
   # Passing `--enable-version3` changes the license to GPL v3+.
   license "GPL-3.0-or-later"
+  revision 1
   compatibility_version 3
   head "https://github.com/FFmpeg/FFmpeg.git", branch: "master"
 
@@ -16,8 +17,7 @@ class Ffmpeg < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c53842da9ee65f06ff3efc02b9c4bbb48a8bf5674c07c7f3a405a42d3a991c53"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "916f7e74722f073a479c9ddd75167811cba5042d97d496def25f283ba65c89bf"
   end
 
   depends_on "pkgconf" => :build
@@ -31,7 +31,7 @@ class Ffmpeg < Formula
   depends_on "lame"
   depends_on "libvmaf" # dependent: ab-av1
   depends_on "libvpx"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "opus"
   # sdl2 has not yet been ported to OHOS, so only enable on non-OHOS platforms
   depends_on "sdl2-compat" unless OS.ohos?
