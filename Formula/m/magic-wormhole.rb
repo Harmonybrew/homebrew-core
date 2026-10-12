@@ -9,6 +9,10 @@ class MagicWormhole < Formula
   revision 3
   head "https://github.com/magic-wormhole/magic-wormhole.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4fac9a4d3cc4e656794bb634580d2201ce7dc8c5c01f9b38db8ed4d840624bf1"
+  end
+
   depends_on "rust" => :build # for `cbor2`
   depends_on "cryptography" => :no_linkage
   depends_on "libsodium"
