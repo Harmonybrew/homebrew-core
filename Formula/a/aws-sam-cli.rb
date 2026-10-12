@@ -8,6 +8,10 @@ class AwsSamCli < Formula
   license "Apache-2.0"
   head "https://github.com/aws/aws-sam-cli.git", branch: "develop"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91cc474b133d34dfd6d1105988703e72b10eab4f33293d78b911f7a531fdaf28"
+  end
+
   depends_on "cmake" => :build # for `awscrt`
   depends_on "go" => :build
   depends_on "pkgconf" => :build
