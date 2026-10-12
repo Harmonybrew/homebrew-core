@@ -1,13 +1,13 @@
 class HdrhistogramC < Formula
   desc "C port of the HdrHistogram"
   homepage "https://github.com/HdrHistogram/HdrHistogram_c"
-  url "https://github.com/HdrHistogram/HdrHistogram_c/archive/refs/tags/0.11.10.tar.gz"
-  sha256 "c3b06d077e680d112abf9f027d8a558f1176ee4a55a7c523577833391d8c2249"
+  url "https://github.com/HdrHistogram/HdrHistogram_c/archive/refs/tags/0.12.0.tar.gz"
+  sha256 "6bc54427b2e5c3639f08f13517a38deb242f8b97b44964d584834d44f02a0be1"
   license any_of: ["CC0-1.0", "BSD-2-Clause"]
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8035ca9f9cdae1eb084f6cf08e7fa0b0a6fbba0d70d97d9fb17f71c117a45be6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2366a0832ebad471bee74ea5fd9dde731c4ab285a6366184a7bb06714724b0e"
   end
 
   depends_on "cmake" => :build
