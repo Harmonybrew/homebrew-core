@@ -1,14 +1,13 @@
 class Nom < Formula
   desc "RSS reader for the terminal"
   homepage "https://github.com/guyfedwards/nom"
-  url "https://github.com/guyfedwards/nom/archive/refs/tags/v3.3.2.tar.gz"
-  sha256 "b462d343e81f1382f38a9bd829be38f6b89ed2457f7bdbac2f8849078b9b094d"
+  url "https://github.com/guyfedwards/nom/archive/refs/tags/v3.3.3.tar.gz"
+  sha256 "226d4ee3098ed90db283cba8afed43b1939638be4f39192f0a3d7842721499bc"
   license "GPL-3.0-only"
   head "https://github.com/guyfedwards/nom.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0207d9ae8afd866f2c84276e012ac9979fc73bf7284c54c682593ba640636362"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bee63aae16dee9d0b328dae5cd059b31099419f3118b6d6bc593a534dd8680e7"
   end
 
   depends_on "go" => :build
