@@ -9,6 +9,10 @@ class Easyeda2kicad < Formula
   revision 2
   head "https://github.com/uPesy/easyeda2kicad.py.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f7c19cc33aaf81f259ed019c0a31b45d3e4565f029a86d54ab7d01e722ca012c"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.15"
