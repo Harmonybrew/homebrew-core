@@ -11,6 +11,10 @@ class Xaric < Formula
     regex(/href=.*?xaric[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b975a53c01fdade8fc156bf2b673f0a692439d5ee1246936b363b3313c67b2b"
+  end
+
   depends_on "openssl@4"
 
   uses_from_macos "ncurses"
