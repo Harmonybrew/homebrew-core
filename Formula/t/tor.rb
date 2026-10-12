@@ -19,6 +19,10 @@ class Tor < Formula
     regex(/href=.*?tor[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7f3a0dd7e6be3cb027952b73b47f68b54562e1de1a5d23f60ae9f68b9d8ce35"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "libevent"
   depends_on "libscrypt"
