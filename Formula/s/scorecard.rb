@@ -2,8 +2,8 @@ class Scorecard < Formula
   desc "Security health metrics for Open Source"
   homepage "https://scorecard.dev"
   url "https://github.com/ossf/scorecard.git",
-      tag:      "v5.5.0",
-      revision: "c395761df6afe1a69e476bc60a013a94bcbc153f"
+      tag:      "v5.6.0",
+      revision: "61e84743356275f6ffca23b1b2f2cb945e19eb96"
   license "Apache-2.0"
   head "https://github.com/ossf/scorecard.git", branch: "main"
 
@@ -16,8 +16,7 @@ class Scorecard < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "48ad955712009c48cd35f05c875245717bf54fc9bff4c5c723e5b5be29afd9e0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eec1c570f47e75f73013e5fb5323bd85fe7e57cfe4b1cf2d438eff1ccd79ef3c"
   end
 
   depends_on "go" => :build
