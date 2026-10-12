@@ -6,6 +6,10 @@ class Gitlogue < Formula
   license "ISC"
   head "https://github.com/unhappychoice/gitlogue.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "883b2dc4b8ca23c83d8092c1bb7ad853ebe52eb2902d2a20f86fa67a9554100b"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "openssl@3"
