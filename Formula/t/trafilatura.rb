@@ -7,6 +7,10 @@ class Trafilatura < Formula
   sha256 "2e5557aeab32d33b9da7ff0debbb677a676c5b648a927e50d91b8277011e1105"
   license "GPL-3.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "77cf5c9be69257c41cc502e0d92eab41fde86640b8a4413fd837b18c659391db"
+  end
+
   depends_on "certifi"
   depends_on "python@3.14"
 
