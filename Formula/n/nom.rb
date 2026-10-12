@@ -7,8 +7,7 @@ class Nom < Formula
   head "https://github.com/guyfedwards/nom.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0207d9ae8afd866f2c84276e012ac9979fc73bf7284c54c682593ba640636362"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bee63aae16dee9d0b328dae5cd059b31099419f3118b6d6bc593a534dd8680e7"
   end
 
   depends_on "go" => :build
