@@ -12,8 +12,7 @@ class JsonC < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7051c790f7569281ce2eb83f1af284b0992158de85cca448e69ac5f495836e29"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f333beec5c8cc64234eb29cf2e5acbec56ddd7054eadeff04a7d03cebea3646"
   end
 
   depends_on "cmake" => :build
