@@ -14,7 +14,7 @@ class Pkgconf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "49e18865276199c92cb19ced12cbbac08345e1b26b90347cfde2e4b41fc1768f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ce2378b28782bd72cbd71349ec3241a7e535175c4243f2d47e62cf7fbeb1fe6"
   end
 
   head do
