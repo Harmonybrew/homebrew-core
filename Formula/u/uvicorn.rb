@@ -8,6 +8,10 @@ class Uvicorn < Formula
   license "BSD-3-Clause"
   head "https://github.com/Kludex/uvicorn.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "19d59413cf3f7283c46118a5e50443dd65de4dc4b4212b605dc9cb2c9995dc26"
+  end
+
   depends_on "rust" => :build
   depends_on "libyaml"
   depends_on "python@3.14"
