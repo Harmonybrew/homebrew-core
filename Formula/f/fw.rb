@@ -4,6 +4,7 @@ class Fw < Formula
   url "https://github.com/brocode/fw/archive/refs/tags/v2.21.0.tar.gz"
   sha256 "9a8b3b1f483118597e07de9561c0fac3412b896aa950243726ef553a705561ac"
   license "WTFPL"
+  revision 1
 
   # This repository also contains version tags for other tools (e.g., `v4.4.0`
   # is an `fblog` tag), so we can't reliably determine which tags are for `fw`.
@@ -15,8 +16,7 @@ class Fw < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e04f5f221f647075377dfda1686a4dffb965c77230fcaaa3f70f54e41a8553fa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e3763b954622dfbf364b3cc3cb0727b19c07c3921d0ac30a2db42c3aecc2b45"
   end
 
   depends_on "rust" => :build
@@ -33,6 +33,12 @@ class Fw < Formula
     livecheck do
       formula :parent
     end
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
