@@ -6,7 +6,7 @@ class Dz6 < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa21d1a0881d552c44d7835d9f23d92561f741695b07e809d0774042415a0e9f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "af03df505b0b1f976cea583132cb8829a5368cc72b9d41eb7cb1bd123a6ad227"
   end
 
   depends_on "rust" => :build
