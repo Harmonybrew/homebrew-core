@@ -9,6 +9,10 @@ class Pydantic < Formula
   version_scheme 1
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "60c220a953a6b50f6d671af5fd3efed3ac79f9baeef3330c612eb9517b13e7ec"
+  end
+
   depends_on "maturin" => :build
   depends_on "python@3.14" => [:build, :test]
   depends_on "python@3.15" => [:build, :test]
