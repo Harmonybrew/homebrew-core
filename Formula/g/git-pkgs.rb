@@ -7,8 +7,7 @@ class GitPkgs < Formula
   head "https://github.com/git-pkgs/git-pkgs.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ec69d666c06629e5462a45eb1575ddee49e33847af05a34dbb73bb095ce2ceb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e41d8986e3f1464ca918c54753d206e933702fa714e143dd7bdd20ca9155787"
   end
 
   depends_on "go" => :build
