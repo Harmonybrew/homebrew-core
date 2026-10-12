@@ -1,10 +1,9 @@
 class Opentofu < Formula
   desc "Drop-in replacement for Terraform. Infrastructure as Code Tool"
   homepage "https://opentofu.org/"
-  url "https://github.com/opentofu/opentofu/archive/refs/tags/v1.12.6.tar.gz"
-  sha256 "d6b49908a66ad277d7de33e9a218ae11b956cd094e39c82300b9b75cac2479ba"
+  url "https://github.com/opentofu/opentofu/archive/refs/tags/v1.13.1.tar.gz"
+  sha256 "54c534f3d1df253430cc02220d94b91c1d563e95f040bc24d29a4c45bc197838"
   license "MPL-2.0"
-  revision 1
   head "https://github.com/opentofu/opentofu.git", branch: "main"
 
   bottle do
@@ -12,10 +11,7 @@ class Opentofu < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "68505fc7d89a13baf0e8296bb3215f0d834754f4b830d82a00b75b159e47a8d8"
   end
 
-  # Harmonybrew: OHOS builds keep go@1.26 to avoid changing the evaluated
-  # dependencies/build behavior of the existing formula and bottle.
-  depends_on "go@1.26" => :build if OS.ohos?
-  depends_on "go" => :build unless OS.ohos?
+  depends_on "go" => :build
 
   conflicts_with "tenv", "tofuenv", because: "both install tofu binary"
 
