@@ -14,7 +14,7 @@ class Ipv6calc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "42b963e58bb43ba40520b43f2eeb6197ff7ff58be4467b568d17d5d65b34c3e4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "30231ac1d5e8bb6cf0f8620a97da69d6ef5f68bcbfbb41058b5dbe33b474182d"
   end
 
   uses_from_macos "perl"
