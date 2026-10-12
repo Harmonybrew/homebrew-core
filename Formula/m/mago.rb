@@ -5,6 +5,10 @@ class Mago < Formula
   sha256 "8234183e9498e5a0f5b55fa0e9aced2a5d681614e85141bfebd9a53e8fbe20ab"
   license any_of: ["Apache-2.0", "MIT"]
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b93e5158426a11daa4120654af999933e5a79af7a269b18160dd70878e64826"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
