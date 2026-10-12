@@ -11,6 +11,10 @@ class Pkcs11Tools < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "02f16e670982c6de626e4a1d26e574e6c58d974f206f70afa037c2a22a7be938"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "softhsm" => :test
   depends_on "openssl@3"
