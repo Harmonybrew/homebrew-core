@@ -25,6 +25,10 @@ class Getdns < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f6270defa5cda9bdac229b63e27d86fdb836ebb064651d95721f0e6e668bc18"
+  end
+
   depends_on "cmake" => :build
   depends_on "libev"
   depends_on "libevent"
