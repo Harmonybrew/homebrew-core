@@ -1,13 +1,12 @@
 class Krane < Formula
   desc "Kubernetes deploy tool with rollout verification"
   homepage "https://github.com/Shopify/krane"
-  url "https://rubygems.org/downloads/krane-3.9.1.gem"
-  sha256 "eda88d26175aaf257df71b55b5df9d4868710a28df2b595bebadc1192a65bb8d"
+  url "https://rubygems.org/downloads/krane-3.9.2.gem"
+  sha256 "64da5d6b80b25e401e1b9a9c4966f2045002948ca56b567df3b2ceb7a237d4d1"
   license "MIT"
-  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "12aa60b2bbb7c43e29aa318662e9ff528e00d972cddd4339814db3a419aa45b8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "94258456991bda8bf96489bdb0ca37f1ac76c6ea88dcfe85125a0075f6a019f5"
   end
 
   depends_on "kubernetes-cli"
