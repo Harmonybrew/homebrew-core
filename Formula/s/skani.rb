@@ -7,7 +7,7 @@ class Skani < Formula
   head "https://github.com/bluenote-1577/skani.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b41a694bcafa30318625e5df95c2ceee04c3d011d91af9f8b7fe517597beac4b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d88c5dd6f4dc9bc022ded3436be58f83c33e9f9f51e5c1fba83e27df62480251"
   end
 
   depends_on "rust" => :build
