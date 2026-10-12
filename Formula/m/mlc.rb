@@ -7,6 +7,10 @@ class Mlc < Formula
   revision 1
   head "https://github.com/becheran/mlc.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "89036047625f5b82a7db6c1f79fac5988c49f27c98a3ea4258076b6f251d81f0"
+  end
+
   # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
   # aws-lc-sys build path requires (upstream images have it preinstalled).
   depends_on "cmake" => :build if OS.ohos?
