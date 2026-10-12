@@ -4,10 +4,10 @@ class XcbProto < Formula
   url "https://xorg.freedesktop.org/archive/individual/proto/xcb-proto-1.17.0.tar.xz"
   sha256 "2c1bacd2110f4799f74de6ebb714b94cf6f80fb112316b1219480fd22562148c"
   license "MIT"
+  revision 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "193bbf8bf99217c15da7809654f198ba4b624bf0de7a45795086c6aec651c7ed"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "362912e429613ff0429add269c8e8f1577c3312a7c78d895f2f59bc5e35e8fd1"
   end
 
   depends_on "pkgconf" => [:build, :test]
