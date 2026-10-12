@@ -1,13 +1,13 @@
 class Fuc < Formula
   desc "Modern, performance focused unix commands"
   homepage "https://github.com/supercilex/fuc"
-  url "https://github.com/supercilex/fuc/archive/refs/tags/3.2.0.tar.gz"
-  sha256 "2f9f3572e7a956015593ec7e5f8225f704601404bac7d1e471e1d67632cbf074"
+  url "https://github.com/supercilex/fuc/archive/refs/tags/3.2.1.tar.gz"
+  sha256 "c9ee5227aa7344fae0444ff8d1da0c6f74240fea7226796dffc2438cc581aed3"
   license "Apache-2.0"
   head "https://github.com/supercilex/fuc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2cb1a9be52e5fe4c1b556315a13d09d3a9b51e5d6a060ec1ff639e5d90f1221"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf0fa3319db25120585bdb4664a4c5400c3fcb2769c1d9f69684f502f2ddc4ed"
   end
 
   depends_on "rust" => :build
