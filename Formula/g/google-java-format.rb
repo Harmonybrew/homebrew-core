@@ -8,7 +8,7 @@ class GoogleJavaFormat < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f9b0335178452a98f57300632e7d49a75e23b4b3e20bf74fcc7408172adfb1d5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "721961cab0cd31eed6e646492cd39df746ea7fd17c810106a9b796f49ddbb24c"
   end
 
   depends_on "openjdk"
