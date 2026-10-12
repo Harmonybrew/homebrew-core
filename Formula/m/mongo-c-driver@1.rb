@@ -10,6 +10,10 @@ class MongoCDriverAT1 < Formula
     regex(/^v?(1(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "95ca918cb91de94af79194e3c22989fba64a10a958ab99209ac59c5b94c51e3c"
+  end
+
   keg_only :versioned_formula
 
   deprecate! date: "2026-04-01", because: :unmaintained
