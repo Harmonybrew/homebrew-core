@@ -9,6 +9,10 @@ class Fabric < Formula
   revision 3
   head "https://github.com/fabric/fabric.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5ef75cbee943857d93b88507f87aec7644d2d1546451b12f74f0d127e64379c"
+  end
+
   # `pkgconf` and `rust` are for bcrypt
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
