@@ -9,6 +9,10 @@ class Xonsh < Formula
   revision 1
   head "https://github.com/xonsh/xonsh.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6745ac9d7ba5e7fbf50225fbc6fd74bb08a3e6a21f0f7f7e3599cbd564bbbb0"
+  end
+
   depends_on "python@3.15"
 
   pypi_packages package_name: "xonsh[ptk,pygments,proctitle]"
