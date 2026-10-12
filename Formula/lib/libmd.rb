@@ -12,7 +12,7 @@ class Libmd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c1a78b7b98a5f140ef9d65d69c259704e721ef14db247f2bd06d3e1886d1e24b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb8cddaa13284a78bc6f2069b834fd320c5f316ff81e45b11d8da997b439ab95"
   end
 
   head do
