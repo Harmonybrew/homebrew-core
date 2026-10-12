@@ -6,8 +6,7 @@ class AddonsLinter < Formula
   license "MPL-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6bc9e879e79fca0eb82280722e0d1af39323b019b81a6f80525abb3e226b68df"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a90bed2b47bfaadd622e83755fcfc7f33f3a904483ce5e264d342cb964a6841b"
   end
 
   depends_on "node"
