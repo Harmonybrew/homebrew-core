@@ -7,7 +7,7 @@ class Chdig < Formula
   head "https://github.com/azat/chdig.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "853b5fc52b609b4528545adb1474e78df6e0731a961bcafe0501cd711f4ffa3f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd0f8044dfa61f46c1540f85b2b5ab31f101496e0edc9915e4bbfa2a97dd314d"
   end
 
   depends_on "rust" => :build
