@@ -7,8 +7,7 @@ class JqLsp < Formula
   head "https://github.com/wader/jq-lsp.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ddd7472aa2f5572ce7bc884bb727b1caaa90d5d064e75d61fb72385a0dc42ea6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c77e531d6b606b5b86e904e63a694740688743063cc7513123d8055e6c54831b"
   end
 
   depends_on "go" => :build
