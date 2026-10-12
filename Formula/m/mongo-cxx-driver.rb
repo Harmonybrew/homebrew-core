@@ -1,8 +1,8 @@
 class MongoCxxDriver < Formula
   desc "C++ driver for MongoDB"
   homepage "https://github.com/mongodb/mongo-cxx-driver"
-  url "https://github.com/mongodb/mongo-cxx-driver/releases/download/r4.6.0/mongo-cxx-driver-r4.6.0.tar.gz"
-  sha256 "eac122db0789fc82b0ba93f92a1503d74c502bfe4728345eaa8650e50a79da11"
+  url "https://github.com/mongodb/mongo-cxx-driver/releases/download/r4.6.1/mongo-cxx-driver-r4.6.1.tar.gz"
+  sha256 "1b88828590e54d07e4bc073ea9c2e4d11d72d50a6bedf3faea992b89efed980a"
   license "Apache-2.0"
   head "https://github.com/mongodb/mongo-cxx-driver.git", branch: "master"
 
@@ -12,7 +12,7 @@ class MongoCxxDriver < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fcd12b0c5127c57f13a0e2e83a17161f024e37e25003295d5f753f068321d7ba"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3945fc8712a59f21c252a470bef942d3509f467ef62dc9a7c8bad544b02ba54f"
   end
 
   depends_on "cmake" => :build
