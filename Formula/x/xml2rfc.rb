@@ -9,6 +9,10 @@ class Xml2rfc < Formula
   revision 1
   head "https://github.com/ietf-tools/xml2rfc.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e33ac7ca519584ef7a2b91a92a873b8ec72ad9f3e3adc9840adbdbb45306e94"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
   depends_on "python@3.14"
