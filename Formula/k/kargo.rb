@@ -1,14 +1,13 @@
 class Kargo < Formula
   desc "Multi-Stage GitOps Continuous Promotion"
   homepage "https://kargo.io/"
-  url "https://github.com/akuity/kargo/archive/refs/tags/v1.11.5.tar.gz"
-  sha256 "6704582dac7b10f239e8478291a2e54f3e6d478fdd47d7d97e8baac9dfb5d438"
+  url "https://github.com/akuity/kargo/archive/refs/tags/v1.12.3.tar.gz"
+  sha256 "8116f4a9cec006ce5841e34e84510d339fd38577b12c770eba844b841c59b1ca"
   license "Apache-2.0"
   head "https://github.com/akuity/kargo.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "82873dd54e5eac279b952a944a417687a74399a95895620fd70d10e63e3450bf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dac06d8b70de93af68a10991bbbe7c0574bfbc4ff8d4f9d3fc6ff0450d312f47"
   end
 
   depends_on "go" => :build
