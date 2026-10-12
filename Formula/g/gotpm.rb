@@ -1,14 +1,13 @@
 class Gotpm < Formula
   desc "CLI for using TPM 2.0"
   homepage "https://github.com/google/go-tpm-tools"
-  url "https://github.com/google/go-tpm-tools/archive/refs/tags/v0.4.10.tar.gz"
-  sha256 "a40ecfff3222c9303c4fd0fb7aae9aa60f74bb7a7c649df661daaf5db47c6f80"
+  url "https://github.com/google/go-tpm-tools/archive/refs/tags/v0.4.11.tar.gz"
+  sha256 "050823ea0aa7bcc14a31f090ffb79bbb9ec5d96fadbb0094e63e75636b67fbe9"
   license "Apache-2.0"
   head "https://github.com/google/go-tpm-tools.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "69cf6423b0b0ffc5b085a8457d6d57ae223327f0d32a7635ef2c523d8a5c7e37"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e502048dd3f9a81a44e72fa9f27b88402169ff296fb2e6b2998ae808e09d4e3e"
   end
 
   depends_on "go" => :build
