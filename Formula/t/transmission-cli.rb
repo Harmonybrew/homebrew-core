@@ -11,6 +11,10 @@ class TransmissionCli < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f374d66bc1a75d6ac31550994ba0944e2d14c87e22690c366f7eaf02c381534"
+  end
+
   depends_on "cmake" => :build
   depends_on "gettext" => :build
   depends_on "pkgconf" => :build
