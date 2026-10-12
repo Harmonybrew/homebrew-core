@@ -10,6 +10,10 @@ class Global < Formula
   license "GPL-3.0-or-later"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba7a6ddf215e471ece22d007416719691b972835d4faac897e9d3adc1a8b528b"
+  end
+
   head do
     url ":pserver:anonymous:@cvs.savannah.gnu.org:/sources/global", using: :cvs
 
