@@ -1,16 +1,14 @@
 class Jj < Formula
   desc "Git-compatible distributed version control system"
   homepage "https://github.com/jj-vcs/jj"
-  url "https://github.com/jj-vcs/jj/archive/refs/tags/v0.45.1.tar.gz"
-  sha256 "72bf95905a92c592dd0e7316e2cbbad9a8f2ca04ca770cc4f4f7960495a44e15"
+  url "https://github.com/jj-vcs/jj/archive/refs/tags/v0.46.0.tar.gz"
+  sha256 "6489f79d59dc4f9c11230c51d309dc9c6ec392921772b738546966c494b6d72c"
   license "Apache-2.0"
-  revision 1
   compatibility_version 1
   head "https://github.com/jj-vcs/jj.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1399994675086c96a2b6dba9fe0870cf37119f6c31649360513d0cc2361bf18"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ee2254a54ec54f558efb4bafefbee7fe9db0fc1583ef47698296531e32b7e18"
   end
 
   depends_on "rust" => :build
