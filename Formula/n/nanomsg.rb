@@ -1,8 +1,8 @@
 class Nanomsg < Formula
   desc "Socket library in C"
   homepage "https://nanomsg.org/"
-  url "https://github.com/nanomsg/nanomsg/archive/refs/tags/1.2.5.tar.gz"
-  sha256 "fd8f3695484c88f45eac83b7c866e5826e894e102b0d4974be08cb47e18d2ab9"
+  url "https://github.com/nanomsg/nanomsg/archive/refs/tags/1.3.0.tar.gz"
+  sha256 "acf65c0ef312f431aa3c4cb114326781c999ec0c977067f3a1f0c81b5ec8710f"
   license "MIT"
   head "https://github.com/nanomsg/nanomsg.git", branch: "master"
 
@@ -12,8 +12,7 @@ class Nanomsg < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1fec59a6e115ec81e35c1c26462063eff0436ea609981b25484b6c694afe3ba8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b7b367d9b557d15a04faca42cb8813d5b4eff78bd51c74299cc46701eb7fcc9"
   end
 
   depends_on "cmake" => :build
