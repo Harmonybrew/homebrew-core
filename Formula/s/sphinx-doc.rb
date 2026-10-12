@@ -9,6 +9,10 @@ class SphinxDoc < Formula
   revision 5
   head "https://github.com/sphinx-doc/sphinx.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd3c7d305850aa619f551553ea49c15ed21535e5e43e1b00424e32451204336f"
+  end
+
   depends_on "certifi"
   depends_on "python@3.15"
 
