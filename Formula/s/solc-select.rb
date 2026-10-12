@@ -9,6 +9,10 @@ class SolcSelect < Formula
   revision 6
   head "https://github.com/crytic/solc-select.git", branch: "dev"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f4fc7c6900fed85609d8e356a3e5951069b35dd59b0122befc7c34f4291fe1f"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "python@3.14"
 
