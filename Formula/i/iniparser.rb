@@ -1,14 +1,13 @@
 class Iniparser < Formula
   desc "Library for parsing ini files"
   homepage "https://gitlab.com/iniparser/iniparser"
-  url "https://gitlab.com/iniparser/iniparser/-/archive/v4.3.0/iniparser-v4.3.0.tar.bz2"
-  sha256 "5516ed5ca9871531936af25764f3d3b4a8ed7d7d0ecfc314d23ba980450cc8d9"
+  url "https://gitlab.com/iniparser/iniparser/-/archive/v4.3.2/iniparser-v4.3.2.tar.bz2"
+  sha256 "60fbba5c2f6c2aa3856c3ba1b6674e48f3322e3437228e5e7df7a0f222e52ac7"
   license "MIT"
   head "https://gitlab.com/iniparser/iniparser.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eac4d5d867f0ef84edc7524ce7e1004a4aac34b4f1f4a0e023e90a4543576f4b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "600d21e950172c25e721bf9fdae6bb0bbfefec0d05fa5e9e0cb07e5c53696868"
   end
 
   depends_on "cmake" => :build
