@@ -11,6 +11,10 @@ class XmlSecurityC < Formula
     regex(%r{href=["']?v?(\d+(?:\.\d+)+)/?["' >]}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3ca7184c3c2fa5650e41c2893f6524eb4929a1970a8d73143523f1f78c9cb9e"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "openssl@4"
   depends_on "xerces-c"
