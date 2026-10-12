@@ -9,6 +9,10 @@ class Yamllint < Formula
   revision 2
   head "https://github.com/adrienverge/yamllint.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e4d8d3c91c6572ce42ae8fdfb0c91c5c870f5a54fb777596a750b93c5a321bd"
+  end
+
   depends_on "libyaml"
   depends_on "python@3.15"
 
