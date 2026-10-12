@@ -8,6 +8,10 @@ class Unoserver < Formula
   license "MIT"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7c1eec3a9555f5f140d23bf0bcad33af278e8870f8a6c095dad44b8f1e93341"
+  end
+
   depends_on "python@3.14"
 
   def install
