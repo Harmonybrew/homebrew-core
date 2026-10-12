@@ -6,8 +6,7 @@ class Dexidp < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a1b23a5c374aa18618971c7e52b017f3fbe680b00c3e060e77baf049cfdd87de"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "62ad1f3ffe7895e59f6bcabd4d91c3e2529bea220b067d146c2e941a8417cb46"
   end
 
   depends_on "go" => :build
