@@ -12,8 +12,7 @@ class Goimports < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7fd43e54d010de0bf3a9977675f861bfdd1aa599d66fa32e38e839604e3df589"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "93c83ca426ca9e243362e4b9ccbcb3d4cff96ee571ab506358069a6adade30e1"
   end
 
   depends_on "go"
