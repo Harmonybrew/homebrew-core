@@ -1,14 +1,13 @@
 class Conftest < Formula
   desc "Test your configuration files using Open Policy Agent"
   homepage "https://www.conftest.dev/"
-  url "https://github.com/open-policy-agent/conftest/archive/refs/tags/v0.70.1.tar.gz"
-  sha256 "f3bef9d3794c4f63b4b1add52f6310e5fb2699190a4e181e7a110864b5d29308"
+  url "https://github.com/open-policy-agent/conftest/archive/refs/tags/v0.71.1.tar.gz"
+  sha256 "1bf5a6ff4b9d7bd943b9713ace13c83c40b77fd3fcf2a9659f32be67c4a2c368"
   license "Apache-2.0"
   head "https://github.com/open-policy-agent/conftest.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4a27283e31d9da67809b999ca2ceb3bfd596ef4d7d3009862d436c44dab487f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "461aedad507f35497d27600a4c8c77975581af903a2a05c0317d8a1571bda52f"
   end
 
   depends_on "go" => :build
