@@ -7,6 +7,10 @@ class Tox < Formula
   sha256 "bdbb7bd715a638f6a3f9eb6ffabd91c870db12de7ee2ba4d2c7c9af632f016ca"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "11991a4895dd89318eb593f60a386f9d092f3e05d7df2c7bddd9b7c5df6fa6d4"
+  end
+
   depends_on "python@3.15"
 
   resource "cachetools" do
