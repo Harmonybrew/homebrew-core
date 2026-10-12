@@ -11,8 +11,7 @@ class Orientdb < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a03bcdc16295ea3dbac931c957a5fe9e928bee5f2711fe1e5e3f830ab90ca433"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "adc85fc2036e2e71273305f4676a1b608ad7aaa3de86f8ce0a7725e3125be94d"
   end
 
   depends_on "maven" => :build
