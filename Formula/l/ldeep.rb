@@ -9,6 +9,10 @@ class Ldeep < Formula
   revision 1
   head "https://github.com/franc-pentest/ldeep.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dc0ca3499f2e7a96c9b8840f0b8d2569a04572fb13cc5037f5580332c5c994b9"
+  end
+
   depends_on "cryptography" => :no_linkage
   depends_on "python@3.14"
 
