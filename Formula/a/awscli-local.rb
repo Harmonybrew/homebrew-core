@@ -8,6 +8,10 @@ class AwscliLocal < Formula
   license "Apache-2.0"
   revision 4
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "afd9612d35abaabf1bda006a00f801aea00a02084ca5c5136371645c7552f776"
+  end
+
   depends_on "awscli" => :test # awscli-local can work with any version of awscli
   depends_on "python@3.14"
 
