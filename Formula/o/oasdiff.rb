@@ -13,8 +13,7 @@ class Oasdiff < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d119a56860c553f186bb7354e37fdb7f9f93c14c02da3bdb94a54e9fef0f522"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b814d390e166c25bdfc804999e83d1aeac2f9de675bbd57c4f73a60c9c0c7dc3"
   end
 
   depends_on "go" => :build
