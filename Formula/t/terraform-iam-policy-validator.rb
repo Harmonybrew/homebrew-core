@@ -8,6 +8,10 @@ class TerraformIamPolicyValidator < Formula
   license "MIT-0"
   revision 5
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9be3c2a92d9556c4c008af02a4031d2ba9592df9c4e42b4e6ebed2529f2cb572"
+  end
+
   depends_on "libyaml"
   depends_on "python@3.14"
 
