@@ -1,10 +1,9 @@
 class Glibmm < Formula
   desc "C++ interface to glib"
   homepage "https://gtkmm.gnome.org/"
-  url "https://download.gnome.org/sources/glibmm/2.88/glibmm-2.88.1.tar.xz"
-  sha256 "c139f962b1575c8827cd39d1ac21b7a367be3bda1409c0c7e21a29090f371506"
+  url "https://download.gnome.org/sources/glibmm/2.90/glibmm-2.90.0.tar.xz"
+  sha256 "e2efa45643f16b9fea2d6299f2f403d672eaeacddf0ff7f8094e1af9b0f5980b"
   license "LGPL-2.1-or-later"
-  revision 1
   compatibility_version 1
 
   # This regex is intended to avoid the `Gnome` strategy's version filtering
@@ -16,8 +15,7 @@ class Glibmm < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bbb2afd79248722f306eea7be779e884456f6b7ee4ad47b3bfbaf1ab99c14ced"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f264b5a9e03e9f82bf4614f5b2121a386745492213913e2a4c88103f458cd03f"
   end
 
   depends_on "meson" => :build
