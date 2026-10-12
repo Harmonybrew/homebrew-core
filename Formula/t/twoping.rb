@@ -9,6 +9,10 @@ class Twoping < Formula
   revision 2
   head "https://github.com/rfinnie/2ping.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f8dfd17a801679396f8a4cc89b5039dfbf617d17d8b1adb1d43bdd39682270d"
+  end
+
   depends_on "python@3.15"
 
   def install
