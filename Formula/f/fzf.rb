@@ -1,15 +1,14 @@
 class Fzf < Formula
   desc "Command-line fuzzy finder written in Go"
   homepage "https://junegunn.github.io/fzf/"
-  url "https://github.com/junegunn/fzf/archive/refs/tags/v0.74.4.tar.gz"
-  sha256 "1046857c337f5bd05f6fa482446b5a42a011615105743efbe4efee0970b24bb7"
+  url "https://github.com/junegunn/fzf/archive/refs/tags/v0.74.5.tar.gz"
+  sha256 "5529d08897b85ae773695787c811ff9c9eeee32419c8a297fa1dbe586ed0a27e"
   license "MIT"
   compatibility_version 1
   head "https://github.com/junegunn/fzf.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c47869ef0558e222cf4ab7a95ca1b88d80487407ea160734749e8eeb26ba0e83"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "42dcbd49852089911a42205865373e45a069b699e352fb1129ac1b0220ca3063"
   end
 
   depends_on "go" => :build
