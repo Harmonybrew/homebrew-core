@@ -7,8 +7,7 @@ class Nbsdgames < Formula
   head "https://github.com/abakh/nbsdgames.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e3d64bbd9659ad40265d0c854731371f1ff658fcf1fe46f99f0696a125af22be"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "73bae954f2c9772980d74f1125c22e31fe57074edf0ad3889286233df57e77fb"
   end
 
   # OHOS's bundled find lacks the GNU extensions the top-level Makefile uses
