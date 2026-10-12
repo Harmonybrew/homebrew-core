@@ -8,6 +8,10 @@ class Cekit < Formula
   license "MIT"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "666ee9f7a6c44ab895914beecb6d31763c890138d5cbfea4aa31a0ee7c484053"
+  end
+
   depends_on "libyaml"
   depends_on "python@3.14"
 
