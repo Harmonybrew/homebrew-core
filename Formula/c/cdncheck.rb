@@ -12,8 +12,7 @@ class Cdncheck < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e957af71f89a069334757f58e189475d67453d65993d32464b8323010049e9fd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "114564d3caf8f5b9a06c314fb61e70af9035f812325807fa2c2134d6fb335ac6"
   end
 
   depends_on "go" => :build
