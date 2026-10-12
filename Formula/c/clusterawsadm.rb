@@ -2,8 +2,8 @@ class Clusterawsadm < Formula
   desc "Home for bootstrapping, AMI, EKS, and other helpers in Cluster API Provider AWS"
   homepage "https://cluster-api-aws.sigs.k8s.io/clusterawsadm/clusterawsadm.html"
   url "https://github.com/kubernetes-sigs/cluster-api-provider-aws.git",
-      tag:      "v2.13.0",
-      revision: "a84670fca02690c9e644fadcbbbf967a6e6f89d6"
+      tag:      "v2.13.1",
+      revision: "6883178c3a1f426ecf70bc7dcf3ed0f4189e21a6"
   license "Apache-2.0"
   head "https://github.com/kubernetes-sigs/cluster-api-provider-aws.git", branch: "main"
 
@@ -13,8 +13,7 @@ class Clusterawsadm < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b85c94337f682a0e8e751187f9278bdb6c697e4c3e92fdf20f431ee676ec0e30"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "106fd0c4eced991e17a146ed84fd3fa8d85d7eaaf128564c34acee81d3afcf99"
   end
 
   depends_on "go" => :build
