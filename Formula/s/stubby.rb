@@ -4,24 +4,17 @@ class Stubby < Formula
   url "https://github.com/getdnsapi/stubby/archive/refs/tags/v0.4.3.tar.gz"
   sha256 "99291ab4f09bce3743000ed3ecbf58961648a35ca955889f1c41d36810cc4463"
   license "BSD-3-Clause"
-  revision 1
+  revision 2
   head "https://github.com/getdnsapi/stubby.git", branch: "develop"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e2b605ce243f3406bb1833fd92177ff6af7b20bd86c3354bc0f16d15639db8f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0a7e33fb13d3f1124ae5ffe6b0ea90fb5d2aecdd3e1ae8a9f0445573afdfbdc"
   end
 
   depends_on "cmake" => :build
   depends_on "libtool" => :build
   depends_on "getdns"
   depends_on "libyaml"
-
-  on_macos do
-    depends_on "libidn2"
-    depends_on "openssl@3"
-    depends_on "unbound"
-  end
 
   on_linux do
     depends_on "bind" => :test
@@ -34,6 +27,8 @@ class Stubby < Formula
       -DCMAKE_INSTALL_RUNSTATEDIR=#{var}/run/
       -DCMAKE_INSTALL_SYSCONFDIR=#{etc}
     ]
+    args << "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac?
+
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
