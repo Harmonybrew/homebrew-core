@@ -1,14 +1,13 @@
 class Hysteria < Formula
   desc "Feature-packed proxy & relay tool optimized for lossy, unstable connections"
   homepage "https://hysteria.network/"
-  url "https://github.com/apernet/hysteria/archive/refs/tags/app/v2.12.3.tar.gz"
-  sha256 "2679b76ab9cacbfd7574a48453325843865a347f1925858c4fb4fee3be132147"
+  url "https://github.com/apernet/hysteria/archive/refs/tags/app/v2.13.0.tar.gz"
+  sha256 "dfde427a93a0dc5ff65ddc1e239df3b1def54bf33f8b137c571daa7b27ecddd0"
   license "MIT"
   head "https://github.com/apernet/hysteria.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "579c6c5c7acf05a11f7f368eb7d8dde96a5a973aee8f627f1be44cfaa5b7f82c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a165957cf5af8d67ffb2bd407d2752edce3c5179e44bf193f6fc0beda0ff52f"
   end
 
   depends_on "go" => :build
