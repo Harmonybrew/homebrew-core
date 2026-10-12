@@ -6,13 +6,14 @@ class Vulture < Formula
   url "https://files.pythonhosted.org/packages/66/3e/4d08c5903b2c0c70cad583c170cc4a663fc6a61e2ad00b711fcda61358cd/vulture-2.16.tar.gz"
   sha256 "f8d9f6e2af03011664a3c6c240c9765b3f392917d3135fddca6d6a68d359f717"
   license "MIT"
+  revision 1
   head "https://github.com/jendrikseipp/vulture.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "18c3751280e5c2fad0a3f82c14ddde3c2b9cd5d52a97fc16a0cf82d3038d69c4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "65ec55f360bba1cb93f0ecc0f2d2380858b184a4f9509ae579252e881090fa6b"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   def install
     virtualenv_install_with_resources
