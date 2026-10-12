@@ -1,8 +1,8 @@
 class Codegraph < Formula
   desc "Pre-indexed code knowledge graph for AI coding agents — 100% local"
   homepage "https://github.com/colbymchenry/codegraph"
-  url "https://github.com/colbymchenry/codegraph/archive/refs/tags/v1.6.1.tar.gz"
-  sha256 "822c5a6f438af1e9551332ef19380b47f40f012e2fe3bcffbab0df607590b550"
+  url "https://github.com/colbymchenry/codegraph/archive/refs/tags/v1.6.2.tar.gz"
+  sha256 "10bbcceaba46be5d37324e94427684a6d33dcbb592c35fbe4d387c2a14a36ff9"
   license "MIT"
 
   livecheck do
@@ -11,7 +11,7 @@ class Codegraph < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e44adde4d42d30c6da722374d48bc547a874e87115370ded30e8099bbdd5e0d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0491100df9f79126a37a899c4dce938a4f0c9fc36007ac6064d30faf8233ff7f"
   end
 
   depends_on "rust" => :build
