@@ -1,14 +1,13 @@
 class Gdu < Formula
   desc "Disk usage analyzer with console interface written in Go"
   homepage "https://github.com/dundee/gdu"
-  url "https://github.com/dundee/gdu/archive/refs/tags/v5.37.0.tar.gz"
-  sha256 "48e20d39a1bf706b3e11bbfeae550a0890610d3e6030a73952903f5fcf062347"
+  url "https://github.com/dundee/gdu/archive/refs/tags/v5.38.0.tar.gz"
+  sha256 "44589852e4b1a82fc766182f654e4269d469ec2f9a9f2755a72a7991a5a5ac37"
   license "MIT"
   head "https://github.com/dundee/gdu.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f7188db7d0989c304e7a434d199e5ac747326435d0a6aa8084a059e8a1ce081"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ead4ff58be6646fad16d9dda06647cf04a6255a9305317d52ab1d7f9078c0c7"
   end
 
   depends_on "go" => :build
