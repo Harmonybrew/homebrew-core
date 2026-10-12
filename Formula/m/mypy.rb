@@ -8,6 +8,10 @@ class Mypy < Formula
   license "MIT"
   head "https://github.com/python/mypy.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5ed24458e42174e6f7b01b0bc40c85f0cc79a6b6303897f1e58aa0f21ef8b5a"
+  end
+
   depends_on "rust" => :build # `ast-serialize`
   depends_on "python@3.15"
 
