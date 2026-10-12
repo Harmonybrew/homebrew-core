@@ -4,10 +4,10 @@ class Zola < Formula
   url "https://github.com/getzola/zola/archive/refs/tags/v0.23.6.tar.gz"
   sha256 "193db594222cd9c1097387ce17272cbbe672c3a894c263f6f4c436a7fedb379f"
   license "EUPL-1.2"
+  revision 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e518adfb4e3e150e15709fd5bd282e17e1ac0a462c27b171bfe0979cc225918"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "454c64a5e357a9d220e273f2cdbf19c98e55aed906b84a63d36f329f0d9721e8"
   end
 
   depends_on "pkgconf" => :build
@@ -17,9 +17,7 @@ class Zola < Formula
   depends_on "oniguruma" # for onig_sys
 
   on_linux do
-    # Harmonybrew: OHOS keeps openssl@3 to avoid changing the evaluated
-    # dependencies/build behavior of the existing formula and bottle.
-    depends_on "openssl@3" if OS.ohos? # Uses Secure Transport on macOS
+    depends_on "openssl@4" if OS.ohos?
   end
 
   deny_network_access!
