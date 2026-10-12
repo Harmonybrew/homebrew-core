@@ -8,6 +8,10 @@ class Xxh < Formula
   license "BSD-2-Clause"
   revision 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "606fb0656efebf85a76c802e4d811c2a3ecebe775de85a20277de0ca036ea389"
+  end
+
   depends_on "libyaml"
   depends_on "python@3.15"
 
