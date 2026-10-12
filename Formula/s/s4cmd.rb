@@ -9,6 +9,10 @@ class S4cmd < Formula
   revision 8
   head "https://github.com/bloomreach/s4cmd.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d09603c4cd540e91314b15b3768696abbf59223e51dfa9d386c21c1696deb211"
+  end
+
   depends_on "python@3.14"
 
   resource "boto3" do
