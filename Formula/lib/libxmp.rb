@@ -7,7 +7,7 @@ class Libxmp < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f805236895b8d4db8f88cefaabecb265eabde513bdb23bccb2b86197bb07bc6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "03871d439a4c86a5183d9e2df54d5ba185c5954f03efd8179baf228e58a111aa"
   end
 
   head do
