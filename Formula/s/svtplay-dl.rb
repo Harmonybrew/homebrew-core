@@ -7,6 +7,10 @@ class SvtplayDl < Formula
   sha256 "ef7213ea504b339fec42cf1e6e99a048d1f75654d80325d45f418a971906c4ea"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cab049e243dc15e72ceb02114bf0b8a52d77575992590f6da0abfed7c3de2994"
+  end
+
   depends_on "certifi"
   depends_on "cryptography"
   depends_on "libyaml"
