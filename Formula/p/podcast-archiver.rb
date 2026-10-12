@@ -8,6 +8,10 @@ class PodcastArchiver < Formula
   license "MIT"
   revision 6
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "325298c465588a4a9279a92ddf7d1c0ace10de8bc02e031553507b41da500737"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
   depends_on "pydantic" => :no_linkage
