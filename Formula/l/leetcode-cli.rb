@@ -7,6 +7,10 @@ class LeetcodeCli < Formula
   revision 1
   head "https://github.com/clearloop/leetcode-cli.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "845d43cfd4565dfc9e301dda211a37abcaf69553671caad4d8e10d0120c5a657"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "openssl@4"
