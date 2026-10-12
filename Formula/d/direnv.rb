@@ -6,8 +6,7 @@ class Direnv < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a490d169e0cc2b67f33100de1245f177b47e09a85f1f84a9eb80ab64c638f5de"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "51572597643d017a5778525bd00924b2d352bf20ba16c319ac4a67acc697cf54"
   end
 
   head do
