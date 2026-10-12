@@ -7,7 +7,7 @@ class C2048 < Formula
   head "https://github.com/mevdschee/2048.c.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c7f26e3c75dd47d1fec6c0890390562e6c0ddbf77bb8fac578fe912ecc88cdd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bbeaf1145a5905b53e67b0f00e1bd1f9018b5e3fa1af59732eb15bcc1eb32e05"
   end
 
   def install
