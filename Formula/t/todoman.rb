@@ -9,6 +9,10 @@ class Todoman < Formula
   revision 1
   head "https://github.com/pimutils/todoman.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bae2beacf865cc2621b903ca3c00d4107f6c5f7c85fa7799b4a35c97917ef712"
+  end
+
   depends_on "jq" # Needed for ZSH completions.
   depends_on "python@3.14"
 
