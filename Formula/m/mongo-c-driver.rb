@@ -12,6 +12,10 @@ class MongoCDriver < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "af274fe60837f1c1ea4b35fb68ea5719d668c246f7112506ef47c50a4938e589"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "sphinx-doc" => :build
