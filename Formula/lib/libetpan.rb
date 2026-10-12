@@ -8,6 +8,10 @@ class Libetpan < Formula
   compatibility_version 2
   head "https://github.com/dinhvh/libetpan.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "11e8081c2c741f9f386b5cb8fdec8bd7a6d082b73969866c1d2e8446b8d7577d"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
