@@ -7,8 +7,7 @@ class SoftServe < Formula
   head "https://github.com/charmbracelet/soft-serve.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "578bda21783c5bc7843e3ee79da867f7d6d7f8556b24d16c86c236f0712b9789"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "90316ce9fb113db03f7f3c894b7966a2e92541b34bcd023f618a84c46f784870"
   end
 
   depends_on "go" => :build
