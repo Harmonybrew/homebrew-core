@@ -1,14 +1,13 @@
 class Crit < Formula
   desc "Your feedback loop with the agent: review plans and code locally"
   homepage "https://crit.md/"
-  url "https://github.com/tomasz-tomczyk/crit/archive/refs/tags/v0.21.0.tar.gz"
-  sha256 "4cef188305449846c6bc39db0134d85b4f803ba853d496aa7c368e02c1bf6142"
+  url "https://github.com/tomasz-tomczyk/crit/archive/refs/tags/v0.22.0.tar.gz"
+  sha256 "5e5beb397183f247b6a689957cf0f3c8c8c72ef55901e3577851f73ce9f5f3f1"
   license "MIT"
   head "https://github.com/tomasz-tomczyk/crit.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5a696960f09f5f41a291a27fb155ac4f367fd8030f3c709c802544f4b2220bc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91164123aeb01862cb4729d48daba3d24dd7d84b1d466d9dab7224262160581b"
   end
 
   depends_on "go" => :build
