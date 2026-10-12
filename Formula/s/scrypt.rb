@@ -4,9 +4,10 @@ class Scrypt < Formula
   url "https://www.tarsnap.com/scrypt/scrypt-1.3.3.tgz"
   sha256 "1c2710517e998eaac2e97db11f092e37139e69886b21a1b2661f64e130215ae9"
   license "BSD-2-Clause"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0b8da4bafaa4641686354bbd0ff9692bd81ac5e14a3742e4096c39789cc4fc9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0df0da22141bc2eb58c898424f67ac0a01b655a73a983424b88ca40b6e09dd07"
   end
 
   head do
