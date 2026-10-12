@@ -6,6 +6,10 @@ class Intermodal < Formula
   license "CC0-1.0"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0643436d29ae7efff8d5943c6a5bb65677e482735232c419dada7e3339b6f64"
+  end
+
   depends_on "help2man" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
