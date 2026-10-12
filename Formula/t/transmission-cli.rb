@@ -4,6 +4,7 @@ class TransmissionCli < Formula
   url "https://github.com/transmission/transmission/releases/download/4.1.3/transmission-4.1.3.tar.xz"
   sha256 "ce7d2d8b101f7eb54bc3cf0bc55f52f7ebd4a25fa48e00bdca9a7e0fc02617da"
   license any_of: ["GPL-2.0-only", "GPL-3.0-only"]
+  revision 1
 
   livecheck do
     url :stable
@@ -11,8 +12,7 @@ class TransmissionCli < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b479bafd1410a0c4f2e5ebfda62298108a20b13ab03e8c1f4ecf2c80a5baebb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f374d66bc1a75d6ac31550994ba0944e2d14c87e22690c366f7eaf02c381534"
   end
 
   depends_on "cmake" => :build
@@ -29,9 +29,11 @@ class TransmissionCli < Formula
   uses_from_macos "curl"
 
   on_linux do
-    depends_on "openssl@3" # Uses CommonCrypto on macOS
+    depends_on "openssl@4" # Uses CommonCrypto on macOS
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     args = %w[
