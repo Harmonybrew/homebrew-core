@@ -9,6 +9,10 @@ class Awscurl < Formula
   revision 2
   head "https://github.com/okigan/awscurl.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c2cddb7671cfceb08aeb186947fb6cd49c59c9be5628a0223bca2230424f311"
+  end
+
   depends_on "cmake" => :build # for `awscrt`
   depends_on "aws-c-auth"
   depends_on "aws-c-cal"
