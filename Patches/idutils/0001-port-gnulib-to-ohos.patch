@@ -1,0 +1,26 @@
+diff -r -u a/lib/fseterr.c b/lib/fseterr.c
+--- a/lib/fseterr.c	2012-11-04 00:00:00.000000000 +0800
++++ b/lib/fseterr.c	2026-10-12 00:00:00.000000000 +0800
+@@ -21,6 +21,10 @@
+ 
+ #include <errno.h>
+ 
++#if defined __OHOS__
++# include <stdio_ext.h>
++#endif
++
+ #include "stdio-impl.h"
+ 
+ void
+@@ -29,7 +33,10 @@
+   /* Most systems provide FILE as a struct and the necessary bitmask in
+      <stdio.h>, because they need it for implementing getc() and putc() as
+      fast macros.  */
+-#if defined _IO_ftrylockfile || __GNU_LIBRARY__ == 1 /* GNU libc, BeOS, Haiku, Linux libc5 */
++#if defined __OHOS__
++  /* The OHOS libc keeps FILE opaque and exposes __fseterr in <stdio_ext.h>.  */
++  __fseterr (fp);
++#elif defined _IO_ftrylockfile || __GNU_LIBRARY__ == 1 /* GNU libc, BeOS, Haiku, Linux libc5 */
+   fp->_flags |= _IO_ERR_SEEN;
+ #elif defined __sferror || defined __DragonFly__ /* FreeBSD, NetBSD, OpenBSD, DragonFly, MacOS X, Cygwin */
+   fp_->_flags |= __SERR;
