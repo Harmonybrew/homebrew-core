@@ -8,6 +8,10 @@ class Rbtools < Formula
   license "MIT"
   head "https://github.com/reviewboard/rbtools.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "446f8067a666ac64bcb2a81f634c69076d7e0002c4010effaf3b96561072202e"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "python@3.14"
 
