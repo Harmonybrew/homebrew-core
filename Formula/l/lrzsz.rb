@@ -11,7 +11,7 @@ class Lrzsz < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "83a2bf51d86f59e9fa380c72a946042aeb45c9d871e0ac12ae17074e8d1812b4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "35b94084ce7d5a91fa60c0f3c36ae3d2893c649032a1137398ef4c3892948094"
   end
 
   conflicts_with "lrzip", because: "both install `lrz` binaries"
