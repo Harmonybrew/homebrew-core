@@ -8,7 +8,7 @@ class Solargraph < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa5cd5b73f8fa5bd2ea520abbc757de6f997ed553921f32c6a3a68e39e16a044"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac110a702d0c84be980035706cd95f91f4a01709d0d825f25d9e7eae6fbd1926"
   end
 
   depends_on "ruby"
