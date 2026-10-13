@@ -5,6 +5,10 @@ class VimClassic < Formula
   sha256 "6e1c97c8269e9354bbc474f0efa7e1e0b23fcdb6075067474d731a9bfac6e8ef"
   license "Vim"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e71b6de1e47b36a0423951f7bd26f874b9291f5d6e49e99098ed70a5a34708de"
+  end
+
   # Homebrew Ruby installs (4.x) currently cause a linker error with vim-classic,
   # so we don't try building in Ruby interpreter support.
   depends_on "gettext" => :build unless OS.ohos?
