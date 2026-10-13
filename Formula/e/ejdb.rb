@@ -2,13 +2,13 @@ class Ejdb < Formula
   desc "Embeddable JSON Database engine C11 library"
   homepage "https://ejdb.org"
   url "https://github.com/Softmotions/ejdb.git",
-      tag:      "v2.91",
-      revision: "abe62bfdb02c489e88f867ca1bcb8e076a00391e"
+      tag:      "v2.92",
+      revision: "a57c40eeb9a834359fb76b880a5eb350d44129bf"
   license "MIT"
   head "https://github.com/Softmotions/ejdb.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "831694e3ec62fb2b862acfca37a265e97b97d65b54a69b883816d1318eff41cc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "92cd19b1a6683508757c16869560f435c931f6d24e33f25342be2143a7c526f7"
   end
 
   depends_on "pkgconf" => :build
@@ -36,13 +36,6 @@ class Ejdb < Formula
   resource "iowow" do
     url "https://github.com/Softmotions/iowow/archive/refs/tags/v1.5.2.tar.gz"
     sha256 "24b91edcc69a48a752b2a1892a0b935e980afb8a04eb659c699e77d29253ab61"
-  end
-
-  # Fix Autark shared builds, upstream PR ref, https://github.com/Softmotions/ejdb/pull/395
-  patch do
-    url "https://github.com/Softmotions/ejdb/commit/cfe8dbcf2650333372d9b943315aeee90e5a5d9d.patch?full_index=1"
-    sha256 "2df85c7d810f91a434e505868aa33f8e86ba7cf8b975fce457636c290f941234"
-    type :unofficial
   end
 
   deny_network_access! :test
