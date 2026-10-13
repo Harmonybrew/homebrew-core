@@ -2,17 +2,22 @@ class PowermanDockerize < Formula
   desc "Utility to simplify running applications in docker containers"
   homepage "https://github.com/powerman/dockerize"
   url "https://github.com/powerman/dockerize.git",
-      tag:      "v0.25.2",
-      revision: "311635aeeeac3869b2550879c856510698d05969"
+      tag:      "v0.25.4",
+      revision: "c10dc89747f004c236f869f34ee371f527d68b8e"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9935bb5e572f5936239725a614328c6ca2899fbf95f5240f75b99f86f2de47f1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f17f2ae6a5c0b08cf4aa8c4811cab05f6fa81411f83b38dfba7ddda0d087de66"
   end
 
   depends_on "go" => :build
   conflicts_with "dockerize", because: "powerman-dockerize and dockerize install conflicting executables"
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     system "go", "build", *std_go_args(output: bin/"dockerize")
