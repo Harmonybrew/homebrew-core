@@ -17,6 +17,10 @@ class Openblas < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5743bcba07dc7b8168373491bf462a1f8012839cd4ec8c90aa4db468002dcaec"
+  end
+
   keg_only :shadowed_by_macos, "macOS provides BLAS in Accelerate.framework"
 
   depends_on "pkgconf" => :test
