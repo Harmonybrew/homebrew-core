@@ -7,6 +7,10 @@ class Ccache < Formula
   compatibility_version 1
   head "https://github.com/ccache/ccache.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2322b03417cfdf75f7005fcbb98c2f849fe4958dc2de9b19f6a9e85dc5fa8786"
+  end
+
   depends_on "asciidoctor" => :build
   depends_on "cmake" => :build
   depends_on "cpp-httplib" => :build
