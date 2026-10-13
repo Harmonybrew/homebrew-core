@@ -11,6 +11,10 @@ class Idutils < Formula
     regex(/href=.*?idutils[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d994b0d7abaff3c4ed8668ca6d6b05b094e4ffad8a2d1855aa53358c00aa375b"
+  end
+
   conflicts_with "coreutils", because: "both install `gid` and `gid.1`"
 
   patch :p0 do
