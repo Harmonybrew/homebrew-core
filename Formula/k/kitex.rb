@@ -23,8 +23,7 @@ class Kitex < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4fb768bb536fda0519b45875466adf67d002784cfa99022e3a362fd5f438cca9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "35c7b996b60934969312cb57728576ef504346dd1846eac4e46533c6bbfb1acc"
   end
 
   depends_on "go" => [:build, :test]
