@@ -11,6 +11,10 @@ class R < Formula
     regex(%r{href=(?:["']?|.*?/)R[._-]v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "444c02b680e9b906ded530a7ddd02dda6d857de3f3bd3dee46fb230e93b9b833"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "cairo"
   depends_on "gcc" # for gfortran
