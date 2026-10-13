@@ -12,8 +12,7 @@ class Libical < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "61c7fc227c500728936d830e3e18e1570d37f08175f7fe918a8ac54f79d3eff0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "af507aa22071be8bbefcb017ce3456517a086cca9fb7e3d1caf9c4d77c972abd"
   end
 
   depends_on "cmake" => :build
