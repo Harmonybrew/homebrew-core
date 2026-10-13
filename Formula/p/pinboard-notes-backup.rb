@@ -7,7 +7,7 @@ class PinboardNotesBackup < Formula
   head "https://github.com/bdesham/pinboard-notes-backup.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6547549d13e06cd4cf667638d85e4af32af49053e96eb1cd1d74974b163d5fc9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "299fd2622a6e995b5e3d64b2dded74128aeb70a6ab7d8bb7ddce1865aadd82c4"
   end
 
   depends_on "cabal-install" => :build
