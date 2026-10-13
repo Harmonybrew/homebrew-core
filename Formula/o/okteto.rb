@@ -1,14 +1,13 @@
 class Okteto < Formula
   desc "Build better apps by developing and testing code directly in Kubernetes"
   homepage "https://okteto.com"
-  url "https://github.com/okteto/okteto/archive/refs/tags/3.23.1.tar.gz"
-  sha256 "bf6c5661320cf0ecebe6097ea2a6de698b653d3fbdf14d4f19711d3d5b66612b"
+  url "https://github.com/okteto/okteto/archive/refs/tags/3.24.0.tar.gz"
+  sha256 "ca0c2bb548a96764f09df4937c62f82fa728e3b7ad66086a0654e5f18b2d25a0"
   license "Apache-2.0"
   head "https://github.com/okteto/okteto.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "44cd8183f61ffdc9f627b90d06c4fc19b7a15ad6ef50f622ec4c18a02232da89"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "542681ed78395b0e0c59f670d88684178e48f62077d4de6504b5d586f4c5f30d"
   end
 
   depends_on "go" => :build
