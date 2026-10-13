@@ -10,6 +10,10 @@ class ExVi < Formula
     regex(%r{url=.*?/ex[._-]v?(\d+(?:\.\d+)*)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6dfbed930b304754785a6510ed50a8cc270b7b647f1ec7d7b1570b9db0e708fb"
+  end
+
   uses_from_macos "ncurses"
 
   conflicts_with "macvim", because: "both install `vi` and `view` binaries"
