@@ -12,8 +12,7 @@ class Augeas < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4039641f6a9b2acde910764985a7b2017c0da850f151d83a7d7662dea6937c4a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "973887cc0c74b80fa31332245db96456f60321871fc8138c6ec91a864a9ba3e4"
   end
 
   head do
