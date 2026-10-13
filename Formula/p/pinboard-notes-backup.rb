@@ -1,13 +1,13 @@
 class PinboardNotesBackup < Formula
   desc "Efficiently back up the notes you've saved to Pinboard"
   homepage "https://github.com/bdesham/pinboard-notes-backup"
-  url "https://github.com/bdesham/pinboard-notes-backup/archive/refs/tags/v1.0.7.1.tar.gz"
-  sha256 "8539a62b8a4a718a716ecc4bf17150d7cef8a358b43fbca458de3540db3d5177"
+  url "https://github.com/bdesham/pinboard-notes-backup/archive/refs/tags/v1.0.7.2.tar.gz"
+  sha256 "a0ccbab90abf29548a7a5eb0e8efc25df6cb68b00ba3bb85d9b1c337d954ac53"
   license "GPL-3.0-or-later"
   head "https://github.com/bdesham/pinboard-notes-backup.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6547549d13e06cd4cf667638d85e4af32af49053e96eb1cd1d74974b163d5fc9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "299fd2622a6e995b5e3d64b2dded74128aeb70a6ab7d8bb7ddce1865aadd82c4"
   end
 
   depends_on "cabal-install" => :build
