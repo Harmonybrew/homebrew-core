@@ -1,8 +1,8 @@
 class Pnpm < Formula
   desc "Fast, disk space efficient package manager"
   homepage "https://pnpm.io/"
-  url "https://github.com/pnpm/pnpm/archive/refs/tags/v12.8.1.tar.gz"
-  sha256 "d4dabd7621113ed796d5c5acc972d6c48eea722fe83bac16ac3d9043b3dae1ae"
+  url "https://github.com/pnpm/pnpm/archive/refs/tags/v12.11.2.tar.gz"
+  sha256 "47497b2279792a6f26a47f4e696e4eff4069dd3ee73a33b7e35e148bb368ac2c"
   license "MIT"
   compatibility_version 1
   head "https://github.com/pnpm/pnpm.git", branch: "main"
@@ -15,14 +15,14 @@ class Pnpm < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "188e02bcf02d9995bc0626a1c33987a1cdd20d34b490348de93386388183512e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9720a0158ced6deff9403ed1203254ceb87ecb93addc798a788af0ac8807f839"
   end
 
   # OpenHarmony: aws-lc-sys in pnpm's dependency tree builds via cmake and
   # probes system libs, so these have to be declared explicitly here.
   depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build if OS.ohos?
+  depends_on "node" => :build
   depends_on "rust" => :build
 
   conflicts_with "corepack", because: "both install `pnpm` and `pnpx` binaries"
@@ -46,11 +46,23 @@ class Pnpm < Formula
   def fetch
     rm ".cargo/config.toml"
     system "cargo", "fetch", *std_cargo_fetch_args
+    cd "pnpm/esm-loader" do
+      inreplace "package.json" do |s|
+        s.gsub! '"enhanced-resolve": "catalog:"', '"enhanced-resolve": "5.26.0"'
+        s.gsub! '"esbuild": "catalog:"', '"esbuild": "0.28.2"'
+      end
+      # OpenHarmony has no esbuild formula, so keep npm's optional
+      # @esbuild/openharmony-arm64 binary instead of omitting it.
+      system "npm", "install", "--workspaces=false",
+                    *std_npm_args(prefix: false)
+    end
   end
 
   def install
     # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
     ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
+
+    system "node", "pnpm/esm-loader/scripts/bundle-runtime.mjs"
 
     system "cargo", "install", *std_cargo_args(path: "pnpm/crates/cli")
 
