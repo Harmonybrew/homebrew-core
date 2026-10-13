@@ -11,6 +11,10 @@ class Gfold < Formula
     regex(/^(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "042bf6ea4499a44b8501d73b0d505e95861ae0dfefa250491fc8c803d44014b6"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "libgit2"
