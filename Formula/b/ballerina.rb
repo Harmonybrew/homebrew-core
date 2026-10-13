@@ -18,7 +18,7 @@ class Ballerina < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "80ae5ecc9b056fc184e6aa12795b7dcc4907d3cd3386cb5d8c9420093f09c002"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "723dde57a1de6b5ea0d6a984ea5a7df48474f8b3c4eef3c71e74460614daeed8"
   end
 
   depends_on "openjdk"
