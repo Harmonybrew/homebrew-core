@@ -1,10 +1,9 @@
 class Ballerina < Formula
   desc "Programming Language for Network Distributed Applications"
   homepage "https://ballerina.io"
-  url "https://dist.ballerina.io/downloads/2201.13.6/ballerina-2201.13.6-swan-lake.zip"
-  sha256 "1fbb2a607e5216b377b6c206f340a0d3070546265d5e83d3bbcbad7c610e4593"
+  url "https://dist.ballerina.io/downloads/2201.13.7/ballerina-2201.13.7-swan-lake.zip"
+  sha256 "fbe8eed8ae21fc437f05c09ffab6f627d41b85933520dad833a183f8fecc2532"
   license "Apache-2.0"
-  revision 1
 
   # The Downloads and Installation Options pages don't include any version
   # information or download links in the HTML. This information is instead
@@ -19,10 +18,12 @@ class Ballerina < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "80ae5ecc9b056fc184e6aa12795b7dcc4907d3cd3386cb5d8c9420093f09c002"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "723dde57a1de6b5ea0d6a984ea5a7df48474f8b3c4eef3c71e74460614daeed8"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     # Remove Windows files
@@ -42,7 +43,15 @@ class Ballerina < Formula
         io:println("Hello, World!");
       }
     EOS
-    output = shell_output("#{bin}/bal run helloWorld.bal")
+    # Harmonybrew: OHOS has no Landlock sandbox, so `deny_network_access!` cannot
+    # be enforced there. Run `bal` offline to use the bundled `ballerina/io`
+    # instead of pulling it from Central, which would mix download progress into
+    # stdout.
+    output = if OS.ohos?
+      shell_output("#{bin}/bal run --offline helloWorld.bal")
+    else
+      shell_output("#{bin}/bal run helloWorld.bal")
+    end
     assert_equal "Hello, World!", output.chomp
   end
 end
