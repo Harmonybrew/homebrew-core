@@ -13,7 +13,7 @@ class Jbigkit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "09dd8637d8a0d3509dac40c5a0a231ccf31280161bcf2f881dc8097e951a3394"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "267224271789532bc46787684b46fbe76d92d8646887dc395004b2dcb711f148"
   end
 
   conflicts_with "netpbm", because: "both install `pbm.5` and `pgm.5` files"
