@@ -8,7 +8,7 @@ class Ejdb < Formula
   head "https://github.com/Softmotions/ejdb.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "831694e3ec62fb2b862acfca37a265e97b97d65b54a69b883816d1318eff41cc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "92cd19b1a6683508757c16869560f435c931f6d24e33f25342be2143a7c526f7"
   end
 
   depends_on "pkgconf" => :build
