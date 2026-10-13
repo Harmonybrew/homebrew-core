@@ -1,8 +1,8 @@
 class Codewhale < Formula
   desc "Local-first agent harness for DeepSeek V4 and open models"
   homepage "https://github.com/Hmbown/CodeWhale"
-  url "https://github.com/Hmbown/CodeWhale/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "768bbe90810917d4a989844ff26133412a5c67c6a6b76b334d378de44a936965"
+  url "https://github.com/Hmbown/CodeWhale/archive/refs/tags/v0.10.1.tar.gz"
+  sha256 "0b7e025ce1c2c916a089e44bb29ada7239e2153344cce42508ff7534195776ab"
   license "MIT"
   head "https://github.com/Hmbown/CodeWhale.git", branch: "main"
 
@@ -12,10 +12,14 @@ class Codewhale < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a643169f205e10d8f8c84218aab1657b460b150b512d22303db56bfa5e7ecf8d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a3b8d0fa7df982d8864b5dd8ef814a93241449c04f9337c8c290c6aa6eeddd2f"
   end
 
+  # HarmonyOS: aws-lc-sys (pulled in by jsonwebtoken's aws_lc_rs backend)
+  # only builds OHOS targets through its CMake builder, which the OHOS image
+  # doesn't provide (upstream images have cmake preinstalled).
+  depends_on "cmake" => :build if OS.ohos?
+  depends_on "pkgconf" => :build if OS.ohos?
   depends_on "rust" => :build
 
   def install
@@ -24,18 +28,22 @@ class Codewhale < Formula
       # Enable the bindgen feature so bindings are generated at build time.
       # The feature propagates: rquickjs/bindgen → rquickjs-core/bindgen → rquickjs-sys/bindgen.
       inreplace "Cargo.toml",
-                'rquickjs = { version = "0.12", features = ["futures"] }',
-                'rquickjs = { version = "0.12", features = ["futures", "bindgen"] }'
+                'rquickjs = { version = "0.14", features = ["futures"] }',
+                'rquickjs = { version = "0.14", features = ["futures", "bindgen"] }'
+
+      # aws-lc-sys locates the OHOS CMake toolchain through OHOS_SDK_NATIVE.
+      # Its vendored jitterentropy needs -O0, which the OHOS superenv shim
+      # overrides, so opt out instead of building it at -O0.
+      ENV["OHOS_SDK_NATIVE"] = "/opt/ohos-sdk/ohos/native"
+      ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
 
       # std_cargo_args hardcodes --locked, which would reject the Cargo.toml
       # change above.  Build args manually without --locked.
       cargo_args = ["--jobs", ENV.make_jobs.to_s, "--root=#{prefix}"]
 
       system "cargo", "install", *cargo_args, "--path=crates/cli"
-      system "cargo", "install", *cargo_args, "--path=crates/tui"
     else
       system "cargo", "install", *std_cargo_args(path: "crates/cli")
-      system "cargo", "install", *std_cargo_args(path: "crates/tui")
     end
   end
 
