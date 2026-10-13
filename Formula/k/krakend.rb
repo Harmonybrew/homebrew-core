@@ -1,14 +1,13 @@
 class Krakend < Formula
   desc "Ultra-High performance API Gateway built in Go"
   homepage "https://www.krakend.io/"
-  url "https://github.com/krakend/krakend-ce/archive/refs/tags/v2.13.11.tar.gz"
-  sha256 "eb69e9f515922d705d865ee75ee3cc9ea0d5787f6f5062c15b77ccb9bb702215"
+  url "https://github.com/krakend/krakend-ce/archive/refs/tags/v3.0.0.tar.gz"
+  sha256 "d9109687580c0c3133e80759322dd2b4699579c0339ae91039b0779eaa8534a2"
   license "Apache-2.0"
   head "https://github.com/krakend/krakend-ce.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3127033f24538a60c1a9295f999f87426bad2c82312792d26a4a16e3f9e92645"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fbd269a09d1fdb030a3da7c37d40220fee7ce6c513753a6ddafae652fdfdff18"
   end
 
   depends_on "go" => :build
@@ -21,14 +20,16 @@ class Krakend < Formula
 
   def install
     ldflags = %W[
-      -X github.com/krakendio/krakend-ce/v2/pkg.Version=#{version}
-      -X github.com/luraproject/lura/v2/core.KrakendVersion=#{version}
+      -X github.com/krakend/krakend-ce/v3/pkg.Version=#{version}
+      -X github.com/luraproject/lura/v3/core.KrakendVersion=#{version}
     ]
 
     system "go", "build", *std_go_args(ldflags:), "./cmd/krakend-ce"
   end
 
   test do
+    assert_match "KrakenD Version: #{version}", shell_output("#{bin}/krakend version 2>&1")
+
     (testpath/"krakend_unsupported_version.json").write <<~JSON
       {
         "version": 2,
@@ -47,7 +48,7 @@ class Krakend < Formula
 
     (testpath/"krakend_bad_file.json").write <<~JSON
       {
-        "version": 3,
+        "version": 4,
         "bad": file
       }
     JSON
@@ -56,7 +57,7 @@ class Krakend < Formula
 
     (testpath/"krakend.json").write <<~JSON
       {
-        "version": 3,
+        "version": 4,
         "extra_config": {
           "telemetry/logging": {
             "level": "WARNING",
