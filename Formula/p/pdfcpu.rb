@@ -1,8 +1,8 @@
 class Pdfcpu < Formula
   desc "PDF processor written in Go"
   homepage "https://pdfcpu.io"
-  url "https://github.com/pdfcpu/pdfcpu/archive/refs/tags/v0.16.0.tar.gz"
-  sha256 "29fd5d6dc46c4cff9e0be556447bf030f38be3ea29fbde0ac0307b109f91c160"
+  url "https://github.com/pdfcpu/pdfcpu/archive/refs/tags/v0.16.2.tar.gz"
+  sha256 "780dd9783c6f6c557d1c357b1cc51f02f525251f89aafde7c9cff864456bb396"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class Pdfcpu < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3981417d53fb2f32df5c00a270c8242769ddd965e72b18d7590d69ab31d41193"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3391538984fc29cab7321e8bdf17a00c4a5323a44d2ea2fc35c3d8edf1d4c36"
   end
 
   depends_on "go" => :build
