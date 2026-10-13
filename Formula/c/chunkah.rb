@@ -1,13 +1,12 @@
 class Chunkah < Formula
   desc "OCI building tool for content-based layers"
   homepage "https://github.com/coreos/chunkah"
-  url "https://github.com/coreos/chunkah/releases/download/v0.7.0/chunkah-0.7.0.tar.gz"
-  sha256 "92a88a65c31d9fa223357334342ebc35c6a9c035eac3ce6dded536bc863ddd8a"
+  url "https://github.com/coreos/chunkah/releases/download/v0.7.1/chunkah-0.7.1.tar.gz"
+  sha256 "12c0101532e4c65cd63244f28ed801296df9d0a7302e3646026387f684fb690b"
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2719d4b9cb613806bc3589419924330e947158e0f5c111ab2d4f186640e57d42"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fbae37719630eff9829c3feaf2d2b5b17caac0dee5a32fd1103c9f6cfd40bb8d"
   end
 
   depends_on "pkgconf" => :build
@@ -19,9 +18,15 @@ class Chunkah < Formula
   depends_on "openssl@4" unless OS.ohos?
   depends_on "zlib-ng-compat"
 
-  resource "homebrew-test-rootfs" do
-    url "https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/x86_64/alpine-minirootfs-3.23.4-x86_64.tar.gz"
-    sha256 "85498865362aa7ebececa0d725a2f2e4db7ac4e4b2850b8df21645afa0d03ee3"
+  resource "homebrew-test-rootfs", :test do
+    url "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/x86_64/alpine-minirootfs-3.24.2-x86_64.tar.gz"
+    sha256 "c5ca053cfe1d85c5b96dff8b9bc57045f7f184a30ffb6b65776409ca90388677"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
