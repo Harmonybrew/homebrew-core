@@ -12,6 +12,10 @@ class C7n < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9bf434d86a79ec2ba49aafafd8fd8a82246b0eecc494722614b0bdbf7f464ce"
+  end
+
   depends_on "cryptography" => :no_linkage
   depends_on "libyaml"
   depends_on "python@3.15"
