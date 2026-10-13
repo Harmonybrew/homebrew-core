@@ -15,6 +15,10 @@ class Z3 < Formula
 
   no_autobump! because: "newer version requires c++20 support"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a5a3791d3f242e975fab5317c656557f86cc2ab936a133cdec7cd69c7f1fa9b"
+  end
+
   depends_on "cmake" => :build
   # Has Python bindings but are supplementary to the main library
   # which does not need Python.
