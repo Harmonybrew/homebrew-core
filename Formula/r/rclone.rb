@@ -8,8 +8,7 @@ class Rclone < Formula
   head "https://github.com/rclone/rclone.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d0187d1e7d25775863f8301d6f03b7b2e7b399e3227351249395631f9459a0b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "135a26e57fff10097d613d89e7ed8a8ecd3c11df18237f8c3a7617455fde7129"
   end
 
   depends_on "go" => :build
