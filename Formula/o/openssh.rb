@@ -15,7 +15,7 @@ class Openssh < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c6540a14827a6025612f7f0114f726ac42bb38375bdc79b14ea5882acccb8c3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a3cf508dddb9104b9fc1b9f5537f0d98c3128a3df5ec0734401191391c7f6762"
   end
 
   depends_on "pkgconf" => :build
