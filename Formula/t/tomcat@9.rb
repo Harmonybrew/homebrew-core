@@ -1,9 +1,9 @@
 class TomcatAT9 < Formula
   desc "Implementation of Java Servlet and JavaServer Pages"
   homepage "https://tomcat.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=tomcat/tomcat-9/v9.0.122/bin/apache-tomcat-9.0.122.tar.gz"
-  mirror "https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.122/bin/apache-tomcat-9.0.122.tar.gz"
-  sha256 "d8ec7e512e1450d23bceb14e93ac647ad20524ae8457a6eef529c077f8829890"
+  url "https://www.apache.org/dyn/closer.lua?path=tomcat/tomcat-9/v9.0.123/bin/apache-tomcat-9.0.123.tar.gz"
+  mirror "https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.123/bin/apache-tomcat-9.0.123.tar.gz"
+  sha256 "fc780a68520ff3af3f20f972bc03a39384c766ed686dd68593fa06d098eda437"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class TomcatAT9 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c7be121bfc003bd55cdd2dd77b22efb2c8357549195d0cd20bd485c58c918bc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91fcc35300a0e8bde575a72d206c7e2f5831f7cf6e4d01cfd7fea73e49d64b28"
   end
 
   keg_only :versioned_formula
