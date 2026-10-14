@@ -7,6 +7,10 @@ class Fastapi < Formula
   sha256 "1acffe48206a80917cf7dac21992b5c44b25384e8902bf745c1fd9dabcf6c51f"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dddc7207b5bc7a8955fa1ee8c0ffe3d26280eac0b49007191706a489c1414837"
+  end
+
   depends_on "rust" => :build # for annotated-doc
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
