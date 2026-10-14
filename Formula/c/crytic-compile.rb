@@ -9,6 +9,10 @@ class CryticCompile < Formula
   revision 1
   head "https://github.com/crytic/crytic-compile.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c5a3e955a31d438c0699519d29b2c234cc5cb0c23aaae87fdf85b7f25dfa15f"
+  end
+
   depends_on "rust" => :build # for `cbor2`
   depends_on "certifi" => :no_linkage
   depends_on "python@3.15"
