@@ -12,8 +12,7 @@ class Syncthing < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2882843dc7faf0b0cc2ac322ccf494c43e5192bedebfa86aeb469a2285fa8e28"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0c1777e4c8f9727e891af552d267aa421489b788588a179aa10d61f5da1fa44"
   end
 
   depends_on "go" => :build
