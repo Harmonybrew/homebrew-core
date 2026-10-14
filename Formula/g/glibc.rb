@@ -52,6 +52,10 @@ class Glibc < Formula
     skip "glibc is pinned to the version present in Homebrew CI"
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7ae6a8a7ffda46195d2e9fb4ff490e9ba40a05387bb6ac7557f0089d105e54f"
+  end
+
   keg_only "it can shadow system glibc if linked"
 
   # OHOS: skipped on OHOS because the system libc is musl, not glibc.
