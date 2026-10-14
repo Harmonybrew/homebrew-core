@@ -1,8 +1,8 @@
 class Upterm < Formula
   desc "Instant terminal sharing"
   homepage "https://upterm.dev"
-  url "https://github.com/owenthereal/upterm/archive/refs/tags/v0.33.0.tar.gz"
-  sha256 "c85d427063ccb5fc5fa7e676c104c5bdc64c56a6f03ccbe7ef8d46ccd05d6827"
+  url "https://github.com/owenthereal/upterm/archive/refs/tags/v0.38.0.tar.gz"
+  sha256 "1170d81987ce39480f88d8ed893fe3eceb7f1f0ff505732fc67f8b10caebe520"
   license "Apache-2.0"
   head "https://github.com/owenthereal/upterm.git", branch: "master"
 
