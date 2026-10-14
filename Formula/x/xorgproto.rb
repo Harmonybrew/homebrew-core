@@ -1,10 +1,9 @@
 class Xorgproto < Formula
   desc "X.Org: Protocol Headers"
   homepage "https://www.x.org/"
-  url "https://xorg.freedesktop.org/archive/individual/proto/xorgproto-2025.1.tar.gz"
-  sha256 "d6f89f65bafb8c9b735e0515882b8a1511e8e864dde5e9513e191629369f2256"
+  url "https://xorg.freedesktop.org/archive/individual/proto/xorgproto-2026.1.tar.gz"
+  sha256 "7fa90e48cbaca6bc4c99d176e88c5c147ab0ed42358e14a0869ee9c8a610ae7e"
   license "MIT"
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -13,7 +12,7 @@ class Xorgproto < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aeb0c31280d37f1fe8ac7797fdd225dee1515e341aa19948c1a3cecc0851d157"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1403a6125bd304cec5c4aa2b1a4bbb936c6f18ef3f824369e618ee975489f3e"
   end
 
   depends_on "pkgconf" => [:build, :test]
