@@ -12,7 +12,7 @@ class Scarb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8db6deff6b5f05d3619b0e8c58c82274399c4b231f2cedc9cc7f2506aae6198d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "814beca2b660f3131bff5c9398a37524332ce47bb736e1c8f50e8999a8c602dc"
   end
 
   depends_on "rust" => :build
