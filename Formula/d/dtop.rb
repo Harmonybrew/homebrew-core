@@ -1,13 +1,13 @@
 class Dtop < Formula
   desc "Terminal dashboard for Docker monitoring across multiple hosts"
   homepage "https://dtop.dev/"
-  url "https://github.com/amir20/dtop/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "04089af1dfdc3c37b961887caca9108a2ed7c70805121fdebfa6227b0f759ae0"
+  url "https://github.com/amir20/dtop/archive/refs/tags/v0.10.1.tar.gz"
+  sha256 "b69a8200d467671acaae99598554ab6bcd83cf42f68d4d8ef074031123e155e5"
   license "MIT"
   head "https://github.com/amir20/dtop.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "97d74bd4bb8be54a2c9eed28817a6a5308459eb13c6f10884cd6b715f6e71006"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4fea9cb49a5c6aabe2b6d0742df4767c84df0fb37a25bd1a757f1ba9865a6162"
   end
 
   depends_on "rust" => :build
