@@ -6,6 +6,10 @@ class Qpdf < Formula
   license "Apache-2.0"
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a568daf0020d5e042c389934ecf7d655efa853ece77d3d53fd2bfb7698755277"
+  end
+
   depends_on "cmake" => :build
   depends_on "jpeg-turbo"
   depends_on "openssl@4"
