@@ -10,7 +10,7 @@ class Tabulate < Formula
   ]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "67468cc58ed43a7d1e5b3ddfd67fb234b7d61a7aa51831cd645fc0edaa592e6b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "85bf7d80261f0095f74bbe216099a071437d62d21f32229c506fc22e6241c451"
   end
 
   depends_on "cmake" => :build
