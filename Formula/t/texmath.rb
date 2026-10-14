@@ -1,14 +1,13 @@
 class Texmath < Formula
   desc "Haskell library for converting LaTeX math to MathML"
   homepage "https://johnmacfarlane.net/texmath.html"
-  url "https://hackage.haskell.org/package/texmath-0.13.3/texmath-0.13.3.tar.gz"
-  sha256 "13a2adae4edf4394e15af0a3b825d8cee44b85dce55c21768468aae38bbe1dee"
+  url "https://hackage.haskell.org/package/texmath-0.13.3.1/texmath-0.13.3.1.tar.gz"
+  sha256 "48bbd445d15c0b9c1fc8580b07dd8f38fa712167fbcd19fedeeddbdc60137da9"
   license "GPL-2.0-or-later"
   head "https://github.com/jgm/texmath.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac4ee659537036b463d3cefc3c44ea1000f8bfffa8103df60bdeb2893219d595"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "451e40bee752c64fc7c28ac627382c69ff3a7e8582993664b344476ea428f439"
   end
 
   depends_on "cabal-install" => :build
