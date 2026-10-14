@@ -1,14 +1,13 @@
 class Subfinder < Formula
   desc "Subdomain discovery tool"
   homepage "https://projectdiscovery.io"
-  url "https://github.com/projectdiscovery/subfinder/archive/refs/tags/v2.16.0.tar.gz"
-  sha256 "12b1f287b56a38773d83f995a648f2609eeb289e773583c53b6dc841d6d52d9f"
+  url "https://github.com/projectdiscovery/subfinder/archive/refs/tags/v2.17.0.tar.gz"
+  sha256 "f9fffdfac6b9668eb8497e661a6ccd24cf83a0f459a41902ad0a782e63b39a2b"
   license "MIT"
   head "https://github.com/projectdiscovery/subfinder.git", branch: "dev"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "04bc0d1875e32cb51626a6d090c06c445596e68b9a2339840c304bd2c139941b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d577edd79e9b68a9ce056cd4d6d9d1ffa800b471bec9552906a1b1d9d14d9a1e"
   end
 
   depends_on "go" => :build
