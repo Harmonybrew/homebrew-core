@@ -7,8 +7,7 @@ class Wgcf < Formula
   head "https://github.com/ViRb3/wgcf.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "941d176d8b4b500f3c4f1cd71cd5470de35ebeafca90198e45ce0a0d52ded9cb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce2c1a2d017f3d904812cf11ab82a95bc6c7adf3007f770145eb0cda92a6a38d"
   end
 
   depends_on "go" => :build
