@@ -1,12 +1,12 @@
 class Varlock < Formula
   desc "Add declarative schema to .env files using @env-spec decorator comments"
   homepage "https://varlock.dev"
-  url "https://registry.npmjs.org/varlock/-/varlock-1.21.0.tgz"
-  sha256 "f5d714605beab2b230eeac0245bd7c33bc6ad6d30190f3ba49c7c43e80c5dd27"
+  url "https://registry.npmjs.org/varlock/-/varlock-1.22.0.tgz"
+  sha256 "ef183bab94107e36035f4a5d51aa04ecffe988644cded0d2a16e57a8a11fb1a8"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "df57887355c4af1b9069a827fd15ae16b7706a4266f9ed20b3d5ca393aeb2da2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3c8427b54df9a52e12e74a14e5d17f95ab8f81ed5895313e1fbbd76a25e36a6"
   end
 
   depends_on "node"
