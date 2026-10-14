@@ -7,6 +7,7 @@ class Jdtls < Formula
   version "1.61.0"
   sha256 "338e7e73d61836651ba2453919a0d34fa763eb4e7c03342092309bffb8934c64"
   license "EPL-2.0"
+  revision 1
   version_scheme 1
 
   livecheck do
@@ -26,7 +27,18 @@ class Jdtls < Formula
   def install
     libexec.install buildpath.glob("*") - buildpath.glob("config*win*")
     rewrite_shebang detected_python_shebang, libexec/"bin/jdtls"
-    (bin/"jdtls").write_env_script libexec/"bin/jdtls", Language::Java.overridable_java_home_env
+    if OS.ohos?
+      # On OpenHarmony the JVM reports an os.name that matches no branch of
+      # the JNA bundle's osgi.native filter (Equinox), so the
+      # Eclipse platform fails to start. Force os.name=Linux so the
+      # linux-aarch64 natives are selected. A user-provided
+      # JAVA_TOOL_OPTIONS is preserved.
+      env = Language::Java.overridable_java_home_env
+      env[:JAVA_TOOL_OPTIONS] = "${JAVA_TOOL_OPTIONS:+$JAVA_TOOL_OPTIONS }-Dos.name=Linux"
+      (bin/"jdtls").write_env_script libexec/"bin/jdtls", env
+    else
+      (bin/"jdtls").write_env_script libexec/"bin/jdtls", Language::Java.overridable_java_home_env
+    end
   end
 
   test do
