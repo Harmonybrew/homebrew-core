@@ -1,8 +1,8 @@
 class Scarb < Formula
   desc "Cairo package manager"
   homepage "https://docs.swmansion.com/scarb/"
-  url "https://github.com/software-mansion/scarb/archive/refs/tags/v2.20.1.tar.gz"
-  sha256 "551d068ebd18439f0c8d4f69f65f3154d51178fbbc0340f17ec5ca330333ebb7"
+  url "https://github.com/software-mansion/scarb/archive/refs/tags/v2.21.0.tar.gz"
+  sha256 "294e896edd2e0452577065cb784545f29ce68c41431c6d01f6416acc2ad02c9d"
   license "MIT"
   head "https://github.com/software-mansion/scarb.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Scarb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8db6deff6b5f05d3619b0e8c58c82274399c4b231f2cedc9cc7f2506aae6198d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "814beca2b660f3131bff5c9398a37524332ce47bb736e1c8f50e8999a8c602dc"
   end
 
   depends_on "rust" => :build
