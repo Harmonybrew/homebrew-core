@@ -7,8 +7,7 @@ class Charls < Formula
   head "https://github.com/team-charls/charls.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5cddf75edc266a0c09343e1c01d5b5a0894fa8fb00ad7edb2f07a463479e66a6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8c49acb7779691d4c26fb3aafb165f9c768afb165b99199702fcb8b65aea0fe"
   end
 
   depends_on "cmake" => :build
