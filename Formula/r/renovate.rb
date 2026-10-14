@@ -1,8 +1,8 @@
 class Renovate < Formula
   desc "Automated dependency updates. Flexible so you don't need to be"
   homepage "https://github.com/renovatebot/renovate"
-  url "https://registry.npmjs.org/renovate/-/renovate-44.155.0.tgz"
-  sha256 "1aa0c3376efd6f21dd97eb20223978d1dda794a89e660b8a6cfc41aa410f7279"
+  url "https://registry.npmjs.org/renovate/-/renovate-44.160.0.tgz"
+  sha256 "1eb985c1302b223fe406b3227de3a666f8b253ce83ad9106f5a5585e9a919cb3"
   license "AGPL-3.0-only"
 
   # livecheck needs to surface multiple versions for version throttling but
