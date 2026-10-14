@@ -7,7 +7,7 @@ class Doctl < Formula
   head "https://github.com/digitalocean/doctl.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1dfc63efbe0454dafe9fb26efefa33ea61713668db27cfd5d5686bc8f817f1a0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "081c2ad4b51a99cde96ee83aca13f99a0462f8c82f815e8ea1586e59e87c7d2a"
   end
 
   depends_on "go" => :build
