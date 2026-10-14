@@ -1,11 +1,10 @@
 class Freetype < Formula
   desc "Software library to render fonts"
   homepage "https://www.freetype.org/"
-  url "https://downloads.sourceforge.net/project/freetype/freetype2/2.14.3/freetype-2.14.3.tar.xz"
-  mirror "https://download.savannah.gnu.org/releases/freetype/freetype-2.14.3.tar.xz"
-  sha256 "36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f"
+  url "https://downloads.sourceforge.net/project/freetype/freetype2/2.15.0/freetype-2.15.0.tar.xz"
+  mirror "https://download.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.xz"
+  sha256 "93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5"
   license "FTL"
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -14,7 +13,7 @@ class Freetype < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f65c39892ab6cecc376afa9d214b398a098ba60c2a934844e6a6216ba6a8278"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0fdbe4a5e2380eb9339542e8e5a8d6ea1571f340d4746013feaa689535947f31"
   end
 
   depends_on "pkgconf" => :build
