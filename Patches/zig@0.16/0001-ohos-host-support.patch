@@ -1,0 +1,481 @@
+diff --git a/build.zig b/build.zig
+index 83aacca3..be2474e2 100644
+--- a/build.zig
++++ b/build.zig
+@@ -893,6 +893,39 @@ fn addCmakeCfgOptionsToExe(
+     if (cfg.dia_guids_lib.len != 0) {
+         mod.addObjectFile(.{ .cwd_relative = cfg.dia_guids_lib });
+     }
++
++    // The `isMusl()` case is here because the OpenHarmony bootstrap also builds
++    // for the host's own plain `-musl` target.
++    if (target.os.tag == .linux and (target.abi.isMusl() or target.abi.isOpenHarmony())) {
++        // OpenHarmony: the shared LLVM, Clang and LLD libraries this links
++        // against come from Homebrew kegs which are not on the loader's default
++        // search path. A native build picks their directories up from
++        // `NativePaths`; do that explicitly here too, since the bootstrap
++        // compiler's ABI does not match this target, and additionally use the
++        // directories recorded in the generated config.h.
++        const paths = try std.zig.system.NativePaths.detect(
++            b.graph.arena,
++            b.graph.io,
++            target,
++            &b.graph.environ_map,
++        );
++        for (paths.rpaths.items) |rpath| mod.addRPath(.{ .cwd_relative = rpath });
++        for (paths.lib_dirs.items) |dir| mod.addLibraryPath(.{ .cwd_relative = dir });
++        mod.addRPath(.{ .cwd_relative = cfg.llvm_lib_dir });
++        addRPathsFromCMakeLibraryList(mod, cfg.clang_libraries);
++        addRPathsFromCMakeLibraryList(mod, cfg.lld_libraries);
++        addRPathsFromCMakeLibraryList(mod, cfg.llvm_libraries);
++    }
++}
++
++fn addRPathsFromCMakeLibraryList(mod: *std.Build.Module, list: []const u8) void {
++    var it = mem.tokenizeScalar(u8, list, ';');
++    while (it.next()) |lib| {
++        if (mem.startsWith(u8, lib, "-l")) continue;
++        const dir = fs.path.dirname(lib) orelse continue;
++        if (!fs.path.isAbsolute(dir)) continue;
++        mod.addRPath(.{ .cwd_relative = dir });
++    }
+ }
+ 
+ fn addStaticLlvmOptionsToModule(mod: *std.Build.Module, options: struct {
+@@ -992,6 +1025,16 @@ fn addCxxKnownPath(
+     exe.allow_so_scripts = true;
+     exe.root_module.addObjectFile(.{ .cwd_relative = path_unpadded });
+ 
++    // OpenHarmony: `libc++.so` is a linker script on a non-default search path
++    // (the same holds for the `-musl` flavoured bootstrap compilers), and an
++    // explicit library path is not searched for what its `INPUT(...)` refers
++    // to, so record the script's directory as a library path too.
++    if (exe.root_module.resolved_target.?.result.abi.isMusl()) {
++        if (fs.path.dirname(path_unpadded)) |dir| {
++            exe.root_module.addLibraryPath(.{ .cwd_relative = dir });
++        }
++    }
++
+     // TODO a way to integrate with system c++ include files here
+     // c++ -E -Wp,-v -xc++ /dev/null
+     if (need_cpp_includes) {
+diff --git a/cmake/Findllvm.cmake b/cmake/Findllvm.cmake
+index 0c08d4f0..104148d8 100644
+--- a/cmake/Findllvm.cmake
++++ b/cmake/Findllvm.cmake
+@@ -83,7 +83,9 @@ if(ZIG_USE_LLVM_CONFIG)
+       OUTPUT_STRIP_TRAILING_WHITESPACE)
+     string(REPLACE " " ";" LLVM_TARGETS_BUILT "${LLVM_TARGETS_BUILT_SPACES}")
+ 
+-    set(ZIG_LLVM_REQUIRED_TARGETS "AArch64;AMDGPU;ARM;AVR;BPF;Hexagon;Lanai;LoongArch;Mips;MSP430;NVPTX;PowerPC;RISCV;SPIRV;Sparc;SystemZ;VE;WebAssembly;X86;XCore")
++    # OpenHarmony: the `llvm` keg is built with the AArch64 target
++    # only (`-DLLVM_TARGETS_TO_BUILD=AArch64`), so require exactly that.
++    set(ZIG_LLVM_REQUIRED_TARGETS "AArch64")
+ 
+     set(ZIG_LLVM_REQUIRED_TARGETS_ENABLED TRUE)
+     foreach(TARGET_NAME IN LISTS ZIG_LLVM_REQUIRED_TARGETS)
+diff --git a/lib/std/Io/Threaded.zig b/lib/std/Io/Threaded.zig
+index f004a56c..625f6a90 100644
+--- a/lib/std/Io/Threaded.zig
++++ b/lib/std/Io/Threaded.zig
+@@ -2046,10 +2046,16 @@ const linux_copy_file_range_use_c = std.c.versionCheck(if (builtin.abi.isAndroid
+ });
+ const linux_copy_file_range_sys = if (linux_copy_file_range_use_c) std.c else std.os.linux;
+ 
+-const statx_use_c = std.c.versionCheck(if (builtin.abi.isAndroid())
+-    .{ .major = 30, .minor = 0, .patch = 0 }
++// OpenHarmony: the libc does not export `statx` while the kernel implements it,
++// so take the raw syscall. The bootstrap compilers (`zig1`/`zig2`) are built for
++// the host's plain `-musl` ABI and linked against that same libc.
++const statx_use_c = if (builtin.abi.isOpenHarmony() or builtin.abi.isMusl())
++    false
+ else
+-    .{ .major = 2, .minor = 28, .patch = 0 });
++    std.c.versionCheck(if (builtin.abi.isAndroid())
++        .{ .major = 30, .minor = 0, .patch = 0 }
++    else
++        .{ .major = 2, .minor = 28, .patch = 0 });
+ 
+ const use_libc_getrandom = std.c.versionCheck(if (builtin.abi.isAndroid()) .{
+     .major = 28,
+diff --git a/lib/std/Target.zig b/lib/std/Target.zig
+index 03ca4a77..a8ad23a1 100644
+--- a/lib/std/Target.zig
++++ b/lib/std/Target.zig
+@@ -2511,7 +2511,13 @@ pub const DynamicLinker = struct {
+                     .powerpc64,
+                     .powerpc64le,
+                     .s390x,
+-                    => |arch| if (abi == .musl) initFmt("/lib/ld-musl-{s}.so.1", .{@tagName(arch)}) else none,
++                    // OpenHarmony: the libc is musl, so its dynamic
++                    // linker lives at the same path. Without this, `-ohos`
++                    // targets can only be linked statically.
++                    => |arch| if (abi == .musl or abi.isOpenHarmony())
++                        initFmt("/lib/ld-musl-{s}.so.1", .{@tagName(arch)})
++                    else
++                        none,
+ 
+                     .mips,
+                     .mipsel,
+diff --git a/lib/std/c.zig b/lib/std/c.zig
+index f0b03917..600351a2 100644
+--- a/lib/std/c.zig
++++ b/lib/std/c.zig
+@@ -7903,7 +7903,7 @@ pub const pthread_mutex_t = switch (native_os) {
+         data: [data_len]u8 align(@alignOf(usize)) = [_]u8{0} ** data_len,
+ 
+         const data_len = switch (native_abi) {
+-            .musl, .musleabi, .musleabihf => if (@sizeOf(usize) == 8) 40 else 24,
++            .musl, .musleabi, .musleabihf, .ohos, .ohoseabi => if (@sizeOf(usize) == 8) 40 else 24,
+             .gnu, .gnuabin32, .gnuabi64, .gnueabi, .gnueabihf, .gnux32 => switch (native_arch) {
+                 .aarch64 => 48,
+                 .x86_64 => if (native_abi == .gnux32) 32 else 40,
+diff --git a/lib/std/zig/LibCInstallation.zig b/lib/std/zig/LibCInstallation.zig
+index 6a3f4b48..97ecda00 100644
+--- a/lib/std/zig/LibCInstallation.zig
++++ b/lib/std/zig/LibCInstallation.zig
+@@ -218,7 +218,11 @@ pub fn findNative(gpa: Allocator, io: Io, args: FindNativeOptions) FindError!Lib
+         try self.findNativeIncludeDirPosix(gpa, io, args);
+         switch (builtin.target.os.tag) {
+             .freebsd, .netbsd, .openbsd, .dragonfly => self.crt_dir = try gpa.dupe(u8, "/usr/lib"),
+-            .linux => try self.findNativeCrtDirPosix(gpa, io, args),
++            .linux => if (builtin.target.abi.isOpenHarmony()) {
++                try self.findNativeCrtDirPosix(gpa, io, args);
++                try self.findOpenHarmonyGccDirPosix(gpa, io, args);
++                try self.findOpenHarmonyArchIncludeDir(gpa, io, self.crt_dir.?);
++            } else try self.findNativeCrtDirPosix(gpa, io, args),
+             else => {},
+         }
+     } else {
+@@ -465,6 +469,34 @@ fn findNativeGccDirHaiku(self: *LibCInstallation, gpa: Allocator, io: Io, args:
+     });
+ }
+ 
++fn findOpenHarmonyGccDirPosix(self: *LibCInstallation, gpa: Allocator, io: Io, args: FindNativeOptions) FindError!void {
++    // OpenHarmony: the SDK keeps compiler-rt's crt objects under the
++    // clang resource directory, named `clang_rt.crtbegin.o` instead of the
++    // GCC-style `crtbeginS.o` probed by `findNativeGccDirPosix`.
++    self.gcc_dir = try ccPrintFileName(gpa, io, .{
++        .environ_map = args.environ_map,
++        .search_basename = "clang_rt.crtbegin.o",
++        .want_dirname = .only_dir,
++        .verbose = args.verbose,
++    });
++}
++
++fn findOpenHarmonyArchIncludeDir(self: *LibCInstallation, gpa: Allocator, io: Io, crt_dir: []const u8) FindError!void {
++    // OpenHarmony: the sysroot's musl headers include `bits/alltypes.h` from an
++    // arch specific directory that the generic include dir probe does not
++    // select, sitting next to the crt directory we just found:
++    //   <sysroot>/usr/lib/<arch>-linux-ohos/crt1.o
++    //   <sysroot>/usr/include/<arch>-linux-ohos/bits/alltypes.h
++    const lib_dir = fs.path.dirname(crt_dir) orelse return;
++    const usr_dir = fs.path.dirname(lib_dir) orelse return;
++    const arch_include_dir = try std.fs.path.join(gpa, &.{ usr_dir, "include", fs.path.basename(crt_dir) });
++    Io.Dir.cwd().access(io, arch_include_dir, .{}) catch |err| switch (err) {
++        error.FileNotFound => return,
++        else => return error.FileSystem,
++    };
++    self.sys_include_dir = arch_include_dir;
++}
++
+ fn findNativeKernel32LibDir(
+     self: *LibCInstallation,
+     gpa: Allocator,
+@@ -749,6 +781,21 @@ pub const CrtBasenames = struct {
+             },
+         };
+ 
++        // OpenHarmony: the SDK ships compiler-rt's crt objects
++        // (`clang_rt.crtbegin.o` / `clang_rt.crtend.o`) rather than the
++        // GCC-style names used below.
++        if (target.abi.isOpenHarmony()) return .{
++            .crt0 = switch (mode) {
++                .dynamic_lib => null,
++                .dynamic_exe, .static_exe => "crt1.o",
++                .dynamic_pie, .static_pie => "Scrt1.o",
++            },
++            .crti = "crti.o",
++            .crtbegin = "clang_rt.crtbegin.o",
++            .crtend = "clang_rt.crtend.o",
++            .crtn = "crtn.o",
++        };
++
+         return switch (target.os.tag) {
+             .linux => switch (mode) {
+                 .dynamic_lib => .{
+@@ -972,6 +1019,29 @@ pub fn resolveCrtPaths(
+         .sub_path = lci.crt_dir orelse return error.LibCInstallationMissingCrtDir,
+     };
+     switch (target.os.tag) {
++        .linux => if (target.abi.isOpenHarmony()) {
++            // OpenHarmony: the compiler-rt crt objects come from the
++            // clang resource directory rather than from the sysroot.
++            const gcc_dir_path: Path = .{
++                .root_dir = std.Build.Cache.Directory.cwd(),
++                .sub_path = lci.gcc_dir orelse return error.LibCInstallationMissingCrtDir,
++            };
++            return .{
++                .crt0 = if (crt_basenames.crt0) |basename| try crt_dir_path.join(arena, basename) else null,
++                .crti = if (crt_basenames.crti) |basename| try crt_dir_path.join(arena, basename) else null,
++                .crtbegin = if (crt_basenames.crtbegin) |basename| try gcc_dir_path.join(arena, basename) else null,
++                .crtend = if (crt_basenames.crtend) |basename| try gcc_dir_path.join(arena, basename) else null,
++                .crtn = if (crt_basenames.crtn) |basename| try crt_dir_path.join(arena, basename) else null,
++            };
++        } else {
++            return .{
++                .crt0 = if (crt_basenames.crt0) |basename| try crt_dir_path.join(arena, basename) else null,
++                .crti = if (crt_basenames.crti) |basename| try crt_dir_path.join(arena, basename) else null,
++                .crtbegin = if (crt_basenames.crtbegin) |basename| try crt_dir_path.join(arena, basename) else null,
++                .crtend = if (crt_basenames.crtend) |basename| try crt_dir_path.join(arena, basename) else null,
++                .crtn = if (crt_basenames.crtn) |basename| try crt_dir_path.join(arena, basename) else null,
++            };
++        },
+         .dragonfly => {
+             const gccv: []const u8 = if (target.os.version_range.semver.isAtLeast(.{
+                 .major = 5,
+diff --git a/lib/std/zig/system.zig b/lib/std/zig/system.zig
+index 61f78093..1a4494c1 100644
+--- a/lib/std/zig/system.zig
++++ b/lib/std/zig/system.zig
+@@ -443,6 +443,15 @@ pub fn resolveTargetQuery(io: Io, query: Target.Query) DetectError!Target {
+         => return defaultAbiAndDynamicLinker(cpu, os, query),
+     };
+ 
++    // OpenHarmony: the userland is musl, so the ELF interpreter
++    // (`/lib/ld-musl-*.so.1`) makes the detection above report the plain musl
++    // ABI. When this compiler was built for OpenHarmony, keep that ABI for the
++    // host so it reports e.g. `aarch64-linux-ohos` rather than
++    // `aarch64-linux-musl`.
++    if (comptime builtin.target.abi.isOpenHarmony()) {
++        if (query.os_tag == null and query.abi == null) result.abi = builtin.target.abi;
++    }
++
+     // These CPU feature hacks have to come after ABI detection.
+     {
+         if (result.cpu.arch == .hexagon) {
+diff --git a/src/codegen/llvm.zig b/src/codegen/llvm.zig
+index 1ba3b272..a40b5afc 100644
+--- a/src/codegen/llvm.zig
++++ b/src/codegen/llvm.zig
+@@ -4721,6 +4721,10 @@ const struct_layout_version = 2;
+ pub const optional_layout_version = 3;
+ 
+ pub fn initializeLLVMTarget(arch: std.Target.Cpu.Arch) void {
++    // OpenHarmony: LLVM is built with `-DLLVM_TARGETS_TO_BUILD=AArch64`
++    // (see `Formula/l/llvm@21.rb`), so it only exports the AArch64 target's
++    // initializer; referring to any other one would fail to link. The remaining
++    // targets stay reachable through Zig's self-hosted backends.
+     switch (arch) {
+         .aarch64, .aarch64_be => {
+             bindings.LLVMInitializeAArch64Target();
+@@ -4729,192 +4733,6 @@ pub fn initializeLLVMTarget(arch: std.Target.Cpu.Arch) void {
+             bindings.LLVMInitializeAArch64AsmPrinter();
+             bindings.LLVMInitializeAArch64AsmParser();
+         },
+-        .amdgcn => {
+-            bindings.LLVMInitializeAMDGPUTarget();
+-            bindings.LLVMInitializeAMDGPUTargetInfo();
+-            bindings.LLVMInitializeAMDGPUTargetMC();
+-            bindings.LLVMInitializeAMDGPUAsmPrinter();
+-            bindings.LLVMInitializeAMDGPUAsmParser();
+-        },
+-        .thumb, .thumbeb, .arm, .armeb => {
+-            bindings.LLVMInitializeARMTarget();
+-            bindings.LLVMInitializeARMTargetInfo();
+-            bindings.LLVMInitializeARMTargetMC();
+-            bindings.LLVMInitializeARMAsmPrinter();
+-            bindings.LLVMInitializeARMAsmParser();
+-        },
+-        .avr => {
+-            bindings.LLVMInitializeAVRTarget();
+-            bindings.LLVMInitializeAVRTargetInfo();
+-            bindings.LLVMInitializeAVRTargetMC();
+-            bindings.LLVMInitializeAVRAsmPrinter();
+-            bindings.LLVMInitializeAVRAsmParser();
+-        },
+-        .bpfel, .bpfeb => {
+-            bindings.LLVMInitializeBPFTarget();
+-            bindings.LLVMInitializeBPFTargetInfo();
+-            bindings.LLVMInitializeBPFTargetMC();
+-            bindings.LLVMInitializeBPFAsmPrinter();
+-            bindings.LLVMInitializeBPFAsmParser();
+-        },
+-        .hexagon => {
+-            bindings.LLVMInitializeHexagonTarget();
+-            bindings.LLVMInitializeHexagonTargetInfo();
+-            bindings.LLVMInitializeHexagonTargetMC();
+-            bindings.LLVMInitializeHexagonAsmPrinter();
+-            bindings.LLVMInitializeHexagonAsmParser();
+-        },
+-        .lanai => {
+-            bindings.LLVMInitializeLanaiTarget();
+-            bindings.LLVMInitializeLanaiTargetInfo();
+-            bindings.LLVMInitializeLanaiTargetMC();
+-            bindings.LLVMInitializeLanaiAsmPrinter();
+-            bindings.LLVMInitializeLanaiAsmParser();
+-        },
+-        .mips, .mipsel, .mips64, .mips64el => {
+-            bindings.LLVMInitializeMipsTarget();
+-            bindings.LLVMInitializeMipsTargetInfo();
+-            bindings.LLVMInitializeMipsTargetMC();
+-            bindings.LLVMInitializeMipsAsmPrinter();
+-            bindings.LLVMInitializeMipsAsmParser();
+-        },
+-        .msp430 => {
+-            bindings.LLVMInitializeMSP430Target();
+-            bindings.LLVMInitializeMSP430TargetInfo();
+-            bindings.LLVMInitializeMSP430TargetMC();
+-            bindings.LLVMInitializeMSP430AsmPrinter();
+-            bindings.LLVMInitializeMSP430AsmParser();
+-        },
+-        .nvptx, .nvptx64 => {
+-            bindings.LLVMInitializeNVPTXTarget();
+-            bindings.LLVMInitializeNVPTXTargetInfo();
+-            bindings.LLVMInitializeNVPTXTargetMC();
+-            bindings.LLVMInitializeNVPTXAsmPrinter();
+-            // There is no LLVMInitializeNVPTXAsmParser function available.
+-        },
+-        .powerpc, .powerpcle, .powerpc64, .powerpc64le => {
+-            bindings.LLVMInitializePowerPCTarget();
+-            bindings.LLVMInitializePowerPCTargetInfo();
+-            bindings.LLVMInitializePowerPCTargetMC();
+-            bindings.LLVMInitializePowerPCAsmPrinter();
+-            bindings.LLVMInitializePowerPCAsmParser();
+-        },
+-        .riscv32, .riscv32be, .riscv64, .riscv64be => {
+-            bindings.LLVMInitializeRISCVTarget();
+-            bindings.LLVMInitializeRISCVTargetInfo();
+-            bindings.LLVMInitializeRISCVTargetMC();
+-            bindings.LLVMInitializeRISCVAsmPrinter();
+-            bindings.LLVMInitializeRISCVAsmParser();
+-        },
+-        .sparc, .sparc64 => {
+-            bindings.LLVMInitializeSparcTarget();
+-            bindings.LLVMInitializeSparcTargetInfo();
+-            bindings.LLVMInitializeSparcTargetMC();
+-            bindings.LLVMInitializeSparcAsmPrinter();
+-            bindings.LLVMInitializeSparcAsmParser();
+-        },
+-        .s390x => {
+-            bindings.LLVMInitializeSystemZTarget();
+-            bindings.LLVMInitializeSystemZTargetInfo();
+-            bindings.LLVMInitializeSystemZTargetMC();
+-            bindings.LLVMInitializeSystemZAsmPrinter();
+-            bindings.LLVMInitializeSystemZAsmParser();
+-        },
+-        .wasm32, .wasm64 => {
+-            bindings.LLVMInitializeWebAssemblyTarget();
+-            bindings.LLVMInitializeWebAssemblyTargetInfo();
+-            bindings.LLVMInitializeWebAssemblyTargetMC();
+-            bindings.LLVMInitializeWebAssemblyAsmPrinter();
+-            bindings.LLVMInitializeWebAssemblyAsmParser();
+-        },
+-        .x86, .x86_64 => {
+-            bindings.LLVMInitializeX86Target();
+-            bindings.LLVMInitializeX86TargetInfo();
+-            bindings.LLVMInitializeX86TargetMC();
+-            bindings.LLVMInitializeX86AsmPrinter();
+-            bindings.LLVMInitializeX86AsmParser();
+-        },
+-        .xtensa => {
+-            if (build_options.llvm_has_xtensa) {
+-                bindings.LLVMInitializeXtensaTarget();
+-                bindings.LLVMInitializeXtensaTargetInfo();
+-                bindings.LLVMInitializeXtensaTargetMC();
+-                // There is no LLVMInitializeXtensaAsmPrinter function.
+-                bindings.LLVMInitializeXtensaAsmParser();
+-            }
+-        },
+-        .xcore => {
+-            bindings.LLVMInitializeXCoreTarget();
+-            bindings.LLVMInitializeXCoreTargetInfo();
+-            bindings.LLVMInitializeXCoreTargetMC();
+-            bindings.LLVMInitializeXCoreAsmPrinter();
+-            // There is no LLVMInitializeXCoreAsmParser function.
+-        },
+-        .m68k => {
+-            if (build_options.llvm_has_m68k) {
+-                bindings.LLVMInitializeM68kTarget();
+-                bindings.LLVMInitializeM68kTargetInfo();
+-                bindings.LLVMInitializeM68kTargetMC();
+-                bindings.LLVMInitializeM68kAsmPrinter();
+-                bindings.LLVMInitializeM68kAsmParser();
+-            }
+-        },
+-        .csky => {
+-            if (build_options.llvm_has_csky) {
+-                bindings.LLVMInitializeCSKYTarget();
+-                bindings.LLVMInitializeCSKYTargetInfo();
+-                bindings.LLVMInitializeCSKYTargetMC();
+-                // There is no LLVMInitializeCSKYAsmPrinter function.
+-                bindings.LLVMInitializeCSKYAsmParser();
+-            }
+-        },
+-        .ve => {
+-            bindings.LLVMInitializeVETarget();
+-            bindings.LLVMInitializeVETargetInfo();
+-            bindings.LLVMInitializeVETargetMC();
+-            bindings.LLVMInitializeVEAsmPrinter();
+-            bindings.LLVMInitializeVEAsmParser();
+-        },
+-        .arc => {
+-            if (build_options.llvm_has_arc) {
+-                bindings.LLVMInitializeARCTarget();
+-                bindings.LLVMInitializeARCTargetInfo();
+-                bindings.LLVMInitializeARCTargetMC();
+-                bindings.LLVMInitializeARCAsmPrinter();
+-                // There is no LLVMInitializeARCAsmParser function.
+-            }
+-        },
+-        .loongarch32, .loongarch64 => {
+-            bindings.LLVMInitializeLoongArchTarget();
+-            bindings.LLVMInitializeLoongArchTargetInfo();
+-            bindings.LLVMInitializeLoongArchTargetMC();
+-            bindings.LLVMInitializeLoongArchAsmPrinter();
+-            bindings.LLVMInitializeLoongArchAsmParser();
+-        },
+-        .spirv32,
+-        .spirv64,
+-        => {
+-            bindings.LLVMInitializeSPIRVTarget();
+-            bindings.LLVMInitializeSPIRVTargetInfo();
+-            bindings.LLVMInitializeSPIRVTargetMC();
+-            bindings.LLVMInitializeSPIRVAsmPrinter();
+-        },
+-
+-        // LLVM does does not have a backend for these.
+-        .alpha,
+-        .arceb,
+-        .hppa,
+-        .hppa64,
+-        .kalimba,
+-        .kvx,
+-        .microblaze,
+-        .microblazeel,
+-        .or1k,
+-        .propeller,
+-        .sh,
+-        .sheb,
+-        .x86_16,
+-        .xtensaeb,
+-        => unreachable,
++        else => {},
+     }
+ }
+diff --git a/src/target.zig b/src/target.zig
+index 3d04c06f..89a8fd21 100644
+--- a/src/target.zig
++++ b/src/target.zig
+@@ -112,7 +112,10 @@ pub fn useEmulatedTls(target: *const std.Target) bool {
+         if (target.os.version_range.linux.android < 29) return true;
+         return false;
+     }
+-    if (target.abi.isOpenHarmony()) return true;
++    // OpenHarmony: the libc routes the `malloc` family back into the program, so
++    // Zig's emulated TLS implementation recurses into itself until the stack
++    // overflows; the SDK's own clang also uses native TLS by default.
++    if (target.abi.isOpenHarmony()) return false;
+     return switch (target.os.tag) {
+         .openbsd => true,
+         else => false,
