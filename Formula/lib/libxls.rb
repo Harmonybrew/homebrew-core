@@ -6,7 +6,7 @@ class Libxls < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f2d47ff997d8ad06754d158f72a684beecf6866198099844f1a357fd978f7b3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ded5c26035ee9da9d755a34535ef33956df41861783c5c2e4f5930f259b09f0f"
   end
 
   def install
