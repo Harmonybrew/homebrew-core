@@ -12,8 +12,7 @@ class Testkube < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "21e897a71cfdbf11d1adccba3ff40999a8c6dd2e27d34f89e60126041fc5d254"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec1d6513756aeb5ecd97d5ef4fda891754eec0fab2b8ef17b12df9a6bc140f15"
   end
 
   depends_on "go" => :build
