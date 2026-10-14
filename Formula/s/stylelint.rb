@@ -6,7 +6,7 @@ class Stylelint < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d20a6882da2a34cdcf1494c49b3d5a9c6fd922d47d75b20b1c5267e9dad781a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b7de266f86468fd1c6e7900c792915e9c2e4c318b0f0e36c8166ba6e34625d1"
   end
 
   depends_on "node"
