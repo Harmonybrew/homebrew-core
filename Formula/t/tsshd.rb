@@ -1,13 +1,12 @@
 class Tsshd < Formula
   desc "UDP-based SSH server with roaming support"
   homepage "https://trzsz.github.io/tsshd"
-  url "https://github.com/trzsz/tsshd/archive/refs/tags/v0.1.9.tar.gz"
-  sha256 "fdf05a2323c8cc4ecef30e5258714d1651d80206f1bc0a5a88a45d716e82bb18"
+  url "https://github.com/trzsz/tsshd/archive/refs/tags/v0.1.10.tar.gz"
+  sha256 "32b4026724acb076514fe00ab380ab8f3167af6ab3568787a6c4db57be0fced0"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "972d94847637a7012c70309d3e7ea56d777093879a7411cff0ae796fb1a513a6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d157906fb0dc912a4edead33801372cddd611e29b0628b2f59dec9246c080e87"
   end
 
   depends_on "go" => :build
