@@ -7,8 +7,7 @@ class Kubevpn < Formula
   head "https://github.com/kubenetworks/kubevpn.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fec63fc0a9e654e3212cb2de4dd7274dd6a30cf2ed22609b26139132d73c6727"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b0a2e112cccb1319f1df16d7eea55aa1a91b557c1196b99a182998b1aacfe2a"
   end
 
   depends_on "go" => :build
