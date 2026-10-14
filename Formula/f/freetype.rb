@@ -13,7 +13,7 @@ class Freetype < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f65c39892ab6cecc376afa9d214b398a098ba60c2a934844e6a6216ba6a8278"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0fdbe4a5e2380eb9339542e8e5a8d6ea1571f340d4746013feaa689535947f31"
   end
 
   depends_on "pkgconf" => :build
