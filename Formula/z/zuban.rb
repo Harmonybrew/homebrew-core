@@ -9,8 +9,7 @@ class Zuban < Formula
   head "https://github.com/zubanls/zuban.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "98c1ce9798f9cee90df20801828eb63f0643268eda93ecc4d48874156991a15e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4875eb07113b27071eeae7d63fe39528496b7f11115430f4f49f0399547114d1"
   end
 
   depends_on "rust" => :build
