@@ -1,13 +1,13 @@
 class Mark < Formula
   desc "Sync your markdown files with Confluence pages"
   homepage "https://samizdat.dev"
-  url "https://github.com/kovetskiy/mark/archive/refs/tags/v16.21.0.tar.gz"
-  sha256 "4048790437adf041fb9359a23a467aff6edcfa725f3aaed3a9674f47edb19b11"
+  url "https://github.com/kovetskiy/mark/archive/refs/tags/v16.22.0.tar.gz"
+  sha256 "b713695ecc0bde718a0598279236934819c9fb07e3a3978f5499871d02b9898f"
   license "Apache-2.0"
   head "https://github.com/kovetskiy/mark.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f204d48f922487fb81d1202bde9f067e66d7e7e9caf93ba5749ff1c643ad44bb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb06ccf62d3be79df24f44b706f3466c3a65338a070624238c9049816563c441"
   end
 
   depends_on "go" => :build
