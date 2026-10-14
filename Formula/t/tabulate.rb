@@ -1,8 +1,8 @@
 class Tabulate < Formula
   desc "Table Maker for Modern C++"
   homepage "https://github.com/p-ranav/tabulate"
-  url "https://github.com/p-ranav/tabulate/archive/refs/tags/v1.5.tar.gz"
-  sha256 "16b289f46306283544bb593f4601e80d6ea51248fde52e910cc569ef08eba3fb"
+  url "https://github.com/p-ranav/tabulate/archive/refs/tags/v2.2.tar.gz"
+  sha256 "3c12853cbf103adf659c4821351a302351d139513f1c43528095da41e8a37044"
   license all_of: [
     "MIT",
     "BSL-1.0",      # {optional,string_view,variant}_lite.hpp
