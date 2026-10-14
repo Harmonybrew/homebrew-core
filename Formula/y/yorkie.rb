@@ -12,8 +12,7 @@ class Yorkie < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "484e1b982d3625b1bea1cee22c962f4f66879741833898387c7f01f6ac8558f6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba875c7de1b8c6e785590ac6901f6fa4bb786b0df1cb20d6b011b15ba4b5b62b"
   end
 
   depends_on "go" => :build
