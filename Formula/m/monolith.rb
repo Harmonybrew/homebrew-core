@@ -1,12 +1,12 @@
 class Monolith < Formula
   desc "CLI tool for saving complete web pages as a single HTML file"
   homepage "https://github.com/Y2Z/monolith"
-  url "https://github.com/Y2Z/monolith/archive/refs/tags/v2.11.3.tar.gz"
-  sha256 "cbd9f133867164fa80ad4de8dd8b0f1e93c8129c949d26d7548e0f18a03ec6bc"
+  url "https://github.com/Y2Z/monolith/archive/refs/tags/v2.11.5.tar.gz"
+  sha256 "dde7ee013e7361a791eae42d8bd0a82045d6396355c5170c79bfc830130a9427"
   license "CC0-1.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4452ef30e6e65a917241710c4f4e11af94a4fb1e28fc938f24f529408ffce9e6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ee3cc52f0b25de66311ad82216633f9ae32c380129f3c542490ddb99f02614f"
   end
 
   # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
