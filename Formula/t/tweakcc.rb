@@ -6,7 +6,7 @@ class Tweakcc < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8928561725d1801e7f4cde15c6ddba901d8f90dcada6757304a3d28efdf2ab76"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c5d7628e7becf4488036d7944ca06ec6c9908cf72cda45cbf694ff9acc91091"
   end
 
   depends_on "node"
