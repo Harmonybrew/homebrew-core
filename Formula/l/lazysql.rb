@@ -1,8 +1,8 @@
 class Lazysql < Formula
   desc "Cross-platform TUI database management tool"
   homepage "https://github.com/jorgerojas26/lazysql"
-  url "https://github.com/jorgerojas26/lazysql/archive/refs/tags/v0.6.0.tar.gz"
-  sha256 "7f3c7d7838e3bd492261f992a5941debe22b2c4ba7e12faa4f8be040079986ac"
+  url "https://github.com/jorgerojas26/lazysql/archive/refs/tags/v0.7.0.tar.gz"
+  sha256 "735b5a987c8a84a699d34d0cba1a3bcce6d65a46cf608d96758df6257ca353f7"
   license "MIT"
   head "https://github.com/jorgerojas26/lazysql.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Lazysql < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8fda02a3b89c6562eeab1805c1fa468540428d0f9812d3d07462e83b42340178"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "41116cd89bd87705700834c6fb488d98cd15fda3f54af3217eb465f3f51e4f1d"
   end
 
   depends_on "go" => :build
