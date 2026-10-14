@@ -16,8 +16,7 @@ class WasmTools < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "83ea00eb46ec60be9f71a137424c7930f60c14227cde812d313ccd9c956955cc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6032081cdbfd93d9100a7958a0d9a82990648d1b087819f35cefef16e8e92cab"
   end
 
   depends_on "rust" => :build
