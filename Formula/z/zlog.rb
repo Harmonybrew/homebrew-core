@@ -1,13 +1,12 @@
 class Zlog < Formula
   desc "High-performance C logging library"
   homepage "https://github.com/HardySimpson/zlog"
-  url "https://github.com/HardySimpson/zlog/archive/refs/tags/1.2.19.tar.gz"
-  sha256 "475df1b30be64190fd692de834ad4c45510f996188b5ecd4b6e3da2527c74a32"
+  url "https://github.com/HardySimpson/zlog/archive/refs/tags/1.2.20.tar.gz"
+  sha256 "432723ccd9a5b07ec1e4b8cc985d9011d768633b1e4c4facfc0e3e9a7ad5fcf7"
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "37f63f1f92b093f4c5d0d07af43a9e2fbd483082e1f1723e81337403c6843fc8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca9f00558849fee75c8597fa929c4cf2c8a7cf991fb5fe7656f70f0645aa5f95"
   end
 
   on_macos do
