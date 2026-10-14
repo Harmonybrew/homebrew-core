@@ -1,9 +1,9 @@
 class TomcatAT10 < Formula
   desc "Implementation of Java Servlet and JavaServer Pages"
   homepage "https://tomcat.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=tomcat/tomcat-10/v10.1.60/bin/apache-tomcat-10.1.60.tar.gz"
-  mirror "https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.60/bin/apache-tomcat-10.1.60.tar.gz"
-  sha256 "ba8998cb41b3695f3c2d47224c70f44035e9c6385652fdafdb64ac31c354efbd"
+  url "https://www.apache.org/dyn/closer.lua?path=tomcat/tomcat-10/v10.1.61/bin/apache-tomcat-10.1.61.tar.gz"
+  mirror "https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.61/bin/apache-tomcat-10.1.61.tar.gz"
+  sha256 "a9341c2ed0639896eb0760320c42430a303bef917f83ff3e6f16046f3ae2af79"
   license "Apache-2.0"
 
   livecheck do
@@ -11,8 +11,7 @@ class TomcatAT10 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dcf1b71832cf7f70d7111f247de0b57b02ff612b0254769d3dc98b8dbeb90b68"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "490f93cbe7812c15ec7d258a7cce03d073bd7496b9d19e6cdbb91fae2e721b10"
   end
 
   keg_only :versioned_formula
