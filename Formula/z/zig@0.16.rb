@@ -10,6 +10,10 @@ class ZigAT016 < Formula
     regex(/href=.*?zig[._-]v?(0\.16(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91b755e757a74ec18b4f71ea207723a32078fe056464d773c4d4a704acd7a2c2"
+  end
+
   keg_only :versioned_formula
 
   # Unsupported since Zig 0.17 was released on 2026-10-01, but we are
