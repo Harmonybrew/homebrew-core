@@ -12,8 +12,7 @@ class TinyRemapper < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c730f881af853cf7497edc760c86befb461bab2d7b3adc3de180533074abeb5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "96c9b9317a582dbddde3a1b1a1c76a6e0a087a79ff9daca2d7369323b2217cfe"
   end
 
   # Harmonybrew: OHOS builds keep openjdk@21 to avoid changing the evaluated
