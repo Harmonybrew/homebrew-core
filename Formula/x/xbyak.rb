@@ -12,8 +12,7 @@ class Xbyak < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d46600c66f7ebc8f15de4b8d6b5261a498b613c2ed4ceb55487180b585835ac5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd48e4324dca5817422a41299b29e7ef3b936e2bbda7144c6bd44503cb0c7467"
   end
 
   depends_on "cmake" => :build
