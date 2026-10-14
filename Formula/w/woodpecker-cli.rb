@@ -7,8 +7,7 @@ class WoodpeckerCli < Formula
   head "https://github.com/woodpecker-ci/woodpecker.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "94da9d5e00255667a71ed6662415b92c46b88085e3a6546c22f4ea5c716dbcef"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "02d4e946b322ccb10b2165b7a6c095e8391529eb65176912ae1a5c0a4f3f4ea7"
   end
 
   depends_on "go" => :build
