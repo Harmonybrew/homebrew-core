@@ -7,7 +7,7 @@ class Cpr < Formula
   head "https://github.com/libcpr/cpr.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "58b866ea118668fef6a792d13768778d65dff157cfd0ff0bf9e72c85bc26ca17"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3b5112f7dfeeb7e5d2ba026028e50da91634e39445f58d6db98ec2da3463eaf"
   end
 
   depends_on "cmake" => :build
