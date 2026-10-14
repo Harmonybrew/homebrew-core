@@ -10,8 +10,7 @@ class CabalInstall < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "278fc3ae227d7a38d3ff9b4580f356da7ddec58a443906d335ec9f8949ab856a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec4b4c707ac23bfe61b844bb1fb15b12021afedea006a2724e54ec8b28226037"
   end
 
   depends_on "ghc" => [:build, :test]
