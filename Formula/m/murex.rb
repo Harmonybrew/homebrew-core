@@ -12,7 +12,7 @@ class Murex < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "207c8eb19a2d53556e51fefa6dde929e09fdb284b1cf784d8f616631c26f74ce"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c4038600f334dbfb189a66707686aeae70f0e943bc5ae6cdf87fe11d950a99a"
   end
 
   depends_on "go" => :build
