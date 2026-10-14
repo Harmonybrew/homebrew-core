@@ -1,8 +1,8 @@
 class Virtctl < Formula
   desc "Allows for using more advanced kubevirt features"
   homepage "https://kubevirt.io/"
-  url "https://github.com/kubevirt/kubevirt/archive/refs/tags/v1.9.0.tar.gz"
-  sha256 "5d2998666ce522d18dd157800cea22bbb15a2fbadc6e2130864ba869b2259588"
+  url "https://github.com/kubevirt/kubevirt/archive/refs/tags/v1.9.1.tar.gz"
+  sha256 "24b1010a959586a980795ab2c3cb7cb45f64758363b491fd247b27a2b968ba85"
   license "Apache-2.0"
   head "https://github.com/kubevirt/kubevirt.git", branch: "main"
 
@@ -15,8 +15,7 @@ class Virtctl < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f20eac220afe0ef03b33a20ccc9987fdd7c5e70347d1184f01f89ab5a1df496"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a71f0c551eaaa6f839c96737df7d36b87010eb2930c47dffa4d1738c32d104c0"
   end
 
   depends_on "go" => :build
