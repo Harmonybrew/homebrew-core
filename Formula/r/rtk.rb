@@ -1,13 +1,13 @@
 class Rtk < Formula
   desc "CLI proxy to minimize LLM token consumption"
   homepage "https://www.rtk-ai.app/"
-  url "https://github.com/rtk-ai/rtk/archive/refs/tags/v0.51.0.tar.gz"
-  sha256 "01caf19cbfe9d39344197022cd12dec96dced1e623ce1fe6c2d4ed5d596230a4"
+  url "https://github.com/rtk-ai/rtk/archive/refs/tags/v1.0.0.tar.gz"
+  sha256 "9dd0492c5acc9f6aec39b7e352d499392186274bab02443dc56073971a16f02e"
   license "Apache-2.0"
   head "https://github.com/rtk-ai/rtk.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "164424dd0725c7b2ce2d3f4bc3d168c03074619e126f4f47ed00ff4378ddd587"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2d47cd6ee7baadc414b68259d0af6ace5c3f0ab8f3ba9c1952c643413091ed5"
   end
 
   depends_on "rust" => :build
