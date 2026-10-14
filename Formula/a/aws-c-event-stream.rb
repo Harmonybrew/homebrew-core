@@ -4,12 +4,11 @@ class AwsCEventStream < Formula
   url "https://github.com/awslabs/aws-c-event-stream/archive/refs/tags/v1.0.0.tar.gz"
   sha256 "c3817ab04bf9c70fa3582a31243666a9a643ebe45f121f58d5fef5ff4787f8e0"
   license "Apache-2.0"
-  revision 1
+  revision 2
   compatibility_version 2
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5ed49af0563cbffc6349cbc0f859d29802ca7cf5ffd4269a0b66b16e7c42a57"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0bd477f30425148fa22f8d9631854d79baed65bec7f922ba3f6577c7a8176eb"
   end
 
   depends_on "cmake" => :build
