@@ -12,7 +12,7 @@ class Xorgproto < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aeb0c31280d37f1fe8ac7797fdd225dee1515e341aa19948c1a3cecc0851d157"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1403a6125bd304cec5c4aa2b1a4bbb936c6f18ef3f824369e618ee975489f3e"
   end
 
   depends_on "pkgconf" => [:build, :test]
