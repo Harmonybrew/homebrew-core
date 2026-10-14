@@ -6,7 +6,7 @@ class Openssh < Formula
   version "10.5p1"
   sha256 "d44d28a839ea9daf969cc69150fde59910b2b39361dad81a3bd6cbd19218db11"
   license "SSH-OpenSSH"
-  revision 1
+  revision 2
   compatibility_version 1
 
   livecheck do
@@ -28,7 +28,7 @@ class Openssh < Formula
   # only reject the affected file(s) instead of a multi-file mega-patch.
   %w[
     config.guess config.sub pathnames.h defines.h
-    auth.c authfile.c session.c ssh-agent.c sshd-auth.c sshd.c
+    auth.c authfile.c session.c ssh-agent.c sshd-auth.c sshd-session.c sshd.c
     auth2-pubkeyfile.c
     ssh.c ssh-keygen.c readconf.c servconf.c hostfile.c mux.c
     misc.c openbsd-compat_xcrypt.c scp.c platform.c
@@ -47,7 +47,7 @@ class Openssh < Formula
     # This must be done before configure so the compiled-in defaults point to
     # the Homebrew prefix rather than system paths.
     files_with_placeholders = %w[
-      pathnames.h defines.h ssh-agent.c sshd.c sshd-auth.c
+      pathnames.h defines.h ssh-agent.c sshd.c sshd-auth.c sshd-session.c
     ]
     files_with_placeholders.each do |f|
       if File.exist?(f)
@@ -167,6 +167,18 @@ class Openssh < Formula
     sleep 2
     # Verify sshd started by checking it bound to the port
     assert_path_exists "/proc/#{pid}/status" if File.exist?("/proc")
+
+    # The listener hands each connection off to a freshly re-exec'd
+    # sshd-session, which sets up privilege separation. If that setup fails
+    # (e.g. OHOS has no "sshd" privsep user) the socket is reset before the
+    # identification string is sent, so the process check above still passes.
+    # Reading the banner exercises the sshd -> sshd-session handoff.
+    require "socket"
+    Timeout.timeout(10) do
+      TCPSocket.open("127.0.0.1", port) do |sock|
+        assert_match(/^SSH-2\.0-OpenSSH_/, sock.gets)
+      end
+    end
   ensure
     Process.kill("TERM", pid) if pid
   end
