@@ -6,8 +6,7 @@ class Xdelta < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "263e1d1e553317e744f98c3c5ef95db951d768ea7b7a465f9953912d05d804c2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "39c048c9c91a2233049a13adedc761c95a51d113a1422c5f4e9e43987e707e7f"
   end
 
   depends_on "cmake" => :build
