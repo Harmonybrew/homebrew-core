@@ -1,13 +1,12 @@
 class Openrtsp < Formula
   desc "Command-line RTSP client"
   homepage "http://www.live555.com/openRTSP"
-  url "https://download.live555.com/live.2026.09.23.tar.gz"
-  mirror "https://download.videolan.org/pub/videolan/testing/contrib/live555/live.2026.09.23.tar.gz"
-  mirror "https://pkg.freebsd.org/ports-distfiles/live.2026.09.23.tar.gz"
+  url "https://download.live555.com/live.2026.10.13.tar.gz"
+  mirror "https://download.videolan.org/pub/videolan/testing/contrib/live555/live.2026.10.13.tar.gz"
+  mirror "https://pkg.freebsd.org/ports-distfiles/live.2026.10.13.tar.gz"
   # Keep a mirror as upstream tarballs are removed after each version
-  sha256 "22da8a0e12219f049051052317ff3774eaae888e6f94fd7be746bc236ad0d7eb"
+  sha256 "49576e41ec12be5db120bac1a665305d7c3ca62745249c48a6df0b3eea312670"
   license "LGPL-3.0-or-later"
-  revision 1
 
   livecheck do
     url "https://download.live555.com/"
@@ -15,7 +14,7 @@ class Openrtsp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bed303f4d870df3e05202a281051a4c161dec6bb5b0322a4b9d927b06cc97663"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2a546dcbb120ffb3a7ef380cc38237bf2afd59012c4d18d553b901712502a29"
   end
 
   depends_on "openssl@4"
