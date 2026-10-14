@@ -1,12 +1,12 @@
 class Lerna < Formula
   desc "Tool for managing JavaScript projects with multiple packages"
   homepage "https://lerna.js.org"
-  url "https://registry.npmjs.org/lerna/-/lerna-10.1.0.tgz"
-  sha256 "b8ac6e340253a2dad144082f9436ea1d60afa66b27f423d714302d0660854f52"
+  url "https://registry.npmjs.org/lerna/-/lerna-10.1.1.tgz"
+  sha256 "ffa7bfd387c52f8e22d367dbcc91da4d873a814e02f42a01381e35279967b4ea"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f5297e97f9d2a83254469b1966f4f46214899ba8055ae13a3535cecf9336235"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3903f5022c98f04446853cd473da5802777994a0b011fe6a239af535541b50b2"
   end
 
   depends_on "node"
