@@ -12,8 +12,7 @@ class Zerolang < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85f75a66fa6c9daa193c6b395be898b746a7f2466e868af86f43da62797bd2b0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9ecd78ce8840b7963b23ee1cd9e768fc5ad9eac5657b049e57b23e1d6959eb9"
   end
 
   deny_network_access!
