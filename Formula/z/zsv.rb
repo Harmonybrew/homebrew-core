@@ -7,8 +7,7 @@ class Zsv < Formula
   head "https://github.com/liquidaty/zsv.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f7bf178c7b50d2d410bf0cb082f17f752a92954bbe470d4d808483e1d0b6e35"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3b7f1b090749d47f133d48a2aa34a108ddcd0cbd918b15e1d0059671e5fe25b"
   end
 
   depends_on "jq"
