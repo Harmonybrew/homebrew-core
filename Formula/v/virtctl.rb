@@ -15,8 +15,7 @@ class Virtctl < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f20eac220afe0ef03b33a20ccc9987fdd7c5e70347d1184f01f89ab5a1df496"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a71f0c551eaaa6f839c96737df7d36b87010eb2930c47dffa4d1738c32d104c0"
   end
 
   depends_on "go" => :build
