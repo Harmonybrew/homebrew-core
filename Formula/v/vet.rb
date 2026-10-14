@@ -1,13 +1,12 @@
 class Vet < Formula
   desc "Policy driven vetting of open source dependencies"
   homepage "https://safedep.io/"
-  url "https://github.com/safedep/vet/archive/refs/tags/v1.19.1.tar.gz"
-  sha256 "529c9d663e8b21250e3e7da5708327f8c7b927621734f09004ba74387709bf1d"
+  url "https://github.com/safedep/vet/archive/refs/tags/v1.20.0.tar.gz"
+  sha256 "cef8d530f23af3b239fe051a31edf6aef3f0a22f40f755f10428ee19f3e10673"
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6aa3bdc95bfdf22ed49f5dad56c37d0047fc9a82e26727bdb1e82d8813f4e61"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "89dccc8480b612b6473b4bc6e8a1e32d5353d8ae36c63c6d010ff1d5dcb91cd4"
   end
 
   depends_on "go"
