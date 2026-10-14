@@ -1,11 +1,10 @@
 class Simdutf < Formula
   desc "Unicode conversion routines, fast"
   homepage "https://simdutf.github.io/simdutf/"
-  url "https://github.com/simdutf/simdutf/archive/refs/tags/v9.2.1.tar.gz"
-  sha256 "582f9d0dcf578f6d4766fa29ea12a7f2f02bd3c6ad9e0cf35a8e0ec8478eba4b"
+  url "https://github.com/simdutf/simdutf/archive/refs/tags/v9.3.0.tar.gz"
+  sha256 "f05b3549465f1bb3c5033a05395c372c0982ed1d166608185b3cc8c5c7e98071"
   license any_of: ["Apache-2.0", "MIT"]
-  revision 1
-  compatibility_version 6
+  compatibility_version 7
   head "https://github.com/simdutf/simdutf.git", branch: "master"
 
   livecheck do
@@ -22,17 +21,6 @@ class Simdutf < Formula
   depends_on "icu4c@78"
 
   uses_from_macos "python" => :build
-
-  # OHOS's libc++ does not provide `std::atomic_ref`, so simdutf does not
-  # expose its atomic base64 API. The `benchmark_base64` target is still built
-  # with C++20 and unconditionally references that API, which breaks the build.
-  # Backport the upstream guard fix so the benchmark is skipped when the atomic
-  # API is unavailable.
-  if OS.ohos?
-    patch do
-      file "Patches/simdutf/0001-atomic-base64-benchmark-requires-atomic-ref.patch"
-    end
-  end
 
   deny_network_access!
 
