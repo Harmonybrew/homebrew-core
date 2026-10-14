@@ -8,8 +8,7 @@ class AwsCEventStream < Formula
   compatibility_version 2
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5ed49af0563cbffc6349cbc0f859d29802ca7cf5ffd4269a0b66b16e7c42a57"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0bd477f30425148fa22f8d9631854d79baed65bec7f922ba3f6577c7a8176eb"
   end
 
   depends_on "cmake" => :build
