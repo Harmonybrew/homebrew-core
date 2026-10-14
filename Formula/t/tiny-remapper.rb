@@ -2,8 +2,8 @@ class TinyRemapper < Formula
   desc "Tiny, efficient tool for remapping JAR files using \"Tiny\"-format mappings"
   homepage "https://fabricmc.net/"
   # TODO: Check if we can use `openjdk` 25+ when bumping the version.
-  url "https://maven.fabricmc.net/net/fabricmc/tiny-remapper/0.14.1/tiny-remapper-0.14.1-fat.jar"
-  sha256 "3d54d68fc747e0799f1080833aad2196fae8007ee9d588e5663dbc1258ff544b"
+  url "https://maven.fabricmc.net/net/fabricmc/tiny-remapper/0.15.0/tiny-remapper-0.15.0-fat.jar"
+  sha256 "ca93f562ab05daea928c7b89a355188c068d6154c9f7f485e8704dbaf35bfd44"
   license "LGPL-3.0-only"
 
   livecheck do
@@ -12,8 +12,7 @@ class TinyRemapper < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c730f881af853cf7497edc760c86befb461bab2d7b3adc3de180533074abeb5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "96c9b9317a582dbddde3a1b1a1c76a6e0a087a79ff9daca2d7369323b2217cfe"
   end
 
   # Harmonybrew: OHOS builds keep openjdk@21 to avoid changing the evaluated
