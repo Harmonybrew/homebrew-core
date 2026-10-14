@@ -1,8 +1,8 @@
 class Tabulate < Formula
   desc "Table Maker for Modern C++"
   homepage "https://github.com/p-ranav/tabulate"
-  url "https://github.com/p-ranav/tabulate/archive/refs/tags/v1.5.tar.gz"
-  sha256 "16b289f46306283544bb593f4601e80d6ea51248fde52e910cc569ef08eba3fb"
+  url "https://github.com/p-ranav/tabulate/archive/refs/tags/v2.2.tar.gz"
+  sha256 "3c12853cbf103adf659c4821351a302351d139513f1c43528095da41e8a37044"
   license all_of: [
     "MIT",
     "BSL-1.0",      # {optional,string_view,variant}_lite.hpp
@@ -10,7 +10,7 @@ class Tabulate < Formula
   ]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "67468cc58ed43a7d1e5b3ddfd67fb234b7d61a7aa51831cd645fc0edaa592e6b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "85bf7d80261f0095f74bbe216099a071437d62d21f32229c506fc22e6241c451"
   end
 
   depends_on "cmake" => :build
