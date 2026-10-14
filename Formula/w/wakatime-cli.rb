@@ -2,8 +2,8 @@ class WakatimeCli < Formula
   desc "Command-line interface to the WakaTime api"
   homepage "https://wakatime.com/"
   url "https://github.com/wakatime/wakatime-cli.git",
-      tag:      "v2.26.14",
-      revision: "0fa40ba531ac9bdb1c2ede22c9a441098a6df4c9"
+      tag:      "v2.27.5",
+      revision: "0b6f5ff8bad52a23c60eecb95cb9e7868e297353"
   license "BSD-3-Clause"
   version_scheme 1
 
