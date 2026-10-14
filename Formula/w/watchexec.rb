@@ -1,8 +1,8 @@
 class Watchexec < Formula
   desc "Execute commands when watched files change"
   homepage "https://watchexec.github.io/"
-  url "https://github.com/watchexec/watchexec/archive/refs/tags/v2.7.3.tar.gz"
-  sha256 "6f395178a963ffd478f0ee2e13146d375e8bbe4fec6859a56a0086a90e07e6f2"
+  url "https://github.com/watchexec/watchexec/archive/refs/tags/v2.8.0.tar.gz"
+  sha256 "861496cd1e7d8546f770551893077e9b898fef1a6623d5e2207cf28c932e7738"
   license "Apache-2.0"
   head "https://github.com/watchexec/watchexec.git", branch: "main"
 
