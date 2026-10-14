@@ -11,6 +11,10 @@ class Ddclient < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b5b0ae1d7d84d67bf9a5124186183f199cddd187e3a27a6c10fb77eb6294428d"
+  end
+
   head do
     url "https://github.com/ddclient/ddclient.git", branch: "main"
 
