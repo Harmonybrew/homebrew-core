@@ -1,10 +1,9 @@
 class VueLanguageServer < Formula
   desc "Vue.js language server"
   homepage "https://deepwiki.com/vuejs/language-tools"
-  url "https://registry.npmjs.org/@vue/language-server/-/language-server-3.3.11.tgz"
-  sha256 "dbd73606bc0691431fceb5aa5d278af0178d39c1154ca6878c526e704cf00594"
+  url "https://registry.npmjs.org/@vue/language-server/-/language-server-3.3.13.tgz"
+  sha256 "39013d18a4e639db5988ebabfb2ff49393940c6cc492731dc54c5b8fde6b24de"
   license "MIT"
-  revision 1
 
   bottle do
     rebuild 1
