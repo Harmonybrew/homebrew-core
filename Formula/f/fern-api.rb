@@ -10,7 +10,7 @@ class FernApi < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce9643c5d8557fe5981b15085306f48132d07ebf01aafb239e86b5af6bb9d13f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cce67be27d0f2ec948701081592634c74e812462feca711276ccd55f4ee89dfc"
   end
 
   depends_on "node"
