@@ -1,15 +1,14 @@
 class AwsCrtCpp < Formula
   desc "C++ wrapper around the aws-c-* libraries"
   homepage "https://github.com/awslabs/aws-crt-cpp"
-  url "https://github.com/awslabs/aws-crt-cpp/archive/refs/tags/v0.43.7.tar.gz"
-  sha256 "25c3d10b86627540d1aa0c24f45d730cf4b46414f24d60b6877795b2980be80d"
+  url "https://github.com/awslabs/aws-crt-cpp/archive/refs/tags/v0.43.9.tar.gz"
+  sha256 "5f52adf2f2b4e3038eb2a2b4eba2af961f3498d870c4e48d3f0509bad0a4e9c2"
   license "Apache-2.0"
+  revision 2
   compatibility_version 1
-  revision 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a3a98e8e231bd617dfce8c250bd2bed6e33ab28f46a8c8466072e23b8cb9c01"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4aacd6a3cfaad3919a113c2da2742471e272635f37ac1fdcf3cb6d831d20e160"
   end
 
   depends_on "cmake" => :build
