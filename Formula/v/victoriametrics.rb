@@ -14,8 +14,7 @@ class Victoriametrics < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "076dff4309c33d4d526b76bf766e6bac34ef99528946632b54c3d40fe4ee3655"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5bce80e65bfa9efb9db880cbfe82cd61d6da228c5d36199e58477cb578d4741"
   end
 
   depends_on "go" => :build
