@@ -7,8 +7,7 @@ class Jsign < Formula
   head "https://github.com/ebourg/jsign.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5fbf5ff47c9998df4bcc97ddd0c678dc2cf3a778763ec7ec7e738f07df33ae91"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0bd62bc2f5c7c7de9126b2ed9aa8c0c66a64e500555e44400a56ac17e25d3646"
   end
 
   depends_on "maven" => :build
