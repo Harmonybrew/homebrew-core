@@ -9,6 +9,10 @@ class CoboCli < Formula
   revision 1
   head "https://github.com/CoboGlobal/cobo-cli.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1eefcc06b314f5cbfa0d7bcb4b74cbfaced67a8317d8cc2b03b717095688b919"
+  end
+
   depends_on "rust" => :build # for dnspython > uv_build > maturin
   depends_on "certifi" => :no_linkage
   depends_on "cffi" => :no_linkage
