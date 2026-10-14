@@ -1,11 +1,11 @@
 class Binutils < Formula
   desc "GNU binary tools for native development"
   homepage "https://www.gnu.org/software/binutils/binutils.html"
-  url "https://ftpmirror.gnu.org/gnu/binutils/binutils-2.47.tar.bz2"
+  url "https://ftpmirror.gnu.org/binutils/binutils-2.47.tar.bz2"
   mirror "https://ftp.gnu.org/gnu/binutils/binutils-2.47.tar.bz2"
   sha256 "3068128c75cda9f898ccb4211d360246e8e195ffcc9dfb655b23ae23a54800e8"
   license all_of: ["GPL-2.0-or-later", "GPL-3.0-or-later", "LGPL-2.0-or-later", "LGPL-3.0-only"]
-  revision 3
+  revision 4
   compatibility_version 1
 
   bottle do
@@ -30,87 +30,111 @@ class Binutils < Formula
 
   link_overwrite "bin/dwp"
 
-  # ═══════════════════════════════════════════════════════════════════
-  # OpenHarmony patches
-  #
-  #   0001: Give the linked output the `.codesign` section that OpenHarmony
-  #         requires before it will execute or dlopen an ELF.  The signer is
-  #         ohos-selfsign's `selfsign` (0BSD), vendored into `ld` and called
-  #         in-process, so nothing is spawned per link.  Signing is on by
-  #         default and `--no-code-sign` turns it off.
-  #
-  #   0002: Keep the zero-length terminator at the end of the linked
-  #         `.eh_frame`.  GNU ld normally keeps the one from crtend.o, but on
-  #         OpenHarmony the C library's crtn.o is linked after it and has no
-  #         terminator of its own, so bfd dropped the last one; readers of the
-  #         section (libgcc's frame registration, e.g. on the way into a C++
-  #         program) then walked past its end and crashed.
-  # ═══════════════════════════════════════════════════════════════════
+  if OS.ohos?
+    # OHOS patches:
+    #
+    #   0001: Give the linked output the `.codesign` section that OHOS
+    #         requires before it will execute or dlopen an ELF.  The signer is
+    #         ohos-selfsign's `selfsign` (0BSD), vendored into `ld` and called
+    #         in-process, so nothing is spawned per link.  Signing is on by
+    #         default and `--no-code-sign` turns it off.
+    #
+    #   0002: Keep the zero-length terminator at the end of the linked
+    #         `.eh_frame`.  GNU ld normally keeps the one from crtend.o, but on
+    #         OHOS the C library's crtn.o is linked after it and has no
+    #         terminator of its own, so bfd dropped the last one; readers of the
+    #         section (libgcc's frame registration, e.g. on the way into a C++
+    #         program) then walked past its end and crashed.
+    #
+    #   0003: `gprofng` only supports glibc, so the top-level `configure` skips
+    #         it for `*-musl*` targets.  Treat OHOS the same way, now that the
+    #         triple below is pinned instead of being inferred as `-musl`.
+    patch do
+      file "Patches/binutils/0001-ohos-code-sign.patch"
+    end
 
-  patch do
-    file "Patches/binutils/0001-ohos-code-sign.patch"
+    patch do
+      file "Patches/binutils/0002-ohos-eh-frame-terminator.patch"
+    end
+
+    patch do
+      file "Patches/binutils/0003-ohos-skip-gprofng.patch"
+    end
   end
 
-  patch do
-    file "Patches/binutils/0002-ohos-eh-frame-terminator.patch"
-  end
+  deny_network_access!
 
   def install
-    # Workaround https://sourceware.org/bugzilla/show_bug.cgi?id=28909
-    touch "gas/doc/.dirstamp", mtime: Time.utc(2022, 1, 1)
-    make_args = OS.mac? ? [] : ["MAKEINFO=true"] # for gprofng
-
     args = %W[
+      --disable-default-execstack
+      --disable-nls
+      --disable-werror
+      --enable-64-bit-bfd
+      --enable-default-hash-style=gnu
       --enable-deterministic-archives
+      --enable-multilib
+      --enable-new-dtags
+      --enable-plugins
+      --enable-relro
+      --enable-shared
+      --enable-targets=all
       --infodir=#{info}
       --mandir=#{man}
-      --disable-werror
-      --enable-interwork
-      --enable-multilib
-      --enable-64-bit-bfd
-      --enable-plugins
-      --enable-targets=all
+      --with-bugurl=#{tap.issues_url}
       --with-system-zlib
       --with-zstd
-      --disable-nls
     ]
-    # Skip Ada compiler probe: the test compilation forks endlessly on
-    # OpenHarmony where clang lacks Ada support.
-    system "./configure", *args, *std_configure_args,
-           "acx_cv_cc_gcc_supports_ada=no"
-    system "make", *make_args
-    system "make", "install", *make_args
+    if OS.ohos?
+      # Let the ARM targets interoperate, and skip the Ada compiler probe whose
+      # test compilation forks endlessly here.
+      args << "--enable-interwork"
+      args << "acx_cv_cc_gcc_supports_ada=no"
+      # Use the platform's own triple, like the rest of the toolchain, rather than
+      # letting `config.guess` report the C library (`aarch64-unknown-linux-musl`).
+      args << "--build=aarch64-unknown-linux-ohos"
+      args << "--host=aarch64-unknown-linux-ohos"
+      args << "--target=aarch64-unknown-linux-ohos"
+    end
+
+    system "./configure", *args, *std_configure_args
+    system "make", "tooldir=#{prefix}"
+    system "make", "tooldir=#{prefix}", "install"
+
+    # libbfd and libopcodes shouldn't be dynamically linked by external binaries.
+    # This modification is similar to the decision made by Arch Linux and Fedora.
+    rm([lib/shared_library("libbfd"), lib/shared_library("libopcodes")])
 
     if OS.mac?
-      Dir["#{bin}/*"].each do |f|
-        bin.install_symlink f => "g" + File.basename(f)
+      bin.each_child do |f|
+        bin.install_symlink f => "g#{f.basename}"
       end
     else
       # Reduce the size of the bottle.
       bin_files = bin.children.select(&:elf?)
       system "strip", *bin_files, *lib.glob("*.a")
-    end
 
-    # Allow ld to find brew glibc. A broken symlink falls back to /etc/ld.so.conf
-    (prefix/"etc").install_symlink etc/"ld.so.conf" if OS.linux?
+      # Allow ld to find brew glibc. A broken symlink falls back to /etc/ld.so.conf
+      (prefix/"etc").install_symlink etc/"ld.so.conf"
+    end
   end
 
   test do
     assert_match "Usage:", shell_output("#{bin}/strings #{bin}/strings")
     assert_predicate prefix/"etc/ld.so.conf", :symlink? if OS.linux?
 
-    # Linking signs the output for OpenHarmony by default; --no-code-sign
-    # turns that off.
-    (testpath/"hello.c").write <<~C
-      int main(void)
-      {
-        return 0;
-      }
-    C
-    system ENV.cc, "--ld-path=#{bin}/ld", "-o", "hello", "hello.c"
-    assert_match ".codesign", shell_output("#{bin}/readelf -S hello")
-    system ENV.cc, "--ld-path=#{bin}/ld", "-Wl,--no-code-sign", "-o", "hello-unsigned", "hello.c"
-    refute_match ".codesign", shell_output("#{bin}/readelf -S hello-unsigned")
-    system "./hello"
+    if OS.ohos?
+      # Linking signs the output for OHOS by default; --no-code-sign turns that off.
+      (testpath/"hello.c").write <<~C
+        int main(void)
+        {
+          return 0;
+        }
+      C
+      system ENV.cc, "--ld-path=#{bin}/ld", "-o", "hello", "hello.c"
+      assert_match ".codesign", shell_output("#{bin}/readelf -S hello")
+      system ENV.cc, "--ld-path=#{bin}/ld", "-Wl,--no-code-sign", "-o", "hello-unsigned", "hello.c"
+      refute_match ".codesign", shell_output("#{bin}/readelf -S hello-unsigned")
+      system "./hello"
+    end
   end
 end
