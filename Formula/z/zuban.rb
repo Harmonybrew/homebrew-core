@@ -3,8 +3,8 @@ class Zuban < Formula
   homepage "https://zubanls.com/"
   # pull from git tag to get submodules
   url "https://github.com/zubanls/zuban.git",
-    tag:      "v0.10.0",
-    revision: "7cac037096ef53583ecb44dd90fc2a3edc81f5da"
+    tag:      "v0.10.1",
+    revision: "cbe74dc66a99472c1e64e9d9ca3d07fc028f439a"
   license "AGPL-3.0-only"
   head "https://github.com/zubanls/zuban.git", branch: "master"
 
