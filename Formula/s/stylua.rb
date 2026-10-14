@@ -6,8 +6,7 @@ class Stylua < Formula
   license "MPL-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2dcdc22a2928b129f4e6fd482d9bc6b04a55d62871d94b5a4c5bc5152c4a4e80"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "37993ee0f9f054e19713dfc25a490fdfff79d785eeb2869f62c86651efccc3f1"
   end
 
   depends_on "rust" => :build
