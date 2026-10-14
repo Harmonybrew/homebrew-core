@@ -8,6 +8,10 @@ class Aerleon < Formula
   license "Apache-2.0"
   head "https://github.com/aerleon/aerleon.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "35ece9e1ccd973f7048fb4fd10dbf3a39763fea8bdfab02790f93cd7c12fd3ef"
+  end
+
   depends_on "libyaml"
   depends_on "python@3.15"
 
