@@ -1,0 +1,24 @@
+diff -ruN a/configure b/configure
+--- a/configure	2026-10-12 07:57:52.109163601 +0000
++++ b/configure	2026-10-12 07:57:52.121163804 +0000
+@@ -3203,7 +3203,7 @@
+ 
+ if test "$enable_gprofng" = "yes"; then
+   case "${target}" in
+-    *-musl*)
++    *-musl* | *-ohos*)
+       ;;
+     x86_64-*-linux* | i?86-*-linux* | aarch64-*-linux* | riscv64-*-linux*)
+     configdirs="$configdirs gprofng"
+diff -ruN a/configure.ac b/configure.ac
+--- a/configure.ac	2026-10-12 07:57:52.109163601 +0000
++++ b/configure.ac	2026-10-12 07:57:52.123163838 +0000
+@@ -415,7 +415,7 @@
+ enable_gprofng=yes)
+ if test "$enable_gprofng" = "yes"; then
+   case "${target}" in
+-    *-musl*)
++    *-musl* | *-ohos*)
+       ;;
+     x86_64-*-linux* | i?86-*-linux* | aarch64-*-linux* | riscv64-*-linux*)
+     configdirs="$configdirs gprofng"
