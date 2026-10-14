@@ -1,13 +1,12 @@
 class Gurk < Formula
   desc "Signal Messenger client for terminal"
   homepage "https://github.com/boxdot/gurk-rs"
-  url "https://github.com/boxdot/gurk-rs/archive/refs/tags/v0.10.1.tar.gz"
-  sha256 "b2154a45b8ab89f48d71451f128f0888e1107745ede943e510885f9026241567"
+  url "https://github.com/boxdot/gurk-rs/archive/refs/tags/v0.10.2.tar.gz"
+  sha256 "d047915916bceb221cd96a8afe53e5ba3b897f8d8798a4d36ca4cf354aa63b03"
   license "AGPL-3.0-only"
-  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fc4321ee661cf844f78ba98d130a04639079cd15af1eceafc8ea01a7d7a014ca"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f898c0d3362172021c17954747f6c2295e9dbfae34961e58ac7d84992c0f1b9f"
   end
 
   depends_on "pkgconf" => :build
