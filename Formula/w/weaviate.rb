@@ -1,8 +1,8 @@
 class Weaviate < Formula
   desc "Open-source vector database that stores both objects and vectors"
   homepage "https://weaviate.io/developers/weaviate/"
-  url "https://github.com/weaviate/weaviate/archive/refs/tags/v1.39.7.tar.gz"
-  sha256 "301734f751cbc85664fd9500a24804916d2b7b46d40f1b9d20f8f953ea94abc9"
+  url "https://github.com/weaviate/weaviate/archive/refs/tags/v1.40.1.tar.gz"
+  sha256 "1cd1594a15e0dcbfc86aef82087b3261eadd90124f0c8994e5420dd4fffb8b91"
   license "BSD-3-Clause"
 
   livecheck do
@@ -11,8 +11,7 @@ class Weaviate < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b1b6fd6e6b4450aa2e0221cbe7178528edf346455b050555d94473eaf36c68c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "004c27dfc94076a2938842e9bf736cbf94bdd7d0c2912d3ae18e05dce1845a32"
   end
 
   depends_on "go" => :build
