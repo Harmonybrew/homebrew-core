@@ -1,9 +1,9 @@
 class Unrtf < Formula
   desc "RTF to other formats converter"
   homepage "https://www.gnu.org/software/unrtf/"
-  url "https://ftpmirror.gnu.org/gnu/unrtf/unrtf-0.21.10.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/unrtf/unrtf-0.21.10.tar.gz"
-  sha256 "b49f20211fa69fff97d42d6e782a62d7e2da670b064951f14bbff968c93734ae"
+  url "https://ftpmirror.gnu.org/gnu/unrtf/unrtf-0.21.12.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/unrtf/unrtf-0.21.12.tar.gz"
+  sha256 "59ad6062fb1d7ab4d89dd0316a3cee19f5e719525a5387b6da6b69b3178e2098"
   license "GPL-3.0-or-later"
   head "https://hg.savannah.gnu.org/hgweb/unrtf/", using: :hg
 
