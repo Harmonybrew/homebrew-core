@@ -12,8 +12,7 @@ class Watchexec < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca0f2c870c9368aa96d44442cb70b48a8d2631dd6362ca7e24298c4c549ebfb0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "20baad735fd33028b2c90ada93a28ce14bba00aa2ed430f17dc3e9ca42537d46"
   end
 
   depends_on "rust" => :build
