@@ -6,8 +6,7 @@ class UnorderedDense < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "74a4bd47f9fadc6279fc523fc9fc73f32c28206f92daffc4c94c684691afdaf4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7bdfd79ae58bcfa630147c86990c5895e367933e20ff62d450517eff7f5db5b4"
   end
 
   depends_on "cmake" => :build
