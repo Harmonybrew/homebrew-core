@@ -6,8 +6,7 @@ class Zlog < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "37f63f1f92b093f4c5d0d07af43a9e2fbd483082e1f1723e81337403c6843fc8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca9f00558849fee75c8597fa929c4cf2c8a7cf991fb5fe7656f70f0645aa5f95"
   end
 
   on_macos do
