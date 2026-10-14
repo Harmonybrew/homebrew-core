@@ -15,7 +15,7 @@ class JfrogCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2d4401d8edafb2d113809c947fcadc343ddc6430c5099557590a039734a5a94"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4314d83ca67bc165aa058b2fe610076520c7462bf42b8f280d2ce691f211843"
   end
 
   depends_on "go" => :build
