@@ -1,14 +1,13 @@
 class Yeet < Formula
   desc "Packaging tool that lets you declare build instructions in JavaScript"
   homepage "https://github.com/TecharoHQ/yeet"
-  url "https://github.com/TecharoHQ/yeet/archive/refs/tags/v0.12.1.tar.gz"
-  sha256 "c76bd0513c4e7601c1181f99565d2015329622d7cb35dfbde06f40b020f66c90"
+  url "https://github.com/TecharoHQ/yeet/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "971be1fd808473672e752e42f305176a5732183f2386e4bc689d39937fca0daf"
   license "MIT"
   head "https://github.com/TecharoHQ/yeet.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6aa2b158b6c5f91baffd9814cb7aa4a44788e59a7e9c4fd87b604335e8b9516"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3b5945dba8437fed80ae4184e11a6c1967f52adbcce9b996e7e5078c4c88195"
   end
 
   depends_on "go" => :build
