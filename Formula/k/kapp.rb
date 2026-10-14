@@ -1,8 +1,8 @@
 class Kapp < Formula
   desc "CLI tool for Kubernetes users to group and manage bulk resources"
   homepage "https://carvel.dev/kapp/"
-  url "https://github.com/carvel-dev/kapp/archive/refs/tags/v0.65.4.tar.gz"
-  sha256 "96ef9346efd6fcfe087441a16ae17c0c27a4174311322d41dbfbbd8014a24cdf"
+  url "https://github.com/carvel-dev/kapp/archive/refs/tags/v0.66.1.tar.gz"
+  sha256 "044e6480297043b8939ef819bcf2d4cd9d36486d83d2f3bd3fd1382efad48c61"
   license "Apache-2.0"
   head "https://github.com/carvel-dev/kapp.git", branch: "develop"
 
@@ -12,8 +12,7 @@ class Kapp < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6861d286a42c248bf3e62cbce810ffa67cda9a62947b358ff0a25b98821f9eaa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1efa89a4e771d5740f28f987f125ac06a832f4e8e1229b79ee29b5d44a83e25"
   end
 
   depends_on "go" => :build
