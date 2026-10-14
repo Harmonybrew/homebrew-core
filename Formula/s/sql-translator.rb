@@ -4,10 +4,10 @@ class SqlTranslator < Formula
   url "https://cpan.metacpan.org/authors/id/I/IL/ILMARI/SQL-Translator-1.62.tar.gz"
   sha256 "0acd4ff9ac3a2f8d5d67199aac02cdc127e03888e479c51c7bbdc21b85c1ce24"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
-  revision 4
+  revision 5
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1803323e09ddc2197c1d97beab3fd3aa063868f9d7091c19e9417675e3a2a71"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "58481abdf8ee2c8d0fb4f351cdfc6c24258dedc0d494f9a380cd7ad5a5c14e6c"
   end
 
   uses_from_macos "perl"
