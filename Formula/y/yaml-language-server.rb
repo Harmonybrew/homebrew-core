@@ -6,7 +6,7 @@ class YamlLanguageServer < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bfc4b6f5f1ee02415fd24d195b14a03ac6c1440e882a02682ca58c963d9b2759"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "013feacfe7a8527a203ebaccc56b68ffba0d61fda26d5664519c0d188cb0baab"
   end
 
   depends_on "node"
