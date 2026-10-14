@@ -7,7 +7,7 @@ class Taze < Formula
   head "https://github.com/antfu-collective/taze.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "07161bff58493af4dba0973689628fcdf0cae1c7a0196043d4c6ef805c98de83"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "76c1a306bc1e18c30c4e78c39d4c914f123e27b5255607c7017cb865aa66bcfb"
   end
 
   depends_on "node"
