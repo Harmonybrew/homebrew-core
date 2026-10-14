@@ -1,8 +1,8 @@
 class Swc < Formula
   desc "Super-fast Rust-based JavaScript/TypeScript compiler"
   homepage "https://swc.rs"
-  url "https://github.com/swc-project/swc/archive/refs/tags/v1.16.12.tar.gz"
-  sha256 "a658b38c63d266bf85ce0512cf007d46ef444865a195305df5582ab014639c5a"
+  url "https://github.com/swc-project/swc/archive/refs/tags/v1.16.18.tar.gz"
+  sha256 "70d900ec369808097018193d18a3888d37266740edf720da79688623560c81d1"
   license "Apache-2.0"
   head "https://github.com/swc-project/swc.git", branch: "main"
 
