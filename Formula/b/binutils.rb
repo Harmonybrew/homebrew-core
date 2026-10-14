@@ -9,8 +9,7 @@ class Binutils < Formula
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e01e3f81b0ef4e589b1e1b7a900722d57572b17dfb5fde6c7a4dcce15c8dca5d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dc91d36c64f2e5bb9bc4fadab0ddb0e69841d8af20ca79daba75f0feec5f2917"
   end
 
   keg_only :shadowed_by_macos, "Apple's CLT provides the same tools"
