@@ -1,14 +1,13 @@
 class Zsv < Formula
   desc "Tabular data swiss-army knife CLI"
   homepage "https://github.com/liquidaty/zsv"
-  url "https://github.com/liquidaty/zsv/archive/refs/tags/v1.4.3.tar.gz"
-  sha256 "8372ec277b0cf56d02e3407e355208875fdfa174a3ed01e6ffb9a00fe440fc43"
+  url "https://github.com/liquidaty/zsv/archive/refs/tags/v1.4.4.tar.gz"
+  sha256 "99486b6901d6b576bf15afceb0bcc888ceeb3f555a6d489547eefe67eff52079"
   license "MIT"
   head "https://github.com/liquidaty/zsv.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f7bf178c7b50d2d410bf0cb082f17f752a92954bbe470d4d808483e1d0b6e35"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3b7f1b090749d47f133d48a2aa34a108ddcd0cbd918b15e1d0059671e5fe25b"
   end
 
   depends_on "jq"
