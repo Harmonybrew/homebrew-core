@@ -12,8 +12,7 @@ class CloudfoundryCli < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0cafbb1193dc5a0a5f770e66141b6a7b06528ae0914ebdc72b56523eac89878d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "159b83c5aab1b6a151c9a59e6e018455c14515a058ddcc3c14b547dc90040607"
   end
 
   # TODO: unpin go@1.26 when go 1.27 is supported
