@@ -1,15 +1,13 @@
 class Charls < Formula
   desc "C++ JPEG-LS library implementation"
   homepage "https://github.com/team-charls/charls"
-  url "https://github.com/team-charls/charls/archive/refs/tags/2.4.4.tar.gz"
-  sha256 "fbd712903d61306ad00d5fa5029a9882630c7311ca487f48d2d76000956e8ff9"
+  url "https://github.com/team-charls/charls/archive/refs/tags/2.4.5.tar.gz"
+  sha256 "b55c742ef96b5e9d63f813a75d0ba29944302abb5a6ab59756ad61fa017b1dd3"
   license "BSD-3-Clause"
-  revision 1
   head "https://github.com/team-charls/charls.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5cddf75edc266a0c09343e1c01d5b5a0894fa8fb00ad7edb2f07a463479e66a6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8c49acb7779691d4c26fb3aafb165f9c768afb165b99199702fcb8b65aea0fe"
   end
 
   depends_on "cmake" => :build
