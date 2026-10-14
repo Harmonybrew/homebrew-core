@@ -1,14 +1,13 @@
 class Nfpm < Formula
   desc "Simple deb and rpm packager"
   homepage "https://nfpm.goreleaser.com/"
-  url "https://github.com/goreleaser/nfpm/archive/refs/tags/v2.47.0.tar.gz"
-  sha256 "906b8dde0c5626376779f3ebddea3554b0eb6e1b8450a09bdc746cba92ef5dea"
+  url "https://github.com/goreleaser/nfpm/archive/refs/tags/v2.48.0.tar.gz"
+  sha256 "878dab9c3e02549f981a227957fd73c042ab5316bd12d201a0db94445284df1b"
   license "MIT"
   head "https://github.com/goreleaser/nfpm.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e52fd30717b055399acb2a50ff4f9eeb26b0437df333d5896be891f16b3b04aa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a11c83acbb873b0f9df53134d4062ce4499cc4f596414c3180758a123a160de"
   end
 
   depends_on "go" => :build
