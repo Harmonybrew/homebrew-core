@@ -7,8 +7,7 @@ class Versitygw < Formula
   head "https://github.com/versity/versitygw.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "13e0a56956d20e4d9b3960ce58a131b476e8f66a96f446e3b582f27ec5ab04b9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "04af5c33352ff8328f6de141ec730a3edc28c96d47976b9bad80f3baf874953f"
   end
 
   depends_on "go" => :build
