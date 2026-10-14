@@ -1,13 +1,12 @@
 class Vale < Formula
   desc "Syntax-aware linter for prose"
   homepage "https://vale.sh/"
-  url "https://github.com/errata-ai/vale/archive/refs/tags/v3.23.0.tar.gz"
-  sha256 "b7aec3a7b869ed30e72f90e2acf35a3e2ee6673d3dfcdcebcce67928dfca1dd1"
+  url "https://github.com/errata-ai/vale/archive/refs/tags/v3.24.0.tar.gz"
+  sha256 "11273308a525c63c5e2adb0b12b85db0df33ce7507bf3248e2c4131d1d23fcd2"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d271e05f08eb37e2b1b76c1eee681a3cb69acf1dbe4e73740b89af30c95c3941"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a8a76a06932758c0cf7d838242547badfedd89ae5931f1035cb014d18cc0569c"
   end
 
   depends_on "go" => :build
