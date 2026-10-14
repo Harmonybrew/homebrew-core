@@ -1,14 +1,13 @@
 class Vvdec < Formula
   desc "Fraunhofer Versatile Video Decoder"
   homepage "https://www.hhi.fraunhofer.de/en/departments/vca/technologies-and-solutions/h266-vvc.html"
-  url "https://github.com/fraunhoferhhi/vvdec/archive/refs/tags/v3.2.0.tar.gz"
-  sha256 "fb722da3c4d0a562969fd9540c67239e6265ae1e664ce563ad586e78ef4adb3b"
+  url "https://github.com/fraunhoferhhi/vvdec/archive/refs/tags/v3.2.1.tar.gz"
+  sha256 "5c334557a33cd93e981b84ba0e77126ef970a38e2481b67f0475db40f75379b8"
   license "BSD-3-Clause-Clear"
   head "https://github.com/fraunhoferhhi/vvdec.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4772e08e2c8ef8ab8b3941d741822ff23a68bf681d6ecca5a7cbdb34cd66693"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6bb2728ee0cdf4ae026d09c5659f08342207b78f59d409bfb119c2784eb79620"
   end
 
   depends_on "cmake" => :build
