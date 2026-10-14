@@ -1,8 +1,8 @@
 class Seal < Formula
   desc "Easy-to-use homomorphic encryption library"
   homepage "https://github.com/microsoft/SEAL"
-  url "https://github.com/microsoft/SEAL/archive/refs/tags/v4.6.1.tar.gz"
-  sha256 "42f38fdeca6fa0f24dcb031b6366db0bf407c2bbf659acdd72f47318a528dff3"
+  url "https://github.com/microsoft/SEAL/archive/refs/tags/v4.7.0.tar.gz"
+  sha256 "e92a6dd668e83d592c020b233538496d754721dc9a48c7629412a81c4e136717"
   license "MIT"
 
   bottle do
@@ -17,6 +17,10 @@ class Seal < Formula
     depends_on "zlib-ng-compat"
   end
 
+  on_intel do
+    depends_on "cpu_features"
+  end
+
   resource "hexl" do
     url "https://github.com/IntelLabs/hexl/archive/refs/tags/v1.2.6.tar.gz"
     sha256 "5035cedff6984060c10e2ce7587dab83483787ea2010e1b60d18d19bb3538f3b"
@@ -25,9 +29,6 @@ class Seal < Formula
   deny_network_access!
 
   def install
-    # Support Microsoft GSL 5.x, which upstream has not widened its version request to yet
-    inreplace "CMakeLists.txt", "Microsoft.GSL 4 CONFIG", "Microsoft.GSL 5 CONFIG"
-
     if Hardware::CPU.intel?
       resource("hexl").stage do
         hexl_args = %w[
