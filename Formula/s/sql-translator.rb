@@ -7,7 +7,7 @@ class SqlTranslator < Formula
   revision 5
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1803323e09ddc2197c1d97beab3fd3aa063868f9d7091c19e9417675e3a2a71"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "58481abdf8ee2c8d0fb4f351cdfc6c24258dedc0d494f9a380cd7ad5a5c14e6c"
   end
 
   uses_from_macos "perl"
