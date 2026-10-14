@@ -1,12 +1,12 @@
 class Libxls < Formula
   desc "Read binary Excel files from C/C++"
   homepage "https://github.com/libxls/libxls"
-  url "https://github.com/libxls/libxls/releases/download/v1.6.3/libxls-1.6.3.tar.gz"
-  sha256 "b2fb836ea0b5253a352fb5ca55742e29f06f94f9421c5b8eeccef2e5d43f622c"
+  url "https://github.com/libxls/libxls/releases/download/v1.6.4/libxls-1.6.4.tar.gz"
+  sha256 "064ee1da6cf3d481d8af4a936e0e0ce0190114e468fb7dfef5a81610746081e0"
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f2d47ff997d8ad06754d158f72a684beecf6866198099844f1a357fd978f7b3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ded5c26035ee9da9d755a34535ef33956df41861783c5c2e4f5930f259b09f0f"
   end
 
   def install
