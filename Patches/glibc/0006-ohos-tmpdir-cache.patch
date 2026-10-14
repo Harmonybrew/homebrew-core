@@ -1,0 +1,25 @@
+--- a/sysdeps/posix/tempname.c
++++ b/sysdeps/posix/tempname.c
+@@ -46,6 +46,7 @@
+ #include <stddef.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <unistd.h>
+ 
+ #include <fcntl.h>
+ #include <stdalign.h>
+@@ -150,6 +151,14 @@
+         }
+     }
+ 
++  /* OHOS: the directory picked above may exist but be read-only (e.g. /tmp
++     on HarmonyOS PC), in which case creating the temp file later fails
++     with EROFS.  Use the always-writable application cache directory then.  */
++  if (__access (dir, W_OK) != 0
++      && direxists ("/data/storage/el2/base/cache")
++      && __access ("/data/storage/el2/base/cache", W_OK) == 0)
++    dir = "/data/storage/el2/base/cache";
++
+   dlen = strlen (dir);
+   while (dlen > 1 && dir[dlen - 1] == '/')
+     dlen--;                     /* remove trailing slashes */
