@@ -1,10 +1,9 @@
 class Herdr < Formula
   desc "Agent multiplexer that lives in your terminal"
   homepage "https://herdr.dev"
-  url "https://github.com/herdrdev/herdr/archive/refs/tags/v0.9.3.tar.gz"
-  sha256 "e48f6706440c92362773663131ef5b524c62549523e50a03f2b55d315edca100"
+  url "https://github.com/herdrdev/herdr/archive/refs/tags/v0.9.5.tar.gz"
+  sha256 "a2486b09a8153630f6a19e72606ba1c961a6194bce13c09cba67ccce5e4252de"
   license "Apache-2.0"
-  revision 1
   head "https://github.com/herdrdev/herdr.git", branch: "master"
 
   livecheck do

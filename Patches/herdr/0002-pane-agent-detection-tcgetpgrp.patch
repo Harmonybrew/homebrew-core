@@ -10,9 +10,11 @@
 # detection task (spawn path — hooks the `(_, true)` fresh-lookup arm of the
 # foreground match introduced in 0.8.2).
 
---- a/src/pane.rs	2026-09-02 14:03:42.134609844 +0800
-+++ b/src/pane.rs	2026-09-02 14:03:42.166607657 +0800
-@@ -675,7 +675,39 @@
+diff --git a/src/pane.rs b/src/pane.rs
+index f80baeb..bbe42d0 100644
+--- a/src/pane.rs
++++ b/src/pane.rs
+@@ -923,6 +923,38 @@ fn probe_foreground_process(pid: u32, foreground_pgid: Option<u32>) -> ProcessPr
      )
  }
  
@@ -22,7 +24,7 @@
 +// agents. The pane's own PTY master fd still answers tcgetpgrp(); use it
 +// as a fallback. Job membership degrades to the group leader, which is
 +// enough for comm/argv matching and HERDR_AGENT environment hints.
- #[cfg(unix)]
++#[cfg(unix)]
 +fn detection_pty_actor(io: &PaneRuntimeIo) -> Option<PtyIoActorHandle> {
 +    match io {
 +        PaneRuntimeIo::Actor(actor) => Some(actor.clone()),
@@ -48,18 +50,19 @@
 +    None
 +}
 +
-+#[cfg(unix)]
- fn spawn_basic_detection_task(
+ #[cfg(unix)]
+ // Handoff detection needs both the write-bracketed text revision and detection epoch.
+ #[allow(clippy::too_many_arguments)]
+@@ -930,6 +962,7 @@ fn spawn_basic_detection_task(
      pane_id: PaneId,
      child_pid: Arc<AtomicU32>,
-@@ -682,4 +714,5 @@
      terminal: Arc<PaneTerminal>,
 +    pty_actor: Option<PtyIoActorHandle>,
+     content_seq: Arc<AtomicU64>,
      detection_content_seq: Arc<AtomicU64>,
      full_lifecycle_authority_active: Arc<AtomicBool>,
-     state_events: mpsc::Sender<AppEvent>,
-@@ -758,7 +791,8 @@
-                 full_lifecycle_authority_active.load(Ordering::Acquire);
+@@ -1027,7 +1060,8 @@ fn spawn_basic_detection_task(
+             .await;
              let foreground_pgid = (pid > 0)
                  .then(|| crate::detect::foreground_process_group_id(pid))
 -                .flatten();
@@ -68,15 +71,15 @@
              let process_group_changed =
                  foreground_group_changed(foreground_pgid, last_foreground_pgid);
              let should_check_process = pid > 0 && {
-@@ -1988,6 +2022,7 @@
+@@ -2651,6 +2685,7 @@ impl PaneRuntime {
              pane_id,
              child_pid.clone(),
              terminal.clone(),
 +            detection_pty_actor(&io),
+             content_seq.clone(),
              detection_content_seq.clone(),
              full_lifecycle_authority_active.clone(),
-             events,
-@@ -2152,6 +2187,8 @@
+@@ -2841,6 +2876,8 @@ impl PaneRuntime {
              })?)
          };
  
@@ -85,7 +88,7 @@
          // --- Detection task ---
          let (detect_handle, detect_reset_notify, pending_release) = if agent_detection
              == AgentDetection::Enabled
-@@ -2280,7 +2317,8 @@
+@@ -2988,7 +3025,8 @@ impl PaneRuntime {
                      let foreground_observation_due = true;
                      let foreground_pgid = match (pid, foreground_observation_due) {
                          (0, _) => None,
@@ -95,3 +98,11 @@
                          _ => last_foreground_pgid,
                      };
                      #[cfg(windows)]
+@@ -3929,6 +3967,7 @@ impl PaneRuntime {
+             self.pane_id,
+             self.child_pid.clone(),
+             self.terminal.clone(),
++            detection_pty_actor(&self.io),
+             self.content_seq.clone(),
+             self.detection_content_seq.clone(),
+             self.full_lifecycle_authority_active.clone(),
