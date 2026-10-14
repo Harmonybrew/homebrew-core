@@ -6,7 +6,7 @@ class SentryNative < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "acc0c08828329934986fa5853b62d404c376de2e36ce442ee5fc1edf1d3a88ef"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bcee3d2a873501838182208b67ba798bfa619fd00079fc3eb95eb5c15dedf267"
   end
 
   depends_on "cmake" => :build
