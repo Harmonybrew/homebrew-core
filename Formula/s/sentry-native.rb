@@ -1,12 +1,12 @@
 class SentryNative < Formula
   desc "Sentry SDK for C, C++ and native applications"
   homepage "https://docs.sentry.io/platforms/native/"
-  url "https://github.com/getsentry/sentry-native/releases/download/0.17.2/sentry-native.zip"
-  sha256 "00b4294299cc9d663fd5445dad3f7ba9c96087a7b00884bccd270edd96fb9f6e"
+  url "https://github.com/getsentry/sentry-native/releases/download/0.17.3/sentry-native.zip"
+  sha256 "930039d20b8f7d5520c8cb1d9911d63ce8a9e0635b56ae08256936d1f45b66ac"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "acc0c08828329934986fa5853b62d404c376de2e36ce442ee5fc1edf1d3a88ef"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bcee3d2a873501838182208b67ba798bfa619fd00079fc3eb95eb5c15dedf267"
   end
 
   depends_on "cmake" => :build
