@@ -1,8 +1,8 @@
 class CloudfoundryCli < Formula
   desc "Official command-line client for Cloud Foundry"
   homepage "https://docs.cloudfoundry.org/cf-cli"
-  url "https://github.com/cloudfoundry/cli/archive/refs/tags/v8.19.0.tar.gz"
-  sha256 "bfbbb833c2727432e48d7b383ba749f6ca7e5c11c1377cc6cd22ddc802057d23"
+  url "https://github.com/cloudfoundry/cli/archive/refs/tags/v8.19.1.tar.gz"
+  sha256 "b8a84d34a355dca188ef546e51d374f54f1aa82c0165bdb5e8d7ad7ee15da774"
   license "Apache-2.0"
   head "https://github.com/cloudfoundry/cli.git", branch: "main"
 
@@ -12,8 +12,7 @@ class CloudfoundryCli < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0cafbb1193dc5a0a5f770e66141b6a7b06528ae0914ebdc72b56523eac89878d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "159b83c5aab1b6a151c9a59e6e018455c14515a058ddcc3c14b547dc90040607"
   end
 
   # TODO: unpin go@1.26 when go 1.27 is supported
