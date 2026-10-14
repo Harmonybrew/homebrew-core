@@ -6,7 +6,7 @@ class Bpmnlint < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "86ecb6d49a316cf39f3d1ea723c5abf37fb43f1fc8f3c787bdc090f60006a0b7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b24ac9f89f311c21664a409c1a5047613278263d916b4e8abd05fe6a5bb6a1c"
   end
 
   depends_on "node"
