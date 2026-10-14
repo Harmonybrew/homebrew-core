@@ -11,7 +11,7 @@ class Atomcode < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c08673fcec3e662ec70463aced9daaaf25cb3fa2926a0425c8ab11de838cc78"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ecf66ed4b2f1d08eaf8970ecfe655e62b4cf5277e4c236e9096718abadd337a2"
   end
 
   depends_on "node" => :build
