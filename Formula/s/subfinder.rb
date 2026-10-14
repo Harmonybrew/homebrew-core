@@ -7,8 +7,7 @@ class Subfinder < Formula
   head "https://github.com/projectdiscovery/subfinder.git", branch: "dev"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "04bc0d1875e32cb51626a6d090c06c445596e68b9a2339840c304bd2c139941b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d577edd79e9b68a9ce056cd4d6d9d1ffa800b471bec9552906a1b1d9d14d9a1e"
   end
 
   depends_on "go" => :build
