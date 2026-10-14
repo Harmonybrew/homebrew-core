@@ -11,8 +11,7 @@ class TomcatAT10 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dcf1b71832cf7f70d7111f247de0b57b02ff612b0254769d3dc98b8dbeb90b68"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "490f93cbe7812c15ec7d258a7cce03d073bd7496b9d19e6cdbb91fae2e721b10"
   end
 
   keg_only :versioned_formula
