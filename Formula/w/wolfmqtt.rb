@@ -7,7 +7,7 @@ class Wolfmqtt < Formula
   head "https://github.com/wolfSSL/wolfMQTT.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d52954128070e63e39c93f55d9123dcb14a7d14fed2bcd811f4861fe6d23fbb3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "efa03d55be1c9973e6b882f87bee39c5fcaf971cc6bc4ceeb4621a2432685ed1"
   end
 
   depends_on "autoconf" => :build
