@@ -1,14 +1,13 @@
 class Tock < Formula
   desc "Powerful time tracking tool for the command-line"
   homepage "https://github.com/kriuchkov/tock"
-  url "https://github.com/kriuchkov/tock/archive/refs/tags/v2.0.4.tar.gz"
-  sha256 "103cbb45e6ec31dc7cab1d405e22f0f996fd296ac1d8d53053a3a40b5fe00476"
+  url "https://github.com/kriuchkov/tock/archive/refs/tags/v2.0.7.tar.gz"
+  sha256 "92280cc623aa1d3a63b8eae7fe47003b813426b761cc28a3f5e1dcdd79245e74"
   license "GPL-3.0-or-later"
   head "https://github.com/kriuchkov/tock.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d70a0e8001ce94e42d316c588da61e60ebfee43d5616136e17abc06a479796ce"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ecd2e263d1d9beb2d4bd2bc909859ffe4ae5467599815813cbd6f3968c14f34"
   end
 
   depends_on "go" => :build
