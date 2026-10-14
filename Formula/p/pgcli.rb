@@ -7,6 +7,10 @@ class Pgcli < Formula
   sha256 "195d00ae994c89d43ed8e570ddfa0a9fb6105e6b783dfc1eb6cea9b326dc3346"
   license "BSD-3-Clause"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fbbf084348b0456126862ed996a0cafd8d330e9c8cd07e0fe0a1cab665e29b5e"
+  end
+
   depends_on "libpq"
   depends_on "python@3.15"
 
