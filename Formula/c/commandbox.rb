@@ -12,7 +12,7 @@ class Commandbox < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8fa6902208f2898720df4c1257c7eee4580f43d16e1fc4cd28e2c6b0c5ca0624"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8cfd3bf8b923c25a3e2884ac91de4094e010abf2fd678f379f75f95cc8a49af8"
   end
 
   # Keep pinned to Java 21 until https://ortussolutions.atlassian.net/browse/COMMANDBOX-1685 is resolved
