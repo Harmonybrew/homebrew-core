@@ -47,14 +47,14 @@ class Glibc < Formula
   mirror "https://ftp.gnu.org/gnu/glibc/glibc-2.39.tar.gz"
   sha256 "97f84f3b7588cd54093a6f6389b0c1a81e70d99708d74963a2e3eab7c7dc942d"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
-  revision 1
+  revision 2
 
   livecheck do
     skip "glibc is pinned to the version present in Homebrew CI"
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fe0b41af1480c166d852c7ec7d527b49ac36bc0abdd11bbab84242168dc3a5b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b20b23226bf180bb94f5be42c60aba1757f365d4209c0ab0fcded3c8fb5ba2b1"
   end
 
   keg_only "it can shadow system glibc if linked"
@@ -262,6 +262,14 @@ class Glibc < Formula
   if OS.ohos?
     patch do
       file "Patches/glibc/0007-ohos-spawn-no-clone3.patch"
+    end
+  end
+
+  # OHOS: the HongMeng kernel kills the epoll_pwait2 syscall with SIGSYS,
+  # so translate it to epoll_pwait (with ms rounding).
+  if OS.ohos?
+    patch do
+      file "Patches/glibc/0008-ohos-epoll-pwait2.patch"
     end
   end
 
