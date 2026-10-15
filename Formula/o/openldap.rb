@@ -13,6 +13,10 @@ class Openldap < Formula
     regex(/href=.*?openldap[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0df4881f24425b72b81f2e7ed6910c96d7baafddcdc3807159409dba06e699d"
+  end
+
   no_autobump! because: "newer version requires C23 support" if OS.ohos?
 
   keg_only :provided_by_macos
