@@ -11,8 +11,7 @@ class Cimg < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f3ff1da886f162fe073e5809c46e833ad3422fea864983525afa61cc0125c6f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5aa48d525d598ed18dc7736ac8d09b0cd78188c99bee205730dc04d4960f3e7b"
   end
 
   def install
