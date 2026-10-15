@@ -6,7 +6,7 @@ class Topiary < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d553d7f3fc17f24d7f6e4f5f85ea9cdf20168cd0046cd790187ebed54540e60"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "49e773a820873c3d48d14782502bc7342faa2b8ebdcfb7cb8f07ab5e13dfb55d"
   end
 
   # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
