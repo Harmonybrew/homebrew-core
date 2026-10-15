@@ -1,13 +1,12 @@
 class Toxiproxy < Formula
   desc "TCP proxy to simulate network & system conditions for chaos & resiliency testing"
   homepage "https://github.com/shopify/toxiproxy"
-  url "https://github.com/Shopify/toxiproxy/archive/refs/tags/v2.12.0.tar.gz"
-  sha256 "9332a884c559fbcf96cbe2c1b46312eb1e1b7191eb9a73a3d3b857d4e9789eb1"
+  url "https://github.com/Shopify/toxiproxy/archive/refs/tags/v2.13.0.tar.gz"
+  sha256 "6fe013a718a2d3595b26cd51536dfe3f32a1e346df7a7692e85c65c2cb1b680a"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a41a6c2051a5f5c71cd1219ef64085c4e32e1849dfe98521dd40278b99b839d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc6253c14e2936dc9de305c17ef499eb74c112f7ef97b8914cbff74259240be6"
   end
 
   depends_on "go" => :build
