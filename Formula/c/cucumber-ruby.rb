@@ -11,7 +11,7 @@ class CucumberRuby < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd9060be55b12fc02ce2e69a60f24511d84037d95fafaf4a2106dc695478d47e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8130f835c6bfbeba70cfd78376eb774e456856f42dd30e5f757b722b92b71b02"
   end
 
   depends_on "pkgconf" => :build
