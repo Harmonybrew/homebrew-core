@@ -1,10 +1,9 @@
 class Herdr < Formula
   desc "Agent multiplexer that lives in your terminal"
   homepage "https://herdr.dev"
-  url "https://github.com/herdrdev/herdr/archive/refs/tags/v0.9.3.tar.gz"
-  sha256 "e48f6706440c92362773663131ef5b524c62549523e50a03f2b55d315edca100"
+  url "https://github.com/herdrdev/herdr/archive/refs/tags/v0.9.5.tar.gz"
+  sha256 "a2486b09a8153630f6a19e72606ba1c961a6194bce13c09cba67ccce5e4252de"
   license "Apache-2.0"
-  revision 1
   head "https://github.com/herdrdev/herdr.git", branch: "master"
 
   livecheck do
@@ -13,7 +12,7 @@ class Herdr < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb661d91d45006ab903871c5db510ae6e23f3e6a0b78400a4aa58d0655140188"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "121c68bb2c3a803080a3fcdbde1e83b00152616b8eba1a68be830e2a504ad811"
   end
 
   depends_on "rust" => :build
