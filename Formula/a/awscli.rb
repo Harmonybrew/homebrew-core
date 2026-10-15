@@ -10,7 +10,7 @@ class Awscli < Formula
   head "https://github.com/aws/aws-cli.git", branch: "v2"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "05ea97e025c3930e8fbcf0014ae5cb9c13ca10cde74d6d4df02fbc4ccab3be4d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a80b35bca18041f6a605296141b2ef0a60d7af177cd790f924d8945983e45a3"
   end
 
   depends_on "aws-c-auth"
