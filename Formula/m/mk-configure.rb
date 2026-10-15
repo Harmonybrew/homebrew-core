@@ -11,7 +11,7 @@ class MkConfigure < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b34f65275e277f327d92092b405714728239a61d70ea8c5652d2bccf2863d9b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce03c2c94c34ecf74a8fa99523f4ea06552be53dbbb3ea8a2aeab560d95529a7"
   end
 
   depends_on "bmake"
