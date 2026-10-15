@@ -7,8 +7,7 @@ class Chainsaw < Formula
   head "https://github.com/WithSecureLabs/chainsaw.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "808c160a8168b3878927dcfc4f0af4e610183bb71dfa7c0ad87f3ca1e429ee05"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2e9f38ab9add3f7b7d1928a440ad8ffdd070c3c316133c1b2ec5e2a27a1cb63"
   end
 
   depends_on "rust" => :build
