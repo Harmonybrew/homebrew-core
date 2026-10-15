@@ -6,6 +6,7 @@ class Getmail6 < Formula
   url "https://github.com/getmail6/getmail6/archive/refs/tags/v6.20.01.tar.gz"
   sha256 "d18915005052c8a065336ccc41b12148d40d4524a0ce2e8dc973b033f9b3cb14"
   license "GPL-2.0-only"
+  revision 1
 
   # Upstream uses GitHub releases to indicate that a version is released
   # (there's also sometimes a notable gap between when a version is tagged and
@@ -15,11 +16,15 @@ class Getmail6 < Formula
     strategy :github_latest
   end
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c51f2a88e697e4599fc5c8fe2ffc286d7eef38461773aaf92fc29e7253f5500"
-  end
-
   uses_from_macos "python"
+
+  if OS.ohos?
+    # OpenHarmony: the invoking user has no /etc/passwd entry; pwd.getpwuid()
+    # raises KeyError at class definition time, making getmail6 unable to start.
+    patch do
+      file "Patches/getmail6/0001-fallback-getpwuid-for-systems-without-passwd-entry.patch"
+    end
+  end
 
   def install
     files = %w[getmail getmail_fetch getmail_maildir getmail_mbox]
