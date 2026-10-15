@@ -4,6 +4,7 @@ class Commandbox < Formula
   url "https://downloads.ortussolutions.com/ortussolutions/commandbox/6.3.5/commandbox-bin-6.3.5.zip"
   sha256 "f8f5d31843724108f034a68d404d77a934d281108e1e21d510ae5b5a5db796f8"
   license "Apache-2.0"
+  revision 1
 
   livecheck do
     url :homepage
@@ -11,7 +12,7 @@ class Commandbox < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8fa6902208f2898720df4c1257c7eee4580f43d16e1fc4cd28e2c6b0c5ca0624"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8cfd3bf8b923c25a3e2884ac91de4094e010abf2fd678f379f75f95cc8a49af8"
   end
 
   # Keep pinned to Java 21 until https://ortussolutions.atlassian.net/browse/COMMANDBOX-1685 is resolved
@@ -30,7 +31,18 @@ class Commandbox < Formula
     odie "apidocs resource needs to be updated" if version != resource("apidocs").version
 
     (libexec/"bin").install "box"
-    (bin/"box").write_env_script libexec/"bin/box", Language::Java.java_home_env("21")
+    if OS.ohos?
+      # On OpenHarmony the JVM reports an os.name that matches no branch of
+      # the JNA bundle's osgi.native filter, preventing the CFML engine from
+      # initializing. Force os.name=Linux so the Linux/aarch64 natives are
+      # selected (the inner box script already honors BOX_JAVA_ARGS).
+      # A user-provided BOX_JAVA_ARGS is preserved.
+      env = Language::Java.java_home_env("21")
+      env[:BOX_JAVA_ARGS] = "${BOX_JAVA_ARGS:+$BOX_JAVA_ARGS }-Dos.name=Linux"
+      (bin/"box").write_env_script libexec/"bin/box", env
+    else
+      (bin/"box").write_env_script libexec/"bin/box", Language::Java.java_home_env("21")
+    end
     doc.install resource("apidocs")
   end
 
