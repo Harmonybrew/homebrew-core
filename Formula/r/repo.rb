@@ -10,8 +10,7 @@ class Repo < Formula
   version_scheme 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ee163a00852b95ea227718ab1a033c4e8d71a39a8a264461bd73c8d79a83367"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f9a790727593d9b44cd56c7665fa63fe948892746017efd879e80386cd2cdbc"
   end
 
   uses_from_macos "python"
