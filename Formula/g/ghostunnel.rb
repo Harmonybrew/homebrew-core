@@ -7,8 +7,7 @@ class Ghostunnel < Formula
   head "https://github.com/ghostunnel/ghostunnel.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a44a3f3004585d22b56a4a4dbb49c08e04c91d9b2c58002402a781b51c2bea5b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "64d5ff0d5fdcc0b01fc09076ce446fca7ae8f28f0227b162f6068e06c1490029"
   end
 
   depends_on "go" => :build
