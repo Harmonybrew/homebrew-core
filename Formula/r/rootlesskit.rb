@@ -1,13 +1,12 @@
 class Rootlesskit < Formula
   desc "Linux-native \"fake root\" for implementing rootless containers"
   homepage "https://github.com/rootless-containers/rootlesskit"
-  url "https://github.com/rootless-containers/rootlesskit/archive/refs/tags/v3.2.0.tar.gz"
-  sha256 "75e990eabaa699d86557bfab635b76e430fe91f37bbbb134bc70079e53c3f88d"
+  url "https://github.com/rootless-containers/rootlesskit/archive/refs/tags/v3.3.0.tar.gz"
+  sha256 "cd2045db33fe8900ac100eb85eaea3c24d3afcf950a82d76c3db7ab3f47dc441"
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c197b16b601f38e9d0df21e3e2fce6763f3ada8d3000b82183b14611d10fe37b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1ed9890087ff6df9bcd5f8a59130de87a9ac283e27b1af5bcbd430e81a2d4b9"
   end
 
   depends_on "go" => :build
