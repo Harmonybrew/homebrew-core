@@ -1,14 +1,13 @@
 class Bubblewrap < Formula
   desc "Unprivileged sandboxing tool for Linux"
   homepage "https://github.com/containers/bubblewrap"
-  url "https://github.com/containers/bubblewrap/releases/download/v0.13.0/bubblewrap-0.13.0.tar.xz"
-  sha256 "4734237473c0e5d695e4e9034a34e43b2dbf5164655bd13fa59ae376b2b7a765"
+  url "https://github.com/containers/bubblewrap/releases/download/v0.13.1/bubblewrap-0.13.1.tar.xz"
+  sha256 "0e85c8702248b8dd64144f594147553650cdd0e4c951690345faace79c217c4d"
   license "LGPL-2.0-or-later"
   head "https://github.com/containers/bubblewrap.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "536c0b2fddacc16fc4dd41777879c71d23bd9b5c373feadd22cad65012d58b64"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8770f64ff78be72d6d68b8189a1c067fa164c1f1f7d25be15a21425947ea73c5"
   end
 
   depends_on "docbook-xsl" => :build
