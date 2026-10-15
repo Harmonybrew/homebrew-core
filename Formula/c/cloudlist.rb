@@ -7,8 +7,7 @@ class Cloudlist < Formula
   head "https://github.com/projectdiscovery/cloudlist.git", branch: "dev"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ffaac5564215d0bba350156b90ed6e296edef0644f9e4a18cbf331a4bcde6a1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee55cbddf877768510686ef3968b9ddeb7c02af23f81dece5665c5c67d0d077b"
   end
 
   depends_on "go" => :build
