@@ -1,13 +1,13 @@
 class Minify < Formula
   desc "Minifier for HTML, CSS, JS, JSON, SVG, and XML"
   homepage "https://go.tacodewolff.nl/minify"
-  url "https://github.com/tdewolff/minify/archive/refs/tags/v2.24.19.tar.gz"
-  sha256 "7c3759e8d98c060efabfa9a49def043f7315d82b363eca2e0563ca6bf87ac20a"
+  url "https://github.com/tdewolff/minify/archive/refs/tags/v2.24.20.tar.gz"
+  sha256 "ef6eaec43bb0fb7c140e97278079f602c7c0150f44d2b74231cab3f53a3a091e"
   license "MIT"
   head "https://github.com/tdewolff/minify.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "59197b60784d08b249ecb14cfd6f01ff4972cacb8f953a8afb90d384ca2fc7e1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26473e917a16a131d8211e73b280aee7947772d7d6afa6982ebf5cabef9fc515"
   end
 
   depends_on "go" => :build
