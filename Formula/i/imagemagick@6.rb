@@ -13,7 +13,7 @@ class ImagemagickAT6 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9532b8a857189aa395fb84f68c68f492ec7488836ca8d079a6bc53be500fcbe8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a483d055b9f4c7a10abb80d094b2af759dd28ddd3d670c097a398fbf7374d49"
   end
 
   keg_only :versioned_formula
