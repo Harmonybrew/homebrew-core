@@ -7,8 +7,7 @@ class GoogleBenchmark < Formula
   head "https://github.com/google/benchmark.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6c7ee95c3d2a6261c673f3c147da4138f5490045150f7ff2f569d513a4ec48c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d413b8e027dcd513f49b01444c7bc6bce8a434a6e751978a5caafe1d7622141"
   end
 
   depends_on "cmake" => :build
