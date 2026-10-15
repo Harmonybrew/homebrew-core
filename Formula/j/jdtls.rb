@@ -18,7 +18,7 @@ class Jdtls < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d35e73c8886decea4cabf7191ea74400c7854815704d73365204484ccb1a8bca"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1e47a245a41b22b4779dbc591731f751d941c4c435ab7577eba25688a1ddece"
   end
 
   depends_on "openjdk"
