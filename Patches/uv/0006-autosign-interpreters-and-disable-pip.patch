@@ -1,8 +1,27 @@
-diff --git a/crates/uv-python/Cargo.toml b/crates/uv-python/Cargo.toml
-index 6f70745..44c8f66 100644
---- a/crates/uv-python/Cargo.toml
-+++ b/crates/uv-python/Cargo.toml
-@@ -39,6 +39,9 @@ uv-static = { workspace = true }
+diff --git a/crates/uv-python-commands/src/install.rs b/crates/uv-python-commands/src/install.rs
+index a062398..3ad34e8 100644
+--- a/crates/uv-python-commands/src/install.rs
++++ b/crates/uv-python-commands/src/install.rs
+@@ -554,6 +554,14 @@ async fn perform_install(
+         (satisfied, unsatisfied)
+     };
+ 
++    // OHOS-only: re-sign satisfied installations too — they are reused without
++    // going through the download path, so an unsigned copy fetched by an older
++    // uv would otherwise stay unsigned. Idempotent; failures are non-fatal.
++    #[cfg(target_env = "ohos")]
++    for installation in &satisfied {
++        downloads::ohos_finalize_managed_python(installation.path());
++    }
++
+     // For all satisfied installs, bytecode compile them now before any future
+     // early return.
+     if let Some(ref sender) = bytecode_compilation_sender {
+diff --git a/crates/uv-python-managed/Cargo.toml b/crates/uv-python-managed/Cargo.toml
+index 7665ed8..deddfa6 100644
+--- a/crates/uv-python-managed/Cargo.toml
++++ b/crates/uv-python-managed/Cargo.toml
+@@ -34,6 +34,9 @@ uv-static = { workspace = true }
  uv-trampoline-builder = { workspace = true }
  uv-warnings = { workspace = true }
  
@@ -10,13 +29,13 @@ index 6f70745..44c8f66 100644
 +ohos-sign = { path = "../ohos-sign" }
 +
  anyhow = { workspace = true }
- clap = { workspace = true, optional = true }
- configparser = { workspace = true }
-diff --git a/crates/uv-python/src/downloads.rs b/crates/uv-python/src/downloads.rs
-index 3306015..a7677e9 100644
---- a/crates/uv-python/src/downloads.rs
-+++ b/crates/uv-python/src/downloads.rs
-@@ -1169,6 +1169,265 @@ async fn fetch_downloads_from_url(
+ dunce = { workspace = true }
+ fs-err = { workspace = true, features = ["tokio"] }
+diff --git a/crates/uv-python-managed/src/downloads.rs b/crates/uv-python-managed/src/downloads.rs
+index 9cb964a..4df2b16 100644
+--- a/crates/uv-python-managed/src/downloads.rs
++++ b/crates/uv-python-managed/src/downloads.rs
+@@ -430,6 +430,265 @@ async fn fetch_downloads_from_url(
          })
  }
  
@@ -282,7 +301,7 @@ index 3306015..a7677e9 100644
  impl ManagedPythonDownload {
      pub(crate) fn url(&self) -> &Cow<'static, str> {
          &self.url
-@@ -1238,6 +1497,11 @@ impl ManagedPythonDownload {
+@@ -501,6 +760,11 @@ impl ManagedPythonDownload {
  
          // If it is not a reinstall and the dir already exists, return it.
          if !reinstall && path.is_dir() {
@@ -294,7 +313,7 @@ index 3306015..a7677e9 100644
              return Ok(DownloadResult::AlreadyAvailable(path));
          }
  
-@@ -1413,6 +1677,12 @@ impl ManagedPythonDownload {
+@@ -682,6 +946,12 @@ impl ManagedPythonDownload {
                  err,
              })?;
  
@@ -307,7 +326,7 @@ index 3306015..a7677e9 100644
          Ok(DownloadResult::Fetched(path))
      }
  
-@@ -1567,9 +1837,27 @@ impl ManagedPythonDownload {
+@@ -832,9 +1102,27 @@ impl ManagedPythonDownload {
                      if astral_mirror_url.is_some() {
                          return Ok(vec![mirror_url]);
                      }
@@ -337,22 +356,3 @@ index 3306015..a7677e9 100644
                  }
              }
  
-diff --git a/crates/uv/src/commands/python/install.rs b/crates/uv/src/commands/python/install.rs
-index 8940577..bb9c680 100644
---- a/crates/uv/src/commands/python/install.rs
-+++ b/crates/uv/src/commands/python/install.rs
-@@ -560,6 +560,14 @@ async fn perform_install(
-         (satisfied, unsatisfied)
-     };
- 
-+    // OHOS-only: re-sign satisfied installations too — they are reused without
-+    // going through the download path, so an unsigned copy fetched by an older
-+    // uv would otherwise stay unsigned. Idempotent; failures are non-fatal.
-+    #[cfg(target_env = "ohos")]
-+    for installation in &satisfied {
-+        downloads::ohos_finalize_managed_python(installation.path());
-+    }
-+
-     // For all satisfied installs, bytecode compile them now before any future
-     // early return.
-     if let Some(ref sender) = bytecode_compilation_sender {

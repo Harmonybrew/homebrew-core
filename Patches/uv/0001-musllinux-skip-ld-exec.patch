@@ -1,5 +1,5 @@
---- a/crates/uv-python/python/packaging/_musllinux.py	2026-08-12 12:06:25.636000000 +0000
-+++ b/crates/uv-python/python/packaging/_musllinux.py	2026-08-12 12:06:35.844000000 +0000
+--- a/crates/uv-python-interpreter/python/packaging/_musllinux.py	2026-08-12 12:06:25.636000000 +0000
++++ b/crates/uv-python-interpreter/python/packaging/_musllinux.py	2026-08-12 12:06:35.844000000 +0000
 @@ -47,8 +47,11 @@
          return None
      if ld is None or "musl" not in ld:
