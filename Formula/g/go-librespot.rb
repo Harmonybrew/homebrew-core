@@ -7,7 +7,7 @@ class GoLibrespot < Formula
   head "https://github.com/devgianlu/go-librespot.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ace08dca8d5417a3657b367008afc5bd66bdb658fbe9732681ca98ae78439df1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "50569c83347ed761e976ae85671c134cd15ed493699b38848d61fd4573e1ac19"
   end
 
   depends_on "go" => :build
