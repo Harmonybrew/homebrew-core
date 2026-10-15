@@ -1,10 +1,9 @@
 class Openldap < Formula
   desc "Open source suite of directory software"
   homepage "https://www.openldap.org/software/"
-  url "https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-2.6.13.tgz"
-  mirror "http://fresh-center.net/linux/misc/openldap-2.6.13.tgz"
-  mirror "http://fresh-center.net/linux/misc/legacy/openldap-2.6.13.tgz"
-  sha256 "d693b49517a42efb85a1a364a310aed16a53d428d1b46c0d31ef3fba78fcb656"
+  url "https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-2.7.1.tgz"
+  mirror "http://mirror.koddos.net/OpenLDAP/openldap-release/openldap-2.7.1.tgz"
+  sha256 "253db80f301258ea69cda1184766d57395b836aaabf41157eb0316eb0fac1341"
   license "OLDAP-2.8"
   revision 1
   compatibility_version 1
@@ -15,15 +14,14 @@ class Openldap < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "de5c55cb26ab6dc5b8b286eec7074c6e326f5a84bca161e86377c7e8d54b385c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0df4881f24425b72b81f2e7ed6910c96d7baafddcdc3807159409dba06e699d"
   end
 
   no_autobump! because: "newer version requires C23 support" if OS.ohos?
 
   keg_only :provided_by_macos
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   uses_from_macos "mandoc" => :build
   uses_from_macos "cyrus-sasl"
@@ -48,6 +46,18 @@ class Openldap < Formula
     url "https://raw.githubusercontent.com/Homebrew/homebrew-core/1cf441a0/Patches/libtool/configure-big_sur.diff"
     sha256 "35acd6aebc19843f1a2b3a63e880baceb0f5278ab1ace661e57a502d9d78c93c"
     type :unofficial
+  end
+
+  if OS.ohos?
+    # OHOS ships clang 15, which predates C23 label-before-declaration support.
+    # Backport the upstream fix (ITS#10599, commit 9651da2) that wraps the
+    # OSSL_STORE switch cases in blocks.
+    patch do
+      url "https://github.com/openldap/openldap/commit/9651da220f73bc97dc3312b681d51f4492c5db72.patch?full_index=1"
+      sha256 "388dccf0d7f530480f074e119602818faa3399142e114a3747fd40dbda1cdb3d"
+      type :backport
+      resolves "https://bugs.openldap.org/show_bug.cgi?id=10599"
+    end
   end
 
   def install
