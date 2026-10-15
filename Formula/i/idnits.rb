@@ -13,8 +13,7 @@ class Idnits < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f5057bc4b89db52e1f235177cfd3e52561237cbd9dd815442059ba0b7bc1b1d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f5856fa0342480d95fd0ae3e570b3da1c19c789ac6bf3349dd72c12e3586553"
   end
 
   depends_on "node"
