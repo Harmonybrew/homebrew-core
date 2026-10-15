@@ -7,7 +7,7 @@ class Um < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9548fb523101e40d6143ab5fd7b99c421e951a2db018005e667a22606a1b72c6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5bb01e1194d6d3de14932be3e6c677c83d7a20cbc5458cff62a0e7fa1cb02ef5"
   end
 
   depends_on "ruby"
