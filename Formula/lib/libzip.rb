@@ -1,8 +1,8 @@
 class Libzip < Formula
   desc "C library for reading, creating, and modifying zip archives"
   homepage "https://libzip.org/"
-  url "https://libzip.org/download/libzip-1.12.tar.xz"
-  sha256 "376908d0f0fda13180a19fdc4f7062a1abfb59e09ca07a392d361253b8e60c2b"
+  url "https://libzip.org/download/libzip-1.12.1.tar.xz"
+  sha256 "c40062022a1963c80573d48f6070792297cecd7c6bffe3aefcac0d8b9bee8913"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -12,7 +12,7 @@ class Libzip < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "53feb8eccb40692b1956fb699e9b17e11edbfdb49dc9429dbfd8ac666a3d80d9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b6a3aa1ce7d16c90e3c26da11bcfad1a037c89d648763d21e9463e5944d4656"
   end
 
   depends_on "cmake" => :build
