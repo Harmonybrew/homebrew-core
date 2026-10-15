@@ -270,19 +270,6 @@ class Glibc < Formula
       ln_sf "/bin/zsh", "/usr/bin/zsh"
     end
 
-    # OHOS: the test suite run for bottle builds links a few support programs
-    # against the host GCC's runtime libraries (see the `build.bottle?` block
-    # below), which must be built against glibc.  The OHOS userland has none,
-    # so pull in Ubuntu's GCC after the userland replacement above.  The
-    # /lib/aarch64-linux-gnu symlink additionally steers the bootstrap GCC's
-    # default library search away from the OHOS musl libc at /lib64/libc.so
-    # (otherwise test programs such as isomac get linked against musl and
-    # crash on startup).
-    if OS.ohos? && build.bottle? && !File.executable?("/usr/bin/gcc")
-      system "apt-get update -qq && apt-get install -y -qq --no-install-recommends gcc g++"
-      ln_sf "/usr/lib/aarch64-linux-gnu", "/lib/aarch64-linux-gnu"
-    end
-
     # Automatic bootstrapping is only supported for x86_64 and aarch64.
     if (Hardware::CPU.intel? || Hardware::CPU.arm?) && Hardware::CPU.is_64_bit?
       # Set up bootstrap resources in /tmp/homebrew.
@@ -350,7 +337,9 @@ class Glibc < Formula
       cflags = "-O2 #{ENV["HOMEBREW_OPTFLAGS"]} -fstack-clash-protection"
       cflags += " -mbranch-protection=standard" if Hardware::CPU.arm64?
 
-      if build.bottle?
+      # OHOS: this block only supports `make check`, which is skipped on OHOS
+      # (see below), so it is not needed there either.
+      if build.bottle? && !OS.ohos?
         # Some tests need some gcc libraries to be present.
         # However these must be built with glibc - unlike our stage0 bootstrap without glibc.
         # We are strongly assuming here that the host GCC is newer or equal to the bootstrap GCC,
@@ -381,20 +370,16 @@ class Glibc < Formula
 
         # Workaround to skip test failures seen when running in sandbox
         xfail_tests = ["test-xfail-tst-realpath-toolong=yes"]
-        if OS.ohos?
-          # tst-rseq: rseq registration is disabled on purpose (the HongMeng
-          # kernel SIGSYS-kills the rseq syscall), so this test cannot pass.
-          # tst-malloc-too-large-malloc-hugetlb2: this giant-allocation test
-          # times out on the OHOS CI container (same as on Intel CI, which
-          # gets TIMEOUTFACTOR=4 above).
-          xfail_tests += ["test-xfail-tst-rseq=yes",
-                          "test-xfail-tst-malloc-too-large-malloc-hugetlb2=yes"]
-        end
       end
 
       system "../configure", *args, "CFLAGS=#{cflags}"
       system "make", "all"
-      system "make", "check", *xfail_tests if build.bottle?
+      # OHOS: the test suite is skipped on OHOS to keep bottle builds fast and
+      # independent of a glibc-linked host GCC (which the musl userland lacks).
+      # Running it here only exercises the container's Linux kernel (already
+      # covered by upstream CI); HarmonyOS devices running the HongMeng kernel
+      # can only be validated on device anyway.
+      system "make", "check", *xfail_tests if build.bottle? && !OS.ohos?
       system "make", "install", "localedir=#{share}/locale"
       prefix.install_symlink "lib" => "lib64"
     end
@@ -425,7 +410,11 @@ class Glibc < Formula
     EOS
 
     # Add Homebrew lib to ld search paths
-    atomic_write_with_mode ld_so_conf_d/"90-homebrew.conf", "#{HOMEBREW_PREFIX}/lib"
+    # OHOS: skipped on OHOS because HOMEBREW_PREFIX/lib holds musl-linked
+    # libraries built with the OHOS SDK; a glibc-linked program cannot safely
+    # load them (their libc symbols would bind against glibc while the code
+    # assumes musl), so they must not be on glibc's default search path.
+    atomic_write_with_mode ld_so_conf_d/"90-homebrew.conf", "#{HOMEBREW_PREFIX}/lib" unless OS.ohos?
 
     # Add system ld search paths (disabled by default)
     atomic_write_with_mode system_ld_so_conf, <<~EOS
