@@ -6,7 +6,7 @@ class Containerd < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ee5a1b47bfd75cf64fe37d8c6acc57addf6ece19856895831eb5945bca21c86"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fdd95e879608b60cd0d3cf16384d917edb8ff7b35aca22cfc37c4f6f2389c468"
   end
 
   depends_on "go" => :build
