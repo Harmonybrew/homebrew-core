@@ -1,8 +1,8 @@
 class StyleDictionary < Formula
   desc "Build system for creating cross-platform styles"
   homepage "https://styledictionary.com"
-  url "https://registry.npmjs.org/style-dictionary/-/style-dictionary-5.5.5.tgz"
-  sha256 "844c4dba2198f43f296f4490c65680c9f80b670e41ecc2a7068b6e2fdca52faa"
+  url "https://registry.npmjs.org/style-dictionary/-/style-dictionary-5.6.1.tgz"
+  sha256 "07513821f8e18b75a65777b5e1c86f8cee52f67d8d6590252ce0636b041b7183"
   license "Apache-2.0"
 
   bottle do
