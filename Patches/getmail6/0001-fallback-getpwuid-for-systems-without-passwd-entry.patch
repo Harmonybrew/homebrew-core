@@ -1,0 +1,40 @@
+--- a/getmailcore/destinations.py	2026-10-12 06:10:24.220000000 +0000
++++ b/getmailcore/destinations.py	2026-10-12 06:10:24.220000000 +0000
+@@ -24,6 +24,24 @@
+ 
+ import pwd
+ 
++def _getpwuid():
++    """Get pwuid with fallback for systems without /etc/passwd entry.
++
++    On some systems (e.g. OpenHarmony, minimal containers), the invoking
++    user may not have an entry in /etc/passwd. Fall back to environment
++    variables to retain basic operability.
++    """
++    try:
++        return pwd.getpwuid(os.geteuid())
++    except KeyError:
++        import collections
++        return collections.namedtuple('passwd',
++            ['pw_name', 'pw_passwd', 'pw_uid', 'pw_gid', 'pw_gecos', 'pw_dir', 'pw_shell'])(
++            os.environ.get('USER', os.environ.get('LOGNAME', 'unknown')),
++            'x', os.geteuid(), os.getegid(), '',
++            os.environ.get('HOME', os.path.abspath('.')),
++            os.environ.get('SHELL', '/bin/sh'))
++
+ from getmailcore.exceptions import *
+ from getmailcore.utilities import *
+ from getmailcore.baseclasses import *
+@@ -437,10 +455,10 @@
+         ConfFile(name='qmaillocal', required=False,
+                  default='/var/qmail/bin/qmail-local'),
+         ConfString(name='user', required=False,
+-                   default=pwd.getpwuid(os.geteuid()).pw_name),
++                   default=_getpwuid().pw_name),
+         ConfString(name='group', required=False, default=None),
+         ConfDirectory(name='homedir', required=False,
+-                      default=pwd.getpwuid(os.geteuid()).pw_dir),
++                      default=_getpwuid().pw_dir),
+         ConfString(name='localdomain', required=False, default=localhostname()),
+         ConfString(name='defaultdelivery', required=False,
+                    default='./Maildir/'),
