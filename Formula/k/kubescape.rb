@@ -3,8 +3,8 @@ class Kubescape < Formula
   homepage "https://kubescape.io"
   # Use GitHub repo URL because the version for the build will be automatically fetched from git.
   url "https://github.com/kubescape/kubescape.git",
-      tag:      "v4.0.15",
-      revision: "16cfe102f11551a6455fe9bf8e37d7083da90484"
+      tag:      "v4.0.16",
+      revision: "d0ea07bcd9d7ab1640dcd6527d0e68a34f10da0e"
   license "Apache-2.0"
   head "https://github.com/kubescape/kubescape.git", branch: "master"
 
@@ -14,8 +14,7 @@ class Kubescape < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a213f7aa1a525274ef6971c86135d9ca316f7e15afdd48e2fdb7830c6a28070e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b9043e800bfd79935a847b13d736d4f9833fd3e9732bf9c7b778f19f7ff1958e"
   end
 
   depends_on "go" => :build
