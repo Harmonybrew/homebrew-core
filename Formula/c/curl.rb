@@ -16,7 +16,7 @@ class Curl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "42d873eb354ddbc16da80e47faab7c1577fcbc200e612d5cfb7295ce995047dc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5f49fe1d646adec5685316c9ef5653c2f35202360b5dc6d702c4addc6e0627e"
   end
 
   head do
