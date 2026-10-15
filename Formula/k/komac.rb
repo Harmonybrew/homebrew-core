@@ -1,10 +1,9 @@
 class Komac < Formula
   desc "Community Manifest Creator for Windows Package Manager (WinGet)"
   homepage "https://github.com/russellbanks/Komac"
-  url "https://github.com/russellbanks/Komac/archive/refs/tags/v2.16.0.tar.gz"
-  sha256 "a88eb12956091e2e5bd9b15184a4efc953c037346fe66f81d2553c08b9e81da4"
+  url "https://github.com/russellbanks/Komac/archive/refs/tags/v2.17.1.tar.gz"
+  sha256 "b87a4cec1c2dc8a334812d240c668692ab463f81ca58dc210b95f599f148b183"
   license "GPL-3.0-or-later"
-  revision 1
   head "https://github.com/russellbanks/Komac.git", branch: "main"
 
   bottle do
