@@ -2,8 +2,8 @@ class GitlabRunner < Formula
   desc "Official GitLab CI runner"
   homepage "https://gitlab.com/gitlab-org/gitlab-runner"
   url "https://gitlab.com/gitlab-org/gitlab-runner.git",
-      tag:      "v19.4.1",
-      revision: "3c39fcebf73d01d464db3dee8a5267155273a6c5"
+      tag:      "v19.5.0",
+      revision: "70f5c12dad80bfd8ab426843f38cae72fddc4e75"
   license "MIT"
   head "https://gitlab.com/gitlab-org/gitlab-runner.git", branch: "main"
 
@@ -13,8 +13,7 @@ class GitlabRunner < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a67f9a6590e089a1865704b6eec7811d210e2e0364881c0565365dd64362d429"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "03c51b83836e57fdb28018e3b08cadf93f9afc84592b1b1eb02a30060e6c8ddb"
   end
 
   depends_on "go" => :build
