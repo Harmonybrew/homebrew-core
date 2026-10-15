@@ -4,7 +4,7 @@ class Asciidoctorj < Formula
   url "https://search.maven.org/remotecontent?filepath=org/asciidoctor/asciidoctorj/3.0.1/asciidoctorj-3.0.1-bin.zip"
   sha256 "18b085b7f67a7f872abe00352be5caacd9b436400aec27f838c6380077cb88bf"
   license "Apache-2.0"
-  revision 1
+  revision 2
 
   livecheck do
     url "https://search.maven.org/remotecontent?filepath=org/asciidoctor/asciidoctorj/maven-metadata.xml"
@@ -12,16 +12,91 @@ class Asciidoctorj < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b21b25a319f21ec4dffb0fb851c99cef495e9d93e14a548d85011cfe6efd0b2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c1623c6a51ef9a6efbd9e66e8f9fe5167e745a63c753444454c4a444bfa541e5"
   end
 
   depends_on "openjdk"
 
+  if OS.ohos?
+    # OpenHarmony: the vendored libjffi-1.2.so inside the jruby jar is
+    # unsigned (cannot be dlopen'd) and jffi's OS detection does not
+    # recognize the platform's os.name. We build a self-contained
+    # (statically linked) signed stub locally and load it via
+    # jffi.boot.library.path; the os.name override is required for jffi
+    # to take the Linux code paths.
+    depends_on "libffi" => :build
+
+    resource "jffi" do
+      url "https://github.com/jnr/jffi/archive/refs/tags/jffi-1.3.13.tar.gz"
+      sha256 "299a1656b7ca35593623160f5bca988ea773c49480eb33d495256f46ccfc655d"
+    end
+  end
+
   def install
     rm_r(Dir["bin/*.bat"]) # Remove Windows files.
+
+    if OS.ohos?
+      resource("jffi").stage do
+        # Generate Version.java: upstream creates it at build time via the
+        # version.xml Ant task, so it is absent from the source tarball.
+        # Values match jffi 1.3.13 (MAJOR.MINOR.MICRO = 1.2.8).
+        # NOTE: use a relative path — buildpath points at the main source tree
+        # even inside a resource stage block; cwd is the jffi stage root
+        # (same base as the Dir.glob calls below).
+        Pathname("src/main/java/com/kenai/jffi/Version.java").write <<~JAVA
+          package com.kenai.jffi;
+          import java.lang.annotation.Native;
+          public final class Version {
+              private Version() {}
+              @Native
+              public static final int MAJOR = 1;
+              @Native
+              public static final int MINOR = 2;
+              @Native
+              public static final int MICRO = 8;
+          }
+        JAVA
+        # Generate the JNI headers from the Java sources.
+        system "javac", "-d", "classes", "-h", "jni-headers",
+               *Dir.glob("src/main/java/com/kenai/jffi/*.java"),
+               *Dir.glob("src/main/java/com/kenai/jffi/internal/*.java")
+        # cc -o build/*.o does not create the output directory (javac does).
+        mkdir_p "build"
+        # Compile the native stub with the OHOS toolchain (auto code-signed).
+        # JDK/libffi headers come from superenv's -isystem$PREFIX/include;
+        # only the local dirs need explicit -I.
+        objs = Dir.glob("jni/jffi/*.c").map do |src|
+          obj = "build/#{File.basename(src, ".c")}.o"
+          system ENV.cc, "-c", src, "-o", obj, "-O2", "-fPIC",
+                 "-fno-omit-frame-pointer", "-fno-strict-aliasing", "-DNDEBUG",
+                 "-pthread", "-D_REENTRANT", "-D_LARGEFILE64_SOURCE", "-D_GNU_SOURCE",
+                 "-Ijni/jffi", "-Ijni-headers"
+          obj
+        end
+        # Statically link libffi so the stub is self-contained (musl has no
+        # ldconfig; a dynamic libffi.so would not resolve at System.load time).
+        # Install into native/ (not lib/): installing into lib/ first would
+        # make the later libexec.install nest the upstream jars into lib/lib/.
+        system ENV.cc, "-shared", "-o", "libjffi-1.2.so", *objs,
+               formula_opt_lib("libffi")/"libffi.a", "-Wl,-soname,libjffi-1.2.so"
+        (libexec/"native").install "libjffi-1.2.so"
+        # OpenHarmony: this stub statically links the `libffi` formula's
+        # library, which the licenses bundled in the upstream jars do not cover.
+        (libexec/"native").install formula_opt_prefix("libffi")/"LICENSE" => "LICENSE.libffi"
+      end
+    end
+
     libexec.install Dir["*"]
-    (bin/"asciidoctorj").write_env_script libexec/"bin/asciidoctorj", JAVA_HOME: formula_opt_prefix("openjdk")
+    if OS.ohos?
+      # OpenHarmony: jffi's platform detection does not recognise the
+      # platform's os.name, and the stub built above has to be loaded
+      # explicitly.
+      (bin/"asciidoctorj").write_env_script libexec/"bin/asciidoctorj",
+                                            JAVA_HOME: formula_opt_prefix("openjdk"),
+                                            JAVA_OPTS: "-Dos.name=Linux -Djffi.boot.library.path=#{libexec}/native"
+    else
+      (bin/"asciidoctorj").write_env_script libexec/"bin/asciidoctorj", JAVA_HOME: formula_opt_prefix("openjdk")
+    end
   end
 
   test do
