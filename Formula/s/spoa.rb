@@ -1,8 +1,8 @@
 class Spoa < Formula
   desc "SIMD partial order alignment tool/library"
   homepage "https://github.com/rvaser/spoa"
-  url "https://github.com/rvaser/spoa/archive/refs/tags/4.1.5.tar.gz"
-  sha256 "b5d323740b01255c55725e88db2548c666a05bc83b825c19cfac10586e21e7b3"
+  url "https://github.com/rvaser/spoa/archive/refs/tags/4.1.6.tar.gz"
+  sha256 "5c69a2329456f9d7f611eccddf5cc8e85414a2f2ad23b539f77140919ba0da27"
   license "MIT"
 
   bottle do
