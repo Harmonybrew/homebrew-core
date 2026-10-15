@@ -7,7 +7,7 @@ class Frpc < Formula
   head "https://github.com/fatedier/frp.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2cc53ac53f731bc41c8f0b6de335d0113fb17fc4fae207555f2f33a872809b81"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "814f753f0399baed0fb149c225c1c1e80363813504b0fe4207a1d033bb6f9009"
   end
 
   depends_on "go" => :build
