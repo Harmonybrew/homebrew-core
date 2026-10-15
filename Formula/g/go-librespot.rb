@@ -1,13 +1,13 @@
 class GoLibrespot < Formula
   desc "Spotify client"
   homepage "https://github.com/devgianlu/go-librespot"
-  url "https://github.com/devgianlu/go-librespot/archive/refs/tags/v0.10.3.tar.gz"
-  sha256 "18546e823f5921afa6545b0a75059b2e6822ee97454b6d16f9178a9d2cf46e49"
+  url "https://github.com/devgianlu/go-librespot/archive/refs/tags/v0.10.4.tar.gz"
+  sha256 "250cfa194d80ffe3da80eb9b2fc4b16a1892b05cf510b55f1b6f3c4ae49217c4"
   license "GPL-3.0-only"
   head "https://github.com/devgianlu/go-librespot.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ace08dca8d5417a3657b367008afc5bd66bdb658fbe9732681ca98ae78439df1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "50569c83347ed761e976ae85671c134cd15ed493699b38848d61fd4573e1ac19"
   end
 
   depends_on "go" => :build
