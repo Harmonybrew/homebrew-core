@@ -4,6 +4,7 @@ class Tippecanoe < Formula
   url "https://github.com/felt/tippecanoe/archive/refs/tags/2.79.0.tar.gz"
   sha256 "b0fd9df49b6efc988288ea48774822c6de19eb48428017f27ee0b3b01d44f05d"
   license "BSD-2-Clause"
+  revision 1
 
   livecheck do
     url :stable
@@ -11,13 +12,20 @@ class Tippecanoe < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4f3dbea5b9ce8998b08154f946a675e9a76e0a786223cd685091788d848fc24"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6594ddbdc1043a09a4932ade8ad6fb5e2a6168b52d476944c7fc66ee5a83fdf0"
   end
 
   uses_from_macos "sqlite"
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  # OHOS: use TMPDIR env var for temp files instead of hardcoded /tmp
+  if OS.ohos?
+    patch do
+      file "Patches/tippecanoe/0001-use-tmpdir-env-var.patch"
+    end
   end
 
   def install
