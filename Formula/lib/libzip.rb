@@ -12,7 +12,7 @@ class Libzip < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "53feb8eccb40692b1956fb699e9b17e11edbfdb49dc9429dbfd8ac666a3d80d9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b6a3aa1ce7d16c90e3c26da11bcfad1a037c89d648763d21e9463e5944d4656"
   end
 
   depends_on "cmake" => :build
