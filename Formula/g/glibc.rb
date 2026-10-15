@@ -47,14 +47,14 @@ class Glibc < Formula
   mirror "https://ftp.gnu.org/gnu/glibc/glibc-2.39.tar.gz"
   sha256 "97f84f3b7588cd54093a6f6389b0c1a81e70d99708d74963a2e3eab7c7dc942d"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
-  revision 2
+  revision 3
 
   livecheck do
     skip "glibc is pinned to the version present in Homebrew CI"
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b20b23226bf180bb94f5be42c60aba1757f365d4209c0ab0fcded3c8fb5ba2b1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb497a7f1233cbcbb4e27aad25ed63055f007b640d4e0ef81e2665768c2c8fde"
   end
 
   keg_only "it can shadow system glibc if linked"
@@ -270,6 +270,19 @@ class Glibc < Formula
   if OS.ohos?
     patch do
       file "Patches/glibc/0008-ohos-epoll-pwait2.patch"
+    end
+  end
+
+  # OHOS: the HongMeng kernel does not disarm EPOLLONESHOT registrations on
+  # FIFO/TTY write ends after delivering an event, so EPOLLOUT keeps being
+  # delivered and applications spin at 100% CPU.  Emulate the ONESHOT disarm
+  # in userspace: track ONESHOT registrations made through epoll_ctl, disarm
+  # kernel-side with EPOLL_CTL_MOD events=0 after delivering, discover
+  # registrations made through raw syscalls via /proc/self/fdinfo, and drop
+  # stubborn ghost events while keeping waiting for the remaining timeout.
+  if OS.ohos?
+    patch do
+      file "Patches/glibc/0009-ohos-epoll-oneshot-ghost.patch"
     end
   end
 
