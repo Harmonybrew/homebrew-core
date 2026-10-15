@@ -12,7 +12,7 @@ class Node < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8ae7442f3eff4d2fe130ecf14cf7fe46eff5c576108be0834738f85364c7dc8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3fe6e87103f8ab4edcbc7ff9659baf0d777cd76610168053f4dd2954463b95e1"
   end
 
   # The unversioned `llvm` (LLVM 23) is too new for node, which is not yet
