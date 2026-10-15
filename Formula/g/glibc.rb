@@ -54,7 +54,7 @@ class Glibc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b20b23226bf180bb94f5be42c60aba1757f365d4209c0ab0fcded3c8fb5ba2b1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb497a7f1233cbcbb4e27aad25ed63055f007b640d4e0ef81e2665768c2c8fde"
   end
 
   keg_only "it can shadow system glibc if linked"
