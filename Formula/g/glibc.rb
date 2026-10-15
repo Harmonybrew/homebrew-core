@@ -47,6 +47,7 @@ class Glibc < Formula
   mirror "https://ftp.gnu.org/gnu/glibc/glibc-2.39.tar.gz"
   sha256 "97f84f3b7588cd54093a6f6389b0c1a81e70d99708d74963a2e3eab7c7dc942d"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+  revision 1
 
   livecheck do
     skip "glibc is pinned to the version present in Homebrew CI"
@@ -252,6 +253,16 @@ class Glibc < Formula
   if OS.ohos?
     patch do
       file "Patches/glibc/0006-ohos-tmpdir-cache.patch"
+    end
+  end
+
+  # OHOS: posix_spawn issues clone3 directly instead of going through
+  # clone-internal.c (covered by the patch above), and the HongMeng kernel
+  # kills clone3 with SIGSYS, so skip clone3 here as well and always use
+  # the clone fallback.
+  if OS.ohos?
+    patch do
+      file "Patches/glibc/0007-ohos-spawn-no-clone3.patch"
     end
   end
 
