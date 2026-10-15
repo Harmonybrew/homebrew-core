@@ -1,0 +1,31 @@
+--- a/main.cpp	2026-10-14 03:15:51.856000000 +0000
++++ b/main.cpp	2026-10-14 03:16:07.960000000 +0000
+@@ -2991,7 +2991,10 @@
+ 	double droprate = 2.5;
+ 	double gamma = 0;
+ 	int buffer = 5;
+-	const char *tmpdir = "/tmp";
++	const char *tmpdir = getenv("TMPDIR");
++	if (tmpdir == NULL || tmpdir[0] == '\0') {
++		tmpdir = "/tmp";
++	}
+ 	const char *attribution = NULL;
+ 	std::vector<source> sources;
+ 	const char *prefilter = NULL;
+--- a/sort.cpp	2026-10-14 03:15:51.864000000 +0000
++++ b/sort.cpp	2026-10-14 03:16:07.964000000 +0000
+@@ -67,8 +67,12 @@
+ 		size_t pivot_off = width * (buf.size() / width / 2);
+ 		pivot = std::string(buf, pivot_off, width);
+ 
+-		std::string t1 = "/tmp/sort1.XXXXXX";
+-		std::string t2 = "/tmp/sort2.XXXXXX";
++		const char *tmpdir = getenv("TMPDIR");
++		if (tmpdir == NULL || tmpdir[0] == '\0') {
++			tmpdir = "/tmp";
++		}
++		std::string t1 = std::string(tmpdir) + "/sort1.XXXXXX";
++		std::string t2 = std::string(tmpdir) + "/sort2.XXXXXX";
+ 
+ 		int fd1 = mkstemp((char *) t1.c_str());
+ 		unlink(t1.c_str());

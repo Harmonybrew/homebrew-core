@@ -4,6 +4,7 @@ class Tippecanoe < Formula
   url "https://github.com/felt/tippecanoe/archive/refs/tags/2.79.0.tar.gz"
   sha256 "b0fd9df49b6efc988288ea48774822c6de19eb48428017f27ee0b3b01d44f05d"
   license "BSD-2-Clause"
+  revision 1
 
   livecheck do
     url :stable
@@ -18,6 +19,13 @@ class Tippecanoe < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  # OHOS: use TMPDIR env var for temp files instead of hardcoded /tmp
+  if OS.ohos?
+    patch do
+      file "Patches/tippecanoe/0001-use-tmpdir-env-var.patch"
+    end
   end
 
   def install
