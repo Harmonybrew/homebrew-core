@@ -12,7 +12,7 @@ class Tippecanoe < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4f3dbea5b9ce8998b08154f946a675e9a76e0a786223cd685091788d848fc24"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6594ddbdc1043a09a4932ade8ad6fb5e2a6168b52d476944c7fc66ee5a83fdf0"
   end
 
   uses_from_macos "sqlite"
