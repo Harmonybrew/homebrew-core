@@ -1,13 +1,13 @@
 class Infisical < Formula
   desc "CLI for Infisical"
   homepage "https://infisical.com/docs/cli/overview"
-  url "https://github.com/Infisical/cli/archive/refs/tags/v0.43.145.tar.gz"
-  sha256 "0b4cb6c2cec6c72467c67b263fd15a6ad430d9c1d845f028560aa62d7648958d"
+  url "https://github.com/Infisical/cli/archive/refs/tags/v0.44.0.tar.gz"
+  sha256 "2cfbea3a85c9e90efdadabf4084317acedf4cd0c15f9f08d5119d3e49942bc99"
   license "MIT"
   head "https://github.com/Infisical/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "444564d1c6ceffa42a10f7d32c721cb2d5d24f58e7ba7554c050b4e16ad6dd60"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a4de6f53faf0b1fdfdb0bd0fcfb4dbe52f00b05c2f7e898c87deb74719092ab"
   end
 
   depends_on "go" => :build
