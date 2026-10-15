@@ -8,8 +8,7 @@ class Unrtf < Formula
   head "https://hg.savannah.gnu.org/hgweb/unrtf/", using: :hg
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4d8305e733b6fa2b637461daef0b71324c635d16b5e93288c4a6d5fb5c1bdc0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fce382c5a8d3c1bebe720bc10478527b4fbcd1e6e16d52b3fa6e6ce622b37d4e"
   end
 
   depends_on "autoconf" => :build
