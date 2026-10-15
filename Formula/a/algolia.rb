@@ -1,14 +1,13 @@
 class Algolia < Formula
   desc "Command-line tool to manage Algolia applications, accounts, and search resources"
   homepage "https://www.algolia.com/doc/tools/cli/get-started"
-  url "https://github.com/algolia/cli/archive/refs/tags/v1.17.0.tar.gz"
-  sha256 "0234fda05d6351fec58b8749ba618054db9d783a202c142c246eef12b35d200e"
+  url "https://github.com/algolia/cli/archive/refs/tags/v1.17.1.tar.gz"
+  sha256 "e6e3474376bbe82a171a33d996a6df8f413dc75ee9225fe6a53eed83fb8f78cc"
   license "MIT"
   head "https://github.com/algolia/cli.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "489ec167b5893c2198a9b0758bf689c66094ae4e9faa4ad032da13d98547fa01"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce9c0549f4c3660b1fcc51e99f3d67ba13bcb067893c86401c63baf20294020f"
   end
 
   depends_on "go" => :build
