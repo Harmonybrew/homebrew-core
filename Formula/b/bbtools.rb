@@ -12,7 +12,7 @@ class Bbtools < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c3cb4353db17d52cd011d78501b1914509efd132a27fd1156ddcd0e10778e68"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d689b75576ed267f10c18f37b49e2eca3d2089b631a71a43f4ff3b68928363dd"
   end
 
   depends_on "openjdk"
