@@ -13,8 +13,7 @@ class GitlabRunner < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a67f9a6590e089a1865704b6eec7811d210e2e0364881c0565365dd64362d429"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "03c51b83836e57fdb28018e3b08cadf93f9afc84592b1b1eb02a30060e6c8ddb"
   end
 
   depends_on "go" => :build
