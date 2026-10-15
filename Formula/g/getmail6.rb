@@ -16,6 +16,10 @@ class Getmail6 < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3aa90ec8af3b35e38fd3903eab7c64c8b2e836dbf53132bcc5f562e4c7b513fd"
+  end
+
   uses_from_macos "python"
 
   if OS.ohos?
