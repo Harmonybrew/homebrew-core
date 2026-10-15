@@ -1,8 +1,8 @@
 class DockerCompletion < Formula
   desc "Bash, Zsh and Fish completion for Docker"
   homepage "https://www.docker.com/"
-  url "https://github.com/docker/cli/archive/refs/tags/v29.9.0.tar.gz"
-  sha256 "853af65a119a538d7402515ad8d8f907effc5abe805b0dd6631ad4b2ecf26d5b"
+  url "https://github.com/docker/cli/archive/refs/tags/v29.9.1.tar.gz"
+  sha256 "812b8cab3733453bb4ed3480695a1f1ba9c5b40cef35fba5e7cee97d2d230874"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/docker/cli.git", branch: "master"
@@ -12,7 +12,7 @@ class DockerCompletion < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "28c81c30fd312fd84f231326daac34bf881be3f1b2c5caffc445efc5d31258dc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a8ba5a8eb17b387c4daabcd4a0392f392c6ab9a23ad4f2869d45d117b317f589"
   end
 
   deprecate! date: "2026-05-31", because: :deprecated_upstream, replacement_formula: "docker"
