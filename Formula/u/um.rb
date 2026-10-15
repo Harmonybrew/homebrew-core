@@ -4,12 +4,20 @@ class Um < Formula
   url "https://github.com/sinclairtarget/um/archive/refs/tags/4.2.0.tar.gz"
   sha256 "f8c3f4bc5933cb4ab9643dcef7b01b8e8edf2dcbcd8062ef3ef214d1673ae64e"
   license "MIT"
+  revision 1
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "9548fb523101e40d6143ab5fd7b99c421e951a2db018005e667a22606a1b72c6"
   end
 
   depends_on "ruby"
+
+  # OHOS: use TMPDIR env var for temp files instead of hardcoded /var/tmp
+  if OS.ohos?
+    patch do
+      file "Patches/um/0001-use-tmpdir-env-var.patch"
+    end
+  end
 
   resource "kramdown" do
     url "https://rubygems.org/gems/kramdown-1.17.0.gem"

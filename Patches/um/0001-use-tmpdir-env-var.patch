@@ -1,0 +1,22 @@
+--- a/lib/um/umconfig.rb	2026-10-14 07:04:00.936000000 +0000
++++ b/lib/um/umconfig.rb	2026-10-14 07:06:32.096000000 +0000
+@@ -110,7 +110,7 @@
+     # Cache the current pages directory in a file. This is used by the bash
+     # completion script to avoid spinning up Ruby.
+     def write_pages_directory(pages_directory_path)
+-      tmp_dir_path = '/var/tmp/um/' + Etc.getlogin
++      tmp_dir_path = File.join(ENV['TMPDIR'] || '/var/tmp', 'um', Etc.getlogin || ENV['USER'] || 'um')
+       FileUtils.mkdir_p tmp_dir_path
+ 
+       tmp_file_path = tmp_dir_path + '/current.pagedir'
+--- a/lib/um/topic.rb	2026-10-14 07:04:00.936000000 +0000
++++ b/lib/um/topic.rb	2026-10-14 07:06:32.104000000 +0000
+@@ -26,7 +26,7 @@
+     private
+ 
+     def topic_file_path
+-      tmp_dir_path = '/var/tmp/um/' + Etc.getlogin
++      tmp_dir_path = File.join(ENV['TMPDIR'] || '/var/tmp', 'um', Etc.getlogin || ENV['USER'] || 'um')
+       FileUtils.mkdir_p tmp_dir_path
+ 
+       tmp_dir_path + '/current.topic'
