@@ -7,8 +7,7 @@ class Algolia < Formula
   head "https://github.com/algolia/cli.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "489ec167b5893c2198a9b0758bf689c66094ae4e9faa4ad032da13d98547fa01"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce9c0549f4c3660b1fcc51e99f3d67ba13bcb067893c86401c63baf20294020f"
   end
 
   depends_on "go" => :build
