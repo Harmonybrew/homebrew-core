@@ -18,7 +18,7 @@ class Nsd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c94f1a5553ca66197a3c7cad5ddf85aa34d1a1655d4b91b424ff584f5a2b187"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b77f470af8b378279a9d138f60488f8c958cb59fdcf5295a79d0e75edd44d5c"
   end
 
   depends_on "pkgconf" => :build
