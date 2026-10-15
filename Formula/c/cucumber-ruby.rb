@@ -1,8 +1,8 @@
 class CucumberRuby < Formula
   desc "Cucumber for Ruby"
   homepage "https://cucumber.io"
-  url "https://github.com/cucumber/cucumber-ruby/archive/refs/tags/v11.1.1.tar.gz"
-  sha256 "b85812f47166983c8b7f5f8e046fad80a3087410918a05ec2dc4e42c6cbd017e"
+  url "https://github.com/cucumber/cucumber-ruby/archive/refs/tags/v12.0.0.tar.gz"
+  sha256 "d1e1e3a4d6bebad2403c53982c9890dc0a0b8a31ef3f44b1b4dab32aa7414adf"
   license "MIT"
 
   livecheck do
@@ -11,7 +11,7 @@ class CucumberRuby < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd9060be55b12fc02ce2e69a60f24511d84037d95fafaf4a2106dc695478d47e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8130f835c6bfbeba70cfd78376eb774e456856f42dd30e5f757b722b92b71b02"
   end
 
   depends_on "pkgconf" => :build
@@ -39,8 +39,8 @@ class CucumberRuby < Formula
   end
 
   resource "multi_test" do
-    url "https://rubygems.org/gems/multi_test-1.1.0.gem"
-    sha256 "e9e550cdd863fb72becfe344aefdcd4cbd26ebf307847f4a6c039a4082324d10"
+    url "https://rubygems.org/gems/multi_test-2.0.0.gem"
+    sha256 "5fe1bf72a3b6f65ebeb0ee5c62c6fbd4cf4e180f06e7213f02ac60847ca094e7"
   end
 
   resource "mini_mime" do
@@ -54,18 +54,23 @@ class CucumberRuby < Formula
   end
 
   resource "diff-lcs" do
-    url "https://rubygems.org/gems/diff-lcs-1.6.2.gem"
-    sha256 "9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962"
+    url "https://rubygems.org/gems/diff-lcs-2.0.0.gem"
+    sha256 "708a5d52ec2945b50f8f53a181174aa1ef2c496edf81c05957fe956dabb363d5"
   end
 
   resource "cucumber-messages" do
-    url "https://rubygems.org/gems/cucumber-messages-32.3.1.gem"
-    sha256 "ddc88e4c1cf7afb96c06005b92a4a6f221a2fa435a8b4ca04677d215fd82771c"
+    url "https://rubygems.org/gems/cucumber-messages-34.2.1.gem"
+    sha256 "1de715dfeaa237939b8ab008987d3fbf3118ba32a86d844fd1503396ecc5bf7e"
+  end
+
+  resource "cucumber-query" do
+    url "https://rubygems.org/gems/cucumber-query-16.1.1.gem"
+    sha256 "96f75ee07c892d21046ac699fb3879abab0686991af1a10a6f73ef0565b7134f"
   end
 
   resource "cucumber-html-formatter" do
-    url "https://rubygems.org/gems/cucumber-html-formatter-23.1.0.gem"
-    sha256 "7789b4a792c876394b9604aeb66aa5cf4c61514473b7e712c76d5eaedcdd8cdf"
+    url "https://rubygems.org/gems/cucumber-html-formatter-24.2.0.gem"
+    sha256 "6edc50730e459f9bfea0b0dadfaf4f4066d7083094382ac0d703926414c9cce0"
   end
 
   resource "bigdecimal" do
@@ -74,28 +79,28 @@ class CucumberRuby < Formula
   end
 
   resource "cucumber-cucumber-expressions" do
-    url "https://rubygems.org/gems/cucumber-cucumber-expressions-19.0.0.gem"
-    sha256 "33208ff204732ac9bed42b46993a0a243054f71ece08579d57e53df6a1c9d93a"
+    url "https://rubygems.org/gems/cucumber-cucumber-expressions-20.1.0.gem"
+    sha256 "6cc4b5880ba1c3991292579d0451af0f44814f5a1a13d7823317a09705eb15d4"
   end
 
   resource "cucumber-tag-expressions" do
-    url "https://rubygems.org/gems/cucumber-tag-expressions-8.1.0.gem"
-    sha256 "9bd8c4b6654f8e5bf2a9c99329b6f32136a75e50cd39d4cfb3927d0fa9f52e21"
+    url "https://rubygems.org/gems/cucumber-tag-expressions-11.0.1.gem"
+    sha256 "ead62a1c6bb613de1f5469975a9dd11ba2ced7322a6c8837cdde9db33dcbeac5"
   end
 
   resource "cucumber-gherkin" do
-    url "https://rubygems.org/gems/cucumber-gherkin-39.0.0.gem"
-    sha256 "46f51d87e910f41c3c5cee3b500028ca2b2e7149a413a8280b9a58cee2593e55"
+    url "https://rubygems.org/gems/cucumber-gherkin-42.0.1.gem"
+    sha256 "427efa1996770fd91a6e860e3f2e8b644108682256f4189db494fe85f4595e2f"
   end
 
   resource "cucumber-core" do
-    url "https://rubygems.org/gems/cucumber-core-16.2.0.gem"
-    sha256 "592b58a95cf42feef8e5a349f68e363784ba3b6568ffbcf6776e38e136cf970b"
+    url "https://rubygems.org/gems/cucumber-core-20.0.0.gem"
+    sha256 "15034c5f268e5311342d59679fb6310584db7e06e1c7a922c9138cd028dae292"
   end
 
   resource "cucumber-ci-environment" do
-    url "https://rubygems.org/gems/cucumber-ci-environment-11.0.0.gem"
-    sha256 "0df79a9e1d0b015b3d9def680f989200d96fef206f4d19ccf86a338c4f71d1e2"
+    url "https://rubygems.org/gems/cucumber-ci-environment-13.0.0.gem"
+    sha256 "f1c110943e07f72124b43c50c98d96016a77141a4bd45ebee0b8c877d8c264fb"
   end
 
   resource "builder" do
