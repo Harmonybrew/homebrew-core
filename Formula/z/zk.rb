@@ -12,8 +12,7 @@ class Zk < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9dde5a20484a391b063f8884fc421ff927def26137f818c1bc738e3db4008d4c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c04a76d9f48b39dd54715aeda2940858d0a1229616ce4d4b94cee7a0f5d09f1f"
   end
 
   depends_on "go" => :build
