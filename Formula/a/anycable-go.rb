@@ -1,8 +1,8 @@
 class AnycableGo < Formula
   desc "WebSocket server with action cable protocol"
   homepage "https://anycable.io"
-  url "https://github.com/anycable/anycable/archive/refs/tags/v1.6.18.tar.gz"
-  sha256 "ec1a43bf16d4009a97f60a813a7da0d74b0949352deba32d479a5db1fdcc11a7"
+  url "https://github.com/anycable/anycable/archive/refs/tags/v1.6.19.tar.gz"
+  sha256 "f454522f83e1453f86d20e6fbff54f21519197fcba046241598f58710c5e4723"
   license "MIT"
   head "https://github.com/anycable/anycable.git", branch: "main"
 
@@ -12,7 +12,7 @@ class AnycableGo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cddcd14d57c1b12687beb8b85e2ed5badbf6412da929a498d6616cf4671976e8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a1ccdf6061f5be3e90407dff279e12aaa710d56183672ad3a616591a2a0ed68"
   end
 
   depends_on "go" => :build
