@@ -12,8 +12,7 @@ class Just < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d63413b64b1c764433c9827279e2ffb323b76a4d44320cc38c9290d09f4d5772"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "41f696cf4d130263dcccff2def7ea94cff087f5da73790eb24181b5fb1491f5a"
   end
 
   depends_on "rust" => :build
