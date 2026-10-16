@@ -1,7 +1,7 @@
 class OpenshiftCli < Formula
   desc "OpenShift command-line interface tools"
   homepage "https://www.openshift.com/"
-  url "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.22.17/openshift-client-src.tar.gz"
+  url "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.22.18/openshift-client-src.tar.gz"
   # This project employs synchronized versioning so the sha256 may not change on version bumps
   sha256 "7c28591a2ea76c4564fcca1d90be073feff1bd3084ec5093d94cd79a2bea85e2"
   license "Apache-2.0"
@@ -13,7 +13,7 @@ class OpenshiftCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "26df51cd4197ac930d75319ac78b1d24411707fcf41676bf9afc62cce43b39f5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6356196ab2394274585e44e2069ba21b1e4e45e95dc7c554f24ecfda170f1293"
   end
 
   depends_on "go" => :build
