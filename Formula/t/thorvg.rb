@@ -12,7 +12,7 @@ class Thorvg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "58a149980c658f00e38a9714a05c299bb60a7157ccf81d65d3c6071d45619605"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b51334d08245bc33a5d5446a21928fc968e74397d7bd4d84fb44c12305d8b9f3"
   end
 
   depends_on "meson" => :build
