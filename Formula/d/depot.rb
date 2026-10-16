@@ -1,8 +1,8 @@
 class Depot < Formula
   desc "Build your Docker images in the cloud"
   homepage "https://depot.dev/"
-  url "https://github.com/depot/cli/archive/refs/tags/v2.102.22.tar.gz"
-  sha256 "99ddd6f791d94a7689dfb2eb30094f0652ba253c45b1a29d5845c35ebb3cf13b"
+  url "https://github.com/depot/cli/archive/refs/tags/v2.102.23.tar.gz"
+  sha256 "3a9a141cc8e4cb0ccd341780f0b2a831add7fa156cabdc3d04a37d58d1b0797c"
   license "MIT"
   head "https://github.com/depot/cli.git", branch: "main"
 
@@ -14,7 +14,7 @@ class Depot < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d078469226e4619970990e2a45de8f473587bbd69f4c44f79ea6e84eda2e76c5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "96eadd5c1e4a985a6062a89422658a0af6e0c7fb873e53acb002a1ee1faaca53"
   end
 
   depends_on "go" => :build
