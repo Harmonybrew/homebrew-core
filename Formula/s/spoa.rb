@@ -1,13 +1,12 @@
 class Spoa < Formula
   desc "SIMD partial order alignment tool/library"
   homepage "https://github.com/rvaser/spoa"
-  url "https://github.com/rvaser/spoa/archive/refs/tags/4.1.5.tar.gz"
-  sha256 "b5d323740b01255c55725e88db2548c666a05bc83b825c19cfac10586e21e7b3"
+  url "https://github.com/rvaser/spoa/archive/refs/tags/4.1.6.tar.gz"
+  sha256 "5c69a2329456f9d7f611eccddf5cc8e85414a2f2ad23b539f77140919ba0da27"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f35960878cccdc962125d17d10f3469dea9906a3ebf980c675bb1b3463d97217"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "19c6cb60feb3f17c67e6dc303792487c420ae27ec3ac27a0be5704ebc40c5059"
   end
 
   depends_on "cmake" => :build
