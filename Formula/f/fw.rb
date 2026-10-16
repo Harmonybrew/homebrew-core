@@ -4,7 +4,7 @@ class Fw < Formula
   url "https://github.com/brocode/fw/archive/refs/tags/v2.21.0.tar.gz"
   sha256 "9a8b3b1f483118597e07de9561c0fac3412b896aa950243726ef553a705561ac"
   license "WTFPL"
-  revision 1
+  revision 2
 
   # This repository also contains version tags for other tools (e.g., `v4.4.0`
   # is an `fblog` tag), so we can't reliably determine which tags are for `fw`.
@@ -36,6 +36,16 @@ class Fw < Formula
   end
 
   deny_network_access!
+
+  if OS.ohos?
+    # On OHOS, filesystem uid differs from process euid, causing libgit2
+    # ownership validation to reject local repos (code=Owner -36).
+    # Disable the validation process-wide on app sandbox uids, matching the
+    # official git skip-ownership-check patch rationale.
+    patch do
+      file "Patches/fw/0001-ohos-disable-owner-validation.patch"
+    end
+  end
 
   def fetch
     system "cargo", "fetch", *std_cargo_fetch_args
