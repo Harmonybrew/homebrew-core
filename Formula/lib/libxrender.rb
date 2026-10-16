@@ -1,10 +1,9 @@
 class Libxrender < Formula
   desc "X.Org: Library for the Render Extension to the X11 protocol"
   homepage "https://www.x.org/"
-  url "https://www.x.org/archive/individual/lib/libXrender-0.9.12.tar.gz"
-  sha256 "0fff64125819c02d1102b6236f3d7d861a07b5216d8eea336c3811d31494ecf7"
+  url "https://www.x.org/archive/individual/lib/libXrender-0.9.13.tar.gz"
+  sha256 "bf264b683d1e49ff9a6bc03af13baa430a556d943731a2b1ac2439dae4fea205"
   license "MIT"
-  revision 1
   compatibility_version 1
 
   bottle do
