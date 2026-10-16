@@ -2,8 +2,8 @@ class Vim < Formula
   desc "Vi 'workalike' with many additional features"
   homepage "https://www.vim.org/"
   # vim should only be updated every 50 releases on multiples of 50
-  url "https://github.com/vim/vim/archive/refs/tags/v9.2.1150.tar.gz"
-  sha256 "07a1e2d0e4a5c07cd2ee5d484306f53ded69407fa4beb886d71bd93674692c08"
+  url "https://github.com/vim/vim/archive/refs/tags/v9.2.1200.tar.gz"
+  sha256 "bfa90e670961958499d28e2d1b5d8b396d5dceb38d30b48f4e241a43086f5927"
   license "Vim"
   compatibility_version 1
   head "https://github.com/vim/vim.git", branch: "master"
@@ -26,8 +26,7 @@ class Vim < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d742342d45c9b228cda5a87f4e89f3c655f5237c8feb986ec9df878e86078e72"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1d1bdfe4dfd36825e1d2f5559c289fa29a6ba2eaf72a79815786b9dc67abb71"
   end
 
   # OHOS is musl-based and its libc provides no libintl, so gettext is also
