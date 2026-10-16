@@ -16,7 +16,7 @@ class Fw < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e3763b954622dfbf364b3cc3cb0727b19c07c3921d0ac30a2db42c3aecc2b45"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb663d4d1c90abb68c414f80fba132a93d9ba61c78990275aa1bd924697cf95c"
   end
 
   depends_on "rust" => :build
