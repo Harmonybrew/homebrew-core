@@ -13,8 +13,7 @@ class Gopls < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab46dd098104e3d505ee71872679f588f84ffb741b0d4be96d495e8ec7cc9834"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9962556a71ab232ff4e7f7cd450ea865c6a15987a79abc5e11167ad533721b93"
   end
 
   depends_on "go" => :build
