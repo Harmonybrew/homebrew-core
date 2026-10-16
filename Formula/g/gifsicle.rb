@@ -11,7 +11,7 @@ class Gifsicle < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1de41f5589cdba91bdf024c080939d44420fa423fd8dffb573ab0efc68cd10ee"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0641e3155e9320ae7112adf5cb44ef0585fa1fc4763b8dcc5a67614641c21d08"
   end
 
   head do
