@@ -14,8 +14,7 @@ class ClojureLsp < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dc51519a84fa960c76e26e1830b9c6bbbd081b2d18ac35a94a3b3e1ece1fe76a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf30638d5d0d939fde314a6377a8c3ab94f05fd644666c64d48dddf648ca8f6d"
   end
 
   depends_on "openjdk"
