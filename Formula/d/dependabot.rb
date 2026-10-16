@@ -7,7 +7,7 @@ class Dependabot < Formula
   head "https://github.com/dependabot/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c1a95f73db8f031a507b5e2310ea0e7e76d789293c50c6af0e37e44e0b1f4c36"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3fd11927cf44f279973bda46d73506c855efcf208955597fb114f612274cc931"
   end
 
   depends_on "go" => :build
