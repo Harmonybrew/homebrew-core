@@ -11,7 +11,7 @@ class Arcadedb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fbabe89b8fe9afc86b359f351dc265e757ab30fb2ecb9a251ab34e38e65eb48e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "20f5ed9c1bca328602005c9fdd5fd2d9fc5ca01d230dd274324304da1d958359"
   end
 
   depends_on "openjdk"
