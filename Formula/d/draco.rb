@@ -6,8 +6,7 @@ class Draco < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd11c3aa1590d0bb73171416c79a8daa01226f9e842596a7be507a4d825ff95b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "697d6095d051866e2c9d7ebf8b60a156acf5eba386d24fc5525b439d6ea906cf"
   end
 
   depends_on "cmake" => :build
