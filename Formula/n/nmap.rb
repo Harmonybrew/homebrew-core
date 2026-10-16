@@ -13,7 +13,7 @@ class Nmap < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f65f8cfbfbbd4cf2f56eda95186ab234fbfd6bfd12d0d9e917ebc96d3d337ec"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "90e6d49cc1ed50cb5d1a5346485ffadc2046671cfc08b054b2f6711abd8c71ae"
   end
 
   depends_on "python-setuptools" => :build
