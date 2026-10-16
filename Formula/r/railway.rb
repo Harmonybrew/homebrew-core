@@ -1,13 +1,13 @@
 class Railway < Formula
   desc "Develop and deploy code with zero configuration"
   homepage "https://railway.com/"
-  url "https://github.com/railwayapp/cli/archive/refs/tags/v5.68.0.tar.gz"
-  sha256 "820bdc294f1bf0e1f08d662d7e845a7bb09f4cffefa662fe78e8c516f3a6212c"
+  url "https://github.com/railwayapp/cli/archive/refs/tags/v5.69.0.tar.gz"
+  sha256 "9c8b24b4de0fef53e8ed267867171e4421300bed2aff35b79321ab72f1deb3aa"
   license "MIT"
   head "https://github.com/railwayapp/cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "701549996d9e7232a9f7637ec00f7cb23b514595146c12ec915a322f7d8c6522"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "02a2404acf2ffda24865ec29f9a805bedd4e22e32b8dc9a5600de9f505144794"
   end
 
   depends_on "rust" => :build
