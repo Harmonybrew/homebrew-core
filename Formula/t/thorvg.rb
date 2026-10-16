@@ -1,8 +1,8 @@
 class Thorvg < Formula
   desc "Lightweight portable library used for drawing vector-based scenes and animations"
   homepage "https://www.thorvg.org"
-  url "https://github.com/thorvg/thorvg/archive/refs/tags/v1.1.2.tar.gz"
-  sha256 "cd466f4abf2522a6dcdc1a69a75d04a214b7163c89731fb8481eceaa6cb73842"
+  url "https://github.com/thorvg/thorvg/archive/refs/tags/v1.1.3.tar.gz"
+  sha256 "ba9957aeeadb4151d4486f11c638ae118c00210fa4906daa7b30143aa341e690"
   license "MIT"
   head "https://github.com/thorvg/thorvg.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Thorvg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "58a149980c658f00e38a9714a05c299bb60a7157ccf81d65d3c6071d45619605"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b51334d08245bc33a5d5446a21928fc968e74397d7bd4d84fb44c12305d8b9f3"
   end
 
   depends_on "meson" => :build
