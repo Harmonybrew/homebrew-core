@@ -1,0 +1,27 @@
+diff -ruN a/src/main.rs b/src/main.rs
+--- a/src/main.rs	2026-10-16 11:56:17.147285939 +0800
++++ b/src/main.rs	2026-10-16 11:56:25.831285782 +0800
+@@ -5,6 +5,23 @@
+ 	unsafe {
+ 		openssl_probe::init_openssl_env_vars();
+ 	}
++	// On OpenHarmony the application sandbox assigns process uids (>= 20000000)
++	// that differ from filesystem owner uids, so libgit2 ownership validation
++	// rejects every local repository (code=Owner -36). The system sandbox
++	// already enforces isolation, so skip the check process-wide — same
++	// rationale as the official git skip-ownership-check patch.
++	if std::fs::read_to_string("/proc/self/status")
++		.ok()
++		.and_then(|s| {
++			s.lines()
++				.find(|l| l.starts_with("Uid:"))
++				.and_then(|l| l.split_whitespace().nth(2))
++				.and_then(|f| f.parse::<u32>().ok())
++		})
++		.is_some_and(|euid| euid >= 20000000)
++	{
++		let _ = unsafe { git2::opts::set_verify_owner_validation(false) };
++	}
+ 	let return_code = _main();
+ 	std::process::exit(return_code)
+ }
