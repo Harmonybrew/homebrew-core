@@ -11,7 +11,7 @@ class DuaCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f21c0c22f2dc2cbcbf55aac090bff87656a7caed6dba5a741b4d8ed7587e553"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d7d869fe8ae1313d9cd1f4c518a2ef0d4d1136de38f42c13bf9e87a9f979b75"
   end
 
   depends_on "rust" => :build
