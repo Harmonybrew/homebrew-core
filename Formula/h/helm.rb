@@ -8,8 +8,7 @@ class Helm < Formula
   head "https://github.com/helm/helm.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "59d27b4d06d2d48802afa1ef23738fa07a37664d6d95d7a813b45b42d2a69749"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "30756602d14ec8b55c77861e34b6179fe9de12717d714ac303364ac5b0b73c2d"
   end
 
   depends_on "go" => :build
