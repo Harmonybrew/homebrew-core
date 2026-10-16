@@ -1,13 +1,13 @@
 class Benthos < Formula
   desc "Stream processor for mundane tasks written in Go"
   homepage "https://github.com/redpanda-data/benthos"
-  url "https://github.com/redpanda-data/benthos/archive/refs/tags/v4.82.0.tar.gz"
-  sha256 "304d394cfd96c7922edddf645bcbed44bb4d115e4e8f33a3c19e6b00484edc77"
+  url "https://github.com/redpanda-data/benthos/archive/refs/tags/v4.83.0.tar.gz"
+  sha256 "1e8453380769dcd4968f1da9b0249f458c2fe1741954d72e8009204d50054938"
   license "MIT"
   head "https://github.com/redpanda-data/benthos.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b565b40f09547bbbd1af2c0a719d7be70d7926479b5c15a2fc798d1b66efe1dd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "70534e24bed402bffdb43ac3911d8bfd4bdefb361bafe388c7feb423d5137141"
   end
 
   depends_on "go" => :build
