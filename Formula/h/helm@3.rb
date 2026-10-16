@@ -13,8 +13,7 @@ class HelmAT3 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "94b8d0556bd5c3d5251e6feeb36e0d3c85f2ffcbaa4821a6253f7308258bc8e7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5beb1f9895dfd9cbbd89c0d7df7cc9e1cce63568c2a474d89b0663838250a2ae"
   end
 
   keg_only :versioned_formula
