@@ -12,7 +12,7 @@ class Findent < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0564712f3bfdd2005dbe0a3e62dca3ead596ac71e2f17da086f3c1918af48d3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d7e55ebbfd816f0f5384a26f8ed76ea06ccf7196f1d0094e5d6466a26291cf3"
   end
 
   def install
