@@ -6,7 +6,7 @@ class Varlock < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3c8427b54df9a52e12e74a14e5d17f95ab8f81ed5895313e1fbbd76a25e36a6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9af9d88200b8fad9770d58c17b4d330f8f3553d987af729232d524b6831d749a"
   end
 
   depends_on "node"
