@@ -6,7 +6,7 @@ class Flyway < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c63a2e1d5f2d41962252486d4b008bc3216fd5b6f01e4b7d7f9c568798b47f1b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a574dcb305a31ef1a844f3a8c600febe71de4efe074ba1ed433886fd4ee78e38"
   end
 
   depends_on "openjdk"
