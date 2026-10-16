@@ -2,8 +2,8 @@ class Ollama < Formula
   desc "Create, run, and share large language models (LLMs)"
   homepage "https://ollama.com/"
   url "https://github.com/ollama/ollama.git",
-      tag:      "v0.40.4",
-      revision: "45e6011815c74acde6a346512856b69dd79dd22b"
+      tag:      "v0.40.5",
+      revision: "d919272e53593d1d55d40e1180eaa06dfbede3ac"
   license "MIT"
   head "https://github.com/ollama/ollama.git", branch: "main"
 
@@ -16,7 +16,7 @@ class Ollama < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "24cc45a8f3f47c739d1a032cc7b7c5e2a7665c2b00d5767f9bfc21c5c45b4590"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "330b2ccbd193135cb011e0f73d0ec7f28b9aaa03dbc6b1eb957e1b6dd791eb23"
   end
 
   depends_on "ccache" => :build unless OS.ohos?
@@ -42,8 +42,8 @@ class Ollama < Formula
   # Pinned dependency required by llama-server
   resource "llama.cpp" do
     url "https://github.com/ggml-org/llama.cpp.git",
-        tag:      "b11521",
-        revision: "b42b7e6d3059503dd4bed6ca5dcf342bb6379f67"
+        tag:      "b11669",
+        revision: "620d2225cc436ab0b001e3200e590e3b286ef9ab"
 
     livecheck do
       url "https://raw.githubusercontent.com/ollama/ollama/refs/tags/v#{LATEST_VERSION}/LLAMA_CPP_VERSION"
