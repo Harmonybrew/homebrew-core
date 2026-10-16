@@ -1,15 +1,14 @@
 class Hiredis < Formula
   desc "Minimalistic client for Redis"
   homepage "https://github.com/redis/hiredis"
-  url "https://github.com/redis/hiredis/archive/refs/tags/v1.4.1.tar.gz"
-  sha256 "ca3180359a8b1275838a45415851f8cd5c411e27bdbf18f4823012e45507d2e4"
+  url "https://github.com/redis/hiredis/archive/refs/tags/v1.5.0.tar.gz"
+  sha256 "eec7ef8641d221e144a58d5ef8d733c8c75c7fd487097a233aacb4fa33981cfb"
   license "BSD-3-Clause"
-  revision 2
   compatibility_version 2
   head "https://github.com/redis/hiredis.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "176f44f2b60b2798a528a507c0c5e8277dc01bcf4e759d9a142242b44bdd933f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5d58656147096de82b4491115753bfa2985e29f99823d88c1b44fe74ba7bff9"
   end
 
   depends_on "openssl@4"
