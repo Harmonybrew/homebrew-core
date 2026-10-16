@@ -7,8 +7,7 @@ class Threatcl < Formula
   head "https://github.com/threatcl/threatcl.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "18f4da9ceecaa0e96b0ab7821a4a2d0fbfc9d2c560ca75b66898ba73a02d6818"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a46503284c9045282b651762a8b9e4b0cfeeb0a6bf1eefd9d9aa934d8275f19"
   end
 
   depends_on "go" => :build
