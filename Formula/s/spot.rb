@@ -11,7 +11,7 @@ class Spot < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8798d8b258def1894de8641484c7d0ad0ac22bec45d30ec011249b2161f4419a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26c15e73040c9b92dc0ec2004f35defad45abf84c9e0e390e840428da514ee82"
   end
 
   depends_on "python@3.14" => :build
