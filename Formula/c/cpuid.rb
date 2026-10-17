@@ -7,8 +7,7 @@ class Cpuid < Formula
   head "https://github.com/klauspost/cpuid.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "02ecaacce14ee1eb8a8efea6e811ab9337a339b4f44f73f4ec439a8916d9458e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "710b4d42a3f5237dbea83bdddaacddcc32c79e7a462721a61af840d906831c00"
   end
 
   depends_on "go" => :build
