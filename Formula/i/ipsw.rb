@@ -1,8 +1,8 @@
 class Ipsw < Formula
   desc "Research tool for iOS & macOS devices"
   homepage "https://blacktop.github.io/ipsw"
-  url "https://github.com/blacktop/ipsw/archive/refs/tags/v3.1.738.tar.gz"
-  sha256 "7900c370dc1fd6b03f9b477df486cb9fd6466577a29534811279012475c60402"
+  url "https://github.com/blacktop/ipsw/archive/refs/tags/v3.1.739.tar.gz"
+  sha256 "4c644efc9a3cb4d8f70699ace495e2dc79e17f88f761138ea5a6693d4aa1c94c"
   license "MIT"
   head "https://github.com/blacktop/ipsw.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Ipsw < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c11504e5a2ff1ff80c9d3ef57de203524609b078d8e8a0c405ab623221ed4745"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "06f83a50b3d9eeccdcfdf0dba3137ebf9703695be3e9aed67c2b37573ab309a2"
   end
 
   depends_on "go" => :build
