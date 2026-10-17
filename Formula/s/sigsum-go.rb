@@ -6,8 +6,7 @@ class SigsumGo < Formula
   license "BSD-2-Clause"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f2df592519607580848bd28564d1f775cfdff19ec985f8ebe2e74b8486206293"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "01713b0e65c840fdc3c3228ad87d99c808a6ac54db014ba074736fb41e0abc91"
   end
 
   depends_on "go" => :build
