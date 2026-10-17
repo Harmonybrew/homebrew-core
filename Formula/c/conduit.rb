@@ -12,7 +12,7 @@ class Conduit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b826554e92043cd9b81ddd8736d7a23e34d12a580fcea7dcf7350f1fa6bf58cd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6851ebdf9cc60dcbddc9325c5b5f4beaf9183671fa94c36c4e69dbe143dc9bb"
   end
 
   depends_on "go" => :build
