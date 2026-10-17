@@ -6,7 +6,7 @@ class StripeCli < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6913d77be6232abd4ed0fc2e5ef24b82f722b306b35dcaca87b94711109fd411"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4a300fa612dce1a95526fba22a5f4d8db14f9d9e10a52a7a479a6d086e943f1"
   end
 
   depends_on "go" => :build
