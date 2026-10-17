@@ -1,15 +1,13 @@
 class Libx11 < Formula
   desc "X.Org: Core X11 protocol client library"
   homepage "https://www.x.org/"
-  url "https://xorg.freedesktop.org/archive/individual/lib/libX11-1.8.13.tar.gz"
-  sha256 "acf0e7cd7541110e6330ecb539441a2d53061f386ec7be6906dfde0de2598470"
+  url "https://xorg.freedesktop.org/archive/individual/lib/libX11-1.8.14.tar.gz"
+  sha256 "ebb8a58549ddde50aa2e742b3b256557f451053d173be8dbfc2e8ac078eee1d6"
   license "MIT"
-  revision 1
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8f0be390a32459fff5d0c79a925817c81ccbf5d866c2645dbc8a18b3bdfbcaf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "56cfb83059865fa151c7490c852c359bc81980283265f5d8dfe8b8d50f411b8b"
   end
 
   depends_on "pkgconf" => :build
