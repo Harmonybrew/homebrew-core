@@ -6,7 +6,7 @@ class Neonctl < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "883b6975184947d33e159eac0fb27c23f03658468612cba7428ee57a1fe7ee16"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c5600af4c2f0fbf88faf2402770817000d90eb4673904063a1e46fc0fe50b5c"
   end
 
   depends_on "node"
