@@ -1,14 +1,13 @@
 class Libxrender < Formula
   desc "X.Org: Library for the Render Extension to the X11 protocol"
   homepage "https://www.x.org/"
-  url "https://www.x.org/archive/individual/lib/libXrender-0.9.12.tar.gz"
-  sha256 "0fff64125819c02d1102b6236f3d7d861a07b5216d8eea336c3811d31494ecf7"
+  url "https://www.x.org/archive/individual/lib/libXrender-0.9.13.tar.gz"
+  sha256 "bf264b683d1e49ff9a6bc03af13baa430a556d943731a2b1ac2439dae4fea205"
   license "MIT"
-  revision 1
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8dfb71a79b61b329e08081c96c033935b1e5a29ac84b7f4743a6bf5b4ab78581"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a55107823945c55c3486760d92a055f7f30eef30eec7a3eeca158dcc2851cdad"
   end
 
   depends_on "pkgconf" => :build
