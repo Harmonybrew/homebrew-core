@@ -7,7 +7,7 @@ class Libxrender < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8dfb71a79b61b329e08081c96c033935b1e5a29ac84b7f4743a6bf5b4ab78581"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a55107823945c55c3486760d92a055f7f30eef30eec7a3eeca158dcc2851cdad"
   end
 
   depends_on "pkgconf" => :build
