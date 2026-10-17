@@ -1,13 +1,13 @@
 class Moor < Formula
   desc "Nice to use pager for humans"
   homepage "https://github.com/walles/moor"
-  url "https://github.com/walles/moor/archive/refs/tags/v2.19.4.tar.gz"
-  sha256 "b679cb9d582600fd3481127720a28b0daf415e3f91277ccfec753b4a45c734ef"
+  url "https://github.com/walles/moor/archive/refs/tags/v2.19.5.tar.gz"
+  sha256 "1ac816a00e30d601da064176cca6537cb3102132111e247abf24573eff8d4030"
   license "BSD-2-Clause"
   head "https://github.com/walles/moor.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c4f1fc3882534b26eeafd93d563573077cdada943422dfce17b160f34c9e496"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ec92c8ab32bb6f0f5bf7190b800ab7bf88c95ceaa898d3e1d2c07f4925386fe"
   end
 
   depends_on "go" => :build
