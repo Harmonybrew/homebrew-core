@@ -6,7 +6,7 @@ class StyleDictionary < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf217f85c4f833fb4310d65eb0db3fcf52323039991105e5e82a100f5d17c9c0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b0af9031aea2906c2c71222bdc0c6c0c4e5f6d142376f988c03dc52824a69a8"
   end
 
   depends_on "node"
