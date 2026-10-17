@@ -1,13 +1,13 @@
 class DerAscii < Formula
   desc "Reversible DER and BER pretty-printer"
   homepage "https://github.com/google/der-ascii"
-  url "https://github.com/google/der-ascii/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "bd1a4d6970d4ed9ec32541bc972ddc7dc64ff9357faf567f30bf1367159daf70"
+  url "https://github.com/google/der-ascii/archive/refs/tags/v0.11.0.tar.gz"
+  sha256 "15e7268f6ac03617080751be9208df04a6d431d86c72c4ae5d8334e01b03c4a7"
   license "Apache-2.0"
   head "https://github.com/google/der-ascii.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6f4cdffafcf07d32f03dae6507e7e8f43ca002fc82b93b83ef53e420bf84769"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4196f09cb1d0a32dd54e3829d0614085c91b052c4f3e746784ecf7ec753ad39"
   end
 
   depends_on "go" => :build
