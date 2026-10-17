@@ -7,7 +7,7 @@ class Libxtst < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "37768c4e81e22dc5761c1f7db54cb68f071c7cee9b022179115a530bd16f434a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "027aa011d452a65a33fb6c9b535bf28fcd8f544931939871d295c62475b1fe6c"
   end
 
   depends_on "pkgconf" => :build
