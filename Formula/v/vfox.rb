@@ -1,8 +1,8 @@
 class Vfox < Formula
   desc "Version manager with support for Java, Node.js, Flutter, .NET & more"
   homepage "https://vfox.dev/"
-  url "https://github.com/version-fox/vfox/archive/refs/tags/v1.0.12.tar.gz"
-  sha256 "9cb7449c09d30ec55760658674077ff1208c6408cfbc6aaf567a36407626a0ba"
+  url "https://github.com/version-fox/vfox/archive/refs/tags/v1.0.13.tar.gz"
+  sha256 "92c886a4a5988132b234c2099cdb5f224b3230287ff723650e3c788a4428ccdb"
   license "Apache-2.0"
   head "https://github.com/version-fox/vfox.git", branch: "main"
 
@@ -12,8 +12,7 @@ class Vfox < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4676095ab01d25c256526d182d20ddb1b7c2c4bb3bb1791a62cbf1f898a2bf41"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7cfdcf9ddc8b0d7a67e4d247556b1648ea403414c34ad50611be73635ad019d2"
   end
 
   depends_on "go" => :build
