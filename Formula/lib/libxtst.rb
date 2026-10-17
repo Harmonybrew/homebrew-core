@@ -1,14 +1,13 @@
 class Libxtst < Formula
   desc "X.Org: Client API for the XTEST & RECORD extensions"
   homepage "https://www.x.org/"
-  url "https://www.x.org/archive/individual/lib/libXtst-1.2.5.tar.gz"
-  sha256 "244ba6e1c5ffa44f1ba251affdfa984d55d99c94bb925a342657e5e7aaf6d39c"
+  url "https://www.x.org/archive/individual/lib/libXtst-1.2.6.tar.gz"
+  sha256 "f30f2d4f8370077de9f35220a539bf34c042ca02a55669a4d8f345c661ce7839"
   license "MIT"
-  revision 1
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "37768c4e81e22dc5761c1f7db54cb68f071c7cee9b022179115a530bd16f434a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "027aa011d452a65a33fb6c9b535bf28fcd8f544931939871d295c62475b1fe6c"
   end
 
   depends_on "pkgconf" => :build
