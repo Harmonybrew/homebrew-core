@@ -6,7 +6,7 @@ class Dumbpipe < Formula
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fed02da713cc956da756b27e27776b453334fc9ae25007291b8b8fa9d54c27f0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "321f341f059f91c5b4c29e9aca12b6b11be5e15e79a43ee02ee2ab1f7444b42c"
   end
 
   depends_on "rust" => :build
