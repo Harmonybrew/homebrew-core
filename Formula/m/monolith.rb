@@ -6,7 +6,7 @@ class Monolith < Formula
   license "CC0-1.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ee3cc52f0b25de66311ad82216633f9ae32c380129f3c542490ddb99f02614f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "32eb390b97a68e8e48496149158fdc9db62ccd7c13b865bff9cd82db65983051"
   end
 
   # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
