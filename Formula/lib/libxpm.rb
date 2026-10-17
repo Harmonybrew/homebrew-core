@@ -1,13 +1,13 @@
 class Libxpm < Formula
   desc "X.Org: X Pixmap (XPM) image file format library"
   homepage "https://www.x.org/"
-  url "https://www.x.org/archive/individual/lib/libXpm-3.5.19.tar.gz"
-  sha256 "f241f705c607fba1a53338f7e1c12005d6da326b5cb55a11a10847781b4578c0"
+  url "https://www.x.org/archive/individual/lib/libXpm-3.5.20.tar.gz"
+  sha256 "736704d843459abbf769560ff8e443a5de4e6023082e7086c9d195253ada17ff"
   license "MIT"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8f22d5fa70201fc6358f4885d73bbb366357716a35e3400db267eb716b962ae"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "72f71c97f9e4dfdb191dc419898d0148b706cb1e1b9b5a7806cb2b3a4d10f728"
   end
 
   depends_on "gettext" => :build
