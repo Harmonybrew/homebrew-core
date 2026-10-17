@@ -7,7 +7,7 @@ class Atuin < Formula
   head "https://github.com/atuinsh/atuin.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d152089ddefd17b253184c22175bd06ee63478ff9044346ad9b54986dd39bdc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "06e8262215b0de09aa4faeb8f3290e196db133426d904cabcfc5362a2b51b369"
   end
 
   depends_on "pkgconf" => :build
