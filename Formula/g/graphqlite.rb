@@ -1,8 +1,8 @@
 class Graphqlite < Formula
   desc "SQLite graph database extension"
   homepage "https://colliery-io.github.io/graphqlite/"
-  url "https://github.com/colliery-io/graphqlite/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "58a2156f994ff8d82f145b8ac596cb7864c3d5be90afbd78bc18ee9f74d2a820"
+  url "https://github.com/colliery-io/graphqlite/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "694da13c31f3404a6dff81fda6623613ed0e96bb1cb2473e430cfc71362cd819"
   license "MIT"
 
   livecheck do
