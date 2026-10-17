@@ -7,7 +7,7 @@ class Eleventy < Formula
   head "https://github.com/11ty/eleventy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dea0aa153bf234347598b148319196aa5305cec1465a5a3f42750f7670b79079"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c8109b75272121c35bec661b913af8750d87dfd13bac251fc6e43f75746ce6f"
   end
 
   depends_on "node"
