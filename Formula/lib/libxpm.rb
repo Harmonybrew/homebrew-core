@@ -7,7 +7,7 @@ class Libxpm < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8f22d5fa70201fc6358f4885d73bbb366357716a35e3400db267eb716b962ae"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "72f71c97f9e4dfdb191dc419898d0148b706cb1e1b9b5a7806cb2b3a4d10f728"
   end
 
   depends_on "gettext" => :build
