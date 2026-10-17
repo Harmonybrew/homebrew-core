@@ -12,7 +12,7 @@ class Azurehound < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "afa3a41ce6786116fb36f65f38c67fc2cfe2ef382f16bcce2f3f8ba871edfd44"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff8002a2d5efd9eefbdb694bb0c9335fe65834adca2128f6f9dfd222f25c6a04"
   end
 
   depends_on "go" => :build
