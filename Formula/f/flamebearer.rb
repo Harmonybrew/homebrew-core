@@ -1,13 +1,12 @@
 class Flamebearer < Formula
   desc "Blazing fast flame graph tool for V8 and Node"
   homepage "https://github.com/mapbox/flamebearer"
-  url "https://registry.npmjs.org/flamebearer/-/flamebearer-2.1.0.tgz"
-  sha256 "35ebda2a2a30e954f7732098f67d215b7ccadf5a0672f631ed8b7e0277c6c624"
+  url "https://registry.npmjs.org/flamebearer/-/flamebearer-2.2.0.tgz"
+  sha256 "30464b792b16b27acee532045f8fa54dd4fbb319925b6989a1765ae52603530a"
   license "ISC"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7d3d8f9f44de6e76a6c0416b931418c927afcace2307c027b0448e3299b6f4a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ede3d8cfc23624ab4b406a41210c1375b05cc11663697875c7698149083d068a"
   end
 
   depends_on "node"
