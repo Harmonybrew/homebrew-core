@@ -7,8 +7,7 @@ class Ggc < Formula
   head "https://github.com/bmf-san/ggc.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f7dd45e2262114b3dc2d61f4ead49d10229c5a95f7ada873693707753cdc502"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a4e7aee6136a043aee90afce3677d7bf351c0704446f2f04ccab39a9004aa96"
   end
 
   depends_on "go" => :build
