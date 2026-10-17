@@ -1,14 +1,13 @@
 class Libxi < Formula
   desc "X.Org: Library for the X Input Extension"
   homepage "https://www.x.org/"
-  url "https://www.x.org/archive/individual/lib/libXi-1.8.3.tar.xz"
-  sha256 "7ad60056f01af4f786cfe93b3a7707447711626fc8da2637bec71a90409babe5"
+  url "https://www.x.org/archive/individual/lib/libXi-1.8.4.tar.xz"
+  sha256 "ddd6057b89a91903bc2f884d55c8467440906945e482c36547260dff28661afc"
   license "MIT"
-  revision 1
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0ef73dfb10cc771f568f119b8074071712cafbfb94cc436d313d1c4e4ee7d19"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "19a6eeac15c5789890d6033bf4ef2bd0770045485db3e65bda6aa658dfd05218"
   end
 
   depends_on "pkgconf" => :build
