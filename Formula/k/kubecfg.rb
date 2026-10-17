@@ -7,7 +7,7 @@ class Kubecfg < Formula
   head "https://github.com/kubecfg/kubecfg.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb11255e9059b76b88d28a5d964c5c043375a58cfa407887319aca09d6703e83"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a02b84210d894887fd3c6b2b665641b9ccab19d3e31372a6ee27c24dd180a099"
   end
 
   depends_on "go" => :build
