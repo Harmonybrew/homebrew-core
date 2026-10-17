@@ -13,7 +13,7 @@ class Simdutf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "03bf6194a67cb04848369ae4a902eb2d9596ead4fe31b93c6c37302822b06210"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a58cedb8589c23cd920e176b0618a31abcf876c18694b1b3b471d46ebf9f4ea4"
   end
 
   depends_on "aklomp-base64" => :build
