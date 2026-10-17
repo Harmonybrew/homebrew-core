@@ -8,8 +8,7 @@ class Juju < Formula
   head "https://github.com/juju/juju.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "16105ba25c2ff02b3a6395cfb9a08da378c881025b677f786c0ca81f40046148"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb49c7e0f30ca0dd81adb7c7d6b854a6655e165d5d47fc12be7b45a68f74b441"
   end
 
   depends_on "go" => :build
