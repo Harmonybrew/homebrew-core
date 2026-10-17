@@ -7,7 +7,7 @@ class Libxi < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0ef73dfb10cc771f568f119b8074071712cafbfb94cc436d313d1c4e4ee7d19"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "19a6eeac15c5789890d6033bf4ef2bd0770045485db3e65bda6aa658dfd05218"
   end
 
   depends_on "pkgconf" => :build
