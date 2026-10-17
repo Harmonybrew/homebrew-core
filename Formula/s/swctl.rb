@@ -10,8 +10,7 @@ class Swctl < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b5c1b2abfe9778428685f2c1a6c59a2d2833f307ab34a57d6b0e2799338abea"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a26f282f6ce56cfd5234f4a4ad76cb16be98037dba31a117216c4934f25da48"
   end
 
   depends_on "go" => :build
