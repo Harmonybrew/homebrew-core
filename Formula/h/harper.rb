@@ -12,7 +12,7 @@ class Harper < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c8a830ee03a1bb4927320e87f0b40c8491fb45a9b2973dad4922c1ad69f846a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec02e5b11909049cc4e2016a752757519866581dabea9c088bf0cb763b13bd11"
   end
 
   depends_on "rust" => :build
