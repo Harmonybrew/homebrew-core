@@ -1,8 +1,8 @@
 class Pnpm < Formula
   desc "Fast, disk space efficient package manager"
   homepage "https://pnpm.io/"
-  url "https://github.com/pnpm/pnpm/archive/refs/tags/v12.11.2.tar.gz"
-  sha256 "47497b2279792a6f26a47f4e696e4eff4069dd3ee73a33b7e35e148bb368ac2c"
+  url "https://github.com/pnpm/pnpm/archive/refs/tags/v12.14.0.tar.gz"
+  sha256 "493c61b27f55435962a2e9c6602eba16aad544e488760540ff8d4967831b7f86"
   license "MIT"
   compatibility_version 1
   head "https://github.com/pnpm/pnpm.git", branch: "main"
@@ -15,7 +15,7 @@ class Pnpm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9720a0158ced6deff9403ed1203254ceb87ecb93addc798a788af0ac8807f839"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f7d27697da4dcc2c6a084e41717cfeb8e0ebb9ff58a789bffdee3ba6971e1df5"
   end
 
   # OpenHarmony: aws-lc-sys in pnpm's dependency tree builds via cmake and
