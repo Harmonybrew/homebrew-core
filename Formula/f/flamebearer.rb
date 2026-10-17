@@ -6,8 +6,7 @@ class Flamebearer < Formula
   license "ISC"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7d3d8f9f44de6e76a6c0416b931418c927afcace2307c027b0448e3299b6f4a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ede3d8cfc23624ab4b406a41210c1375b05cc11663697875c7698149083d068a"
   end
 
   depends_on "node"
