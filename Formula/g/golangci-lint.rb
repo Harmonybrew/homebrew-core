@@ -8,8 +8,7 @@ class GolangciLint < Formula
   head "https://github.com/golangci/golangci-lint.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4de9aeaa1c33d4971ad55b55a183ecd23a5fca4f324f84643175c45ece7e8fdd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "99d7ec6a795e6bbdb1a4eb8b4d1290ec2f7196f294f44dbb0b3c88c76cf9d31d"
   end
 
   depends_on "go"
