@@ -1,13 +1,13 @@
 class Openapi < Formula
   desc "CLI tools for working with OpenAPI, Arazzo and Overlay specifications"
   homepage "https://www.speakeasy.com"
-  url "https://github.com/speakeasy-api/openapi/archive/refs/tags/v1.25.6.tar.gz"
-  sha256 "257869b9c8115434c068735f5d8281e28a7b1c97653aaabb94e44be140817482"
+  url "https://github.com/speakeasy-api/openapi/archive/refs/tags/v1.26.0.tar.gz"
+  sha256 "6811b537fcc4962038f8fcc6a952b783dd6c8fa44526970abf2ca89339afcc3b"
   license "MIT"
   head "https://github.com/speakeasy-api/openapi.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d33ae43a4c569305968b8e709dc893b22dc06be45c1e2b1973b51c4126d06350"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2460d21681728aa4b113af9dfbc2d6eb06ba59f1bc3c024280055a2b34c2652d"
   end
 
   depends_on "go" => :build
