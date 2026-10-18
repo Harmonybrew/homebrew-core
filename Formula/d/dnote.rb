@@ -12,8 +12,7 @@ class Dnote < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7918c10c869c15553226931131bf34d36a82bdb2f8d13dfe24a4c37e5c2dbb58"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "22ad085d5da1c7ccd1d33fa830fc762b05ab94b95281274478fce628067ff13c"
   end
 
   depends_on "go" => :build
