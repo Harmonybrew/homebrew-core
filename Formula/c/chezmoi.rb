@@ -1,8 +1,8 @@
 class Chezmoi < Formula
   desc "Manage your dotfiles across multiple diverse machines, securely"
   homepage "https://chezmoi.io/"
-  url "https://github.com/twpayne/chezmoi/releases/download/v2.73.1/chezmoi-2.73.1.tar.gz"
-  sha256 "3b748daf03674a50f449da63886f6ec95239f1f6471034c62e29ea6b08131a48"
+  url "https://github.com/twpayne/chezmoi/releases/download/v2.73.2/chezmoi-2.73.2.tar.gz"
+  sha256 "0c137480901fae349ab8f1688fa881fd235d3708ac2ef5d800e0105d82632666"
   license "MIT"
   head "https://github.com/twpayne/chezmoi.git", branch: "master"
 
@@ -14,7 +14,7 @@ class Chezmoi < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "db66b51f0bd73ed65498280dc0b45f5694d9e4552910ab4beb0e3d6390facc8b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1383a1bbe6ca55982c8b80d0eb2cd769e65c70af9bb1d50f97052a724ebc21d"
   end
 
   depends_on "go" => :build
