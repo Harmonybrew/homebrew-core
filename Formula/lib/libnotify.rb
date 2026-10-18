@@ -1,14 +1,13 @@
 class Libnotify < Formula
   desc "Library that sends desktop notifications to a notification daemon"
   homepage "https://gitlab.gnome.org/GNOME/libnotify"
-  url "https://download.gnome.org/sources/libnotify/0.8/libnotify-0.8.8.tar.xz"
-  sha256 "23420ef619dc2cb5aebad613f4823a2fa41c07e5a1d05628d40f6ec4b35bfddd"
+  url "https://download.gnome.org/sources/libnotify/0.8/libnotify-0.8.9.tar.xz"
+  sha256 "c906bb084027ea512f94a60fbfc0cc8d4f17e4b4d525bed370d07a6d8714c923"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "80d95d345f6ca6793e721ba0d05e8539784ec6e60220832e40b3729484e1d12a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e483f48feaf8116c74c15b1e084865cbfccf0ffc1371efcafbb3f6619888ff98"
   end
 
   depends_on "docbook-xsl" => :build
