@@ -1,14 +1,13 @@
 class Mmdbctl < Formula
   desc "MMDB file management CLI supporting various operations on MMDB database files"
   homepage "https://github.com/ipinfo/mmdbctl"
-  url "https://github.com/ipinfo/mmdbctl/archive/refs/tags/mmdbctl-1.4.10.tar.gz"
-  sha256 "1588afaabface10b05a27e624b35a4113a19bd5888747fcc8505ca21b8d44149"
+  url "https://github.com/ipinfo/mmdbctl/archive/refs/tags/mmdbctl-1.5.0.tar.gz"
+  sha256 "c4dd4faf93a824416e7bb8b9fb5d98b6bf0aa851a01122035081b82aed3f2f8d"
   license "Apache-2.0"
   head "https://github.com/ipinfo/mmdbctl.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0d5c7d7e1afd284f70a047fe9e02913fe6377a683061f68f8f329df5452d74c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "998becd9a8ed69b05e18815c77479704921a9d695933ec2cfbb08e2509b93012"
   end
 
   depends_on "go" => :build
