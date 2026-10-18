@@ -1,13 +1,13 @@
 class Gitlogue < Formula
   desc "Cinematic Git commit replay tool"
   homepage "https://github.com/unhappychoice/gitlogue"
-  url "https://github.com/unhappychoice/gitlogue/archive/refs/tags/v0.12.0.tar.gz"
-  sha256 "57925fead2e74773e45cd268d4c4905c8ef4856b642141411f58a3e36bee76c9"
+  url "https://github.com/unhappychoice/gitlogue/archive/refs/tags/v0.12.1.tar.gz"
+  sha256 "1d271302883be633d7d8dfdb7540d2382f2ab0742c9772e43a585e769230ea29"
   license "ISC"
   head "https://github.com/unhappychoice/gitlogue.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "883b2dc4b8ca23c83d8092c1bb7ad853ebe52eb2902d2a20f86fa67a9554100b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e3e18fa120d1036a515d074e9bbefe227d65a2accfd89db804dea2295b85aec1"
   end
 
   depends_on "pkgconf" => :build
