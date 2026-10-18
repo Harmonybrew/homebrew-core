@@ -7,8 +7,7 @@ class LsLint < Formula
   head "https://github.com/loeffel-io/ls-lint.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d7195a770736c3994e3bccc2e1277857d1f74467d5fd9ae630f119d86a8eb1a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a61ce1f2eadf810cdcb718adab20406aa72d3f3223d1ae14494552bf34e3a01"
   end
 
   depends_on "go" => :build
