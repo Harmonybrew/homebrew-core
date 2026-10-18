@@ -7,8 +7,7 @@ class Mmdbctl < Formula
   head "https://github.com/ipinfo/mmdbctl.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0d5c7d7e1afd284f70a047fe9e02913fe6377a683061f68f8f329df5452d74c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "998becd9a8ed69b05e18815c77479704921a9d695933ec2cfbb08e2509b93012"
   end
 
   depends_on "go" => :build
