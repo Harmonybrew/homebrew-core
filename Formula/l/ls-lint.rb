@@ -1,14 +1,13 @@
 class LsLint < Formula
   desc "Extremely fast file and directory name linter"
   homepage "https://ls-lint.org/"
-  url "https://github.com/loeffel-io/ls-lint/archive/refs/tags/v2.3.1.tar.gz"
-  sha256 "ea6b53fb2bf13055e1cd5eb4aeeddc883044e859a617adebd1802181cdb44b14"
+  url "https://github.com/loeffel-io/ls-lint/archive/refs/tags/v2.3.2.tar.gz"
+  sha256 "018d9291f96e10386ee68ce7e12b830750c98b6939fb1d587a808d8509affcce"
   license "MIT"
   head "https://github.com/loeffel-io/ls-lint.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d7195a770736c3994e3bccc2e1277857d1f74467d5fd9ae630f119d86a8eb1a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a61ce1f2eadf810cdcb718adab20406aa72d3f3223d1ae14494552bf34e3a01"
   end
 
   depends_on "go" => :build
