@@ -12,7 +12,7 @@ class DjangoCompletion < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "54029ba3258ff4968046ac1759865705e7e93aa33fdc4b913b3467124c2c633e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c56870027552afbb403f0851f5befcdab84c3184a3eaf3f0efe13ec72b3771f"
   end
 
   def install
