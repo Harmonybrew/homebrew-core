@@ -2,8 +2,8 @@ class Ollama < Formula
   desc "Create, run, and share large language models (LLMs)"
   homepage "https://ollama.com/"
   url "https://github.com/ollama/ollama.git",
-      tag:      "v0.40.5",
-      revision: "d919272e53593d1d55d40e1180eaa06dfbede3ac"
+      tag:      "v0.40.6",
+      revision: "2476d5ead197abe04629651028f83d48dc75d2b2"
   license "MIT"
   head "https://github.com/ollama/ollama.git", branch: "main"
 
@@ -16,7 +16,7 @@ class Ollama < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "330b2ccbd193135cb011e0f73d0ec7f28b9aaa03dbc6b1eb957e1b6dd791eb23"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ab0e8c91478c32328b063cbc09ef3ba2b52552661fb13e745c95cfdfa8ebc66"
   end
 
   depends_on "ccache" => :build unless OS.ohos?
