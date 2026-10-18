@@ -1,8 +1,8 @@
 class VercelCli < Formula
   desc "Command-line interface for Vercel"
   homepage "https://vercel.com/home"
-  url "https://registry.npmjs.org/vercel/-/vercel-64.4.0.tgz"
-  sha256 "a1826e7167838f37d84a548b518613c3c1dcd2bdf78aab0c8e429c22c8fdb8d7"
+  url "https://registry.npmjs.org/vercel/-/vercel-64.5.0.tgz"
+  sha256 "c442fcc42e7c4fa92388e75d8e5ba62b7c604841ac1669b7a3d3dee54bf870ba"
   license "Apache-2.0"
 
   bottle do
