@@ -7,8 +7,7 @@ class Dysk < Formula
   head "https://github.com/Canop/dysk.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8533967dd597a29eed4fb86dbe255bf8f520d542af30303526391428c09404d1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "03aa990b52d45d3b17f3c32539db1e3b364a3abdcc3a7cd1d63a41b3d50532ea"
   end
 
   depends_on "rust" => :build
