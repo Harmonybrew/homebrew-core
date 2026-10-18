@@ -7,7 +7,7 @@ class Gitlogue < Formula
   head "https://github.com/unhappychoice/gitlogue.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "883b2dc4b8ca23c83d8092c1bb7ad853ebe52eb2902d2a20f86fa67a9554100b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e3e18fa120d1036a515d074e9bbefe227d65a2accfd89db804dea2295b85aec1"
   end
 
   depends_on "pkgconf" => :build
