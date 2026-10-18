@@ -1,13 +1,13 @@
 class Millet < Formula
   desc "Language server for Standard ML (SML)"
   homepage "https://github.com/azdavis/millet"
-  url "https://github.com/azdavis/millet/archive/refs/tags/v0.15.2.tar.gz"
-  sha256 "dd0de00174182013543efe91e4755e56611fe872f40d5b9f1353b7a319d7f711"
+  url "https://github.com/azdavis/millet/archive/refs/tags/v0.15.3.tar.gz"
+  sha256 "f974a7dacd0e163bd10ebdbc798ec249a89efd01905e8e57b32d2f017254cedf"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/azdavis/millet.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad312abe9ca30079038946527fd8850ab3bd53d25bda632c3082716590a0ea90"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aac688df41da35a59c32114fa78d02a3cab466c0229567f49cc2bbef19f1b82d"
   end
 
   depends_on "rust" => :build
