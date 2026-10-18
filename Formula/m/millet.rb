@@ -7,7 +7,7 @@ class Millet < Formula
   head "https://github.com/azdavis/millet.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad312abe9ca30079038946527fd8850ab3bd53d25bda632c3082716590a0ea90"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aac688df41da35a59c32114fa78d02a3cab466c0229567f49cc2bbef19f1b82d"
   end
 
   depends_on "rust" => :build
