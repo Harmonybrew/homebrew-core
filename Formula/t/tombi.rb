@@ -1,8 +1,8 @@
 class Tombi < Formula
   desc "TOML formatter, linter and language server"
   homepage "https://github.com/tombi-toml/tombi"
-  url "https://github.com/tombi-toml/tombi/archive/refs/tags/v1.8.5.tar.gz"
-  sha256 "26663632d519f92826794e0d671ef9fad5ff3df9162a3ac7f884ed9f2784f8ba"
+  url "https://github.com/tombi-toml/tombi/archive/refs/tags/v1.8.6.tar.gz"
+  sha256 "c0618cb5129e79e342e1403d0ee86f402a4a50652c3dbb4d5a78b56d9ba9a7f3"
   license "MIT"
   head "https://github.com/tombi-toml/tombi.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Tombi < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9304dfc2dee06588b84f1106161a2dba70e6cceb1079060823fde1eba2c16770"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b7346ff6bcd1c2b42d2592ba42d95869a21b6c410e540d0cac051877ac362365"
   end
 
   depends_on "rust" => :build
