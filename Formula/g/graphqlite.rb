@@ -1,8 +1,8 @@
 class Graphqlite < Formula
   desc "SQLite graph database extension"
   homepage "https://colliery-io.github.io/graphqlite/"
-  url "https://github.com/colliery-io/graphqlite/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "58a2156f994ff8d82f145b8ac596cb7864c3d5be90afbd78bc18ee9f74d2a820"
+  url "https://github.com/colliery-io/graphqlite/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "694da13c31f3404a6dff81fda6623613ed0e96bb1cb2473e430cfc71362cd819"
   license "MIT"
 
   livecheck do
@@ -11,7 +11,7 @@ class Graphqlite < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a30cf21e7ecaf78cdf7edc69fb539c560462ff667ea7e6a698bb194e31f94a7c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c466752e94af5fa356c8fef52f6501f46a9e6ab16b6a1de683e68f5fa9cf2cd"
   end
 
   depends_on "bison" => :build # macOS bison is too old
