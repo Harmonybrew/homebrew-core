@@ -1,13 +1,13 @@
 class Eslint < Formula
   desc "AST-based pattern checker for JavaScript"
   homepage "https://eslint.org"
-  url "https://registry.npmjs.org/eslint/-/eslint-10.12.0.tgz"
-  sha256 "f70175878e41dcf89205c1fa885202c8cbfdf943210e8494c7d65b115b9d2db1"
+  url "https://registry.npmjs.org/eslint/-/eslint-10.13.0.tgz"
+  sha256 "05da899bc1602385a199570db5ad7cff488010fb103e659994065eed38f479f3"
   license "MIT"
   head "https://github.com/eslint/eslint.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6716f261168247f9acbe6356c22403bddd18a4c30f2259ee12c1f2153220e23c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f2e5fd4da03c72c716f1bd452a4bb4839278856c0ce26024b3627ba4f4505096"
   end
 
   depends_on "node"
