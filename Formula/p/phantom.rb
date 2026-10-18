@@ -1,8 +1,8 @@
 class Phantom < Formula
   desc "CLI tool for seamless parallel development with Git worktrees"
   homepage "https://github.com/phantompane/phantom"
-  url "https://registry.npmjs.org/@phantompane/cli/-/cli-6.2.0.tgz"
-  sha256 "029984fe5da130d4168f2065c692becccba2ccb7ca73dd118b1b4a870e773852"
+  url "https://registry.npmjs.org/@phantompane/cli/-/cli-6.3.2.tgz"
+  sha256 "afba106435c636faf3e634b2be26f380277745bf150b49e0c1d9e366bff10a9c"
   license "MIT"
 
   bottle do
@@ -10,6 +10,15 @@ class Phantom < Formula
   end
 
   depends_on "node"
+
+  if OS.ohos?
+    # phantom is pure JavaScript and runs on OpenHarmony, but its npm metadata
+    # only allows darwin and linux. Drop that restriction so npm does not fail
+    # with EBADPLATFORM (Node reports process.platform as "openharmony").
+    patch do
+      file "Patches/phantom/0001-allow-openharmony.patch"
+    end
+  end
 
   def install
     system "npm", "install", *std_npm_args
