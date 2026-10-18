@@ -7,8 +7,7 @@ class Starship < Formula
   head "https://github.com/starship/starship.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f41dccf80eb1dac8410d51ff4c2b61ee0621f148dbd823ddf7580f73600d7513"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "848edad287ce0663b9a6d42a99fd4dac73f4580094f5dd022ac234dd32b30a6a"
   end
 
   depends_on "cmake" => :build
