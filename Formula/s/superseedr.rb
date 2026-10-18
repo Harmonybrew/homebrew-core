@@ -7,8 +7,7 @@ class Superseedr < Formula
   head "https://github.com/Jagalite/superseedr.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5ef6899f4e3d138b3c9f63b695f6817f561410c137078305ead4cd6218b743a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d9f741e7991d0002ce4654531ab5221ade4ce4379ccb3af1083aa973feb69c3"
   end
 
   # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
