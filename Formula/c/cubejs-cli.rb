@@ -1,12 +1,12 @@
 class CubejsCli < Formula
   desc "Cube.js command-line interface"
   homepage "https://cube.dev/"
-  url "https://registry.npmjs.org/cubejs-cli/-/cubejs-cli-1.8.6.tgz"
-  sha256 "9a508d40fb4214dee885d22083fac7a8a493b99020989b0dbd022cb654739a90"
+  url "https://registry.npmjs.org/cubejs-cli/-/cubejs-cli-1.8.8.tgz"
+  sha256 "2dd86bb00a7664a2d41f309df3d363b358e9176026f8722cb82870589ad673fd"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d958148657f036ce315315fdd906909c04b61e78062ae8ef25e7d907a1685984"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fec323cc7280527c243eac8e647d4d18cd579f414470e4c281d47857bfa1a107"
   end
 
   depends_on "node"
