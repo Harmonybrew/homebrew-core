@@ -1,14 +1,13 @@
 class Superseedr < Formula
   desc "BitTorrent Client in your Terminal"
   homepage "https://github.com/Jagalite/superseedr"
-  url "https://github.com/Jagalite/superseedr/archive/refs/tags/v1.0.15.tar.gz"
-  sha256 "ca658aefa9d39656cffc8af2a0005bf27f9d61bc8d97afdb059dbd970cc89bfa"
+  url "https://github.com/Jagalite/superseedr/archive/refs/tags/v1.0.16.tar.gz"
+  sha256 "35febb814a10a16db6fa6fa85da48ae897d54e30a45ce835a6f4e3ed43d58195"
   license "GPL-3.0-or-later"
   head "https://github.com/Jagalite/superseedr.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5ef6899f4e3d138b3c9f63b695f6817f561410c137078305ead4cd6218b743a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d9f741e7991d0002ce4654531ab5221ade4ce4379ccb3af1083aa973feb69c3"
   end
 
   # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
