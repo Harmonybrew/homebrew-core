@@ -1,8 +1,8 @@
 class Gittuf < Formula
   desc "Security layer for Git repositories"
   homepage "https://gittuf.dev/"
-  url "https://github.com/gittuf/gittuf/archive/refs/tags/v0.16.0.tar.gz"
-  sha256 "01f48115fc803afd95c6bcae9f5afa85151ed661f677164e58320873e9712cc5"
+  url "https://github.com/gittuf/gittuf/releases/download/v0.17.0/gittuf.src.tar.gz"
+  sha256 "a3fa3cb08baa4799d7d2a70691cdc803ed7d26abc77223c132803ff622480996"
   license "Apache-2.0"
   head "https://github.com/gittuf/gittuf.git", branch: "main"
 
@@ -22,7 +22,6 @@ class Gittuf < Formula
   def install
     ldflags = "-X github.com/gittuf/gittuf/internal/version.gitVersion=#{version}"
     system "go", "build", *std_go_args(ldflags:)
-    system "go", "build", *std_go_args(ldflags:, output: bin/"git-remote-gittuf"), "./internal/git-remote-gittuf"
 
     generate_completions_from_executable(bin/"gittuf", shell_parameter_format: :cobra)
   end
@@ -39,9 +38,6 @@ class Gittuf < Formula
     output = shell_output("#{bin}/gittuf sync 2>&1", 1)
     assert_match "Error:", output
     assert_match(/(unable to identify git directory for repository|No such remote 'origin')/, output)
-
-    output = shell_output("#{bin}/git-remote-gittuf 2>&1", 1)
-    assert_match "usage: #{bin}/git-remote-gittuf <remote-name> <url>", output
 
     assert_match version.to_s, shell_output("#{bin}/gittuf version")
   end
