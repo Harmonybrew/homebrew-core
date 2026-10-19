@@ -4,10 +4,7 @@ class Chunkah < Formula
   url "https://github.com/coreos/chunkah/releases/download/v0.7.1/chunkah-0.7.1.tar.gz"
   sha256 "12c0101532e4c65cd63244f28ed801296df9d0a7302e3646026387f684fb690b"
   license "Apache-2.0"
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fbae37719630eff9829c3feaf2d2b5b17caac0dee5a32fd1103c9f6cfd40bb8d"
-  end
+  revision 1
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
@@ -17,6 +14,12 @@ class Chunkah < Formula
   depends_on "openssl@3" if OS.ohos?
   depends_on "openssl@4" unless OS.ohos?
   depends_on "zlib-ng-compat"
+
+  # OHOS: avoid clone() syscall which triggers SIGSYS during
+  # parallel layer writing. Process layers sequentially instead.
+  patch do
+    file "Patches/chunkah/0001-sequential-layer-writing.patch"
+  end if OS.ohos?
 
   resource "homebrew-test-rootfs", :test do
     url "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/x86_64/alpine-minirootfs-3.24.2-x86_64.tar.gz"
