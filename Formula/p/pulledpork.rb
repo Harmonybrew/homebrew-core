@@ -8,7 +8,7 @@ class Pulledpork < Formula
   head "https://github.com/shirkdog/pulledpork.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1dfd092974bec5317fb00f52a1b2c6d0505a48bf4e1caa5f8447a498501b97bb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c7e21aadea489f48b47893d33612110c60a1aabb705577d5744a56b630f020f"
   end
 
   uses_from_macos "perl"
