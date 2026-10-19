@@ -4,6 +4,7 @@ class Ii < Formula
   url "https://dl.suckless.org/tools/ii-2.0.tar.gz"
   sha256 "4f67afcd208c07939b88aadbf21497a702ad0a07f9b5a6ce861f9f39ffe5425b"
   license "MIT"
+  revision 1
   head "https://git.suckless.org/ii/", using: :git, branch: "master"
 
   livecheck do
@@ -17,6 +18,15 @@ class Ii < Formula
   end
 
   allow_network_access! :test
+
+  # OHOS: getpwuid returns NULL (user not in /etc/passwd) and tmpfs
+  # does not support mkfifo. Patch adds HOME env var fallback and uses
+  # /data/storage/el2/base/files path for IPC directory.
+  if OS.ohos?
+    patch do
+      file "Patches/ii/0001-ohos-getpwuid-fallback-and-mkfifo-path.patch"
+    end
+  end
 
   def install
     # macOS already provides strlcpy
