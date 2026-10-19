@@ -13,7 +13,7 @@ class Ahcpd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d266cef7ffeb04d2408f729c31dac5620ee92c33d2228c6b43cb5da90370f1b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "063fbe34ce2eb1c0357fdc7b7c8ce09aa8d9214838a9f8f79868dce800be5219"
   end
 
   allow_network_access! :test
