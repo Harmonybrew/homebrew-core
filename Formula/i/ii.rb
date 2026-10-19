@@ -13,8 +13,7 @@ class Ii < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a04bcf5d1fdcdd3ce7edb8d60a0bef81c7edd6c10e239a933aad8ba413fff23"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b33530243abcea37107932a5d847207c01bda1a6bf642e6c6aebf0dc7105a5d0"
   end
 
   allow_network_access! :test
