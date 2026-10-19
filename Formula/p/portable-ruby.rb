@@ -6,6 +6,7 @@ class PortableRuby < PortableFormula
   url "https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.7.tar.gz"
   sha256 "911ace20f90d068ca0e4dda6d0e4f0f81e52e52f2dd4f4004c721e253412e82d"
   license "Ruby"
+  revision 1
 
   # This regex restricts matching to versions other than X.Y.0.
   livecheck do
@@ -167,6 +168,18 @@ class PortableRuby < PortableFormula
     system "autoconf" if OS.ohos?
     system "./configure", *args
     system "make", "extract-gems"
+
+    # OHOS: bootsnap opens source and cache files with a bare open(2) and never
+    # retries EINTR. Ruby itself installs a SIGCHLD handler without SA_RESTART,
+    # so on hmdfs (where open(2) can block on the filesystem daemon) any child
+    # process exit can interrupt it, surfacing as `Errno::EINTR` from `require`.
+    # https://atomgit.com/Harmonybrew/brew/issues/10
+    if OS.ohos?
+      bootsnap_source = ".bundle/gems/bootsnap-#{resource("bootsnap").version}"
+      bootsnap_patch = File.expand_path("../../Patches/ruby/0002-bootsnap-retry-eintr.patch", __dir__)
+      system "patch", "--batch", "--forward", "-p1", "-d", bootsnap_source, "-i", bootsnap_patch
+    end
+
     system "make", *make_args
 
     # Add a helper load path file so bundled gems can be easily used (used by brew's standalone/init.rb)
