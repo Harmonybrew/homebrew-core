@@ -1,14 +1,13 @@
 class Dbmate < Formula
   desc "Lightweight, framework-agnostic database migration tool"
   homepage "https://github.com/amacneil/dbmate"
-  url "https://github.com/amacneil/dbmate/archive/refs/tags/v2.36.0.tar.gz"
-  sha256 "a72ecd5a04ab627a6e2e0a3d0caace438e1f0a584d6ea5929640dda60fb8c8d9"
+  url "https://github.com/amacneil/dbmate/archive/refs/tags/v2.37.0.tar.gz"
+  sha256 "31bfdb3e87dc706dcc87a7f6a6343819f288af8c5ff0152c5793551e3cad1847"
   license "MIT"
   head "https://github.com/amacneil/dbmate.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "742e5021d19c821e88ff8346aa574ee855e01205b5cb07eed5046a15822e0b76"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "197628200e87f4051a2e598ca6fa61abd4a4b46f7aab2628a95b8593850e688c"
   end
 
   depends_on "go" => :build
