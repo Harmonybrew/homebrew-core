@@ -1,0 +1,13 @@
+--- a/package.json
++++ b/package.json
+@@ -31,10 +31,6 @@
+     "README.md",
+     "LICENSE"
+   ],
+-  "os": [
+-    "darwin",
+-    "linux"
+-  ],
+   "engines": {
+     "node": ">=22.0.0"
+   },
