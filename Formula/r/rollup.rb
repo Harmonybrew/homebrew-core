@@ -6,7 +6,7 @@ class Rollup < Formula
   license all_of: ["ISC", "MIT"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a1a167ff7b0eba83c9f8af7bcd91f392b88061483b79844c7f5c81c9999879e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ebb9840d930c3f02cb7c8b06ba358a38f817a72eeac15787dcb5fe37031fa139"
   end
 
   depends_on "node"
