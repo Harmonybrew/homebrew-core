@@ -1,8 +1,8 @@
 class Gomplate < Formula
   desc "Command-line Golang template processor"
   homepage "https://gomplate.ca/"
-  url "https://github.com/hairyhenderson/gomplate/archive/refs/tags/v5.2.0.tar.gz"
-  sha256 "fb08872f54f776863a30adcd58dce0437529d0e6a468839d107803bbff1d0b23"
+  url "https://github.com/hairyhenderson/gomplate/archive/refs/tags/v5.3.0.tar.gz"
+  sha256 "57082793307653a7b5189922c0be93da144db281dc478523a480858f6f906985"
   license "MIT"
   head "https://github.com/hairyhenderson/gomplate.git", branch: "main"
 
@@ -12,8 +12,7 @@ class Gomplate < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cda20e598f953069c3389610c40130fbb1bbab384e8feb065d0f293506e6ffe0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ddb59725fc62c04a15867e671961380e68c1abd54503455d8c45fd0ed8de548"
   end
 
   depends_on "go" => :build
