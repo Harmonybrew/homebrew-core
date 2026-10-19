@@ -4,10 +4,11 @@ class Pulledpork < Formula
   url "https://github.com/shirkdog/pulledpork/archive/refs/tags/v0.7.4.tar.gz"
   sha256 "f0149eb6f723b622024295e0ee00e1acade93fae464b9fdc323fdf15e99c388c"
   license "GPL-2.0-or-later"
+  revision 1
   head "https://github.com/shirkdog/pulledpork.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1dfd092974bec5317fb00f52a1b2c6d0505a48bf4e1caa5f8447a498501b97bb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c7e21aadea489f48b47893d33612110c60a1aabb705577d5744a56b630f020f"
   end
 
   uses_from_macos "perl"
