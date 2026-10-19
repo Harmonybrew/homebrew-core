@@ -4,16 +4,25 @@ class Ad < Formula
   url "https://github.com/sminez/ad/archive/refs/tags/0.4.0.tar.gz"
   sha256 "e35cf1030bc24bf336066fcd367e8a022d097357b896cb316183993951d4ffb8"
   license "MIT"
+  revision 1
   head "https://github.com/sminez/ad.git", branch: "develop"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4ab36d10b9a5fa0f5d850de427a539b142ec442bdfa60ef89d89b8a03da2a53"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ed68930b47b97c50224c82ff3719b9c26dbe590e9a214be7bef3e883e0561ab"
   end
 
   depends_on "rust" => :build
 
   deny_network_access!
+
+  # OpenHarmony: Unix domain sockets are not supported and /tmp is read-only,
+  # causing the 9p server thread to panic on bind. Also guard against panicking
+  # when stdout is not a terminal (e.g. headless/CI environments).
+  if OS.ohos?
+    patch do
+      file "Patches/ad/0001-graceful-exit-no-tty.patch"
+    end
+  end
 
   def fetch
     system "cargo", "fetch", *std_cargo_fetch_args
