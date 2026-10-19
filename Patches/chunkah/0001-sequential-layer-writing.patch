@@ -1,0 +1,50 @@
+diff --git a/src/ocibuilder.rs b/src/ocibuilder.rs
+--- a/src/ocibuilder.rs
++++ b/src/ocibuilder.rs
+@@ -155,36 +155,16 @@ impl Builder {
+             "writing layers"
+         );
+ 
+-        // farm out to worker threads; they each keep picking the next component
+-        // (by index) to work on until there are none and return a Vec of the results
+-        let next_i = AtomicUsize::new(0);
+-        let mut results: Vec<(usize, Result<ComponentLayer>)> = std::thread::scope(|s| {
+-            (0..num_workers)
+-                .map(|_| {
+-                    s.spawn(|| {
+-                        let mut results = Vec::new();
+-                        loop {
+-                            let i = next_i.fetch_add(1, Ordering::Relaxed);
+-                            if i >= components.len() {
+-                                break;
+-                            }
+-                            let (name, component) = components[i];
+-                            let result = self
+-                                .write_component_layer(oci_dir, name, component)
+-                                .with_context(|| format!("adding component {name}"));
+-                            results.push((i, result));
+-                        }
+-                        results
+-                    })
+-                })
+-                // force map() above to evaluate and thus spawn the threads
+-                .collect::<Vec<_>>()
+-                .into_iter()
+-                // join threads and flatten their results into a single Vec
+-                // SAFETY: a thread panic here would be a bug somewhere in our code (...or a dep)
+-                .flat_map(|h| h.join().expect("worker thread panicked"))
+-                .collect()
+-        });
++        // OHOS: avoid clone() syscall which triggers SIGSYS.
++        // Process layers sequentially instead of spawning worker threads.
++        let mut results: Vec<(usize, Result<ComponentLayer>)> =
++            Vec::with_capacity(components.len());
++        for (i, (name, component)) in components.iter().enumerate() {
++            let result = self
++                .write_component_layer(oci_dir, name, component)
++                .with_context(|| format!("adding component {name}"));
++            results.push((i, result));
++        }
+ 
+         // sort back based on index for reproducible builds
+         results.sort_by_key(|(idx, _)| *idx);
