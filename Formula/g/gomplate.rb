@@ -12,8 +12,7 @@ class Gomplate < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cda20e598f953069c3389610c40130fbb1bbab384e8feb065d0f293506e6ffe0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ddb59725fc62c04a15867e671961380e68c1abd54503455d8c45fd0ed8de548"
   end
 
   depends_on "go" => :build
