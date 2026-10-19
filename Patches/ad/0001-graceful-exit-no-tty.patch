@@ -1,0 +1,58 @@
+--- a/crates/ninep/src/sync/server.rs	2026-10-16 04:23:32.609812656 +0800
++++ b/crates/ninep/src/sync/server.rs	2026-10-16 04:23:32.701815781 +0800
+@@ -50,7 +50,7 @@
+     }
+ }
+ 
+-fn unix_socket(path: impl Into<PathBuf>) -> Socket {
++fn unix_socket(path: impl Into<PathBuf>) -> Option<Socket> {
+     let path = path.into();
+     if let Some(dir) = path.parent() {
+         let _ = fs::create_dir_all(dir);
+@@ -61,9 +61,9 @@
+     // start a second file server with the same name then it'll remove the socket
+     // for the first.
+     let _ = fs::remove_file(&path);
+-    let listener = UnixListener::bind(&path).unwrap();
++    let listener = UnixListener::bind(&path).ok()?;
+ 
+-    Socket { path, listener }
++    Some(Socket { path, listener })
+ }
+ 
+ fn tcp_socket(port: u16) -> TcpListener {
+@@ -193,7 +193,10 @@
+     /// creates its socket in the known default [socket_dir].
+     pub fn serve_socket_with_custom_path(mut self, socket_path: PathBuf) -> JoinHandle<()> {
+         spawn(move || {
+-            let sock = unix_socket(socket_path);
++            let sock = match unix_socket(socket_path) {
++                Some(s) => s,
++                None => return,
++            };
+ 
+             for stream in sock.listener.incoming() {
+                 let stream = stream.unwrap();
+--- a/src/main.rs	2026-10-16 04:23:32.609812656 +0800
++++ b/src/main.rs	2026-10-16 04:23:32.701815781 +0800
+@@ -6,7 +6,7 @@
+ use ninep::{sansio::server::socket_dir, sync::client::UnixClient};
+ use std::{
+     env, fmt, fs,
+-    io::{self, Read, stdin},
++    io::{self, IsTerminal, Read, stdin},
+     path::PathBuf,
+     process::exit,
+ };
+@@ -37,6 +37,11 @@
+         CliAction::RmSockets => return remove_open_sockets(),
+     };
+ 
++    if !io::stdout().is_terminal() {
++        eprintln!("ad: no tty available");
++        exit(1);
++    }
++
+     let log_buffer = LogBuffer::default();
+     let builder = tracing_subscriber::fmt()
+         .compact()

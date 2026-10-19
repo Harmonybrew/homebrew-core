@@ -4,6 +4,7 @@ class Ad < Formula
   url "https://github.com/sminez/ad/archive/refs/tags/0.4.0.tar.gz"
   sha256 "e35cf1030bc24bf336066fcd367e8a022d097357b896cb316183993951d4ffb8"
   license "MIT"
+  revision 1
   head "https://github.com/sminez/ad.git", branch: "develop"
 
   bottle do
@@ -14,6 +15,15 @@ class Ad < Formula
   depends_on "rust" => :build
 
   deny_network_access!
+
+  # OpenHarmony: Unix domain sockets are not supported and /tmp is read-only,
+  # causing the 9p server thread to panic on bind. Also guard against panicking
+  # when stdout is not a terminal (e.g. headless/CI environments).
+  if OS.ohos?
+    patch do
+      file "Patches/ad/0001-graceful-exit-no-tty.patch"
+    end
+  end
 
   def fetch
     system "cargo", "fetch", *std_cargo_fetch_args
