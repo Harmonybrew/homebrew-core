@@ -1,0 +1,13 @@
+diff --git a/src/scan.rs b/src/scan.rs
+--- a/src/scan.rs
++++ b/src/scan.rs
+@@ -94,5 +94,9 @@ pub fn read_xattrs(rootfs: &Dir, fs_path: &str) -> anyhow::Result<Vec<(String, V
+         if key == OsStr::new("security.selinux") {
+             continue;
+         }
++        // OHOS: HMDFS sets security.hmmac on all files; reading it returns EINVAL
++        if key == OsStr::new("security.hmmac") {
++            continue;
++        }
+ 
+         // Technically, keeping the key as OsStr would be more correct,

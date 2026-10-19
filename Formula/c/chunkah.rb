@@ -4,11 +4,7 @@ class Chunkah < Formula
   url "https://github.com/coreos/chunkah/releases/download/v0.7.1/chunkah-0.7.1.tar.gz"
   sha256 "12c0101532e4c65cd63244f28ed801296df9d0a7302e3646026387f684fb690b"
   license "Apache-2.0"
-  revision 1
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "82f38b81ed8c13f1a5791e1cddaa12ebe706c51d7cd19ab4f6da1ee83a326f07"
-  end
+  revision 2
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
@@ -23,6 +19,11 @@ class Chunkah < Formula
   # parallel layer writing. Process layers sequentially instead.
   patch do
     file "Patches/chunkah/0001-sequential-layer-writing.patch"
+  end if OS.ohos?
+
+  # OHOS: HMDFS sets security.hmmac on all files; reading it returns EINVAL.
+  patch do
+    file "Patches/chunkah/0001-skip-security-hmmac-xattr.patch"
   end if OS.ohos?
 
   resource "homebrew-test-rootfs", :test do
