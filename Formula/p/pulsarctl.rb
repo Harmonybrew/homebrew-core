@@ -19,7 +19,7 @@ class Pulsarctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "84322667aee1ad00470d7ac7255e478a80e4acd079e4d814845696c9855bd51a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c603eb52913508712b48306d871f8ff05370dd7f65dc797c0df1036fe903a59"
   end
 
   depends_on "go" => :build
