@@ -11,7 +11,7 @@ class Snobol4 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "210c7d415eddb088f85089ce1857a9bf2790c75f40b94bfe2906beca973186e3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "029228dd6ab6cbd85a389a7b31361b4406800043baa53ddeed36d38bb16dd1a3"
   end
 
   depends_on "openssl@4"
