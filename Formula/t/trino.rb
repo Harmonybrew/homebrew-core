@@ -8,7 +8,7 @@ class Trino < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "370e9fe7ae7d1d0045ef1a67a35be33f3777561a8800750b1161aa1c48f85bf2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "508686890196c9cc2ed443ccd65b9635390b4dda6ae44e6d66ff6e424c70127d"
   end
 
   depends_on "go" => :build
