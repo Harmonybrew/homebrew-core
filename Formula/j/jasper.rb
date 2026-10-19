@@ -4,7 +4,7 @@ class Jasper < Formula
   url "https://github.com/jasper-software/jasper/releases/download/version-4.2.9/jasper-4.2.9.tar.gz"
   sha256 "f71cf643937a5fcaedcfeb30a22ba406912948ad4413148214df280afc425454"
   license "JasPer-2.0"
-  revision 1
+  revision 2
   compatibility_version 1
 
   livecheck do
@@ -21,9 +21,13 @@ class Jasper < Formula
   depends_on "jpeg-turbo"
 
   if OS.ohos?
-    # OHOS: tmpfile() is broken (returns ENOENT). Use jpeg_mem_src() instead.
+    # OHOS: tmpfile() is broken (returns ENOENT). Use jpeg_mem_src/jpeg_mem_dest
+    # instead.
     patch do
       file "Patches/jasper/0001-replace-tmpfile-with-jpeg-mem-src.patch"
+    end
+    patch do
+      file "Patches/jasper/0002-replace-tmpfile-in-jpg-enc.patch"
     end
   end
 
