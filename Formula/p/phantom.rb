@@ -6,7 +6,7 @@ class Phantom < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "80f46ccf9432bfdf30565a2178fac48f368dd3d7b625487b93e16fe69c9596f9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aeccd2637c6be818f5e7e6fca8d9ac6c305f132847ee9b2604ce8615be2bb1dd"
   end
 
   depends_on "node"
