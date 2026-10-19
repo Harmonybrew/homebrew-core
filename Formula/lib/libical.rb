@@ -1,8 +1,8 @@
 class Libical < Formula
   desc "Implementation of iCalendar protocols and data formats"
   homepage "https://libical.github.io/libical/"
-  url "https://github.com/libical/libical/releases/download/v4.0.6/libical-4.0.6.tar.gz"
-  sha256 "2e3729cb69c282d3bb17a8d2b198af6e4bc7502fd3621c9adf573921fe9dceb0"
+  url "https://github.com/libical/libical/releases/download/v4.0.7/libical-4.0.7.tar.gz"
+  sha256 "47c05bc96e41416578cf1803bb2ba3f8d292cb17d5ac2fca539dee922bae8a94"
   license any_of: ["LGPL-2.1-or-later", "MPL-2.0"]
   compatibility_version 1
 
@@ -12,7 +12,7 @@ class Libical < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "af507aa22071be8bbefcb017ce3456517a086cca9fb7e3d1caf9c4d77c972abd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "294ed59eaeef4687c4f84ebc1afbdbe8904de4e8265d25297380341b3f55c1da"
   end
 
   depends_on "cmake" => :build
@@ -28,17 +28,6 @@ class Libical < Formula
   end
 
   deny_network_access!
-
-  if OS.ohos?
-    # libical 4.0.6 uses both the plain and the keyword signature of
-    # target_link_libraries for the `ical` target. On OHOS, FindThreads sets
-    # CMAKE_THREAD_LIBS_INIT to "-lpthread", so the plain signature is
-    # registered first and CMake rejects the later PRIVATE use. Backport the
-    # upstream fix, which uses a keyword everywhere.
-    patch do
-      file "Patches/libical/0001-fix-target-link-libraries-keyword.patch"
-    end
-  end
 
   def install
     args = %W[
