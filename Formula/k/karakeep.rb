@@ -1,13 +1,12 @@
 class Karakeep < Formula
   desc "CLI tool for self-hostable bookmark-everything app karakeep"
   homepage "https://karakeep.app/"
-  url "https://registry.npmjs.org/@karakeep/cli/-/cli-0.33.2.tgz"
-  sha256 "ec8981153d3348f5b5553141494b37f5d967ba207eafb050affaa6b15d0d0e5c"
+  url "https://registry.npmjs.org/@karakeep/cli/-/cli-0.34.0.tgz"
+  sha256 "0cccbeb191bcda965da89b0ad3e6b025bfe637cda27ee49187ac715306558c6f"
   license "AGPL-3.0-only"
-  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4cc14ee4f413f4480f1246576be5b8430da461a133beb4a64d546358e47a3ef1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3095162077450f56a4ccd93acfbbb84ec246700264b8f796d93d438a69b63bba"
   end
 
   depends_on "node"
