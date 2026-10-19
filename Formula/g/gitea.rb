@@ -13,7 +13,7 @@ class Gitea < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "92305ecd793b7bb42ee5ed085f7fb0d2e392aa17788a5e69341a02e45181ff4c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c61f3ac40047dc27725942acca9ffe91e06129573a345e273d1e424dd6173a9a"
   end
 
   head do
