@@ -12,6 +12,10 @@ class Ahcpd < Formula
     regex(/href=.*?ahcpd[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d266cef7ffeb04d2408f729c31dac5620ee92c33d2228c6b43cb5da90370f1b"
+  end
+
   allow_network_access! :test
 
   def install
