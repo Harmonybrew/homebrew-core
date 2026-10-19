@@ -7,8 +7,7 @@ class Dbmate < Formula
   head "https://github.com/amacneil/dbmate.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "742e5021d19c821e88ff8346aa574ee855e01205b5cb07eed5046a15822e0b76"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "197628200e87f4051a2e598ca6fa61abd4a4b46f7aab2628a95b8593850e688c"
   end
 
   depends_on "go" => :build
