@@ -5,7 +5,7 @@ class Ahcpd < Formula
   mirror "https://deb.debian.org/debian/pool/main/a/ahcpd/ahcpd_0.53.orig.tar.gz"
   sha256 "a4622e817d2b2a9b878653f085585bd57f3838cc546cca6028d3b73ffcac0d52"
   license "MIT"
-  revision 1
+  revision 2
 
   livecheck do
     url "https://www.irif.fr/~jch/software/files/"
@@ -17,6 +17,15 @@ class Ahcpd < Formula
   end
 
   allow_network_access! :test
+
+  if OS.ohos?
+    # OpenHarmony: adjtimex() is blocked by the kernel security policy (SIGSYS),
+    # crashing the daemon at startup. Disable HAVE_ADJTIMEX on OHOS so ntp_sync()
+    # falls back to upstream's no-NTP-sync code path.
+    patch do
+      file "Patches/ahcpd/0001-disable-adjtimex-on-ohos.patch"
+    end
+  end
 
   def install
     args = ["PREFIX=", "TARGET=#{prefix}"]
