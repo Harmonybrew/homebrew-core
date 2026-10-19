@@ -7,8 +7,7 @@ class Wails < Formula
   head "https://github.com/wailsapp/wails.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "27ca07ff2ba330a01e6b11155ee358c07ac009a97bd2590e9123327e07688db4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "845e6687271ad55bca195713a86f5cee354c6330ff707ecc946cbc70f252fd3e"
   end
 
   depends_on "go"
