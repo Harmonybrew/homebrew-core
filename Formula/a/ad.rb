@@ -8,8 +8,7 @@ class Ad < Formula
   head "https://github.com/sminez/ad.git", branch: "develop"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4ab36d10b9a5fa0f5d850de427a539b142ec442bdfa60ef89d89b8a03da2a53"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ed68930b47b97c50224c82ff3719b9c26dbe590e9a214be7bef3e883e0561ab"
   end
 
   depends_on "rust" => :build
