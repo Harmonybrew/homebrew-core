@@ -1,10 +1,9 @@
 class Snobol4 < Formula
   desc "String oriented and symbolic programming language"
   homepage "https://www.regressive.org/snobol4/"
-  url "https://ftp.regressive.org/snobol/snobol4-2.3.4.tar.gz"
-  sha256 "702f73b4107438bd251ebc253d335994f37bb40379242360d876e2de6dc03f78"
+  url "https://ftp.regressive.org/snobol/snobol4-2.3.5.tar.gz"
+  sha256 "07154314d458be00936b1dd8592a32be25d5b8fc27e6bf1b73ada904886e86e2"
   license "BSD-2-Clause"
-  revision 1
 
   livecheck do
     url "https://ftp.regressive.org/snobol/"
@@ -12,7 +11,7 @@ class Snobol4 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "210c7d415eddb088f85089ce1857a9bf2790c75f40b94bfe2906beca973186e3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "029228dd6ab6cbd85a389a7b31361b4406800043baa53ddeed36d38bb16dd1a3"
   end
 
   depends_on "openssl@4"
