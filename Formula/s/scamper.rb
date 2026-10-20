@@ -11,7 +11,7 @@ class Scamper < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "014dc874af8c834b1213553a166fb4034703212740a902f13b91762ebad91da3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d762599e8e1ad4a0d15b74bee5f102d5ca7f41c0cc21c1c98efae778a7855f3f"
   end
 
   depends_on "pkgconf" => :build
