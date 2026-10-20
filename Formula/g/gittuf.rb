@@ -7,8 +7,7 @@ class Gittuf < Formula
   head "https://github.com/gittuf/gittuf.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b037308ff001fe2042f905b897263e3a30e417ec54bcaa55fbb0432e39988a06"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c87943bc27c647bc097a7aa35b5266c10915763dd522792dbbcdcfea7d9537b9"
   end
 
   depends_on "go" => :build
