@@ -1,10 +1,9 @@
 class VaultCli < Formula
   desc "Subversion-like utility to work with Jackrabbit FileVault"
   homepage "https://jackrabbit.apache.org/filevault/index.html"
-  url "https://search.maven.org/remotecontent?filepath=org/apache/jackrabbit/vault/vault-cli/4.2.0/vault-cli-4.2.0-bin.tar.gz"
-  sha256 "a8f8ef02b6b50fd4227ad320490a55cfd78630ff2c902f4af7b0be38dda36f68"
+  url "https://search.maven.org/remotecontent?filepath=org/apache/jackrabbit/vault/vault-cli/4.3.0/vault-cli-4.3.0-bin.tar.gz"
+  sha256 "86aabecc10c28b8df19e842f8a3133ceb724e39682898e14cd3094007f99c942"
   license "Apache-2.0"
-  revision 1
   head "https://github.com/apache/jackrabbit-filevault.git", branch: "master"
 
   livecheck do
