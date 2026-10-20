@@ -1,13 +1,13 @@
 class Vacuum < Formula
   desc "World's fastest OpenAPI & Swagger linter"
   homepage "https://quobix.com/vacuum/"
-  url "https://github.com/daveshanley/vacuum/archive/refs/tags/v0.33.1.tar.gz"
-  sha256 "9e39d260176f77868c7c97c745e35460af5c3380379915db2bbc0f60de272f84"
+  url "https://github.com/daveshanley/vacuum/archive/refs/tags/v0.33.2.tar.gz"
+  sha256 "da6199101310cd3d15faa9c8cc51fac0a16d052f98dd4af0474707a0547f1277"
   license "MIT"
   head "https://github.com/daveshanley/vacuum.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "af9fc29aae318bfaec79b1930400334512185c88bcc196eb3c5614964380e9bd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f336f5875832ba13563eccd0daaff7f17ff1a4b516902b888a316c0a03c9ecde"
   end
 
   depends_on "go" => :build
