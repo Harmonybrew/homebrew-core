@@ -4,20 +4,23 @@ class Committed < Formula
   url "https://github.com/crate-ci/committed/archive/refs/tags/v1.1.11.tar.gz"
   sha256 "416aab32bf0cc2012259ee3ba264f3db0493164272694c6c4bef15e9258d4244"
   license any_of: ["Apache-2.0", "MIT"]
+  revision 1
   head "https://github.com/crate-ci/committed.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6374a13ac556a0f8d5a672ff452432877298e8b2f291c9a830ad0251ec0f20b3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2809ef471c1c31f233be7adf42ba2c54e69fa9beea840be3ef2fcbf1f208ff1e"
   end
 
   depends_on "rust" => :build
 
   on_linux do
-    # Harmonybrew: OHOS builds keep zlib so the evaluated dependencies and the
-    # existing bottle stay unchanged; upstream uses zlib-ng-compat elsewhere.
-    depends_on "zlib" if OS.ohos?
-    depends_on "zlib-ng-compat" unless OS.ohos?
+    depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
