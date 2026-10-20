@@ -11,7 +11,7 @@ class Gradle < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "304754c56db2bc176dbdb842551945d9c634dd60a49d6ecec7451299a0e0c656"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "35decd7e8449cf5a2044c8c0cf9c2e5c29a56dabe8c77f364b9b7040bf5cad3f"
   end
 
   depends_on "gradle-completion"
