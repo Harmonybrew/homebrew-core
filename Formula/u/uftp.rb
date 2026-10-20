@@ -11,8 +11,7 @@ class Uftp < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "26c7292439a1b33dbc952339de84d7289b6c87856083a7cf3581cc4ee57897cd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8fee54077c8762a97921c7ade325444d4265607c207c5040005a154d27a98b67"
   end
 
   depends_on "openssl@4"
