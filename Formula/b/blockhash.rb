@@ -8,14 +8,19 @@ class Blockhash < Formula
   head "https://github.com/commonsmachinery/blockhash.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed9eb9bdc40c61703136dbf1e5efc46952bdfa3a3551cdcd474a54cded75187a"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fdcb7081e99d174ed3a1ade0d0ad3ac6fe103e0b8b48aa94dd0bdc736a3b9224"
   end
 
   depends_on "pkgconf" => :build
   depends_on "imagemagick"
 
   uses_from_macos "python" => :build
+
+  resource "homebrew-testdata", :test do
+    url "https://raw.githubusercontent.com/commonsmachinery/blockhash/ce08b465b658c4e886d49ec33361cee767f86db6/testdata/clipper_ship.jpg"
+    sha256 "a9f6858876adadc83c8551b664632a9cf669c2aea4fec0c09d81171cc3b8a97f"
+  end
 
   def install
     system "python3", "./waf", "configure", "--prefix=#{prefix}"
@@ -31,11 +36,6 @@ class Blockhash < Formula
   end
 
   test do
-    resource "homebrew-testdata" do
-      url "https://raw.githubusercontent.com/commonsmachinery/blockhash/ce08b465b658c4e886d49ec33361cee767f86db6/testdata/clipper_ship.jpg"
-      sha256 "a9f6858876adadc83c8551b664632a9cf669c2aea4fec0c09d81171cc3b8a97f"
-    end
-
     resource("homebrew-testdata").stage testpath
     hash = "00007ff07ff07fe07fe67ff07560600077fe701e7f5e000079fd40410001ffff"
     result = shell_output("#{bin}/blockhash #{testpath}/clipper_ship.jpg")
