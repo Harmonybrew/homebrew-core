@@ -6,7 +6,7 @@ class Commitlint < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d298525f96f13b3a7ab2591913857da8562c4d5c36cd2902e79815f262428c8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2eeb74af004c48d815b8deaa610e8671f114062b171e704072424fa476786471"
   end
 
   depends_on "node"
