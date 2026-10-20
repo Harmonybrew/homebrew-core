@@ -7,7 +7,7 @@ class Chunkah < Formula
   revision 3
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "753f68714c105388bec10873acd30053cd4b4cad41503c81057624d66b5448c6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "affda322fe7eaa72f93f6d6b54c10a8d3b32ee05f9e5a0ec6c6c24bc3710ce68"
   end
 
   depends_on "pkgconf" => :build
