@@ -8,8 +8,8 @@ class Blockhash < Formula
   head "https://github.com/commonsmachinery/blockhash.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed9eb9bdc40c61703136dbf1e5efc46952bdfa3a3551cdcd474a54cded75187a"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fdcb7081e99d174ed3a1ade0d0ad3ac6fe103e0b8b48aa94dd0bdc736a3b9224"
   end
 
   depends_on "pkgconf" => :build
