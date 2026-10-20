@@ -1,12 +1,12 @@
 class Commitlint < Formula
   desc "Lint commit messages according to a commit convention"
   homepage "https://commitlint.js.org/#/"
-  url "https://registry.npmjs.org/commitlint/-/commitlint-21.2.3.tgz"
-  sha256 "4eec37fb1f5b6cbac943c03ab4c2ef622326adbe521edff71dfeb32246d1539b"
+  url "https://registry.npmjs.org/commitlint/-/commitlint-21.2.4.tgz"
+  sha256 "2943f4661aefbe10ccdb2a5da1b795e92b475a821eece7a687094a100619b4b6"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d298525f96f13b3a7ab2591913857da8562c4d5c36cd2902e79815f262428c8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2eeb74af004c48d815b8deaa610e8671f114062b171e704072424fa476786471"
   end
 
   depends_on "node"
