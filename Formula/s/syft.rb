@@ -7,7 +7,7 @@ class Syft < Formula
   head "https://github.com/anchore/syft.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b1853e636cb364422442a3538fec9bcac4a48ac74774397c8df488113a74afc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "120ea143a8323d31dee68329b7b4d3893b9092d067895994be99f1745837d689"
   end
 
   depends_on "go" => :build
