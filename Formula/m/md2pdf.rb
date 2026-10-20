@@ -1,14 +1,13 @@
 class Md2pdf < Formula
   desc "CLI utility that generates PDF from Markdown"
   homepage "https://github.com/solworktech/md2pdf"
-  url "https://github.com/solworktech/md2pdf/archive/refs/tags/v2.2.21.tar.gz"
-  sha256 "7808fa6d19643889feb058a3cb4fcca85d6872722f8800eed1c62e4877086858"
+  url "https://github.com/solworktech/md2pdf/archive/refs/tags/v2.2.23.tar.gz"
+  sha256 "ceddde22e16d70b018919759fbc393f91accacea748bcd3469f840535e33bd86"
   license "MIT"
   head "https://github.com/solworktech/md2pdf.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbffc9355ae924d0a20b7db03b9833fb82b34b6814b8e0429559e032279ac028"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "804ebc14a2e38a16b0b79c3cdf6849e6e9eb6f5f511baf1acd7975ec5dbb1237"
   end
 
   depends_on "go" => :build
