@@ -7,8 +7,7 @@ class Aide < Formula
   revision 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb6468e158690ee00b5bd8d39a85d0d68dc4cc3946db6752be9f078ad531ef0d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "74d680a03570610be01e0c54c202bf06587e001d9bf435466aba53f48cd22af2"
   end
 
   head do
