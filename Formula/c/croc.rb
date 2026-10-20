@@ -1,14 +1,13 @@
 class Croc < Formula
   desc "Securely send things from one computer to another"
   homepage "https://github.com/schollz/croc"
-  url "https://github.com/schollz/croc/archive/refs/tags/v11.5.4.tar.gz"
-  sha256 "16910b594704b40e9df35eb3bc637db675fe3d770a4588bd32b5a12c5ff174ff"
+  url "https://github.com/schollz/croc/archive/refs/tags/v11.5.5.tar.gz"
+  sha256 "1263e430cd62654438c9724072b7d5587e9930ca0e687d65b3dd8917ec0141df"
   license "MIT"
   head "https://github.com/schollz/croc.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0825cb8d76be6a4fc9dc96bf756373ff059e3f38eede6749c662a8867d85c01"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bac7f8f11074f0394f8aae85d247f4cf7402cf13872413af77cc77f12b341a56"
   end
 
   depends_on "go" => :build
