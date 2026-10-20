@@ -7,7 +7,7 @@ class Opa < Formula
   head "https://github.com/open-policy-agent/opa.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e77c0cae4e95089d64c670a603b55aa59c07a19e88a9b236ba7248211e3d8720"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "05035972241d063c55e5e0c48a89b477ee693514cced631ecccac08b2e581f15"
   end
 
   depends_on "go" => :build
