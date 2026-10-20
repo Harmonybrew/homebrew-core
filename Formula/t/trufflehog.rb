@@ -1,14 +1,14 @@
 class Trufflehog < Formula
   desc "Find and verify credentials"
   homepage "https://trufflesecurity.com/"
-  url "https://github.com/trufflesecurity/trufflehog/archive/refs/tags/v3.99.2.tar.gz"
-  sha256 "acce1a028575040a7ff95456111fd5ea4c7c4282ac55705de10b7fa52c7a37b3"
+  url "https://github.com/trufflesecurity/trufflehog/archive/refs/tags/v3.99.3.tar.gz"
+  sha256 "b981b6e08f487de94e72aa498bc2af18049bcc9a3db7f5ebebb647aaf8c9c873"
   # upstream license ask, https://github.com/trufflesecurity/trufflehog/issues/1446
   license "AGPL-3.0-only"
   head "https://github.com/trufflesecurity/trufflehog.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "145fbf959c2b434738c396712d42c66c5cac548b222d248a67d1d0f69dda10b3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5e18f030a7072e9a93ae59558a1a8b12afc65b1d65be1716ad84e0b0cac3140"
   end
 
   depends_on "go" => :build
