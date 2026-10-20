@@ -7,7 +7,7 @@ class SonarScanner < Formula
   head "https://github.com/SonarSource/sonar-scanner-cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "02020c0bb0d29b4e56cf9d82b60c08d682b9e4fa41e63e25fb3df572e5f3c2d6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "38e35af020d77cd6a2fa7ea1e30bd7d88c6389e73147b11ce3e95bc8965a212c"
   end
 
   depends_on "openjdk"
