@@ -7,7 +7,7 @@ class Vacuum < Formula
   head "https://github.com/daveshanley/vacuum.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "af9fc29aae318bfaec79b1930400334512185c88bcc196eb3c5614964380e9bd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f336f5875832ba13563eccd0daaff7f17ff1a4b516902b888a316c0a03c9ecde"
   end
 
   depends_on "go" => :build
