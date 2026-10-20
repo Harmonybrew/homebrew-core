@@ -24,7 +24,22 @@
  }
  
  static void
-@@ -838,12 +843,17 @@
+@@ -655,7 +660,13 @@
+ static void *
+ nogvl_fdopendir(void *fd)
+ {
+-    return fdopendir((int)(VALUE)fd);
++    DIR *dirp;
++
++    do {
++        dirp = fdopendir((int)(VALUE)fd);
++    } while (!dirp && errno == EINTR);
++
++    return dirp;
+ }
+ 
+ /*
+@@ -838,12 +849,17 @@
  static void *
  nogvl_readdir(void *dir)
  {
@@ -48,3 +63,40 @@
  }
  
  # define READDIR(dir, enc) IO_WITHOUT_GVL(nogvl_readdir, (void *)(dir))
+@@ -1894,7 +1910,11 @@
+                                O_DIRECTORY|
+ #  endif /* O_DIRECTORY */
+                                0);
+-    int fd = openat(oaa->basefd, oaa->path, opendir_flags);
++    int fd;
++
++    do {
++        fd = openat(oaa->basefd, oaa->path, opendir_flags);
++    } while (fd < 0 && errno == EINTR);
+ 
+     dirp = fd >= 0 ? fdopendir(fd) : 0;
+     if (!dirp) {
+@@ -1902,7 +1922,11 @@
+ 
+         switch (gc_for_fd_with_gvl(e)) {
+           default:
+-            if (fd < 0) fd = openat(oaa->basefd, oaa->path, opendir_flags);
++            if (fd < 0) {
++                do {
++                    fd = openat(oaa->basefd, oaa->path, opendir_flags);
++                } while (fd < 0 && errno == EINTR);
++            }
+             if (fd >= 0) dirp = fdopendir(fd);
+             if (dirp) return dirp;
+ 
+@@ -1914,7 +1938,9 @@
+         }
+     }
+ #else  /* !USE_OPENDIR_AT */
+-    dirp = opendir(oaa->path);
++    do {
++        dirp = opendir(oaa->path);
++    } while (!dirp && errno == EINTR);
+     if (!dirp && gc_for_fd_with_gvl(errno))
+         dirp = opendir(oaa->path);
+ #endif /* !USE_OPENDIR_AT */
