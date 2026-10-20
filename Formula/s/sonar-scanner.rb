@@ -1,14 +1,13 @@
 class SonarScanner < Formula
   desc "Launcher to analyze a project with SonarQube"
   homepage "https://docs.sonarqube.org/latest/analysis/scan/sonarscanner/"
-  url "https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-8.1.0.6389.zip"
-  sha256 "ab76ab3c360025e9108be5b55be066f304a164f8b2850d2f2f333915db51bc1b"
+  url "https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-8.2.0.6438.zip"
+  sha256 "2f1f412ad4c36d23266371367e13214fea03add397fb789bbb3282fdc9fb1372"
   license "LGPL-3.0-or-later"
-  revision 1
   head "https://github.com/SonarSource/sonar-scanner-cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "02020c0bb0d29b4e56cf9d82b60c08d682b9e4fa41e63e25fb3df572e5f3c2d6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "38e35af020d77cd6a2fa7ea1e30bd7d88c6389e73147b11ce3e95bc8965a212c"
   end
 
   depends_on "openjdk"
