@@ -6,7 +6,7 @@ class PortableRuby < PortableFormula
   url "https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.7.tar.gz"
   sha256 "911ace20f90d068ca0e4dda6d0e4f0f81e52e52f2dd4f4004c721e253412e82d"
   license "Ruby"
-  revision 2
+  revision 3
 
   # This regex restricts matching to versions other than X.Y.0.
   livecheck do
@@ -78,6 +78,15 @@ class PortableRuby < PortableFormula
   if OS.ohos?
     patch do
       file "Patches/ruby/0004-file-symlink-retry-eintr.patch"
+    end
+  end
+
+  # OHOS: statx(2)/stat(2) and the glob opener (openat(2)/fdopendir(3)) are not
+  # retried on EINTR either, so File.stat and Dir.glob/Dir[] can fail the same
+  # way on hmdfs.
+  if OS.ohos?
+    patch do
+      file "Patches/ruby/0005-stat-glob-retry-eintr.patch"
     end
   end
 
