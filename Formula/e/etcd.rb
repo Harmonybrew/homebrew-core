@@ -5,16 +5,20 @@ class Etcd < Formula
       tag:      "v3.7.2",
       revision: "68c065e562994b89e333e77b039ad066f933c586"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/etcd-io/etcd.git", branch: "main"
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c12612dc9cb49b475684024d2154afce6516a05497c465f23a4bcfa3815390e"
-  end
 
   depends_on "go" => :build
 
   # `test do` block runs a local etcd server
   allow_network_access! :test
+
+  # OHOS hmdfs returns EPERM for fallocate; fall back to ftruncate
+  if OS.ohos?
+    patch do
+      file "Patches/etcd/0001-fallocate-fallback-to-ftruncate-on-EPERM.patch"
+    end
+  end
 
   def fetch
     system "go", "mod", "download"
