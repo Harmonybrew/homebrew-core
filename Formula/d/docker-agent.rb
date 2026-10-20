@@ -7,7 +7,7 @@ class DockerAgent < Formula
   head "https://github.com/docker/docker-agent.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d16c524616f878ff2d8e58f2bd6209760a8f4ce3afaff07fa8370a5512fc1a1c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b76d8a4422021f6fe3b075b46302631433da196448fcf27dd3de7b4a64baa11e"
   end
 
   depends_on "go" => :build
