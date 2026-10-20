@@ -16,6 +16,12 @@ class CargoGenerate < Formula
   depends_on "cmake" => :build if OS.ohos?
   depends_on "rust" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     # HarmonyOS/superenv breaks the `-O0` that aws-lc-sys needs to build its
     # CPU Jitter RNG, so build without that entropy source.
