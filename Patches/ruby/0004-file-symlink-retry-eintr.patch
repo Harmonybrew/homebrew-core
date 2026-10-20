@@ -1,0 +1,12 @@
+--- a/file.c
++++ b/file.c
+@@ -3309,7 +3309,8 @@
+     from = rb_str_encode_ospath(from);
+     to = rb_str_encode_ospath(to);
+ 
+-    if (symlink(StringValueCStr(from), StringValueCStr(to)) < 0) {
++    while (symlink(StringValueCStr(from), StringValueCStr(to)) < 0) {
++        if (errno == EINTR) continue;
+         sys_fail2(from, to);
+     }
+     return INT2FIX(0);

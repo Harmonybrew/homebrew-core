@@ -6,7 +6,7 @@ class PortableRuby < PortableFormula
   url "https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.7.tar.gz"
   sha256 "911ace20f90d068ca0e4dda6d0e4f0f81e52e52f2dd4f4004c721e253412e82d"
   license "Ruby"
-  revision 1
+  revision 2
 
   # This regex restricts matching to versions other than X.Y.0.
   livecheck do
@@ -59,6 +59,25 @@ class PortableRuby < PortableFormula
   if OS.ohos?
     patch do
       file "Patches/ruby/0001-add-target-os.patch"
+    end
+  end
+
+  # OHOS: Ruby's dir.c retries EINTR for read(2)/write(2) but not for
+  # opendir(3)/readdir(3), so a SIGCHLD delivered while hmdfs is serving a
+  # directory read fails the whole Dir operation with Errno::EINTR.
+  # https://atomgit.com/Harmonybrew/homebrew-core/issues/45
+  if OS.ohos?
+    patch do
+      file "Patches/ruby/0003-dir-retry-eintr.patch"
+    end
+  end
+
+  # OHOS: symlink(2) is not retried on EINTR either, so `brew link` can fail
+  # with "Interrupted system call @ rb_file_s_symlink" after a successful pour.
+  # https://atomgit.com/Harmonybrew/brew/issues/10
+  if OS.ohos?
+    patch do
+      file "Patches/ruby/0004-file-symlink-retry-eintr.patch"
     end
   end
 

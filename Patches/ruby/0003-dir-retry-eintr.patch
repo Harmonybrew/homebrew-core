@@ -1,0 +1,50 @@
+--- a/dir.c
++++ b/dir.c
+@@ -553,8 +553,13 @@
+ nogvl_opendir(void *ptr)
+ {
+     const char *path = ptr;
++    DIR *dir;
+ 
+-    return opendir(path);
++    do {
++        dir = opendir(path);
++    } while (!dir && errno == EINTR);
++
++    return dir;
+ }
+ 
+ static DIR *
+@@ -568,7 +573,7 @@
+         return IO_WITHOUT_GVL(nogvl_opendir, u.out);
+     }
+     else
+-        return opendir(path);
++        return nogvl_opendir((void *)path);
+ }
+ 
+ static void
+@@ -838,12 +843,17 @@
+ static void *
+ nogvl_readdir(void *dir)
+ {
+-    rb_errno_set(0);
+-    if ((dir = readdir(dir)) == NULL) {
+-        if (rb_errno())
+-            rb_thread_call_with_gvl(sys_failure, (void *)"readdir");
+-    }
+-    return dir;
++    struct dirent *dp;
++
++    do {
++        rb_errno_set(0);
++        dp = readdir(dir);
++    } while (dp == NULL && rb_errno() == EINTR);
++
++    if (dp == NULL && rb_errno())
++        rb_thread_call_with_gvl(sys_failure, (void *)"readdir");
++
++    return dp;
+ }
+ 
+ # define READDIR(dir, enc) IO_WITHOUT_GVL(nogvl_readdir, (void *)(dir))
