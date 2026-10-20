@@ -1,14 +1,13 @@
 class Klog < Formula
   desc "Command-line tool for time tracking in a human-readable, plain-text file format"
   homepage "https://klog.jotaen.net"
-  url "https://github.com/jotaen/klog/archive/refs/tags/v7.1.tar.gz"
-  sha256 "3cd6eee1adc16c2105713718e23b67d9607ac9872a0dbc31689c6051d0176ea6"
+  url "https://github.com/jotaen/klog/archive/refs/tags/v7.2.tar.gz"
+  sha256 "a11f6eb447103d9f77e02cdb37ea7fe77910835c1786f45b1760252e86672317"
   license "MIT"
   head "https://github.com/jotaen/klog.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a10070b9f552fafcc2fdce49674e0b868efd8095ae2b1766442c1f7dcdae74af"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4425cdaa76694b08e4d63752d5726505d0079ce04038de843818877d76326392"
   end
 
   depends_on "go" => :build
