@@ -8,7 +8,8 @@ class Aom < Formula
   head "https://aomedia.googlesource.com/aom.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e0d1340f434d7ba835a332775531e1f1208c3c67648bbf95485777fcfae12b7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e103308eede0782702e0239cbcc747eae59d0dfd694e6f8f8552e8c799b94e1"
   end
 
   depends_on "cmake" => :build
@@ -17,6 +18,11 @@ class Aom < Formula
 
   on_intel do
     depends_on "nasm" => :build
+  end
+
+  resource "homebrew-bus_qcif_15fps.y4m", :test do
+    url "https://media.xiph.org/video/derf/y4m/bus_qcif_15fps.y4m"
+    sha256 "868fc3446d37d0c6959a48b68906486bd64788b2e795f0e29613cbb1fa73480e"
   end
 
   allow_network_access! :test
@@ -50,11 +56,6 @@ class Aom < Formula
   end
 
   test do
-    resource "homebrew-bus_qcif_15fps.y4m" do
-      url "https://media.xiph.org/video/derf/y4m/bus_qcif_15fps.y4m"
-      sha256 "868fc3446d37d0c6959a48b68906486bd64788b2e795f0e29613cbb1fa73480e"
-    end
-
     testpath.install resource("homebrew-bus_qcif_15fps.y4m")
 
     system bin/"aomenc", "--webm",
