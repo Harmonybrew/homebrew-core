@@ -1,0 +1,182 @@
+--- a/file.c
++++ b/file.c
+@@ -1251,7 +1251,13 @@
+ no_gvl_fstat(void *data)
+ {
+     no_gvl_stat_data *arg = data;
+-    return (VALUE)fstat(arg->file.fd, arg->st);
++    int ret;
++
++    do {
++        ret = fstat(arg->file.fd, arg->st);
++    } while (ret < 0 && errno == EINTR);
++
++    return (VALUE)ret;
+ }
+ 
+ static int
+@@ -1269,7 +1275,13 @@
+ no_gvl_stat(void * data)
+ {
+     no_gvl_stat_data *arg = data;
+-    return (void *)(VALUE)STAT(arg->file.path, arg->st);
++    int ret;
++
++    do {
++        ret = STAT(arg->file.path, arg->st);
++    } while (ret < 0 && errno == EINTR);
++
++    return (void *)(VALUE)ret;
+ }
+ 
+ static int
+@@ -1317,7 +1329,13 @@
+ io_blocking_statx(void *data)
+ {
+     no_gvl_rb_io_stat_data *arg = data;
+-    return (VALUE)statx(arg->fd, arg->path, arg->flags, arg->mask, arg->stx);
++    int ret;
++
++    do {
++        ret = statx(arg->fd, arg->path, arg->flags, arg->mask, arg->stx);
++    } while (ret < 0 && errno == EINTR);
++
++    return (VALUE)ret;
+ }
+ 
+ static void *
+@@ -1502,7 +1520,13 @@
+ no_gvl_lstat(void *ptr)
+ {
+     no_gvl_stat_data *arg = ptr;
+-    return (void *)(VALUE)lstat(arg->file.path, arg->st);
++    int ret;
++
++    do {
++        ret = lstat(arg->file.path, arg->st);
++    } while (ret < 0 && errno == EINTR);
++
++    return (void *)(VALUE)ret;
+ }
+ 
+ static int
+@@ -2706,7 +2730,13 @@
+ static int
+ chmod_internal(const char *path, void *mode)
+ {
+-    return chmod(path, *(mode_t *)mode);
++    int ret;
++
++    do {
++        ret = chmod(path, *(mode_t *)mode);
++    } while (ret < 0 && errno == EINTR);
++
++    return ret;
+ }
+ 
+ /*
+@@ -3110,7 +3140,11 @@
+         }
+ # endif
+ 
+-        int result = utimensat(AT_FDCWD, path, tsp, flags);
++        int result;
++
++        do {
++            result = utimensat(AT_FDCWD, path, tsp, flags);
++        } while (result < 0 && errno == EINTR);
+ # ifdef TRY_UTIMENSAT
+         if (result < 0 && errno == ENOSYS) {
+ # ifdef AT_SYMLINK_NOFOLLOW
+@@ -3133,9 +3167,23 @@
+         tvp = tvbuf;
+     }
+ #ifdef HAVE_LUTIMES
+-    if (v->follow) return lutimes(path, tvp);
+-#endif
+-    return utimes(path, tvp);
++    if (v->follow) {
++        int result;
++
++        do {
++            result = lutimes(path, tvp);
++        } while (result < 0 && errno == EINTR);
++        return result;
++    }
++#endif
++    {
++        int result;
++
++        do {
++            result = utimes(path, tvp);
++        } while (result < 0 && errno == EINTR);
++        return result;
++    }
+ }
+ 
+ #else /* !defined(HAVE_UTIMES) */
+@@ -3279,7 +3327,8 @@
+     from = rb_str_encode_ospath(from);
+     to = rb_str_encode_ospath(to);
+ 
+-    if (link(StringValueCStr(from), StringValueCStr(to)) < 0) {
++    while (link(StringValueCStr(from), StringValueCStr(to)) < 0) {
++        if (errno == EINTR) continue;
+         sys_fail2(from, to);
+     }
+     return INT2FIX(0);
+@@ -3309,7 +3358,8 @@
+     from = rb_str_encode_ospath(from);
+     to = rb_str_encode_ospath(to);
+ 
+-    if (symlink(StringValueCStr(from), StringValueCStr(to)) < 0) {
++    while (symlink(StringValueCStr(from), StringValueCStr(to)) < 0) {
++        if (errno == EINTR) continue;
+         sys_fail2(from, to);
+     }
+     return INT2FIX(0);
+@@ -3346,8 +3396,13 @@
+ nogvl_readlink(void *ptr)
+ {
+     struct readlink_arg *ra = ptr;
++    ssize_t ret;
+ 
+-    return (void *)(VALUE)readlink(ra->path, ra->buf, ra->size);
++    do {
++        ret = readlink(ra->path, ra->buf, ra->size);
++    } while (ret < 0 && errno == EINTR);
++
++    return (void *)(VALUE)ret;
+ }
+ 
+ static ssize_t
+@@ -3397,7 +3452,13 @@
+ static int
+ unlink_internal(const char *path, void *arg)
+ {
+-    return unlink(path);
++    int ret;
++
++    do {
++        ret = unlink(path);
++    } while (ret < 0 && errno == EINTR);
++
++    return ret;
+ }
+ 
+ /*
+@@ -3431,8 +3492,13 @@
+ no_gvl_rename(void *ptr)
+ {
+     struct rename_args *ra = ptr;
++    int ret;
++
++    do {
++        ret = rename(ra->src, ra->dst);
++    } while (ret < 0 && errno == EINTR);
+ 
+-    return (void *)(VALUE)rename(ra->src, ra->dst);
++    return (void *)(VALUE)ret;
+ }
+ 
+ /*
