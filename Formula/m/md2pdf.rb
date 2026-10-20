@@ -7,8 +7,7 @@ class Md2pdf < Formula
   head "https://github.com/solworktech/md2pdf.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbffc9355ae924d0a20b7db03b9833fb82b34b6814b8e0429559e032279ac028"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "804ebc14a2e38a16b0b79c3cdf6849e6e9eb6f5f511baf1acd7975ec5dbb1237"
   end
 
   depends_on "go" => :build
