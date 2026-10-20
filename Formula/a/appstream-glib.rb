@@ -41,14 +41,7 @@ class AppstreamGlib < Formula
     depends_on "util-linux"
   end
 
-  # Historic patch that drops the linker version-script argument
-  # (`link_args : vflag`) from libappstream-glib/meson.build. Upstream has since
-  # deleted it, but existing patches must not be removed, so keep it scoped to
-  # OHOS, where it has always been applied for our build.
-  # see https://github.com/hughsie/appstream-glib/issues/258
-  if OS.ohos?
-    patch :DATA
-  end
+  deny_network_access!
 
   def install
     # Find our docbook catalog
@@ -77,17 +70,3 @@ class AppstreamGlib < Formula
     system bin/"appstream-util", "--help"
   end
 end
-
-__END__
-diff --git a/libappstream-glib/meson.build b/libappstream-glib/meson.build
-index 5f726b0..7d29ac8 100644
---- a/libappstream-glib/meson.build
-+++ b/libappstream-glib/meson.build
-@@ -136,7 +136,6 @@ asglib = shared_library(
-   dependencies : deps,
-   c_args : cargs,
-   include_directories : include_directories('..'),
--  link_args : vflag,
-   link_depends : mapfile,
-   install : true,
- )
