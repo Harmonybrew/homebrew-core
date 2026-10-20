@@ -2,8 +2,8 @@ class Vcluster < Formula
   desc "Creates fully functional virtual k8s cluster inside host k8s cluster's namespace"
   homepage "https://www.vcluster.com"
   url "https://github.com/loft-sh/vcluster.git",
-      tag:      "v0.37.3",
-      revision: "12380b58eba768bf41e50bcbb8d73a16fc46e943"
+      tag:      "v0.37.4",
+      revision: "aff96c174ff3e63dfedab993792f5e636514f8c0"
   license "Apache-2.0"
   head "https://github.com/loft-sh/vcluster.git", branch: "main"
 
