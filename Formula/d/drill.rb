@@ -4,7 +4,7 @@ class Drill < Formula
   url "https://github.com/fcsonline/drill/archive/refs/tags/0.9.1.tar.gz"
   sha256 "79e90ba78e484e15bf6cc919d0be5fdd99155ff2d5b16581539e4361191a8bc7"
   license "GPL-3.0-or-later"
-  revision 1
+  revision 2
   head "https://github.com/fcsonline/drill.git", branch: "master"
 
   bottle do
@@ -16,12 +16,6 @@ class Drill < Formula
   depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-
-  on_linux do
-    # HarmonyOS: keep the OpenSSL dependency the OHOS build has always
-    # declared; upstream dropped it when drill moved off native-tls.
-    depends_on "openssl@4" if OS.ohos? # Uses Secure Transport on macOS
-  end
 
   conflicts_with "ldns", because: "both install a `drill` binary"
 
