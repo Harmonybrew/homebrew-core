@@ -2,8 +2,8 @@ class Goat < Formula
   desc "General purpose AT Protocol CLI in Go"
   homepage "https://github.com/bluesky-social/goat"
   url "https://github.com/bluesky-social/goat.git",
-      tag:      "v0.2.6",
-      revision: "be1b7c05869f79354ec80cd3e89d0dfd5222aafe"
+      tag:      "v0.2.7",
+      revision: "d2ec65acb0fbeb815a1fa56186ec059edcb356a4"
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
