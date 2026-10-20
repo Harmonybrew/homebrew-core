@@ -4,10 +4,10 @@ class Aide < Formula
   url "https://github.com/aide/aide/releases/download/v0.19.4/aide-0.19.4.tar.gz"
   sha256 "47ab7c696f0745911479a41f90d7ad99d26536e186d66c4aad093bc72d20ff5f"
   license "GPL-2.0-or-later"
+  revision 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb6468e158690ee00b5bd8d39a85d0d68dc4cc3946db6752be9f078ad531ef0d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "74d680a03570610be01e0c54c202bf06587e001d9bf435466aba53f48cd22af2"
   end
 
   head do
@@ -33,6 +33,16 @@ class Aide < Formula
   end
 
   deny_network_access!
+
+  if OS.ohos?
+    # OpenHarmony: root '/' has mode 0711 (no read permission for regular
+    # users), causing readdir('/') to fail with EACCES. Fall back to
+    # enqueuing seltree (rule tree) child paths so traversal continues
+    # past unreadable parent directories.
+    patch do
+      file "Patches/aide/0001-ohos-seltree-fallback-for-unreadable-dirs.patch"
+    end
+  end
 
   def install
     # use sdk's strnstr instead
