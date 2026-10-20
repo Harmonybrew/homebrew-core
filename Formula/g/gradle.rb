@@ -1,8 +1,8 @@
 class Gradle < Formula
   desc "Open-source build automation tool based on the Groovy and Kotlin DSL"
   homepage "https://www.gradle.org/"
-  url "https://services.gradle.org/distributions/gradle-9.8.1-all.zip"
-  sha256 "5ceda8d2425eb2af196dec31b6fc1f38af2fb638fd621f86fa685805f2262224"
+  url "https://services.gradle.org/distributions/gradle-9.8.2-all.zip"
+  sha256 "a1bb7e9651ef09e4cd9a62d471564e0ee23b5757e5f21fd7358d7cfc21018fdf"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class Gradle < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "304754c56db2bc176dbdb842551945d9c634dd60a49d6ecec7451299a0e0c656"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "35decd7e8449cf5a2044c8c0cf9c2e5c29a56dabe8c77f364b9b7040bf5cad3f"
   end
 
   depends_on "gradle-completion"
