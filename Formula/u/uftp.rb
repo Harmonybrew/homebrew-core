@@ -1,10 +1,9 @@
 class Uftp < Formula
   desc "Secure, reliable, efficient multicast file transfer program"
   homepage "https://uftp-multicast.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/uftp-multicast/source-tar/uftp-5.0.3.tar.gz"
-  sha256 "cb8668c19b1f10bc63a16ffa893e205dc3ec86361037d477d8003260ebc40080"
+  url "https://downloads.sourceforge.net/project/uftp-multicast/source-tar/uftp-5.0.4.tar.gz"
+  sha256 "50df3f0e59ebd59ed1b9bc8af991a0187df14d928188ff5f62c3d65adcd113ab"
   license "GPL-3.0-or-later" => { with: "openvpn-openssl-exception" }
-  revision 1
 
   livecheck do
     url :stable
@@ -12,8 +11,7 @@ class Uftp < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "26c7292439a1b33dbc952339de84d7289b6c87856083a7cf3581cc4ee57897cd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8fee54077c8762a97921c7ade325444d4265607c207c5040005a154d27a98b67"
   end
 
   depends_on "openssl@4"
