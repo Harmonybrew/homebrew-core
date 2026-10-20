@@ -8,7 +8,7 @@ class ActivemqCpp < Formula
   revision 4
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "052ada34bec457c89a1c846d7a7f8ebbcc1858fe60fab8c4ff0a4ce9efabae7e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b04d50ede367cee7480debff3c66cdf9a1e92947b17bac2285b8c8cf9e462d0"
   end
 
   depends_on "pkgconf" => :build
