@@ -1,0 +1,33 @@
+--- a/src/db_disk.c	2026-08-31 00:01:40.000000000 +0800
++++ b/src/db_disk.c	2026-08-31 00:01:40.000000000 +0800
+@@ -291,6 +291,30 @@
+                             }
+                         }
+                     }
++#ifdef __OHOS__
++                    else {
++                        /* OpenHarmony: when directory cannot be opened for reading
++                         * (e.g., root '/' has mode 0711), fall back to enqueuing
++                         * child paths from the seltree (rule tree) so traversal
++                         * can continue past unreadable parent directories */
++                        seltree *node = get_seltree_node(conf->tree, &path[conf->root_prefix_length]);
++                        if (node) {
++                            pthread_rwlock_rdlock(&node->rwlock);
++                            for (tree_node *tn = tree_walk_first(node->children); tn != NULL; tn = tree_walk_next(tn)) {
++                                seltree *child = tree_get_data(tn);
++                                char *slash = strrchr(child->path, '/');
++                                if (slash && slash[1]) {
++                                    char *entry_full_path = name_construct(path, slash + 1);
++                                    log_msg(LOG_LEVEL_THREAD,
++                                            "%10s: add entry %p to queue of worker entries (filename: '%s')", whoami_log_thread,
++                                            (void *)entry_full_path, entry_full_path);
++                                    queue_ts_enqueue(queue_worker_entries, entry_full_path, whoami_log_thread);
++                                }
++                            }
++                            pthread_rwlock_unlock(&node->rwlock);
++                        }
++                    }
++#endif
+                     break;
+                 case RESULT_NON_RECURSIVE_NEGATIVE_MATCH:
+                 case RESULT_NEGATIVE_PARENT_MATCH:
