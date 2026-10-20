@@ -6,7 +6,7 @@ class Elio < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2977bf2da32e4fea4810ae838dd13e7a7694c6f39dd286bc99de4764890465ae"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "73d8621b9225fa65940a0c94ef08a4d59e44d3e12b564e9d710adc4988450233"
   end
 
   depends_on "rust" => :build
