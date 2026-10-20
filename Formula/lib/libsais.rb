@@ -7,8 +7,7 @@ class Libsais < Formula
   head "https://github.com/IlyaGrebnov/libsais.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "17b750a7409d484497ca17a22bcf1868c55c160402089a004c62f1051341d88e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "61bc4d8f24f8156301f872a0c4b2b67abce68f63a63c985e179a0f4ab1289fd6"
   end
 
   depends_on "cmake" => :build
