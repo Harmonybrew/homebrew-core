@@ -1,8 +1,8 @@
 class Mujs < Formula
   desc "Embeddable Javascript interpreter"
   homepage "https://www.mujs.com/"
-  url "https://mujs.com/downloads/mujs-1.3.10.tar.gz"
-  sha256 "6e36c15dbb84ff859320297c900852f241b131a7b6ddaea669ac9a65bd75571c"
+  url "https://mujs.com/downloads/mujs-1.3.11.tar.gz"
+  sha256 "456a395769daf110a30f9bf6f793044261e261481d5dca33b63cdc8714774ca4"
   license "ISC"
   compatibility_version 2
   head "https://codeberg.org/ccxvii/mujs.git", branch: "master"
@@ -13,8 +13,7 @@ class Mujs < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2f2d13610dd212ad2fd1d21e03eff2d04463e0a8837d4b56e679f93b0e1d238"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b68443ad115429059043f73123c57ae96ab3598cab301b8c81cb80d84ff7b88"
   end
 
   depends_on "pkgconf" => :test
