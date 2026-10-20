@@ -7,7 +7,7 @@ class Redu < Formula
   head "https://github.com/drdo/redu.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "97bae7fdba070a14db7a8482ff0ce38ad6309d4fd041b3a4c11540f878472740"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "31849aa966a10bcc85ce6d336c917aeaf9d49d4720c7e3e82702f1eb0fe590d5"
   end
 
   depends_on "rust" => :build
