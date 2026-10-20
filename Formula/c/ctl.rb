@@ -1,9 +1,10 @@
 class Ctl < Formula
   desc "Programming language for digital color management"
   homepage "https://github.com/aces-aswf/CTL"
-  url "https://github.com/ampas/CTL/archive/refs/tags/ctl-1.5.5.tar.gz"
+  url "https://github.com/aces-aswf/CTL/archive/refs/tags/ctl-1.5.5.tar.gz"
   sha256 "b6a36ac31e0a79224216e4fc41b56982939cec7a1afd4e80165cec3f1c37d265"
   license "AMPAS"
+  revision 1
   head "https://github.com/aces-aswf/CTL.git", branch: "master"
 
   bottle do
@@ -12,9 +13,6 @@ class Ctl < Formula
   end
 
   depends_on "cmake" => :build
-  # aces_container was dropped upstream, but the OpenHarmony build still relies on it;
-  # guard it so non-OHOS deps match upstream while OHOS evaluation stays unchanged.
-  depends_on "aces_container" if OS.ohos?
   depends_on "imath"
   depends_on "libtiff"
   depends_on "openexr"
