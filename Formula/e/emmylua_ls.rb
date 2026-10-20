@@ -5,7 +5,7 @@ class EmmyluaLs < Formula
   url "https://github.com/EmmyLuaLs/emmylua-analyzer-rust/archive/refs/tags/0.25.1.tar.gz"
   sha256 "497b80cf970afbcced36d446a29bde2b59a86f10bbfa936d86f048450553fb0c"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/EmmyLuaLs/emmylua-analyzer-rust.git", branch: "main"
 
   bottle do
@@ -14,12 +14,6 @@ class EmmyluaLs < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-
-  on_linux do
-    # HarmonyOS: the OHOS build has always declared OpenSSL on Linux; upstream
-    # has since dropped it, but the OHOS dependency set must not change.
-    depends_on "openssl@4" if OS.ohos?
-  end
 
   deny_network_access!
 
