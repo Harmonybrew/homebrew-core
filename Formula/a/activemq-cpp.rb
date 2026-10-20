@@ -5,10 +5,10 @@ class ActivemqCpp < Formula
   mirror "https://archive.apache.org/dist/activemq/activemq-cpp/3.9.5/activemq-cpp-library-3.9.5-src.tar.bz2"
   sha256 "6bd794818ae5b5567dbdaeb30f0508cc7d03808a4b04e0d24695b2501ba70c15"
   license "Apache-2.0"
-  revision 3
+  revision 4
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "052ada34bec457c89a1c846d7a7f8ebbcc1858fe60fab8c4ff0a4ce9efabae7e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b04d50ede367cee7480debff3c66cdf9a1e92947b17bac2285b8c8cf9e462d0"
   end
 
   depends_on "pkgconf" => :build
@@ -28,6 +28,18 @@ class ActivemqCpp < Formula
     url "https://raw.githubusercontent.com/Homebrew/homebrew-core/ea8bad7b/Patches/activemq-cpp/9c4df93026a777a86f9c886b538b454b4c32ba4e.diff"
     sha256 "20361c53a5b43832e9533dbd7a4c463f498ddb110a923c98971efbead4c131f6"
     type :backport
+  end
+
+  # OpenHarmony: fix ServerSocket::accept() returning EAGAIN immediately when
+  # SO_RCVTIMEO is set (musl does not block on accept with timeout), and fix
+  # SIGSEGV on process exit when a decaf Thread was used before shutdownLibrary.
+  if OS.ohos?
+    patch do
+      file "Patches/activemq-cpp/0001-fix-accept-eagain-ohos.patch"
+    end
+    patch do
+      file "Patches/activemq-cpp/0002-fix-thread-shutdown-segv.patch"
+    end
   end
 
   deny_network_access!

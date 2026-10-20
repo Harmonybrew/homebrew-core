@@ -1,0 +1,48 @@
+--- a/src/main/decaf/internal/net/tcp/TcpSocket.cpp	2019-01-25 07:02:31.000000000 +0800
++++ b/src/main/decaf/internal/net/tcp/TcpSocket.cpp	2026-10-16 03:38:14.157814063 +0800
+@@ -37,6 +37,10 @@
+ #if !defined(HAVE_WINSOCK2_H)
+     #include <sys/select.h>
+     #include <sys/socket.h>
++    #ifdef __OHOS__
++    #include <poll.h>
++    #include <errno.h>
++    #endif
+ #else
+     #include <Winsock2.h>
+ #endif
+@@ -186,6 +190,34 @@
+ 
+         // Loop to ignore any signal interruptions that occur during the operation.
+         do {
++#ifdef __OHOS__
++            // On OHOS, accept() with SO_RCVTIMEO returns EAGAIN immediately
++            // instead of blocking for the timeout duration. Use poll() to
++            // wait for a pending connection before calling accept.
++            {
++                apr_os_sock_t osSocket = -1;
++                apr_os_sock_get(&osSocket, this->impl->socketHandle);
++
++                int pollTimeout = this->impl->soTimeout > 0 ? this->impl->soTimeout : -1;
++                struct pollfd pfd;
++                pfd.fd = osSocket;
++                pfd.events = POLLIN;
++                pfd.revents = 0;
++
++                int pollResult = ::poll(&pfd, 1, pollTimeout);
++                if (pollResult == 0) {
++                    throw SocketTimeoutException(__FILE__, __LINE__,
++                        "ServerSocket::accept - poll timed out");
++                } else if (pollResult < 0) {
++                    if (errno == EINTR) {
++                        result = APR_EINTR;
++                        continue;
++                    }
++                    throw SocketException(__FILE__, __LINE__,
++                        "ServerSocket::accept - poll error");
++                }
++            }
++#endif
+             result = apr_socket_accept(&tcpSocket->impl->socketHandle,
+                                        this->impl->socketHandle,
+                                        this->impl->apr_pool.getAprPool());
