@@ -1,0 +1,42 @@
+--- a/lib/asimov/doctor.sh	2026-07-30 21:59:04.000000000 +0800
++++ b/lib/asimov/doctor.sh	2026-07-30 21:59:04.000000000 +0800
+@@ -217,7 +217,7 @@
+         [[ -e "$file" ]] || continue
+         if [[ ! -r "$file" || ! -w "$file" ]]; then
+             broken=$((broken + 1))
+-            owner="$(stat -f '%Su' "$file" 2>/dev/null || echo 'unknown')"
++            owner="$(stat -c '%U' "$file" 2>/dev/null || echo 'unknown')"
+             [[ "$owner" == "root" ]] && root_owned=$((root_owned + 1))
+             doctor_problem "${file} is not readable and writable by you (owner: ${owner})"
+         fi
+@@ -239,7 +239,7 @@
+         local entries age
+         entries="$(grep -cve '^#' -e '^$' "$ASIMOV_PATH_CACHE" 2>/dev/null || true)"
+         doctor_ok "${entries:-0} cached paths"
+-        age="$(( $(date +%s) - $(stat -f '%m' "$ASIMOV_PATH_CACHE" 2>/dev/null || date +%s) ))"
++        age="$(( $(date +%s) - $(stat -c '%Y' "$ASIMOV_PATH_CACHE" 2>/dev/null || date +%s) ))"
+         doctor_ok "last scan: $(doctor_humanise_age "$age")"
+     else
+         doctor_ok "cache is readable, no scan recorded yet"
+--- a/lib/asimov/main.sh	2026-07-30 21:59:04.000000000 +0800
++++ b/lib/asimov/main.sh	2026-07-30 21:59:04.000000000 +0800
+@@ -158,8 +158,10 @@
+     if [[ -z "$ASIMOV_DRY_RUN" && -z "$ASIMOV_NO_WRITE_CACHE" ]] \
+         && { ensure_cache_dir; cache_writable "$ASIMOV_PATH_CACHE"; }; then
+         init_path_cache
++        # Deduplicate find output: some find implementations (e.g. toybox)
++        # emit the same path multiple times when evaluating long -or chains.
+         { find "${ASIMOV_SCAN_DIRS[@]}" \( "${find_parameters_skip[@]}" \) \( -false "${find_parameters_vendor[@]}" \) \
+-            || true; } | tee -a "$ASIMOV_PATH_CACHE" | exclude_paths_from_stdin
++            || true; } | awk '!seen[$0]++' | tee -a "$ASIMOV_PATH_CACHE" | exclude_paths_from_stdin
+         verbose_timing "Find + exclude complete"
+         finalize_path_cache
+         verbose_timing "Cache finalized"
+@@ -166,6 +168,6 @@
+     else
+         { find "${ASIMOV_SCAN_DIRS[@]}" \( "${find_parameters_skip[@]}" \) \( -false "${find_parameters_vendor[@]}" \) \
+-            || true; } | exclude_paths_from_stdin
++            || true; } | awk '!seen[$0]++' | exclude_paths_from_stdin
+         verbose_timing "Find + exclude complete"
+     fi
+ }

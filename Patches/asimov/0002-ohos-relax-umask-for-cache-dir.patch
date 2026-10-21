@@ -1,0 +1,15 @@
+diff -ruN a/bin/asimov b/bin/asimov
+--- a/bin/asimov	2026-10-21 15:37:59.444999375 +0800
++++ b/bin/asimov	2026-10-21 15:38:12.140999375 +0800
+@@ -22,7 +22,10 @@
+ 
+ # Restrict permissions on all files/dirs we create (mktemp temp files, cache dir).
+ # Temp files contain the full home-directory layout, so keep them private (0600/0700).
+-umask 077
++# OpenHarmony: creating files inside a directory requires group r-x there (kernel
++# policy), so grant group read/traverse (dirs 750, files 640); others still get
++# no access.
++umask 027
+ 
+ # Keep ASIMOV_VERSION in sync with CHANGELOG and package managers (e.g. Homebrew).
+ # It lives in this file, not in a module, because `asimov doctor` reads the version
