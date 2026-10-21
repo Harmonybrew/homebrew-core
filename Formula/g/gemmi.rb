@@ -7,8 +7,7 @@ class Gemmi < Formula
   revision 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e4dd4333c95288ec9b0471b6fa6d96fcc2c51aecdec6d889add9a3acc914aab"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee73d25498882ac30e6f3128529fc29bc9fac49a6d0997f26aedc5d2cbde92f1"
   end
 
   depends_on "cmake" => :build
