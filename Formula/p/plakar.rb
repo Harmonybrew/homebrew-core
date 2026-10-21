@@ -11,7 +11,7 @@ class Plakar < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cba5f96500ff3b4f43067db4015317b58ed6b60b2bd2ab5614ef09ea5327f83a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f6a6f831b0f783cc28906cd275834208a054cd844523e3b1bfd63b09d7616b0"
   end
 
   depends_on "go" => :build
