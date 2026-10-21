@@ -7,8 +7,7 @@ class Talm < Formula
   head "https://github.com/cozystack/talm.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "32ebe1fb50ec31f824ffed5e686ced16288bfa6a7237c3883e4b1bcb641c61b1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6797b5fc46654d29db26c864c79e50a0949ecb994161c093de271b303a31cc6a"
   end
 
   depends_on "go" => :build
