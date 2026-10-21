@@ -1,10 +1,9 @@
 class OpenjdkAT25 < Formula
   desc "Development kit for the Java programming language"
   homepage "https://openjdk.org/"
-  url "https://github.com/openjdk/jdk25u/archive/refs/tags/jdk-25.0.4.1-ga.tar.gz"
-  sha256 "1e5908f90d732e0ed3f737aac7603863c2cc157e464e036ac0accadb87af4391"
+  url "https://github.com/openjdk/jdk25u/archive/refs/tags/jdk-25.0.5-ga.tar.gz"
+  sha256 "9a850ceee8c2fb2a5cda99fde4bb74a1bc12fbbabbd995273a2febd9206070c4"
   license "GPL-2.0-only" => { with: "Classpath-exception-2.0" }
-  revision 2
   compatibility_version 1
 
   livecheck do
@@ -13,8 +12,7 @@ class OpenjdkAT25 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bcb1c8d63fbdfb113f39e04119b43cf0838e7d5e68a9641f4cdf9853f5cceb8e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "defc99a5dc52e3ec5aec9b8d6ea05414ee7dc65029402dc8e40db9f835bd3be8"
   end
 
   keg_only :versioned_formula
