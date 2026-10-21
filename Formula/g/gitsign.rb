@@ -7,8 +7,7 @@ class Gitsign < Formula
   head "https://github.com/sigstore/gitsign.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab8fa052a91adef8d5f21735660d4e37790523af4e285a6fd0888b567e35bf36"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9cde281afa24649a25f178652ceb754fb3b2d60b1e4216b3b19482b709cf044b"
   end
 
   depends_on "go" => :build
