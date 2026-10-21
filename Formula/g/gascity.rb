@@ -1,14 +1,18 @@
 class Gascity < Formula
   desc "Orchestration-builder SDK for multi-agent coding workflows"
   homepage "https://github.com/gastownhall/gascity"
-  url "https://github.com/gastownhall/gascity/archive/refs/tags/v1.4.2.tar.gz"
-  sha256 "98a4cc61249e7277357b1dd6adf526d64bdf312472f8c5568126c4d586d56d59"
+  url "https://github.com/gastownhall/gascity/archive/refs/tags/v1.5.0.tar.gz"
+  sha256 "b36a0e00e7bc6c0c4e759a0639b2d88ecd80c51f1c682fceb8d03ba56fbc9a2d"
   license "MIT"
   head "https://github.com/gastownhall/gascity.git", branch: "main"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "706f38ec5ac4237ee9cc41685519162894a2b05a03b83a3c70e3a1d5c61c578b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a54a300f4bb746eed21ef0179183cca7a7b7fb8e62469e27ad5531a67953a39c"
   end
 
   depends_on "go" => :build
@@ -21,6 +25,8 @@ class Gascity < Formula
   on_macos do
     depends_on "flock"
   end
+
+  conflicts_with "graphviz", because: "both install a `gc` binary"
 
   deny_network_access!
 
@@ -38,13 +44,7 @@ class Gascity < Formula
   end
 
   def install
-    if OS.ohos?
-      system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}", output: bin/"gc"), "./cmd/gc"
-    else
-      # TODO: Remove http2legacy tag when Gascity works without it in Go 1.27 (in release > 1.4.1?)
-      # ref: https://github.com/gastownhall/gascity/pull/5030
-      system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}", tags: "http2legacy", output: bin/"gc"), "./cmd/gc"
-    end
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}", output: bin/"gc"), "./cmd/gc"
   end
 
   test do
