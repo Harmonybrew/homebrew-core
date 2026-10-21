@@ -1,10 +1,9 @@
 class OpenjdkAT21 < Formula
   desc "Development kit for the Java programming language"
   homepage "https://openjdk.org/"
-  url "https://github.com/openjdk/jdk21u/archive/refs/tags/jdk-21.0.12.1-ga.tar.gz"
-  sha256 "9c719670e7be6080a46ebeb1223a375bd53818ba7c5ae11f11a02907b593775f"
+  url "https://github.com/openjdk/jdk21u/archive/refs/tags/jdk-21.0.13-ga.tar.gz"
+  sha256 "a10eb756f12542b530db90e15aff44c72cd572ba02c47496affb5e3510814935"
   license "GPL-2.0-only" => { with: "Classpath-exception-2.0" }
-  revision 2
   compatibility_version 1
 
   livecheck do
@@ -13,8 +12,7 @@ class OpenjdkAT21 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "477237373af42cd764d020a6feac60e12dbe03878e500b291d4a04583d4ffc55"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3437f974399ff2a6d2c7a330283e414a747d965b2c7705fff63f7b2a43a49a26"
   end
 
   keg_only :versioned_formula
