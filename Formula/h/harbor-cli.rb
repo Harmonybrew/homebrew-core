@@ -1,14 +1,13 @@
 class HarborCli < Formula
   desc "CLI for Harbor container registry"
   homepage "https://github.com/goharbor/harbor-cli"
-  url "https://github.com/goharbor/harbor-cli/archive/refs/tags/v0.0.26.tar.gz"
-  sha256 "2ce6c95839de85ac0dfa7f908faf486d11a7ac2cdaac3b8b27e75ccdb59c81a7"
+  url "https://github.com/goharbor/harbor-cli/archive/refs/tags/v0.0.27.tar.gz"
+  sha256 "b8661164e532471e1cfcd74d5447c69648924a501a628a8b8322c4facaefb17b"
   license "Apache-2.0"
   head "https://github.com/goharbor/harbor-cli.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ddefe01afda8bcf4985193e1855713403fffd3200c4a8352334b7896d6f1fb11"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e9825852c64f23b3f6a9ce00730645cbe98d82266f0864e25e86942203ed7b78"
   end
 
   depends_on "go" => :build
