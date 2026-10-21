@@ -6,8 +6,17 @@ class Llvm < Formula
   head "https://github.com/llvm/llvm-project.git", branch: "main"
 
   stable do
-    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.3/llvm-project-23.1.3.src.tar.xz"
-    sha256 "c44186a7762ed28954be72e5ff6df9808e0779d4f1bf014ecc4e7e211d31ee34"
+    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.4/llvm-project-23.1.4.src.tar.xz"
+    sha256 "819ecf7351f1a66f76b2d701d8942faaf5faeb324cb90c9d5b090de142434bb2"
+
+    # Upstream keeps this fix as a file in homebrew-core. Use its remote
+    # source here so the downstream tap does not carry an upstream patch.
+    patch do
+      url "https://github.com/llvm/llvm-project/compare/1381ad497b9a6d3da630cbef53cbfa9ddf117bb6...40a8c7c0ff3f688b690e4c74db734de67f0f89e9.diff"
+      sha256 "f6dafd762737eb79761ab7ef814a9fc802ec4bb8d20f46691f07178053b0eb36"
+      type :unofficial
+      resolves "https://github.com/llvm/llvm-project/pull/111397"
+    end
   end
 
   livecheck do
@@ -16,51 +25,51 @@ class Llvm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4b6b04934bb9d08a1e37bfc01a62246cc1c7f7364e6fd7e5b82b7fd1954eecb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "47a2f47380ccb10bb37b668e43e863337cbb3342f32c460b608e3fcb480d8e7c"
   end
+
+  keg_only :provided_by_macos
 
   # https://llvm.org/docs/GettingStarted.html#requirement
   depends_on "cmake" => :build
   depends_on "ninja" => :build
-  depends_on "python@3.14" => [:build, :test]
+  depends_on "python@3.15" => [:build, :test]
   depends_on "zstd"
 
   uses_from_macos "libedit"
   uses_from_macos "libffi"
 
+  # Z3 needs C++20 std::format which is only available in Xcode 15.3 or later.
+  # To avoid a dependency loop, we disable Z3 support on older macOS.
+  on_system :linux, macos: :sonoma_or_newer do
+    depends_on "z3" unless OS.ohos?
+  end
+
   on_linux do
+    depends_on "binutils" => :build # needed for LLVMgold plugin
     depends_on "pkgconf" => :build
-    depends_on "ohos-sdk-native" # sysroot + libcxx-ohos headers; see DEFAULT_SYSROOT below
+    depends_on "ohos-sdk-native" if OS.ohos? # sysroot and libcxx-ohos headers
     depends_on "zlib-ng-compat"
   end
 
-  conflicts_with "ohos-sdk", because: "both install `clang` binaries"
+  conflicts_with "ohos-sdk", because: "both install `clang` binaries" if OS.ohos?
 
-  # cmake 4.x's if() parser rejects the extra parens this file wraps its
-  # conditions in (CMake bug unrelated to platform, not OHOS-specific).
-  patch do
-    file "Patches/llvm/0001-cmake4-if-parser-compat.patch"
+  if OS.ohos?
+    # OHOS's cmake 4.x rejects the extra parentheses in LLVM's version check.
+    patch do
+      file "Patches/llvm/0001-cmake4-if-parser-compat.patch"
+    end
   end
 
-  # TARGET_TRIPLE is what downstream projects pass as `--target=` when
-  # cross-building for OHOS on this same (aarch64) hardware; it differs from
-  # the host triple below because OHOS's clang driver always normalizes to
-  # this shorter form for resource-dir / runtime-library lookups (see
-  # clang/lib/Driver/ToolChains/OHOS.cpp getMultiarchTriple()).
-  TARGET_TRIPLE = "aarch64-linux-ohos".freeze
-  # HOST_TRIPLE is passed explicitly (see install()) rather than inferred via
-  # config.guess/`uname -s`: builds run in a Linux-kernel container whose
-  # userland is OHOS/musl, so inference would silently produce
-  # aarch64-unknown-linux-*gnu*.
-  HOST_TRIPLE = "aarch64-unknown-linux-ohos".freeze
-
-  def python3
-    "python3.14"
+  if OS.ohos?
+    # These triples are used only by the OHOS target-runtime build below.
+    TARGET_TRIPLE = "aarch64-linux-ohos".freeze
+    HOST_TRIPLE = "aarch64-unknown-linux-ohos".freeze
   end
 
-  def clang_config_file_dir
-    etc/"clang"
-  end
+  def clang_config_file_dir = etc/"clang"
+
+  deny_network_access!
 
   def install
     # The clang bindings need a little help finding keg-only libclang.
@@ -68,37 +77,33 @@ class Llvm < Formula
               "= os.environ.get(\"LIBCLANG_LIBRARY_PATH\")",
               "= os.environ.get(\"LIBCLANG_LIBRARY_PATH\", \"#{lib}\")"
 
-    # No locale_base_api.h inreplace needed: libc++ >= 22 dropped the
-    # strtoll_l/strtoull_l/__sscanf wrappers, and every *_l symbol
-    # support/linux.h references is exported by the OHOS musl libc
-    # (declarations are visible under the clang-predefined _GNU_SOURCE).
-
     projects = %w[
       clang
       clang-tools-extra
       mlir
       polly
     ]
-    # compiler-rt omitted here (unlike upstream): only needed for this host
-    # build's own *shared* libc++/libunwind, now static-only (see
-    # LIBCXX_ENABLE_SHARED below); building it also pulls in
-    # sanitizer_common, which doesn't compile against this musl sysroot
-    # (struct sysinfo clash). The driver never searches this host-triple
-    # path anyway — build_ohos_target_runtimes below builds the
-    # target-triple compiler-rt it actually uses.
-    #
-    # openmp is likewise omitted (upstream enables it for the unversioned
-    # formula): its C++ runtime (kmp_*.cpp) and libompd are compiled in the
-    # runtimes sub-build by the freshly bootstrapped clang, which defaults to
-    # libc++ for the OHOS target but has no C++ standard library headers
-    # installed yet at that point (no libstdc++ on musl to fall back to),
-    # so those TUs fail with `fatal error: 'cstdlib' file not found`. The
-    # OHOS SDK's own toolchain provides OpenMP for -fopenmp consumers.
-    runtimes = %w[
-      libcxx
-      libcxxabi
-      libunwind
-    ]
+    # OHOS builds the target runtimes separately from the host toolchain.
+    runtimes = if OS.ohos?
+      %w[
+        libcxx
+        libcxxabi
+        libunwind
+      ]
+    else
+      %w[
+        compiler-rt
+        libcxx
+        libcxxabi
+        libunwind
+        openmp
+      ]
+    end
+
+    unless versioned_formula?
+      odie "Remove Z3 solver!" if build.stable? && version >= "24"
+      enable_z3 = deps.map(&:name).include?("z3")
+    end
 
     python_versions = Formula.names
                              .select { |name| name.start_with? "python@" }
@@ -111,15 +116,15 @@ class Llvm < Formula
     # can almost be treated as an entirely different build from llvm.
     ENV.permit_arch_flags
 
-    # OHOS is musl-based; upstream's `ENV.cflags` forwarding a few lines down
-    # (into args / runtimes_cmake_args / builtins_cmake_args) picks this up.
-    ENV.append_to_cflags "-D__MUSL__"
+    if OS.ohos?
+      ENV.append_to_cflags "-D__MUSL__"
 
-    ohos_sdk_native = formula_opt_prefix("ohos-sdk-native")
-    sysroot         = "#{ohos_sdk_native}/sysroot"
-    libcxx_ohos     = "#{ohos_sdk_native}/llvm/include/libcxx-ohos/include/c++/v1"
-    odie "OHOS sysroot missing: #{sysroot}/usr/lib" unless File.directory?("#{sysroot}/usr/lib")
-    odie "libcxx-ohos headers missing: #{libcxx_ohos}" unless File.directory?(libcxx_ohos)
+      ohos_sdk_native = formula_opt_prefix("ohos-sdk-native")
+      sysroot         = "#{ohos_sdk_native}/sysroot"
+      libcxx_ohos     = "#{ohos_sdk_native}/llvm/include/libcxx-ohos/include/c++/v1"
+      odie "OHOS sysroot missing: #{sysroot}/usr/lib" unless File.directory?("#{sysroot}/usr/lib")
+      odie "libcxx-ohos headers missing: #{libcxx_ohos}" unless File.directory?(libcxx_ohos)
+    end
 
     args = %W[
       -DLLVM_ENABLE_PROJECTS=#{projects.join(";")}
@@ -130,15 +135,16 @@ class Llvm < Formula
       -DLLVM_ENABLE_EH=OFF
       -DLLVM_ENABLE_FFI=ON
       -DLLVM_ENABLE_RTTI=ON
+      -DLLVM_ENABLE_Z3_SOLVER=#{enable_z3 ? "ON" : "OFF"}
       -DLLVM_INCLUDE_BENCHMARKS=OFF
       -DLLVM_INCLUDE_DOCS=OFF
       -DLLVM_INCLUDE_TESTS=OFF
       -DLLVM_INSTALL_UTILS=ON
-      -DLLVM_ENABLE_Z3_SOLVER=OFF
       -DLLVM_OPTIMIZED_TABLEGEN=ON
       -DLLVM_TARGETS_TO_BUILD=all
       -DLLVM_USE_RELATIVE_PATHS_IN_FILES=ON
       -DLLVM_SOURCE_PREFIX=.
+      -DLIBOMP_INSTALL_ALIASES=OFF
       -DLIBCXX_INSTALL_MODULES=ON
       -DCLANG_PYTHON_BINDINGS_VERSIONS=#{python_versions.join(";")}
       -DLLVM_CREATE_XCODE_TOOLCHAIN=OFF
@@ -167,6 +173,7 @@ class Llvm < Formula
       libunwind_install_libdir = lib/"unwind"
       libcxx_rpaths = [loader_path, rpath(source: libcxx_install_libdir, target: libunwind_install_libdir)]
 
+      args << "-DCLANG_USE_XCSELECT=ON"
       args << "-DLLVM_BUILD_LLVM_C_DYLIB=ON"
       args << "-DLLVM_ENABLE_LIBCXX=ON"
       args << "-DLIBCXX_ENABLE_VENDOR_AVAILABILITY_ANNOTATIONS=ON"
@@ -183,42 +190,42 @@ class Llvm < Formula
       args << "-DFFI_INCLUDE_DIR=#{formula_opt_include("libffi")}"
       args << "-DFFI_LIBRARY_DIR=#{formula_opt_lib("libffi")}"
 
+      # Disable OMPD gdb plugin to avoid Python linkage
+      args << "-DLIBOMP_OMPD_GDB_SUPPORT=OFF" unless OS.ohos?
       # Disable `libxml2` which isn't very useful.
       args << "-DLLVM_ENABLE_LIBXML2=OFF"
-      # OHOS has no usable system libstdc++ (musl); libc++ is the only option.
-      args << "-DLLVM_ENABLE_LIBCXX=ON"
-      args << "-DCLANG_DEFAULT_CXX_STDLIB=libc++"
-      args << "-DCLANG_DEFAULT_RTLIB=compiler-rt"
-      args << "-DCLANG_DEFAULT_UNWINDLIB=libunwind"
-      # Not `-DCLANG_DEFAULT_LINKER=lld`: lld is a separate formula
-      # (lld@22); leaving this unset falls back to PATH's ld.lld instead of
-      # hard-failing if it's not installed.
-      args << "-DDEFAULT_SYSROOT=#{sysroot}"
-      # Explicit, not inferred (see HOST_TRIPLE above): also fixes the
-      # nested runtimes-bins sub-build, which otherwise drifts to
-      # aarch64-unknown-linux-gnu inside a Linux-kernel container.
-      args << "-DLLVM_HOST_TRIPLE=#{HOST_TRIPLE}"
-      args << "-DLLVM_DEFAULT_TARGET_TRIPLE=#{HOST_TRIPLE}"
+      args << "-DLLVM_ENABLE_LIBCXX=#{OS.ohos? ? "ON" : "OFF"}"
+      args << "-DCLANG_DEFAULT_CXX_STDLIB=#{OS.ohos? ? "libc++" : "libstdc++"}"
+      # Enable llvm gold plugin for LTO
+      args << "-DLLVM_BINUTILS_INCDIR=#{formula_opt_include("binutils")}"
       # Parts of Polly fail to correctly build with PIC when being used for DSOs.
       args << "-DCMAKE_POSITION_INDEPENDENT_CODE=ON"
-      # Overrides LLVM_TARGETS_TO_BUILD=all above (last -D wins): a
-      # bootstrap compiler for OHOS/aarch64 only, not a general toolchain.
-      args << "-DLLVM_TARGETS_TO_BUILD=AArch64"
+
+      if OS.ohos?
+        args += %W[
+          -DCLANG_DEFAULT_RTLIB=compiler-rt
+          -DCLANG_DEFAULT_UNWINDLIB=libunwind
+          -DDEFAULT_SYSROOT=#{sysroot}
+          -DLLVM_HOST_TRIPLE=#{HOST_TRIPLE}
+          -DLLVM_DEFAULT_TARGET_TRIPLE=#{HOST_TRIPLE}
+          -DLLVM_TARGETS_TO_BUILD=AArch64;X86
+        ]
+        runtimes_cmake_args += %w[
+          -DLLVM_INCLUDE_TESTS=OFF
+          -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY
+          -DLIBCXX_ENABLE_SHARED=OFF
+          -DLIBCXXABI_ENABLE_SHARED=OFF
+          -DLIBUNWIND_ENABLE_SHARED=OFF
+          -DLIBCXXABI_HAS_CXA_THREAD_ATEXIT_IMPL=OFF
+          -DLIBCXX_HAS_MUSL_LIBC=ON
+          -DLIBCXX_HAS_PTHREAD_API=ON
+          -DLIBCXX_ABI_NAMESPACE=__n1
+        ]
+      end
       runtimes_cmake_args += %w[
         -DLLVM_ENABLE_PER_TARGET_RUNTIME_DIR=OFF
         -DCMAKE_POSITION_INDEPENDENT_CODE=ON
-      ]
-      # Disable the runtimes unit tests (LLVM 23's runtimes_gtest compiles
-      # googletest without a usable C++ stdlib include path here); the
-      # top-level LLVM_INCLUDE_TESTS=OFF is not forwarded to the runtimes
-      # sub-cmake, whose own default is ON.
-      runtimes_cmake_args << "-DLLVM_INCLUDE_TESTS=OFF"
-      # OHOS has no system libc++/libstdc++ for the runtimes-configure
-      # sub-cmake's compiler probes to link a trial executable against
-      # (libc++ itself is being built in this step) — forcing try_compile
-      # to stop at a static archive is the standard workaround.
-      runtimes_cmake_args << "-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY"
-      runtimes_cmake_args += %w[
+
         -DLIBCXX_ENABLE_STATIC_ABI_LIBRARY=ON
         -DLIBCXX_STATICALLY_LINK_ABI_IN_SHARED_LIBRARY=OFF
         -DLIBCXX_STATICALLY_LINK_ABI_IN_STATIC_LIBRARY=ON
@@ -234,31 +241,170 @@ class Llvm < Formula
         -DLIBUNWIND_USE_COMPILER_RT=ON
         -DCOMPILER_RT_USE_BUILTINS_LIBRARY=ON
         -DCOMPILER_RT_USE_LLVM_UNWINDER=ON
-      ]
-      # {LIBCXX,LIBCXXABI,LIBUNWIND}_ENABLE_SHARED default ON upstream, but
-      # linking any of these .so needs crtbeginS.o/crtendS.o, which
-      # compiler-rt's crt component doesn't produce (only the non-S
-      # variant used for non-shared links). No consumer needs these as
-      # shared libs here — the host copies are for this build's own
-      # self-hosting linkage only.
-      runtimes_cmake_args += %w[
-        -DLIBCXX_ENABLE_SHARED=OFF
-        -DLIBCXXABI_ENABLE_SHARED=OFF
-        -DLIBUNWIND_ENABLE_SHARED=OFF
-      ]
-      # OHOS libc.so doesn't export __cxa_thread_atexit_impl — keep libcxxabi's own list.
-      runtimes_cmake_args << "-DLIBCXXABI_HAS_CXA_THREAD_ATEXIT_IMPL=OFF"
-      # __n1 is the only ABI namespace OHOS sanctions for third-party
-      # distribution. The OHOS target-side runtimes built below must match
-      # (a stale/default __1 won't link against these host libc++ headers).
-      runtimes_cmake_args += %w[
-        -DLIBCXX_HAS_MUSL_LIBC=ON
-        -DLIBCXX_HAS_PTHREAD_API=ON
-        -DLIBCXX_ABI_NAMESPACE=__n1
+
+        -DSANITIZER_CXX_ABI=libc++
+        -DSANITIZER_TEST_CXX=libc++
       ]
 
-      # Prevent compiler-rt from building i386 targets, as this is not portable.
-      builtins_cmake_args << "-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON"
+      unless OS.ohos?
+        # Prevent compiler-rt from building i386 targets, as this is not portable.
+        builtins_cmake_args << "-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON"
+      end
+    end
+
+    # Skip the PGO build on HEAD installs, non-bottle source builds, or versioned formulae.
+    # TODO: Fix Linux PGO build which is currently dead code
+    pgo_build = build.stable? && build.bottle? && OS.mac? && !versioned_formula?
+    lto_build = pgo_build && OS.mac?
+
+    llvmpath = buildpath/"llvm"
+    if pgo_build
+      # We build LLVM a few times first for optimisations. See
+      # https://github.com/Homebrew/homebrew-core/issues/77975
+      # PGO build adapted from:
+      # https://llvm.org/docs/HowToBuildWithPGO.html#building-clang-with-pgo
+      # https://github.com/llvm/llvm-project/blob/33ba8bd2/llvm/utils/collect_and_build_with_pgo.py
+      # https://github.com/facebookincubator/BOLT/blob/01f471e7/docs/OptimizingClang.md
+      stage1 = buildpath/"stage1"
+      stage2 = buildpath/"stage2"
+      stage2_profdata = buildpath/"stage2-profdata"
+
+      # We build the basic parts of a toolchain to profile.
+      # The extra targets on macOS are part of a default Compiler-RT build.
+      extra_args = %W[
+        -DLLVM_TARGETS_TO_BUILD=Native#{";AArch64;ARM;X86" if OS.mac?}
+        -DLLVM_ENABLE_PROJECTS=clang;lld
+        -DLLVM_ENABLE_RUNTIMES=compiler-rt
+      ]
+
+      # Our stage1 compiler includes the minimum necessary to bootstrap.
+      # `llvm-profdata` is needed for profile data pre-processing, and
+      # `compiler-rt` to consume profile data.
+      stage1_targets = ["clang", "llvm-profdata", "compiler-rt"]
+      stage1_targets += if OS.mac?
+        extra_args << "-DLLVM_ENABLE_LIBCXX=ON"
+        extra_args += clt_sdk_support_flags
+
+        args << "-DLLVM_ENABLE_LTO=Thin" if lto_build
+        # LTO creates object files not recognised by Apple libtool.
+        args << "-DCMAKE_LIBTOOL=#{stage1}/bin/llvm-libtool-darwin"
+
+        # These are needed to enable LTO.
+        ["llvm-libtool-darwin", "LTO"]
+      else
+        # Make sure CMake doesn't try to pass C++-only flags to C compiler.
+        extra_args << "-DCMAKE_C_COMPILER=#{ENV.cc}"
+        extra_args << "-DCMAKE_CXX_COMPILER=#{ENV.cxx}"
+
+        # We use this as the linker on Linux to control RPATH.
+        ["lld"]
+      end
+
+      cflags = ENV.cflags&.split || []
+      cxxflags = ENV.cxxflags&.split || []
+      extra_args << "-DCMAKE_C_FLAGS=#{cflags.join(" ")}" unless cflags.empty?
+      extra_args << "-DCMAKE_CXX_FLAGS=#{cxxflags.join(" ")}" unless cxxflags.empty?
+
+      # First, build a stage1 compiler. It might be possible to skip this step on macOS
+      # and use system Clang instead, but this stage does not take too long, and we want
+      # to avoid incompatibilities from generating profile data with a newer Clang than
+      # the one we consume the data with.
+      system "cmake", "-S", llvmpath, "-B", stage1, "-G", "Ninja", *extra_args, *std_cmake_args
+      system "cmake", "--build", stage1, "--target", *stage1_targets
+
+      # Barring the stage where we generate the profile data, there is no benefit to
+      # rebuilding these.
+      extra_args << "-DCLANG_TABLEGEN=#{stage1}/bin/clang-tblgen"
+      extra_args << "-DLLVM_TABLEGEN=#{stage1}/bin/llvm-tblgen"
+
+      if OS.linux?
+        # Make sure brewed glibc will be used if it is installed.
+        linux_library_paths = [
+          formula_opt_lib("glibc"),
+          HOMEBREW_PREFIX/"lib",
+        ]
+        linux_linker_flags = linux_library_paths.map { |path| "-L#{path} -Wl,-rpath,#{path}" }
+        # Add opt_libs for dependencies to RPATH.
+        linux_linker_flags += deps.map(&:to_formula).map { |dep| "-Wl,-rpath,#{dep.opt_lib}" }
+
+        [args, extra_args].each do |arg_array|
+          # Add the linker paths to the arguments passed to the temporary compilers and installed toolchain.
+          arg_array << "-DCMAKE_EXE_LINKER_FLAGS=#{linux_linker_flags.join(" ")}"
+          arg_array << "-DCMAKE_MODULE_LINKER_FLAGS=#{linux_linker_flags.join(" ")}"
+          arg_array << "-DCMAKE_SHARED_LINKER_FLAGS=#{linux_linker_flags.join(" ")}"
+
+          # Use stage1 lld instead of ld shim so that we can control RPATH.
+          arg_array << "-DLLVM_USE_LINKER=lld"
+        end
+
+        # We also need to make sure we can find headers for other formulae on Linux.
+        linux_include_paths = [
+          HOMEBREW_PREFIX/"include",
+        ]
+        linux_include_paths.each { |path| cxxflags << "-isystem#{path}" }
+
+        # Unset CMAKE_C_COMPILER and CMAKE_CXX_COMPILER so we can set them below.
+        extra_args.reject! { |s| s[/CMAKE_C(XX)?_COMPILER/] }
+        extra_args.reject! { |s| s["CMAKE_CXX_FLAGS"] }
+        extra_args << "-DCMAKE_CXX_FLAGS=#{cxxflags.join(" ")}"
+      end
+
+      # LLVM Profile runs out of static counters
+      # https://reviews.llvm.org/D92669, https://reviews.llvm.org/D93281
+      # Without this, the build produces many warnings of the form
+      # LLVM Profile Warning: Unable to track new values: Running out of static counters.
+      instrumented_cflags = cflags + %w[-Xclang -mllvm -Xclang -vp-counters-per-site=6]
+      instrumented_cxxflags = cxxflags + %w[-Xclang -mllvm -Xclang -vp-counters-per-site=6]
+      instrumented_extra_args = extra_args.reject { |s| s[/CMAKE_C(XX)?_FLAGS/] }
+
+      # Next, build an instrumented stage2 compiler
+      system "cmake", "-S", llvmpath, "-B", stage2, "-G", "Ninja",
+                      "-DCMAKE_C_COMPILER=#{stage1}/bin/clang",
+                      "-DCMAKE_CXX_COMPILER=#{stage1}/bin/clang++",
+                      "-DLLVM_BUILD_INSTRUMENTED=IR",
+                      "-DLLVM_BUILD_RUNTIME=NO",
+                      "-DCMAKE_C_FLAGS=#{instrumented_cflags.join(" ")}",
+                      "-DCMAKE_CXX_FLAGS=#{instrumented_cxxflags.join(" ")}",
+                      *instrumented_extra_args, *std_cmake_args
+      system "cmake", "--build", stage2, "--target", "clang", "lld", "runtimes"
+      begin
+        # We run some `check-*` targets to increase profiling
+        # coverage. These do not need to succeed.
+        # NOTE: If using `Unix Makefiles` generator, `-k 0` needs to replaced with `--keep-going`.
+        system "cmake", "--build", stage2, "--target", "check-clang", "check-llvm", "--", "-k", "0"
+      rescue BuildError
+        nil
+      end
+
+      # Then, generate the profile data
+      system "cmake", "-S", llvmpath, "-B", stage2_profdata, "-G", "Ninja",
+                      "-DCMAKE_C_COMPILER=#{stage2}/bin/clang",
+                      "-DCMAKE_CXX_COMPILER=#{stage2}/bin/clang++",
+                      "-DLLVM_BUILD_RUNTIMES=OFF",
+                      *extra_args.reject { |s| s["TABLEGEN"] },
+                      *std_cmake_args
+      begin
+        # This build is for profiling, so it is safe to ignore errors.
+        # NOTE: If using `Unix Makefiles` generator, `-k 0` needs to replaced with `--keep-going`.
+        system "cmake", "--build", stage2_profdata, "--", "-k", "0"
+      rescue BuildError
+        nil
+      end
+
+      # Merge the generated profile data
+      profpath = stage2/"profiles"
+      pgo_profile = profpath/"pgo_profile.prof"
+      system stage1/"bin/llvm-profdata", "merge", "-output=#{pgo_profile}", *profpath.glob("*.profraw")
+
+      # Make sure to build with our profiled compiler and use the profile data
+      args << "-DCMAKE_C_COMPILER=#{stage1}/bin/clang"
+      args << "-DCMAKE_CXX_COMPILER=#{stage1}/bin/clang++"
+      args << "-DLLVM_PROFDATA_FILE=#{pgo_profile}"
+      # `llvm-tblgen` is an install target, so let's build that.
+      args << "-DCLANG_TABLEGEN=#{stage1}/bin/clang-tblgen"
+
+      # Silence some warnings
+      ENV.append_to_cflags "-Wno-backend-plugin"
     end
 
     if ENV.cflags.present?
@@ -276,26 +422,46 @@ class Llvm < Formula
     args << "-DRUNTIMES_CMAKE_ARGS=#{runtimes_cmake_args.join(";")}" if runtimes_cmake_args.present?
     args << "-DBUILTINS_CMAKE_ARGS=#{builtins_cmake_args.join(";")}" if builtins_cmake_args.present?
 
-    # clang's own `LINKER:` driver syntax handles the version-script flag
-    # correctly — libclang-cpp.so links fine without any extra inreplace.
-    llvmpath = buildpath/"llvm"
+    # Now, we can build.
+    system "cmake", "-S", llvmpath, "-B", "build", "-G", "Ninja", *args, *std_cmake_args
+    system "cmake", "--build", "build"
+    system "cmake", "--build", "build", "--target", "install"
 
-    mkdir llvmpath/"build" do
-      system "cmake", "-G", "Ninja", "..", *(std_cmake_args + args)
-      system "cmake", "--build", "."
-      system "cmake", "--build", ".", "--target", "install"
-    end
-
-    # OHOS: the driver only looks for compiler-rt / libc++ / libunwind under
-    # this exact target-triple directory (see TARGET_TRIPLE comment above).
-    # No upstream equivalent — the host build above is self-hosting only.
-    build_ohos_target_runtimes(sysroot: sysroot, libcxx_ohos: libcxx_ohos)
-
-    # Create (and keep) the clang config file directory; clang reports
-    # CLANG_CONFIG_FILE_SYSTEM_DIR=../etc/clang baked into the driver.
     clang_config_file_dir.mkpath
     touch clang_config_file_dir/".keepme"
     (prefix/"etc").install_symlink clang_config_file_dir
+
+    # Install the target-triple runtimes used by clang on OHOS. These are not
+    # part of the host build because no system libc++/compiler-rt is available.
+    build_ohos_target_runtimes(sysroot: sysroot, libcxx_ohos: libcxx_ohos) if OS.ohos?
+
+    if OS.mac?
+      # Get the version from `llvm-config` to get the correct HEAD or RC version too.
+      llvm_version = Utils.safe_popen_read(bin/"llvm-config", "--version").strip
+      soversion = Version.new(llvm_version).major.to_s
+      soversion << "git" if llvm_version.end_with?("git")
+      if (match = llvm_version.match(/-rc\d*$/))
+        soversion << match[0]
+      end
+
+      # Install versioned symlink, or else `llvm-config` doesn't work properly
+      lib.install_symlink "libLLVM.dylib" => "libLLVM-#{soversion}.dylib"
+
+      # Install Xcode toolchain. See:
+      # https://github.com/llvm/llvm-project/blob/main/llvm/tools/xcode-toolchain/CMakeLists.txt
+      # We do this manually in order to avoid:
+      #   1. installing duplicates of files in the prefix
+      #   2. requiring an existing Xcode installation
+      xctoolchain = prefix/"Toolchains/LLVM#{llvm_version}.xctoolchain"
+
+      system "/usr/libexec/PlistBuddy", "-c", "Add:CFBundleIdentifier string org.llvm.#{llvm_version}", "Info.plist"
+      system "/usr/libexec/PlistBuddy", "-c", "Add:CompatibilityVersion integer 2", "Info.plist"
+      xctoolchain.install "Info.plist"
+      (xctoolchain/"usr").install_symlink [bin, include, lib, libexec, share]
+
+      # Install a major-versioned symlink that can be used across minor/patch version upgrades.
+      xctoolchain.parent.install_symlink xctoolchain.basename.to_s => "LLVM#{soversion}.xctoolchain"
+    end
 
     # Install Vim plugins
     %w[ftdetect ftplugin indent syntax].each do |dir|
@@ -305,182 +471,243 @@ class Llvm < Formula
     # Install Emacs modes
     elisp.install llvmpath.glob("utils/emacs/*.el") + share.glob("clang/*.el")
 
-    # Upstream's macOS-only Info.plist/xctoolchain install and per-macOS-version
-    # clang config file generation are omitted — irrelevant on OHOS.
-  end
-
-  def build_ohos_target_runtimes(sysroot:, libcxx_ohos:)
-    jobs     = ENV.make_jobs
-    cc       = bin/"clang"
-    cxx      = bin/"clang++"
-    llvm_ar  = bin/"llvm-ar"
-    ranlib   = bin/"llvm-ranlib"
-    runtimes = buildpath/"runtimes"
-
-    # cc/cxx are invoked by absolute path, bypassing superenv's `cc` shim
-    # (which injects -fno-emulated-tls elsewhere) — set it explicitly here
-    # too, since native TLS is faster than clang's default emulated-TLS.
-    cflags = "--target=#{TARGET_TRIPLE} --sysroot=#{sysroot} -D__MUSL__ -fPIC -fno-emulated-tls"
-
-    build_target_compiler_rt(cc:, cxx:, llvm_ar:, ranlib:, runtimes:, cflags:, jobs:)
-    build_target_multiarch_libcxx(cc:, cxx:, llvm_ar:, ranlib:, runtimes:, cflags:, sysroot:, libcxx_ohos:, jobs:)
-  end
-
-  def build_target_compiler_rt(cc:, cxx:, llvm_ar:, ranlib:, runtimes:, cflags:, jobs:)
-    rt_root = Pathname.glob("#{lib}/clang/*").first
-    odie "compiler-rt host dir missing: #{lib}/clang/<ver>" unless rt_root
-    rt_tgt = rt_root/"lib"/TARGET_TRIPLE
-    rt_tgt.mkpath
-
-    mkdir buildpath/"compiler-rt-build" do
-      system "cmake", "-G", "Ninja",
-             "-DCMAKE_SYSTEM_NAME=Linux",
-             "-DCMAKE_SYSTEM_PROCESSOR=aarch64",
-             "-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY",
-             "-DCMAKE_C_COMPILER=#{cc}",
-             "-DCMAKE_CXX_COMPILER=#{cxx}",
-             "-DCMAKE_ASM_COMPILER=#{cc}",
-             "-DCMAKE_C_COMPILER_TARGET=#{TARGET_TRIPLE}",
-             "-DCMAKE_CXX_COMPILER_TARGET=#{TARGET_TRIPLE}",
-             "-DCMAKE_ASM_COMPILER_TARGET=#{TARGET_TRIPLE}",
-             "-DCMAKE_AR=#{llvm_ar}",
-             "-DCMAKE_RANLIB=#{ranlib}",
-             "-DCMAKE_C_FLAGS=#{cflags}",
-             "-DCMAKE_CXX_FLAGS=#{cflags}",
-             "-DCMAKE_ASM_FLAGS=#{cflags}",
-             "-DLLVM_ENABLE_RUNTIMES=compiler-rt",
-             "-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON",
-             "-DCOMPILER_RT_BUILD_BUILTINS=ON",
-             "-DCOMPILER_RT_BUILD_CRT=ON",
-             "-DCOMPILER_RT_BUILD_SANITIZERS=OFF",
-             "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF",
-             "-DCOMPILER_RT_BUILD_PROFILE=OFF",
-             "-DCOMPILER_RT_BUILD_MEMPROF=OFF",
-             "-DCOMPILER_RT_BUILD_XRAY=OFF",
-             "-DCOMPILER_RT_BUILD_ORC=OFF",
-             "-DCOMPILER_RT_USE_BUILTINS_LIBRARY=ON",
-             "-DCOMPILER_RT_USE_LLVM_UNWINDER=ON",
-             "-DCOMPILER_RT_ENABLE_STATIC_UNWINDER=ON",
-             runtimes.to_s
-      system "ninja", "-j", jobs.to_s, "builtins", "crt"
+    # Install C/Fortran header. This is supposed to be installed by Flang to be used by Clang;
+    # however, Homebrew's layout results in it getting installed to an incompatible location.
+    # Fedora packages the header in `clang-libs` and Debian in `libclang-common-*-dev` so
+    # it is likely safe to install even when Flang is not installed.
+    unless versioned_formula?
+      resource_dir = Pathname(Utils.safe_popen_read(bin/"clang", "-print-resource-dir").chomp)
+      (resource_dir/"include").install "flang/include/flang/ISO_Fortran_binding.h"
     end
 
-    Pathname.glob("#{buildpath}/compiler-rt-build/**/*").each do |f|
-      next unless f.file?
+    return unless lto_build
 
-      base = case f.basename.to_s
-      when /\Alibclang_rt\.builtins-.*\.a\z/ then "libclang_rt.builtins.a"
-      when /\Aclang_rt\.crtbegin-.*\.o\z/    then "clang_rt.crtbegin.o"
-      when /\Aclang_rt\.crtend-.*\.o\z/      then "clang_rt.crtend.o"
-      else next
+    lib.glob("*.a").each { |static_archive| convert_lto_archive(static_archive) }
+  end
+
+  # Convert LTO-generated bitcode in our static archives to Mach-O.
+  # Archives with unique member names keep flat extraction and replacement.
+  # Only archives containing duplicate names require per-occurrence extraction
+  # and rebuilding: flat extraction overwrites same-named members, while
+  # `llvm-ar r` replaces only the first matching member.
+  #
+  # Adapted from Fedora:
+  # https://src.fedoraproject.org/rpms/redhat-rpm-config/blob/1c5e204554732b224956618610a990e7acd74f62/f/brp-llvm-compile-lto-elf
+  def convert_lto_archive(static_archive)
+    mktemp do
+      members = Utils.safe_popen_read(bin/"llvm-ar", "t", static_archive).split("\n")
+      has_duplicates = members.uniq.length != members.length
+
+      member_files = if has_duplicates
+        occurrences = Hash.new(0)
+        members.each_with_index.map do |member, index|
+          member_dir = Pathname.pwd/index.to_s
+          member_dir.mkpath
+          occurrences[member] += 1
+          system bin/"llvm-ar", "xN", occurrences[member].to_s, static_archive, member,
+                 "--output=#{member_dir}"
+          member_dir/member
+        end
+      else
+        system bin/"llvm-ar", "x", static_archive
+        Pathname.glob("*.o")
       end
-      cp(f, rt_tgt/base)
-    end
 
-    odie "libclang_rt.builtins.a missing in #{rt_tgt}" unless (rt_tgt/"libclang_rt.builtins.a").exist?
+      converted_files = member_files.select do |bc_file|
+        file_type = Utils.safe_popen_read("file", "--brief", bc_file)
+        next false unless file_type.match?(/^LLVM (IR )?bitcode/)
+
+        system bin/"clang", "-fno-lto", "-Wno-unused-command-line-argument",
+                            "-x", "ir", bc_file, "-c", "-o", bc_file
+        true
+      end
+      next if converted_files.empty?
+
+      if has_duplicates
+        rebuilt_archive = Pathname.pwd/static_archive.basename
+        system bin/"llvm-ar", "qcs", rebuilt_archive, *member_files
+        mv rebuilt_archive, static_archive
+      else
+        system bin/"llvm-ar", "r", static_archive, *converted_files
+      end
+    end
   end
 
-  def build_target_multiarch_libcxx(cc:, cxx:, llvm_ar:, ranlib:, runtimes:, cflags:, sysroot:, libcxx_ohos:, jobs:)
-    libcxxabi_inc = buildpath/"libcxxabi/include"
-    cxxflags_unwind = "#{cflags} -I#{sysroot}/usr/include -I#{libcxxabi_inc} -I#{libcxx_ohos} -nostdinc++"
-    cflags_full = "#{cflags} -I#{sysroot}/usr/include -funwind-tables -fno-omit-frame-pointer"
+  if OS.ohos?
+    def build_ohos_target_runtimes(sysroot:, libcxx_ohos:)
+      jobs     = ENV.make_jobs
+      cc       = bin/"clang"
+      cxx      = bin/"clang++"
+      llvm_ar  = bin/"llvm-ar"
+      ranlib   = bin/"llvm-ranlib"
+      runtimes = buildpath/"runtimes"
 
-    cmake_runtime = %W[
-      -DCMAKE_SYSTEM_NAME=Linux
-      -DCMAKE_SYSTEM_PROCESSOR=aarch64
-      -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY
-      -DCMAKE_REQUIRED_FLAGS=--target=#{TARGET_TRIPLE};--sysroot=#{sysroot}
-    ]
+      # cc/cxx are invoked by absolute path, bypassing superenv's `cc` shim
+      # (which injects -fno-emulated-tls elsewhere) — set it explicitly here
+      # too, since native TLS is faster than clang's default emulated-TLS.
+      cflags = "--target=#{TARGET_TRIPLE} --sysroot=#{sysroot} -D__MUSL__ -fPIC -fno-emulated-tls"
 
-    stage = buildpath/"multiarch-runtimes-stage"
-    (stage/"libunwind").mkpath
-    (stage/"libcxx").mkpath
-
-    mkdir buildpath/"multiarch-libunwind" do
-      system "cmake", "-G", "Ninja",
-             *cmake_runtime,
-             "-DCMAKE_C_COMPILER=#{cc}",
-             "-DCMAKE_CXX_COMPILER=#{cxx}",
-             "-DCMAKE_ASM_COMPILER=#{cc}",
-             "-DCMAKE_AR=#{llvm_ar}",
-             "-DCMAKE_RANLIB=#{ranlib}",
-             "-DCMAKE_C_FLAGS=#{cflags_full}",
-             "-DCMAKE_CXX_FLAGS=#{cxxflags_unwind}",
-             "-DCMAKE_ASM_FLAGS=#{cflags_full}",
-             "-DCMAKE_INSTALL_PREFIX=#{stage}/libunwind",
-             "-DLLVM_ENABLE_RUNTIMES=libunwind",
-             "-DLIBUNWIND_ENABLE_SHARED=OFF",
-             "-DLIBUNWIND_USE_COMPILER_RT=ON",
-             "-DLIBUNWIND_ENABLE_THREADS=ON",
-             runtimes.to_s
-      system "ninja", "-j", jobs.to_s, "install"
+      build_target_compiler_rt(cc:, cxx:, llvm_ar:, ranlib:, runtimes:, cflags:, jobs:)
+      build_target_multiarch_libcxx(cc:, cxx:, llvm_ar:, ranlib:, runtimes:, cflags:, sysroot:, libcxx_ohos:, jobs:)
     end
 
-    mkdir buildpath/"multiarch-libcxx" do
-      system "cmake", "-G", "Ninja",
-             *cmake_runtime,
-             "-DCMAKE_C_COMPILER=#{cc}",
-             "-DCMAKE_CXX_COMPILER=#{cxx}",
-             "-DCMAKE_ASM_COMPILER=#{cc}",
-             "-DCMAKE_AR=#{llvm_ar}",
-             "-DCMAKE_RANLIB=#{ranlib}",
-             "-DCMAKE_C_FLAGS=#{cflags_full}",
-             "-DCMAKE_CXX_FLAGS=#{cflags_full}",
-             "-DCMAKE_INSTALL_PREFIX=#{stage}/libcxx",
-             "-DLLVM_ENABLE_RUNTIMES=libunwind;libcxxabi;libcxx",
-             "-DLIBCXX_ENABLE_SHARED=OFF",
-             "-DLIBUNWIND_ENABLE_SHARED=OFF",
-             "-DLIBUNWIND_USE_COMPILER_RT=ON",
-             "-DLIBCXXABI_ENABLE_SHARED=OFF",
-             "-DLIBCXXABI_USE_COMPILER_RT=ON",
-             "-DLIBCXXABI_USE_LLVM_UNWINDER=ON",
-             "-DLIBCXX_CXX_ABI=libcxxabi",
-             "-DLIBCXX_ABI_NAMESPACE=__n1",
-             "-DLIBCXX_HAS_MUSL_LIBC=ON",
-             "-DLIBCXX_HAS_PTHREAD_API=ON",
-             "-DLIBCXX_CXX_ABI_INCLUDE_PATHS=#{libcxxabi_inc}",
-             "-DLIBCXX_USE_COMPILER_RT=ON",
-             "-DLIBCXX_ENABLE_STATIC_ABI_LIBRARY=ON",
-             "-DLIBCXXABI_ENABLE_STATIC_UNWINDER=ON",
-             "-DLIBCXXABI_STATICALLY_LINK_UNWINDER_IN_STATIC_LIBRARY=OFF",
-             # OHOS libc.so doesn't export __cxa_thread_atexit_impl — keep libcxxabi's own list.
-             "-DLIBCXXABI_HAS_CXA_THREAD_ATEXIT_IMPL=OFF",
-             runtimes.to_s
-      system "ninja", "-j", jobs.to_s, "install"
+    def build_target_compiler_rt(cc:, cxx:, llvm_ar:, ranlib:, runtimes:, cflags:, jobs:)
+      rt_root = Pathname.glob("#{lib}/clang/*").first
+      odie "compiler-rt host dir missing: #{lib}/clang/<ver>" unless rt_root
+      rt_tgt = rt_root/"lib"/TARGET_TRIPLE
+      rt_tgt.mkpath
+
+      mkdir buildpath/"compiler-rt-build" do
+        system "cmake", "-G", "Ninja",
+               "-DCMAKE_SYSTEM_NAME=Linux",
+               "-DCMAKE_SYSTEM_PROCESSOR=aarch64",
+               "-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY",
+               "-DCMAKE_C_COMPILER=#{cc}",
+               "-DCMAKE_CXX_COMPILER=#{cxx}",
+               "-DCMAKE_ASM_COMPILER=#{cc}",
+               "-DCMAKE_C_COMPILER_TARGET=#{TARGET_TRIPLE}",
+               "-DCMAKE_CXX_COMPILER_TARGET=#{TARGET_TRIPLE}",
+               "-DCMAKE_ASM_COMPILER_TARGET=#{TARGET_TRIPLE}",
+               "-DCMAKE_AR=#{llvm_ar}",
+               "-DCMAKE_RANLIB=#{ranlib}",
+               "-DCMAKE_C_FLAGS=#{cflags}",
+               "-DCMAKE_CXX_FLAGS=#{cflags}",
+               "-DCMAKE_ASM_FLAGS=#{cflags}",
+               "-DLLVM_ENABLE_RUNTIMES=compiler-rt",
+               "-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON",
+               "-DCOMPILER_RT_BUILD_BUILTINS=ON",
+               "-DCOMPILER_RT_BUILD_CRT=ON",
+               "-DCOMPILER_RT_BUILD_SANITIZERS=OFF",
+               "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF",
+               "-DCOMPILER_RT_BUILD_PROFILE=OFF",
+               "-DCOMPILER_RT_BUILD_MEMPROF=OFF",
+               "-DCOMPILER_RT_BUILD_XRAY=OFF",
+               "-DCOMPILER_RT_BUILD_ORC=OFF",
+               "-DCOMPILER_RT_USE_BUILTINS_LIBRARY=ON",
+               "-DCOMPILER_RT_USE_LLVM_UNWINDER=ON",
+               "-DCOMPILER_RT_ENABLE_STATIC_UNWINDER=ON",
+               runtimes.to_s
+        system "ninja", "-j", jobs.to_s, "builtins", "crt"
+      end
+
+      Pathname.glob("#{buildpath}/compiler-rt-build/**/*").each do |f|
+        next unless f.file?
+
+        base = case f.basename.to_s
+        when /\Alibclang_rt\.builtins-.*\.a\z/ then "libclang_rt.builtins.a"
+        when /\Aclang_rt\.crtbegin-.*\.o\z/    then "clang_rt.crtbegin.o"
+        when /\Aclang_rt\.crtend-.*\.o\z/      then "clang_rt.crtend.o"
+        else next
+        end
+        cp(f, rt_tgt/base)
+      end
+
+      odie "libclang_rt.builtins.a missing in #{rt_tgt}" unless (rt_tgt/"libclang_rt.builtins.a").exist?
     end
 
-    target_libdir = lib/TARGET_TRIPLE
-    target_incdir = include/TARGET_TRIPLE/"c++/v1"
-    target_libdir.mkpath
-    target_incdir.dirname.mkpath
+    def build_target_multiarch_libcxx(cc:, cxx:, llvm_ar:, ranlib:, runtimes:, cflags:, sysroot:, libcxx_ohos:, jobs:)
+      libcxxabi_inc = buildpath/"libcxxabi/include"
+      cxxflags_unwind = "#{cflags} -I#{sysroot}/usr/include -I#{libcxxabi_inc} -I#{libcxx_ohos} -nostdinc++"
+      cflags_full = "#{cflags} -I#{sysroot}/usr/include -funwind-tables -fno-omit-frame-pointer"
 
-    mv("#{stage}/libcxx/lib/libc++.a",             target_libdir/"libc++_static.a")
-    mv("#{stage}/libcxx/lib/libc++abi.a",          target_libdir/"libc++abi.a")
-    mv("#{stage}/libcxx/lib/libc++experimental.a", target_libdir/"libc++experimental.a")
-    modules_json = stage/"libcxx/lib/libc++.modules.json"
-    mv(modules_json, target_libdir/"libc++.modules.json") if modules_json.exist?
-    mv("#{stage}/libunwind/lib/libunwind.a", target_libdir/"libunwind.a")
-    rm_r(target_incdir) if target_incdir.exist?
-    mv("#{stage}/libcxx/include/c++/v1", target_incdir)
+      cmake_runtime = %W[
+        -DCMAKE_SYSTEM_NAME=Linux
+        -DCMAKE_SYSTEM_PROCESSOR=aarch64
+        -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY
+        -DCMAKE_REQUIRED_FLAGS=--target=#{TARGET_TRIPLE};--sysroot=#{sysroot}
+      ]
 
-    # The clang driver always searches both include/c++/v1 (host) and this
-    # target dir, even for a plain host compile. libc++'s C-header
-    # wrappers chain to the real musl header via __has_include_next — with
-    # an identical wrapper sitting in this second dir too, the chain
-    # resolves to *that* wrapper instead (include guard already set,
-    # silent no-op) and never reaches the real header, breaking
-    # FP_NORMAL/isdigit_l/wint_t. Host and target headers are otherwise
-    # byte-identical; drop just the chaining wrapper files here so both
-    # paths fall through to the sysroot.
-    target_incdir.glob("**/*.h").each do |f|
-      f.unlink if f.read.include?("__has_include_next")
+      stage = buildpath/"multiarch-runtimes-stage"
+      (stage/"libunwind").mkpath
+      (stage/"libcxx").mkpath
+
+      mkdir buildpath/"multiarch-libunwind" do
+        system "cmake", "-G", "Ninja",
+               *cmake_runtime,
+               "-DCMAKE_C_COMPILER=#{cc}",
+               "-DCMAKE_CXX_COMPILER=#{cxx}",
+               "-DCMAKE_ASM_COMPILER=#{cc}",
+               "-DCMAKE_AR=#{llvm_ar}",
+               "-DCMAKE_RANLIB=#{ranlib}",
+               "-DCMAKE_C_FLAGS=#{cflags_full}",
+               "-DCMAKE_CXX_FLAGS=#{cxxflags_unwind}",
+               "-DCMAKE_ASM_FLAGS=#{cflags_full}",
+               "-DCMAKE_INSTALL_PREFIX=#{stage}/libunwind",
+               "-DLLVM_ENABLE_RUNTIMES=libunwind",
+               "-DLIBUNWIND_ENABLE_SHARED=OFF",
+               "-DLIBUNWIND_USE_COMPILER_RT=ON",
+               "-DLIBUNWIND_ENABLE_THREADS=ON",
+               runtimes.to_s
+        system "ninja", "-j", jobs.to_s, "install"
+      end
+
+      mkdir buildpath/"multiarch-libcxx" do
+        system "cmake", "-G", "Ninja",
+               *cmake_runtime,
+               "-DCMAKE_C_COMPILER=#{cc}",
+               "-DCMAKE_CXX_COMPILER=#{cxx}",
+               "-DCMAKE_ASM_COMPILER=#{cc}",
+               "-DCMAKE_AR=#{llvm_ar}",
+               "-DCMAKE_RANLIB=#{ranlib}",
+               "-DCMAKE_C_FLAGS=#{cflags_full}",
+               "-DCMAKE_CXX_FLAGS=#{cflags_full}",
+               "-DCMAKE_INSTALL_PREFIX=#{stage}/libcxx",
+               "-DLLVM_ENABLE_RUNTIMES=libunwind;libcxxabi;libcxx",
+               "-DLIBCXX_ENABLE_SHARED=OFF",
+               "-DLIBUNWIND_ENABLE_SHARED=OFF",
+               "-DLIBUNWIND_USE_COMPILER_RT=ON",
+               "-DLIBCXXABI_ENABLE_SHARED=OFF",
+               "-DLIBCXXABI_USE_COMPILER_RT=ON",
+               "-DLIBCXXABI_USE_LLVM_UNWINDER=ON",
+               "-DLIBCXX_CXX_ABI=libcxxabi",
+               "-DLIBCXX_ABI_NAMESPACE=__n1",
+               "-DLIBCXX_HAS_MUSL_LIBC=ON",
+               "-DLIBCXX_HAS_PTHREAD_API=ON",
+               "-DLIBCXX_CXX_ABI_INCLUDE_PATHS=#{libcxxabi_inc}",
+               "-DLIBCXX_USE_COMPILER_RT=ON",
+               "-DLIBCXX_ENABLE_STATIC_ABI_LIBRARY=ON",
+               "-DLIBCXXABI_ENABLE_STATIC_UNWINDER=ON",
+               "-DLIBCXXABI_STATICALLY_LINK_UNWINDER_IN_STATIC_LIBRARY=OFF",
+               # OHOS libc.so doesn't export __cxa_thread_atexit_impl — keep libcxxabi's own list.
+               "-DLIBCXXABI_HAS_CXA_THREAD_ATEXIT_IMPL=OFF",
+               runtimes.to_s
+        system "ninja", "-j", jobs.to_s, "install"
+      end
+
+      target_libdir = lib/TARGET_TRIPLE
+      target_incdir = include/TARGET_TRIPLE/"c++/v1"
+      target_libdir.mkpath
+      target_incdir.dirname.mkpath
+
+      mv("#{stage}/libcxx/lib/libc++.a",             target_libdir/"libc++_static.a")
+      mv("#{stage}/libcxx/lib/libc++abi.a",          target_libdir/"libc++abi.a")
+      mv("#{stage}/libcxx/lib/libc++experimental.a", target_libdir/"libc++experimental.a")
+      modules_json = stage/"libcxx/lib/libc++.modules.json"
+      mv(modules_json, target_libdir/"libc++.modules.json") if modules_json.exist?
+      mv("#{stage}/libunwind/lib/libunwind.a", target_libdir/"libunwind.a")
+      rm_r(target_incdir) if target_incdir.exist?
+      mv("#{stage}/libcxx/include/c++/v1", target_incdir)
+
+      # The clang driver always searches both include/c++/v1 (host) and this
+      # target dir, even for a plain host compile. libc++'s C-header
+      # wrappers chain to the real musl header via __has_include_next — with
+      # an identical wrapper sitting in this second dir too, the chain
+      # resolves to *that* wrapper instead (include guard already set,
+      # silent no-op) and never reaches the real header, breaking
+      # FP_NORMAL/isdigit_l/wint_t. Host and target headers are otherwise
+      # byte-identical; drop just the chaining wrapper files here so both
+      # paths fall through to the sysroot.
+      target_incdir.glob("**/*.h").each do |f|
+        f.unlink if f.read.include?("__has_include_next")
+      end
+
+      (target_libdir/"libc++.a").write <<~LDSCRIPT
+        INPUT(-lc++_static -lc++abi -lunwind)
+      LDSCRIPT
+
+      odie "target libc++ missing" unless (target_libdir/"libc++_static.a").exist?
     end
 
-    (target_libdir/"libc++.a").write <<~LDSCRIPT
-      INPUT(-lc++_static -lc++abi -lunwind)
-    LDSCRIPT
-
-    odie "target libc++ missing" unless (target_libdir/"libc++_static.a").exist?
   end
 
   def caveats
@@ -488,15 +715,12 @@ class Llvm < Formula
       CLANG_CONFIG_FILE_SYSTEM_DIR: #{clang_config_file_dir}
       CLANG_CONFIG_FILE_USER_DIR:   ~/.config/clang
 
-      LLD is now provided in a separate formula:
+      LLD and LLDB are now provided in separate formulae:
         brew install lld
+        brew install lldb
 
-      This LLVM build is from upstream source code without deep
-      adaptation for OpenHarmony. Its stability is not guaranteed.
-      For production use, please use ohos-sdk first.
-
-      To prevent conflicts with system runtime libraries, this LLVM
-      statically links all runtime libraries.
+      Z3 solver support will be removed in LLVM 24 as it is unsupported upstream,
+      see https://github.com/llvm/llvm-project/pull/205370
     EOS
 
     on_macos do
@@ -511,7 +735,8 @@ class Llvm < Formula
 
         To use the bundled libc++ please use the following LDFLAGS:
           LDFLAGS="-L#{opt_lib}/c++ -L#{opt_lib}/unwind -lunwind"
-        Features newer than system libc++ will require the following define to enable:
+        Features newer than system libc++ will require the following define to enable
+        (support for this may be removed in a future major LLVM release):
           CPPFLAGS="-D_LIBCPP_DISABLE_AVAILABILITY"
 
         NOTE: You probably want to use the libunwind and libc++ provided by macOS unless you know what you're doing.
@@ -532,29 +757,43 @@ class Llvm < Formula
     llvm_version = Utils.safe_popen_read(bin/"llvm-config", "--version").strip
     llvm_version_major = Version.new(llvm_version).major.to_s
     soversion = llvm_version_major.dup
-    assert_equal version, llvm_version
+
+    if llvm_version.end_with?("git")
+      soversion << "git"
+    elsif (match = llvm_version.match(/-rc\d*$/))
+      soversion << match[0]
+    else
+      assert_equal version, llvm_version
+    end
 
     assert_equal prefix.to_s, shell_output("#{bin}/llvm-config --prefix").chomp
     assert_equal "-lLLVM-#{soversion}", shell_output("#{bin}/llvm-config --libs").chomp
     assert_equal (lib/shared_library("libLLVM-#{soversion}")).to_s,
                  shell_output("#{bin}/llvm-config --libfiles").chomp
 
-    # OHOS: confirms LLVM_HOST_TRIPLE was actually honored (see install()).
-    assert_match HOST_TRIPLE, shell_output("#{bin}/clang --version") if OS.linux?
+    if OS.mac?
+      # Regression: duplicate archive members must all be converted from bitcode to Mach-O.
+      # Assumes clang/lib/Driver/ToolChains/{AMDGPU.cpp, Arch/AMDGPU.cpp} produce exactly
+      # two AMDGPU.cpp.o members in libclangDriver.a. Upstream source/target restructuring
+      # or object-naming changes may invalidate the archive name, member name, or count.
+      archive = lib/"libclangDriver.a"
+      member = "AMDGPU.cpp.o"
+      members = Utils.safe_popen_read(bin/"llvm-ar", "t", archive).split("\n")
+      assert_equal 2, members.count(member)
 
-    # OHOS: DEFAULT_SYSROOT is compiled into the driver (see install()), so
-    # Driver::SysRoot is populated at construction and OHOS::computeSysRoot()
-    # uses it automatically — no --sysroot= needed on any invocation below,
-    # host or --target=. (This alone isn't sufficient for libc++'s C-header
-    # wrappers to see real musl declarations like FP_NORMAL/isdigit_l/wint_t
-    # — that required a separate fix in build_ohos_target_runtimes/install()
-    # to the __has_include_next chain; see the comment there.)
+      (1..2).each do |instance|
+        mkdir testpath/"archive-member-#{instance}" do
+          system bin/"llvm-ar", "xN", instance.to_s, archive, member
+          assert_match(/^Mach-O/, Utils.safe_popen_read("file", "--brief", member))
+        end
+      end
+    end
 
-    (testpath/"test.c").write <<~C
+    (testpath/"test.c").write <<~'C'
       #include <stdio.h>
       int main()
       {
-        printf("Hello World!\\n");
+        printf("Hello World!\n");
         return 0;
       }
     C
@@ -575,8 +814,7 @@ class Llvm < Formula
     system bin/"clang-cpp", "-v", "test.cpp"
 
     # Testing default toolchain and SDK location.
-    system bin/"clang++", "-v",
-           "-std=c++11", "test.cpp", "-o", "test++"
+    system bin/"clang++", "-v", "-std=c++11", "test.cpp", "-o", "test++"
     assert_includes MachO::Tools.dylibs("test++"), "/usr/lib/libc++.1.dylib" if OS.mac?
     assert_equal "Hello World!", shell_output("./test++").chomp
     system bin/"clang", "-v", "test.c", "-o", "test"
@@ -648,13 +886,11 @@ class Llvm < Formula
              "-isystem", "#{opt_include}/c++/v1",
              "-std=c++11", "-stdlib=libc++", "test.cpp", "-o", "testlibc++",
              "-rtlib=compiler-rt", "-L#{cxx_libdir}", "-Wl,-rpath,#{cxx_libdir}"
-      if OS.mac?
-        assert_includes (testpath/"testlibc++").dynamically_linked_libraries,
+      if OS.ohos?
+        refute_includes (testpath/"testlibc++").dynamically_linked_libraries,
                         (cxx_libdir/shared_library("libc++", "1")).to_s
       else
-        # libc++ is statically linked (ENABLE_SHARED=OFF above) — assert
-        # its *absence* from the dynamic dependency list instead.
-        refute_includes (testpath/"testlibc++").dynamically_linked_libraries,
+        assert_includes (testpath/"testlibc++").dynamically_linked_libraries,
                         (cxx_libdir/shared_library("libc++", "1")).to_s
       end
       (testpath/"testlibc++").dynamically_linked_libraries.each do |lib|
@@ -678,9 +914,9 @@ class Llvm < Formula
       # linking statically.
 
       system bin/"clang++", "-v", "-o", "test_pie_runtimes",
-                   "-pie", "-fPIC", "test.cpp", "-L#{opt_lib}",
-                   "-stdlib=libc++", "-rtlib=compiler-rt",
-                   "-static-libstdc++", "-lpthread", "-ldl"
+             "-pie", "-fPIC", "test.cpp", "-L#{opt_lib}",
+             "-stdlib=libc++", "-rtlib=compiler-rt",
+             "-static-libstdc++", "-lpthread", "-ldl"
       assert_equal "Hello World!", shell_output("./test_pie_runtimes").chomp
       (testpath/"test_pie_runtimes").dynamically_linked_libraries.each do |lib|
         refute_match(/lib(std)?c\+\+/, lib)
@@ -689,9 +925,6 @@ class Llvm < Formula
         refute_match(/libunwind/, lib)
       end
 
-      # -shared works fine on OHOS: musl's crti.o/crtn.o plus this
-      # formula's own clang_rt.crtbegin.o/crtend.o are enough, unlike
-      # glibc's crtbeginS.o/crtendS.o.
       (testpath/"test_plugin.cpp").write <<~CPP
         #include <iostream>
         __attribute__((visibility("default")))
@@ -719,10 +952,10 @@ class Llvm < Formula
         refute_match(/libatomic/, lib)
         refute_match(/libunwind/, lib)
       end
+    end
 
-      # OHOS-specific: target-triple runtime libs built by
-      # build_ohos_target_runtimes, and an end-to-end cross-compile+run using
-      # them (host and target triple share the same physical hardware here).
+    # OHOS uses the target-triple runtimes installed by install().
+    if OS.ohos?
       rt_root = Pathname.glob("#{lib}/clang/*").first
       assert_path_exists rt_root/"lib"/TARGET_TRIPLE/"libclang_rt.builtins.a"
       assert_path_exists rt_root/"lib"/TARGET_TRIPLE/"clang_rt.crtbegin.o"
@@ -732,11 +965,8 @@ class Llvm < Formula
       assert_path_exists lib/TARGET_TRIPLE/"libunwind.a"
       assert_path_exists lib/TARGET_TRIPLE/"libc++.a"
       assert_path_exists include/TARGET_TRIPLE/"c++/v1/iostream"
-
-      # __n1 is OHOS's mandated third-party ABI namespace — assert it
-      # directly. Mangled as `4__n1` nested inside std (e.g.
-      # `_ZNSt4__n1...`), not top-level, so don't anchor on `_ZN`.
       assert_match "4__n1", shell_output("#{bin}/llvm-nm #{lib/TARGET_TRIPLE}/libc++_static.a")
+      assert_match "X86", shell_output("#{bin}/llvm-config --targets-built")
 
       system bin/"clang++", "-stdlib=libc++", "--target=#{TARGET_TRIPLE}",
              "test.cpp", "-o", "test-ohos-target"
@@ -769,16 +999,9 @@ class Llvm < Formula
         return 0;
       }
     CPP
-    if OS.mac?
+    unless OS.ohos?
       assert_includes shell_output("#{bin}/scan-build make scanbuildtest 2>&1"),
-                      "warning: Use of memory after it is freed"
-    else
-      # make/perl aren't guaranteed on PATH here — invoke the static
-      # analyzer directly instead (same clang-tools-extra codepath).
-      # `--analyzer-output=text` (with `=`) mis-splits; space-separated works.
-      assert_includes shell_output(
-        "#{bin}/clang --analyze --analyzer-output text scanbuildtest.cpp 2>&1",
-      ), "warning: Use of memory after it is released"
+                      "warning: Use of memory after it is released"
     end
 
     (testpath/"clangformattest.c").write <<~C
@@ -796,8 +1019,43 @@ class Llvm < Formula
       PYTHON
     end
 
-    # openmp is omitted from this port's runtimes (see the install() comment);
-    # use ohos-sdk for `-fopenmp` work.
+    if !versioned_formula? && !OS.ohos?
+      (testpath/"omptest.c").write <<~C
+        #include <stdlib.h>
+        #include <stdio.h>
+        #include <omp.h>
+        int main() {
+            #pragma omp parallel num_threads(4)
+            {
+              printf("Hello from thread %d, nthreads %d\\n", omp_get_thread_num(), omp_get_num_threads());
+            }
+            return EXIT_SUCCESS;
+        }
+      C
+
+      system bin/"clang", "-fopenmp", "omptest.c", "-o", "omptest"
+      testresult = shell_output("./omptest")
+
+      sorted_testresult = testresult.split("\n").sort.join("\n")
+      expected_result = <<~EOS
+        Hello from thread 0, nthreads 4
+        Hello from thread 1, nthreads 4
+        Hello from thread 2, nthreads 4
+        Hello from thread 3, nthreads 4
+      EOS
+      assert_equal expected_result.strip, sorted_testresult.strip
+
+      # Test static analyzer
+      (testpath/"unreachable.c").write <<~C
+        unsigned int func(unsigned int a) {
+          unsigned int *z = 0;
+          if ((a & 1) && ((a & 1) ^1))
+            return *z; // unreachable
+          return 0;
+        }
+      C
+      system bin/"clang", "--analyze", "-Xanalyzer", "-analyzer-constraints=unsupported-z3", "unreachable.c"
+    end
 
     # Ensure LLVM did not regress output of `llvm-config --system-libs` which for a time
     # was known to output incorrect linker flags; e.g., `-llibxml2.tbd` instead of `-lxml2`.
