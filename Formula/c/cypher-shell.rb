@@ -12,7 +12,7 @@ class CypherShell < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1435cf1837f2c23a7e65db8fe90355fc1087465a5d6eee3559c49e93531e51d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce67ca7d849bf42b7a530f55874612775554c40aee4d0a6eb736976e777ff360"
   end
 
   depends_on "openjdk@21"
