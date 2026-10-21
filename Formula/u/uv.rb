@@ -1,14 +1,14 @@
 class Uv < Formula
   desc "Extremely fast Python package installer and resolver, written in Rust"
   homepage "https://docs.astral.sh/uv/"
-  url "https://github.com/astral-sh/uv/archive/refs/tags/0.13.0.tar.gz"
-  sha256 "7f0163a2d651347cc8500e15d1a006d02ed7bdbd6fb31438f7fd3e9383a34129"
+  url "https://github.com/astral-sh/uv/archive/refs/tags/0.13.4.tar.gz"
+  sha256 "182d66815490dbb497b456a6fde93c7e66ae7f27a50a2065b3b5a06fbb3a20bd"
   license any_of: ["Apache-2.0", "MIT"]
   compatibility_version 1
   head "https://github.com/astral-sh/uv.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d14185f4d5ef9654fc13a448526658888489818ebcf01a3b593536ed4ed8f448"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "51989b65552b9fdaa00b8d7494425180b6579df0c3370815c34d154bedc3e45c"
   end
 
   # aws-lc-sys needs an explicit CMake toolchain on OHOS.
@@ -16,9 +16,8 @@ class Uv < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   # `uv python install` auto-signs the interpreters it downloads on OHOS.
-  depends_on "patchelf" if OS.ohos?
   depends_on "musl-compat" if OS.ohos?
-  depends_on "openssl@3" if OS.ohos?
+  depends_on "patchelf" if OS.ohos?
 
   uses_from_macos "python" => :test
   uses_from_macos "bzip2"
@@ -109,28 +108,27 @@ class Uv < Formula
     generate_completions_from_executable(bin/"uvx", "--generate-shell-completion")
   end
 
-  def caveats
-    # OHOS-only: musl interpreter/wheel auto-signing notes.
-    return unless OS.ohos?
+  if OS.ohos?
+    def caveats
+      <<~EOS
+        uv resolves OHOS as linux-musl (musllinux), so both the Python
+        interpreters it downloads and the binary wheels it installs are musl
+        builds. Every ELF is auto-signed on install, so downloaded
+        interpreters and native modules work normally.
 
-    <<~EOS
-      uv resolves OHOS as linux-musl (musllinux), so both the Python
-      interpreters it downloads and the binary wheels it installs are musl
-      builds. Every ELF is auto-signed on install, so downloaded
-      interpreters and native modules work normally.
+        Interpreters still come from astral-sh/python-build-standalone (uv's
+        default source); on OHOS downloads prefer the Chinese mirror
+        https://registry.npmmirror.com/-/binary/python-build-standalone and
+        fall back to the official mirror / GitHub automatically.
 
-      Interpreters still come from astral-sh/python-build-standalone (uv's
-      default source); on OHOS downloads prefer the Chinese mirror
-      https://registry.npmmirror.com/-/binary/python-build-standalone and
-      fall back to the official mirror / GitHub automatically.
+        Wheels come from PyPI, uv's default index. Change the index with
+        `uv pip install --index-url ...` or `export UV_DEFAULT_INDEX=...`.
 
-      Wheels come from PyPI, uv's default index. Change the index with
-      `uv pip install --index-url ...` or `export UV_DEFAULT_INDEX=...`.
-
-      The pip bundled inside uv-downloaded interpreters is disabled
-      (`python -m pip` fails loudly): pip-installed wheels would bypass uv's
-      auto-signing. Use `uv add` or `uv pip install` instead.
-    EOS
+        The pip bundled inside uv-downloaded interpreters is disabled
+        (`python -m pip` fails loudly): pip-installed wheels would bypass uv's
+        auto-signing. Use `uv add` or `uv pip install` instead.
+      EOS
+    end
   end
 
   test do
