@@ -7,7 +7,7 @@ class McpGrafana < Formula
   head "https://github.com/grafana/mcp-grafana.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e41ad338e4c935202eca6db04fdce2d3fe71d27e1c9c93cc928005d50695669"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7e3b76199f5fef5f300ce12bf73745005d02fb91b5a6afb6c0d4077bfe5a08c"
   end
 
   depends_on "go" => :build
