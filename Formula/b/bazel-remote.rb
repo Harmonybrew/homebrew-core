@@ -7,7 +7,7 @@ class BazelRemote < Formula
   head "https://github.com/buchgr/bazel-remote.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6f8cf91ffdd41dc22ec41d2bc5db045797861c44950ea786d529b05c67d2ea0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "61d54736c3974b0f261ee8a4824ae4f97e1ea5b4cbd86346071e712831af701d"
   end
 
   depends_on "go" => :build
