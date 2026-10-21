@@ -12,8 +12,7 @@ class Hz < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a68edf0cf96e4688b5be2c7cda0aa0942a8bcfc595dc4a855088f9cf6067a06"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2cfd3c4c184c83cd634660fdaaf8d08d34f48f9fad7f284b290f32234a7d4620"
   end
 
   depends_on "go" => [:build, :test]
