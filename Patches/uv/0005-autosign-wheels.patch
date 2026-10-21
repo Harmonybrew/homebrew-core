@@ -2,14 +2,15 @@ diff --git a/crates/uv-install-wheel/Cargo.toml b/crates/uv-install-wheel/Cargo.
 index 4c418e2..7692d9f 100644
 --- a/crates/uv-install-wheel/Cargo.toml
 +++ b/crates/uv-install-wheel/Cargo.toml
-@@ -30,6 +30,9 @@ uv-shell = { workspace = true }
+@@ -31,7 +31,10 @@ uv-shell = { workspace = true }
  uv-trampoline-builder = { workspace = true }
  uv-warnings = { workspace = true }
  
 +# OHOS-only wheel .so self-signing; gated at the call site, compiles everywhere.
 +ohos-sign = { path = "../ohos-sign" }
 +
- configparser = { workspace = true }
+ astral-ini = { workspace = true }
+ astral-mail-headers = { workspace = true }
  csv = { workspace = true }
  data-encoding = { workspace = true }
 diff --git a/crates/uv-install-wheel/src/linker.rs b/crates/uv-install-wheel/src/linker.rs
