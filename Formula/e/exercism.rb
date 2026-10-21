@@ -12,8 +12,7 @@ class Exercism < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdfd65a4ac79a4fe221803e3f23586c696643322db1c924ab71c6ad4627bed71"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e1e753158bfacf479334aa1051c107d0a3589ac58ff38bdd6efc2eecbc01815"
   end
 
   depends_on "go" => :build
