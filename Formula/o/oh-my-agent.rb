@@ -1,12 +1,12 @@
 class OhMyAgent < Formula
   desc "Portable multi-agent harness for .agents-based skills and workflows"
   homepage "https://firstfluke.com/oh-my-agent/"
-  url "https://registry.npmjs.org/oh-my-agent/-/oh-my-agent-20.5.1.tgz"
-  sha256 "7f1071cdec5a21198866098fda8f1e2eed3bf82f58130e507468f2e375a0fe31"
+  url "https://registry.npmjs.org/oh-my-agent/-/oh-my-agent-20.7.0.tgz"
+  sha256 "a34fab3a125335cfd16ee8f96f8c653c0126c58873076aba36d9a967c8e2f59e"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "50d94011c1330b98a97f244dbe73d7189da92931fd1a76275550dca287f657af"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "536e72fa5a2b7399fe245034b167b7813a6a7f9014811c7e4b8449b5306dbe06"
   end
 
   depends_on "node"
