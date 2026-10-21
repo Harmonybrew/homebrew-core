@@ -12,8 +12,7 @@ class OpenjdkAT21 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "477237373af42cd764d020a6feac60e12dbe03878e500b291d4a04583d4ffc55"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3437f974399ff2a6d2c7a330283e414a747d965b2c7705fff63f7b2a43a49a26"
   end
 
   keg_only :versioned_formula
