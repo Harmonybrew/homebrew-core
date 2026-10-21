@@ -7,7 +7,7 @@ class Muon < Formula
   head "https://git.sr.ht/~lattis/muon", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "af997906fa68ca628e3629be1136b516fd47f342342240a42c868a87a379f8c3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e12413944c519f9041075704e81687b472f35ec8c5f18e54737151ac5ece95a6"
   end
 
   depends_on "meson" => :build
