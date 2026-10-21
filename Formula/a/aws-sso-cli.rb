@@ -7,8 +7,7 @@ class AwsSsoCli < Formula
   head "https://github.com/synfinatic/aws-sso-cli.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "213067377a697cb997ecce2cd3a4ad16f2c965e271f835837921f70c555edccb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d05ae53ef025c70d3550f15589052c9e0b510809c1eb355da9b38a40a94f945"
   end
 
   depends_on "go" => :build
