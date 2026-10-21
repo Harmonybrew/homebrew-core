@@ -1,8 +1,8 @@
 class Loki < Formula
   desc "Horizontally-scalable, highly-available log aggregation system"
   homepage "https://grafana.com/oss/loki"
-  url "https://github.com/grafana/loki/archive/refs/tags/v3.7.8.tar.gz"
-  sha256 "313a9c2de71ca7ffca1189f6ac2916073df36f498f2d6f77130d07bcd6fc5724"
+  url "https://github.com/grafana/loki/archive/refs/tags/v3.7.9.tar.gz"
+  sha256 "374cc8b5f9aab740b44b1b0d9689e69b0e6f2c0feb41942cb52d3e1c4bb7bdeb"
   license "AGPL-3.0-only"
   head "https://github.com/grafana/loki.git", branch: "main"
 
@@ -12,8 +12,7 @@ class Loki < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e70d1422bbba92b4330520a8eb04d6d19c16e9b4713fc47d00a9d2716568221f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c9807166ed3f00d6d15f96768919577ac9420838079350b86b3f0d87af4d40c"
   end
 
   depends_on "go" => :build
