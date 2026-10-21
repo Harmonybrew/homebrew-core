@@ -1,12 +1,12 @@
 class Oxfmt < Formula
   desc "High-performance formatting tool for JavaScript and TypeScript"
   homepage "https://oxc.rs/"
-  url "https://registry.npmjs.org/oxfmt/-/oxfmt-0.73.0.tgz"
-  sha256 "2f948dcf03bc630138124e46b8135e0e22c4bfd4f15f99ba98a87c8ca01312b6"
+  url "https://registry.npmjs.org/oxfmt/-/oxfmt-0.74.0.tgz"
+  sha256 "de5196adea5c3f92701c1360add55b3fb97d22a1deecd2b75f3e86d25ffdfe88"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b72337911fea6eaecf3e72bee0356369c5b6cdf922e2e6703cc1343d1a18d3f2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ebcd1462e8a3d74f494ccc4baff1533a312d01bd55f1f9ee70216e53cbce1c2e"
   end
 
   depends_on "node"
