@@ -7,6 +7,10 @@ class Uv < Formula
   compatibility_version 1
   head "https://github.com/astral-sh/uv.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "51989b65552b9fdaa00b8d7494425180b6579df0c3370815c34d154bedc3e45c"
+  end
+
   # aws-lc-sys needs an explicit CMake toolchain on OHOS.
   depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
