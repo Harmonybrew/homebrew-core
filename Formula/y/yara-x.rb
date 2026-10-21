@@ -1,8 +1,8 @@
 class YaraX < Formula
   desc "Tool to do pattern matching for malware research"
   homepage "https://virustotal.github.io/yara-x/"
-  url "https://github.com/VirusTotal/yara-x/archive/refs/tags/v1.21.0.tar.gz"
-  sha256 "4569f12297189a94678ea0ef027384d4cf0065b5b0892881cbae097b6f29a2e8"
+  url "https://github.com/VirusTotal/yara-x/archive/refs/tags/v1.22.0.tar.gz"
+  sha256 "3bb65368677abad2451e070871f28fc06ef03a6f4f9be4c9081754ca279727fd"
   license "BSD-3-Clause"
   head "https://github.com/VirusTotal/yara-x.git", branch: "main"
 
@@ -12,7 +12,7 @@ class YaraX < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e3516035f7ae8b2af630f567d40363bb51e4c3cf45f401bf1f1ef23a292fc8cb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0251cd3a9a3398ea8edd8aadfc0a2cd07ece1efcb21d047c5f086f4957c6ecc9"
   end
 
   depends_on "cargo-c" => :build
