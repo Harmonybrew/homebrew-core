@@ -1,13 +1,13 @@
 class Muon < Formula
   desc "Meson-compatible build system"
   homepage "https://muon.build"
-  url "https://git.sr.ht/~lattis/muon/archive/0.5.0.tar.gz"
-  sha256 "565c1b6e1e58f7e90d8813fda0e2102df69fb493ddab4cf6a84ce3647466bee5"
+  url "https://git.sr.ht/~lattis/muon/archive/0.7.0.tar.gz"
+  sha256 "e7095741dc11338f5ed8e0aa02e993fc34df4295dad4296127bbb212bcf56e07"
   license "GPL-3.0-only"
   head "https://git.sr.ht/~lattis/muon", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "af997906fa68ca628e3629be1136b516fd47f342342240a42c868a87a379f8c3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e12413944c519f9041075704e81687b472f35ec8c5f18e54737151ac5ece95a6"
   end
 
   depends_on "meson" => :build
