@@ -1,12 +1,12 @@
 class CppPeglib < Formula
   desc "Header-only PEG (Parsing Expression Grammars) library for C++"
   homepage "https://yhirose.github.io/cpp-peglib/"
-  url "https://github.com/yhirose/cpp-peglib/archive/refs/tags/v1.22.0.tar.gz"
-  sha256 "6aa02ba5865f1020f194e2a911a2828d539588b922605032caf56ccd30a8c874"
+  url "https://github.com/yhirose/cpp-peglib/archive/refs/tags/v1.23.0.tar.gz"
+  sha256 "5a9b2fbe0eea36dd832509155d678b2524c923b08334d1a0132d69fec92af2b5"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e9627e3fa765892f0f0acc8ac7b4ca458199f34581d16c8d269f2eabdffdbc5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "64da4ba6c41c048c799a39e4508b73581173a61e7d609fb02ef30b61e454e039"
   end
 
   depends_on "cmake" => :build
