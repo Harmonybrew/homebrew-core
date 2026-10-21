@@ -12,8 +12,7 @@ class VaultCli < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "25c78c51a8d41fc7b928e21d0ea1cca1e8de0d3f29301c185e73ec09885ddf1b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86b595137433cd9a5faf64c3569f4c4a77423cc1b16c14bc76b1830a7f90b4c5"
   end
 
   depends_on "openjdk"
