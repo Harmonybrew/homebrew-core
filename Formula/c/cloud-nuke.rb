@@ -1,8 +1,8 @@
 class CloudNuke < Formula
   desc "CLI tool to nuke (delete) cloud resources"
   homepage "https://gruntwork.io/"
-  url "https://github.com/gruntwork-io/cloud-nuke/archive/refs/tags/v0.52.0.tar.gz"
-  sha256 "7a5d6f0feb99ef76943992d5a21d0f9c922e754f8da747c0df479d734a3bb4b6"
+  url "https://github.com/gruntwork-io/cloud-nuke/archive/refs/tags/v0.53.0.tar.gz"
+  sha256 "f620a5ecafad7e16acb929582e9653d2063fa323ec0a421dd7c9fe46739a3942"
   license "MIT"
   head "https://github.com/gruntwork-io/cloud-nuke.git", branch: "master"
 
@@ -12,8 +12,7 @@ class CloudNuke < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7682feace59bd93f7a4765d453d73add51998e3a1bf58760274a03eaf29fd9db"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba1c0703c7f691b691a7ab33da9c9817d58face36516759bd0615bddfbdeeb54"
   end
 
   depends_on "go" => :build
