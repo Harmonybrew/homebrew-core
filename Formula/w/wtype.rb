@@ -6,7 +6,7 @@ class Wtype < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "50f5b2ee569cabfd062d3b6cf57a99155b861959af04b5eb24912b2d419ecb39"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c110a83bb657b6799397f9d84078f4d63c357434879c8350fb66b43cffcfb922"
   end
 
   depends_on "meson" => :build
