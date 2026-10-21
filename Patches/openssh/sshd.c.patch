@@ -26,12 +26,12 @@ index 7d1466d..e2b5c8a 100644
  
  	/* Ensure that fds 0, 1 and 2 are open or directed to /dev/null */
  	sanitise_stdfd();
-@@ -1451,8 +1458,10 @@ main(int ac, char **av)
- 			break;
+@@ -1484,8 +1491,10 @@ main(int ac, char **av)
+ 			exit(1);
  		}
  	}
 +#ifndef __OHOS__
- 	if (!test_flag && !inetd_flag && !do_dump_cfg && !path_absolute(av[0]))
+ 	if (!test_flag && !inetd_flag && !do_dump_cfg && !path_absolute(execpath))
  		fatal("sshd requires execution with an absolute path");
 +#endif
  
