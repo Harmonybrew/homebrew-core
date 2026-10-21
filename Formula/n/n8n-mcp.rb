@@ -1,12 +1,12 @@
 class N8nMcp < Formula
   desc "MCP for Claude Desktop, Claude Code, Windsurf, Cursor to build n8n workflows"
   homepage "https://www.n8n-mcp.com/"
-  url "https://registry.npmjs.org/n8n-mcp/-/n8n-mcp-2.94.2.tgz"
-  sha256 "704263f11aec2f538bbf602187241738ea3b889b07b1bd7e83e165608b4b06c7"
+  url "https://registry.npmjs.org/n8n-mcp/-/n8n-mcp-2.94.3.tgz"
+  sha256 "f3b104c334742c3471bddb7ee152f70b4397e1ff75f0429ed3d204d0a3aba8e3"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb49caa3ca5c0fb2597c05fbeae0b82b2a8cf0158d7369fa9ef91ed708f94533"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "23c80beda0c958b3a30bf9a0cb46b2e0397de97e0b295d4299eddacd559120ec"
   end
 
   depends_on "node"
