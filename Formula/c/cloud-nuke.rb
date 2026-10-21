@@ -12,8 +12,7 @@ class CloudNuke < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7682feace59bd93f7a4765d453d73add51998e3a1bf58760274a03eaf29fd9db"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba1c0703c7f691b691a7ab33da9c9817d58face36516759bd0615bddfbdeeb54"
   end
 
   depends_on "go" => :build
