@@ -1,12 +1,12 @@
 class Fnlfmt < Formula
   desc "Formatter for Fennel code"
   homepage "https://git.sr.ht/~technomancy/fnlfmt"
-  url "https://git.sr.ht/~technomancy/fnlfmt/archive/0.3.2.tar.gz"
-  sha256 "646c9033481a70c4430ced7397f6bc04b1d214fd35bee1579dd4c7901b81ac94"
+  url "https://git.sr.ht/~technomancy/fnlfmt/archive/0.4.0.tar.gz"
+  sha256 "b9364b9e69aca6f7b272805a3338b599b1ff706ea881896960ab425f22b0800f"
   license "LGPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "694e99f5efaa466eeab5f8afa4badf82bc47a73abbd7ecfbc7387ec51a3bd8d1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d57c5f68d0cf827b958e6189c4ddb0891b33dadb1fdbf4464af4b7ceab89003"
   end
 
   depends_on "lua"
