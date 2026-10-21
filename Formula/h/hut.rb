@@ -1,13 +1,13 @@
 class Hut < Formula
   desc "CLI tool for sr.ht"
   homepage "https://sr.ht/~xenrox/hut"
-  url "https://git.sr.ht/~xenrox/hut/archive/v0.8.0.tar.gz"
-  sha256 "f7994375673f253705ed7499f44b712b2d9fcec8a5a42f1d0408002552b7d0e7"
+  url "https://git.sr.ht/~xenrox/hut/archive/v0.9.0.tar.gz"
+  sha256 "1636cc4b8c983bb55dce25b074b24b9db989b47c2408c6835a6a4849c3ca9563"
   license "AGPL-3.0-or-later"
   head "https://git.sr.ht/~xenrox/hut", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "040760674232554f5e49c7c56e4ab2ed15265ea5e1442acff2ddb61e0d3b062d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "01c796fe6539af52bd41d2b056e7ce15893c77f2bf41b3c4eab07afc7870e8af"
   end
 
   depends_on "go" => :build
