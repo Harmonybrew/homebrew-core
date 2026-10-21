@@ -2,14 +2,13 @@ class Cosign < Formula
   desc "Container Signing"
   homepage "https://github.com/sigstore/cosign"
   url "https://github.com/sigstore/cosign.git",
-      tag:      "v3.1.3",
-      revision: "11926fa5bbbbde47e88fc006b625a17769b743b2"
+      tag:      "v3.1.4",
+      revision: "0e48502cf5ef34e2e60bbd3617aa19945712f705"
   license "Apache-2.0"
   head "https://github.com/sigstore/cosign.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce3135efba74589cb8b1cadfaa2a80cf98f084520e2d7764905e59d5cd22315f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0e213b1eed36594ae50e5d66baaa157fdb3647d583bba8a83d213151a1b326d"
   end
 
   depends_on "go" => :build
