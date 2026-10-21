@@ -7,7 +7,7 @@ class Ijq < Formula
   head "https://codeberg.org/gpanders/ijq.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ec0df016ef854cf74dfb679e7b284a6bb94311ceaf80a029dbe586abd9e27f8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "35cecfd11919b28c6e48d55ad7d9756ff0fed1b83a9d0d78faf88c855f1f832d"
   end
 
   depends_on "go" => :build
