@@ -15,7 +15,7 @@ class Roxctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f13ce1a01b191ea33a5d49c32ada4e06caede99ac4ca44f62b31b8e527202d16"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "65c88a154264049045a1bd2e6fa81af7c00fd47279a98dcfd60ac8409cfca098"
   end
 
   depends_on "go" => :build
