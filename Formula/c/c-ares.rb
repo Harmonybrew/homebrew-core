@@ -13,7 +13,7 @@ class CAres < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb16182441276abdc6d3ecb7d5250224755fbd32a9420ebefb14669a43ab9c51"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8dcd3f51fcd3be0ee6222cfe463ed4a25388808a73cd7f26bbf191e35b48f22d"
   end
 
   depends_on "cmake" => :build
