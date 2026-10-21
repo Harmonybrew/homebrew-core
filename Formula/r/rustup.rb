@@ -2,7 +2,7 @@ class Rustup < Formula
   desc "Rust toolchain installer"
   homepage "https://rust-lang.github.io/rustup/"
   license any_of: ["Apache-2.0", "MIT"]
-  revision 4
+  revision 5
   compatibility_version 1
   head "https://github.com/rust-lang/rustup.git", branch: "main"
 
@@ -14,33 +14,31 @@ class Rustup < Formula
     uses_from_macos "curl"
   end
 
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c0324a8dcadb703d1de0141b7ea448d765be0b693e444894f0e871d2594bb50"
-  end
-
   keg_only "it conflicts with rust"
-
-  depends_on "rust" => :build
 
   # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
   # aws-lc-sys build path requires (upstream images have it preinstalled).
   depends_on "cmake" => :build if OS.ohos?
+  depends_on "pkgconf" => :build
+  depends_on "rust" => :build
 
   # HarmonyOS: the post-install hook (Patches/rustup/0003-ohos-post-install.patch)
-  # uses patchelf to add an rpath to the downloaded `cargo`, pointing at the
-  # Homebrew-provided openssl@3/zlib-ng-compat libraries.
+  # uses patchelf to point the downloaded `cargo` at the Homebrew-provided
+  # openssl@3/zlib-ng-compat libraries without affecting rustup itself.
   depends_on "patchelf" if OS.ohos?
+  depends_on "xz"
   depends_on "zlib-ng-compat" if OS.ohos?
 
-  uses_from_macos "xz"
-
   on_linux do
-    depends_on "pkgconf" => :build
-    depends_on "openssl@3"
+    depends_on "openssl@4"
   end
 
   if OS.ohos?
+    # Downloaded Rust toolchains use the OpenSSL 3 ABI. Rustup itself must not
+    # link OpenSSL 3; the patchelf post-install hook points only the downloaded
+    # cargo at this dependency.
+    depends_on "openssl@3" => :no_linkage
+
     # ═══════════════════════════════════════════════════════════════════
     # OpenHarmony patches
     #
@@ -78,7 +76,12 @@ class Rustup < Formula
 
   def install
     # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
-    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
+    if OS.ohos?
+      ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
+      # Rustup itself uses the runtime OpenSSL 4 dependency; OpenSSL 3 is only
+      # for the prebuilt toolchain installed through rustup.
+      ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
+    end
 
     system "cargo", "install", *std_cargo_args(features: "no-self-update")
 
@@ -90,18 +93,18 @@ class Rustup < Formula
       # Move the real binary to libexec and wrap bin/rustup to inject:
       #   RUSTUP_OVERRIDE_HOST_TRIPLE            -> force the ohos host triple so
       #                                             rustup pulls the ohos toolchain
-      #   SSL_CERT_FILE                          -> use the openssl@3 cert.pem
+      #   SSL_CERT_FILE                          -> use the openssl@4 cert.pem
       #   RUSTUP_OVERRIDE_UNIX_FALLBACK_SETTINGS -> default toolchain = stable
       #   RUSTUP_OHOS_RPATH                      -> rpath dirs for post-processing
       libexec_bin = libexec/"bin"
       libexec_bin.install bin/"rustup"
 
-      rpath = [Formula["openssl@3"].opt_lib, Formula["zlib-ng-compat"].opt_lib].join(":")
+      rpath = [formula_opt_lib("openssl@3"), formula_opt_lib("zlib-ng-compat")].join(":")
 
       (bin/"rustup").write <<~EOS
         #!/bin/sh
         export RUSTUP_OVERRIDE_HOST_TRIPLE="${RUSTUP_OVERRIDE_HOST_TRIPLE:-aarch64-unknown-linux-ohos}"
-        export SSL_CERT_FILE="${SSL_CERT_FILE:-#{HOMEBREW_PREFIX}/etc/openssl@3/cert.pem}"
+        export SSL_CERT_FILE="${SSL_CERT_FILE:-#{HOMEBREW_PREFIX}/etc/openssl@4/cert.pem}"
         export RUSTUP_OVERRIDE_UNIX_FALLBACK_SETTINGS="${RUSTUP_OVERRIDE_UNIX_FALLBACK_SETTINGS:-#{pkgetc}/settings.toml}"
         export RUSTUP_OHOS_RPATH="#{rpath}"
         # Preserve argv[0]: bin/cargo, bin/rustc ... symlink to this wrapper, and

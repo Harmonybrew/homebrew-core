@@ -11,7 +11,7 @@ index c4981d5..6917527 100644
  pub static DEFAULT_DIST_SERVER: &str = "https://static.rust-lang.org";
  
  /// Returns a error message indicating that certain [`Component`]s are missing in a toolchain distribution.
-@@ -1106,10 +1108,130 @@ impl<'cfg, 'a> DistOptions<'cfg, 'a> {
+@@ -1106,10 +1108,133 @@ impl<'cfg, 'a> DistOptions<'cfg, 'a> {
              let _ = utils::remove_dir("toolchain", prefix.path());
          }
  
@@ -25,8 +25,9 @@ index c4981d5..6917527 100644
  }
  
 +// Post-process a freshly installed/updated toolchain:
-+//   * `cargo` links libssl/libz that are not present; add an rpath pointing at
-+//     the Homebrew-provided openssl@3 / zlib-ng-compat libraries (patchelf);
++//   * `cargo` links unversioned libssl/libcrypto and libz that are not present;
++//     add an rpath and pin the OpenSSL NEEDED entries to the OpenSSL 3 SONAMEs
++//     (patchelf), so an ambient LD_LIBRARY_PATH cannot select OpenSSL 4;
 +//   * wrap `cargo` so `SSL_CERT_FILE` resolves to the provided cert.pem;
 +//   * self-sign every unsigned ELF executable / shared object with the
 +//     vendored selfsign implementation (src/dist/selfsign.rs).
@@ -56,6 +57,8 @@ index c4981d5..6917527 100644
 +            "/storage/Users/currentUser/.harmonybrew/opt/patchelf/bin/patchelf",
 +        )
 +            .args(["--add-rpath", &rpath])
++            .args(["--replace-needed", "libssl.so", "libssl.so.3"])
++            .args(["--replace-needed", "libcrypto.so", "libcrypto.so.3"])
 +            .arg(&cargo)
 +            .status()
 +        {
