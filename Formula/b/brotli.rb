@@ -1,12 +1,11 @@
 class Brotli < Formula
   desc "Generic-purpose lossless compression algorithm by Google"
   homepage "https://github.com/google/brotli"
-  url "https://github.com/google/brotli/archive/refs/tags/v1.2.0.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/brotli-1.2.0.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/legacy/brotli-1.2.0.tar.gz"
-  sha256 "816c96e8e8f193b40151dad7e8ff37b1221d019dbcb9c35cd3fadbfe6477dfec"
+  url "https://github.com/google/brotli/archive/refs/tags/v1.2.1.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/brotli-1.2.1.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/legacy/brotli-1.2.1.tar.gz"
+  sha256 "98d35d11a78dc453aebb7d10c3748f3f73ff78c8267c0dc697b8631f67bf7e8f"
   license "MIT"
-  revision 1
   compatibility_version 1
   head "https://github.com/google/brotli.git", branch: "master"
 
