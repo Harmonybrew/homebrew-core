@@ -1,8 +1,8 @@
 class Logcli < Formula
   desc "Run LogQL queries against a Loki server"
   homepage "https://grafana.com/oss/loki"
-  url "https://github.com/grafana/loki/archive/refs/tags/v3.7.8.tar.gz"
-  sha256 "313a9c2de71ca7ffca1189f6ac2916073df36f498f2d6f77130d07bcd6fc5724"
+  url "https://github.com/grafana/loki/archive/refs/tags/v3.7.9.tar.gz"
+  sha256 "374cc8b5f9aab740b44b1b0d9689e69b0e6f2c0feb41942cb52d3e1c4bb7bdeb"
   license "AGPL-3.0-only"
   head "https://github.com/grafana/loki.git", branch: "main"
 
@@ -11,8 +11,7 @@ class Logcli < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa36860aec424511a61174ea1bf8bb1df8ba6c64ea06d65403e9e63b2363a6ac"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "671df0cc71a327e73ea35defe4df47c101ba53eda166976c18155b67b94ac124"
   end
 
   depends_on "go" => :build
