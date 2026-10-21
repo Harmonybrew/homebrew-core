@@ -7,7 +7,7 @@ class Hut < Formula
   head "https://git.sr.ht/~xenrox/hut", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "040760674232554f5e49c7c56e4ab2ed15265ea5e1442acff2ddb61e0d3b062d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "01c796fe6539af52bd41d2b056e7ce15893c77f2bf41b3c4eab07afc7870e8af"
   end
 
   depends_on "go" => :build
