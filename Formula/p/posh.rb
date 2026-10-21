@@ -11,7 +11,7 @@ class Posh < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6fe109b9c3e821a130a128e1187090c8a2766db631bad08a080103c210ff101"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "952632fd6a7e435e3ee4dfbb19a3676825bf9c822d1d7bde5dcc3ebea736eeac"
   end
 
   depends_on "autoconf" => :build
