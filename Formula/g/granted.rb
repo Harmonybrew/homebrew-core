@@ -1,14 +1,13 @@
 class Granted < Formula
   desc "Easiest way to access your cloud"
   homepage "https://granted.dev/"
-  url "https://github.com/fwdcloudsec/granted/archive/refs/tags/v0.39.0.tar.gz"
-  sha256 "6f9a4b38ffac2da32d7f6c5d225aca2f799d1f74aadd3783a873ff5d98b94144"
+  url "https://github.com/fwdcloudsec/granted/archive/refs/tags/v0.40.0.tar.gz"
+  sha256 "93170305101876b6508f79f84f8a998f97ed7ffb9ec11d363088875297b00f4e"
   license "MIT"
   head "https://github.com/fwdcloudsec/granted.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef7ee314d4dfd449d5e2bebbae540ce264454192c005b8e463f59f54621b1a63"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "93d4f2f1202702389898949c27a48740e68ce5ed85c406bac47978ea129a5683"
   end
 
   depends_on "go" => :build
