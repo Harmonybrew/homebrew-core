@@ -1,14 +1,13 @@
 class Snowflake < Formula
   desc "Pluggable Transport using WebRTC, inspired by Flashproxy"
   homepage "https://www.torproject.org"
-  url "https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake/-/archive/v2.13.1/snowflake-v2.13.1.tar.gz"
-  sha256 "3102c0782422205f6cea7609ab67cb5fd080e048880712ebe0c85540138cc09f"
+  url "https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake/-/archive/v2.15.2/snowflake-v2.15.2.tar.gz"
+  sha256 "1646f8e61a72cbb07d4556289182078d60cdd40c6399af2f32986b8206565ec6"
   license "BSD-3-Clause"
   head "https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5215bc5f6ed9b0a5e7c6927a1860c3189afbc306a81801a6d6b8ac8c8f439683"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d2f88ca9d029bc51046a3955732695fb9e4f9407263251ef58fe151187f71d45"
   end
 
   depends_on "go" => :build
