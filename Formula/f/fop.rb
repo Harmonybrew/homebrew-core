@@ -7,8 +7,7 @@ class Fop < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9aad920f4a3edf6bd7d66823ee83afa80b10b66da583d5e87912b469410bd1c5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "14a5d548e58be0cf93da03d106f182a209605e927011dc906feaf2f3e2621c13"
   end
 
   depends_on "openjdk"
