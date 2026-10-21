@@ -6,8 +6,8 @@ class Rust < Formula
   head "https://github.com/rust-lang/rust.git", branch: "main"
 
   stable do
-    url "https://static.rust-lang.org/dist/rustc-1.99.0-src.tar.gz"
-    sha256 "2035e4077b834a42ff8afd07f277ae3f06340098b86b1d2843aa234b4cfcae67"
+    url "https://static.rust-lang.org/dist/rustc-1.99.1-src.tar.gz"
+    sha256 "db56bbc64db491ceda6b78a2811a6d121c639338906fd944f720289cbd02245c"
 
     # From https://github.com/rust-lang/rust/blob/#{version}/src/stage0
     # HEAD does not use these as it needs a nightly rust
@@ -98,6 +98,10 @@ class Rust < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d144b08208a7d153a8914b57de47846e3c86fce7247c512561e0909e2402c621"
+  end
+
   if OS.ohos?
     # cargo's curl/git2 use openssl-probe, which doesn't look in HarmonyOS's
     # trust store (/etc/ssl/certs/cacert.pem), so every HTTPS request fails
@@ -115,17 +119,18 @@ class Rust < Formula
     end
   end
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "93ce31641f66206d5c471508d2f19950c355b3faf04c879c8287a3953367c8c7"
-  end
-
-  depends_on "libgit2"
-  depends_on "libssh2"
-  depends_on "llvm" unless OS.ohos?
-  depends_on "llvm" => :build if OS.ohos?
   # rust's dist profile passes -Wl,--compress-debug-sections=zlib, which is
   # not supported by ohos-sdk's lld. So pull in lld from the tap instead.
   depends_on "lld" => :build if OS.ohos?
+  depends_on "llvm" => :build if OS.ohos?
+  # The official stage0 cargo is linked against the OpenSSL 3 ABI, while Rust
+  # itself links against OpenSSL 4. Keep OpenSSL 3 build-only so the bootstrap
+  # tool can load without leaking its library path into the build environment.
+  depends_on "openssl@3" => [:build, :no_linkage] if OS.ohos?
+  depends_on "patchelf" => :build if OS.ohos?
+  depends_on "libgit2"
+  depends_on "libssh2"
+  depends_on "llvm" unless OS.ohos?
   depends_on "openssl@4"
   depends_on "pkgconf"
   depends_on "sqlite"
@@ -143,7 +148,15 @@ class Rust < Formula
 
   def llvm = deps.map(&:name).find { |dep| dep.match?(/^llvm(@\d+)?$/) }
 
-  def openssl = deps.map(&:name).find { |dep| dep.start_with?("openssl@") }
+  def openssl
+    if OS.ohos?
+      # OpenSSL 3 is build-only for the ABI used by the official stage0 cargo.
+      # Rust itself links against the runtime OpenSSL 4.
+      deps.reject(&:build?).map(&:name).find { |dep| dep.start_with?("openssl@") }
+    else
+      deps.map(&:name).find { |dep| dep.start_with?("openssl@") }
+    end
+  end
 
   def install
     # Ensure that the `openssl` crate picks up the intended library.
@@ -155,9 +168,6 @@ class Rust < Formula
     ENV["LIBSSH2_SYS_USE_PKG_CONFIG"] = "1"
 
     if OS.ohos?
-      # for cargo-bootstrap
-      ENV.prepend_path "LD_LIBRARY_PATH", "#{formula_opt_lib("openssl@3")}:#{formula_opt_lib("zlib-ng-compat")}"
-
       # Patch 0002 rewrites a file inside the vendored tikv-jemalloc-sys crate.
       # cargo builds with `--enable-vendor` and verifies every vendored file
       # against the digest recorded in `.cargo-checksum.json`, so re-record the
@@ -238,11 +248,22 @@ class Rust < Formula
     end
 
     if OS.ohos?
+      # The official stage0 cargo requires the OpenSSL 3 ABI, while the cargo
+      # built below links against OpenSSL 4. Point only the bootstrap cargo at
+      # OpenSSL 3 and zlib instead of setting LD_LIBRARY_PATH globally.
+      cargo_bootstrap = buildpath/"cargo-bootstrap"
+      resource("cargo-bootstrap").stage cargo_bootstrap
+      system "tar", "-xf", cargo_bootstrap.glob("cargo-*.tar.xz").fetch(0), "-C", cargo_bootstrap
+      cargo_bootstrap = cargo_bootstrap.glob("cargo-*/cargo/bin/cargo").fetch(0)
+      bootstrap_libs = [formula_opt_lib("openssl@3"), formula_opt_lib("zlib-ng-compat")]
+      system formula_opt_bin("patchelf")/"patchelf", "--add-rpath", bootstrap_libs.join(":"), cargo_bootstrap
+
       # Explicitly set the target triple for OHOS; otherwise, the Rust toolchain
       # would misidentify the current platform as aarch64-unknown-linux-musl.
       args << "--build=aarch64-unknown-linux-ohos"
       args << "--host=aarch64-unknown-linux-ohos"
       args << "--target=aarch64-unknown-linux-ohos"
+      args << "--set=build.cargo=#{cargo_bootstrap}"
     end
 
     system "./configure", *args
