@@ -7,6 +7,7 @@ class Gimmecert < Formula
   url "https://files.pythonhosted.org/packages/94/b3/f8d0d4fc8951d7ff02f1d3653ba446ad0edf14ab1a18cff4fbe1d1b62086/gimmecert-1.0.0.tar.gz"
   sha256 "eb00848fab5295903b4d5ef997c411fe063abc5b0f520a78ca2cd23f77e3fd99"
   license "GPL-3.0-or-later"
+  revision 1
   head "https://github.com/azaghal/gimmecert.git", branch: "master"
 
   no_autobump! because: "`update-python-resources` cannot determine dependencies"
@@ -18,7 +19,7 @@ class Gimmecert < Formula
 
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   pypi_packages exclude_packages: %w[certifi cryptography]
 
@@ -32,21 +33,8 @@ class Gimmecert < Formula
     sha256 "1e61c37477a1626458e36f7b1d82aa5c9b094fa4802892072e49de9c60c4c926"
   end
 
-  # Upstream now relaxes the Python requirement with the `inreplace` in `install`
-  # below instead of carrying this setup.py patch. Existing patches must not be
-  # removed, so keep the historical patch on OHOS; non-OHOS uses upstream's inreplace.
-  if OS.ohos?
-    # py3.14 build patch
-    patch :DATA
-  end
-
   def install
-    # Non-OHOS builds use upstream's inreplace; on OHOS the equivalent :DATA patch
-    # above has already relaxed the Python requirement.
-    unless OS.ohos?
-      inreplace "setup.py", 'python_requirements = ">=3.8,<3.13"', 'python_requirements = ">=3.8"'
-    end
-
+    inreplace "setup.py", 'python_requirements = ">=3.8,<3.13"', 'python_requirements = ">=3.8"'
     virtualenv_install_with_resources
   end
 
@@ -62,18 +50,3 @@ class Gimmecert < Formula
     assert_path_exists testpath/".gimmecert/ca/chain-full.cert.pem"
   end
 end
-
-__END__
-diff --git a/setup.py b/setup.py
-index 30621bf..8ac3b28 100755
---- a/setup.py
-+++ b/setup.py
-@@ -24,7 +24,7 @@ from setuptools import setup, find_packages
- 
- README = open(os.path.join(os.path.dirname(__file__), 'README.rst')).read()
- 
--python_requirements = ">=3.8,<3.13"
-+python_requirements = ">=3.8"
- 
- install_requirements = [
-     'cryptography>=42.0,<42.1',
