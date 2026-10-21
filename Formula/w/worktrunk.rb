@@ -7,8 +7,7 @@ class Worktrunk < Formula
   head "https://github.com/max-sixty/worktrunk.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b4374864787344cabafb01b46fac489d103bca1e3812e742f4a38d96086020e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd4f0dc30614b297a85e6f1629eb7d68d96c8acacf8319d0ad8bb694904cf204"
   end
 
   depends_on "rust" => :build
