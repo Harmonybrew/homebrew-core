@@ -6,7 +6,7 @@ class Oxfmt < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b72337911fea6eaecf3e72bee0356369c5b6cdf922e2e6703cc1343d1a18d3f2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ebcd1462e8a3d74f494ccc4baff1533a312d01bd55f1f9ee70216e53cbce1c2e"
   end
 
   depends_on "node"
