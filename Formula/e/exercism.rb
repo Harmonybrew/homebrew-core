@@ -1,8 +1,8 @@
 class Exercism < Formula
   desc "Command-line tool to interact with exercism.io"
   homepage "https://exercism.io/cli/"
-  url "https://github.com/exercism/cli/archive/refs/tags/v3.5.8.tar.gz"
-  sha256 "386cee0117c42a0ead45b6f636f96c2fc20cc5f64f802fcda93c7a0778330f3c"
+  url "https://github.com/exercism/cli/archive/refs/tags/v3.5.9.tar.gz"
+  sha256 "8595fc3e8b0ff3fcff7cc56a67bee58156665e71eee1ff9eace593568ec8debf"
   license "MIT"
   head "https://github.com/exercism/cli.git", branch: "main"
 
@@ -12,8 +12,7 @@ class Exercism < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdfd65a4ac79a4fe221803e3f23586c696643322db1c924ab71c6ad4627bed71"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e1e753158bfacf479334aa1051c107d0a3589ac58ff38bdd6efc2eecbc01815"
   end
 
   depends_on "go" => :build
