@@ -1,13 +1,13 @@
 class Dprint < Formula
   desc "Pluggable and configurable code formatting platform written in Rust"
   homepage "https://dprint.dev/"
-  url "https://github.com/dprint/dprint/archive/refs/tags/0.64.0.tar.gz"
-  sha256 "fcb00076c8dc6cce28ee5a20e0f105ee550d1b6e59521893f15a0f6309df9929"
+  url "https://github.com/dprint/dprint/archive/refs/tags/0.64.1.tar.gz"
+  sha256 "e2dda3237eb4e93832a5a88c2c76090f68fd1ded40f4bd701af8a781ac7ac1e2"
   license "MIT"
   head "https://github.com/dprint/dprint.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b656403c28417208dc8683cb18c65355c75eab472181991b2d7a1fd62a50f33"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "525af63c2c138cd51d8c34adc6fc2ea6fce05252f4b57c464f5a42a708ecb6ef"
   end
 
   depends_on "pkgconf" => :build
