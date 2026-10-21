@@ -7,7 +7,7 @@ class Cloudflared < Formula
   head "https://github.com/cloudflare/cloudflared.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fbc2690500a75b8d9f623208ecdad53c51dac018b0980e005a9403fb10d29997"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d271e66a2e965d7ff19cd847d9e12e1c9a5dbf0149faa5a5cd606bef9c5a5162"
   end
 
   depends_on "go" => :build
