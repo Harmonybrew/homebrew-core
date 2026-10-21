@@ -1,14 +1,13 @@
 class Mlc < Formula
   desc "Check for broken links in markup files"
   homepage "https://github.com/becheran/mlc"
-  url "https://github.com/becheran/mlc/archive/refs/tags/v1.2.2.tar.gz"
-  sha256 "6584889f81406f905d38bf624815861948abe62a13259a7a6805a00109f89648"
+  url "https://github.com/becheran/mlc/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "d9e31137952c96230876f690bf7fb236e67c13fa3cd98eb505dbd98ffe2ad2bb"
   license "MIT"
-  revision 1
   head "https://github.com/becheran/mlc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "89036047625f5b82a7db6c1f79fac5988c49f27c98a3ea4258076b6f251d81f0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1e06bdb0fc47399de61066ff2c6657953af6a7b5d9bd8245fe5dc2d61de16e9"
   end
 
   # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
