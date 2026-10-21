@@ -7,7 +7,7 @@ class Openvi < Formula
   head "https://github.com/johnsonjh/OpenVi.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2f3901458337047468e84c91f604e05b2a7d7936e29094f48aebf153cc8c03c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f839711e729cdb659926f06870c468a6e475652f5144332dcc41ff785925177b"
   end
 
   depends_on "pkgconf" => :build
