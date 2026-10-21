@@ -12,8 +12,7 @@ class Cidr2range < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dc30621748049ad38b22557d61d66fe280ecf57ce30dddd680a8f9c115eb11e6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2dcb8cf4335992db40c6c21888f4a70962d0a5cd30cdf98dd32de22921653566"
   end
 
   depends_on "go" => :build
