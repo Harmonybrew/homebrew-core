@@ -5,7 +5,7 @@ class LldAT21 < Formula
   sha256 "4633a23617fa31a3ea51242586ea7fb1da7140e426bd62fc164261fe036aa142"
   # The LLVM Project is under the Apache License v2.0 with LLVM Exceptions
   license "Apache-2.0" => { with: "LLVM-exception" }
-  revision 2
+  revision 3
   compatibility_version 1
 
   livecheck do
@@ -13,10 +13,12 @@ class LldAT21 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d5ba652b74c77b96d7690202d41229d2f389d74072fdbec899a6294563a6807"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "10a6433bb8b70682d444570b7964b9a1b9e6dd65cabf88283d05d44191a44662"
   end
 
   keg_only :versioned_formula
+
+  conflicts_with "ohos-sdk", because: "both install `lld` binaries" if OS.ohos?
 
   depends_on "cmake" => :build
   depends_on "llvm@21"
@@ -26,29 +28,25 @@ class LldAT21 < Formula
     depends_on "zlib-ng-compat"
   end
 
-  # Adds a `.codesign` section to every ELF this linker produces,
-  # defaulting the equivalent of --code-sign to ON (every executable ELF
-  # on OHOS must carry one to run).
-  patch do
-    file "Patches/lld@21/0001-ohos-code-sign.patch"
+  if OS.ohos?
+    # Add the mandatory OpenHarmony code-sign section to linked executables.
+    patch do
+      file "Patches/lld@21/0001-ohos-code-sign.patch"
+    end
   end
 
   def install
+    rpaths = [rpath]
+    rpaths << formula_opt_lib("llvm@21").to_s if OS.linux?
+
     system "cmake", "-S", "lld", "-B", "build",
                     "-DBUILD_SHARED_LIBS=ON",
-                    "-DCMAKE_INSTALL_RPATH=#{rpath}",
+                    "-DCMAKE_INSTALL_RPATH=#{rpaths.join(";")}",
+                    "-DLLD_BUILT_STANDALONE=ON",
                     "-DLLD_VENDOR=#{tap&.user}",
-                    # `find_package(LLVM)` resolves through
-                    # `CMAKE_PREFIX_PATH`, where the keg-only `ohos-sdk-native`
-                    # (pulled in by `llvm@21`) is searched ahead of `llvm@21`'s
-                    # prefix — the SDK's bundled LLVM 15 CMake package would win
-                    # the lookup. `LLVM_DIR` is checked first, so it pins the
-                    # intended keg.
-                    "-DLLVM_DIR=#{formula_opt_lib("llvm@21")}/cmake/llvm",
-                    # Upstream has this `ON`, but on OHOS clang's `-flto` bitcode
-                    # is rejected by the only linker on PATH, `ohos-sdk`'s LLD
-                    # 15.0.4.
-                    "-DLLVM_ENABLE_LTO=OFF",
+                    *(["-DLLVM_DIR=#{formula_opt_lib("llvm@21")}/cmake/llvm"] if OS.ohos?),
+                    "-DLLVM_CMAKE_DIR=#{formula_opt_lib("llvm@21")}/cmake/llvm",
+                    "-DLLVM_ENABLE_LTO=#{OS.ohos? ? "OFF" : "ON"}",
                     "-DLLVM_INCLUDE_TESTS=OFF",
                     "-DLLVM_USE_SYMLINKS=ON",
                     *std_cmake_args
@@ -57,9 +55,8 @@ class LldAT21 < Formula
   end
 
   test do
-    if OS.linux?
-      # ENV.cc must be this keg's own clang, not ohos-sdk's — the
-      # -fuse-ld= PATH-priority check just below depends on it.
+    if OS.ohos?
+      # Use the matching keg's clang for the PATH-priority check below.
       llvm = Formula["llvm@21"]
       ENV["CC"] = (llvm.opt_bin/"clang").to_s
       ENV["CXX"] = (llvm.opt_bin/"clang++").to_s
@@ -100,7 +97,7 @@ class LldAT21 < Formula
     assert_match "hello, world!", shell_output("./test")
 
     # Code-sign is this patch's default; --no-code-sign turns it off.
-    if OS.linux?
+    if OS.ohos?
       readelf = formula_opt_bin("llvm@21")/"llvm-readelf"
 
       system ENV.cc, "-fuse-ld=lld", "test.c", "-o", "test-signed"
