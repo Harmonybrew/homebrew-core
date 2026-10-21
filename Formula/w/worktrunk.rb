@@ -1,14 +1,13 @@
 class Worktrunk < Formula
   desc "CLI for Git worktree management, designed for parallel AI agent workflows"
   homepage "https://worktrunk.dev"
-  url "https://github.com/max-sixty/worktrunk/archive/refs/tags/v0.80.0.tar.gz"
-  sha256 "c533319363f874423b2075226cc4a89e1a383ac7dca39b11ccc132371a48d1ac"
+  url "https://github.com/max-sixty/worktrunk/archive/refs/tags/v0.81.0.tar.gz"
+  sha256 "ab5cbc30f9b07b2ccb2133813f100deda77731dad0ce440332a34090de165d2d"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/max-sixty/worktrunk.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b4374864787344cabafb01b46fac489d103bca1e3812e742f4a38d96086020e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd4f0dc30614b297a85e6f1629eb7d68d96c8acacf8319d0ad8bb694904cf204"
   end
 
   depends_on "rust" => :build
