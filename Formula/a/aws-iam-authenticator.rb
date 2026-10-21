@@ -16,7 +16,7 @@ class AwsIamAuthenticator < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "42bbcb5f9e39b5f21cc7855d25d1f80f49c070fcdece1895663d464e3c5971c0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a398983d89bfda7a86f2de1ce5f1887791c6e9d277a9386c399f8794807e8fdd"
   end
 
   depends_on "go" => :build
