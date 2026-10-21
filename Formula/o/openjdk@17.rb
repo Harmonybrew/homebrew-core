@@ -1,10 +1,9 @@
 class OpenjdkAT17 < Formula
   desc "Development kit for the Java programming language"
   homepage "https://openjdk.org/"
-  url "https://github.com/openjdk/jdk17u/archive/refs/tags/jdk-17.0.20.1-ga.tar.gz"
-  sha256 "8e5f18f6f75a759fc9584c3c2f8c44a5737692f3ea348cc1f9e63704b9dd81ee"
+  url "https://github.com/openjdk/jdk17u/archive/refs/tags/jdk-17.0.21-ga.tar.gz"
+  sha256 "f2d18152bbd924a329e76000065904dd6bcca3deb716e91834864a1f00d9ed99"
   license "GPL-2.0-only" => { with: "Classpath-exception-2.0" }
-  revision 2
   compatibility_version 1
 
   livecheck do
@@ -13,8 +12,7 @@ class OpenjdkAT17 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8ee767748d45db52e1213ad9a80d9e4bf6f856b84e1a46468237578cee67429"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e339dfd3d0125810086754202dd35f3122a43229da64e129a48cca26c2a631b"
   end
 
   keg_only :versioned_formula
