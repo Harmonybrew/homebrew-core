@@ -13,6 +13,10 @@ class Openssh < Formula
     regex(/href=.*?openssh[._-]v?(\d+(?:\.\d+)+(?:p\d+)?)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0120843d1fcbf53162a8a09583314e77b291b127750aa43116fa4a52479c9141"
+  end
+
   # Please don't resubmit the keychain patch option. It will never be accepted.
   # https://archive.is/hSB6d#10%25
 
