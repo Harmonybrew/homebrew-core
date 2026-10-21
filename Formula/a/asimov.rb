@@ -8,7 +8,7 @@ class Asimov < Formula
   head "https://github.com/AsimovMac/asimov.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d0b7c1f9fe03b1673ef53cf54e84642f7c9e57bd40ec7fa4fd5d5780e24b194"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b13cd479d632ab6e31976447871d205aaf09d0deedab7949c1e999e526addec"
   end
 
   # OpenHarmony: toybox find duplicates paths with long -or chains, and toybox
