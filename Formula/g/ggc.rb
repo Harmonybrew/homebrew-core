@@ -1,13 +1,13 @@
 class Ggc < Formula
   desc "Modern Git CLI"
   homepage "https://github.com/bmf-san/ggc"
-  url "https://github.com/bmf-san/ggc/archive/refs/tags/v8.7.5.tar.gz"
-  sha256 "af893a01471700e27d560d8320f8c72d13842954b9ba0eba55b14dae300a3381"
+  url "https://github.com/bmf-san/ggc/archive/refs/tags/v8.7.6.tar.gz"
+  sha256 "b524691a42dbb5fe06bcadfca05d18bd69ce472ca9a2116181b727a1a5cb0158"
   license "MIT"
   head "https://github.com/bmf-san/ggc.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a4e7aee6136a043aee90afce3677d7bf351c0704446f2f04ccab39a9004aa96"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a14d4467e36356f6d2b9f76bcc7d6db6cc3aeb0296e6df1f54656c1b83bcffd"
   end
 
   depends_on "go" => :build
