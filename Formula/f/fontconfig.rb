@@ -1,8 +1,8 @@
 class Fontconfig < Formula
   desc "XML-based font configuration API for X Windows"
   homepage "https://wiki.freedesktop.org/www/Software/fontconfig/"
-  url "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/archive/2.17.1/fontconfig-2.17.1.tar.gz"
-  sha256 "82e73b26adad651b236e5f5d4b3074daf8ff0910188808496326bd3449e5261d"
+  url "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/archive/2.18.3/fontconfig-2.18.3.tar.gz"
+  sha256 "9ae01e1d53acdef56010c5451cd34aa41d325b2faccd8606448d8fa01b2496b3"
   license all_of: [
     "HPND-sell-variant",
     "Unicode-3.0",        # fc-case/CaseFolding.txt
@@ -10,7 +10,6 @@ class Fontconfig < Formula
     "MIT",                # src/fcfoundry.h
     :public_domain,       # src/fcmd5.h, src/ftglue.[ch]
   ]
-  revision 1
   compatibility_version 1
   head "https://gitlab.freedesktop.org/fontconfig/fontconfig.git", branch: "main"
 
@@ -20,8 +19,7 @@ class Fontconfig < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1772b419cf5518b07290e5f225ece44cc8b41a36239e3d60949dce4739d0efa7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "621e0e081e2a2baba4b2384647ea3e101b52b73934c9372ee6976a469de1960d"
   end
 
   depends_on "gettext" => :build
