@@ -1,14 +1,13 @@
 class Trunk < Formula
   desc "Build, bundle & ship your Rust WASM application to the web"
   homepage "https://trunk-rs.github.io/trunk"
-  url "https://github.com/trunk-rs/trunk/archive/refs/tags/v0.21.14.tar.gz"
-  sha256 "8687bcf96bdc4decee88458745bbb760ad31dfd109e955cf455c2b64caeeae2f"
+  url "https://github.com/trunk-rs/trunk/archive/refs/tags/v0.22.0.tar.gz"
+  sha256 "68bb132c7f827ed40d31948432dd4175f7d16aa745f175b9321987123d9d236b"
   license any_of: ["Apache-2.0", "MIT"]
-  revision 1
   head "https://github.com/trunk-rs/trunk.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b550271c38007894efbe4e4a09b2c3970016a95fbf899280fcacded4f2a37a28"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "37393476bb164e602b8297eedaa22b1abec6c7c8a95b0bac63cd1336bc53fd33"
   end
 
   depends_on "pkgconf" => :build
