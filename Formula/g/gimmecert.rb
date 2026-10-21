@@ -13,8 +13,7 @@ class Gimmecert < Formula
   no_autobump! because: "`update-python-resources` cannot determine dependencies"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "53686214378b9d0a169ed1b300a231c8f47a6ab14ba45d3a5d7273e5e4e8b731"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "42f957d4c3c139b2ef2de56b5096d5b87daa002d51f3b1ec8cdda4ee6a1361f9"
   end
 
   depends_on "certifi" => :no_linkage
