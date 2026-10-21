@@ -12,8 +12,7 @@ class Grepip < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8e4bdbfd8981df8d1afccd2c53e9cf5a98bde6c075dad8ece0d100abc7e9f72"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "920194414a47ebdd3b57d8a6767def435a5be3103cdb225b9449a3aa8e082393"
   end
 
   depends_on "go" => :build
