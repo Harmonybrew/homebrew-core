@@ -9,6 +9,10 @@ class Rustup < Formula
   stable do
     # TODO: Remove curl when release has following:
     # https://github.com/rust-lang/rustup/commit/747057342d4616d6cd2cda6b00826c0ebdd0e671
+
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ad6157367ba4be968c19850fd2ce6540e865ea542f52fd9a7f89b11bbb22423"
+  end
     url "https://github.com/rust-lang/rustup/archive/refs/tags/1.29.1.tar.gz"
     sha256 "00f79a02275fd0252be6928d7a44f96bfba706a0cc47a0c85557aa4a875d1181"
     uses_from_macos "curl"
