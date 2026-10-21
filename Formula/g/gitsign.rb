@@ -1,14 +1,13 @@
 class Gitsign < Formula
   desc "Keyless Git signing using Sigstore"
   homepage "https://github.com/sigstore/gitsign"
-  url "https://github.com/sigstore/gitsign/archive/refs/tags/v0.17.1.tar.gz"
-  sha256 "0325dc76ec9e2d8d81d96aaeb6dfde0317f6cdfc60710fbab9eb636648388085"
+  url "https://github.com/sigstore/gitsign/archive/refs/tags/v0.18.0.tar.gz"
+  sha256 "d87dbb00624d0e6874ef2df37b3bb3b3a89416c3a19114753d3c3cb932dcdcba"
   license "Apache-2.0"
   head "https://github.com/sigstore/gitsign.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab8fa052a91adef8d5f21735660d4e37790523af4e285a6fd0888b567e35bf36"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9cde281afa24649a25f178652ceb754fb3b2d60b1e4216b3b19482b709cf044b"
   end
 
   depends_on "go" => :build
