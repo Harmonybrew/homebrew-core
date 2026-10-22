@@ -1,14 +1,13 @@
 class Neo4jMcp < Formula
   desc "Neo4j official Model Context Protocol server for AI tools"
   homepage "https://neo4j.com/docs/mcp/current/"
-  url "https://github.com/neo4j/mcp/archive/refs/tags/v1.6.0.tar.gz"
-  sha256 "2aec25a09e477a79d7a220e756b21f04bddc3ccc9950732bc1d727fd4f760f91"
+  url "https://github.com/neo4j/mcp/archive/refs/tags/v1.6.1.tar.gz"
+  sha256 "08fcf97548428394e3262c52a0def70d317963ac81f6633816c409b8efd04387"
   license "GPL-3.0-or-later"
   head "https://github.com/neo4j/mcp.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "160c789116f2054e1abd5f53783f4257a7a3c50e272bf021e164d58ef7d774b4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "93c9120666bf65bef0e07e5cfdea32d40c552ce4f0ed1098b25059e2bad9abf1"
   end
 
   depends_on "go" => :build
