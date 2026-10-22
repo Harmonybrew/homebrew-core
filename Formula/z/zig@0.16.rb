@@ -12,7 +12,7 @@ class ZigAT016 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "91b755e757a74ec18b4f71ea207723a32078fe056464d773c4d4a704acd7a2c2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c06509e9ee95f11e8145886937b6143d7f7fa3cde5a02991e4a403e817da896"
   end
 
   keg_only :versioned_formula
