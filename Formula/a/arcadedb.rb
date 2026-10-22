@@ -4,6 +4,7 @@ class Arcadedb < Formula
   url "https://github.com/ArcadeData/arcadedb/releases/download/26.10.2/arcadedb-26.10.2.tar.gz"
   sha256 "55620c3c17b44e4943edb8e96f2356a339b7c6a2bd63197d260aa0418b60f3b0"
   license "Apache-2.0"
+  revision 1
 
   livecheck do
     url :stable
@@ -19,6 +20,15 @@ class Arcadedb < Formula
   def install
     rm Dir["bin/*.bat"]
     libexec.install Dir["*"]
+
+    if OS.ohos?
+      # OpenHarmony: jline's terminal detection fails for non-TTY stdin,
+      # silently dropping piped input. Convert piped stdin to command-line
+      # args so the console processes them without jline interaction.
+      inreplace libexec/"bin/console.sh",
+        "if [ $# -gt 0 ] ; then",
+        "if [ ! -t 0 ] && [ $# -eq 0 ]; then\n  while IFS= read -r line || [ -n \"$line\" ]; do\n    set -- \"$@\" \"$line\"\n  done\nfi\n\nif [ $# -gt 0 ] ; then"
+    end
 
     env = {
       JAVA_HOME:                 formula_opt_prefix("openjdk"),
