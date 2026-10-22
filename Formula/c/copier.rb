@@ -7,6 +7,10 @@ class Copier < Formula
   sha256 "3fe48c38a290c90dfa67cfc7811bc3f576c03f59d3a1e6a09a8d46c2f0403988"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "95b214467358167176e4fa5edcaf2b5917c844b91de848420f5b2875376d86d3"
+  end
+
   depends_on "libyaml"
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.15"
