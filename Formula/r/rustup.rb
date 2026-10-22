@@ -8,17 +8,13 @@ class Rustup < Formula
   stable do
     # TODO: Remove curl when release has following:
     # https://github.com/rust-lang/rustup/commit/747057342d4616d6cd2cda6b00826c0ebdd0e671
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "21ce304fb84fd16f8d9d2872037943e73d26d7197a2b9332901669a4c44c2e68"
-  end
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ad6157367ba4be968c19850fd2ce6540e865ea542f52fd9a7f89b11bbb22423"
-  end
     url "https://github.com/rust-lang/rustup/archive/refs/tags/1.29.2.tar.gz"
     sha256 "ba43980f0651730631174635a0e7764831e810be08a06ae53f9c0620caef019d"
     uses_from_macos "curl"
+  end
+
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "21ce304fb84fd16f8d9d2872037943e73d26d7197a2b9332901669a4c44c2e68"
   end
 
   keg_only "it conflicts with rust"
