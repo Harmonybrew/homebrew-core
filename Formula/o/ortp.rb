@@ -6,6 +6,10 @@ class Ortp < Formula
   license all_of: ["AGPL-3.0-or-later", "GPL-3.0-or-later"]
   head "https://gitlab.linphone.org/BC/public/linphone-sdk.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ebe71d254aebf25ee8d3befce261f6426c62550aa7057121883ab5c56184017b"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "openssl@4"
