@@ -7,20 +7,17 @@ class Icu4cAT78 < Formula
   revision 2
   compatibility_version 1
 
-  # We allow the livecheck to detect new `icu4c` major versions in order to
-  # automate version bumps. To make sure PRs are created correctly, we output
-  # an error during installation to notify when a new formula is needed.
   livecheck do
     url :stable
-    regex(/^release[._-]v?(\d+(?:[.-]\d+)+)$/i)
+    regex(/^release[._-]v?(78(?:[.-]\d+)+)$/i)
     strategy :git do |tags, regex|
       tags.filter_map { |tag| tag[regex, 1]&.tr("-", ".") }
     end
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "79b2897704b0406a6a302c49935944504d4494296a3dc863c37770abf1c74f62"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f91c4a4d9c56769ed64d046fa53b7274871ed49b767821ffe5d2f4f56843d95"
   end
 
   keg_only :shadowed_by_macos, "macOS provides libicucore.dylib (but nothing else)"
@@ -28,8 +25,6 @@ class Icu4cAT78 < Formula
   deny_network_access!
 
   def install
-    odie "Major version bumps need a new formula!" if version.major.to_s != name[/@(\d+)$/, 1]
-
     args = %w[
       --disable-samples
       --disable-tests
@@ -59,7 +54,7 @@ class Icu4cAT78 < Formula
 
       tmpdir = Pathname.new(Dir.mktmpdir("icudata"))
       begin
-        system "clang", "-shared", "-fPIC",
+        system ENV.cc, "-shared", "-fPIC",
                "-o", tmpdir/so_full,
                "-Wl,--whole-archive", lib/"libicudata.a",
                "-Wl,--no-whole-archive",
@@ -70,7 +65,7 @@ class Icu4cAT78 < Formula
         lib.install_symlink so_full => so_name
         lib.install_symlink so_name => "libicudata.so"
       ensure
-        tmpdir.rmtree if tmpdir.exist?
+        rm_r tmpdir if tmpdir.exist?
       end
     end
   end
