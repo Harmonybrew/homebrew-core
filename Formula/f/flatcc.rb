@@ -7,6 +7,10 @@ class Flatcc < Formula
   revision 1
   head "https://github.com/dvidelabs/flatcc.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3dc7fe208e12205f6545261f0b2255748455c713b44123bb24423a0c5344dae6"
+  end
+
   depends_on "cmake" => :build
 
   deny_network_access!
