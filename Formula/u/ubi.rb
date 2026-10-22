@@ -7,7 +7,7 @@ class Ubi < Formula
   head "https://github.com/houseabsolute/ubi.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b03e5dce631347527acd4b331fabc1de0343226f298868445ad4bba38836fc6d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b2c2aba5f4016226bdf11d51c3ce9a8555661da40d0e5fc1d08760fac6b41b1"
   end
 
   depends_on "pkgconf" => :build
