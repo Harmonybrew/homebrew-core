@@ -15,7 +15,7 @@ class Kubeshark < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b077b3215d98b8428f688e2055a36feef405f153eeda368df31893b268c4068f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0c751e0bb0f34dde97b26c7f7dc0d652ec43c408420b74bd5f013a3e5637f50"
   end
 
   depends_on "go" => :build
