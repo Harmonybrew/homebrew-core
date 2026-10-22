@@ -1,13 +1,13 @@
 class AwsSsoCli < Formula
   desc "Securely manage AWS API credentials using AWS SSO"
   homepage "https://synfinatic.github.io/aws-sso-cli/"
-  url "https://github.com/synfinatic/aws-sso-cli/archive/refs/tags/v2.3.3.tar.gz"
-  sha256 "5e8607442d3f072f9362d6d34bc8f557ecb4839da71ef7f64c71dccbb996aa1d"
+  url "https://github.com/synfinatic/aws-sso-cli/archive/refs/tags/v2.3.4.tar.gz"
+  sha256 "b52ef033fa140d26689234f62e7112d79f5bc5778c95ef159d15ad7164f283d6"
   license "GPL-3.0-only"
   head "https://github.com/synfinatic/aws-sso-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d05ae53ef025c70d3550f15589052c9e0b510809c1eb355da9b38a40a94f945"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "228e814cf6d714ce94399bfda642170a932392555a3556e7908bdaf33cc0c458"
   end
 
   depends_on "go" => :build
