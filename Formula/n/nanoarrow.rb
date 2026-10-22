@@ -1,21 +1,31 @@
 class Nanoarrow < Formula
   desc "Helpers for Arrow C Data & Arrow C Stream interfaces"
   homepage "https://arrow.apache.org/nanoarrow"
-  url "https://github.com/apache/arrow-nanoarrow/archive/refs/tags/apache-arrow-nanoarrow-0.9.0.tar.gz"
-  sha256 "22c3edeaa5cb384c6da091f32a4e1c937779f2d62f84d646028de658b03d4385"
+  url "https://github.com/apache/arrow-nanoarrow/releases/download/apache-arrow-nanoarrow-0.9.0/apache-arrow-nanoarrow-0.9.0.tar.gz"
+  sha256 "801200a0e95e869d5c4bdeb5b535dba58551482bb782b7dc8bd599c8b6e8cacf"
   license "Apache-2.0"
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a444ed61bfddf3c256c546d62823f6b445681325839ca26f8e2c1aebbcdea2e"
-  end
+  revision 1
 
   depends_on "cmake" => :build
+  depends_on "flatcc"
+
+  # Allow linking against a shared flatccrt
+  patch do
+    url "https://github.com/apache/arrow-nanoarrow/commit/4c8bedd1db791914068cb19e17a98c5e6ef70582.patch?full_index=1"
+    sha256 "e77804be9bd97b638e4aa22f490c2bcb1646d8b6d5fa11b4e1a33ab82aca598f"
+    type :unofficial
+    resolves "https://github.com/apache/arrow-nanoarrow/pull/949"
+  end
 
   deny_network_access!
 
   def install
-    system "cmake", "-S", ".", "-B", "build", *std_cmake_args
+    args = %W[
+      -DCMAKE_INSTALL_RPATH=#{rpath}
+      -DNANOARROW_FLATCC_ROOT_DIR=#{formula_opt_prefix("flatcc")}
+      -DNANOARROW_IPC=ON
+    ]
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end
@@ -31,5 +41,19 @@ class Nanoarrow < Formula
     C
     system ENV.cc, "test.c", "-L#{lib}", "-lnanoarrow_shared", "-o", "test"
     system "./test"
+
+    # Test IPC functionality
+    (testpath/"test_ipc.c").write <<~C
+      #include <nanoarrow/nanoarrow.h>
+      #include <nanoarrow/nanoarrow_ipc.h>
+
+      int main() {
+        struct ArrowIpcInputStream input;
+        input.release = NULL;
+        return 0;
+      }
+    C
+    system ENV.cc, "test_ipc.c", "-L#{lib}", "-lnanoarrow_shared", "-lnanoarrow_ipc_shared", "-o", "test_ipc"
+    system "./test_ipc"
   end
 end
