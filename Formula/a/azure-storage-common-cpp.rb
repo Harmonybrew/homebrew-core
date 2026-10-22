@@ -4,6 +4,7 @@ class AzureStorageCommonCpp < Formula
   url "https://github.com/Azure/azure-sdk-for-cpp/archive/refs/tags/azure-storage-common_12.15.0.tar.gz"
   sha256 "23a10c84418f6d8c07858277f3b8e7c7344008f1ab9eacabdc485fb0744903e5"
   license "MIT"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -12,7 +13,7 @@ class AzureStorageCommonCpp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4079ed1d689c285366d662528c62ab5ef57647ca947e0bd0e75a99bbce070e9c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3427793bba29c240b3cca1ade43b6439a4ed65886971a22b18bffc67a0f7774"
   end
 
   depends_on "cmake" => :build
