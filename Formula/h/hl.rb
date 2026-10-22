@@ -12,7 +12,7 @@ class Hl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1cc43cb1b5eead7795ec8100f041f159561eb926cc0768b94a2e3f8720670f02"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b8c27a32c703d80221b9af9bdc5b248dea810f0613d4ddab2d469f5f19b2983"
   end
 
   depends_on "rust" => :build
