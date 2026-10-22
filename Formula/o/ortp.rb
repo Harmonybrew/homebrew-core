@@ -1,37 +1,20 @@
 class Ortp < Formula
   desc "Real-time transport protocol (RTP, RFC3550) library"
   homepage "https://linphone.org/"
-  # TODO: Switch to monorepo in 5.5.x
-  url "https://gitlab.linphone.org/BC/public/ortp/-/archive/5.4.126/ortp-5.4.126.tar.bz2"
-  sha256 "bfe68d8dd6add5410bd2bd76c7e30dc427d7af01734b47f0a7c91b2ce87a0e8f"
+  url "https://gitlab.linphone.org/BC/public/linphone-sdk/-/archive/5.5.36/linphone-sdk-5.5.36.tar.bz2"
+  sha256 "6cba7b689a40b320c416aa30741865d10f839e1ccbcf8cd860cdf1064ae69d1f"
   license all_of: ["AGPL-3.0-or-later", "GPL-3.0-or-later"]
   head "https://gitlab.linphone.org/BC/public/linphone-sdk.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dfbc251264068e086133e07f49af2d3a18fa6c5f67e9d3eb8684d388ebb179d5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ebe71d254aebf25ee8d3befce261f6426c62550aa7057121883ab5c56184017b"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "openssl@4"
 
-  resource "bctoolbox" do
-    url "https://gitlab.linphone.org/BC/public/bctoolbox/-/archive/5.4.126/bctoolbox-5.4.126.tar.bz2"
-    sha256 "320c1ca0fd153d299ff4506f3ef1e62cd2eebcb08547001cbe90a0e1158a5b87"
-
-    livecheck do
-      formula :parent
-    end
-  end
-
   def install
-    if build.stable?
-      odie "bctoolbox resource needs to be updated" if version != resource("bctoolbox").version
-      (buildpath/"bctoolbox").install resource("bctoolbox")
-    else
-      rm_r("external")
-    end
-
     args = %w[
       -DBUILD_SHARED_LIBS=ON
       -DENABLE_MBEDTLS=OFF
@@ -51,7 +34,7 @@ class Ortp < Formula
     ]
     args << "-DCMAKE_INSTALL_RPATH=#{frameworks}" if OS.mac?
 
-    system "cmake", "-S", (build.head? ? "ortp" : "."), "-B", "build_ortp", *args, *std_cmake_args
+    system "cmake", "-S", "ortp", "-B", "build_ortp", *args, *std_cmake_args
     system "cmake", "--build", "build_ortp"
     system "cmake", "--install", "build_ortp"
   end
