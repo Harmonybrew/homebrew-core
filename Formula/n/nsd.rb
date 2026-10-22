@@ -1,8 +1,8 @@
 class Nsd < Formula
   desc "Name server daemon"
   homepage "https://www.nlnetlabs.nl/projects/nsd/"
-  url "https://www.nlnetlabs.nl/downloads/nsd/nsd-4.15.3.tar.gz"
-  sha256 "6cd323354ebdf8c6a1eb5a14ecce25c69534013b70e7b0197d915cd581ab530c"
+  url "https://www.nlnetlabs.nl/downloads/nsd/nsd-4.15.4.tar.gz"
+  sha256 "74a095fdb774a157c8aec9009e440fc3d2ba94c4372ae9ed86588c1719d1df2f"
   license "BSD-3-Clause"
 
   # We check the GitHub repo tags instead of
@@ -18,7 +18,7 @@ class Nsd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b77f470af8b378279a9d138f60488f8c958cb59fdcf5295a79d0e75edd44d5c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1637a2d33f97779b00ff3e6d7bd10b7e3f7675e17a8316d1b5fdcf6a8874f401"
   end
 
   depends_on "pkgconf" => :build
