@@ -14,6 +14,10 @@ class Mercurial < Formula
     regex(/href=.*?mercurial[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d64c291a4a5949515c4b2b5a91cb3a6c61e364cb3d61ca957c18219426e3f2cf"
+  end
+
   depends_on "python@3.15"
 
   # Backport to support Python 3.15 with OpenSSL 4
