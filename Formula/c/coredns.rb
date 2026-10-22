@@ -12,8 +12,7 @@ class Coredns < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4c3e3998c3ece5b07309da40449d206afe62abc3130cb525422eb461306b76c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "56d282f91154068cd90ff635536d17e3337eceff4e8634f08d5b432c599fbe9a"
   end
 
   depends_on "go" => :build
