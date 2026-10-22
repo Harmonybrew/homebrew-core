@@ -8,6 +8,10 @@ class Gitingest < Formula
   license "MIT"
   revision 9
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd2cb3a3eb0f1bc74dd885652d5b76cc23595b8b4e68dff4d0baf3a4f441a27a"
+  end
+
   depends_on "rust" => :build # for tiktoken
   depends_on "certifi" => :no_linkage
   depends_on "pydantic" => :no_linkage
