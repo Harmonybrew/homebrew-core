@@ -1,8 +1,8 @@
 class LuajitOpenresty < Formula
   desc "OpenResty's Branch of LuaJIT 2"
   homepage "https://github.com/openresty/luajit2"
-  url "https://github.com/openresty/luajit2/archive/refs/tags/v2.1-20261015.tar.gz"
-  sha256 "b2f395142ae67255c77695c3974eb2377e7d03004bfe26f9a5e523f395d83557"
+  url "https://github.com/openresty/luajit2/archive/refs/tags/v2.1-20261021.tar.gz"
+  sha256 "8a2a60eb1d86bdc9cf5b4347f404e211445111e5e80cac40050c997c51002833"
   license "MIT"
   version_scheme 1
   head "https://github.com/openresty/luajit2.git", branch: "v2.1-agentzh"
@@ -19,7 +19,7 @@ class LuajitOpenresty < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0580b39654a90e3758082ffc3131fb86cfdd38de3addf52328034d3e08d580d6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "68009bc68d8d6bdc8b14425f24a29d41b9745197f96a5bc6ec4b22f462da4700"
   end
 
   keg_only "it conflicts with the LuaJIT formula"
