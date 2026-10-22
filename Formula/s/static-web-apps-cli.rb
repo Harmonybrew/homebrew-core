@@ -6,7 +6,7 @@ class StaticWebAppsCli < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e24db1f086871d162067a91dc2455d12438e20dc879c4c9b6b7dc02c55a1b03b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9479dbb7f51d129eb25f470cf5f7977a65d9b97d99ee016c4831d5d637996a3c"
   end
 
   depends_on "node"
