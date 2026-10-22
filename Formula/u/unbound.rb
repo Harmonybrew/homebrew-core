@@ -16,7 +16,7 @@ class Unbound < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4958a944566e4cb15637894215249e98a968373f9dd1a329a45ff6e6083e3156"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d61038b131bd24132ec8785061532e73d0ad3c07ee8aa1544a7e31cb9e9475e"
   end
 
   depends_on "libevent"
