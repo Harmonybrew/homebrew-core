@@ -7,6 +7,10 @@ class Cfripper < Formula
   sha256 "adba090dc2ac917538899d5753d930b62558d1b73d5cfb3eb11ac724f89a25e0"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb68b8f6742facd231694af7d5b0a56190854e18d0b7b3fae449aa3b392c606c"
+  end
+
   depends_on "libyaml"
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.15"
