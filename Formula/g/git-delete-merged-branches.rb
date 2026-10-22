@@ -41,14 +41,7 @@ class GitDeleteMergedBranches < Formula
     clone = testpath/"clone"
 
     cd origin do
-      # Harmonybrew: on OHOS the initial branch is selected through the global git
-      # config; upstream initializes it directly with `git init --initial-branch`.
-      if OS.ohos?
-        system "git", "config", "--global", "init.defaultBranch", "master"
-        system "git", "init"
-      else
-        system "git", "init", "--initial-branch", "master"
-      end
+      system "git", "init", "--initial-branch", "master"
       system "git", "config", "user.name", "BrewTestBot"
       system "git", "config", "user.email", "BrewTestBot@example.com"
       system "git", "commit", "--allow-empty", "-m", "Initial commit"
