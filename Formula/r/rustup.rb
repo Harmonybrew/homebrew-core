@@ -14,7 +14,8 @@ class Rustup < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "21ce304fb84fd16f8d9d2872037943e73d26d7197a2b9332901669a4c44c2e68"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91669b2b3702c13d0d0ec3d339874fbb8ea40899d82ea2b1fd4440fdc69f6f47"
   end
 
   keg_only "it conflicts with rust"
