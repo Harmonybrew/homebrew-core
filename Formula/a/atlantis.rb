@@ -12,7 +12,7 @@ class Atlantis < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "04090cec699701470f139def4e768356ff0230bb49856b5fd4eaa9ded0c86724"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a9298d70cd31954c0d0486bc4ac8eea4b856c93671e6e66ae55b05e87c63ad6"
   end
 
   depends_on "go" => :build
