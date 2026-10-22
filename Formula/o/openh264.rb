@@ -15,8 +15,7 @@ class Openh264 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "65945f77cfaf01171a5f41b5f5a1f2186e9f07e9eacb42211cebfe4e548a4db4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee969ded57a08af0674f59cdc190ed9ec07b344d879af903e86c8ba491e1775f"
   end
 
   on_intel do
