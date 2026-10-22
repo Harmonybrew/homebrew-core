@@ -4,12 +4,8 @@ class Flatcc < Formula
   url "https://github.com/dvidelabs/flatcc/archive/refs/tags/v0.6.4.tar.gz"
   sha256 "463c1cbc95777a01e103a6c961325f28e8876cb44a195b5c0f8d1117ae019580"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/dvidelabs/flatcc.git", branch: "master"
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4564a5b8e04dac3db9011e26c8e25ac281797dc6ccaf4e2399830b32e8684da"
-  end
 
   depends_on "cmake" => :build
 
@@ -19,6 +15,8 @@ class Flatcc < Formula
     args = %W[
       -DFLATCC_INSTALL=ON
       -DFLATCC_INSTALL_LIB=#{lib}
+      -DBUILD_SHARED_LIBS=ON
+      -DCMAKE_INSTALL_RPATH=#{rpath}
     ]
     # Workaround to build with CMake 4
     args << "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
