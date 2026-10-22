@@ -8,8 +8,8 @@ class Opal < Formula
   head "https://github.com/opal/opal.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1775a3c8da429df15706e3cf8a319aa0a79e21a94f4453df817ba31ca69b58a"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "50ffb3da1dceb12e7b78159eb80b39de8c6d1b965e47308e6ebbdae67f7cd7b8"
   end
 
   depends_on "quickjs" => :test
