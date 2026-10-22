@@ -11,7 +11,7 @@ class Scw < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "972cf9581d55d3d2397fe97b922476d2093e560cd9c1b7c061034dd93f442217"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "90876db47878a078eb955ccfe12d0a7b555aec256f2bf93d62ed95d9f84fb884"
   end
 
   depends_on "go" => :build
