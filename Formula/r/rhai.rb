@@ -1,13 +1,13 @@
 class Rhai < Formula
   desc "Embedded scripting language for Rust"
   homepage "https://rhai.rs/"
-  url "https://github.com/rhaiscript/rhai/archive/refs/tags/v1.26.1.tar.gz"
-  sha256 "29a9f479d027d39e8a26e71b8c0b168e05a9ecaa00387c82cd78806b6917aba1"
+  url "https://github.com/rhaiscript/rhai/archive/refs/tags/v1.27.0.tar.gz"
+  sha256 "27f8b34917a778116bd5959a1b3064f1c4cdb2e3153cf31d13c8ea2cbd30e937"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/rhaiscript/rhai.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "45b4d2b74f3b9ccea69d856e137005def434181de28f7652e178675be33d0916"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3116a77d84dd90af2e6482bed810753a7746099287f8851379ef953988aeec6c"
   end
 
   depends_on "rust" => :build
