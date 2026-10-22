@@ -1,14 +1,13 @@
 class ConsulTemplate < Formula
   desc "Generic template rendering and notifications with Consul"
   homepage "https://github.com/hashicorp/consul-template"
-  url "https://github.com/hashicorp/consul-template/archive/refs/tags/v0.43.0.tar.gz"
-  sha256 "95b2f441437ceafb8dadea03aa62589d78fd03d0dc31005cf51d4042c3d6fe74"
+  url "https://github.com/hashicorp/consul-template/archive/refs/tags/v0.43.1.tar.gz"
+  sha256 "97c588a368c49e0478a65337a65b97031affb8a718446a4486759c1d3da6202d"
   license "MPL-2.0"
   head "https://github.com/hashicorp/consul-template.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c84ea699df49e8acacd8c7cf6e80abb1a4339a55a79c0ffbc273696e860b3c11"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d58a88f7cad40c44fb980cb31a24426de142123f9a966639d40b22497653e84a"
   end
 
   depends_on "go" => :build
