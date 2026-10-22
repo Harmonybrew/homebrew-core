@@ -1,8 +1,8 @@
 class Aqua < Formula
   desc "Declarative CLI Version manager"
   homepage "https://aquaproj.github.io/"
-  url "https://github.com/aquaproj/aqua/archive/refs/tags/v2.64.0.tar.gz"
-  sha256 "77e7628db9caf7b1adc49f6c21c3e6a55f45697b712e53403fe4f7114132f32e"
+  url "https://github.com/aquaproj/aqua/archive/refs/tags/v2.65.2.tar.gz"
+  sha256 "a68c2cfdf2797b637801920759e3a31fb5197f2c60e1f98f4e0ad931c357fa27"
   license "MIT"
   head "https://github.com/aquaproj/aqua.git", branch: "main"
 
