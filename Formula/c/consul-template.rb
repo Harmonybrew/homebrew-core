@@ -7,8 +7,7 @@ class ConsulTemplate < Formula
   head "https://github.com/hashicorp/consul-template.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c84ea699df49e8acacd8c7cf6e80abb1a4339a55a79c0ffbc273696e860b3c11"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d58a88f7cad40c44fb980cb31a24426de142123f9a966639d40b22497653e84a"
   end
 
   depends_on "go" => :build
