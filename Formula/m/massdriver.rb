@@ -1,8 +1,8 @@
 class Massdriver < Formula
   desc "Manage applications and infrastructure on Massdriver Cloud"
   homepage "https://www.massdriver.cloud/"
-  url "https://github.com/massdriver-cloud/mass/archive/refs/tags/2.4.1.tar.gz"
-  sha256 "07eeed96c8b9886e57e3b283c37c8b583ea45188cc19f7826d0737c6102fbd08"
+  url "https://github.com/massdriver-cloud/mass/archive/refs/tags/2.5.0.tar.gz"
+  sha256 "9933bf9cdcaee132cb67e6ba004a7db95e59cf20356002f98f8a58636ea4b7fb"
   license "Apache-2.0"
   head "https://github.com/massdriver-cloud/mass.git", branch: "main"
 
@@ -15,7 +15,7 @@ class Massdriver < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a25903d00b18f4ef84660bf640d732477ab281bf0f14a35d6e17fffa36126ef"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9eecd30bfa4284c5b44311a4537bf32ae976fae7bb41a827f39efe1fdcfc0670"
   end
 
   depends_on "go" => :build
@@ -39,6 +39,8 @@ class Massdriver < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/mass version")
 
+    ENV["MASSDRIVER_ORGANIZATION_ID"] = "homebrew"
+    ENV["MASSDRIVER_API_KEY"] = "test"
     output = shell_output("#{bin}/mass bundle build 2>&1", 1)
     assert_match "Error: open massdriver.yaml: no such file or directory", output
   end
