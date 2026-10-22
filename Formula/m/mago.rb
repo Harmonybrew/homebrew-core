@@ -4,16 +4,14 @@ class Mago < Formula
   url "https://github.com/carthage-software/mago/releases/download/1.58.2/source-code.tar.gz"
   sha256 "1e8dadc60705fd4cced53a186365a19d20d5acb16c456bdf880bb430db4e845d"
   license any_of: ["Apache-2.0", "MIT"]
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "02ee8b8bc898bdbf9ac9ca22e5a5565be1fee85b44536d0c57462bb0df3d5a59"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1cfafc216365b046726b3e97b405b0f46cb7296c41eda6ee2dda2c759ef5be55"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-
-  # OpenHarmony still needs OpenSSL to build (upstream dropped this dependency).
-  depends_on "openssl@4" if OS.ohos?
 
   deny_network_access!
 
