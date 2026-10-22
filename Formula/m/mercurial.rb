@@ -6,7 +6,7 @@ class Mercurial < Formula
   url "https://www.mercurial-scm.org/release/mercurial-7.2.4.tar.gz"
   sha256 "85839e0f39e6cb893a88932aa36ef661759f3c5c5de4551ad26bd9df53cb71a2"
   license "GPL-2.0-or-later"
-  revision 1
+  revision 2
   compatibility_version 1
 
   livecheck do
@@ -15,11 +15,19 @@ class Mercurial < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "69b99466d7021ee4e8c6ffc0320940735c31c84c8652cbdc7e1dbaa3330e41b7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d64c291a4a5949515c4b2b5a91cb3a6c61e364cb3d61ca957c18219426e3f2cf"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
+
+  # Backport to support Python 3.15 with OpenSSL 4
+  patch do
+    url "https://foss.heptapod.net/mercurial/mercurial-devel/-/commit/5f775798ca43e215b6b190a88733ad8751beb90c.diff"
+    sha256 "41fc8b871057ea4c0649e907a8a5c29506273b350e9adb2b08840caad6136ca9"
+    type :backport
+  end
+
+  allow_network_access! :build
 
   def install
     system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."
