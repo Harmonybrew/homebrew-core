@@ -7,7 +7,7 @@ class AzureDev < Formula
   head "https://github.com/Azure/azure-dev.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6159f43b41aa35f74a5b6eb1880485edcfc7be921bf992b63923407754cc26f8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4f8f5de0e3eafbd2fbb56c3c7b50d3be7310e4755352640e0fd7bc629828a33"
   end
 
   depends_on "go" => :build
