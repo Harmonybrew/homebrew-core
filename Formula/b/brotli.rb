@@ -1,12 +1,11 @@
 class Brotli < Formula
   desc "Generic-purpose lossless compression algorithm by Google"
   homepage "https://github.com/google/brotli"
-  url "https://github.com/google/brotli/archive/refs/tags/v1.2.0.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/brotli-1.2.0.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/legacy/brotli-1.2.0.tar.gz"
-  sha256 "816c96e8e8f193b40151dad7e8ff37b1221d019dbcb9c35cd3fadbfe6477dfec"
+  url "https://github.com/google/brotli/archive/refs/tags/v1.2.1.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/brotli-1.2.1.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/legacy/brotli-1.2.1.tar.gz"
+  sha256 "98d35d11a78dc453aebb7d10c3748f3f73ff78c8267c0dc697b8631f67bf7e8f"
   license "MIT"
-  revision 1
   compatibility_version 1
   head "https://github.com/google/brotli.git", branch: "master"
 
@@ -16,8 +15,7 @@ class Brotli < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0324f7d6c603156264f4d5c3420d88dd98a57700dc08a7cdd529abf51d64080b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91aac7de41688b232eb5f1e53f93905dd589b677fec24faca03cd63a4ea1cc9c"
   end
 
   depends_on "cmake" => :build
