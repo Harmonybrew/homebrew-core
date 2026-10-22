@@ -9,6 +9,10 @@ class Theharvester < Formula
   revision 4
   head "https://github.com/laramies/theHarvester.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d51c00bd7291da088e5d9ba255076a2c5da98eb7c7f6e20ef4b6d069ddbc62e"
+  end
+
   depends_on "cmake" => :build
   depends_on "certifi" => :no_linkage
   depends_on "cffi" => :no_linkage
