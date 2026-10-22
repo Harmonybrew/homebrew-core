@@ -9,6 +9,10 @@ class AwsSsoUtil < Formula
   revision 9
   head "https://github.com/61418/aws-sso-util.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "44e4110b8d9ddff74b526bf5d73a285faa7b1b9992aa2a2e01883d975eefa18c"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
   depends_on "python@3.15"
