@@ -2,7 +2,6 @@ class Libpng < Formula
   desc "Library for manipulating PNG images"
   homepage "https://www.libpng.org/pub/png/libpng.html"
   url "https://downloads.sourceforge.net/project/libpng/libpng16/1.6.59/libpng-1.6.59.tar.xz"
-  mirror "https://sourceforge.mirrorservice.org/l/li/libpng/libpng16/1.6.59/libpng-1.6.59.tar.xz"
   sha256 "d80dd2a38a37f803cb9b6ac7b14bd6e74ddc3b654780a8380bdf93523fdb4389"
   license "libpng-2.0"
   compatibility_version 1
@@ -27,27 +26,21 @@ class Libpng < Formula
   on_linux do
     depends_on "zlib-ng-compat"
 
-    # Upstream stages a regenerated test PNG because the tarball's pngtest.png
-    # fails `make test` against zlib-ng-compat. Keep OHOS on its existing
-    # (test-free) build, so only declare the resource off OHOS.
-    unless OS.ohos?
-      # Use Fedora's regenerated test PNG for zlib-ng-compat compression
-      resource "pngtest.png" do
-        url "https://src.fedoraproject.org/rpms/libpng/raw/49e9a06ca115aaa911dd3419ee79c1870d1428fb/f/pngtest.png"
-        sha256 "f925a657a5343cfb724414c01e87afd4d60b1f82a46edc0e11f016a126f84064"
-      end
+    # Use Fedora's regenerated test PNG for zlib-ng-compat compression
+    resource "pngtest.png" do
+      url "https://src.fedoraproject.org/rpms/libpng/raw/49e9a06ca115aaa911dd3419ee79c1870d1428fb/f/pngtest.png"
+      sha256 "f925a657a5343cfb724414c01e87afd4d60b1f82a46edc0e11f016a126f84064"
     end
   end
 
   deny_network_access!
 
   def install
-    # OHOS keeps the original build sequence: no staged test PNG and no `make test`.
-    resource("pngtest.png").stage(buildpath) if OS.linux? && !OS.ohos?
+    resource("pngtest.png").stage(buildpath) if OS.linux?
 
     system "./configure", "--disable-silent-rules", *std_configure_args
     system "make"
-    system "make", "test" unless OS.ohos?
+    system "make", "test"
     system "make", "install"
 
     # Avoid rebuilds of dependants that hardcode this path.
