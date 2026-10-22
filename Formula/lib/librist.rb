@@ -14,7 +14,7 @@ class Librist < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac455e2b1c99ee5bcff2c9ba814991c3b4f4c58027d0faf6a27a4696c6b43a10"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "744817f5587cf1fddf50d13405a1b76352d9a65fff999796fd8d63b590c78594"
   end
 
   depends_on "meson" => :build
