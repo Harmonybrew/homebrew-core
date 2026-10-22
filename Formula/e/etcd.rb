@@ -8,6 +8,10 @@ class Etcd < Formula
   revision 1
   head "https://github.com/etcd-io/etcd.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "934f3a309ef0e7150e81ebec70852eea973802bb5522fd2708d41b91584e7025"
+  end
+
   depends_on "go" => :build
 
   # `test do` block runs a local etcd server
