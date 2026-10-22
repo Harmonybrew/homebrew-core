@@ -12,7 +12,7 @@ class Verapdf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "60fc0a209f0c6f5ba37738a9cc2cc9dcec25106456e398d7de06ce12f65bf3ee"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e0746ec840e3957275aac03fb98fe74cef6931af579bf90473b9d94d704326b"
   end
 
   depends_on "maven" => :build
