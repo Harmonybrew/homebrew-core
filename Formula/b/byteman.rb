@@ -1,8 +1,8 @@
 class Byteman < Formula
   desc "Java bytecode manipulation tool for testing, monitoring and tracing"
   homepage "https://byteman.jboss.org/"
-  url "https://downloads.jboss.org/byteman/4.0.27/byteman-download-4.0.27-bin.zip"
-  sha256 "729418b94bf7b2499861b7a69a9ecf38374127edb76bf5639e6091afe9463cee"
+  url "https://downloads.jboss.org/byteman/4.0.28.1/byteman-download-4.0.28.1-bin.zip"
+  sha256 "764fd560ac2c33f0e207a256951f40c59ee3a2fa9b2cb5996bd65f027ce680ec"
   license "LGPL-2.1-or-later"
   head "https://github.com/bytemanproject/byteman.git", branch: "main"
 
@@ -12,8 +12,7 @@ class Byteman < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba3d90a05797b63967df683fc33167d40f4eda85b7d1112f4daacdee2c82ce43"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "01789bc238e5ef104007608385e12fdd94cb968f55b85c3f22198c77bd58616c"
   end
 
   depends_on "openjdk"
