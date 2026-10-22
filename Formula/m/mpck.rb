@@ -11,7 +11,7 @@ class Mpck < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a78dd1bdb16f31a257019b98692598355bd024c4ddd11e805f06be583a085df"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa3c8f14c9093a61f3710f648baec3b625232a6364a9e29d7ffda3f3b0a7b147"
   end
 
   def install
