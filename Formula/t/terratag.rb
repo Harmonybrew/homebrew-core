@@ -1,13 +1,13 @@
 class Terratag < Formula
   desc "CLI to automate tagging for AWS, Azure & GCP resources in Terraform"
   homepage "https://www.terratag.io/"
-  url "https://github.com/env0/terratag/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "3ffded4956af55a5a81e077c3e44eabcb76893cfba371df069fa296a2d07e606"
+  url "https://github.com/env0/terratag/archive/refs/tags/v0.8.1.tar.gz"
+  sha256 "677c79617ebd7ecf415d87be861e43f3b71b924b78bb461c24124cca13189510"
   license "MPL-2.0"
   head "https://github.com/env0/terratag.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "faf8bae2b71c864d5be583a6044d138deaef90dea0d1fb107a48a99d3f583cdd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e85f3001cf65a9c4b90fb94e987a0911dfe0bb2e65169a0265564ada3f8af6d3"
   end
 
   depends_on "go" => :build
