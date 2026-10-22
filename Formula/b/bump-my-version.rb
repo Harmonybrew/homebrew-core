@@ -8,6 +8,10 @@ class BumpMyVersion < Formula
   license "MIT"
   head "https://github.com/callowayproject/bump-my-version.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aab3a06e8eb678d1a1a59bde185911c6a287dfd08d1f1bd90298a08248740df1"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.15"
