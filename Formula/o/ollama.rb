@@ -2,8 +2,8 @@ class Ollama < Formula
   desc "Create, run, and share large language models (LLMs)"
   homepage "https://ollama.com/"
   url "https://github.com/ollama/ollama.git",
-      tag:      "v0.40.6",
-      revision: "2476d5ead197abe04629651028f83d48dc75d2b2"
+      tag:      "v0.40.8",
+      revision: "f580b5484a58c8370c35d669555bf887783a3f68"
   license "MIT"
   head "https://github.com/ollama/ollama.git", branch: "main"
 
@@ -15,11 +15,7 @@ class Ollama < Formula
     strategy :github_latest
   end
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ab0e8c91478c32328b063cbc09ef3ba2b52552661fb13e745c95cfdfa8ebc66"
-  end
-
-  depends_on "ccache" => :build unless OS.ohos?
+  depends_on "ccache" => :build
   depends_on "cmake" => :build
   depends_on "go" => :build
 
@@ -27,13 +23,11 @@ class Ollama < Formula
     on_arm do
       depends_on "mlx-c" => :no_linkage
 
-      # Build with the mlx-c bindings for tagged MLX 0.32.1. Upstream targets a later MLX commit:
+      # Build with the mlx-c 0.7.0 bindings for tagged MLX 0.32.3. Upstream targets a later MLX commit:
       # https://github.com/ollama/ollama/commit/0bb09259203ff8f6d361faae1d40c4f83d2a99f7
-      # `mlx_cumsum_axis` only exists after mlx-c commit for MLX 0.32.2:
-      # https://github.com/ml-explore/mlx-c/commit/d4afaec5cc5c9ffbe58f37fdc038b2faaedc6e70
-      # `mlx_gather_qmm` has no `global_scale` in MLX 0.32.1, so always use the wrapper fallback:
+      # `mlx_gather_qmm` has no `global_scale` in mlx-c 0.7.0, so always use the wrapper fallback:
       # https://github.com/ollama/ollama/blob/v0.34.1/mlx/compat/0001-mlx-c-qmm-global-scale.patch
-      # `mlx_fast_gated_delta_update` needs MLX newer than 0.32.1, so always use Ollama's own kernel:
+      # `mlx_fast_gated_delta_update` is not in mlx-c 0.7.0, so always use Ollama's own kernel:
       # https://github.com/ollama/ollama/blob/v0.34.4/mlx/compat/mlx-c/0002-fast-gated-delta-update.patch
       patch :DATA
     end
@@ -42,8 +36,8 @@ class Ollama < Formula
   # Pinned dependency required by llama-server
   resource "llama.cpp" do
     url "https://github.com/ggml-org/llama.cpp.git",
-        tag:      "b11669",
-        revision: "620d2225cc436ab0b001e3200e590e3b286ef9ab"
+        tag:      "b11738",
+        revision: "f174553e1621c6a22a64e7bfcbb58d3a5c49e6fb"
 
     livecheck do
       url "https://raw.githubusercontent.com/ollama/ollama/refs/tags/v#{LATEST_VERSION}/LLAMA_CPP_VERSION"
@@ -58,11 +52,17 @@ class Ollama < Formula
     end
   end
 
+  # Check llama-server binary; it needs a model as upstream builds it without router mode support
+  resource "homebrew-test-model", :test do
+    url "https://huggingface.co/ggml-org/models/resolve/499bc8821c6b12b4e53c5bffcb21ec206f212d81/tinyllamas/stories260K.gguf"
+    sha256 "270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d"
+  end
+
   # downloads go modules in install and runs a server in test
   deny_network_access! :postinstall
 
   def install
-    # HarmonyOS on ARM: force the bf16-capable ARMv8.2-A baseline for the
+    # OHOS on ARM: force the bf16-capable ARMv8.2-A baseline for the
     # CGO-compiled parts of the Go build.
     if OS.ohos? && Hardware::CPU.arm?
       arch_flags = "-march=armv8.2-a+bf16"
@@ -171,11 +171,6 @@ class Ollama < Formula
       assert_match "libmlx.dylib", output
     end
 
-    # Check llama-server binary; it needs a model as upstream builds it without router mode support
-    resource "homebrew-test-model" do
-      url "https://huggingface.co/ggml-org/models/resolve/499bc8821c6b12b4e53c5bffcb21ec206f212d81/tinyllamas/stories260K.gguf"
-      sha256 "270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d"
-    end
     testpath.install resource("homebrew-test-model")
 
     require "pty"
@@ -207,18 +202,10 @@ end
 
 __END__
 diff --git a/mlx/fast.go b/mlx/fast.go
+index 7d5506b3..e9301514 100644
 --- a/mlx/fast.go
 +++ b/mlx/fast.go
-@@ -21,7 +21,7 @@
- 	}
- 
- 	out := New("FAST_SDPA")
--	mlxCheck(C.mlx_fast_scaled_dot_product_attention(&out.ctx, q.ctx, k.ctx, v.ctx, C.float(scale), cMode, maskCtx, sinks.ctx, C.bool(false), DefaultStream().ctx))
-+	mlxCheck(C.mlx_fast_scaled_dot_product_attention(&out.ctx, q.ctx, k.ctx, v.ctx, C.float(scale), cMode, maskCtx, sinks.ctx, DefaultStream().ctx))
- 	return out
- }
- 
-@@ -30,38 +30,6 @@
+@@ -30,38 +30,6 @@ type LayerNorm struct {
  	Bias   *Array `weight:"bias"`
  }
  
@@ -257,22 +244,26 @@ diff --git a/mlx/fast.go b/mlx/fast.go
  func (r *LayerNorm) Forward(x *Array, eps float32) *Array {
  	out := New("FAST_LAYERNORM")
  	mlxCheck(C.mlx_fast_layer_norm(&out.ctx, x.ctx, r.Weight.ctx, r.Bias.ctx, C.float(eps), DefaultStream().ctx))
-diff --git a/mlx/ops.go b/mlx/ops.go
---- a/mlx/ops.go
-+++ b/mlx/ops.go
-@@ -103,7 +103,6 @@
- 
- func (t *Array) Cumsum(axis int, reverse, inclusive bool) *Array {
- 	out := New("CUMSUM")
--	optDtype := C.mlx_optional_dtype{has_value: false}
--	mlxCheck(C.mlx_cumsum_axis(&out.ctx, t.ctx, C.int(axis), C.bool(reverse), C.bool(inclusive), optDtype, DefaultStream().ctx))
-+	mlxCheck(C.mlx_cumsum(&out.ctx, t.ctx, C.int(axis), C.bool(reverse), C.bool(inclusive), DefaultStream().ctx))
- 	return out
- }
+diff --git a/mlx/gated_delta.go b/mlx/gated_delta.go
+index 77a7ea94..8e6324eb 100644
+--- a/mlx/gated_delta.go
++++ b/mlx/gated_delta.go
+@@ -299,10 +299,6 @@ func gatedDeltaRecurrenceGraph(q, k, v, g, beta, state *Array) (y, nextState *Ar
+ // directly.
+ func gatedDeltaRecurrence(q, k, v, g, beta, state *Array) (y, nextState *Array) {
+ 	if dims, ok := resolveGatedDeltaRecurrenceDims(q, k, v, g, beta, state); ok {
+-		// MLX's fast update casts the decay gate to the query dtype.
+-		if supportsFastGatedDeltaUpdate(dims) && g.DType() == q.DType() {
+-			return fastGatedDeltaUpdate(q, k, v, g, beta, state, nil)
+-		}
+ 		outs := gatedDeltaRecurrenceKernel.run(gpuLaunch{
+ 			dtypes: []gpuDTypeArg{{"InT", q.DType()}, {"StT", state.DType()}},
+ 			ints:   []gpuIntArg{{"Dk", dims.Dk}, {"Dv", dims.Dv}, {"Hk", dims.Hk}, {"Hv", dims.Hv}},
 diff --git a/mlx/ops_extra.go b/mlx/ops_extra.go
+index 9aff3248..caa3084c 100644
 --- a/mlx/ops_extra.go
 +++ b/mlx/ops_extra.go
-@@ -122,7 +122,7 @@
+@@ -133,7 +133,7 @@ func GatherQMM(x, w, scales *Array, biases, lhsIndices, rhsIndices *Array, trans
  	optGroupSize := C.mlx_optional_int{value: C.int(groupSize), has_value: true}
  	optBits := C.mlx_optional_int{value: C.int(bits), has_value: true}
  
@@ -281,7 +272,7 @@ diff --git a/mlx/ops_extra.go b/mlx/ops_extra.go
  	if biases != nil {
  		b = biases.ctx
  	}
-@@ -134,13 +134,10 @@
+@@ -145,13 +145,10 @@ func GatherQMM(x, w, scales *Array, biases, lhsIndices, rhsIndices *Array, trans
  	}
  	// The wrapper fallback needs rhs indices to map output rows to experts;
  	// without them the native path reports the unsupported combination.
@@ -297,16 +288,3 @@ diff --git a/mlx/ops_extra.go b/mlx/ops_extra.go
  	if applyWrapperScale {
  		out = mulGatherQMMGlobalScale(out, globalScale, rhsIndices)
  	}
-diff --git a/mlx/gated_delta.go b/mlx/gated_delta.go
---- a/mlx/gated_delta.go
-+++ b/mlx/gated_delta.go
-@@ -298,9 +298,6 @@
- // directly.
- func gatedDeltaRecurrence(q, k, v, g, beta, state *Array) (y, nextState *Array) {
- 	if dims, ok := resolveGatedDeltaRecurrenceDims(q, k, v, g, beta, state); ok {
--		if supportsFastGatedDeltaUpdate(dims) {
--			return fastGatedDeltaUpdate(q, k, v, g, beta, state, nil)
--		}
- 		outs := gatedDeltaRecurrenceKernel.run(gpuLaunch{
- 			dtypes: []gpuDTypeArg{{"InT", q.DType()}, {"StT", state.DType()}},
- 			ints:   []gpuIntArg{{"Dk", dims.Dk}, {"Dv", dims.Dv}, {"Hk", dims.Hk}, {"Hv", dims.Hv}},
