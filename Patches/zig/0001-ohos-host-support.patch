@@ -63,14 +63,13 @@ diff --git a/cmake/Findllvm.cmake b/cmake/Findllvm.cmake
 index 7c3b3476..b2a54af9 100644
 --- a/cmake/Findllvm.cmake
 +++ b/cmake/Findllvm.cmake
-@@ -83,7 +83,9 @@ if(ZIG_USE_LLVM_CONFIG)
+@@ -83,7 +83,8 @@ if(ZIG_USE_LLVM_CONFIG)
        OUTPUT_STRIP_TRAILING_WHITESPACE)
      string(REPLACE " " ";" LLVM_TARGETS_BUILT "${LLVM_TARGETS_BUILT_SPACES}")
  
 -    set(ZIG_LLVM_REQUIRED_TARGETS "AArch64;AMDGPU;ARM;AVR;BPF;Hexagon;Lanai;LoongArch;Mips;MSP430;NVPTX;PowerPC;RISCV;SPIRV;Sparc;SystemZ;VE;WebAssembly;X86;XCore")
-+    # OpenHarmony: the `llvm` keg is built with the AArch64 target
-+    # only (`-DLLVM_TARGETS_TO_BUILD=AArch64`), so require exactly that.
-+    set(ZIG_LLVM_REQUIRED_TARGETS "AArch64")
++    # OpenHarmony's `llvm` keg exposes the AArch64 and X86 backends.
++    set(ZIG_LLVM_REQUIRED_TARGETS "AArch64;X86")
  
      set(ZIG_LLVM_REQUIRED_TARGETS_ENABLED TRUE)
      foreach(TARGET_NAME IN LISTS ZIG_LLVM_REQUIRED_TARGETS)
@@ -230,21 +229,27 @@ diff --git a/src/codegen/llvm.zig b/src/codegen/llvm.zig
 index a8adfba6..05d66173 100644
 --- a/src/codegen/llvm.zig
 +++ b/src/codegen/llvm.zig
-@@ -4561,6 +4561,10 @@ pub fn initializeLLVMTarget(io: Io, arch: std.Target.Cpu.Arch) void {
+@@ -4561,6 +4561,9 @@ pub fn initializeLLVMTarget(io: Io, arch: std.Target.Cpu.Arch) void {
      target_registry_mutex.lockUncancelable(io);
      defer target_registry_mutex.unlock(io);
  
-+    // OpenHarmony: LLVM is built with `-DLLVM_TARGETS_TO_BUILD=AArch64`
-+    // (see `Formula/l/llvm@22.rb`), so it only exports the AArch64 target's
-+    // initializer; referring to any other one would fail to link. The remaining
-+    // targets stay reachable through Zig's self-hosted backends.
++    // OpenHarmony's `llvm` keg only exports the AArch64 and X86 backend
++    // initializers. Other targets stay reachable through Zig's self-hosted
++    // backends.
      switch (arch) {
          .aarch64, .aarch64_be => {
              bindings.LLVMInitializeAArch64Target();
-@@ -4569,195 +4573,6 @@ pub fn initializeLLVMTarget(io: Io, arch: std.Target.Cpu.Arch) void {
+@@ -4569,195 +4573,13 @@ pub fn initializeLLVMTarget(io: Io, arch: std.Target.Cpu.Arch) void {
              bindings.LLVMInitializeAArch64AsmPrinter();
              bindings.LLVMInitializeAArch64AsmParser();
          },
++        .x86, .x86_64 => {
++            bindings.LLVMInitializeX86Target();
++            bindings.LLVMInitializeX86TargetInfo();
++            bindings.LLVMInitializeX86TargetMC();
++            bindings.LLVMInitializeX86AsmPrinter();
++            bindings.LLVMInitializeX86AsmParser();
++        },
 -        .amdgcn => {
 -            bindings.LLVMInitializeAMDGPUTarget();
 -            bindings.LLVMInitializeAMDGPUTargetInfo();
