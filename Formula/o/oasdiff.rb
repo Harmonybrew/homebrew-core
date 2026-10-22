@@ -12,6 +12,10 @@ class Oasdiff < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0cd8d6ec086d64d679c9526cc1db8ffe9fd575ebf68b10fac056055490ddf484"
+  end
+
   depends_on "go" => :build
 
   resource "homebrew-openapi-test1.yaml", :test do
