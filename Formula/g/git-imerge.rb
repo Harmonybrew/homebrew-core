@@ -4,7 +4,7 @@ class GitImerge < Formula
   desc "Incremental merge for git"
   homepage "https://github.com/mhagger/git-imerge"
   license "GPL-2.0-or-later"
-  revision 2
+  revision 3
   head "https://github.com/mhagger/git-imerge.git", branch: "master"
 
   stable do
@@ -21,7 +21,7 @@ class GitImerge < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "76e69978275a991343b5283defccd498d0ca5809805fae8c2accd0532651f106"
   end
 
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   def install
     virtualenv_install_with_resources
@@ -29,14 +29,7 @@ class GitImerge < Formula
   end
 
   test do
-    # Harmonybrew: on OHOS the initial branch is selected through the global git
-    # config; upstream initializes it directly with `git init --initial-branch`.
-    if OS.ohos?
-      system "git", "config", "--global", "init.defaultBranch", "master"
-      system "git", "init"
-    else
-      system "git", "init", "--initial-branch", "master"
-    end
+    system "git", "init", "--initial-branch", "master"
     system "git", "config", "user.name", "BrewTestBot"
     system "git", "config", "user.email", "BrewTestBot@test.com"
 
