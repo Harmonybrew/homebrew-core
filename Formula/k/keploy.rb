@@ -7,7 +7,7 @@ class Keploy < Formula
   head "https://github.com/keploy/keploy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb386b0e05d90460df57705403843f99dfa58b046ffecc883fc08155b6873e9d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "591cebe26576323a9a682da08f54afe2e49c137166945a4b640d102edfe5c6d2"
   end
 
   depends_on "go" => :build
