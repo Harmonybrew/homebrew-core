@@ -7,8 +7,8 @@ class Lolcat < Formula
   license "BSD-3-Clause"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5ee8611f5c3fc369faedaab5b9525d9835fffacd9ae19744bbbd7d530b39e1e"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2de22b81caab6b55f76f8ee606e8e9bd01d7b166869ae7351775902a4dbd8357"
   end
 
   depends_on "ruby"
