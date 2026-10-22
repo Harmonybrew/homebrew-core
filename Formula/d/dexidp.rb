@@ -1,12 +1,12 @@
 class Dexidp < Formula
   desc "OpenID Connect Identity and OAuth 2.0 Provider"
   homepage "https://dexidp.io"
-  url "https://github.com/dexidp/dex/archive/refs/tags/v2.46.0.tar.gz"
-  sha256 "3c09c0f2be88719d5bc2a061d3df9310052c8220b651a3b72d774eecd9b50b65"
+  url "https://github.com/dexidp/dex/archive/refs/tags/v2.46.1.tar.gz"
+  sha256 "05e2e149b53f9876269362fefa9061b4b1abd3d5437f23247d79e44a77ac487d"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "62ad1f3ffe7895e59f6bcabd4d91c3e2529bea220b067d146c2e941a8417cb46"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbe395686a3c1bafd85b1bce4407dfc3503ef6d505f50649f4a06576d9590671"
   end
 
   depends_on "go" => :build
