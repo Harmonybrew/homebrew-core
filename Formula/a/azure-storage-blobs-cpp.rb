@@ -10,6 +10,10 @@ class AzureStorageBlobsCpp < Formula
     regex(/^azure-storage-blobs[._-]v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc90c7038941d3e4691b7a4601e2e2fc8ea90de1b2d4423a678a880acbdbdcaa"
+  end
+
   depends_on "cmake" => :build
   depends_on "azure-core-cpp"
   depends_on "azure-storage-common-cpp"
