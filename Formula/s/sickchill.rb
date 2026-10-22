@@ -8,6 +8,10 @@ class Sickchill < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/SickChill/SickChill.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a202880e228cd401823f898da3d44510c4479280ad2b003f91e719bd685fd51d"
+  end
+
   depends_on "rust" => :build # for cachecontrol
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
