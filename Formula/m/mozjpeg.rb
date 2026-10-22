@@ -12,8 +12,7 @@ class Mozjpeg < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cb31770f7a21b16210817fe2b0bcf31b5f6769ea03892c95c51b4579daa1a8fd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee639fd58b6dac0e7fb11335085faff471c356d827fd7cc24747306a4a294b26"
   end
 
   keg_only "it conflicts with the standard libjpeg"
