@@ -4,7 +4,7 @@ class AzureCoreCpp < Formula
   url "https://github.com/Azure/azure-sdk-for-cpp/archive/refs/tags/azure-core_1.16.4.tar.gz"
   sha256 "25f8badf23c66ae82debd95e0d074d6269b276e5fa2ce5d4d3cff38fda9ab8c2"
   license "MIT"
-  revision 2
+  revision 3
   compatibility_version 2
 
   livecheck do
@@ -13,7 +13,7 @@ class AzureCoreCpp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3bd985ceed9f46aabffcd631ac8ba4a0448debe47da2fb511a58c977d7750b05"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "225b5e5069881eef10d424988051b82cd798f0c7e65c747d920e63d8aa3d8e80"
   end
 
   depends_on "cmake" => :build
