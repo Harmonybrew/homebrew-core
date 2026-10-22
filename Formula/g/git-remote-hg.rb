@@ -9,6 +9,10 @@ class GitRemoteHg < Formula
   revision 3
   head "https://github.com/felipec/git-remote-hg.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "caad36947ec16ca55eea8e3e71ae35d81b12daaec9a9ace378a143c429fe3cd7"
+  end
+
   depends_on "asciidoctor" => :build
   depends_on "mercurial"
   depends_on "python@3.15"
