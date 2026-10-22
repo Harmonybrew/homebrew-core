@@ -15,6 +15,10 @@ class Ollama < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "551f3ea940657e38bd775db8454032d38b2f982240e1c9f1168470a2f0a273cb"
+  end
+
   depends_on "ccache" => :build
   depends_on "cmake" => :build
   depends_on "go" => :build
