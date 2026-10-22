@@ -24,7 +24,7 @@ class Bind < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5492943ee4a9034151edf267e80d86a51c082b775fdf33d52e2fe84e51610b55"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "80c9e9884ee0bf048d11445e3ecd6046cce2e522c6200822d31844ac559d41e4"
   end
 
   head do
