@@ -14,8 +14,7 @@ class Lmdb < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "de1db4502f328cb931512139e515b5aa0a029f3063796d5fbf104e049252414e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b2e56e3f2a29f4f1984056a734e4a1a69a47d349687ac00a3149a56f5fbe7dd"
   end
 
   depends_on "pkgconf" => :test
