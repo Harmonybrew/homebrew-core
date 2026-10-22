@@ -1,14 +1,14 @@
 class Daq < Formula
   desc "Network intrusion prevention and detection system"
   homepage "https://www.snort.org/"
-  url "https://github.com/snort3/libdaq/archive/refs/tags/v3.0.27.tar.gz"
-  mirror "https://fossies.org/linux/misc/libdaq-3.0.27.tar.gz"
-  sha256 "03fac3da27e3230a7d26262f2480cd65a409cee3596c6758a7f9eacb7f24601c"
+  url "https://github.com/snort3/libdaq/archive/refs/tags/v3.0.28.tar.gz"
+  mirror "https://fossies.org/linux/misc/libdaq-3.0.28.tar.gz"
+  sha256 "a72bc8882abdcfaf475b18d547b5a08785d574005584ce258e533d247bc62771"
   license "GPL-2.0-only"
   head "https://github.com/snort3/libdaq.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b598e0d86a2cfae02f0ddbea6faf2c237c4cc9e933b74a636b8ed3933cc00207"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9002951ec8336b16f7319af18707ce35adcd76e1e1ac7f6e61c176e62dfc3cd8"
   end
 
   depends_on "autoconf" => :build
