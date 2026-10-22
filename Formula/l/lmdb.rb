@@ -1,8 +1,8 @@
 class Lmdb < Formula
   desc "Lightning memory-mapped database: key-value data store"
   homepage "https://www.symas.com/lmdb.php"
-  url "https://git.openldap.org/openldap/openldap/-/archive/LMDB_1.0.2/openldap-LMDB_1.0.2.tar.bz2"
-  sha256 "f35a2eb3a8e51650397604bbb49a1295221cd4739ff787d324f6c442c138a3ee"
+  url "https://git.openldap.org/openldap/openldap/-/archive/LMDB_1.0.3/openldap-LMDB_1.0.3.tar.bz2"
+  sha256 "015f482ba647e926fbddc9cea49ed59281229c12896cd18675484c36712b98bd"
   license "OLDAP-2.8"
   version_scheme 1
   compatibility_version 1
@@ -14,8 +14,7 @@ class Lmdb < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "de1db4502f328cb931512139e515b5aa0a029f3063796d5fbf104e049252414e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b2e56e3f2a29f4f1984056a734e4a1a69a47d349687ac00a3149a56f5fbe7dd"
   end
 
   depends_on "pkgconf" => :test
