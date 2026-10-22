@@ -9,6 +9,10 @@ class Gcalcli < Formula
   revision 13
   head "https://github.com/insanum/gcalcli.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2cc9e6ff1aa996af752c5a019b51108be413369e4b6100dbd26758e2513c7397"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "pycparser" => :no_linkage
