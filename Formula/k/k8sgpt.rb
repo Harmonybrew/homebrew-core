@@ -1,13 +1,13 @@
 class K8sgpt < Formula
   desc "Scanning your k8s clusters, diagnosing, and triaging issues in simple English"
   homepage "https://k8sgpt.ai/"
-  url "https://github.com/k8sgpt-ai/k8sgpt/archive/refs/tags/v0.4.40.tar.gz"
-  sha256 "1153994475a609f8b9bb6a281bf3bff517c1fa9390633682eb88f091da8f2ffa"
+  url "https://github.com/k8sgpt-ai/k8sgpt/archive/refs/tags/v0.4.41.tar.gz"
+  sha256 "5bf358be47b5e7a9f78bf70318244acb737f5916084c85212f898aa6d12e323c"
   license "Apache-2.0"
   head "https://github.com/k8sgpt-ai/k8sgpt.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "56603ae1bac9b7bf2849aecdd2cf70328b0fb9fb4c15cc4cd93adcd7bbe91952"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7af88e2db0b71638797bcbe4a9335a68c1b76a26db2327ea469faf91bb2bf96b"
   end
 
   depends_on "go" => :build
