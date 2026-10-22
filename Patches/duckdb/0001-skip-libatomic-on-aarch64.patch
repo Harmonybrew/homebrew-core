@@ -1,0 +1,15 @@
+--- a/test/CMakeLists.txt
++++ b/test/CMakeLists.txt
+@@ -119,7 +119,11 @@
+   link_extension_libraries(unittest "")
+ endif()
+ 
+-if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_CXX_COMPILER_ID MATCHES "Clang")
++# OHOS's toolchain does not ship libatomic. On aarch64 the 16-byte atomic
++# operations are lowered to native ldxp/stxp instructions, so linking it is
++# unnecessary there.
++if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_CXX_COMPILER_ID MATCHES "Clang"
++   AND NOT CMAKE_SYSTEM_PROCESSOR STREQUAL "aarch64")
+   target_link_libraries(unittest atomic)
+ endif()
+ 
