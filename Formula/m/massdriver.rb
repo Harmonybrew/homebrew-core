@@ -14,6 +14,10 @@ class Massdriver < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9eecd30bfa4284c5b44311a4537bf32ae976fae7bb41a827f39efe1fdcfc0670"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
