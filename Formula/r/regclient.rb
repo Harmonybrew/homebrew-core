@@ -1,14 +1,13 @@
 class Regclient < Formula
   desc "Docker and OCI Registry Client in Go and tooling using those libraries"
   homepage "https://regclient.org/"
-  url "https://github.com/regclient/regclient/archive/refs/tags/v0.11.6.tar.gz"
-  sha256 "6e1d1ba693e0bb47afe6e32fd85513cbb78dc20d9564b5de380a6b5e275a7c83"
+  url "https://github.com/regclient/regclient/archive/refs/tags/v0.11.7.tar.gz"
+  sha256 "a648fcf3b5b81c55773f47f6d7401d1904675c32520a76159d960a9e8798badd"
   license "Apache-2.0"
   head "https://github.com/regclient/regclient.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "86e1d3ba64ad49b20207d67a9d97796240bb2f62e8de96f97a3b6a09404ccabb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c686d678f705e54629db3961915e928f0ec83cf944eedc9ccedb585e00f8058"
   end
 
   depends_on "go" => :build
