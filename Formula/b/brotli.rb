@@ -15,8 +15,7 @@ class Brotli < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0324f7d6c603156264f4d5c3420d88dd98a57700dc08a7cdd529abf51d64080b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91aac7de41688b232eb5f1e53f93905dd589b677fec24faca03cd63a4ea1cc9c"
   end
 
   depends_on "cmake" => :build
