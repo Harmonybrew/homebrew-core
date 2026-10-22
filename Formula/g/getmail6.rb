@@ -3,10 +3,9 @@ class Getmail6 < Formula
 
   desc "Extensible mail retrieval system with POP3, IMAP4, SSL support"
   homepage "https://getmail6.org/"
-  url "https://github.com/getmail6/getmail6/archive/refs/tags/v6.20.01.tar.gz"
-  sha256 "d18915005052c8a065336ccc41b12148d40d4524a0ce2e8dc973b033f9b3cb14"
+  url "https://github.com/getmail6/getmail6/archive/refs/tags/v6.20.02.tar.gz"
+  sha256 "a544d99df546d0e48cea75ea00fdb6ee822c4c6fb771aa569efc31971ee845e2"
   license "GPL-2.0-only"
-  revision 1
 
   # Upstream uses GitHub releases to indicate that a version is released
   # (there's also sometimes a notable gap between when a version is tagged and
@@ -17,7 +16,7 @@ class Getmail6 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3aa90ec8af3b35e38fd3903eab7c64c8b2e836dbf53132bcc5f562e4c7b513fd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "87963133c8f2cb623271c5026fe6f688517c3032da0132acf5c63a79a48208b9"
   end
 
   uses_from_macos "python"
