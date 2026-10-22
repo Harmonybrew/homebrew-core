@@ -1,8 +1,8 @@
 class DockerCompose < Formula
   desc "Isolated development environments using Docker"
   homepage "https://docs.docker.com/compose/"
-  url "https://github.com/docker/compose/archive/refs/tags/v5.6.0.tar.gz"
-  sha256 "51ad60cc28d38a0850678053f0a259dfee931d150dd1d50ee9e6d758125b1d47"
+  url "https://github.com/docker/compose/archive/refs/tags/v5.6.1.tar.gz"
+  sha256 "bd1318503f131bc7f02538f153a7ead52f27ea30a99aee09f153a5dab9e6230a"
   license "Apache-2.0"
   head "https://github.com/docker/compose.git", branch: "main"
 
@@ -15,7 +15,7 @@ class DockerCompose < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "686752ba335ed96d38bea95f24657ca16994f733c896c6d56dbc0b9786ae71d4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eab05f1b833db8a046c8fe2b69c6e3812e15291cc61d47c25306909995e1534c"
   end
 
   depends_on "go" => :build
