@@ -5,6 +5,10 @@ class Pgbackrest < Formula
   sha256 "6d3ee1b5defdadc85228969b4be804096f5e65e54707bb95c7c4c4ce41f5d007"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "50dc20a2f9953a7f72a0bf5158bc4276fddb938cabd48f56363d1cc2c34e6ca0"
+  end
+
   depends_on "cmake" => :build
   depends_on "meson" => :build
   depends_on "ninja" => :build
