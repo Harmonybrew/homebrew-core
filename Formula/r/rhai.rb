@@ -7,7 +7,7 @@ class Rhai < Formula
   head "https://github.com/rhaiscript/rhai.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "45b4d2b74f3b9ccea69d856e137005def434181de28f7652e178675be33d0916"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3116a77d84dd90af2e6482bed810753a7746099287f8851379ef953988aeec6c"
   end
 
   depends_on "rust" => :build
