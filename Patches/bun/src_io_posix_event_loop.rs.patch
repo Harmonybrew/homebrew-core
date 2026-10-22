@@ -1,8 +1,6 @@
-diff --git a/src/io/posix_event_loop.rs b/src/io/posix_event_loop.rs
-index 1d9cfc2782..83e79a536b 100644
 --- a/src/io/posix_event_loop.rs
 +++ b/src/io/posix_event_loop.rs
-@@ -374,19 +374,25 @@ impl FilePoll {
+@@ -381,19 +381,25 @@
      // put back via `Store::put`; Drop would be wrong here.
      pub fn deinit(&mut self) {
          let ctx = get_vm_ctx(self.allocator_type);
@@ -32,7 +30,7 @@ index 1d9cfc2782..83e79a536b 100644
  
          self.owner.clear();
          let was_ever_registered = self.flags.contains(Flags::WasEverRegistered);
-@@ -406,7 +412,7 @@ impl FilePoll {
+@@ -413,7 +419,7 @@
      }
  
      pub fn deinit_with_vm(&mut self, vm: EventLoopCtx) {
@@ -41,7 +39,7 @@ index 1d9cfc2782..83e79a536b 100644
      }
  
      pub fn is_registered(&self) -> bool {
-@@ -650,12 +656,30 @@ impl FilePoll {
+@@ -657,12 +663,30 @@
              };
  
              // SAFETY: FFI syscall; `event` is a stack-local valid for the call.
@@ -73,7 +71,7 @@ index 1d9cfc2782..83e79a536b 100644
          }
          #[cfg(target_os = "macos")]
          {
-@@ -857,7 +881,7 @@ impl FilePoll {
+@@ -864,7 +888,7 @@
      }
  
      pub fn unregister(&mut self, loop_: &mut Loop, force_unregister: bool) -> sys::Result<()> {
@@ -82,7 +80,7 @@ index 1d9cfc2782..83e79a536b 100644
      }
  
      pub(crate) fn unregister_with_fd(
-@@ -865,6 +889,7 @@ impl FilePoll {
+@@ -872,6 +896,7 @@
          loop_: &mut Loop,
          fd: Fd,
          force_unregister: bool,
@@ -90,7 +88,7 @@ index 1d9cfc2782..83e79a536b 100644
      ) -> sys::Result<()> {
          // Note: compute the syscall result first, then unconditionally
          // deactivate. Avoids a raw-pointer scopeguard.
-@@ -874,7 +899,7 @@ impl FilePoll {
+@@ -881,7 +906,7 @@
              target_os = "macos",
              target_os = "freebsd"
          ))]
@@ -99,7 +97,7 @@ index 1d9cfc2782..83e79a536b 100644
          #[cfg(not(any(
              target_os = "linux",
              target_os = "android",
-@@ -882,7 +907,7 @@ impl FilePoll {
+@@ -889,7 +914,7 @@
              target_os = "freebsd"
          )))]
          let result: sys::Result<()> = {
@@ -108,7 +106,7 @@ index 1d9cfc2782..83e79a536b 100644
              sys::Result::Ok(())
          };
          self.deactivate(loop_);
-@@ -900,8 +925,16 @@ impl FilePoll {
+@@ -907,8 +932,16 @@
          loop_: &mut Loop,
          fd: Fd,
          force_unregister: bool,
@@ -123,9 +121,9 @@ index 1d9cfc2782..83e79a536b 100644
 +        #[cfg(any(target_os = "linux", target_os = "android"))]
 +        epoll_rearm_watchdog::untrack(fd.native());
  
-         if !(self.flags.contains(Flags::PollReadable)
+         let registered = self.flags.contains(Flags::PollReadable)
              || self.flags.contains(Flags::PollWritable)
-@@ -961,17 +994,20 @@ impl FilePoll {
+@@ -969,17 +1002,20 @@
  
          #[cfg(any(target_os = "linux", target_os = "android"))]
          {
@@ -156,10 +154,10 @@ index 1d9cfc2782..83e79a536b 100644
              }
          }
          #[cfg(target_os = "macos")]
-@@ -1209,10 +1245,283 @@ pub enum Flags {
-     IgnoreUpdates,
+@@ -1218,10 +1254,283 @@
  
      Socket,
+     Tty,
 +
 +    /// Opt-in only (set before the first registration; currently only
 +    /// Bun.Terminal's PTY master): OHOS's epoll reports CTL_ADD/CTL_MOD

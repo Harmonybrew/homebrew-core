@@ -1,8 +1,6 @@
-diff --git a/src/runtime/api/bun/js_bun_spawn_bindings.rs b/src/runtime/api/bun/js_bun_spawn_bindings.rs
-index d948fb8fd1..b989c1bf86 100644
 --- a/src/runtime/api/bun/js_bun_spawn_bindings.rs
 +++ b/src/runtime/api/bun/js_bun_spawn_bindings.rs
-@@ -356,6 +356,7 @@ fn spawn_maybe_sync(
+@@ -381,6 +381,7 @@
      let mut argv: Vec<CStrPtr> = Vec::new();
      let cmd_value: JSValue;
      let mut detached = false;
@@ -10,11 +8,11 @@ index d948fb8fd1..b989c1bf86 100644
      let mut args = args_;
      let mut maybe_ipc_mode: Option<IPC::Mode> = None;
      let mut ipc_callback: JSValue = JSValue::ZERO;
-@@ -656,6 +657,12 @@ fn spawn_maybe_sync(
+@@ -671,6 +672,12 @@
                  }
              }
  
-+            if let Some(value) = args.get(global_this, "newProcessGroup")? {
++            if let Some(value) = args.get(cx.global(), "newProcessGroup")? {
 +                if value.is_boolean() {
 +                    new_process_group = value.to_boolean();
 +                }
@@ -22,8 +20,8 @@ index d948fb8fd1..b989c1bf86 100644
 +
              // Node semantics: uid/gid are int32s passed through to the OS
              // (negative values are cast to uid_t/gid_t, matching libuv).
-             if let Some(uid_value) = args.get(global_this, "uid")? {
-@@ -1099,6 +1106,7 @@ fn spawn_maybe_sync(
+             if let Some(uid_value) = args.get(cx.global(), "uid")? {
+@@ -1087,6 +1094,7 @@
              Box::default()
          },
          detached,

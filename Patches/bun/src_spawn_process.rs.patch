@@ -1,8 +1,6 @@
-diff --git a/src/spawn/process.rs b/src/spawn/process.rs
-index bb4f39e629..3f310ed90b 100644
 --- a/src/spawn/process.rs
 +++ b/src/spawn/process.rs
-@@ -121,6 +121,9 @@ fn call_exit_handler(
+@@ -117,6 +117,9 @@
  // handles `poller.deinit()`.
  #[derive(bun_ptr::ThreadSafeRefCounted)]
  pub struct Process {
@@ -12,7 +10,7 @@ index bb4f39e629..3f310ed90b 100644
      pub pid: PidT,
      #[cfg(any(target_os = "linux", target_os = "android"))]
      pub(crate) pidfd: PidFdType,
-@@ -291,6 +294,7 @@ impl Process {
+@@ -286,6 +289,7 @@
          bun_core::heap::into_raw(Box::new(Process {
              ref_count: bun_ptr::ThreadSafeRefCount::init(),
              pid: posix.pid,
@@ -20,17 +18,19 @@ index bb4f39e629..3f310ed90b 100644
              #[cfg(any(target_os = "linux", target_os = "android"))]
              pidfd: posix.pidfd.unwrap_or(0),
              js_poster: event_loop.js_poster(),
-@@ -710,7 +714,8 @@ impl Process {
-                         #[link_name = "kill"]
-                         safe fn libc_kill(pid: libc::pid_t, sig: c_int) -> c_int;
-                     }
--                    let err = libc_kill(self.pid, signal as c_int);
-+                    let target_pid = if self.new_process_group { -self.pid } else { self.pid };
-+                    let err = libc_kill(target_pid, signal as c_int);
-                     if err != 0 {
-                         let errno_ = bun_sys::get_errno(err as isize);
-                         // if the process was already killed don't throw
-@@ -3296,6 +3301,11 @@ mod spawn_process_body {
+@@ -697,7 +701,10 @@
+             #[link_name = "kill"]
+             safe fn libc_kill(pid: libc::pid_t, sig: c_int) -> c_int;
+         }
+-        let err = libc_kill(self.pid, signal as c_int);
++        // OHOS: a timed-out child runs in its own process group, so the
++        // signal must go to the group (negative pid) to reach its children.
++        let target_pid = if self.new_process_group { -self.pid } else { self.pid };
++        let err = libc_kill(target_pid, signal as c_int);
+         if err != 0 {
+             let errno_ = bun_sys::get_errno(err as isize);
+             // if the process was already killed don't throw
+@@ -3279,6 +3286,11 @@
                  if no_orphans
                      && (cfg!(any(target_os = "linux", target_os = "android"))
                          || cfg!(target_os = "macos"))
@@ -42,7 +42,7 @@ index bb4f39e629..3f310ed90b 100644
                  {
                      let ppid = ParentDeathWatchdog::ppid_to_watch().unwrap_or(0);
                      #[cfg(target_os = "macos")]
-@@ -3340,6 +3350,35 @@ mod spawn_process_body {
+@@ -3323,6 +3335,35 @@
                      // plain poll() loop so `.buffer` stdio still drains instead
                      // of being dropped (or deadlocking) in a blind `wait4()`.
                  }
@@ -78,7 +78,7 @@ index bb4f39e629..3f310ed90b 100644
                  while out_fds_to_wait_for[0] != Fd::INVALID || out_fds_to_wait_for[1] != Fd::INVALID
                  {
                      for i in 0..2 {
-@@ -3351,10 +3390,18 @@ mod spawn_process_body {
+@@ -3334,10 +3375,18 @@
                          }
                      }
  
@@ -97,7 +97,7 @@ index bb4f39e629..3f310ed90b 100644
                      for &fd in &out_fds_to_wait_for {
                          if fd == Fd::INVALID {
                              continue;
-@@ -3366,12 +3413,31 @@ mod spawn_process_body {
+@@ -3349,12 +3398,31 @@
                          };
                          poll_len += 1;
                      }
@@ -130,7 +130,7 @@ index bb4f39e629..3f310ed90b 100644
                      match bun_sys::get_errno(rc as isize) {
                          bun_sys::E::SUCCESS => {}
                          bun_sys::E::EAGAIN | bun_sys::E::EINTR => continue,
-@@ -3380,6 +3446,20 @@ mod spawn_process_body {
+@@ -3363,6 +3431,20 @@
                              return Ok(Err(bun_sys::Error::from_code(err, bun_sys::Tag::poll)));
                          }
                      }
