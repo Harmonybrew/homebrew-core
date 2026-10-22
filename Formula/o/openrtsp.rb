@@ -13,6 +13,10 @@ class Openrtsp < Formula
     regex(/href=.*?live[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "10d0d647a989cb092de4afc57ddd7043f37d85e05cc6f1e34a06993bd977d8be"
+  end
+
   depends_on "openssl@4"
 
   deny_network_access!
