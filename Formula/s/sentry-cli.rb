@@ -1,8 +1,8 @@
 class SentryCli < Formula
   desc "Command-line utility to interact with Sentry"
   homepage "https://docs.sentry.io/cli/"
-  url "https://github.com/getsentry/sentry-cli/archive/refs/tags/3.8.0.tar.gz"
-  sha256 "38bc0057faffe31e877a3b1c6afd9c68220e1e5755fe113f70a5e5cbdd1ce2ea"
+  url "https://github.com/getsentry/sentry-cli/archive/refs/tags/3.8.1.tar.gz"
+  sha256 "b5d62a8ec94281f3c9cb7b1044c2c0bae39e7652faebf8ce364404475cff5c35"
   license "BSD-3-Clause"
   head "https://github.com/getsentry/sentry-cli.git", branch: "master"
 
@@ -12,7 +12,7 @@ class SentryCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "12d56bfde1c3e23212a5ea13eba1b39eeaee477ee240e92092284b8a9a080ab9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a3b667ef00eccb4a7e9e28e05fa96f92fd97c2fb285345eb7449babd177d36ec"
   end
 
   depends_on "pkgconf" => :build
