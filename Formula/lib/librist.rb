@@ -4,6 +4,7 @@ class Librist < Formula
   url "https://code.videolan.org/rist/librist/-/archive/v0.2.20/librist-v0.2.20.tar.gz"
   sha256 "9e40eeb87f014790531ad41326cc271b930a65962e4b15231b301fc59b29fe31"
   license "BSD-2-Clause"
+  revision 1
   compatibility_version 1
   head "https://code.videolan.org/rist/librist.git", branch: "master"
 
@@ -13,43 +14,33 @@ class Librist < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac455e2b1c99ee5bcff2c9ba814991c3b4f4c58027d0faf6a27a4696c6b43a10"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "744817f5587cf1fddf50d13405a1b76352d9a65fff999796fd8d63b590c78594"
   end
 
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
   depends_on "cjson"
-  depends_on "gmp" unless OS.ohos?
-  depends_on "gnutls" unless OS.ohos?
+  depends_on "gmp"
+  depends_on "gnutls"
   depends_on "libmicrohttpd"
   depends_on "lz4"
-  # Harmonybrew: OHOS builds keep mbedtls@3 to preserve the existing evaluated
-  # dependencies/build behavior; upstream switched to gnutls/nettle.
-  depends_on "mbedtls@3" if OS.ohos?
-  depends_on "nettle" unless OS.ohos?
+  depends_on "nettle"
 
   def install
     ENV.append "LDFLAGS", "-Wl,-rpath,#{rpath}"
 
-    if OS.ohos?
-      # Harmonybrew: keep the original mbedtls/meson invocation unchanged so the
-      # existing OHOS package and bottle are unaffected by the gnutls switch.
-      system "meson", "setup", "--default-library", "both", "-Dfallback_builtin=false", *std_meson_args, "build", "."
-      system "meson", "compile", "-C", "build"
-    else
-      # Use gnutls as it is already a dependency via libmicrohttpd.
-      # Also aligns with Debian and Fedora.
-      args = %w[
-        --default-library=both
-        -Dfallback_builtin=false
-        -Duse_nettle=true
-        -Duse_mbedtls=false
-      ]
+    # Use gnutls as it is already a dependency via libmicrohttpd.
+    # Also aligns with Debian and Fedora.
+    args = %w[
+      --default-library=both
+      -Dfallback_builtin=false
+      -Duse_nettle=true
+      -Duse_mbedtls=false
+    ]
 
-      system "meson", "setup", "build", *args, *std_meson_args
-      system "meson", "compile", "-C", "build", "--verbose"
-    end
+    system "meson", "setup", "build", *args, *std_meson_args
+    system "meson", "compile", "-C", "build", "--verbose"
     system "meson", "install", "-C", "build"
   end
 
