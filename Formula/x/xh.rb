@@ -7,8 +7,7 @@ class Xh < Formula
   head "https://github.com/ducaale/xh.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5733830131c1f5bda61c86dea0ec1dcf6ab65f710446e0a7353c202961335c9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3b017acf71ad1938c8f4b7a68658bd03c0b2746a3d95ba1d0ae202a15ac05a8"
   end
 
   depends_on "rust" => :build
