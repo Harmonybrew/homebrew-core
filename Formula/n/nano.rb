@@ -11,8 +11,7 @@ class Nano < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e78512f8d46f186a99e1a9ffdeeb4885633a4d07599ce04ebbec0f8438cf3ad0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bfc1759b30babc3d79aec204b5448ea15de14406a5cac4254155d4e81f25ca66"
   end
 
   head do
