@@ -1,8 +1,8 @@
 class AzureStorageBlobsCpp < Formula
   desc "Microsoft Azure Storage Blobs SDK for C++"
   homepage "https://github.com/Azure/azure-sdk-for-cpp/tree/main/sdk/storage/azure-storage-blobs"
-  url "https://github.com/Azure/azure-sdk-for-cpp/archive/refs/tags/azure-storage-blobs_12.18.0.tar.gz"
-  sha256 "0f266f91cf00b79bb6c7c6f99e44942b43a7141db565556a4298f6ebe3a86fcc"
+  url "https://github.com/Azure/azure-sdk-for-cpp/archive/refs/tags/azure-storage-blobs_12.19.1.tar.gz"
+  sha256 "2f7af311f5c21b3eaf797d3184b50ac741652e534b3b3d0346a4bb88427c6d06"
   license "MIT"
 
   livecheck do
@@ -10,20 +10,22 @@ class AzureStorageBlobsCpp < Formula
     regex(/^azure-storage-blobs[._-]v?(\d+(?:\.\d+)+)$/i)
   end
 
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "73bfd620c52e6ccadf3666e9a940f735549b46f2f59b6c3228a76306a6f5e031"
-  end
-
   depends_on "cmake" => :build
   depends_on "azure-core-cpp"
   depends_on "azure-storage-common-cpp"
+  depends_on "flatcc"
+  depends_on "nanoarrow"
 
   deny_network_access!
 
   def install
     ENV["AZURE_SDK_DISABLE_AUTO_VCPKG"] = "1"
-    system "cmake", "-S", "sdk/storage/azure-storage-blobs", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *std_cmake_args
+    # TODO: Remove when upstream supports shared flatcc: https://github.com/Azure/azure-sdk-for-cpp/issues/7437
+    args = %W[
+      -DBUILD_SHARED_LIBS=ON
+      -DFLATCCRT_LIB_PATH_RELEASE=#{formula_opt_lib("flatcc")/shared_library("libflatccrt")}
+    ]
+    system "cmake", "-S", "sdk/storage/azure-storage-blobs", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end
