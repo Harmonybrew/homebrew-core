@@ -14,7 +14,7 @@ class Pyenv < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "96d1d3b5e3cda00d82e153c92f69fc7565ccd732801992f85414644361ab9c16"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab309e4324a7e68442db2b90c24fdac14c286b31b0af2a5cbe2608399f09f904"
   end
 
   depends_on "autoconf"
