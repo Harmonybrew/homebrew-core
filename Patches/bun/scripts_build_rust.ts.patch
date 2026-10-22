@@ -1,8 +1,6 @@
-diff --git a/scripts/build/rust.ts b/scripts/build/rust.ts
-index 5e4fa5c5f0..56a223786e 100644
 --- a/scripts/build/rust.ts
 +++ b/scripts/build/rust.ts
-@@ -59,6 +59,7 @@ export function rustTriple(os: OS, arch: Arch, abi: Abi | undefined): string {
+@@ -70,6 +70,7 @@
    assert(abi !== undefined, "linux build missing abi");
    if (abi === "android") return `${rustArch}-linux-android`;
    if (abi === "musl") return `${rustArch}-unknown-linux-musl`;
@@ -10,7 +8,21 @@ index 5e4fa5c5f0..56a223786e 100644
    return `${rustArch}-unknown-linux-gnu`;
  }
  
-@@ -369,8 +370,12 @@ export function cargoBuildInvocation(cfg: Config): CargoInvocation {
+@@ -160,6 +161,13 @@
+     } else if (kind === "cpu" || cfg.x64) {
+       rustflags.push(`-Ctarget-cpu=${value}`);
+     } else {
++      // OHOS: Homebrew's superenv passes -march=native, which clang accepts;
++      // rustc spells the same thing -Ctarget-cpu=native, so translate it
++      // instead of failing the build.
++      if (value === "native") {
++        rustflags.push("-Ctarget-cpu=native");
++        continue;
++      }
+       const [level, ...extensions] = value.split("+");
+       assert(level === "armv8-a", `rustCpuTargetFlags() only knows how to spell -march=armv8-a, not -march=${value}`);
+       rustflags.push("-Ctarget-cpu=generic");
+@@ -318,8 +326,12 @@
    // `--target` set, cargo does NOT apply it to host artifacts (proc-macro
    // dylibs / build scripts), so those still build PIC. Darwin (Mach-O is
    // always PIC), Android (bionic loader requires PIE — flags.ts:934), and

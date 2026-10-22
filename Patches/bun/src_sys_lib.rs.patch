@@ -1,8 +1,6 @@
-diff --git a/src/sys/lib.rs b/src/sys/lib.rs
-index 21af7b0f9b..56ea8d95ba 100644
 --- a/src/sys/lib.rs
 +++ b/src/sys/lib.rs
-@@ -960,6 +960,11 @@ impl AsFd for &Dir {
+@@ -960,6 +960,11 @@
  #[cfg(any(target_os = "linux", target_os = "android"))]
  mod linux_syscall;
  
@@ -14,7 +12,7 @@ index 21af7b0f9b..56ea8d95ba 100644
  #[inline]
  pub fn is_regular_file(mode: Mode) -> bool {
      kind_from_mode(mode) == FileKind::File
-@@ -1933,8 +1938,14 @@ mod posix_impl {
+@@ -1894,8 +1899,14 @@
              .map_err(|e| Error::from_code_int(e, Tag::open).with_path(path.as_bytes()))
      }
      /// `openat2(RESOLVE_IN_ROOT | RESOLVE_NO_MAGICLINKS)`: resolves `path` as
@@ -31,7 +29,7 @@ index 21af7b0f9b..56ea8d95ba 100644
      #[cfg(any(target_os = "linux", target_os = "android"))]
      pub fn openat2_in_root(dir: impl AsFd, path: &ZStr, flags: i32, mode: Mode) -> Maybe<Fd> {
          use core::sync::atomic::{AtomicBool, Ordering};
-@@ -1970,7 +1981,8 @@ mod posix_impl {
+@@ -1932,7 +1943,8 @@
                  }
              }
          }
@@ -41,7 +39,7 @@ index 21af7b0f9b..56ea8d95ba 100644
      }
      pub fn close(fd: Fd) -> Maybe<()> {
          // Call close ONCE; never retry on EINTR (Linux may have already
-@@ -2155,18 +2167,19 @@ mod posix_impl {
+@@ -2117,18 +2129,19 @@
      #[cfg(any(target_os = "linux", target_os = "android"))]
      mod linux_statx {
          // glibc: libc 0.2.x exposes the full surface directly.
@@ -66,9 +64,9 @@ index 21af7b0f9b..56ea8d95ba 100644
 +        // via raw `syscall` — works on every Linux ABI.
 +        #[cfg(any(target_env = "musl", target_env = "ohos", target_os = "android"))]
          mod raw {
-             #![allow(non_camel_case_types)]
              use core::ffi::{c_char, c_int, c_uint};
-@@ -2242,7 +2255,7 @@ mod posix_impl {
+ 
+@@ -2203,7 +2216,7 @@
                  unsafe { libc::syscall(libc::SYS_statx, dirfd, path, flags, mask, buf) as c_int }
              }
          }
@@ -77,7 +75,7 @@ index 21af7b0f9b..56ea8d95ba 100644
          pub(super) use raw::*;
      }
      #[cfg(any(target_os = "linux", target_os = "android"))]
-@@ -2333,10 +2346,23 @@ mod posix_impl {
+@@ -2294,10 +2307,23 @@
                  //   EPERM:      seccomp filter rejects statx (libseccomp < 2.3.3,
                  //               docker < 18.04, various CI sandboxes)
                  //   EINVAL:     old Android builds
@@ -102,7 +100,7 @@ index 21af7b0f9b..56ea8d95ba 100644
                      SUPPORTS_STATX_ON_LINUX.store(false, Ordering::Relaxed);
                      return statx_fallback(fd, path, flags);
                  }
-@@ -2797,6 +2823,10 @@ mod posix_impl {
+@@ -2780,6 +2806,10 @@
              );
              Ok(())
          }
@@ -113,7 +111,7 @@ index 21af7b0f9b..56ea8d95ba 100644
          #[cfg(not(any(target_os = "macos", target_os = "freebsd")))]
          {
              const SYS_FCHMODAT2: libc::c_long = 452;
-@@ -5199,16 +5229,17 @@ pub mod linux {
+@@ -5152,16 +5182,17 @@
      pub use libc::epoll_event;
      pub use libc::pollfd;
  
@@ -140,44 +138,27 @@ index 21af7b0f9b..56ea8d95ba 100644
      type time_t = libc::time_t;
  
      /// kernel-shaped timespec (`sec`/`nsec`, no `tv_` prefix).
-@@ -7310,6 +7341,19 @@ pub fn read_nonblocking(fd: Fd, buf: &mut [u8]) -> Maybe<usize> {
-                         _ => Err(Error::retry().with_fd(fd)),
-                     };
-                 }
-+                // HongMeng kernel's preadv2(fd, iov, 1, -1, RWF_NOWAIT)
-+                // rejects AF_UNIX socket fds with ESPIPE even though offset
-+                // == -1 means "no seeking" per Linux semantics (FIFOs are
-+                // unaffected — only socket-backed fds, e.g. libuv's
-+                // socketpair()-backed child stdio, hit this). Per-call
-+                // fallback only (no global disable): real pipes on this
-+                // kernel take the fast RWF_NOWAIT path fine.
-+                libc::ESPIPE if cfg!(target_env = "ohos") => {
-+                    return match bun_core::is_readable(fd) {
-+                        bun_core::Pollable::Ready | bun_core::Pollable::Hup => read(fd, buf),
-+                        _ => Err(Error::retry().with_fd(fd)),
-+                    };
-+                }
-                 libc::EINTR => continue,
-                 _ => return Err(Error::from_code_int(e, Tag::read).with_fd(fd)),
+@@ -7267,6 +7298,11 @@
+                 return Ok(None);
              }
-@@ -7343,6 +7387,20 @@ pub fn write_nonblocking(fd: Fd, buf: &[u8]) -> Maybe<usize> {
-                         }
-                     };
-                 }
-+                // See the matching ESPIPE arm in `read_nonblocking`: HongMeng's
-+                // pwritev2(fd, iov, 1, -1, RWF_NOWAIT) rejects AF_UNIX socket
-+                // fds with ESPIPE. Per-call fallback only — FIFOs keep the
-+                // fast path on this kernel.
-+                libc::ESPIPE if cfg!(target_env = "ohos") => {
-+                    return match bun_core::is_writable(fd) {
-+                        bun_core::Pollable::Ready | bun_core::Pollable::Hup => write(fd, buf),
-+                        _ => {
-+                            let mut e = Error::retry();
-+                            e.syscall = Tag::write;
-+                            Err(e.with_fd(fd))
-+                        }
-+                    };
-+                }
-                 libc::EINTR => continue,
-                 _ => return Err(Error::from_code_int(e, Tag::write).with_fd(fd)),
+             libc::EOPNOTSUPP | libc::EPERM | libc::EACCES => return Ok(None),
++            // OHOS: HongMeng's preadv2(..., RWF_NOWAIT) rejects AF_UNIX
++            // socket fds with ESPIPE even though offset == -1 means "no seeking".
++            // Treat it as "RWF_NOWAIT unusable" so the caller falls back to the
++            // plain poll+read path (no global disable).
++            libc::ESPIPE if cfg!(target_env = "ohos") => return Ok(None),
+             e => return Err(Error::from_code_int(e, Tag::read).with_fd(fd)),
+         }
+     }
+@@ -7295,6 +7331,11 @@
+                 return Ok(None);
              }
+             libc::EOPNOTSUPP | libc::EPERM | libc::EACCES => return Ok(None),
++            // OHOS: HongMeng's pwritev2(..., RWF_NOWAIT) rejects AF_UNIX
++            // socket fds with ESPIPE even though offset == -1 means "no seeking".
++            // Treat it as "RWF_NOWAIT unusable" so the caller falls back to the
++            // plain poll+write path (no global disable).
++            libc::ESPIPE if cfg!(target_env = "ohos") => return Ok(None),
+             e => return Err(Error::from_code_int(e, Tag::write).with_fd(fd)),
+         }
+     }

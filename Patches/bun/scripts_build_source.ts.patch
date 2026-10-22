@@ -1,0 +1,20 @@
+--- a/scripts/build/source.ts
++++ b/scripts/build/source.ts
+@@ -1247,7 +1247,7 @@
+   //
+   // Windows has no PIC concept (all code is relocatable), so every branch
+   // is guarded — no-op there.
+-  if (spec.pic || cfg.abi === "android") {
++  if (spec.pic || cfg.abi === "android" || cfg.abi === "ohos") {
+     if (!cfg.windows) {
+       cflags += " -fPIC";
+       cxxflags += " -fPIC";
+@@ -1551,7 +1551,7 @@
+   // built there (.data.rel.ro 541 KB instead of 109 KB, 4-7% more pages
+   // touched at startup) while CI's apt.llvm.org clang did not.
+   const picFlags: string[] = [];
+-  if (spec.pic || cfg.abi === "android") {
++  if (spec.pic || cfg.abi === "android" || cfg.abi === "ohos") {
+     if (!cfg.windows) picFlags.push("-fPIC");
+   } else if (cfg.unix) {
+     picFlags.push("-fno-pic", "-fno-pie");

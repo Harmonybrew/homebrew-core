@@ -1,8 +1,6 @@
-diff --git a/src/runtime/webcore/blob/read_file.rs b/src/runtime/webcore/blob/read_file.rs
-index 788a13fe67..af8563c4aa 100644
 --- a/src/runtime/webcore/blob/read_file.rs
 +++ b/src/runtime/webcore/blob/read_file.rs
-@@ -297,6 +297,14 @@ pub struct ReadFile {
+@@ -306,6 +306,14 @@
      pub(crate) could_block: bool,
      pub(crate) close_after_io: bool,
      pub(crate) state: AtomicU8, // ClosingState
@@ -17,7 +15,7 @@ index 788a13fe67..af8563c4aa 100644
  }
  
  bun_threading::intrusive_work_task!(ReadFile, task);
-@@ -391,6 +399,7 @@ impl ReadFile {
+@@ -400,6 +408,7 @@
              could_block: false,
              close_after_io: false,
              state: AtomicU8::new(ClosingState::Running as u8),
@@ -25,7 +23,7 @@ index 788a13fe67..af8563c4aa 100644
          };
          Ok(read_file)
      }
-@@ -398,6 +407,59 @@ impl ReadFile {
+@@ -407,7 +416,61 @@
      #[cfg(not(windows))]
      pub(crate) const IO_TAG: io::Tag = io::Tag::ReadFile;
  
@@ -82,10 +80,12 @@ index 788a13fe67..af8563c4aa 100644
 +        WorkPool::schedule(&raw mut self.task);
 +    }
 +
-     pub fn on_ready(&mut self) {
+     pub(crate) fn on_ready(&mut self) {
++
          bloblog!("ReadFile.onReady");
          #[cfg(not(windows))]
-@@ -416,6 +478,10 @@ impl ReadFile {
+         if !self.io_parking.fire() {
+@@ -425,6 +488,10 @@
              self.close_after_io = self.io_request.scheduled;
          }
  
@@ -96,7 +96,7 @@ index 788a13fe67..af8563c4aa 100644
          WorkPool::schedule(&raw mut self.task);
      }
  
-@@ -788,6 +854,7 @@ impl ReadFile {
+@@ -797,6 +864,7 @@
              }
          }
  
@@ -104,13 +104,13 @@ index 788a13fe67..af8563c4aa 100644
          self.do_read_loop();
      }
  
-@@ -893,6 +960,9 @@ impl ReadFile {
-                         self.buffer = buffer;
-                         self.wait_for_readable();
+@@ -896,6 +964,9 @@
+                     self.buffer = buffer;
+                     self.wait_for_readable();
  
-+                        if self.end_read_loop() {
-+                            self.schedule_read_loop();
-+                        }
-                         return;
-                     }
++                    if self.end_read_loop() {
++                        self.schedule_read_loop();
++                    }
+                     return;
+                 }
  
