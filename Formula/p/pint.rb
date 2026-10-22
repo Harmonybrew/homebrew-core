@@ -1,12 +1,12 @@
 class Pint < Formula
   desc "Prometheus rule linter/validator"
   homepage "https://cloudflare.github.io/pint/"
-  url "https://github.com/cloudflare/pint/archive/refs/tags/v0.89.3.tar.gz"
-  sha256 "1841c4789f83feaa0ae616209465b8620e3e5186ee98284f5b0014a16d6ab556"
+  url "https://github.com/cloudflare/pint/archive/refs/tags/v0.89.4.tar.gz"
+  sha256 "ab49626bf27508f3310bb866070e2641111321ada52efcde06b964bed96fac70"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0da4a2a076246a7ae561b3ec005cea4502e5ab543466a4a5a9e955436475514e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "16c51b003e4bdc0c45a7423f7aaef448da87127d96972b622dc9428ec5c76008"
   end
 
   depends_on "go" => :build
