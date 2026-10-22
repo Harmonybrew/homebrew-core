@@ -7,7 +7,7 @@ class Mago < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "02ee8b8bc898bdbf9ac9ca22e5a5565be1fee85b44536d0c57462bb0df3d5a59"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1cfafc216365b046726b3e97b405b0f46cb7296c41eda6ee2dda2c759ef5be55"
   end
 
   depends_on "pkgconf" => :build
