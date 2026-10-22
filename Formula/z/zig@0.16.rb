@@ -4,6 +4,7 @@ class ZigAT016 < Formula
   url "https://ziglang.org/download/0.16.0/zig-0.16.0.tar.xz"
   sha256 "43186959edc87d5c7a1be7b7d2a25efffd22ce5807c7af99067f86f99641bfdf"
   license "MIT"
+  revision 1
 
   livecheck do
     url "https://ziglang.org/download/"
@@ -22,6 +23,7 @@ class ZigAT016 < Formula
   disable! date: "2028-10-01", because: :unsupported
 
   depends_on "cmake" => :build
+  depends_on "file-formula" => :test if OS.ohos?
   depends_on "lld@21"
   depends_on "llvm@21"
 
@@ -114,21 +116,12 @@ class ZigAT016 < Formula
     systems = ["macos", "linux"]
     arches.each do |arch|
       systems.each do |os|
-        # OpenHarmony's `llvm` keg only contains the AArch64 target, so only the
-        # Linux/aarch64 combination can be produced there.
-        next if OS.ohos? && (arch == "x86_64" || os == "macos")
-
         system bin/"zig", "build-exe", "hello.zig", "-target", "#{arch}-#{os}", "--name", "hello-#{arch}-#{os}"
         assert_path_exists testpath/"hello-#{arch}-#{os}"
         file_output = shell_output("file --brief hello-#{arch}-#{os}").strip
         if os == "linux"
           assert_match(/\bELF\b/, file_output)
-          if OS.ohos?
-            # OpenHarmony's `file` reports `arm64` rather than `aarch64`.
-            assert_match(/\b(?:#{arch.tr("_", "-")}|arm64)\b/, file_output)
-          else
-            assert_match(/\b#{arch.tr("_", "-")}\b/, file_output)
-          end
+          assert_match(/\b#{arch.tr("_", "-")}\b/, file_output)
         else
           assert_match(/\bMach-O\b/, file_output)
           expected_arch = (arch == "aarch64") ? "arm64" : arch
@@ -207,13 +200,11 @@ class ZigAT016 < Formula
     ENV["ZIG_LIBC"] = (buildpath/"ohos-libc.txt").to_s
 
     # cmake builds the whole bootstrapping chain (`zig1` -> `zig2` -> stage3),
-    # but with the stage3 target overridden to OpenHarmony. `ZIG_USE_LLVM_CONFIG`
-    # has to be set explicitly because the CMake logic only uses `llvm-config`
-    # for the `native` target, and the hardcoded cross-compiling library list
-    # cannot be satisfied by the AArch64-only `llvm` keg.
+    # with the stage3 target overridden to OpenHarmony.
     args = [
       "-DZIG_SHARED_LLVM=ON",
       "-DZIG_TARGET_TRIPLE=#{triple}",
+      # Use the AArch64+X86 targets actually exported by the versioned LLVM keg.
       "-DZIG_USE_LLVM_CONFIG=ON",
       # The versioned `lld@21` keg is not on the default search path on OpenHarmony.
       "-DCMAKE_LIBRARY_PATH=#{formula_opt_lib("lld@21")}",
