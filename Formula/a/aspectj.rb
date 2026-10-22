@@ -17,8 +17,7 @@ class Aspectj < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbee515283ffb1c886bac0198968485f3db84263c1fa23bbe29e5f3cdd753fca"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1604f16c7e1985885607948073487257feb7048da1e637b420c307a601a34a24"
   end
 
   depends_on "openjdk"
