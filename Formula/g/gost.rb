@@ -1,8 +1,8 @@
 class Gost < Formula
   desc "GO Simple Tunnel - a simple tunnel written in golang"
   homepage "https://gost.run/"
-  url "https://github.com/go-gost/gost/archive/refs/tags/v3.3.0.tar.gz"
-  sha256 "2a65e2da14fef6b6da8d4e32a8bc62e39970dbb141db42bc6f5821f90ac1e9a3"
+  url "https://github.com/go-gost/gost/archive/refs/tags/v3.3.1.tar.gz"
+  sha256 "3b5241edbc69d9578a37b3e950cf02ca7a7dc2aa2f688457affc63d966b93012"
   license "MIT"
   head "https://github.com/go-gost/gost.git", branch: "master"
 
@@ -12,8 +12,7 @@ class Gost < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "40f3b37d8c37899cc10d425d75af5bbab045cf4ff9f3e5ba877eefe84f8031d4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9e2621af7e34d5a9c556fd1fa1bc0bcc249b187c20dedba8c02cab393b78055"
   end
 
   depends_on "go" => :build
