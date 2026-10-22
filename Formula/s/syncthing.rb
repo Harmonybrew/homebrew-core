@@ -1,8 +1,8 @@
 class Syncthing < Formula
   desc "Open source continuous file synchronization application"
   homepage "https://syncthing.net/"
-  url "https://github.com/syncthing/syncthing/archive/refs/tags/v2.1.6.tar.gz"
-  sha256 "912cf0cf214a3cb68dedf88fbafc78bb842bfcdc857f5e26c4d3a6971f1a5c8e"
+  url "https://github.com/syncthing/syncthing/archive/refs/tags/v2.1.7.tar.gz"
+  sha256 "e9794cab0adf5b0a59d9b631e994dce055c57cb805228555bdfa68118be4bd0a"
   license "MPL-2.0"
   head "https://github.com/syncthing/syncthing.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Syncthing < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0c1777e4c8f9727e891af552d267aa421489b788588a179aa10d61f5da1fa44"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ee931dbf5d55f36658a55687b43ef76708addbce1596e875aed4830729a5fea"
   end
 
   depends_on "go" => :build
