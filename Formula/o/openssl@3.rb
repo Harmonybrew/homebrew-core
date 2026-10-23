@@ -12,6 +12,10 @@ class OpensslAT3 < Formula
     regex(/href=.*?openssl[._-]v?(3\.5(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "299c14ea46b238d852c3e3936bff50da932893d98b34a043b7b914701ddeab3b"
+  end
+
   # OpenHarmony: some devices have heterogeneous CPU cores where only part of
   # the cores support SVE2. OpenSSL can probe SVE2 on a capable core and then
   # run the SVE2 assembly on a core without SVE2, raising SIGILL. Disable SVE2.
