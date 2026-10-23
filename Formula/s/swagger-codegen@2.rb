@@ -11,8 +11,7 @@ class SwaggerCodegenAT2 < Formula
   end
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dc6b52cdc56a0c7a71ea70526a87fe12be184576374ca17ab577ef06dc4aca03"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef2c0e728864cb0fc0c39fe48af0743df619fec93f27c2b4179825843ebcb9c8"
   end
 
   keg_only :versioned_formula
