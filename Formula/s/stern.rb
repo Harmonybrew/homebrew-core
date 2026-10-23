@@ -7,8 +7,7 @@ class Stern < Formula
   head "https://github.com/stern/stern.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b25adbaaae3054b759802ac20eb9fd83afbe1cccd4bffcf409307362a280318"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5eedfa107baa05f50239b33b64afa8c5609548ab57488e5afc1347de8f4cc901"
   end
 
   depends_on "go" => :build
