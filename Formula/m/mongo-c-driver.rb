@@ -13,7 +13,7 @@ class MongoCDriver < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "af274fe60837f1c1ea4b35fb68ea5719d668c246f7112506ef47c50a4938e589"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0482cc387976899b0f1002e783ca0f884af47bfeed2a6360d882439a4daf9dd7"
   end
 
   depends_on "cmake" => :build
