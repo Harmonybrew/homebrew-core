@@ -1,8 +1,8 @@
 class Hellwal < Formula
   desc "Fast, extensible color palette generator"
   homepage "https://github.com/danihek/hellwal"
-  url "https://github.com/danihek/hellwal/archive/refs/tags/v1.0.7.tar.gz"
-  sha256 "78cea94425b35a4dc377e498921ddb2927b093ed6b825606554f25b98699310c"
+  url "https://github.com/danihek/hellwal/archive/refs/tags/v1.0.9.tar.gz"
+  sha256 "f708cbe7326299ac14a9a39869f5a833d58668ec7bbc679fea8b24915b307864"
   license "MIT"
 
   bottle do
