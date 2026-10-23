@@ -15,7 +15,7 @@ class Buf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a12d6e373d1f6dae8f0cc057cec6583504d55da58254ae32640ce9eb4054afc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "df18de5bbfe71390d6771bd819ba0d2e88730e418bc76349b633cb4be23bd8f7"
   end
 
   depends_on "go" => :build
