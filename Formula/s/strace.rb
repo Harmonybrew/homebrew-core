@@ -6,7 +6,7 @@ class Strace < Formula
   license "LGPL-2.1-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2458e3b91bf4a389aa67e7d16b37cf9230d92c5026a3ad0da0352fb6e43a056"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "983923b53b7331b4a581e708ee0dc7e12ef25e9609a54e02458d625e7118b732"
   end
 
   head do
