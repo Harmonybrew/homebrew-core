@@ -1,8 +1,8 @@
 class Azcopy < Formula
   desc "Azure Storage data transfer utility"
   homepage "https://github.com/Azure/azure-storage-azcopy"
-  url "https://github.com/Azure/azure-storage-azcopy/archive/refs/tags/v10.34.0.tar.gz"
-  sha256 "65ba78cd16bb65ec6adaaa5cb6df7bcb7d4ddd376cdd297d453308080ee88d41"
+  url "https://github.com/Azure/azure-storage-azcopy/archive/refs/tags/v10.34.1.tar.gz"
+  sha256 "15cc463239fe1f7893247ed8f8fd4ae6cab3f119fd2b5209c0e1126c6f3974d3"
   license "MIT"
   head "https://github.com/Azure/azure-storage-azcopy.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Azcopy < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7dbe909888c3032ac0e24f511de8623ba840c49eb05b2e2ff733528086b2207c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3df834de68e970cbd54330fdbdbb314233a934a12abc2888e916b941862a99d1"
   end
 
   depends_on "go" => :build
