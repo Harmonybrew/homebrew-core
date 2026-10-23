@@ -2,8 +2,8 @@ class Kubeseal < Formula
   desc "Kubernetes controller and tool for one-way encrypted Secrets"
   homepage "https://github.com/bitnami-labs/sealed-secrets"
   url "https://github.com/bitnami-labs/sealed-secrets.git",
-      tag:      "v0.40.0",
-      revision: "7117727b801514f4c6e3b2cd23cdb74b81f57a86"
+      tag:      "v0.41.1",
+      revision: "f845e8f80a1ff6d112e2116d552f4670bf22895c"
   license "Apache-2.0"
   head "https://github.com/bitnami-labs/sealed-secrets.git", branch: "main"
 
