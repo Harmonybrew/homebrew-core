@@ -1,12 +1,12 @@
 class Vite < Formula
   desc "Next generation frontend tooling. It's fast!"
   homepage "https://vitejs.dev/"
-  url "https://registry.npmjs.org/vite/-/vite-8.3.4.tgz"
-  sha256 "f8735b2c43d2e53678a994c11e914b76d9cd034b72aa7b9d59194a46b19b4de5"
+  url "https://registry.npmjs.org/vite/-/vite-8.3.5.tgz"
+  sha256 "7f22c2a78d15bac5ad755c5f413806048db453604fa0c293f6a0613890dc7c17"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "61ca8816ac633c6edc43d3e7a1028c92b4ad2081c2b390c544a57c35156717b4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f881057f83a3eff7d1f42c43a19fe8f7bc6b545cef34f91b0c128ea4234eef1c"
   end
 
   depends_on "node"
