@@ -7,7 +7,7 @@ class Evtx < Formula
   head "https://github.com/omerbenamram/evtx.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "04fb441251d46d2bea3adde2f7a3e300219bc001dc0df4a04d55536e6a1dd42a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f83bf2843604a645ca5d0e3b6fcf840af4e524bf66ccd7aecc307089e421145"
   end
 
   depends_on "rust" => :build
