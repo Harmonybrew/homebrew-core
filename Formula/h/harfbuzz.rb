@@ -1,14 +1,14 @@
 class Harfbuzz < Formula
   desc "OpenType text shaping engine"
   homepage "https://github.com/harfbuzz/harfbuzz"
-  url "https://github.com/harfbuzz/harfbuzz/releases/download/14.6.0/harfbuzz-14.6.0.tar.xz"
-  sha256 "d07a007327277708a2a73ae437887cdbaf282937f6d03ca5467723e9099af586"
+  url "https://github.com/harfbuzz/harfbuzz/releases/download/15.0.0/harfbuzz-15.0.0.tar.xz"
+  sha256 "968536e9abd782f07f7954044c0c4020199fcdd39b41d221ec42d2a3be4a44df"
   license "MIT"
   compatibility_version 1
   head "https://github.com/harfbuzz/harfbuzz.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "33c3283dd576c94c47182661df85bf41c628e14a485594d7ac80306edc522436"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "82ef9bf84c49b92ce034218210fb117565fba8d70e853937ad708b2e5e9e9913"
   end
 
   depends_on "gobject-introspection" => :build
