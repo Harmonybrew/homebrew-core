@@ -6,7 +6,7 @@ class Pcapmirror < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b44d206bcd57b4dbf90081af2ef821e16c4cff28e48752a0c7c96aa55bb5dc82"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ba5ed2e5da58b9f5cb72031990d3990ae4b542fb609801a709694557c26d6a9"
   end
 
   depends_on "make" => :build
