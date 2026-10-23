@@ -1,8 +1,8 @@
 diff --git a/scripts/build/codegen.ts b/scripts/build/codegen.ts
-index 36566f1e9c..5c65dc892d 100644
+index 40556b18596..698e124cdfb 100644
 --- a/scripts/build/codegen.ts
 +++ b/scripts/build/codegen.ts
-@@ -85,13 +85,15 @@ function codegenTarget(cfg: Config): { platform: string; arch: string } {
+@@ -84,13 +84,15 @@ function codegenTarget(cfg: CodegenFields): { platform: string; arch: string } {
    const platform =
      cfg.abi === "android"
        ? "android"

@@ -1,8 +1,8 @@
 diff --git a/src/sys/file.rs b/src/sys/file.rs
-index 691d97bd11..2a603e5396 100644
+index a8df9084fd4..d8ae2f5cfea 100644
 --- a/src/sys/file.rs
 +++ b/src/sys/file.rs
-@@ -206,8 +206,17 @@ impl File {
+@@ -202,8 +202,17 @@ impl File {
                  // `st_size` is only a hint (sparse files, racing writers, /proc):
                  // reserve fallibly so an absurd size surfaces as ENOMEM to the
                  // caller instead of aborting the process in `handle_alloc_error`.

@@ -1,8 +1,8 @@
 diff --git a/Cargo.toml b/Cargo.toml
-index 8b967bd0e2..aeb0ecdb83 100644
+index 985da8472b4..024fb94a957 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
-@@ -100,6 +100,7 @@ members = [
+@@ -123,6 +123,7 @@ members = [
    "src/spawn",
    "src/spawn_sys",
    "src/bunfig",

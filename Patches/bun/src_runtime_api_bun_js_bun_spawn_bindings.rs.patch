@@ -1,6 +1,8 @@
+diff --git a/src/runtime/api/bun/js_bun_spawn_bindings.rs b/src/runtime/api/bun/js_bun_spawn_bindings.rs
+index 86db753802c..fcef1e44b75 100644
 --- a/src/runtime/api/bun/js_bun_spawn_bindings.rs
 +++ b/src/runtime/api/bun/js_bun_spawn_bindings.rs
-@@ -381,6 +381,7 @@
+@@ -381,6 +381,7 @@ fn spawn_maybe_sync(
      let mut argv: Vec<CStrPtr> = Vec::new();
      let cmd_value: JSValue;
      let mut detached = false;
@@ -8,7 +10,7 @@
      let mut args = args_;
      let mut maybe_ipc_mode: Option<IPC::Mode> = None;
      let mut ipc_callback: JSValue = JSValue::ZERO;
-@@ -671,6 +672,12 @@
+@@ -671,6 +672,12 @@ fn spawn_maybe_sync(
                  }
              }
  
@@ -21,7 +23,7 @@
              // Node semantics: uid/gid are int32s passed through to the OS
              // (negative values are cast to uid_t/gid_t, matching libuv).
              if let Some(uid_value) = args.get(cx.global(), "uid")? {
-@@ -1087,6 +1094,7 @@
+@@ -1087,6 +1094,7 @@ fn spawn_maybe_sync(
              Box::default()
          },
          detached,

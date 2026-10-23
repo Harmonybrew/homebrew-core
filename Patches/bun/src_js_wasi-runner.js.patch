@@ -1,5 +1,5 @@
 diff --git a/src/js/wasi-runner.js b/src/js/wasi-runner.js
-index 5e7cb48cdb..afbb548fc6 100644
+index 5e7cb48cdb4..afbb548fc68 100644
 --- a/src/js/wasi-runner.js
 +++ b/src/js/wasi-runner.js
 @@ -24,13 +24,25 @@ if (WASM_ENV_STR?.length) {

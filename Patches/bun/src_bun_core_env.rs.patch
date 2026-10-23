@@ -1,5 +1,5 @@
 diff --git a/src/bun_core/env.rs b/src/bun_core/env.rs
-index 9f4c52ef8c..3cec3803c1 100644
+index 9f4c52ef8c2..3cec3803c14 100644
 --- a/src/bun_core/env.rs
 +++ b/src/bun_core/env.rs
 @@ -45,6 +45,7 @@ const IS_AARCH64: bool = cfg!(target_arch = "aarch64");

@@ -1,5 +1,5 @@
 diff --git a/src/options_types/compile_target.rs b/src/options_types/compile_target.rs
-index e4ca61a31d..cc9622046c 100644
+index 2742e9d5e02..23fb69bb9ca 100644
 --- a/src/options_types/compile_target.rs
 +++ b/src/options_types/compile_target.rs
 @@ -37,7 +37,9 @@ impl Default for CompileTarget {
@@ -29,7 +29,7 @@ index e4ca61a31d..cc9622046c 100644
          }
      }
  }
-@@ -240,6 +244,8 @@ impl CompileTarget {
+@@ -244,6 +248,8 @@ impl CompileTarget {
              OperatingSystem::Linux => true,
              OperatingSystem::Freebsd => true,
  
@@ -38,7 +38,7 @@ index e4ca61a31d..cc9622046c 100644
              OperatingSystem::Wasm => false,
          }
      }
-@@ -250,6 +256,8 @@ impl CompileTarget {
+@@ -254,6 +260,8 @@ impl CompileTarget {
          if input.is_empty() {
              return Ok(this);
          }
@@ -47,7 +47,7 @@ index e4ca61a31d..cc9622046c 100644
  
          let mut found_os = false;
          let mut found_arch = false;
-@@ -423,11 +431,14 @@ impl CompileTarget {
+@@ -427,11 +435,14 @@ impl CompileTarget {
          let platform: &'static [u8] = match self.libc {
              // process.platform: Node reports "android" on Android, not "linux".
              Libc::Android => b"\"android\"",

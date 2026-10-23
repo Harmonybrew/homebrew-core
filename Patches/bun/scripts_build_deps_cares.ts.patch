@@ -1,5 +1,5 @@
 diff --git a/scripts/build/deps/cares.ts b/scripts/build/deps/cares.ts
-index 38ac7cb52f..45c987ae10 100644
+index 38ac7cb52f4..45c987ae104 100644
 --- a/scripts/build/deps/cares.ts
 +++ b/scripts/build/deps/cares.ts
 @@ -195,6 +195,11 @@ const ANDROID = def1([

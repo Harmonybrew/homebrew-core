@@ -1,6 +1,6 @@
 diff --git a/patches/zstd/ohos-qsort-r.patch b/patches/zstd/ohos-qsort-r.patch
 new file mode 100644
-index 0000000000..b5fb3d5dea
+index 00000000000..b5fb3d5dea3
 --- /dev/null
 +++ b/patches/zstd/ohos-qsort-r.patch
 @@ -0,0 +1,38 @@
@@ -9,7 +9,7 @@ index 0000000000..b5fb3d5dea
 +@@ -29,6 +29,35 @@
 + #endif
 + #endif
-+ 
++
 ++/* OHOS musl lacks qsort_r entirely -- implement via selection sort with
 ++ * dynamically sized swap buffer (avoids stack overflow for large elements). */
 ++#if defined(__OHOS__)
@@ -41,4 +41,4 @@ index 0000000000..b5fb3d5dea
 ++
 + #include <stdio.h>  /* fprintf */
 + #include <stdlib.h> /* malloc, free, qsort_r */
-+ 
++

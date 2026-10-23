@@ -1,8 +1,8 @@
 diff --git a/src/runtime/napi/napi_body.rs b/src/runtime/napi/napi_body.rs
-index b0717f39c6..a6aeaf003e 100644
+index 73ba691b616..76d8693b7d5 100644
 --- a/src/runtime/napi/napi_body.rs
 +++ b/src/runtime/napi/napi_body.rs
-@@ -4036,11 +4036,33 @@ mod posix_platform_specific_v8_apis {
+@@ -4228,11 +4228,33 @@ mod posix_platform_specific_v8_apis {
          -> *mut c_void;
      }
  }
@@ -37,7 +37,7 @@ index b0717f39c6..a6aeaf003e 100644
  ))]
  mod posix_platform_specific_v8_apis {
      use core::ffi::c_void;
-@@ -5242,11 +5264,19 @@ pub(crate) fn fix_dead_code_elimination() {
+@@ -5407,11 +5429,19 @@ pub(crate) fn fix_dead_code_elimination() {
          posix_platform_specific_v8_apis::_ZN2v86BigInt3NewEPNS_7IsolateEl,
          posix_platform_specific_v8_apis::_ZN2v812HeapProfiler25StartSamplingHeapProfilerEmiNS0_13SamplingFlagsE,
      );

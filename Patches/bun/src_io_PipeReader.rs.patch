@@ -1,6 +1,8 @@
+diff --git a/src/io/PipeReader.rs b/src/io/PipeReader.rs
+index dcbb385a931..863f5ecf07d 100644
 --- a/src/io/PipeReader.rs
 +++ b/src/io/PipeReader.rs
-@@ -214,6 +214,11 @@
+@@ -214,6 +214,11 @@ bitflags::bitflags! {
          const KEEP_ALIVE               = 1 << 10; // default true
          /// A read failed with a non-retry errno. Set before the bytes read ahead of the failure are delivered, so a pull from inside that delivery cannot read the fd past the error. Never cleared: `start()`, `unpause()` and `from()` keep it, and only a reader from `init()` reads again.
          const READ_FAILED              = 1 << 11;
@@ -12,7 +14,7 @@
      }
  }
  
-@@ -539,6 +544,10 @@
+@@ -539,6 +544,10 @@ impl PosixBufferedReader {
          };
          poll.set_owner(Owner::new(PollTag::BufferedReader, owner_ptr.cast()));
  
@@ -23,14 +25,10 @@
          // Re-applied on every arm: `pause()` unregisters, which drops it.
          if self.flags.contains(PosixFlags::KEEP_ALIVE) {
              poll.enable_keeping_process_alive(ev);
-@@ -859,6 +868,25 @@
-                     unsafe {
-                         if !(*this).flags.contains(PosixFlags::IS_DONE) {
-                             Self::done(this);
-+                        }
-+                    }
-+                    return;
-+                }
+@@ -863,6 +872,25 @@ impl PosixBufferedReader {
+                     }
+                     return;
+                 }
 +                // OHOS follows the Linux PTY convention of reporting EIO on
 +                // the master after the last slave descriptor is closed. At
 +                // because this reader is the Terminal PTY master, this is terminal
@@ -46,6 +44,10 @@
 +                    unsafe {
 +                        if !(*this).flags.contains(PosixFlags::IS_DONE) {
 +                            Self::done(this);
-                         }
-                     }
-                     return;
++                        }
++                    }
++                    return;
++                }
+                 Some(Stop::Error(err)) => {
+                     // SAFETY: caller contract; `on_error` is the tail.
+                     unsafe { Self::on_error(this, err) };

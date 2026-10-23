@@ -1,6 +1,8 @@
+diff --git a/src/runtime/api/bun/Terminal.rs b/src/runtime/api/bun/Terminal.rs
+index 28128575cb6..d593e5f07c5 100644
 --- a/src/runtime/api/bun/Terminal.rs
 +++ b/src/runtime/api/bun/Terminal.rs
-@@ -116,6 +116,13 @@
+@@ -116,6 +116,13 @@ pub(crate) struct Terminal {
      /// Duplicated master fd for writing (POSIX) / overlapped write pipe end (Windows)
      write_fd: Cell<Fd>,
  
@@ -14,7 +16,7 @@
      /// The slave side of the PTY (used by child processes). Unused on Windows.
      slave_fd: Cell<Fd>,
  
-@@ -417,6 +424,7 @@
+@@ -426,6 +433,7 @@ impl Terminal {
              master_fd: Cell::new(pty_result.master),
              read_fd: Cell::new(pty_result.read_fd),
              write_fd: Cell::new(pty_result.write_fd),
@@ -22,7 +24,7 @@
              slave_fd: Cell::new(pty_result.slave),
              #[cfg(windows)]
              hpcon: Cell::new(Some(pty_result.hpcon)),
-@@ -475,10 +483,22 @@
+@@ -485,10 +493,22 @@ impl Terminal {
              }
          }
  
@@ -45,7 +47,7 @@
          match terminal
              .reader
              .with_mut(|r| r.start(pty_result.read_fd, true))
-@@ -509,14 +529,6 @@
+@@ -519,14 +539,6 @@ impl Terminal {
              }
          }
  
@@ -60,8 +62,8 @@
  
          // Get or create the JS wrapper
          let this_value = existing_js_value.unwrap_or_else(|| js::to_js(parent_ptr, global_object));
-@@ -540,6 +552,26 @@
-             js::gc::set(js::GcValue::Drain, this_value, global_object, cb);
+@@ -555,6 +567,26 @@ impl Terminal {
+             unsafe { jsc::AbortHandle::arm_owner(parent_ptr, context) };
          }
  
 +        // Start reading data. Deliberately after the wrapper and callbacks
@@ -87,7 +89,16 @@
          Ok(CreateResult {
              // SAFETY: `parent_ptr` is the live `heap::into_raw` pointer above.
              terminal: unsafe { bun_ptr::BackRef::from_raw_mut(parent_ptr) },
-@@ -861,11 +893,14 @@
+@@ -656,6 +688,8 @@ impl Terminal {
+ 
+     /// No callback follows (on Windows the reader drains on after `close_internal`), and the wrapper may be collected.
+     fn close_without_callbacks(&self) {
++        #[cfg(target_env = "ohos")]
++        self.flush_kernel_buffered_output();
+         self.this_value.with_mut(|v| v.downgrade());
+         self.update_flags(|f| f.insert(Flags::FINALIZED));
+         self.close_internal();
+@@ -880,11 +914,14 @@ mod lib_util {
          }
          LOADED.store(true, Relaxed);
  
@@ -104,7 +115,7 @@
          ];
          for lib_name in LIB_NAMES {
              if let Some(h) = sys::dlopen(lib_name, sys::RTLD::LAZY) {
-@@ -1684,6 +1719,8 @@
+@@ -1703,6 +1740,8 @@ impl Terminal {
      /// Close the terminal
      #[bun_jsc::host_fn(method)]
      pub(crate) fn close(&self, _g: &JSGlobalObject, _f: &CallFrame) -> JsResult<JSValue> {
@@ -113,19 +124,7 @@
          self.close_internal();
          Ok(JSValue::UNDEFINED)
      }
-@@ -1695,6 +1732,11 @@
-         global_object: &JSGlobalObject,
-         _f: &CallFrame,
-     ) -> JsResult<JSValue> {
-+        // Deliver the kernel-buffered tail before the downgrade below silences
-+        // the data callback (FINALIZED gates `on_read_chunk`) and
-+        // close_internal closes the master fds.
-+        #[cfg(target_env = "ohos")]
-+        self.flush_kernel_buffered_output();
-         // After dispose the caller must not see further data/exit callbacks.
-         // closeInternal on Windows leaves the reader draining off-thread, so
-         // suppress callbacks and downgrade the JSRef so the wrapper is
-@@ -1708,6 +1750,40 @@
+@@ -1721,6 +1760,40 @@ impl Terminal {
          ))
      }
  
@@ -166,7 +165,7 @@
      fn close_internal(&self) {
          if self.flags.get().contains(Flags::CLOSED) {
              return;
-@@ -1845,7 +1921,17 @@
+@@ -1859,7 +1932,17 @@ impl Terminal {
          self.finish_io_after_eof();
          // Skip JS interactions if already finalized (happens when close() is called during finalize)
          if !self.flags.get().contains(Flags::FINALIZED) {

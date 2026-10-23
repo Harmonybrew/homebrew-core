@@ -1,8 +1,8 @@
 diff --git a/src/runtime/node/node_fs.rs b/src/runtime/node/node_fs.rs
-index 96175454fe..c12b971cb6 100644
+index 14d696aae43..0323b66b322 100644
 --- a/src/runtime/node/node_fs.rs
 +++ b/src/runtime/node/node_fs.rs
-@@ -4614,7 +4614,17 @@ impl NodeFS {
+@@ -4917,7 +4917,17 @@ impl NodeFS {
                  slice = &slice[written..];
              }
          }
@@ -21,7 +21,7 @@ index 96175454fe..c12b971cb6 100644
              'outer: loop {
                  let amt = match Syscall::read(src_fd, buf) {
                      Ok(result) => result,
-@@ -6977,14 +6987,23 @@ impl NodeFS {
+@@ -7280,14 +7290,23 @@ impl NodeFS {
              return Err(abort_err());
          }
  

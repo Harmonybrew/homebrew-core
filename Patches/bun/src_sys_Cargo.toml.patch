@@ -1,5 +1,5 @@
 diff --git a/src/sys/Cargo.toml b/src/sys/Cargo.toml
-index 13333f01e2..6aa721353c 100644
+index 13333f01e24..6aa721353cf 100644
 --- a/src/sys/Cargo.toml
 +++ b/src/sys/Cargo.toml
 @@ -35,3 +35,6 @@ rustix = { workspace = true }

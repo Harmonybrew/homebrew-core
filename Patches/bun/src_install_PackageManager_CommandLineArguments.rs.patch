@@ -1,13 +1,13 @@
 diff --git a/src/install/PackageManager/CommandLineArguments.rs b/src/install/PackageManager/CommandLineArguments.rs
-index cbac3099c0..ce67117fa7 100644
+index b926ad62279..c16eabd283a 100644
 --- a/src/install/PackageManager/CommandLineArguments.rs
 +++ b/src/install/PackageManager/CommandLineArguments.rs
-@@ -1573,7 +1573,7 @@ Full documentation is available at <magenta>https://bun.com/docs/pm/cli/prune<r>
-                 {
-                     // Only error for truly unrecognized values (not "any" or "none")
-                     Output::err_generic(
--                        "Invalid operating system: '{}'. Valid values are: *, any, aix, darwin, freebsd, linux, openbsd, sunos, win32, android. Use !name to negate.",
-+                        "Invalid operating system: '{}'. Valid values are: *, any, aix, darwin, freebsd, linux, openbsd, openharmony, sunos, win32, android. Use !name to negate.",
-                         (bstr::BStr::new(os_str),),
-                     );
-                     Global::crash();
+@@ -1792,7 +1792,7 @@ Full documentation is available at <magenta>https://bun.com/docs/pm/cli/prune<r>
+         cli.os = parse_platform_flag(
+             args.options(b"--os"),
+             "operating system",
+-            "aix, darwin, freebsd, linux, openbsd, sunos, win32, android",
++            "aix, darwin, freebsd, linux, openbsd, openharmony, sunos, win32, android",
+         );
+         cli.libc = parse_platform_flag(args.options(b"--libc"), "libc", "glibc, musl");
+ 

@@ -1,8 +1,8 @@
 diff --git a/src/runtime/ffi/ffi_body.rs b/src/runtime/ffi/ffi_body.rs
-index 73f2322c51..4020febf09 100644
+index 6a3372a1096..9584d404667 100644
 --- a/src/runtime/ffi/ffi_body.rs
 +++ b/src/runtime/ffi/ffi_body.rs
-@@ -730,6 +730,80 @@ impl CompileC {
+@@ -734,6 +734,80 @@ impl CompileC {
              }
          }
  

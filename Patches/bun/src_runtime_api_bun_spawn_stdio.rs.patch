@@ -1,3 +1,5 @@
+diff --git a/src/runtime/api/bun/spawn/stdio.rs b/src/runtime/api/bun/spawn/stdio.rs
+index b27a514e096..dd66ed193bd 100644
 --- a/src/runtime/api/bun/spawn/stdio.rs
 +++ b/src/runtime/api/bun/spawn/stdio.rs
 @@ -1,4 +1,4 @@
@@ -6,7 +8,7 @@
  use bun_collections::VecExt;
  use bun_jsc::{self as jsc, JSGlobalObject, JSValue, JsResult};
  #[cfg(any(target_os = "linux", target_os = "android"))]
-@@ -38,7 +38,9 @@
+@@ -38,7 +38,9 @@ pub(crate) struct Capture {
      // BACKREF: raw pointer to a capture buffer owned by the shell interpreter.
      // The shell keeps the buffer alive for the lifetime
      // of the spawned process; this struct never frees it.
@@ -17,7 +19,7 @@
      pub(crate) buf: *mut Vec<u8>,
  }
  
-@@ -61,6 +63,9 @@
+@@ -61,6 +63,9 @@ pub(crate) enum Stdio {
      Path(PathLike<'static>),
      Blob(webcore::blob::Any),
      #[cfg(any(target_os = "linux", target_os = "android"))]
@@ -27,7 +29,7 @@
      Memfd(Fd),
      Pipe,
      /// Like `Pipe` at indices >= 3, but the parent end of the socketpair is
-@@ -104,7 +109,7 @@
+@@ -104,7 +109,7 @@ impl ToSpawnOptsError {
  }
  
  impl Stdio {
@@ -36,7 +38,7 @@
      pub(crate) fn byte_slice(&self) -> &[u8] {
          match self {
              // SAFETY: `buf` is a live backref owned by the caller (shell); the
-@@ -118,72 +123,93 @@
+@@ -118,72 +123,93 @@ impl Stdio {
  
      #[cfg(any(target_os = "linux", target_os = "android"))]
      pub(crate) fn can_use_memfd(&self) -> bool {
@@ -78,27 +80,6 @@
 -            2 => c"spawn_stdio_stderr",
 -            _ => c"spawn_stdio_memory_file",
 -        };
--
--        let fd = match spawn_sys::memfd_create(label, spawn_sys::MemfdFlag::CrossProcess) {
--            Ok(fd) => fd,
--            Err(_) => return false,
--        };
--
--        let mut remain = self.byte_slice();
--
--        if !remain.is_empty() {
--            // Hint at the size of the file
--            let _ = sys::ftruncate(fd, i64::try_from(remain.len()).expect("int cast"));
--        }
--
--        // Dump all the bytes in there
--        let mut written: i64 = 0;
--        while !remain.is_empty() {
--            match sys::pwrite(fd, remain, written) {
--                Err(err) => {
--                    if err.get_errno() == sys::E::EAGAIN {
--                        continue;
--                    }
 +        #[cfg(not(target_env = "ohos"))]
 +        {
 +            use crate::api::bun_process::spawn_sys;
@@ -111,18 +92,44 @@
 +                2 => c"spawn_stdio_stderr",
 +                _ => c"spawn_stdio_memory_file",
 +            };
-+
+ 
+-        let fd = match spawn_sys::memfd_create(label, spawn_sys::MemfdFlag::CrossProcess) {
+-            Ok(fd) => fd,
+-            Err(_) => return false,
+-        };
 +            let fd = match spawn_sys::memfd_create(label, spawn_sys::MemfdFlag::CrossProcess) {
 +                Ok(fd) => fd,
 +                Err(_) => return false,
 +            };
-+
+ 
+-        let mut remain = self.byte_slice();
 +            let mut remain = self.byte_slice();
-+
+ 
+-        if !remain.is_empty() {
+-            // Hint at the size of the file
+-            let _ = sys::ftruncate(fd, i64::try_from(remain.len()).expect("int cast"));
+-        }
 +            if !remain.is_empty() {
 +                // Hint at the size of the file
 +                let _ = sys::ftruncate(fd, i64::try_from(remain.len()).expect("int cast"));
 +            }
+ 
+-        // Dump all the bytes in there
+-        let mut written: i64 = 0;
+-        while !remain.is_empty() {
+-            match sys::pwrite(fd, remain, written) {
+-                Err(err) => {
+-                    if err.get_errno() == sys::E::EAGAIN {
+-                        continue;
+-                    }
++            // Dump all the bytes in there
++            let mut written: i64 = 0;
++            while !remain.is_empty() {
++                match sys::pwrite(fd, remain, written) {
++                    Err(err) => {
++                        if err.get_errno() == sys::E::EAGAIN {
++                            continue;
++                        }
  
 -                    bun_core::debug_warn!(
 -                        "Failed to write to memfd: {}",
@@ -134,15 +141,6 @@
 -                Ok(result) => {
 -                    if result == 0 {
 -                        bun_core::debug_warn!("Failed to write to memfd: EOF");
-+            // Dump all the bytes in there
-+            let mut written: i64 = 0;
-+            while !remain.is_empty() {
-+                match sys::pwrite(fd, remain, written) {
-+                    Err(err) => {
-+                        if err.get_errno() == sys::E::EAGAIN {
-+                            continue;
-+                        }
-+
 +                        bun_core::debug_warn!(
 +                            "Failed to write to memfd: {}",
 +                            bstr::BStr::new(err.name()),

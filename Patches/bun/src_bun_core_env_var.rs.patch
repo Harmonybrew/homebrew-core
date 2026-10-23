@@ -1,6 +1,8 @@
+diff --git a/src/bun_core/env_var.rs b/src/bun_core/env_var.rs
+index 78e86cefe1c..3a6e4e529e3 100644
 --- a/src/bun_core/env_var.rs
 +++ b/src/bun_core/env_var.rs
-@@ -188,6 +188,10 @@
+@@ -202,6 +202,10 @@ new!(pub NODE_PENDING_DEPRECATION: string, "NODE_PENDING_DEPRECATION", {});
  new!(pub NODE_PRESERVE_SYMLINKS_MAIN: boolean, "NODE_PRESERVE_SYMLINKS_MAIN", { default: false });
  new!(pub NODE_USE_SYSTEM_CA: boolean, "NODE_USE_SYSTEM_CA", { default: false });
  new!(pub npm_lifecycle_event: string, "npm_lifecycle_event", {});
@@ -10,4 +12,4 @@
 +new!(pub OHOS_SYSROOT: string, "OHOS_SYSROOT", {});
  new!(pub npm_package_json: string, "npm_package_json", {});
  new!(pub PATH: string, "PATH", {});
- new!(pub REPL_ID: boolean, "REPL_ID", { default: false });
+ platform_specific_new!(pub PWD: string, posix = "PWD", windows = None, {});

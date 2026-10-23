@@ -1,5 +1,5 @@
 diff --git a/src/io/ParentDeathWatchdog.rs b/src/io/ParentDeathWatchdog.rs
-index fe05cc8c70..735ba32e6a 100644
+index 43520bc43ac..c549254ec88 100644
 --- a/src/io/ParentDeathWatchdog.rs
 +++ b/src/io/ParentDeathWatchdog.rs
 @@ -22,7 +22,7 @@
@@ -11,7 +11,7 @@ index fe05cc8c70..735ba32e6a 100644
  //!
  //! Motivation: process supervisors that wrap Bun in a thin shim (e.g. a macOS
  //! TCC "disclaimer" trampoline: Electron → shim → bun) can be SIGKILLed by
-@@ -690,6 +690,10 @@ fn list_child_pids_linux(parent: libc::pid_t, out: &mut [libc::pid_t]) -> Option
+@@ -644,6 +644,10 @@ fn list_child_pids_linux(parent: libc::pid_t, out: &mut [libc::pid_t]) -> Option
      });
  
      let mut written: usize = 0;
@@ -22,7 +22,7 @@ index fe05cc8c70..735ba32e6a 100644
      // Sized so a single read can saturate the 4096-pid `out` buffer
      // (~8 bytes per "1234567 " entry × 4096).
      let mut read_buf = [0u8; 32 * 1024];
-@@ -715,6 +719,7 @@ fn list_child_pids_linux(parent: libc::pid_t, out: &mut [libc::pid_t]) -> Option
+@@ -669,6 +673,7 @@ fn list_child_pids_linux(parent: libc::pid_t, out: &mut [libc::pid_t]) -> Option
          let Some(data) = read_file_once(children_path, &mut read_buf) else {
              continue;
          };
@@ -30,7 +30,7 @@ index fe05cc8c70..735ba32e6a 100644
          let tok = bun_core::strings::tokenize_any(data, b" \n");
          for pid_str in tok {
              if written >= out.len() {
-@@ -727,6 +732,46 @@ fn list_child_pids_linux(parent: libc::pid_t, out: &mut [libc::pid_t]) -> Option
+@@ -681,6 +686,46 @@ fn list_child_pids_linux(parent: libc::pid_t, out: &mut [libc::pid_t]) -> Option
              written += 1;
          }
      }

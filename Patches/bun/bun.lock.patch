@@ -1,15 +1,8 @@
+diff --git a/bun.lock b/bun.lock
+index ba113860047..33cbc29fef3 100644
 --- a/bun.lock
 +++ b/bun.lock
-@@ -9,7 +9,7 @@
-         "@lezer/cpp": "1.1.6",
-         "@types/react": "18.3.31",
-         "@types/react-dom": "18.3.7",
--        "esbuild": "0.21.5",
-+        "esbuild": "0.28.2",
-         "oxlint": "1.70.0",
-         "prettier": "3.6.2",
-         "prettier-plugin-organize-imports": "4.3.0",
-@@ -33,51 +33,57 @@
+@@ -31,51 +31,57 @@
      "bun-types": "workspace:packages/bun-types",
    },
    "packages": {
@@ -90,7 +83,7 @@
  
      "@lezer/common": ["@lezer/common@1.5.2", "", {}, "sha512-sxQE460fPZyU3sdc8lafxiPwJHBzZRy/udNFynGQky1SePYBdhkBl1kOagA9uT3pxR8K09bOrmTUqA9wb/PjSQ=="],
  
-@@ -137,7 +143,7 @@
+@@ -97,7 +103,7 @@
  
      "csstype": ["csstype@3.2.3", "", {}, "sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ=="],
  

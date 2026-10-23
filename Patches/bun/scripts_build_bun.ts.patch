@@ -1,8 +1,8 @@
 diff --git a/scripts/build/bun.ts b/scripts/build/bun.ts
-index fc1a7481d7..2765626f70 100644
+index e55cc310e4a..919f0518ac2 100644
 --- a/scripts/build/bun.ts
 +++ b/scripts/build/bun.ts
-@@ -72,7 +72,11 @@ function systemLibs(cfg: Config): string[] {
+@@ -66,7 +66,11 @@ function systemLibs(cfg: Config): string[] {
        // The static path needs to be the actual file path for lld to find it;
        // dynamic uses -l syntax. We emit what CMake does: bare libatomic.a gets
        // found in lib search paths, -latomic.so doesn't exist so we use -latomic.

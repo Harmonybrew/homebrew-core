@@ -1,8 +1,8 @@
 diff --git a/scripts/build/deps/webkit.ts b/scripts/build/deps/webkit.ts
-index 7e8ddecce2..5714bc51e4 100644
+index 4e2fd93dbf4..74aab758b66 100644
 --- a/scripts/build/deps/webkit.ts
 +++ b/scripts/build/deps/webkit.ts
-@@ -250,7 +250,11 @@ export const webkit: Dependency = {
+@@ -259,7 +259,11 @@ export const webkit: Dependency = {
      // -no-pie rides along in CMAKE_C_FLAGS so try_compile() probes link on
      // PIE-default distros — without it the driver still passes -pie and the
      // -fno-pic probe object fails R_X86_64_32S relocation, killing FindThreads.
@@ -12,10 +12,10 @@ index 7e8ddecce2..5714bc51e4 100644
 +    // metadata bug (wrong size/alignment) that lld's relocation-alignment
 +    // check rejects; PIC routes the same access through the GOT instead.
 +    if (cfg.unix && cfg.abi !== "android" && cfg.abi !== "ohos") optFlags.push("-fno-pic", "-fno-pie", "-no-pie");
+     if (cfg.hardened) optFlags.push(...hardeningFlags);
      if (cfg.lto) optFlags.push("-flto=thin");
      if (cfg.pgoGenerate) optFlags.push(`-fprofile-generate=${cfg.pgoGenerate}`);
-     if (cfg.pgoUse) {
-@@ -308,6 +312,19 @@ export const webkit: Dependency = {
+@@ -318,6 +322,19 @@ export const webkit: Dependency = {
              CMAKE_FIND_ROOT_PATH_MODE_INCLUDE: "BOTH",
            }
          : {}),
@@ -35,7 +35,7 @@ index 7e8ddecce2..5714bc51e4 100644
        ...(cfg.freebsd && cfg.crossTarget !== undefined
          ? {
              CMAKE_SYSTEM_NAME: "FreeBSD",
-@@ -321,9 +338,9 @@ export const webkit: Dependency = {
+@@ -331,9 +348,9 @@ export const webkit: Dependency = {
        // Match bun's -fno-pic: WebKit's CMake defaults POSITION_INDEPENDENT_CODE
        // to ON for static-archive targets, which puts ~550 KB of vtables into
        // .data.rel.ro. We link -no-pie so this is dead weight in the RW

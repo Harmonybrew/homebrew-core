@@ -1,5 +1,5 @@
 diff --git a/src/io/pipes.rs b/src/io/pipes.rs
-index 5cc50a9079..43a6cc61c5 100644
+index 5cc50a9079e..43a6cc61c5c 100644
 --- a/src/io/pipes.rs
 +++ b/src/io/pipes.rs
 @@ -87,8 +87,12 @@ impl PollOrFd {

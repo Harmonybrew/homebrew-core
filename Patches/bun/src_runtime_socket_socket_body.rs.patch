@@ -1,8 +1,8 @@
 diff --git a/src/runtime/socket/socket_body.rs b/src/runtime/socket/socket_body.rs
-index 8239988b3a..ecc2e4a2f9 100644
+index c56871d2a52..453bcc9f32c 100644
 --- a/src/runtime/socket/socket_body.rs
 +++ b/src/runtime/socket/socket_body.rs
-@@ -326,6 +326,11 @@ pub struct NewSocket<const SSL: bool> {
+@@ -348,6 +348,11 @@ pub(crate) struct NewSocket<const SSL: bool> {
      pub(crate) server_name: JsCell<Option<Box<[u8]>>>,
      pub(crate) buffered_data_for_node_net: JsCell<Vec<u8>>,
      pub(crate) bytes_written: Cell<u64>,
@@ -14,7 +14,7 @@ index 8239988b3a..ecc2e4a2f9 100644
  
      pub(crate) native_callback: JsCell<NativeCallbacks>,
      /// `upgradeTLS` produces two `TLSSocket` wrappers over one
-@@ -950,7 +955,16 @@ impl<const SSL: bool> NewSocket<SSL> {
+@@ -983,7 +988,16 @@ impl<const SSL: bool> NewSocket<SSL> {
          // response teardown into an RST. Until that detection is verified on
          // Windows, keep the legacy contract there (the close path still fails
          // the pending write callback when the socket is torn down).
@@ -32,7 +32,7 @@ index 8239988b3a..ecc2e4a2f9 100644
          // On POSIX the fatal signal is trustworthy: us_socket_write_check_error
          // only reports an errno that is either known peer-gone or persisted
          // across its bounded unclassified-errno retry window. internal_flush
-@@ -1625,8 +1639,14 @@ impl<const SSL: bool> NewSocket<SSL> {
+@@ -1681,8 +1695,14 @@ impl<const SSL: bool> NewSocket<SSL> {
              // pending JS write the same way on_writable's tail does, otherwise
              // the do_socket_write backpressure arms the normal writable
              // subscription.
@@ -49,7 +49,7 @@ index 8239988b3a..ecc2e4a2f9 100644
                  let drain_callback = handlers.on_writable();
                  if !drain_callback.is_empty() {
                      if let Err(err) = drain_callback.call(&global, this_value, &[this_value]) {
-@@ -3069,6 +3089,10 @@ impl<const SSL: bool> NewSocket<SSL> {
+@@ -3206,6 +3226,10 @@ impl<const SSL: bool> NewSocket<SSL> {
                      // already acknowledged to JS, so only an 'error' can).
                      self.buffered_data_for_node_net
                          .with_mut(|b| b.clear_and_free());
@@ -60,7 +60,7 @@ index 8239988b3a..ecc2e4a2f9 100644
                      return fatal_errno;
                  }
                  res
-@@ -3549,6 +3573,7 @@ impl<const SSL: bool> NewSocket<SSL> {
+@@ -3659,6 +3683,7 @@ impl<const SSL: bool> NewSocket<SSL> {
              poll_ref: JsCell::new(KeepAlive::init()),
              ref_pollref_on_connect: Cell::new(true),
              buffered_data_for_node_net: JsCell::new(Vec::new()),
@@ -68,7 +68,7 @@ index 8239988b3a..ecc2e4a2f9 100644
              bytes_written: Cell::new(0),
              native_callback: JsCell::new(NativeCallbacks::None),
              twin: JsCell::new(None),
-@@ -3653,6 +3678,7 @@ impl<const SSL: bool> NewSocket<SSL> {
+@@ -3784,6 +3809,7 @@ impl<const SSL: bool> NewSocket<SSL> {
              poll_ref: JsCell::new(KeepAlive::init()),
              ref_pollref_on_connect: Cell::new(true),
              buffered_data_for_node_net: JsCell::new(Vec::new()),
@@ -76,7 +76,7 @@ index 8239988b3a..ecc2e4a2f9 100644
              bytes_written: Cell::new(0),
              native_callback: JsCell::new(NativeCallbacks::None),
              twin: JsCell::new(None),
-@@ -4687,6 +4713,7 @@ pub fn js_upgrade_duplex_to_tls(
+@@ -4955,6 +4981,7 @@ pub(crate) fn js_upgrade_duplex_to_tls(
          poll_ref: JsCell::new(KeepAlive::init()),
          ref_pollref_on_connect: Cell::new(true),
          buffered_data_for_node_net: JsCell::new(Vec::new()),

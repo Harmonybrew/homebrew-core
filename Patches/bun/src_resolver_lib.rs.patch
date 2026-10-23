@@ -1,8 +1,8 @@
 diff --git a/src/resolver/lib.rs b/src/resolver/lib.rs
-index ed42cc00e7..964823060d 100644
+index a9872c36e89..60721478e41 100644
 --- a/src/resolver/lib.rs
 +++ b/src/resolver/lib.rs
-@@ -1098,9 +1098,9 @@ pub mod fs {
+@@ -947,9 +947,9 @@ pub mod fs {
                  // that read the limit into an int.
                  let target = {
                      // musl has extremely low defaults, so ensure at least 163840 there.
@@ -14,7 +14,7 @@ index ed42cc00e7..964823060d 100644
                      let max = lim.max;
                      max.min(1 << 20)
                  };
-@@ -1112,6 +1112,14 @@ pub mod fs {
+@@ -961,6 +961,14 @@ pub mod fs {
                      raised.max = lim.max.max(target);
                      if bun_sys::posix::setrlimit(resource, raised).is_ok() {
                          lim.cur = raised.cur;
@@ -28,4 +28,4 @@ index ed42cc00e7..964823060d 100644
 +                        }
                      }
                  }
-                 Ok(usize::try_from(lim.cur).expect("int cast"))
+                 usize::try_from(lim.cur).expect("int cast")

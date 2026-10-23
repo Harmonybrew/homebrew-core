@@ -1,8 +1,8 @@
 diff --git a/src/jsc/bindings/c-bindings.cpp b/src/jsc/bindings/c-bindings.cpp
-index 481ccddda1..a5c45549b9 100644
+index 9e78869ada4..314dd141bba 100644
 --- a/src/jsc/bindings/c-bindings.cpp
 +++ b/src/jsc/bindings/c-bindings.cpp
-@@ -16,6 +16,7 @@
+@@ -17,6 +17,7 @@
  #include <cstdint>
  #include <cstdlib>
  #include <pthread.h>
@@ -10,31 +10,11 @@ index 481ccddda1..a5c45549b9 100644
  #include <termios.h>
  #include <sys/ioctl.h>
  #include <sys/socket.h>
-@@ -62,21 +63,30 @@ extern "C" int32_t set_process_priority(int32_t pid, int32_t priority)
- #if !OS(WINDOWS)
- extern "C" bool is_executable_file(const char* path)
- {
--#if defined(O_EXEC)
--    // O_EXEC is macOS specific
-+#if defined(__OHOS__)
-+    // OHOS: open(O_EXEC) skips the x-permission-bit check (kernel bug), so use access(X_OK); access passes directories too (x = traversal), so require S_ISREG first.
-+    struct stat st;
-+    if (stat(path, &st) != 0)
-+        return false;
-+    if (!S_ISREG(st.st_mode))
-+        return false;
-+    return access(path, X_OK) == 0;
-+#elif defined(O_EXEC)
-+    // macOS: O_EXEC correctly checks x permission.
-     int fd = open(path, O_EXEC | O_CLOEXEC | O_NONBLOCK | O_NOCTTY, 0);
-     if (fd < 0)
-         return false;
+@@ -88,13 +89,12 @@ extern "C" bool is_executable_file(const char* path)
      close(fd);
      return true;
--#endif // defined(O_EXEC)
+ #endif // defined(O_EXEC) && !OS(LINUX)
 -
-+#else
-+    // Linux (no O_EXEC): stat + x-bit check; reject non-regular files like the OHOS branch above (directories carry an x bit).
      struct stat st;
      if (stat(path, &st) != 0)
          return false;
@@ -44,11 +24,10 @@ index 481ccddda1..a5c45549b9 100644
 +    if (!S_ISREG(st.st_mode))
 +        return false;
 +    return (st.st_mode & S_IXUSR) != 0;
-+#endif
  }
  #endif
  
-@@ -275,10 +285,42 @@ extern "C" void windows_enable_stdio_inheritance()
+@@ -287,10 +287,42 @@ extern "C" void windows_enable_stdio_inheritance()
  #define __NR_close_range 436
  #endif
  
@@ -89,9 +68,9 @@ index 481ccddda1..a5c45549b9 100644
      return syscall(__NR_close_range, start, end, flags);
 +#endif
  }
- #else // OS(FREEBSD)
- // FreeBSD 12.2+ libc has close_range; 14.0+ supports CLOSE_RANGE_CLOEXEC
-@@ -358,20 +400,32 @@ extern "C" void on_before_reload_process_posix()
+ 
+ #if CPU(X86_64) || CPU(ARM64)
+@@ -436,20 +468,32 @@ extern "C" void on_before_reload_process_posix()
  }
  
  #if OS(LINUX)
@@ -126,7 +105,7 @@ index 481ccddda1..a5c45549b9 100644
  extern "C" int __real_execve(const char*, char* const[], char* const[]);
  extern "C" int __real_pthread_create(pthread_t*, const pthread_attr_t*, void* (*)(void*), void*);
  
-@@ -379,7 +433,18 @@ extern "C" int __wrap_execve(const char* path, char* const argv[], char* const e
+@@ -457,7 +501,18 @@ extern "C" int __wrap_execve(const char* path, char* const argv[], char* const e
  {
      if (getpid() != execve_counting_pid)
          return __real_execve(path, argv, envp);
@@ -146,7 +125,7 @@ index 481ccddda1..a5c45549b9 100644
      execve_generation.fetch_add(1, std::memory_order_seq_cst);
      int rc = __real_execve(path, argv, envp);
      // Only reached when execve failed and the old image keeps running.
-@@ -390,19 +455,31 @@ extern "C" int __wrap_execve(const char* path, char* const argv[], char* const e
+@@ -468,19 +523,31 @@ extern "C" int __wrap_execve(const char* path, char* const argv[], char* const e
  // The attempt bound keeps a real limit, hit while an exec never completes, from looping forever.
  extern "C" int __wrap_pthread_create(pthread_t* thread, const pthread_attr_t* attr, void* (*start_routine)(void*), void* arg)
  {

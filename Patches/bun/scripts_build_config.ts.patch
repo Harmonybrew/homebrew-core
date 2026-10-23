@@ -1,17 +1,17 @@
 diff --git a/scripts/build/config.ts b/scripts/build/config.ts
-index 671839b..6d4572f 100644
+index e32ce3113ab..8c4f46d1a53 100644
 --- a/scripts/build/config.ts
 +++ b/scripts/build/config.ts
-@@ -19,7 +19,7 @@ import { cyan, dim, green } from "./tty.ts";
+@@ -20,7 +20,7 @@ import { cyan, dim, green } from "./tty.ts";
  
  export type OS = "linux" | "darwin" | "windows" | "freebsd";
  export type Arch = "x64" | "aarch64";
 -export type Abi = "gnu" | "musl" | "android";
 +export type Abi = "gnu" | "musl" | "android" | "ohos";
  export type BuildType = "Debug" | "Release" | "RelWithDebInfo" | "MinSizeRel";
- export type BuildMode = "full" | "cpp-only" | "rust-only" | "link-only" | "rust-and-link" | "archive-link";
- export type WebKitMode = "prebuilt" | "local";
-@@ -498,11 +498,16 @@ export function detectHost(): Host {
+ /** `full` builds bun. `codegen` runs the code generators and nothing else; it resolves a {@link CodegenConfig}, not a {@link Config}. */
+ export type Mode = "full" | "codegen";
+@@ -531,11 +531,16 @@ export function detectHost(): Host {
            ? "windows"
            : plat === "freebsd"
              ? "freebsd"
@@ -33,7 +33,7 @@ index 671839b..6d4572f 100644
  
    const a = hostArch();
    const arch: Arch =
-@@ -518,11 +523,15 @@ export function detectHost(): Host {
+@@ -551,11 +556,15 @@ export function detectHost(): Host {
  }
  
  /**
@@ -52,16 +52,16 @@ index 671839b..6d4572f 100644
    return existsSync("/etc/alpine-release") ? "musl" : "gnu";
  }
  
-@@ -935,7 +944,7 @@ export function resolveConfig(partial: PartialConfig, toolchain: Toolchain): Con
-   assert(!baseline || x64, "baseline=true requires arch=x64 (baseline disables AVX which is x64-only)");
-   assert(!valgrind || linux, "valgrind=true requires os=linux");
-   assert(!(asan && valgrind), "Cannot enable both asan and valgrind simultaneously");
+@@ -1084,7 +1093,7 @@ export function resolveConfig(partial: PartialConfig, toolchain: Toolchain): Con
+     "hardened=true requires a Linux x64 glibc release build without asan, assertions or fuzzilli",
+     { hint: "Those are the -hardened WebKit prebuilts there are (oven-sh/WebKit's .github/scripts/lanes.mjs)" },
+   );
 -  assert(os !== "linux" || abi !== undefined, "Linux builds require an abi (gnu, musl, or android)");
 +  assert(os !== "linux" || abi !== undefined, "Linux builds require an abi (gnu, musl, android, or ohos)");
  
    // ─── Cross-compilation (Android) ───
    // We keep using the host's clang (same version everywhere) and pass
-@@ -1012,7 +1021,10 @@ export function resolveConfig(partial: PartialConfig, toolchain: Toolchain): Con
+@@ -1161,7 +1170,10 @@ export function resolveConfig(partial: PartialConfig, toolchain: Toolchain): Con
    // gcc-13 sysroot so the glibc verneed matches what the --wrap list covers
    // and the libstdc++ ABI matches the WebKit prebuilt. musl uses an
    // alpine-derived sysroot. Local dev without a sysroot builds native.

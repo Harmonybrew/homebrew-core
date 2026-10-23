@@ -1,5 +1,5 @@
 diff --git a/src/runtime/cli/test/parallel/Coordinator.rs b/src/runtime/cli/test/parallel/Coordinator.rs
-index 8fa2be22df..3f6ce8904f 100644
+index 25e1a381ad9..2cb8744c3a4 100644
 --- a/src/runtime/cli/test/parallel/Coordinator.rs
 +++ b/src/runtime/cli/test/parallel/Coordinator.rs
 @@ -124,6 +124,14 @@ impl<'a> Coordinator<'a> {
