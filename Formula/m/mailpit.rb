@@ -6,7 +6,7 @@ class Mailpit < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c01c78091eedcb068e548060e3a63fde340866f74f1e0157aa8e36bb45479335"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "196ba53f74afae662a9f6bae908961057fea4323f6ebb1846f7b9befa4af595c"
   end
 
   depends_on "go" => :build
