@@ -1,13 +1,13 @@
 class OhosSdkNative < Formula
   desc "OpenHarmony SDK native component (LLVM toolchain and sysroot)"
-  homepage "https://gitcode.com/openharmony"
-  url "https://cidownload.openharmony.cn/version/Master_Version/ohos-sdk-public_ohos/20260330_020501/version-Master_Version-ohos-sdk-public_ohos-20260330_020501-ohos-sdk-public_ohos.tar.gz"
-  version "26.0.0.18"
-  sha256 "191094c9efcc4c0a6874aadaec5a1bf8b16f09f60c8f34a828d4ab0007356248"
+  homepage "https://atomgit.com/openharmony"
+  url "https://repo.huaweicloud.com/openharmony/os/7.0-Release/ohos-sdk-windows_linux-public_20260829.tar.gz"
+  version "26.0.0.38"
+  sha256 "6bf6ae1efe8de0e8bd15ddbd7fac58bcb54d9620262a541b9b219439317a4c42"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "95b9778036ea4dd4edb8ffa48ce8c8ac3bb92324dd801829b1f41d62d97c82be"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "082d5431f9a2c434118dcac2bfd99fa0564968fc8276dc04144f931a2b463fe3"
   end
 
   # This formula installs a single package of the official SDK, `ohos-sdk`
@@ -18,7 +18,7 @@ class OhosSdkNative < Formula
   depends_on "unzip" => :build
 
   def install
-    cd "ohos" do
+    cd "ohos-sdk/ohos" do
       Dir.glob("native-*.zip").each do |zip_file|
         system "unzip", "-q", zip_file
       end
@@ -27,7 +27,7 @@ class OhosSdkNative < Formula
     # This formula packages one component of the SDK, so the content of the
     # `native` directory lands at the root of the keg: the prefix of this
     # formula is the SDK `native` directory.
-    prefix.install (buildpath/"ohos/native").children
+    prefix.install (buildpath/"ohos-sdk/ohos/native").children
     llvm_bin_path = prefix/"llvm/bin"
 
     # Workaround for symbolic link materialization in official packages
