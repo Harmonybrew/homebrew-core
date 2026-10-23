@@ -8,7 +8,7 @@ class Libconfig < Formula
   head "https://github.com/hyperrealm/libconfig.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab3073c0f457004885acf9679697993f3126833ce9a252b488b0e07ffac0e82a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4eb3cbd5e3baa87b8f205ad36c1ef9c7b74cf44a6af862d4b4972ddac13090fd"
   end
 
   depends_on "autoconf" => :build
