@@ -12,7 +12,7 @@ class Mmctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "abf1da4aafde8d174bdf996d38be0bbb7c7d052481ca9cfdc83a6c87c887139a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "654b84225347dd15e85986fb434f367d3fafa118b91f08fce75c0e22b5fd952d"
   end
 
   depends_on "go" => :build
