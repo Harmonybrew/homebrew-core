@@ -7,6 +7,10 @@ class Gokart < Formula
   revision 1
   head "https://github.com/praetorian-inc/gokart.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e865e74dda1b9bd8501e78c9dc62fbb4416893bbd9c93283afdd0ee90550a002"
+  end
+
   deprecate! date: "2024-06-20", because: :repo_archived
   disable! date: "2025-06-21", because: :repo_archived
 
