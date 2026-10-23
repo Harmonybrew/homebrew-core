@@ -1,13 +1,13 @@
 class OhosSdkEts < Formula
   desc "OpenHarmony SDK ets component (ArkTS declarations and build tools)"
-  homepage "https://gitcode.com/openharmony"
-  url "https://cidownload.openharmony.cn/version/Master_Version/ohos-sdk-public_ohos/20260330_020501/version-Master_Version-ohos-sdk-public_ohos-20260330_020501-ohos-sdk-public_ohos.tar.gz"
-  version "26.0.0.18"
-  sha256 "191094c9efcc4c0a6874aadaec5a1bf8b16f09f60c8f34a828d4ab0007356248"
+  homepage "https://atomgit.com/openharmony"
+  url "https://repo.huaweicloud.com/openharmony/os/7.0-Release/ohos-sdk-windows_linux-public_20260829.tar.gz"
+  version "26.0.0.38"
+  sha256 "6bf6ae1efe8de0e8bd15ddbd7fac58bcb54d9620262a541b9b219439317a4c42"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c30ce5b8f2405024e1c88d7e4c315e0f06cf105c0da37e001f6a41fed136680f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7785b9a6dbc70a85a435b0151f4a58acda4bd091c457b4af558ef1061331492c"
   end
 
   # This formula installs a single package of the official SDK, `ohos-sdk`
@@ -18,7 +18,7 @@ class OhosSdkEts < Formula
   depends_on "unzip" => :build
 
   def install
-    cd "ohos" do
+    cd "ohos-sdk/ohos" do
       Dir.glob("ets-*.zip").each do |zip_file|
         system "unzip", "-q", zip_file
       end
@@ -27,7 +27,7 @@ class OhosSdkEts < Formula
     # This formula packages one component of the SDK, so the content of the
     # `ets` directory lands at the root of the keg: the prefix of this formula
     # is the SDK `ets` directory.
-    prefix.install (buildpath/"ohos/ets").children
+    prefix.install (buildpath/"ohos-sdk/ohos/ets").children
   end
 
   test do
