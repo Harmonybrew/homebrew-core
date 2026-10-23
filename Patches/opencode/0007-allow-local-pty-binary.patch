@@ -7,5 +7,5 @@
 -  if (local && (target.platform !== process.platform || target.arch !== process.arch))
 +  if (local && ((target.platform !== process.platform && process.platform !== "openharmony") || target.arch !== process.arch))
      throw new Error("OPENCODE_PTY_BIN can only be embedded in a build for the current platform and architecture")
-   const source = local ? path.resolve(local) : pty.resolve(`${name}/bin/opencode-pty`)
-   const manifest: unknown = local
+   const source = local
+     ? path.resolve(local)

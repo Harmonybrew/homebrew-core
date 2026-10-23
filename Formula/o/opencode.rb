@@ -1,91 +1,119 @@
 class Opencode < Formula
   desc "AI coding agent, built for the terminal"
   homepage "https://opencode.ai"
-  url "https://github.com/anomalyco/opencode/archive/refs/tags/v2.0.20.tar.gz"
-  sha256 "e8bc8af7f8f2df976740fc0a3a0564d6d7b34b9389d921ae0007fa2f49c1c236"
+  url "https://github.com/anomalyco/opencode/archive/refs/tags/v2.1.3.tar.gz"
+  sha256 "b7eae27a223b8b1c41d65bb90676f90b80811c3b1012b307b6a2e63c7eb8ffa5"
   license "MIT"
 
   livecheck do
     url :stable
     regex(/^v?(\d+(?:\.\d+)+)$/i)
-    throttle 5
+    throttle days: 1
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d84cb9dc8a1096bdf3542d30696019253d65c43fe22cda20e9928d66a2343174"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a9643eb4033696b38b2a86436141f1d43b9ea573fd707b69ed99e45bc0602c6"
   end
 
   depends_on "bun" => :build
-  depends_on "python@3.14" => :build
+  depends_on "python@3.15" => :build
   depends_on "rust" => :build
+  depends_on "zig@0.16" => :build
   depends_on "ripgrep"
 
-  # Version must match `@opencode-ai/pty` in packages/cli/package.json
+  on_linux do
+    depends_on "icu4c@78" unless OS.ohos?
+  end
+
   resource "opencode-pty" do
-    url "https://github.com/anomalyco/opencode-pty/archive/refs/tags/v0.1.13.tar.gz"
-    sha256 "87f86d91eae5b77f9bc1e3dd76c51f85e8c6ff645a60a373f027943557d8b849"
+    url "https://github.com/anomalyco/opencode-pty/archive/refs/tags/v0.3.1.tar.gz"
+    sha256 "101efcfde719cd9ead649d1fc1e1c31a31e89c854bf63b9cd2e977a7661f18a0"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/anomalyco/opencode/refs/tags/v#{LATEST_VERSION}/packages/cli/package.json"
+      strategy :json do |json|
+        json.dig("dependencies", "@opencode-ai/pty")
+      end
+    end
   end
 
-  # Commit must match `GHOSTTY_COMMIT` in the `libghostty-vt-sys` crate's build.rs
+  # opencode-pty's build.rs requires a git checkout of the revision in its `ghostty-revision` file
   resource "ghostty" do
-    url "https://github.com/ghostty-org/ghostty/archive/a887df42c56f6de86c0fe6da9c4eeca37931e083.tar.gz"
-    sha256 "fb4b2f9ffa0af125983041fdbe4ef94d3fa79fb9f2d22b9c213c0e3847a866b6"
+    url "https://github.com/ghostty-org/ghostty.git",
+        revision: "ab0b9da9e88fcb4b0533a1854e84628f663930af"
+    version "ab0b9da9e88fcb4b0533a1854e84628f663930af"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/anomalyco/opencode/refs/tags/v#{LATEST_VERSION}/packages/cli/package.json"
+      regex(/^(\h{40})$/i)
+      strategy :json do |json, regex|
+        pty_version = json.dig("dependencies", "@opencode-ai/pty")
+        next if pty_version.blank?
+
+        revision_url = "https://raw.githubusercontent.com/anomalyco/opencode-pty/refs/tags/v#{pty_version}/ghostty-revision"
+        ghostty_revision = Homebrew::Livecheck::Strategy.page_content(revision_url)[:content]
+        next if ghostty_revision.blank?
+
+        ghostty_revision[regex, 1]
+      end
+    end
   end
 
-  # Ghostty requires Zig 0.15.2; stage the official release as a build-only tool.
-  resource "zig" do
-    url "https://ziglang.org/download/0.15.2/zig-aarch64-linux-0.15.2.tar.xz"
-    sha256 "958ed7d1e00d0ea76590d27666efbf7a932281b3d7ba0c6b01b0ff26498f667f"
-  end
+  if OS.ohos?
+    # portable-pty's nix 0.28 predates OHOS support (nix >= 0.30 has it).
+    resource "portable-pty" do
+      url "https://static.crates.io/crates/portable-pty/0.9.0/download"
+      sha256 "b4a596a2b3d2752d94f51fac2d4a96737b8705dddd311a32b9af47211f08671e"
+    end
 
-  # portable-pty's nix 0.28 predates OHOS support (nix >= 0.30 has it).
-  resource "portable-pty" do
-    url "https://static.crates.io/crates/portable-pty/0.9.0/download"
-    sha256 "b4a596a2b3d2752d94f51fac2d4a96737b8705dddd311a32b9af47211f08671e"
-  end
+    patch do
+      file "Patches/opencode/0001-update-package-json.patch"
+    end
 
-  patch do
-    file "Patches/opencode/0001-update-package-json.patch"
-  end
+    patch do
+      file "Patches/opencode/0002-update-bun-lock.patch"
+    end
 
-  patch do
-    file "Patches/opencode/0002-update-bun-lock.patch"
-  end
+    patch do
+      file "Patches/opencode/0003-update-filesystem-watcher.patch"
+    end
 
-  patch do
-    file "Patches/opencode/0003-update-filesystem-watcher.patch"
-  end
+    patch do
+      file "Patches/opencode/0006-update-build-target.patch"
+    end
 
-  patch do
-    file "Patches/opencode/0006-update-build-target.patch"
-  end
+    patch do
+      file "Patches/opencode/0007-allow-local-pty-binary.patch"
+    end
 
-  patch do
-    file "Patches/opencode/0007-allow-local-pty-binary.patch"
+    patch do
+      file "Patches/opencode/0008-allow-ohos-release-age.patch"
+    end
   end
 
   def install
-    resource("zig").stage(buildpath/"zig-toolchain")
-    # Native zig picks the OHOS SDK sysroot (no bits/alltypes.h); use its bundled musl instead.
-    (buildpath/"zig-bin/zig").write <<~SH
-      #!/bin/sh
-      exec #{buildpath}/zig-toolchain/zig "$@" -Dtarget=aarch64-linux-musl
-    SH
-    chmod 0755, buildpath/"zig-bin/zig"
-    ENV.prepend_path "PATH", buildpath/"zig-bin"
-
     # Build the persistent PTY helper from source instead of embedding the prebuilt npm binary
     (buildpath/"ghostty").install resource("ghostty")
     ENV["GHOSTTY_SOURCE_DIR"] = buildpath/"ghostty"
-    (buildpath/"portable-pty").install resource("portable-pty")
-    inreplace "portable-pty/Cargo.toml", 'version = "0.28"', 'version = "0.31"'
-    resource("opencode-pty").stage do
-      inreplace "Cargo.toml" do |s|
-        s.gsub! 'nix = { version = "0.28"', 'nix = { version = "0.31"'
-        s.gsub! 'portable-pty = "0.9.0"', %Q(portable-pty = { path = "#{buildpath}/portable-pty" })
+
+    if OS.ohos?
+      inreplace "ghostty/pkg/simdutf/build.zig",
+                "target.result.abi == .androideabi)",
+                "target.result.abi == .androideabi or target.result.abi == .ohos)"
+      (buildpath/"portable-pty").install resource("portable-pty")
+      inreplace "portable-pty/Cargo.toml", 'version = "0.28"', 'version = "0.31"'
+      resource("opencode-pty").stage do
+        inreplace "Cargo.toml" do |s|
+          s.gsub! 'nix = { version = "0.28"', 'nix = { version = "0.31"'
+          s.gsub! 'portable-pty = "0.9.0"', %Q(portable-pty = { path = "#{buildpath}/portable-pty" })
+        end
+        system "cargo", "fetch"
+        system "cargo", "install", *std_cargo_args(root: buildpath/"opencode-pty")
       end
-      system "cargo", "fetch"
-      system "cargo", "install", *std_cargo_args(root: buildpath/"opencode-pty")
+    else
+      resource("opencode-pty").stage do
+        system "cargo", "install", *std_cargo_args(root: buildpath/"opencode-pty")
+      end
     end
     ENV["OPENCODE_PTY_BIN"] = buildpath/"opencode-pty/bin/opencode-pty"
 
@@ -97,8 +125,12 @@ class Opencode < Formula
     # https://github.com/NixOS/nixpkgs/issues/563241
     inreplace "packages/cli/script/build.ts", "splitting: true,", "splitting: false,"
 
-    # 0001 swaps in @ohos-npm-ports overrides, so bun.lock can't stay frozen
-    system "bun", "install"
+    if OS.ohos?
+      # 0001 swaps in @ohos-npm-ports overrides, so bun.lock can't stay frozen
+      system "bun", "install"
+    else
+      system "bun", "install", "--frozen-lockfile"
+    end
 
     cd "packages/cli" do
       system "bun", "--bun", "./script/build.ts", "--single", "--skip-install"
