@@ -7,7 +7,7 @@ class Doggo < Formula
   head "https://github.com/mr-karan/doggo.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8f42240a083ceee66637c42e3ddd79f0ba8bbabb0dc420ba21d3707472bdaec"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d1d9ccfc194a790e15e1a3343a3ff9b35681f63052bc62bd1fe67bfa8266db4"
   end
 
   depends_on "go" => :build
