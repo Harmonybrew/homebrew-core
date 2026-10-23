@@ -6,7 +6,7 @@ class FirebaseCli < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b60bc4b77075b33ef1f4bf3b784f2e0c75ab42a2e49dc8953e46c70bef1cf042"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "17f38f91740a9ae6981279858df354922f8c7123aa40a45552be7898550f250e"
   end
 
   depends_on "node"
