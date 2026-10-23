@@ -7,8 +7,7 @@ class CargoGenerate < Formula
   head "https://github.com/cargo-generate/cargo-generate.git", branch: "main"
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d210b019610bb4ccb6e23e967783c9aee5941102177130d85086b06a65d27b7c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "93004b9cd638e53330138634bd5e09de52b9fb8dd8c1260ffd460e7fe4f8c01d"
   end
 
   # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
