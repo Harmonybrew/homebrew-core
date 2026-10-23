@@ -1,9 +1,9 @@
 class OhosSdkPreviewer < Formula
   desc "OpenHarmony SDK previewer component"
-  homepage "https://gitcode.com/openharmony"
-  url "https://cidownload.openharmony.cn/version/Master_Version/ohos-sdk-public_ohos/20260330_020501/version-Master_Version-ohos-sdk-public_ohos-20260330_020501-ohos-sdk-public_ohos.tar.gz"
-  version "26.0.0.18"
-  sha256 "191094c9efcc4c0a6874aadaec5a1bf8b16f09f60c8f34a828d4ab0007356248"
+  homepage "https://atomgit.com/openharmony"
+  url "https://repo.huaweicloud.com/openharmony/os/7.0-Release/ohos-sdk-windows_linux-public_20260829.tar.gz"
+  version "26.0.0.38"
+  sha256 "6bf6ae1efe8de0e8bd15ddbd7fac58bcb54d9620262a541b9b219439317a4c42"
   license "Apache-2.0"
 
   bottle do
@@ -18,7 +18,7 @@ class OhosSdkPreviewer < Formula
   depends_on "unzip" => :build
 
   def install
-    cd "ohos" do
+    cd "ohos-sdk/ohos" do
       Dir.glob("previewer-*.zip").each do |zip_file|
         system "unzip", "-q", zip_file
       end
@@ -27,7 +27,7 @@ class OhosSdkPreviewer < Formula
     # This formula packages one component of the SDK, so the content of the
     # `previewer` directory lands at the root of the keg: the prefix of this
     # formula is the SDK `previewer` directory.
-    prefix.install (buildpath/"ohos/previewer").children
+    prefix.install (buildpath/"ohos-sdk/ohos/previewer").children
   end
 
   test do
