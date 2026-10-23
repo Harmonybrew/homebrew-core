@@ -7,7 +7,7 @@ class OhosSdkToolchains < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "206c907c2ec8a6c0b9d4c4d6ea70c3fa62298fa8bface11eda856479ba609ee9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "301c231453690a6163732b54fdff0a6f2f85755e5ef527432ac4070bd0495eea"
   end
 
   # This formula installs a single package of the official SDK, `ohos-sdk`
