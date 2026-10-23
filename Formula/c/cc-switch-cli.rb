@@ -7,7 +7,7 @@ class CcSwitchCli < Formula
   head "https://github.com/SaladDay/cc-switch-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fdb58217b419e22e08ff56dffed8e66a76c44e05a11207672a01bcc281ac541b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb93106db5673c331189bec04781b2f51e923a6e2300cc2276fa0129714945b5"
   end
 
   depends_on "rust" => :build
