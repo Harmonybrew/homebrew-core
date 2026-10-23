@@ -1,14 +1,13 @@
 class MultiGitter < Formula
   desc "Update multiple repositories in with one command"
   homepage "https://github.com/lindell/multi-gitter"
-  url "https://github.com/lindell/multi-gitter/archive/refs/tags/v0.63.1.tar.gz"
-  sha256 "44114005fd83484a9a3f066aff58cc5d75607a6af14796eeb3c90ab45a70c211"
+  url "https://github.com/lindell/multi-gitter/archive/refs/tags/v0.64.0.tar.gz"
+  sha256 "82cbb58888eeba869702ea60b508d964e093da3b14beb5bf1b93e9cd5aa013f1"
   license "Apache-2.0"
   head "https://github.com/lindell/multi-gitter.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9a19d0013d57fad4a02726d6cd8b7afbca418e18b92e1e1e4aec8ed2fa283e9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7e093bc285a0aca1526e3f3b8ab539d1d9e07fe88ba2ae3981fdccce11b9b64a"
   end
 
   depends_on "go" => :build
