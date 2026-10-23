@@ -12,8 +12,7 @@ class Juicefs < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "641065117c9e0d75c084b70465ffb7ebcbf37c292287cf718ac0481a604095c6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a27b88f6c6f79285162f38984f379ab01d975cbe756e8e585ec64f46c9ebb37"
   end
 
   depends_on "go" => :build
