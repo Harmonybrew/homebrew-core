@@ -7,8 +7,7 @@ class MultiGitter < Formula
   head "https://github.com/lindell/multi-gitter.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9a19d0013d57fad4a02726d6cd8b7afbca418e18b92e1e1e4aec8ed2fa283e9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7e093bc285a0aca1526e3f3b8ab539d1d9e07fe88ba2ae3981fdccce11b9b64a"
   end
 
   depends_on "go" => :build
