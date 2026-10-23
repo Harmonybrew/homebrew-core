@@ -141,15 +141,15 @@ diff --git a/src/hotspot/cpu/aarch64/vm_version_aarch64.cpp b/src/hotspot/cpu/aa
 index 659c231464a..c641d1afefc 100644
 --- a/src/hotspot/cpu/aarch64/vm_version_aarch64.cpp
 +++ b/src/hotspot/cpu/aarch64/vm_version_aarch64.cpp
-@@ -462,11 +462,15 @@ void VM_Version::initialize() {
+@@ -497,11 +497,15 @@ void VM_Version::initialize() {
  
-   if (VM_Version::supports_sve2()) {
+   if (supports_sve2()) {
      if (FLAG_IS_DEFAULT(UseSVE)) {
 +#ifndef __OHOS__
        FLAG_SET_DEFAULT(UseSVE, 2);
 +#endif
      }
-   } else if (VM_Version::supports_sve()) {
+   } else if (supports_sve()) {
      if (FLAG_IS_DEFAULT(UseSVE)) {
 +#ifndef __OHOS__
        FLAG_SET_DEFAULT(UseSVE, 1);
@@ -313,14 +313,12 @@ index 2cc0263d291..7980706d68b 100644
    struct passwd pwent;
  
    // Determine the max pwbuf size from sysconf, and hardcode
-@@ -473,6 +486,7 @@ static char* get_user_name(uid_t uid) {
+@@ -492,4 +505,5 @@ static char* get_user_name(uid_t uid) {
  
-   FREE_C_HEAP_ARRAY(char, pwbuf);
+   FREE_C_HEAP_ARRAY(pwbuf);
    return user_name;
 +#endif
  }
- 
- // return the name of the user that owns the process identified by vmid.
 @@ -504,7 +518,9 @@ static char* get_user_name_slow(int vmid, int nspid, TRAPS) {
    char* tmpdirname = (char *)os::get_temp_directory();
  #if defined(LINUX)
@@ -331,7 +329,7 @@ index 2cc0263d291..7980706d68b 100644
  
    // On Linux, if nspid != -1, look in /proc/{vmid}/root/tmp for directories
    // containing nspid, otherwise just look for vmid in /tmp.
-@@ -625,6 +641,13 @@ static char* get_user_name_slow(int vmid, int nspid, TRAPS) {
+@@ -645,6 +661,13 @@ static char* get_user_name_slow(int vmid, int nspid, TRAPS) {
  // return the name of the user that owns the JVM indicated by the given vmid.
  //
  static char* get_user_name(int vmid, int *nspid, TRAPS) {
@@ -345,14 +343,12 @@ index 2cc0263d291..7980706d68b 100644
    char *result = get_user_name_slow(vmid, *nspid, CHECK_NULL);
  
  #if defined(LINUX)
-@@ -637,6 +660,7 @@ static char* get_user_name(int vmid, int *nspid, TRAPS) {
+@@ -657,4 +680,5 @@ static char* get_user_name(int vmid, int *nspid, TRAPS) {
    }
  #endif
    return result;
 +#endif
  }
- 
- // return the file name of the backing store file for the named
 diff --git a/src/hotspot/share/gc/shenandoah/shenandoahArguments.cpp b/src/hotspot/share/gc/shenandoah/shenandoahArguments.cpp
 index c1fa4b964b7..716526291d0 100644
 --- a/src/hotspot/share/gc/shenandoah/shenandoahArguments.cpp
@@ -446,7 +442,7 @@ index 390a4f28477..6a4b33cdd79 100644
          String s = System.getProperty("jdk.lang.Process.launchMechanism");
          if (s == null) {
 +            if ("HarmonyOS".equals(System.getProperty("os.name"))) {
-+                return LaunchMechanism.VFORK;
++                return LaunchMechanism.FORK;
 +            }
              return LaunchMechanism.POSIX_SPAWN;
          }
@@ -510,24 +506,33 @@ index af8870ecf64..87614985078 100644
  
      String socket_path;
      private OperationProperties props = new OperationProperties(VERSION_1); // updated in ctor
-@@ -250,7 +258,7 @@ private File createAttachFile(long pid, long ns_pid) throws AttachNotSupportedEx
+@@ -257,6 +265,6 @@ private File createAttachFile(long pid, long ns_pid) throws AttachNotSupportedEx
      }
  
-     private String findTargetProcessTmpDirectory(long pid, long ns_pid) throws AttachNotSupportedException, IOException {
--        final var procPidRoot = PROC.resolve(Long.toString(pid)).resolve(ROOT_TMP);
-+        final var procPidRoot = rootTmp(pid);
- 
+     private String findTargetProcessTmpDirectory(long pid) throws IOException {
+-        final var tmpOnProcPidRoot = PROC.resolve(Long.toString(pid)).resolve(ROOT_TMP);
++        final var tmpOnProcPidRoot = rootTmp(pid);
+-
++
          /* We need to handle at least 4 different cases:
-          * 1. Caller and target processes share PID namespace and root filesystem (host to host or container to
-@@ -275,7 +283,7 @@ private String findTargetProcessTmpDirectory(long pid, long ns_pid) throws Attac
-          * note that if pid == ns_pid we are in a shared pid ns with the target and may (potentially) share /tmp
-          */
- 
--        return (Files.isWritable(procPidRoot) ? procPidRoot : TMPDIR).toString();
-+        return (Files.isWritable(procPidRoot) ? procPidRoot : tmpdir()).toString();
-     }
- 
-     // Return the inner most namespaced PID if there is one,
+@@ -279,6 +287,6 @@ private String findTargetProcessTmpDirectory(long pid) throws IOException {
+         try {
+             if (Files.isWritable(tmpOnProcPidRoot)) {
+                 return tmpOnProcPidRoot.toString();
+-            } else if (Files.isSameFile(tmpOnProcPidRoot, TMPDIR)) {
+-                return TMPDIR.toString();
++            } else if (Files.isSameFile(tmpOnProcPidRoot, tmpdir())) {
++                return tmpdir().toString();
+             } else {
+@@ -294,7 +302,7 @@ private String findTargetProcessTmpDirectory(long pid, long ns_pid) throws Attac
+                     // We can use /tmp because target process is on same host
+                     // even if we cannot access /proc/<PID>/root.
+                     // The process with capsh/setcap would fall this pattern.
+-                    return TMPDIR.toString();
++                    return tmpdir().toString();
+                 }
+                 // Throw original IOE if target process not found on localhost.
+                 throw ioe;
 @@ -395,6 +403,8 @@ private static boolean checkCatchesAndSendQuitTo(int pid, boolean throwIfNotRead
  
      static native void write(int fd, byte buf[], int off, int bufLen) throws IOException;
