@@ -11,6 +11,10 @@ class Openjdk < Formula
     regex(/^jdk[._-]v?(\d+(?:\.\d+)*)-ga$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "87d95709f30d1d1e2d34cbd21cba4bb66f3c6fa6215220d1791c1de6db86bb95"
+  end
+
   keg_only :shadowed_by_macos
 
   depends_on "autoconf" => :build
