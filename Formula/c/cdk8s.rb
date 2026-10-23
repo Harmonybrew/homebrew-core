@@ -6,7 +6,7 @@ class Cdk8s < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "902f14f64befc507af982b54cf7f13e219523e2f5a335d4a87697e561af6fedd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a1b9d1049ed18b8da3f305c6719badc16f06941a8d4fb377e8efa002d9320ff8"
   end
 
   depends_on "node"
