@@ -7,8 +7,7 @@ class OhosSdk < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef6753c7c4b2a3d760d17774564917ce06bcf632700412c792f51a9731e3d1ae"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "20f84fcf388c4c3da537520d6e78e7e6654fcd1c4958311799ba757212409241"
   end
 
   # The SDK is distributed as one package per component, each of them packaged
