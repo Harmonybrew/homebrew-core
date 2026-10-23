@@ -15,8 +15,7 @@ class Urdfdom < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d18ea26c8a172fc4d45ec755ead7122e28ad78355582f28ecc715dd9bd9731c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4913b35014c1a8ba99f9c78ec4bbe4dacd1d566ea8a7c2dea1f0f50f8f048b5"
   end
 
   depends_on "cmake" => :build
