@@ -4,10 +4,11 @@ class Gokart < Formula
   url "https://github.com/praetorian-inc/gokart/archive/refs/tags/v0.5.1.tar.gz"
   sha256 "81bf1e26531117de4da9b160ede80aa8f6c4d4984cc1d7dea398083b8e232eb7"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/praetorian-inc/gokart.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "596e556228d901f5ed0f05166abd6d909fc1ed50cd546196f6f10e29fc97a789"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e865e74dda1b9bd8501e78c9dc62fbb4416893bbd9c93283afdd0ee90550a002"
   end
 
   deprecate! date: "2024-06-20", because: :repo_archived
