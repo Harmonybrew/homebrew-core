@@ -134,9 +134,9 @@ class Bun < Formula
                 "find_program(_WEBKIT_PROBE_SWIFTC NAMES swiftc)", ""
     end
 
-    return unless OS.ohos?
-
-    system "git", "-C", "vendor/WebKit", "apply", buildpath/"patches/webkit/suspend-resume.patch"
+    if OS.ohos?
+      system "git", "-C", "vendor/WebKit", "apply", buildpath/"patches/webkit/suspend-resume.patch"
+    end
   end
 
   # Based on https://github.com/oven-sh/bun/blob/main/CONTRIBUTING.md#building-webkit-locally--debug-mode-of-jsc
