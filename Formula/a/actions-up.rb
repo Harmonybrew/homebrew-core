@@ -6,8 +6,7 @@ class ActionsUp < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "337ab36d5789aaf05c04102677512ec8cc56ad8c1d19bae4aa7031ec7e9f4515"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a8267963dcb8ad1977fb868864a6c38845db4c543bf992008e251c71120c90d"
   end
 
   depends_on "node"
