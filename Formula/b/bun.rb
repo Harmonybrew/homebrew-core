@@ -26,6 +26,10 @@ class Bun < Formula
     regex(/^bun[._-]v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a82caa78e930b902783efdd50e0a53f9c2ab4e40a38a86382480b43f67101bc"
+  end
+
   depends_on "cmake" => :build
   # Homebrew's system Git fallback replaces stdin, breaking dependency patches.
   depends_on "git" => :build if OS.ohos?
