@@ -1,10 +1,9 @@
 class GitLfs < Formula
   desc "Git extension for versioning large files"
   homepage "https://git-lfs.com/"
-  url "https://github.com/git-lfs/git-lfs/releases/download/v3.8.0/git-lfs-v3.8.0.tar.gz"
-  sha256 "4f75492c6832038fa73d39a45316657208bb6caa23b273451cb4ec2358d42ccb"
+  url "https://github.com/git-lfs/git-lfs/releases/download/v3.8.1/git-lfs-v3.8.1.tar.gz"
+  sha256 "1939307bef808580f7c8954ede7072889d7e76721f5d6fdc4ab110bf907330ab"
   license "MIT"
-  revision 1
   compatibility_version 1
 
   # Upstream creates releases that are sometimes not the latest stable version,
@@ -15,8 +14,7 @@ class GitLfs < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4226e01f3ec8072d5fb371d0b58e1c118eeff32b245bcd1bf38053e14169cc0d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "400a0ad67565640d2d86a778bf031fb66e3719e7d5bbf58e671940a1605db889"
   end
 
   depends_on "asciidoctor" => :build
