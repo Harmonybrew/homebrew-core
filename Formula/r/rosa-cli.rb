@@ -1,8 +1,8 @@
 class RosaCli < Formula
   desc "RedHat OpenShift Service on AWS (ROSA) command-line interface"
   homepage "https://www.openshift.com/products/amazon-openshift"
-  url "https://github.com/openshift/rosa/archive/refs/tags/v1.2.66.tar.gz"
-  sha256 "87098967360fea1e6fcdb3703f1cf6034ca00c57d12e79a97d69bfe5594433a8"
+  url "https://github.com/openshift/rosa/archive/refs/tags/v1.2.67.tar.gz"
+  sha256 "923470271028de4397e416f0aee24dd05be61718869f6a2e0be484110d3b0171"
   license "Apache-2.0"
   head "https://github.com/openshift/rosa.git", branch: "master"
 
@@ -12,7 +12,7 @@ class RosaCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c374a0a138555be146f6644dc6327ca5c46587bc0c1850f99fefd80b2e22a4b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "740b00e6d4748c209e12cebfaab18d7af02b9bdcb384ac8403bb8b68ba6dae03"
   end
 
   depends_on "go" => :build
