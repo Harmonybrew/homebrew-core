@@ -13,7 +13,7 @@ class Libressl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c61c34b02403226174cccb35e4ff690af3c2f2e1cf1448930cb19710cd291c19"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b46270cf59ff9cf4795b5d83250c8e231f032d40bec2b6b1d03ee24d27a33a7d"
   end
 
   head do
