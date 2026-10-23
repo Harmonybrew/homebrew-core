@@ -11,6 +11,10 @@ class Opencode < Formula
     throttle days: 1
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a9643eb4033696b38b2a86436141f1d43b9ea573fd707b69ed99e45bc0602c6"
+  end
+
   depends_on "bun" => :build
   depends_on "python@3.15" => :build
   depends_on "rust" => :build
