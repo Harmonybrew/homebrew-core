@@ -1,8 +1,8 @@
 class JfrogCli < Formula
   desc "Command-line interface for JFrog products"
   homepage "https://docs.jfrog.com/integrations/docs/jfrog-cli"
-  url "https://github.com/jfrog/jfrog-cli/archive/refs/tags/v2.127.0.tar.gz"
-  sha256 "7f04e866303c714552a05f315bbeeb59692a36f2b6220ed2845b90aa2655834a"
+  url "https://github.com/jfrog/jfrog-cli/archive/refs/tags/v2.128.0.tar.gz"
+  sha256 "57bdf75dc610179d8f60160afaf486b92162aeb85bb7fcc52e68aed8be1e0bf3"
   license "Apache-2.0"
   head "https://github.com/jfrog/jfrog-cli.git", branch: "master"
 
@@ -15,7 +15,7 @@ class JfrogCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4314d83ca67bc165aa058b2fe610076520c7462bf42b8f280d2ce691f211843"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "644ee2f0b3ed2101fc276346520c4d24b46ef5c97be32d2025ce32cf314dbc93"
   end
 
   depends_on "go" => :build
