@@ -1,5 +1,5 @@
 diff --git a/src/install_jsc/npm_jsc.rs b/src/install_jsc/npm_jsc.rs
-index 81ac3831bf..c7e75ded6d 100644
+index 81ac3831bf2..c7e75ded6dd 100644
 --- a/src/install_jsc/npm_jsc.rs
 +++ b/src/install_jsc/npm_jsc.rs
 @@ -112,7 +112,8 @@ fn js_parse_manifest(global: &JSGlobalObject, frame: &CallFrame) -> JsResult<JSV

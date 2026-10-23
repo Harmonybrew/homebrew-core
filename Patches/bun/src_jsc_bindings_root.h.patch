@@ -1,5 +1,5 @@
 diff --git a/src/jsc/bindings/root.h b/src/jsc/bindings/root.h
-index 3c62835feb..f4838dee85 100644
+index 3c62835febc..f4838dee85f 100644
 --- a/src/jsc/bindings/root.h
 +++ b/src/jsc/bindings/root.h
 @@ -75,6 +75,12 @@

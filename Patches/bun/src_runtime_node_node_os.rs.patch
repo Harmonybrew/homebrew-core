@@ -1,8 +1,8 @@
 diff --git a/src/runtime/node/node_os.rs b/src/runtime/node/node_os.rs
-index 4ce266374c..17ed49afc6 100644
+index c34d8443ffa..f8e4d880345 100644
 --- a/src/runtime/node/node_os.rs
 +++ b/src/runtime/node/node_os.rs
-@@ -724,6 +724,11 @@ mod _impl {
+@@ -619,6 +619,11 @@ mod _impl {
              let _ = using_heap;
  
              if ret != 0 {
@@ -14,7 +14,7 @@ index 4ce266374c..17ed49afc6 100644
                  return Err(global.throw_value(
                      bun_sys::Error::from_code(
                          // `ret` is a libc errno; a code outside the table is `EUNKNOWN`.
-@@ -737,12 +742,17 @@ mod _impl {
+@@ -632,12 +637,17 @@ mod _impl {
              if result.is_null() {
                  // bionic has no passwd entries for app uids; with HOME also unset
                  // (zygote/run-as), return a usable default rather than throwing.

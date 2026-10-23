@@ -1,8 +1,8 @@
 diff --git a/src/event_loop/SpawnSyncEventLoop.rs b/src/event_loop/SpawnSyncEventLoop.rs
-index e3406117c5..81e8868c2f 100644
+index 72bced0eabb..09913762739 100644
 --- a/src/event_loop/SpawnSyncEventLoop.rs
 +++ b/src/event_loop/SpawnSyncEventLoop.rs
-@@ -377,8 +377,15 @@ impl SpawnSyncEventLoop {
+@@ -371,8 +371,15 @@ impl PreparedSpawnSyncEventLoop<'_> {
          let duration_storage: Option<Timespec>;
          let duration: Option<&Timespec> = match timeout {
              Some(ts) => {

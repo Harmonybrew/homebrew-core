@@ -1,8 +1,8 @@
 diff --git a/src/runtime/api/js_bundle_completion_task.rs b/src/runtime/api/js_bundle_completion_task.rs
-index 21d9700574..47aa2095c4 100644
+index 339e444a43e..33e0613539b 100644
 --- a/src/runtime/api/js_bundle_completion_task.rs
 +++ b/src/runtime/api/js_bundle_completion_task.rs
-@@ -439,6 +439,14 @@ impl JSBundleCompletionTask {
+@@ -487,6 +487,14 @@ impl JSBundleCompletionTask {
              let entry = &mut output_files[entry_point_index];
              entry.dest_path.clone_from(&full_outfile_path);
              entry.is_executable = true;

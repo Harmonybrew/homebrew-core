@@ -1,8 +1,8 @@
 diff --git a/src/js/node/child_process.ts b/src/js/node/child_process.ts
-index 29eee5b7b3..332266d1b5 100644
+index 23ef6489fb5..a252520964f 100644
 --- a/src/js/node/child_process.ts
 +++ b/src/js/node/child_process.ts
-@@ -572,6 +572,7 @@ function spawnSync(file, args, options) {
+@@ -600,6 +600,7 @@ function spawnSync(file, args, options?): SpawnSyncResult {
        cwd: options.cwd || undefined,
        stdio: bunStdio,
        detached: options.detached,
@@ -10,7 +10,7 @@ index 29eee5b7b3..332266d1b5 100644
        uid: options.uid,
        gid: options.gid,
        cgroup: options.cgroup,
-@@ -1415,6 +1416,7 @@ class ChildProcess extends EventEmitter {
+@@ -1470,6 +1471,7 @@ class ChildProcess extends EventEmitter {
          cwd: options.cwd || undefined,
          env: env,
          detached: typeof detachedOption !== "undefined" ? !!detachedOption : false,

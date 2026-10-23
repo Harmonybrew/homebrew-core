@@ -1,6 +1,6 @@
 diff --git a/src/ohos_sign/Cargo.toml b/src/ohos_sign/Cargo.toml
 new file mode 100644
-index 0000000000..fa5881dfeb
+index 00000000000..fa5881dfeb7
 --- /dev/null
 +++ b/src/ohos_sign/Cargo.toml
 @@ -0,0 +1,7 @@

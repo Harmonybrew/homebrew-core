@@ -1,5 +1,5 @@
 diff --git a/src/sys/linux_syscall.rs b/src/sys/linux_syscall.rs
-index ae5cc00417..bdf3925b48 100644
+index 675dfdd6f2d..2d22859dca3 100644
 --- a/src/sys/linux_syscall.rs
 +++ b/src/sys/linux_syscall.rs
 @@ -18,6 +18,8 @@
@@ -222,10 +222,10 @@ index ae5cc00417..bdf3925b48 100644
  /// EINTR-retry a rustix call.
  #[inline(always)]
  fn retry<T>(mut f: impl FnMut() -> rustix::io::Result<T>) -> Result<T, i32> {
-@@ -91,6 +297,10 @@ pub(crate) fn openat(dir: Fd, path: &ZStr, flags: i32, mode: Mode) -> Result<Fd,
- 
- #[inline]
- pub(crate) fn openat2_beneath(dir: Fd, path: &ZStr, flags: i32, mode: Mode) -> Result<Fd, i32> {
+@@ -108,6 +314,10 @@ pub(crate) fn openat2_beneath(dir: Fd, path: &ZStr, flags: i32, mode: Mode) -> R
+     if is_android_kernel() {
+         return Err(libc::ENOSYS);
+     }
 +    #[cfg(target_env = "ohos")]
 +    if !supports_openat2() {
 +        return Err(libc::ENOSYS);
@@ -233,10 +233,10 @@ index ae5cc00417..bdf3925b48 100644
      let oflags = rustix::fs::OFlags::from_bits_retain(flags as u32);
      let mode = rustix::fs::Mode::from_raw_mode(mode);
      let dir = dir.as_borrowed_fd();
-@@ -108,6 +318,10 @@ pub(crate) fn openat2_beneath(dir: Fd, path: &ZStr, flags: i32, mode: Mode) -> R
- 
- #[inline]
- pub(crate) fn openat2_in_root(dir: Fd, path: &ZStr, flags: i32, mode: Mode) -> Result<Fd, i32> {
+@@ -128,6 +338,10 @@ pub(crate) fn openat2_in_root(dir: Fd, path: &ZStr, flags: i32, mode: Mode) -> R
+     if is_android_kernel() {
+         return Err(libc::ENOSYS);
+     }
 +    #[cfg(target_env = "ohos")]
 +    if !supports_openat2() {
 +        return Err(libc::ENOSYS);
@@ -244,7 +244,7 @@ index ae5cc00417..bdf3925b48 100644
      let oflags = rustix::fs::OFlags::from_bits_retain(flags as u32);
      let mode = rustix::fs::Mode::from_raw_mode(mode);
      let dir = dir.as_borrowed_fd();
-@@ -123,6 +337,254 @@ pub(crate) fn openat2_in_root(dir: Fd, path: &ZStr, flags: i32, mode: Mode) -> R
+@@ -143,6 +357,254 @@ pub(crate) fn openat2_in_root(dir: Fd, path: &ZStr, flags: i32, mode: Mode) -> R
      .map(own_fd)
  }
  

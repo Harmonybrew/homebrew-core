@@ -1,6 +1,8 @@
+diff --git a/src/io/posix_event_loop.rs b/src/io/posix_event_loop.rs
+index d3c93569769..b043e32a3a0 100644
 --- a/src/io/posix_event_loop.rs
 +++ b/src/io/posix_event_loop.rs
-@@ -381,19 +381,25 @@
+@@ -381,19 +381,25 @@ impl FilePoll {
      // put back via `Store::put`; Drop would be wrong here.
      pub fn deinit(&mut self) {
          let ctx = get_vm_ctx(self.allocator_type);
@@ -30,7 +32,7 @@
  
          self.owner.clear();
          let was_ever_registered = self.flags.contains(Flags::WasEverRegistered);
-@@ -413,7 +419,7 @@
+@@ -413,7 +419,7 @@ impl FilePoll {
      }
  
      pub fn deinit_with_vm(&mut self, vm: EventLoopCtx) {
@@ -39,7 +41,7 @@
      }
  
      pub fn is_registered(&self) -> bool {
-@@ -657,12 +663,30 @@
+@@ -657,12 +663,30 @@ impl FilePoll {
              };
  
              // SAFETY: FFI syscall; `event` is a stack-local valid for the call.
@@ -71,7 +73,7 @@
          }
          #[cfg(target_os = "macos")]
          {
-@@ -864,7 +888,7 @@
+@@ -864,7 +888,7 @@ impl FilePoll {
      }
  
      pub fn unregister(&mut self, loop_: &mut Loop, force_unregister: bool) -> sys::Result<()> {
@@ -80,7 +82,7 @@
      }
  
      pub(crate) fn unregister_with_fd(
-@@ -872,6 +896,7 @@
+@@ -872,6 +896,7 @@ impl FilePoll {
          loop_: &mut Loop,
          fd: Fd,
          force_unregister: bool,
@@ -88,7 +90,7 @@
      ) -> sys::Result<()> {
          // Note: compute the syscall result first, then unconditionally
          // deactivate. Avoids a raw-pointer scopeguard.
-@@ -881,7 +906,7 @@
+@@ -881,7 +906,7 @@ impl FilePoll {
              target_os = "macos",
              target_os = "freebsd"
          ))]
@@ -97,7 +99,7 @@
          #[cfg(not(any(
              target_os = "linux",
              target_os = "android",
-@@ -889,7 +914,7 @@
+@@ -889,7 +914,7 @@ impl FilePoll {
              target_os = "freebsd"
          )))]
          let result: sys::Result<()> = {
@@ -106,7 +108,7 @@
              sys::Result::Ok(())
          };
          self.deactivate(loop_);
-@@ -907,8 +932,16 @@
+@@ -907,8 +932,16 @@ impl FilePoll {
          loop_: &mut Loop,
          fd: Fd,
          force_unregister: bool,
@@ -123,7 +125,7 @@
  
          let registered = self.flags.contains(Flags::PollReadable)
              || self.flags.contains(Flags::PollWritable)
-@@ -969,17 +1002,20 @@
+@@ -969,17 +1002,20 @@ impl FilePoll {
  
          #[cfg(any(target_os = "linux", target_os = "android"))]
          {
@@ -154,7 +156,7 @@
              }
          }
          #[cfg(target_os = "macos")]
-@@ -1218,10 +1254,283 @@
+@@ -1218,10 +1254,283 @@ pub enum Flags {
  
      Socket,
      Tty,

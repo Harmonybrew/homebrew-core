@@ -1,6 +1,6 @@
 diff --git a/patches/tinycc/tccgen.c.patch b/patches/tinycc/tccgen.c.patch
 new file mode 100644
-index 0000000000..3734b9fb24
+index 00000000000..3734b9fb246
 --- /dev/null
 +++ b/patches/tinycc/tccgen.c.patch
 @@ -0,0 +1,26 @@

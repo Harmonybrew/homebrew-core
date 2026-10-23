@@ -1,6 +1,8 @@
+diff --git a/packages/bun-usockets/src/eventing/epoll_kqueue.c b/packages/bun-usockets/src/eventing/epoll_kqueue.c
+index 6e603ba7bed..3f42946cf13 100644
 --- a/packages/bun-usockets/src/eventing/epoll_kqueue.c
 +++ b/packages/bun-usockets/src/eventing/epoll_kqueue.c
-@@ -107,7 +107,12 @@
+@@ -107,7 +107,12 @@ void us_internal_poll_set_type(struct us_poll_t *p, int poll_type) {
  #include <errno.h>
  #include <limits.h>
  
@@ -13,7 +15,7 @@
  
  #ifndef SYS_epoll_pwait2
  // It's consistent on multiple architectures
-@@ -517,7 +522,19 @@
+@@ -517,7 +522,19 @@ void us_loop_run_bun_tick(struct us_loop_t *loop, const struct timespec* timeout
       * Only on a tick that really parks: there is no time to sweep in a poll that returns at once.
       * With no scavenger to hand off to, fall back to sweeping inline, rate-limited, because doing
       * it between ticks is what we are avoiding. */

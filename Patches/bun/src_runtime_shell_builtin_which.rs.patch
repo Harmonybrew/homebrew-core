@@ -1,5 +1,5 @@
 diff --git a/src/runtime/shell/builtin/which.rs b/src/runtime/shell/builtin/which.rs
-index 9d53713b2f..9c050423a9 100644
+index 27a3e606443..4123ccc2be4 100644
 --- a/src/runtime/shell/builtin/which.rs
 +++ b/src/runtime/shell/builtin/which.rs
 @@ -179,7 +179,7 @@ impl Which {

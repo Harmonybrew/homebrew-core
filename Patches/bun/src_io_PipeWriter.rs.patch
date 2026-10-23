@@ -1,8 +1,8 @@
 diff --git a/src/io/PipeWriter.rs b/src/io/PipeWriter.rs
-index 70bee1bbd4..d89580d3b7 100644
+index 4c9688d87a8..124acf38686 100644
 --- a/src/io/PipeWriter.rs
 +++ b/src/io/PipeWriter.rs
-@@ -136,6 +136,46 @@ pub trait PosixPipeWriter {
+@@ -167,6 +167,46 @@ pub trait PosixPipeWriter {
                      self_addr,
                      poll.is_registered()
                  );
@@ -49,7 +49,7 @@ index 70bee1bbd4..d89580d3b7 100644
              }
              return;
          }
-@@ -705,6 +745,16 @@ impl<Parent: PosixStreamingWriterParent> PosixStreamingWriter<Parent> {
+@@ -786,6 +826,16 @@ impl<Parent: PosixStreamingWriterParent> PosixStreamingWriter<Parent> {
          self.handle.get_poll()
      }
  

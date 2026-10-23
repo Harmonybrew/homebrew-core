@@ -1,5 +1,5 @@
 diff --git a/src/jsc/bindings/bun-spawn.cpp b/src/jsc/bindings/bun-spawn.cpp
-index be91f7791c..907687441e 100644
+index 74caf034111..93a725b606c 100644
 --- a/src/jsc/bindings/bun-spawn.cpp
 +++ b/src/jsc/bindings/bun-spawn.cpp
 @@ -5,6 +5,7 @@
@@ -49,9 +49,9 @@ index be91f7791c..907687441e 100644
      // Create a pipe for child-to-parent error communication.
      // The write end has O_CLOEXEC so it's automatically closed on successful exec.
      // If exec fails, child writes errno to the pipe.
-@@ -248,12 +254,14 @@ extern "C" ssize_t posix_spawn_bun(
- 
-     sigfillset(&blockall);
+@@ -265,12 +271,14 @@ extern "C" ssize_t posix_spawn_bun(
+     sigdelset(&blockall, SIGSYS);
+ #endif
      sigprocmask(SIG_SETMASK, &blockall, &oldmask);
 -#if !OS(ANDROID)
 +#if !OS(ANDROID) && !defined(__OHOS__)
@@ -66,7 +66,7 @@ index be91f7791c..907687441e 100644
      // The vfork child shares this mm, and set*id in the child resets the
      // mm-wide "dumpable" flag to /proc/sys/fs/suid_dumpable (commit_creds).
      // Save it so the parent can restore it once vfork returns, like Go's
-@@ -261,10 +269,17 @@ extern "C" ssize_t posix_spawn_bun(
+@@ -278,10 +286,17 @@ extern "C" ssize_t posix_spawn_bun(
      int saved_dumpable = (request->set_uid || request->set_gid) ? prctl(PR_GET_DUMPABLE, 0, 0, 0, 0) : -1;
      volatile bool cgroup_failed = false;
      bool join_cgroup_in_child = false;
@@ -85,7 +85,7 @@ index be91f7791c..907687441e 100644
      const auto childFailed = [&]() -> ssize_t {
          int err = errno;
          // Write errno to pipe so parent can read it
-@@ -300,13 +315,26 @@ extern "C" ssize_t posix_spawn_bun(
+@@ -322,13 +337,26 @@ extern "C" ssize_t posix_spawn_bun(
          }
  
  #if OS(LINUX)
@@ -114,7 +114,7 @@ index be91f7791c..907687441e 100644
              }
              close(procs);
          }
-@@ -448,7 +476,36 @@ extern "C" ssize_t posix_spawn_bun(
+@@ -469,7 +497,36 @@ extern "C" ssize_t posix_spawn_bun(
          if (!envp)
              envp = environ;
  
@@ -150,8 +150,8 @@ index be91f7791c..907687441e 100644
 +        if (current_max_fd < 2) current_max_fd = 2;
          closeRangeOrLoop(current_max_fd + 1, INT_MAX, true);
  
-         if (execve(path, argv, envp) == -1) {
-@@ -460,7 +517,7 @@ extern "C" ssize_t posix_spawn_bun(
+         // The caller's mask may block SIGSYS, so apply it after close_range().
+@@ -486,7 +543,7 @@ extern "C" ssize_t posix_spawn_bun(
          return -1;
      };
  
@@ -160,7 +160,7 @@ index be91f7791c..907687441e 100644
      if (request->cgroup_fd >= 0 && clone3Unavailable.load(std::memory_order_relaxed)) {
          join_cgroup_in_child = true;
      } else if (request->cgroup_fd >= 0) {
-@@ -505,6 +562,10 @@ extern "C" ssize_t posix_spawn_bun(
+@@ -531,6 +588,10 @@ extern "C" ssize_t posix_spawn_bun(
      // Linux permits the setup we need (setsid, ioctl, dup2, ...) before exec.
      if (child == -1 && !cgroup_failed) {
          child = vfork();
@@ -171,7 +171,7 @@ index be91f7791c..907687441e 100644
          if (child == 0) {
              return startChild();
          }
-@@ -520,8 +581,8 @@ extern "C" ssize_t posix_spawn_bun(
+@@ -546,8 +607,8 @@ extern "C" ssize_t posix_spawn_bun(
      }
  #endif
  
@@ -182,7 +182,7 @@ index be91f7791c..907687441e 100644
      // Parent: close write end
      close(errpipe[1]);
  
-@@ -566,7 +627,11 @@ extern "C" ssize_t posix_spawn_bun(
+@@ -592,7 +653,11 @@ extern "C" ssize_t posix_spawn_bun(
      // Linux vfork() path: parent resumes after child calls exec or _exit
      // We can detect exec failure via the volatile child_errno variable
      if (child != -1) {
@@ -195,7 +195,7 @@ index be91f7791c..907687441e 100644
              // Child failed to exec - it set child_errno and called _exit()
              // Reap the zombie child process
              wait4(child, NULL, 0, NULL);
-@@ -579,7 +644,7 @@ extern "C" ssize_t posix_spawn_bun(
+@@ -605,7 +670,7 @@ extern "C" ssize_t posix_spawn_bun(
              }
          }
      } else {
@@ -204,7 +204,7 @@ index be91f7791c..907687441e 100644
          res = errno;
      }
      // Negative: joining the cgroup failed, not the spawn proper.
-@@ -595,7 +660,7 @@ extern "C" ssize_t posix_spawn_bun(
+@@ -621,7 +686,7 @@ extern "C" ssize_t posix_spawn_bun(
  #endif
  
      sigprocmask(SIG_SETMASK, &oldmask, 0);

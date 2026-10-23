@@ -1,6 +1,6 @@
 diff --git a/src/ohos_sign/src/selfsign.rs b/src/ohos_sign/src/selfsign.rs
 new file mode 100644
-index 0000000000..bd058fd0fa
+index 00000000000..bd058fd0fa6
 --- /dev/null
 +++ b/src/ohos_sign/src/selfsign.rs
 @@ -0,0 +1,682 @@

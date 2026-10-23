@@ -1,8 +1,8 @@
 diff --git a/src/install_types/resolver_hooks.rs b/src/install_types/resolver_hooks.rs
-index 53afb6708e..5693a16afa 100644
+index 390a52060dd..964e31d45ff 100644
 --- a/src/install_types/resolver_hooks.rs
 +++ b/src/install_types/resolver_hooks.rs
-@@ -805,6 +805,12 @@ impl OperatingSystem {
+@@ -806,6 +806,12 @@ impl OperatingSystem {
      pub(crate) const SUNOS: u16 = 1 << 6;
      pub const WIN32: u16 = 1 << 7;
      pub(crate) const ANDROID: u16 = 1 << 8;
@@ -15,7 +15,7 @@ index 53afb6708e..5693a16afa 100644
  
      pub const ALL_VALUE: u16 = Self::AIX
          | Self::DARWIN
-@@ -813,10 +819,22 @@ impl OperatingSystem {
+@@ -814,10 +820,22 @@ impl OperatingSystem {
          | Self::OPENBSD
          | Self::SUNOS
          | Self::WIN32
@@ -41,7 +41,7 @@ index 53afb6708e..5693a16afa 100644
      #[cfg(target_os = "android")]
      pub const CURRENT: Self = Self(Self::ANDROID);
      #[cfg(target_os = "macos")]
-@@ -852,8 +870,9 @@ impl OperatingSystem {
+@@ -845,8 +863,9 @@ impl OperatingSystem {
  }
  
  negatable_names! { OperatingSystem: u16, OPERATING_SYSTEM_NAMES => [

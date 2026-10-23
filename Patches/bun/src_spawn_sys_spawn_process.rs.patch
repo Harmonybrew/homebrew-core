@@ -1,5 +1,5 @@
 diff --git a/src/spawn_sys/spawn_process.rs b/src/spawn_sys/spawn_process.rs
-index f488edd2c6..f25aaa4b62 100644
+index d1cc73ec037..94168dddc15 100644
 --- a/src/spawn_sys/spawn_process.rs
 +++ b/src/spawn_sys/spawn_process.rs
 @@ -2,7 +2,7 @@
@@ -11,7 +11,7 @@ index f488edd2c6..f25aaa4b62 100644
  use core::ffi::CStr;
  use core::ffi::c_char;
  #[cfg(target_os = "macos")]
-@@ -459,6 +459,9 @@ impl PosixStdio {
+@@ -450,6 +450,9 @@ impl PosixStdio {
  
  #[derive(Default)]
  pub struct PosixSpawnResult {
@@ -19,9 +19,9 @@ index f488edd2c6..f25aaa4b62 100644
 +    pub new_process_group: bool,
 +
      pub pid: PidT,
+     #[cfg(any(target_os = "linux", target_os = "android"))]
      pub pidfd: Option<PidFdType>,
-     pub stdin: Option<Fd>,
-@@ -737,7 +740,7 @@ pub unsafe fn spawn_process_posix(
+@@ -758,7 +761,7 @@ pub unsafe fn spawn_process_posix(
  
      // The label is only referenced from the Linux memfd fast-path below.
      #[cfg_attr(
@@ -30,7 +30,7 @@ index f488edd2c6..f25aaa4b62 100644
          allow(unused_labels)
      )]
      'stdio: for i in 0..3usize {
-@@ -778,7 +781,12 @@ pub unsafe fn spawn_process_posix(
+@@ -801,7 +804,12 @@ pub unsafe fn spawn_process_posix(
                  actions.open(fileno, path, flag | bun_sys::O::CREAT as u32, 0o664)?;
              }
              PosixStdio::Buffer => {
@@ -44,7 +44,7 @@ index f488edd2c6..f25aaa4b62 100644
                  'use_memfd: {
                      if !options.stream && i > 0 && bun_sys::can_use_memfd() {
                          // use memfd if we can
-@@ -978,6 +986,7 @@ pub unsafe fn spawn_process_posix(
+@@ -1022,6 +1030,7 @@ pub unsafe fn spawn_process_posix(
              return Ok(Err(err));
          }
          Ok(pid) => {

@@ -1,6 +1,6 @@
 diff --git a/patches/webkit/suspend-resume.patch b/patches/webkit/suspend-resume.patch
 new file mode 100644
-index 0000000000..418a4c024d3bd4a855f2ab85d8ccec4a3f0915ff
+index 00000000000..418a4c024d3
 --- /dev/null
 +++ b/patches/webkit/suspend-resume.patch
 @@ -0,0 +1,72 @@
@@ -9,7 +9,7 @@ index 0000000000..418a4c024d3bd4a855f2ab85d8ccec4a3f0915ff
 +@@ -121,6 +121,26 @@
 +         while (sem_wait(&m_platformSemaphore) == -1 && errno == EINTR) { }
 +     }
-+ 
++
 ++#if defined(__OHOS__)
 ++    // Bounded wait: returns false on timeout so the suspender can resend the
 ++    // signal instead of waiting forever for a wake-up that never comes.
@@ -34,7 +34,7 @@ index 0000000000..418a4c024d3bd4a855f2ab85d8ccec4a3f0915ff
 +     {
 +         sem_post(&m_platformSemaphore);
 +@@ -227,6 +247,20 @@
-+ 
++
 +     // Reaching here, sigThreadSuspendResume is blocked in this handler (this is configured by sigaction's sa_mask).
 +     // So before calling sigsuspend, sigThreadSuspendResume to this thread is deferred. This ensures that the handler is not executed recursively.
 ++#if defined(__OHOS__)
@@ -60,7 +60,7 @@ index 0000000000..418a4c024d3bd4a855f2ab85d8ccec4a3f0915ff
 +         sigsuspend(&blockedSignalSet);
 ++#endif
 +     clearSuspendResumeRequest();
-+ 
++
 +     thread->m_platformRegisters = nullptr;
 +@@ -663,7 +698,13 @@
 +                 clearSuspendResumeRequest();

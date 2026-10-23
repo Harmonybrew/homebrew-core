@@ -1,5 +1,5 @@
 diff --git a/src/runtime/shell/builtin/echo.rs b/src/runtime/shell/builtin/echo.rs
-index 625863a9b7..ed1f368859 100644
+index 609caab921c..ea87c1e86f1 100644
 --- a/src/runtime/shell/builtin/echo.rs
 +++ b/src/runtime/shell/builtin/echo.rs
 @@ -113,7 +113,7 @@ impl Echo {

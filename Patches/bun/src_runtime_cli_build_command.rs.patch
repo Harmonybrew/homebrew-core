@@ -1,8 +1,8 @@
 diff --git a/src/runtime/cli/build_command.rs b/src/runtime/cli/build_command.rs
-index a175206c57..245e759ed8 100644
+index 02697be0553..a3c7a03d8b3 100644
 --- a/src/runtime/cli/build_command.rs
 +++ b/src/runtime/cli/build_command.rs
-@@ -1023,6 +1023,30 @@ impl BuildCommand {
+@@ -981,6 +981,30 @@ impl BuildCommand {
                      }
                  }
  

@@ -1,9 +1,12 @@
+diff --git a/src/runtime/webcore/blob/copy_file.rs b/src/runtime/webcore/blob/copy_file.rs
+index e41579856cd..01208621884 100644
 --- a/src/runtime/webcore/blob/copy_file.rs
 +++ b/src/runtime/webcore/blob/copy_file.rs
-@@ -340,6 +340,22 @@
+@@ -339,6 +339,22 @@ impl CopyFile {
+         }
      }
  
-     #[cfg(any(target_os = "linux", target_os = "android"))]
++    #[cfg(any(target_os = "linux", target_os = "android"))]
 +    fn do_fifo_copy(&mut self, clear_append: bool) {
 +        #[cfg(target_env = "ohos")]
 +        if !bun_sys::supports_fifo_splice() {
@@ -19,11 +22,10 @@
 +        }
 +    }
 +
-+    #[cfg(any(target_os = "linux", target_os = "android"))]
+     #[cfg(any(target_os = "linux", target_os = "android"))]
      pub(crate) fn do_copy_file_range<const USE: TryWith, const CLEAR_APPEND_IF_INVALID: bool>(
          &mut self,
-     ) -> Result<(), crate::Error> {
-@@ -830,9 +846,9 @@
+@@ -830,9 +846,9 @@ impl CopyFile {
                  && bun_sys::S::ISFIFO(self.destination_file_store.mode as _)
              {
                  if self.destination_file_store.is_atty.unwrap_or(false) {

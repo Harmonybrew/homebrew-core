@@ -1,9 +1,9 @@
 diff --git a/src/uws_sys/libuwsockets.cpp b/src/uws_sys/libuwsockets.cpp
-index 5c1e40665e..77e895e8ef 100644
+index 8d1faf19eba..f02041b1603 100644
 --- a/src/uws_sys/libuwsockets.cpp
 +++ b/src/uws_sys/libuwsockets.cpp
-@@ -35,6 +35,17 @@ extern "C"
-     loopData->updateDate();
+@@ -118,6 +118,17 @@ extern "C"
+     ((uWS::Loop *) loop)->flushPendingWrites();
    }
  
 +  // posix_event_loop's epoll-rearm watchdog: registers a per-iteration post

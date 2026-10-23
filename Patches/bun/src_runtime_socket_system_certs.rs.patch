@@ -1,8 +1,8 @@
 diff --git a/src/runtime/socket/system_certs.rs b/src/runtime/socket/system_certs.rs
-index 325cb4b27e..cb88bcc2ce 100644
+index a2c9c3c43f5..6fca80769a5 100644
 --- a/src/runtime/socket/system_certs.rs
 +++ b/src/runtime/socket/system_certs.rs
-@@ -26,6 +26,7 @@ const WELL_KNOWN_BUNDLES: &[&[u8]] = &[
+@@ -28,6 +28,7 @@ const WELL_KNOWN_BUNDLES: &[&[u8]] = &[
      b"/etc/ssl/cert.pem",                  // Alpine, FreeBSD
      b"/usr/local/etc/openssl/cert.pem",
      b"/usr/local/share/ca-certificates/ca-certificates.crt",
@@ -10,7 +10,7 @@ index 325cb4b27e..cb88bcc2ce 100644
  ];
  
  #[cfg(not(target_os = "android"))]
-@@ -48,6 +49,7 @@ const WELL_KNOWN_DIRS: &[&[u8]] = &[
+@@ -50,6 +51,7 @@ const WELL_KNOWN_DIRS: &[&[u8]] = &[
      b"/apex/com.android.conscrypt/cacerts",
      b"/system/etc/security/cacerts",
      b"/data/misc/user/0/cacerts-added",

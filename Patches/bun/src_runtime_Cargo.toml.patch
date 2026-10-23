@@ -1,8 +1,8 @@
 diff --git a/src/runtime/Cargo.toml b/src/runtime/Cargo.toml
-index 386634671a..a6ef43da4a 100644
+index a1e652b8d6f..bdc50c749b9 100644
 --- a/src/runtime/Cargo.toml
 +++ b/src/runtime/Cargo.toml
-@@ -117,3 +117,5 @@ bun_css_jsc.workspace = true
+@@ -120,3 +120,5 @@ bun_css_jsc.workspace = true
  
  [features]
  default = []

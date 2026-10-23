@@ -1,8 +1,8 @@
 diff --git a/src/runtime/node/path_watcher.rs b/src/runtime/node/path_watcher.rs
-index fe5fb0f9b7..d2831efd8d 100644
+index cc22c8a8717..bb66d494c1f 100644
 --- a/src/runtime/node/path_watcher.rs
 +++ b/src/runtime/node/path_watcher.rs
-@@ -881,6 +881,96 @@ impl Linux {
+@@ -947,6 +947,96 @@ impl Linux {
          watcher.platform.wds.clear();
      }
  
@@ -99,7 +99,7 @@ index fe5fb0f9b7..d2831efd8d 100644
      fn thread_main(manager: &'static PathWatcherManager) {
          use bun_sys::linux::IN;
          Output::Source::configure_named_thread(zstr!("fs.watch"));
-@@ -931,7 +1021,8 @@ impl Linux {
+@@ -997,7 +1087,8 @@ impl Linux {
                      return;
                  }
              }
@@ -109,7 +109,7 @@ index fe5fb0f9b7..d2831efd8d 100644
              if n == 0 {
                  continue;
              }
-@@ -1020,18 +1111,58 @@ impl Linux {
+@@ -1086,18 +1177,58 @@ impl Linux {
                  };
  
                  let is_dir_child = ev.mask & IN::ISDIR != 0;

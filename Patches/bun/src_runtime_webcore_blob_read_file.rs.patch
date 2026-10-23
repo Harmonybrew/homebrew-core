@@ -1,6 +1,8 @@
+diff --git a/src/runtime/webcore/blob/read_file.rs b/src/runtime/webcore/blob/read_file.rs
+index e37f1b844e2..24b6b077ab1 100644
 --- a/src/runtime/webcore/blob/read_file.rs
 +++ b/src/runtime/webcore/blob/read_file.rs
-@@ -306,6 +306,14 @@
+@@ -306,6 +306,14 @@ pub(crate) struct ReadFile {
      pub(crate) could_block: bool,
      pub(crate) close_after_io: bool,
      pub(crate) state: AtomicU8, // ClosingState
@@ -15,7 +17,7 @@
  }
  
  bun_threading::intrusive_work_task!(ReadFile, task);
-@@ -400,6 +408,7 @@
+@@ -400,6 +408,7 @@ impl ReadFile {
              could_block: false,
              close_after_io: false,
              state: AtomicU8::new(ClosingState::Running as u8),
@@ -23,7 +25,7 @@
          };
          Ok(read_file)
      }
-@@ -407,7 +416,61 @@
+@@ -407,7 +416,61 @@ impl ReadFile {
      #[cfg(not(windows))]
      pub(crate) const IO_TAG: io::Tag = io::Tag::ReadFile;
  
@@ -85,7 +87,7 @@
          bloblog!("ReadFile.onReady");
          #[cfg(not(windows))]
          if !self.io_parking.fire() {
-@@ -425,6 +488,10 @@
+@@ -425,6 +488,10 @@ impl ReadFile {
              self.close_after_io = self.io_request.scheduled;
          }
  
@@ -96,7 +98,7 @@
          WorkPool::schedule(&raw mut self.task);
      }
  
-@@ -797,6 +864,7 @@
+@@ -809,6 +876,7 @@ impl ReadFile {
              }
          }
  
@@ -104,7 +106,7 @@
          self.do_read_loop();
      }
  
-@@ -896,6 +964,9 @@
+@@ -908,6 +976,9 @@ impl ReadFile {
                      self.buffer = buffer;
                      self.wait_for_readable();
  

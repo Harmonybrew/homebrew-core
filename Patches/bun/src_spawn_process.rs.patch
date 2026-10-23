@@ -1,6 +1,8 @@
+diff --git a/src/spawn/process.rs b/src/spawn/process.rs
+index 8235db3b16e..e23c00145fc 100644
 --- a/src/spawn/process.rs
 +++ b/src/spawn/process.rs
-@@ -117,6 +117,9 @@
+@@ -117,6 +117,9 @@ fn call_exit_handler(
  // handles `poller.deinit()`.
  #[derive(bun_ptr::ThreadSafeRefCounted)]
  pub struct Process {
@@ -10,7 +12,7 @@
      pub pid: PidT,
      #[cfg(any(target_os = "linux", target_os = "android"))]
      pub(crate) pidfd: PidFdType,
-@@ -286,6 +289,7 @@
+@@ -286,6 +289,7 @@ impl Process {
          bun_core::heap::into_raw(Box::new(Process {
              ref_count: bun_ptr::ThreadSafeRefCount::init(),
              pid: posix.pid,
@@ -18,7 +20,7 @@
              #[cfg(any(target_os = "linux", target_os = "android"))]
              pidfd: posix.pidfd.unwrap_or(0),
              js_poster: event_loop.js_poster(),
-@@ -697,7 +701,10 @@
+@@ -729,7 +733,10 @@ impl Process {
              #[link_name = "kill"]
              safe fn libc_kill(pid: libc::pid_t, sig: c_int) -> c_int;
          }
@@ -30,7 +32,7 @@
          if err != 0 {
              let errno_ = bun_sys::get_errno(err as isize);
              // if the process was already killed don't throw
-@@ -3279,6 +3286,11 @@
+@@ -3388,6 +3395,11 @@ mod spawn_process_body {
                  if no_orphans
                      && (cfg!(any(target_os = "linux", target_os = "android"))
                          || cfg!(target_os = "macos"))
@@ -42,7 +44,7 @@
                  {
                      let ppid = ParentDeathWatchdog::ppid_to_watch().unwrap_or(0);
                      #[cfg(target_os = "macos")]
-@@ -3323,6 +3335,35 @@
+@@ -3432,6 +3444,35 @@ mod spawn_process_body {
                      // plain poll() loop so `.buffer` stdio still drains instead
                      // of being dropped (or deadlocking) in a blind `wait4()`.
                  }
@@ -78,7 +80,7 @@
                  while out_fds_to_wait_for[0] != Fd::INVALID || out_fds_to_wait_for[1] != Fd::INVALID
                  {
                      for i in 0..2 {
-@@ -3334,10 +3375,18 @@
+@@ -3443,10 +3484,18 @@ mod spawn_process_body {
                          }
                      }
  
@@ -97,7 +99,7 @@
                      for &fd in &out_fds_to_wait_for {
                          if fd == Fd::INVALID {
                              continue;
-@@ -3349,12 +3398,31 @@
+@@ -3458,12 +3507,31 @@ mod spawn_process_body {
                          };
                          poll_len += 1;
                      }
@@ -130,7 +132,7 @@
                      match bun_sys::get_errno(rc as isize) {
                          bun_sys::E::SUCCESS => {}
                          bun_sys::E::EAGAIN | bun_sys::E::EINTR => continue,
-@@ -3363,6 +3431,20 @@
+@@ -3472,6 +3540,20 @@ mod spawn_process_body {
                              return Ok(Err(bun_sys::Error::from_code(err, bun_sys::Tag::poll)));
                          }
                      }

@@ -1,6 +1,8 @@
+diff --git a/scripts/build/rust.ts b/scripts/build/rust.ts
+index a18d3bae54f..10116804aab 100644
 --- a/scripts/build/rust.ts
 +++ b/scripts/build/rust.ts
-@@ -70,6 +70,7 @@
+@@ -70,6 +70,7 @@ export function rustTriple(os: OS, arch: Arch, abi: Abi | undefined): string {
    assert(abi !== undefined, "linux build missing abi");
    if (abi === "android") return `${rustArch}-linux-android`;
    if (abi === "musl") return `${rustArch}-unknown-linux-musl`;
@@ -8,7 +10,7 @@
    return `${rustArch}-unknown-linux-gnu`;
  }
  
-@@ -160,6 +161,13 @@
+@@ -160,6 +161,13 @@ function rustCpuTargetFlags(cfg: Config): string[] {
      } else if (kind === "cpu" || cfg.x64) {
        rustflags.push(`-Ctarget-cpu=${value}`);
      } else {
@@ -22,7 +24,7 @@
        const [level, ...extensions] = value.split("+");
        assert(level === "armv8-a", `rustCpuTargetFlags() only knows how to spell -march=armv8-a, not -march=${value}`);
        rustflags.push("-Ctarget-cpu=generic");
-@@ -318,8 +326,12 @@
+@@ -318,8 +326,12 @@ export function cargoBuildInvocation(cfg: Config): CargoInvocation {
    // `--target` set, cargo does NOT apply it to host artifacts (proc-macro
    // dylibs / build scripts), so those still build PIC. Darwin (Mach-O is
    // always PIC), Android (bionic loader requires PIE — flags.ts:934), and
