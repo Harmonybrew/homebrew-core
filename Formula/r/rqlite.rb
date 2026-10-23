@@ -7,7 +7,7 @@ class Rqlite < Formula
   head "https://github.com/rqlite/rqlite.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a8b888f715053e4b26f5530959e5567a83a10f25d0c6a4294c78dd5f98d788b5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d009cc6285e27853b1d5de90b5db63c218a358b32bf9808270bb664d87812a96"
   end
 
   depends_on "go" => :build
