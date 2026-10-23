@@ -1,13 +1,13 @@
 class OhosSdkJs < Formula
   desc "OpenHarmony SDK js component (declarations and build tools)"
-  homepage "https://gitcode.com/openharmony"
-  url "https://cidownload.openharmony.cn/version/Master_Version/ohos-sdk-public_ohos/20260330_020501/version-Master_Version-ohos-sdk-public_ohos-20260330_020501-ohos-sdk-public_ohos.tar.gz"
-  version "26.0.0.18"
-  sha256 "191094c9efcc4c0a6874aadaec5a1bf8b16f09f60c8f34a828d4ab0007356248"
+  homepage "https://atomgit.com/openharmony"
+  url "https://repo.huaweicloud.com/openharmony/os/7.0-Release/ohos-sdk-windows_linux-public_20260829.tar.gz"
+  version "26.0.0.38"
+  sha256 "6bf6ae1efe8de0e8bd15ddbd7fac58bcb54d9620262a541b9b219439317a4c42"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3f27d754fa39ddeb5c15d481a22ac5f9568f26bbf85f506e3fe83c65d33709f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9773aa01d7e307f569bdc4236a1bbb2f9903b8332fd0a239498b6bfd725275e5"
   end
 
   # This formula installs a single package of the official SDK, `ohos-sdk`
@@ -18,7 +18,7 @@ class OhosSdkJs < Formula
   depends_on "unzip" => :build
 
   def install
-    cd "ohos" do
+    cd "ohos-sdk/ohos" do
       Dir.glob("js-*.zip").each do |zip_file|
         system "unzip", "-q", zip_file
       end
@@ -27,7 +27,7 @@ class OhosSdkJs < Formula
     # This formula packages one component of the SDK, so the content of the
     # `js` directory lands at the root of the keg: the prefix of this formula
     # is the SDK `js` directory.
-    prefix.install (buildpath/"ohos/js").children
+    prefix.install (buildpath/"ohos-sdk/ohos/js").children
   end
 
   test do
