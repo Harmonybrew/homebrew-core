@@ -7,8 +7,7 @@ class RonnNg < Formula
   revision 4
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "89fdb0430aa540a34369ec8be35cdcdd37c6a09bb0b83a5176709e97bde444af"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e52abb85e30612eccab16c55ca016971a56b94a45910982a8b76826e0b7ad4bc"
   end
 
   depends_on "ruby"
