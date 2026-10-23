@@ -12,13 +12,9 @@ class Overdrive < Formula
   end
 
   uses_from_macos "libxml2" # for xmllint
-  # Harmonybrew/OHOS resolves OpenSSL from the versioned openssl@4 formula (see on_linux),
-  # so only take upstream's system-OpenSSL dependency on non-OHOS platforms.
-  uses_from_macos "openssl" unless OS.ohos? # for openssl (non keg-only)
+  uses_from_macos "openssl" # for openssl (non keg-only)
 
   on_linux do
-    # Harmonybrew: OHOS has no system OpenSSL, so depend on the keg-only formula.
-    depends_on "openssl@4" if OS.ohos?
     depends_on "util-linux" # for uuidgen
   end
 
