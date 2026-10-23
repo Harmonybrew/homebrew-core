@@ -8,7 +8,8 @@ class Overdrive < Formula
   head "https://github.com/chbrown/overdrive.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3c74dd30e745fc131d5830daba77be7d715b104b31e0741914ecf0b4f71ab96"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0859a2ee3576dfae011d7424bbc60653d52255d0b2997880f6edcf1eb2d4fdd4"
   end
 
   uses_from_macos "libxml2" # for xmllint
