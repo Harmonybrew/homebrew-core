@@ -1,14 +1,13 @@
 class Favirecon < Formula
   desc "Uses favicon.ico to improve the target recon phase"
   homepage "https://edoardottt.com/"
-  url "https://github.com/edoardottt/favirecon/archive/refs/tags/v1.0.4.tar.gz"
-  sha256 "61ce4ceea1a11e1e39ec67dadafb4cf9b9749d18385a76774298e5441eca4391"
+  url "https://github.com/edoardottt/favirecon/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "3cc64b241fc357cda44ea11ffbe036fbf7160049d0011c45a9963746e6e27bfb"
   license "MIT"
   head "https://github.com/edoardottt/favirecon.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e60ba33d628d9cc81514932a47fede6d87d39dd72ade9fffe6ce06b65c4bd760"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a54da7ffa63ba9a9bddabc4ce972c7a699c2dc85235822dfcb1c5f8a42d1126f"
   end
 
   depends_on "go" => :build
