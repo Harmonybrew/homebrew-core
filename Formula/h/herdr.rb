@@ -4,6 +4,7 @@ class Herdr < Formula
   url "https://github.com/herdrdev/herdr/archive/refs/tags/v0.9.5.tar.gz"
   sha256 "a2486b09a8153630f6a19e72606ba1c961a6194bce13c09cba67ccce5e4252de"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/herdrdev/herdr.git", branch: "master"
 
   livecheck do
@@ -16,19 +17,9 @@ class Herdr < Formula
   end
 
   depends_on "rust" => :build
-  # Upstream uses a zig formula; this tap has no zig formula, so OHOS stages the
-  # official prebuilt static release as a build-only tool instead (see below).
-  depends_on "zig@0.16" => :build unless OS.ohos?
+  depends_on "zig@0.16" => :build
 
   if OS.ohos?
-    # herdr's vendored libghostty-vt requires Zig 0.16.0 (build.zig.zon
-    # minimum_zig_version). This tap has no zig formula, so stage the official
-    # prebuilt static release as a build-only tool instead (not distributed).
-    resource "zig" do
-      url "https://ziglang.org/download/0.16.0/zig-aarch64-linux-0.16.0.tar.xz"
-      sha256 "ea4b09bfb22ec6f6c6ceac57ab63efb6b46e17ab08d21f69f3a48b38e1534f17"
-    end
-
     # crates/ghostty-vt/build.rs's Rust-TARGET→zig-target table doesn't know OHOS; route onto musl.
     patch do
       file "Patches/herdr/0001-build-rs-zig-target-ohos.patch"
@@ -60,16 +51,6 @@ class Herdr < Formula
   deny_network_access!
 
   def fetch
-    if OS.ohos?
-      # zig finds lib/ via self-exe-realpath; keep the tree intact, on PATH.
-      resource("zig").stage(buildpath/"zig-toolchain")
-      ENV.prepend_path "PATH", (buildpath/"zig-toolchain").to_s
-
-      # uucode dep fetch (deps.files.ghostty.org) is unreachable here; persist
-      # the cache so it only needs to succeed once.
-      ENV["ZIG_GLOBAL_CACHE_DIR"] = (HOMEBREW_CACHE/"herdr-zig-global-cache").to_s
-    end
-
     system "cargo", "fetch", *std_cargo_fetch_args
     cd "vendor/libghostty-vt" do
       system "zig", "build", "--fetch=all"
@@ -77,31 +58,10 @@ class Herdr < Formula
   end
 
   def install
-    if OS.ohos?
-      # The zig toolchain was staged in `fetch`; put it back on PATH.
-      ENV.prepend_path "PATH", (buildpath/"zig-toolchain").to_s
-      # Reuse the cache populated during `fetch` so the offline build works.
-      ENV["ZIG_GLOBAL_CACHE_DIR"] = (HOMEBREW_CACHE/"herdr-zig-global-cache").to_s
-    end
-
     system "cargo", "install", *std_cargo_args
 
     # No ohos-shim wrapper: hits none of its intercept points.
     generate_completions_from_executable(bin/"herdr", "completion")
-  end
-
-  def caveats
-    return unless OS.ohos?
-
-    <<~EOS
-      OHOS has no launchd/systemd, so `brew services` isn't available here.
-      Start the server manually:
-        herdr server
-
-      Then use `herdr` (the TUI) or any other `herdr` CLI subcommand from
-      another terminal. Sessions persist across disconnects; the server
-      keeps running until you stop it.
-    EOS
   end
 
   test do
