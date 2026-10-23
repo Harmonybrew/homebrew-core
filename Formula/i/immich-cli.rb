@@ -6,7 +6,7 @@ class ImmichCli < Formula
   license "AGPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c0b25b56ca3c7b18e355d5ec70cd0ed71123c8cab094c4b23841c4840bbaca3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e20f392abb4e06251de2f3b724b9393e0fa331e6ccb19a1cfc92b10a506a1b1"
   end
 
   depends_on "node"
