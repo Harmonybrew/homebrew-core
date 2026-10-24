@@ -7,8 +7,7 @@ class UutilsDiffutils < Formula
   head "https://github.com/uutils/diffutils.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ec25a1b6ab97561c5e31013b2f6c74486fe48974a097d20a7d3f3cbf9c73445"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc2a56a1a7959a68efbd4aaa037641bf51b555f8cfd17bebfa26f6186624f05d"
   end
 
   depends_on "rust" => :build
