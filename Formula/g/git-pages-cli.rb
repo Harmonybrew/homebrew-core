@@ -1,13 +1,13 @@
 class GitPagesCli < Formula
   desc "Tool for publishing a site to a git-pages server"
   homepage "https://codeberg.org/git-pages/git-pages-cli"
-  url "https://codeberg.org/git-pages/git-pages-cli/releases/download/v1.11.3/git-pages-cli-src.zip"
-  sha256 "b100f0501de475088ad4fbd64f9bc3b77b2d179de3c26b3838b240bf32c70d73"
+  url "https://codeberg.org/git-pages/git-pages-cli/releases/download/v1.12.1/git-pages-cli-src.zip"
+  sha256 "6f48805887fe0d77aa4ea022acaf8d2f99aeb754f88e629a49ca58626b2a6451"
   license "0BSD"
   head "https://codeberg.org/git-pages/git-pages-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d19cb88f6d59101ec1e7a00525d98ffc931b951a9893726c02f9a8f567bcfadd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c5fbaf0f92fcb2ec7a9a4bf6d8184c43e65939cb81aee1f98fbc3ae99d27d64"
   end
 
   depends_on "go" => :build
