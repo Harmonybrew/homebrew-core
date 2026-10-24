@@ -6,8 +6,7 @@ class Micasa < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "29dae7d66946706428a24666df8bd0132c3344deb61e63bc65539bb5f386e95d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26b97b0f01faf66f1d464242b1c21a9dafa672e62e0fc372880fd42bdf9d14f5"
   end
 
   depends_on "go" => :build
