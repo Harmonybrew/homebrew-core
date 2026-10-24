@@ -12,8 +12,7 @@ class Kubetrim < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "64fd80df1475140c8c73715ed77ca4d95585adc8fd1961e305c83ba0e645cdb5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9597e3972419909285169c7a8ac7a0d46296f284dbc546a58708cff42908fa1f"
   end
 
   depends_on "go" => :build
