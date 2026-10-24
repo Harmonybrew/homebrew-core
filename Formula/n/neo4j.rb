@@ -12,7 +12,7 @@ class Neo4j < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e7ef8b9820aefbae7925786efae33713e90afda86a5d128babe349c929bf6ad"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f1374365d27d82b2aecc72ee06d76a7388ad5ed9662a0fa24ae0c6394846f88"
   end
 
   depends_on "cypher-shell"
