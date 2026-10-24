@@ -12,7 +12,7 @@ class OpensslAT4 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "57375fb59bbcfd9c0eda4b1a5dfe9faab9cb5982d0c29d5a050dbb1fd720a837"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d1bc805c951fc53e263637b22bce759140a4116f48af22e2b3b329d87811528"
   end
 
   depends_on "ca-certificates" => :no_linkage
