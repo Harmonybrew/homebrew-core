@@ -7,8 +7,7 @@ class Gosec < Formula
   head "https://github.com/securego/gosec.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a841398dba1758c42083bba83a651f54c32bfef4a77a2b52e219158ec92a3aec"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b768700c0ae53158af45c3a21b73b1aede2963f4c10151931fafedc338b5a8ad"
   end
 
   depends_on "go"
