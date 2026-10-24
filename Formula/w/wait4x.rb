@@ -6,8 +6,7 @@ class Wait4x < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "27ee6217ead17a2679d07c676c2581e5ebe78b18decd05cff3a9dbb6edd09073"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c6e1843535964fc0c44cb5fea98dd19c26407f2a78e8db9cb76a112a71cc381"
   end
 
   depends_on "go" => :build
