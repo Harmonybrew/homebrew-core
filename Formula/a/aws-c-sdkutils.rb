@@ -7,7 +7,7 @@ class AwsCSdkutils < Formula
   compatibility_version 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "84f80cd3e4989044d80f803f00f85fd24dded737a6885ef481f4f389d639b916"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "99b20bb667cc868bdb96fd088699657a72db87f9a446119743f17b6556e10a85"
   end
 
   depends_on "cmake" => :build
