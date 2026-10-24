@@ -3,13 +3,13 @@ require "json"
 class Webpack < Formula
   desc "Bundler for JavaScript and friends"
   homepage "https://webpack.js.org/"
-  url "https://registry.npmjs.org/webpack/-/webpack-5.112.0.tgz"
-  sha256 "d68f2cf26d9ae26a75217dfc7113c88ee7c1068f1e4231f11090e6b8757344f9"
+  url "https://registry.npmjs.org/webpack/-/webpack-5.112.1.tgz"
+  sha256 "23400c4678a5744bd6522ce851f64ee96e12d64db9d348948016900042691e23"
   license "MIT"
   head "https://github.com/webpack/webpack.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85ec9ed79046bff3bdd78408ceee438b6002e41441ee33f86e803ea4fcf45c27"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "68552f134e1d7df5ab55a7d397f091d56925689d91f5afb948cced73ffe6772f"
   end
 
   depends_on "node"
