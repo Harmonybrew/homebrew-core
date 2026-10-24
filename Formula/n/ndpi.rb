@@ -9,8 +9,7 @@ class Ndpi < Formula
   head "https://github.com/ntop/nDPI.git", branch: "dev"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee11d6dfcdf4bb6b548a3c51ac71d50ceee54a35675010c5b2647a0f6eb04886"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "36a19cb31979490ce5cbf53c0c5d4afcc6b8f9eef5e3e1569603accc9ec0ceb1"
   end
 
   depends_on "autoconf" => :build
