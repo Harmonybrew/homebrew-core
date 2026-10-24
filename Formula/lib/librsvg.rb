@@ -1,8 +1,8 @@
 class Librsvg < Formula
   desc "Library to render SVG files using Cairo"
   homepage "https://wiki.gnome.org/Projects/LibRsvg"
-  url "https://download.gnome.org/sources/librsvg/2.63/librsvg-2.63.3.tar.xz"
-  sha256 "55311c2293612e4a2e38cd9bdb6160a1c85c158adc7c97e423e1e65949afb6a4"
+  url "https://download.gnome.org/sources/librsvg/2.63/librsvg-2.63.4.tar.xz"
+  sha256 "31f07d9350dad3f8964fd613c31309ac160fdef13dfac59df6fd082de78d6e8f"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
@@ -15,7 +15,7 @@ class Librsvg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "89dd550b13a3b71aee8ae956bc0517f01cd2945d7ccae84a6e7903a58e4865fc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5053c1d51ad9f431a5168c2e6de10f89947475d025410ffe967d4ca61ebdd1ad"
   end
 
   depends_on "cargo-c" => :build
