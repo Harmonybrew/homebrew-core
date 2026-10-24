@@ -7,8 +7,7 @@ class TerraformMcpServer < Formula
   head "https://github.com/hashicorp/terraform-mcp-server.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "99b2ebcf97b1fbc83fdfa67465d068ee499ee5ac4d6b53dd8990aecc8b6c7ce2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f3a9ecbbd69b0ffda20c9a28297ce9bbcc4c53710de3b4221e135e0c2555649"
   end
 
   depends_on "go" => :build
