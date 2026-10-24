@@ -1,14 +1,13 @@
 class TerraformMcpServer < Formula
   desc "MCP server for Terraform"
   homepage "https://github.com/hashicorp/terraform-mcp-server"
-  url "https://github.com/hashicorp/terraform-mcp-server/archive/refs/tags/v1.3.0.tar.gz"
-  sha256 "6804f0a07c5c3bdf6d24d8c65740c104d543cbabb027f9378abb8ce2aab97af5"
+  url "https://github.com/hashicorp/terraform-mcp-server/archive/refs/tags/v1.4.1.tar.gz"
+  sha256 "8c744e2ad553ee37db41b66a0f2dbb6532939c00e17b5f00bd10f5809f6f3990"
   license "MPL-2.0"
   head "https://github.com/hashicorp/terraform-mcp-server.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "99b2ebcf97b1fbc83fdfa67465d068ee499ee5ac4d6b53dd8990aecc8b6c7ce2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f3a9ecbbd69b0ffda20c9a28297ce9bbcc4c53710de3b4221e135e0c2555649"
   end
 
   depends_on "go" => :build
