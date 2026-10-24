@@ -1,8 +1,8 @@
 class Ascii < Formula
   desc "List ASCII idiomatic names and octal/decimal code-point forms"
   homepage "http://www.catb.org/~esr/ascii/"
-  url "https://gitlab.com/esr/ascii/-/archive/3.32/ascii-3.32.tar.bz2"
-  sha256 "cde70847d7e91b14cd855addceb1c7a07470a192cb7d178168fa421c1c21c826"
+  url "https://gitlab.com/esr/ascii/-/archive/3.33/ascii-3.33.tar.bz2"
+  sha256 "db92154ed708d88feef02440debe3a2011a2e7e77507f5698092722b15170a60"
   license "BSD-2-Clause"
   head "https://gitlab.com/esr/ascii.git", branch: "master"
 
@@ -17,7 +17,7 @@ class Ascii < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "af72c9265757aa7d85e3b5b8349e6b27fcb5261bc4a9d0013d2852efb79d3a78"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e000048922464c2a1336664efa3d8907954617cd1cc4aa11bb0e47ef9dabf275"
   end
 
   depends_on "asciidoctor" => :build
