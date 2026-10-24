@@ -2,8 +2,8 @@ class K3sup < Formula
   desc "Utility to create k3s clusters on any local or remote VM"
   homepage "https://k3sup.dev"
   url "https://github.com/alexellis/k3sup.git",
-      tag:      "0.13.13",
-      revision: "2fa773c9db8995a193d9ec7a79db00944931525e"
+      tag:      "0.13.14",
+      revision: "07ee3911f65dc978899f036586c7a99317a31996"
   license "MIT"
   head "https://github.com/alexellis/k3sup.git", branch: "master"
 
@@ -13,8 +13,7 @@ class K3sup < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b0e3a9e56d06ea31c4ae007af198e7da7ca72640a1e1a4037343b88b805398e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "24d306b84d5db6d0f5a6ee52618c4220c55f9dfb4a5ec1b13d89a7e5867a6dec"
   end
 
   depends_on "go" => :build
