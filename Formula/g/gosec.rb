@@ -1,15 +1,13 @@
 class Gosec < Formula
   desc "Golang security checker"
   homepage "https://securego.io/"
-  url "https://github.com/securego/gosec/archive/refs/tags/v2.29.0.tar.gz"
-  sha256 "083422c2d64f311062e7fe36ff1bd22c98b029f0a4d69f3e81fd0a4724139092"
+  url "https://github.com/securego/gosec/archive/refs/tags/v2.30.0.tar.gz"
+  sha256 "58ad3a584453ad31f0b646818bcd1cc005afd20ef507d71cd41821fbba506332"
   license "Apache-2.0"
-  revision 1
   head "https://github.com/securego/gosec.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a841398dba1758c42083bba83a651f54c32bfef4a77a2b52e219158ec92a3aec"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b768700c0ae53158af45c3a21b73b1aede2963f4c10151931fafedc338b5a8ad"
   end
 
   depends_on "go"
