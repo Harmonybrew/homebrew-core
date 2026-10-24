@@ -8,7 +8,7 @@ class Etcd < Formula
   head "https://github.com/etcd-io/etcd.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "934f3a309ef0e7150e81ebec70852eea973802bb5522fd2708d41b91584e7025"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae87a38ea97fc71815ca45128d3138cc91d7126ea30b7618baf292809da22176"
   end
 
   depends_on "go" => :build
