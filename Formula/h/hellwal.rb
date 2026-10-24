@@ -6,7 +6,7 @@ class Hellwal < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "76d06b8c261a73e1582a59107f7b4f5bc2abba668661b59744b6ae1cb5cf551c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f057430f579dfdf03dd1f97491b70257b3de062b2709af7e52c372326534cb31"
   end
 
   def install
