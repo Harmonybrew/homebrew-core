@@ -6,8 +6,7 @@ class Rbspy < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae03d9fd8e24731868256a7dd2019046de0f8c1fd215673f2c870ab3d449e491"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "516b918633e50d84e50edba20f319ec111985e4bd8a8db9f36038de8cb3c5979"
   end
 
   depends_on "rust" => :build
