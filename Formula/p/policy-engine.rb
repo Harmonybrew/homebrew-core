@@ -7,7 +7,7 @@ class PolicyEngine < Formula
   head "https://github.com/snyk/policy-engine.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a1a27b1793c5406a59ee25e9bc8a8aee5f12f2dcfa88977d0b53d54e1c8247b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0b53e3e974c302e93a78de654db5823db2286815afadded071376a3df38181a"
   end
 
   depends_on "go" => :build
