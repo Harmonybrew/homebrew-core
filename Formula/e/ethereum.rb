@@ -1,8 +1,8 @@
 class Ethereum < Formula
   desc "Official Go implementation of the Ethereum protocol"
   homepage "https://geth.ethereum.org/"
-  url "https://github.com/ethereum/go-ethereum/archive/refs/tags/v1.17.9.tar.gz"
-  sha256 "dce5d109fb2a29a740cc41ed9e5b78e1e4a08af8bc0899baaf8797bef68aa591"
+  url "https://github.com/ethereum/go-ethereum/archive/refs/tags/v1.17.10.tar.gz"
+  sha256 "d947e1e82eef5ffb46900d1047f207ed5e6f6d2049970cf3f1442669a175fd27"
   license "LGPL-3.0-or-later"
   head "https://github.com/ethereum/go-ethereum.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Ethereum < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa074ae0fd568908185a4d7049338641a3cad385f8b83f661f7cffd0c53280d7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "945a82125e812ef01a15e46e2c636981acacad504d7cb8a837fce6e8d4974d99"
   end
 
   depends_on "go" => :build
