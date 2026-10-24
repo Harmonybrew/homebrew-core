@@ -17,7 +17,7 @@ class Ascii < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "af72c9265757aa7d85e3b5b8349e6b27fcb5261bc4a9d0013d2852efb79d3a78"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e000048922464c2a1336664efa3d8907954617cd1cc4aa11bb0e47ef9dabf275"
   end
 
   depends_on "asciidoctor" => :build
