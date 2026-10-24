@@ -1,8 +1,8 @@
 class Kubetrim < Formula
   desc "Trim your KUBECONFIG automatically"
   homepage "https://github.com/alexellis/kubetrim"
-  url "https://github.com/alexellis/kubetrim/archive/refs/tags/v0.0.2.tar.gz"
-  sha256 "24455f11699c61760613f630ded0d395cdf5b2d3925a08a730878819f353e00f"
+  url "https://github.com/alexellis/kubetrim/archive/refs/tags/v0.0.3.tar.gz"
+  sha256 "0721b0712d0184cabc3424019f161220e9ae4cc39f0eaf6cb5051ffb94d0ce80"
   license "MIT"
   head "https://github.com/alexellis/kubetrim.git", branch: "master"
 
@@ -12,8 +12,7 @@ class Kubetrim < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "64fd80df1475140c8c73715ed77ca4d95585adc8fd1961e305c83ba0e645cdb5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9597e3972419909285169c7a8ac7a0d46296f284dbc546a58708cff42908fa1f"
   end
 
   depends_on "go" => :build
