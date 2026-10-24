@@ -1,8 +1,8 @@
 class TektoncdCli < Formula
   desc "CLI for interacting with TektonCD"
   homepage "https://github.com/tektoncd/cli"
-  url "https://github.com/tektoncd/cli/archive/refs/tags/v0.46.1.tar.gz"
-  sha256 "3432cf4ea1f0014305d41d4a703f9c0b7910a1d693b32d82191e07ca35b2337d"
+  url "https://github.com/tektoncd/cli/archive/refs/tags/v0.46.2.tar.gz"
+  sha256 "63485a0d3a3c0b59408c09dc0e5515e9ae95e836e18fa92548c21eaad598d359"
   license "Apache-2.0"
 
   livecheck do
@@ -11,8 +11,7 @@ class TektoncdCli < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b338269d095f9c14ece754ac0ec5a4299f9bf83f88ed8cfad3e3a9aad104e4d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "37a4fbfaddf33bfab5e7c3e12f093bd39096f5ab2a0a0794a9d444e3ce56d208"
   end
 
   depends_on "go" => :build
