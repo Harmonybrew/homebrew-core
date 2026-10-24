@@ -1,8 +1,8 @@
 class Reasonix < Formula
   desc "Cache-first DeepSeek coding agent for the terminal"
   homepage "https://github.com/esengine/DeepSeek-Reasonix"
-  url "https://github.com/esengine/DeepSeek-Reasonix/archive/refs/tags/v2.50.0.tar.gz"
-  sha256 "5a124e35721f210ccfb19741deb9e6cbb6d3d09ffc82987cdf48705c594ee36b"
+  url "https://github.com/esengine/DeepSeek-Reasonix/archive/refs/tags/v2.51.0.tar.gz"
+  sha256 "dba7d9f7493d9d332cd9c8935fb0a55d807aabcf38ec19bc81442255c98201a3"
   license "MIT"
 
   # CLI releases are tagged `v*` while desktop releases are tagged `desktop-v*`
