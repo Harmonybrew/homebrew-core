@@ -1,14 +1,13 @@
 class UutilsDiffutils < Formula
   desc "Cross-platform Rust rewrite of the GNU diffutils"
   homepage "https://uutils.github.io/diffutils/"
-  url "https://github.com/uutils/diffutils/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "4c05d236ebddef7738446980a59cd13521b6990ea02242db6b32321dd93853ca"
+  url "https://github.com/uutils/diffutils/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "74f9c60ae86a63433bc82190e473b943057153d63f6ad39e646cc84350a3d9fa"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/uutils/diffutils.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ec25a1b6ab97561c5e31013b2f6c74486fe48974a097d20a7d3f3cbf9c73445"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc2a56a1a7959a68efbd4aaa037641bf51b555f8cfd17bebfa26f6186624f05d"
   end
 
   depends_on "rust" => :build
