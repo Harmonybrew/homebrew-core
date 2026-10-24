@@ -1,8 +1,8 @@
 class Certstrap < Formula
   desc "Tools to bootstrap CAs, certificate requests, and signed certificates"
   homepage "https://github.com/square/certstrap"
-  url "https://github.com/square/certstrap/archive/refs/tags/v1.4.0.tar.gz"
-  sha256 "10f1d123aa0ec066e3256741f1d945b5dfd2c61ca24855556e3a8db93b44d8c5"
+  url "https://github.com/square/certstrap/archive/refs/tags/v1.4.1.tar.gz"
+  sha256 "7a016b02ad2fbf6a1c6dd010561b6bfe16add5e58d039db5d9ad8fcd724657e8"
   license "Apache-2.0"
   head "https://github.com/square/certstrap.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Certstrap < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "191db0fe6d9c3355d475595f8719c134d7dca89bec8dbfc22d62f27fbf538683"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "58dbb2fb1b0f2b4566561b861f8c8979ca01ea44d7a3a7175a68165c9ef3915d"
   end
 
   depends_on "go" => :build
