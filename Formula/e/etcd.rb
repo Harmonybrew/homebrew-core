@@ -2,14 +2,13 @@ class Etcd < Formula
   desc "Key value store for shared configuration and service discovery"
   homepage "https://etcd.io"
   url "https://github.com/etcd-io/etcd.git",
-      tag:      "v3.7.2",
-      revision: "68c065e562994b89e333e77b039ad066f933c586"
+      tag:      "v3.7.3",
+      revision: "0a173d0410a96d01091b484daae81365bbcde57e"
   license "Apache-2.0"
-  revision 1
   head "https://github.com/etcd-io/etcd.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "934f3a309ef0e7150e81ebec70852eea973802bb5522fd2708d41b91584e7025"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae87a38ea97fc71815ca45128d3138cc91d7126ea30b7618baf292809da22176"
   end
 
   depends_on "go" => :build
