@@ -19,7 +19,7 @@ class LuajitOpenresty < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "68009bc68d8d6bdc8b14425f24a29d41b9745197f96a5bc6ec4b22f462da4700"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "70a5def297f721c269907ceaf17a3e025f63238a629feb10dd73c7faa7a5cd21"
   end
 
   keg_only "it conflicts with the LuaJIT formula"
