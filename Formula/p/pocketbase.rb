@@ -6,7 +6,7 @@ class Pocketbase < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b11ac03b4fd0d4a550a0dfe8bd19f03afd9bf3d11103371eb74720f44b4e145"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b9d727c52ae8fc952d023af199564b05eddd83c768e95bc2785c602e796524c"
   end
 
   depends_on "go" => :build
