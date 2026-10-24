@@ -1,12 +1,12 @@
 class BrunoCli < Formula
   desc "CLI of the open-source IDE For exploring and testing APIs"
   homepage "https://www.usebruno.com/"
-  url "https://registry.npmjs.org/@usebruno/cli/-/cli-4.2.1.tgz"
-  sha256 "3bc39460b5ab85a30e5761c7e07c4dc5db6ac9384b66d171669f9f0eab4fe8ec"
+  url "https://registry.npmjs.org/@usebruno/cli/-/cli-4.3.0.tgz"
+  sha256 "d464781e90d014a9523a344f6ddf6846205a0ee7f8f3807ef6b97c93da30bcd1"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c49527f39ed8e361f9d9c9cf7c98f8a67897514b451772f7fa9f5945f7417b1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee5997d854b008883b9b73c3f36d06e7ba4175977478b624e8899ee519268fd7"
   end
 
   depends_on "node"
