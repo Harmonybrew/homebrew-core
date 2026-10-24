@@ -7,8 +7,7 @@ class GitCredentialOauth < Formula
   head "https://github.com/hickford/git-credential-oauth.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4b5f0b70edcd16835615c1ef776624dea1ff97e06c12e3bfb172fab4a832e88"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8236bbb2a3d7971434fba7bc2426295f4daa2dc0596ece6a6a85ef5986d77992"
   end
 
   depends_on "go" => :build
