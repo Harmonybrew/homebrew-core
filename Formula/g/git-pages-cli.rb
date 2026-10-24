@@ -7,7 +7,7 @@ class GitPagesCli < Formula
   head "https://codeberg.org/git-pages/git-pages-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d19cb88f6d59101ec1e7a00525d98ffc931b951a9893726c02f9a8f567bcfadd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c5fbaf0f92fcb2ec7a9a4bf6d8184c43e65939cb81aee1f98fbc3ae99d27d64"
   end
 
   depends_on "go" => :build
