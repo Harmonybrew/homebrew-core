@@ -7,8 +7,7 @@ class McpPublisher < Formula
   head "https://github.com/modelcontextprotocol/registry.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ec697a48bb1857f67cf66511fae66f5eb5ee7ec3acaf625aa05b6e1117be4b0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "49ca97d3c1e49318c7bb5e29bab2878d592161b02066de8db4454865ae6f30f7"
   end
 
   depends_on "go" => :build
