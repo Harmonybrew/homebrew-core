@@ -1,12 +1,12 @@
 class Pocketbase < Formula
   desc "Open source backend for your next project in 1 file"
   homepage "https://pocketbase.io/"
-  url "https://github.com/pocketbase/pocketbase/archive/refs/tags/v0.40.5.tar.gz"
-  sha256 "daed8aa7ad904054b6d983f9e4ede95fafdb27594813987baa2e6a566a177dda"
+  url "https://github.com/pocketbase/pocketbase/archive/refs/tags/v0.40.6.tar.gz"
+  sha256 "f5ed3d708d1598b9c8b2bbf07e0f1bfd9f4f6235a3157013a9a889d5081147e1"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b11ac03b4fd0d4a550a0dfe8bd19f03afd9bf3d11103371eb74720f44b4e145"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b9d727c52ae8fc952d023af199564b05eddd83c768e95bc2785c602e796524c"
   end
 
   depends_on "go" => :build
