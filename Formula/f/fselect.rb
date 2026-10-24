@@ -1,13 +1,12 @@
 class Fselect < Formula
   desc "Find files with SQL-like queries"
   homepage "https://fselect.rocks"
-  url "https://github.com/jhspetersson/fselect/archive/refs/tags/0.10.3.tar.gz"
-  sha256 "e2dc2d40c58c273a6e9efece80ad14dc05f07ad01bbafd0fba5da3ebd73464e1"
+  url "https://github.com/jhspetersson/fselect/archive/refs/tags/0.10.4.tar.gz"
+  sha256 "cbcfba22855b92363fe39722559d649f803bf7acb9a433f54d92f290df006fec"
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "56f0640aaa2f3e2c18a2afeee1d25ef90e60e0c21dea7c3f1b8ebcd6d597c5e0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b825b9e60daf605b16e984ec1bd36b945d7e5af9bf0d5f4bb795f3034556ca1"
   end
 
   depends_on "cmake" => :build # for libz-ng-sys
