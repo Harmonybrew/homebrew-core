@@ -14,7 +14,7 @@ class Terragrunt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe185a6dfeb48e16b465f89c99ddc54feb9149b62cbab4276cff67430ea14b30"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "55e60e36ccd04b49d1b269a3ce3605f3b2233c4423caeac556b59440c56e82ac"
   end
 
   depends_on "go" => :build
