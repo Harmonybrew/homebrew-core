@@ -1,14 +1,14 @@
 class Usage < Formula
   desc "Tool for working with usage-spec CLIs"
   homepage "https://usage.jdx.dev/"
-  url "https://github.com/jdx/usage/archive/refs/tags/v7.1.1.tar.gz"
-  sha256 "9717fbd8deb95b7bd16520c485cc8463bde7bfeffe78e1b1a2c247a5537f4914"
+  url "https://github.com/jdx/usage/archive/refs/tags/v7.1.2.tar.gz"
+  sha256 "94eca918e69b09b3a9d68704a57520ba9651f320ffe75ce7ad04258d1302e5d0"
   license "MIT"
   compatibility_version 1
   head "https://github.com/jdx/usage.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "227eb45abb31691e1c33b2e9d7bb603791693930e0d13093697b8b33f5e92fb7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "18da1d55f22b448a84ea3bdb4886287581fdcde06a34d9b82428b4f4f31c9ec0"
   end
 
   depends_on "rust" => :build
