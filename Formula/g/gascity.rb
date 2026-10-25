@@ -1,8 +1,8 @@
 class Gascity < Formula
   desc "Orchestration-builder SDK for multi-agent coding workflows"
   homepage "https://github.com/gastownhall/gascity"
-  url "https://github.com/gastownhall/gascity/archive/refs/tags/v1.5.0.tar.gz"
-  sha256 "b36a0e00e7bc6c0c4e759a0639b2d88ecd80c51f1c682fceb8d03ba56fbc9a2d"
+  url "https://github.com/gastownhall/gascity/archive/refs/tags/v1.5.1.tar.gz"
+  sha256 "ed81257ac3e7d1d3cf96036dfd7039350f5852bcd556f6842da6cb714e0022ab"
   license "MIT"
   head "https://github.com/gastownhall/gascity.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Gascity < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a54a300f4bb746eed21ef0179183cca7a7b7fb8e62469e27ad5531a67953a39c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f3c10c93699f38c09078bf8886ac8a1bedb9809c752f350c40a251fbc7e4bc3"
   end
 
   depends_on "go" => :build
