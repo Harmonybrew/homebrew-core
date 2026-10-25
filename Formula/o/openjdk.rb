@@ -1,8 +1,8 @@
 class Openjdk < Formula
   desc "Development kit for the Java programming language"
   homepage "https://openjdk.org/"
-  url "https://github.com/openjdk/jdk27u/archive/refs/tags/jdk-27.0.1.0.2-ga.tar.gz"
-  sha256 "c0ff3893a386349331ef8604677f14954743713f0afa8a196da821cf7559a637"
+  url "https://github.com/openjdk/jdk27u/archive/refs/tags/jdk-27.0.1.0.3-ga.tar.gz"
+  sha256 "d4f0d695767eee4842b1e6a22daf5af6a87bcaeea68f0597538a97bd8fb340a6"
   license "GPL-2.0-only" => { with: "Classpath-exception-2.0" }
   compatibility_version 2
 
@@ -12,7 +12,7 @@ class Openjdk < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "abbbf6a75b3fcfd9cd403842a291a18d7b4f134fc7a95f914f736f8a21f27df6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8c7eed3507517970f0a9627d333f11744e204525fb2d208a43b57697cb75235"
   end
 
   keg_only :shadowed_by_macos
