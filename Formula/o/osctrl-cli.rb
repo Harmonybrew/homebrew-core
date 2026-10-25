@@ -1,14 +1,13 @@
 class OsctrlCli < Formula
   desc "Fast and efficient osquery management"
   homepage "https://osctrl.net"
-  url "https://github.com/jmpsec/osctrl/archive/refs/tags/v0.5.9.tar.gz"
-  sha256 "2de1f3ba46cd9a82c0a40c9be7ad3cabccdda9fb16bd2d70c6ab113d21b145d8"
+  url "https://github.com/jmpsec/osctrl/archive/refs/tags/v0.6.1.tar.gz"
+  sha256 "f4ac2f8bc45ac845137dd7c733dec0108c8a3b7ac50aafa7ac6bde2efe57646a"
   license "MIT"
   head "https://github.com/jmpsec/osctrl.git", branch: "develop"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac1cc571e6b238daf5c346581787ca28bf667e9057522897a9648cf77388a035"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6476c974ddf9ba0ef755d9454fe24057f770e6cb2a43dbe0df8d67a4c6f5f2bb"
   end
 
   depends_on "go" => :build
