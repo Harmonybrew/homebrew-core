@@ -7,8 +7,7 @@ class Bed < Formula
   head "https://github.com/itchyny/bed.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "01b6c45bc019b8201fdb11268d878bf89366c551102d0dab4b73a59c5dcf6884"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba52bb18fd9758fb78043d483c99029ef486dc9a4318dccd142810ba0e675e6a"
   end
 
   depends_on "go" => :build
