@@ -1,10 +1,9 @@
 class TransmissionCli < Formula
   desc "Lightweight BitTorrent client"
   homepage "https://transmissionbt.com/"
-  url "https://github.com/transmission/transmission/releases/download/4.1.3/transmission-4.1.3.tar.xz"
-  sha256 "ce7d2d8b101f7eb54bc3cf0bc55f52f7ebd4a25fa48e00bdca9a7e0fc02617da"
+  url "https://github.com/transmission/transmission/releases/download/4.1.4/transmission-4.1.4.tar.xz"
+  sha256 "86e7aa020cdf64826447034bc85f4d3b7c848d8c0891d9dc9b9fddfb2c805d22"
   license any_of: ["GPL-2.0-only", "GPL-3.0-only"]
-  revision 1
 
   livecheck do
     url :stable
@@ -12,7 +11,7 @@ class TransmissionCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f374d66bc1a75d6ac31550994ba0944e2d14c87e22690c366f7eaf02c381534"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae449d852e3340943e2950bc36b62488088f2ff41a0e0fc42daa0300555bae57"
   end
 
   depends_on "cmake" => :build
