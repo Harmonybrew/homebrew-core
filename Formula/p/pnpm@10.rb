@@ -13,7 +13,7 @@ class PnpmAT10 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "41a43214b8188afdd4496a14b5d3548cf83c58802938ed4582dac821c773c1f7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "08569a6619c9c908bb3ccef858913d6aa7d5fafd7758da8c0fe75a38cb57efaf"
   end
 
   keg_only :versioned_formula
