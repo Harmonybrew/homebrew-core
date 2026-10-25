@@ -1,14 +1,13 @@
 class Bed < Formula
   desc "Binary editor written in Go"
   homepage "https://github.com/itchyny/bed"
-  url "https://github.com/itchyny/bed/archive/refs/tags/v0.2.8.tar.gz"
-  sha256 "2515fd65c718f7aaa549bf9a98cf514102d2ea5f3b1c0437bbcf8bd26fae4d0a"
+  url "https://github.com/itchyny/bed/archive/refs/tags/v0.2.9.tar.gz"
+  sha256 "c163cc9d851db280e85adc2d5218ffad9a39c79f6f874c0d9dfaff939b6cd9ca"
   license "MIT"
   head "https://github.com/itchyny/bed.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "01b6c45bc019b8201fdb11268d878bf89366c551102d0dab4b73a59c5dcf6884"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba52bb18fd9758fb78043d483c99029ef486dc9a4318dccd142810ba0e675e6a"
   end
 
   depends_on "go" => :build
