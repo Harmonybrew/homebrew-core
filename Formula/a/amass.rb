@@ -1,8 +1,8 @@
 class Amass < Formula
   desc "In-depth attack surface mapping and asset discovery"
   homepage "https://owasp.org/www-project-amass/"
-  url "https://github.com/owasp-amass/amass/archive/refs/tags/v5.1.1.tar.gz"
-  sha256 "5aeb5fa23070fbd3aa365757e2bc9bd294f78456c4d391bc077769adbd1dbe0a"
+  url "https://github.com/owasp-amass/amass/archive/refs/tags/v5.1.3.tar.gz"
+  sha256 "9f2023027ed418e49ff0a7d941dae050db0f73b948fefe997aef416876cfb416"
   license "Apache-2.0"
   head "https://github.com/owasp-amass/amass.git", branch: "main"
 
