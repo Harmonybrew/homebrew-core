@@ -7,8 +7,7 @@ class Kekkai < Formula
   head "https://github.com/catatsuy/kekkai.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4817ac16b2f5fb6b94e728fecb81e50f74bdd2e3ecbd43d7af72896ab0a96ac8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "38816072a2e4e8e631406e99c597c7a9b4ff6b18d30ca1f53b67bc6b7a07eeaa"
   end
 
   depends_on "go" => :build
