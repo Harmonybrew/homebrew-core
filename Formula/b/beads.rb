@@ -1,14 +1,14 @@
 class Beads < Formula
   desc "Memory upgrade for your coding agent"
   homepage "https://github.com/gastownhall/beads"
-  url "https://github.com/steveyegge/beads/archive/refs/tags/v1.3.1.tar.gz"
-  sha256 "2bef11b5c87c97f93c736e79ff27e9cae574d37da37f8fc7e24b6940c8058b48"
+  url "https://github.com/steveyegge/beads/archive/refs/tags/v1.3.2.tar.gz"
+  sha256 "d2969ec18f4754dee4f08cb05a0d978dfcca750aa6db9a72b3f35ef3cd62dcc9"
   license "MIT"
   compatibility_version 1
   head "https://github.com/gastownhall/beads.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "efecdb8b322b61e75d84906128b47d8af164f8493dd887ac667661753311ce7f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b16a0cdc72e963222c2f55271f1fd516b66a0893c86e7585958ecedb9eb710c4"
   end
 
   depends_on "go" => :build
