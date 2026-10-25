@@ -11,7 +11,7 @@ class AwsLc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "229679d44cfa24de048013b56eadc62ef9a9edca852761843d87c64fe09afdf5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c240b4ee532157c5b457063ea26873959c8a6f167b6ba0d65b7ad0476353ca0c"
   end
 
   keg_only "it conflicts with OpenSSL"
