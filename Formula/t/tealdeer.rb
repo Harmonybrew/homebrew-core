@@ -1,14 +1,13 @@
 class Tealdeer < Formula
   desc "Very fast implementation of tldr in Rust"
   homepage "https://tealdeer-rs.github.io/tealdeer/"
-  url "https://github.com/tealdeer-rs/tealdeer/archive/refs/tags/v1.9.0.tar.gz"
-  sha256 "1387a04ddba714668ff0925377a2de0d0ab14533d44dd0766d673fbbd71e3119"
+  url "https://github.com/tealdeer-rs/tealdeer/archive/refs/tags/v1.9.1.tar.gz"
+  sha256 "78e7dbfcc2c8975c143a9746b073a3af875cdee72819bc383fbd411bae2c553c"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/tealdeer-rs/tealdeer.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eef552ffeb679f3018261593a3c3dc862114d94fe408dfc2c04c14a5e5fe3cf0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9113e317b8ce58186800c53b672636f4b22f446184a1ff604960474cf2e3354a"
   end
 
   depends_on "rust" => :build
