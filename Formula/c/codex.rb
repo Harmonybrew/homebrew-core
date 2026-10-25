@@ -1,8 +1,8 @@
 class Codex < Formula
   desc "OpenAI's coding agent that runs in your terminal"
   homepage "https://github.com/openai/codex"
-  url "https://github.com/openai/codex/archive/refs/tags/rust-v0.163.0.tar.gz"
-  sha256 "5990ddb133184ce5e470c741d14f1eeb24a0b6cd36685ef78fb772cf83cab7fc"
+  url "https://github.com/openai/codex/archive/refs/tags/rust-v0.164.0.tar.gz"
+  sha256 "57f8c2f88fe5b6eaf08672212b6372362ca044bee43d6e57b6ad032152be772e"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class Codex < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "502e78337636fde05dc57d5b054e23e0b11e4d902ca42dc0c596eb7eb0acb6ca"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb43c6fed45d3e41742a00aab78732be8286af4b67234bb8c577bc4dfd2db9af"
   end
 
   depends_on "cmake" => :build
@@ -20,18 +20,19 @@ class Codex < Formula
   depends_on "openssl@3"
   depends_on "ripgrep"
 
-  # Keep the v8 version here consistent with the v8 version in Cargo.toml:
+  # Keep the v8 resources here consistent with the v8 version in Cargo.toml:
   #   https://github.com/openai/codex/blob/main/codex-rs/Cargo.toml
+  # codex-code-mode-runtime enables the v8 sandbox feature, so use Codex's
+  # matching pointer-compression + sandbox build instead of upstream's plain
+  # rusty_v8 archive; its generated bindings must match the same release.
   resource "v8-archive" do
-    url "https://github.com/denoland/rusty_v8/releases/download/v150.4.0/librusty_v8_release_aarch64-unknown-linux-musl.a.gz"
-    sha256 "422555b85082bff3cdd8b05c30e710177191ce6fb1cb66cd036fac53240a1be8"
+    url "https://github.com/openai/codex/releases/download/rusty-v8-v152.2.0/librusty_v8_ptrcomp_sandbox_release_aarch64-unknown-linux-musl.a.gz"
+    sha256 "1a60f36a3dd8778802e6980668c4d65a3c7305d85a5d2debf466d9aa0daadd75"
   end
 
-  # Keep the v8 version here consistent with the v8 version in Cargo.toml:
-  #   https://github.com/openai/codex/blob/main/codex-rs/Cargo.toml
   resource "v8-binding" do
-    url "https://github.com/denoland/rusty_v8/releases/download/v150.4.0/src_binding_release_aarch64-unknown-linux-musl.rs"
-    sha256 "7727826ae479bdb645e807239fb12d1f8e2e23de7a6cf16f5ee592690d1d8506"
+    url "https://github.com/openai/codex/releases/download/rusty-v8-v152.2.0/src_binding_ptrcomp_sandbox_release_aarch64-unknown-linux-musl.rs"
+    sha256 "3e4d5fecdbe0f98a6017e69d7ca82519a77fb032c5eb5e4cdbecdd3e2ec519d5"
   end
 
   # The five patches below only make sense on OpenHarmony; they are applied
