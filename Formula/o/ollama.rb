@@ -16,7 +16,7 @@ class Ollama < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "159d542961bdd75969989a359b9cc9f599e75a737a99e0ad5b9febf86afb8a53"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a4c6e669f471949bc814cbf6157d4d7dcbd0b2f4928c0fc1893251bdb0550ab"
   end
 
   depends_on "ccache" => :build
