@@ -12,7 +12,7 @@ class Gascity < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a54a300f4bb746eed21ef0179183cca7a7b7fb8e62469e27ad5531a67953a39c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f3c10c93699f38c09078bf8886ac8a1bedb9809c752f350c40a251fbc7e4bc3"
   end
 
   depends_on "go" => :build
