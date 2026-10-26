@@ -12,8 +12,7 @@ class Systemc < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4390b53012310806304804d5d4485f1ecf3b855723f4999615b04f83241903c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86507b4f0bec5ebd9f683cacc2e1a70e433913af0b0f6373fb0306b6748437be"
   end
 
   depends_on "cmake" => :build
