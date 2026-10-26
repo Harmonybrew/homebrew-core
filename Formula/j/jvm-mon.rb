@@ -1,10 +1,10 @@
 class JvmMon < Formula
   desc "Console-based JVM monitoring"
   homepage "https://ajermakovics.github.io/jvm-mon/"
-  url "https://github.com/ajermakovics/jvm-mon/archive/refs/tags/1.3.tar.gz"
-  sha256 "71f27098bc130525c837ce5821481d795be1b315464f327dbe9d828a221338dd"
+  url "https://github.com/ajermakovics/jvm-mon/archive/refs/tags/1.4.tar.gz"
+  sha256 "1fda84dbb8e848c1fe6046468a290ac53fcfeb147db8585d9f4ea2ecbdec0058"
   license "Apache-2.0"
-  head "https://github.com/ajermakovics/jvm-mon.git", branch: "master"
+  head "https://github.com/ajermakovics/jvm-mon.git", branch: "main"
 
   livecheck do
     url :stable
@@ -12,17 +12,22 @@ class JvmMon < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d8a141712a572f064736268f9993ac15e2db22b86bb489473304e60a9c505ea"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "25f0470846d964a3375036b1487a561471950a1b2d7bb37440f2e458ce4ec05e"
   end
 
   depends_on "go" => :build
   depends_on "openjdk" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download", "-C", "jvm-mon-go"
+  end
+
   def install
     cd "jvm-mon-go" do
       system "./make-agent.sh"
-      system "go", "build", *std_go_args
+      system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
     end
   end
 
