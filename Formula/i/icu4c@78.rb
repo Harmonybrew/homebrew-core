@@ -16,11 +16,14 @@ class Icu4cAT78 < Formula
   end
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f91c4a4d9c56769ed64d046fa53b7274871ed49b767821ffe5d2f4f56843d95"
+    rebuild 3
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "44c39caadc3ae5ca106f1a329fcb7d8d08368c7be026f35d0b2e5f3d0957cd11"
   end
 
-  keg_only :shadowed_by_macos, "macOS provides libicucore.dylib (but nothing else)"
+  keg_only :versioned_formula
+
+  deprecate! date: "2026-10-30", because: :versioned_formula
+  disable! date: "2027-10-30", because: :versioned_formula
 
   deny_network_access!
 
