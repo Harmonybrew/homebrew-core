@@ -1,12 +1,12 @@
 class Cglm < Formula
   desc "Optimized OpenGL/Graphics Math (glm) for C"
   homepage "https://github.com/recp/cglm"
-  url "https://github.com/recp/cglm/archive/refs/tags/v0.9.6.tar.gz"
-  sha256 "be5e7d384561eb0fca59724a92b7fb44bf03e588a7eae5123a7d796002928184"
+  url "https://github.com/recp/cglm/archive/refs/tags/v0.9.7.tar.gz"
+  sha256 "cc0862eee2885d2a2b4870eb29b97c6e9b9ebc7c66e8854e1fa8f3d18d9d8475"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1dcfc579af06ac84af396bd261434bf45d4ad61919e4f7555f646f611f313f1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e327d975188650c51ba435bf9e844c27995298d5bbe13aa439b1b45c5228eb86"
   end
 
   depends_on "autoconf" => :build
