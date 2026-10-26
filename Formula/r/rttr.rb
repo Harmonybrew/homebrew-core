@@ -1,34 +1,26 @@
 class Rttr < Formula
   desc "C++ Reflection Library"
   homepage "https://www.rttr.org"
-  url "https://github.com/rttrorg/rttr/archive/refs/tags/v0.9.6.tar.gz"
-  sha256 "058554f8644450185fd881a6598f9dee7ef85785cbc2bb5a5526a43225aa313f"
+  url "https://github.com/rttrorg/rttr/releases/download/v0.9.6/rttr-0.9.6-src.zip"
+  sha256 "d6853be1bfc38da6fb4512ae4c0a116662f86fa81a6b2aab1c4dada2c16f375f"
   license "MIT"
   head "https://github.com/rttrorg/rttr.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eff5fae9cecfc86ce53e38dee3ba69f369612b0e2324407ad56960ee21f92a3e"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "401e4272ee9eed4f358ea80fc6d4b832b27afdb0384428186083140ad75d33eb"
   end
 
   depends_on "cmake" => :build
-  # Harmonybrew: OHOS builds RTTR's bundled HTML documentation, which needs
-  # doxygen. Upstream dropped this dependency together with the docs build
-  # (see BUILD_DOCUMENTATION=OFF below); keep the OHOS dependency set and the
-  # existing arm64_ohos bottle's build behaviour unchanged.
-  depends_on "doxygen" => :build if OS.ohos?
 
   deny_network_access!
 
   def install
     args = %w[
+      -DBUILD_DOCUMENTATION=OFF
       -DBUILD_UNIT_TESTS=OFF
       -DCMAKE_CXX_FLAGS=-Wno-deprecated-declarations
     ]
-
-    # Harmonybrew: follow upstream's no-docs build only off OHOS; OHOS keeps
-    # building the HTML documentation exactly as before.
-    args << "-DBUILD_DOCUMENTATION=OFF" unless OS.ohos?
 
     # Workaround to build with CMake 4
     args << "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
