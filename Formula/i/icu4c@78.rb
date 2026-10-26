@@ -16,8 +16,7 @@ class Icu4cAT78 < Formula
   end
 
   bottle do
-    rebuild 3
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "44c39caadc3ae5ca106f1a329fcb7d8d08368c7be026f35d0b2e5f3d0957cd11"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a769fff76a8a94f692cbef6d77a083c026cb96913e8b17c89741e112f78da3f8"
   end
 
   keg_only :versioned_formula
