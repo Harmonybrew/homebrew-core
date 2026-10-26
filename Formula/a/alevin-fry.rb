@@ -6,8 +6,7 @@ class AlevinFry < Formula
   license "BSD-3-Clause"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b0c9314cecfd2cccd5a069c98b23937cfc7c66b7f6687ba6c808937e3e8ae0d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3fb3b8ee998ea61b4284c73189c6aeeb5e6a42d710746545f9ec2a761bed447b"
   end
 
   depends_on "cmake" => :build
