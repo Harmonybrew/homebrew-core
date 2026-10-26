@@ -14,7 +14,7 @@ class Pinact < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "70fa1f66d6c48a85cad2e9b3cd095012fcc5bb9cfc5c9badbfb3c2db58e76f7f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ece60da4c37d870e140ea62d4e59cb5262e0f11c3e9670beaf546c7ef5000a05"
   end
 
   depends_on "go" => :build
