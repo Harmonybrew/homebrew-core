@@ -10,8 +10,7 @@ class Libplacebo < Formula
   head "https://code.videolan.org/videolan/libplacebo.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b811b3816855c33902b9fb456b1dfe5ba03774f10f5356d7a798e8a81e053001"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "62408a864fa33b54ab0763f30d5a4584bec294399d0dbef2621e6fd8caf8afca"
   end
 
   depends_on "fast_float" => :build
