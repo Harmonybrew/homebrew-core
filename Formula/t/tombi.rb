@@ -12,7 +12,7 @@ class Tombi < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bbea97c8390eff69a24fd814786debb3eb859bf97a1e18c38cb937b6e716f1f2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea37043bce4d285b443ad0f9c60fe34dae592a1d9e1a5d799a1ed5880f9ba61f"
   end
 
   depends_on "rust" => :build
