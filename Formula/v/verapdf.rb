@@ -17,7 +17,6 @@ class Verapdf < Formula
 
   depends_on "maven" => :build
   depends_on "openjdk"
-  depends_on "unzip" => :test if OS.ohos?
 
   def install
     ENV["JAVA_HOME"] = Language::Java.java_home
