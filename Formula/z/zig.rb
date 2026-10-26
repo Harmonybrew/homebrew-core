@@ -13,7 +13,7 @@ class Zig < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2930f4c0c263fd0f267d699afc6cd92b6eef6a3a909bcd29c58aa2864b0c926f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7e410629f3fdc330fb6d70d68236f79f886b78458c688d3a34d1ded6692dd4d1"
   end
 
   depends_on "cmake" => :build
