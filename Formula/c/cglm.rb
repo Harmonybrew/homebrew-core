@@ -6,7 +6,7 @@ class Cglm < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1dcfc579af06ac84af396bd261434bf45d4ad61919e4f7555f646f611f313f1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e327d975188650c51ba435bf9e844c27995298d5bbe13aa439b1b45c5228eb86"
   end
 
   depends_on "autoconf" => :build
