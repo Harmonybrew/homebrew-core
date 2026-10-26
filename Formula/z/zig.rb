@@ -4,7 +4,7 @@ class Zig < Formula
   url "https://ziglang.org/download/0.17.0/zig-0.17.0.tar.xz"
   sha256 "b6c7f1728f043700d6529bac980800792f824256a9d2f1839b3d62beed0b8abd"
   license "MIT"
-  revision 1
+  revision 2
   compatibility_version 1
 
   livecheck do
@@ -13,7 +13,7 @@ class Zig < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2930f4c0c263fd0f267d699afc6cd92b6eef6a3a909bcd29c58aa2864b0c926f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7e410629f3fdc330fb6d70d68236f79f886b78458c688d3a34d1ded6692dd4d1"
   end
 
   depends_on "cmake" => :build
@@ -27,10 +27,9 @@ class Zig < Formula
   end
 
   on_linux do
-    # The sysroot (libc headers, `libc.a`/`libc.so`, `crt*.o`) and the clang
-    # resource directory (`clang_rt.crtbegin.o`, `libc++.so`) a native
-    # `aarch64-linux-ohos` build links against.
-    depends_on "ohos-sdk-native" => :build if OS.ohos?
+    # Zig's installed OpenHarmony libc descriptor points at this keg's sysroot
+    # and clang resource directory, so it is also needed at runtime.
+    depends_on "ohos-sdk-native" if OS.ohos?
   end
 
   # https://github.com/Homebrew/homebrew-core/issues/209483
@@ -51,6 +50,10 @@ class Zig < Formula
     # OpenHarmony host support; the patch carries the `OpenHarmony:` notes.
     patch do
       file "Patches/zig/0001-ohos-host-support.patch"
+    end
+
+    patch do
+      file "Patches/zig/0002-ohos-libc-default.patch"
     end
   end
 
@@ -150,6 +153,14 @@ class Zig < Formula
     # the SDK's clang does, instead of vendoring Zig's own static musl.
     assert_match(/dynamic/, shell_output("file --brief hello-c")) if OS.ohos?
 
+    if OS.ohos?
+      assert_path_exists prefix/"lib/zig/ohos-libc.txt"
+      ENV.delete "ZIG_LIBC"
+      system bin/"zig", "build-exe", "hello.c", "-target", "aarch64-linux-ohos",
+             "-lc", "--name", "hello-ohos"
+      assert_path_exists testpath/"hello-ohos"
+    end
+
     # Regression test for `zig ar` creating a new archive.
     # https://github.com/Homebrew/homebrew-core/issues/278849
     system bin/"zig", "cc", "-c", "hello.c", "-o", "hello.o"
@@ -182,10 +193,11 @@ class Zig < Formula
     clang_rt_dir = resource_dir/"lib"/triple
     odie "OHOS clang runtime directory is missing #{clang_rt_dir}!" unless clang_rt_dir.directory?
 
-    # `zig1`/`zig2` are built for the host's plain `aarch64-linux` (musl) ABI, so
-    # the libc installation of the `aarch64-linux-ohos` target is passed in
-    # through a descriptor file instead of being detected natively.
-    (buildpath/"ohos-libc.txt").write <<~EOS
+    # The compiler embeds this path and uses the descriptor as the default libc
+    # installation whenever the target ABI is OpenHarmony.
+    ohos_libc = prefix/"lib/zig/ohos-libc.txt"
+    ohos_libc.dirname.mkpath
+    ohos_libc.write <<~EOS
       include_dir=#{sysroot}/usr/include
       sys_include_dir=#{sysroot}/usr/include/#{triple}
       crt_dir=#{crt_dir}
@@ -194,7 +206,7 @@ class Zig < Formula
       cc_dir=#{clang_rt_dir}
       darwin_sdk_dir=
     EOS
-    ENV["ZIG_LIBC"] = (buildpath/"ohos-libc.txt").to_s
+    ENV["ZIG_LIBC"] = ohos_libc.to_s
 
     # cmake builds the whole bootstrapping chain (`zig1` -> `zig2` -> stage3),
     # with the stage3 target overridden to OpenHarmony.
@@ -206,6 +218,7 @@ class Zig < Formula
       # Langref examples require WebAssembly and OHOS CRT layouts unavailable
       # from this toolchain, independently of the enabled X86 backend.
       "-DZIG_EXTRA_BUILD_ARGS=-Dno-langref",
+      "-DZIG_OHOS_LIBC=#{ohos_libc}",
       # The versioned `lld@22` keg is not on the default search path on OpenHarmony.
       "-DCMAKE_LIBRARY_PATH=#{formula_opt_lib("lld@22")}",
     ]
