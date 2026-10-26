@@ -15,8 +15,6 @@ class OhosSdkNative < Formula
   # line tools. This keg is never linked: consume it through its `opt_prefix`.
   keg_only "it is a component of `ohos-sdk`"
 
-  depends_on "unzip" => :build
-
   def install
     cd "ohos-sdk/ohos" do
       Dir.glob("native-*.zip").each do |zip_file|
