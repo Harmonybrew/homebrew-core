@@ -7,15 +7,14 @@ class OhosSdkNative < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "082d5431f9a2c434118dcac2bfd99fa0564968fc8276dc04144f931a2b463fe3"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "132388de0c9b546bd57ad7321f7cca807315bc074ea4a22dceda155ce465acdc"
   end
 
   # This formula installs a single package of the official SDK, `ohos-sdk`
   # depends on all of them and stays the only formula exposing the SDK command
   # line tools. This keg is never linked: consume it through its `opt_prefix`.
   keg_only "it is a component of `ohos-sdk`"
-
-  depends_on "unzip" => :build
 
   def install
     cd "ohos-sdk/ohos" do
