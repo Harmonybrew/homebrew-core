@@ -7,7 +7,7 @@ class LeafMd < Formula
   head "https://github.com/RivoLink/leaf.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b689f4f3b9dd5b1db98ca295babc7cc26815d6d2da246632368821d2c51009be"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c75e31e329a107ef255680f0604f1c248f28331e98453988565e1f4443140fb7"
   end
 
   depends_on "rust" => :build
