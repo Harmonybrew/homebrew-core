@@ -6,7 +6,7 @@ class GitPages < Formula
   license "0BSD"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce760fb0db129465b987e485661bd38857520dc0913296ef38d077e61918dcff"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "89c850ade44af72200c9608b63097ffb5a5e133e024a19855d9f71789ae6e5e9"
   end
 
   depends_on "go" => :build
