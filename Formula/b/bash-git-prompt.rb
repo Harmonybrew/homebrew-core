@@ -8,7 +8,7 @@ class BashGitPrompt < Formula
   head "https://github.com/magicmonty/bash-git-prompt.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a617b3b44591022e2bac600070a77b5d7e22066b46592b0665aefcda17788015"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8164cd989bb580fa559c8c57d8df1d9f5f3076dfc7da2a00e4e03db5ea9773ab"
   end
 
   if OS.ohos?
