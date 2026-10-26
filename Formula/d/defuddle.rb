@@ -6,7 +6,7 @@ class Defuddle < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5cae36dafa3e58f842d59f3e53fba267e4da5c1518fbb8202bad751a4d4e089f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d5ecc17143615f12ba1a461a901526b4fcd78a221cdc52aa3ead69ebff0e46a"
   end
 
   depends_on "node"
