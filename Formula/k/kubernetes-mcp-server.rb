@@ -1,14 +1,13 @@
 class KubernetesMcpServer < Formula
   desc "MCP server for Kubernetes"
   homepage "https://github.com/containers/kubernetes-mcp-server"
-  url "https://github.com/containers/kubernetes-mcp-server/archive/refs/tags/v0.0.67.tar.gz"
-  sha256 "650449c50fb661857db047764991e7f890ee411a1cc47a3c40f3cc02694817c4"
+  url "https://github.com/containers/kubernetes-mcp-server/archive/refs/tags/v0.0.69.tar.gz"
+  sha256 "621e07933333f9915a55e02abe479be61251627657ad9e8467963f783f7e1c2b"
   license "Apache-2.0"
   head "https://github.com/containers/kubernetes-mcp-server.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b94ea451c7604d4f939042796b0f7395b278f29d9e6e4f793cb027d8f74a87b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f1d371feea1bfc78ef50c35b8d74ea197a4dd88c6f9966a41ce02194a5fc5a3"
   end
 
   depends_on "go" => :build
@@ -31,6 +30,8 @@ class KubernetesMcpServer < Formula
   end
 
   test do
+    require "yaml"
+
     assert_match version.to_s, shell_output("#{bin}/kubernetes-mcp-server --version")
 
     kubeconfig = testpath/"kubeconfig"
@@ -54,12 +55,19 @@ class KubernetesMcpServer < Formula
           token: test-token
     YAML
 
+    (testpath/"config.toml").write <<~TOML
+      kubeconfig = "#{kubeconfig}"
+    TOML
+
     json = <<~JSON
-      {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26"}}
-      {"jsonrpc":"2.0","id":2,"method":"tools/list"}
+      {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"homebrew","version":"1.0"}}}
+      {"jsonrpc":"2.0","method":"notifications/initialized"}
+      {"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"configuration_view","arguments":{}}}
     JSON
 
-    output = shell_output("(echo '#{json}'; sleep 1) | #{bin}/kubernetes-mcp-server --kubeconfig #{kubeconfig} 2>&1")
-    assert_match "Get the current Kubernetes configuration content as a kubeconfig YAML", output
+    output = shell_output("(echo '#{json}'; sleep 1) | #{bin}/kubernetes-mcp-server --config #{testpath}/config.toml")
+    response = output.lines.map { |line| JSON.parse(line) }.find { |message| message["id"] == 2 }
+    config = YAML.safe_load(response.fetch("result").fetch("content").first.fetch("text"))
+    assert_equal "test-context", config["current-context"]
   end
 end
