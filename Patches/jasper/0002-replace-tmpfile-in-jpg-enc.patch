@@ -1,0 +1,52 @@
+--- a/src/libjasper/jpg/jpg_enc.c	2026-10-19 08:19:49.960000000 +0000
++++ b/src/libjasper/jpg/jpg_enc.c	2026-10-19 08:37:50.940000000 +0000
+@@ -204,13 +204,15 @@
+ 	jas_image_coord_t height;
+ 	jpg_src_t src_mgr_buf;
+ 	jpg_src_t *src_mgr = &src_mgr_buf;
+-	FILE *output_file;
++	unsigned char *buffer;
++	unsigned long buf_size;
+ 	int cmptno;
+ 	jpg_enc_t encbuf;
+ 	jpg_enc_t *enc = &encbuf;
+ 	jpg_encopts_t encopts;
+ 
+-	output_file = 0;
++	buffer = 0;
++	buf_size = 0;
+ 
+ 	if (jpg_parseencopts(optstr, &encopts)) {
+ 		return -1;
+@@ -277,16 +279,13 @@
+ 		}
+ 	}
+ 
+-	if (!(output_file = tmpfile())) {
+-		return -1;
+-	}
+ 
+ 	/* Create a JPEG compression object. */
+ 	cinfo.err = jpeg_std_error(&jerr);
+ 	jpeg_create_compress(&cinfo);
+ 
+ 	/* Specify data destination for compression */
+-	jpeg_stdio_dest(&cinfo, output_file);
++	jpeg_mem_dest(&cinfo, &buffer, &buf_size);
+ 
+ 	cinfo.in_color_space = tojpgcs(jas_image_clrspc(image));
+ 	cinfo.image_width = width;
+@@ -331,10 +330,9 @@
+ 	jpeg_destroy_compress(&cinfo);
+ 	jas_matrix_destroy(src_mgr->data);
+ 
+-	rewind(output_file);
+-	jpg_copyfiletostream(out, output_file);
+-	fclose(output_file);
+-	output_file = 0;
++	jas_stream_write(out, buffer, buf_size);
++	free(buffer);
++	buffer = 0;
+ 
+ 	return 0;
+ }
