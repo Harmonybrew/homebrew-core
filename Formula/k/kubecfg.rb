@@ -1,13 +1,13 @@
 class Kubecfg < Formula
   desc "Manage complex enterprise Kubernetes environments as code"
   homepage "https://github.com/kubecfg/kubecfg"
-  url "https://github.com/kubecfg/kubecfg/archive/refs/tags/v0.41.0.tar.gz"
-  sha256 "6f313075e5b3877466145ede26ae3a7ac9d4892faf230902298574f9aa80a590"
+  url "https://github.com/kubecfg/kubecfg/archive/refs/tags/v0.41.1.tar.gz"
+  sha256 "71e0f6ad576581f203a25e332c47320a5271199efbc0d614b78c79aaf6f30c76"
   license "Apache-2.0"
   head "https://github.com/kubecfg/kubecfg.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e45deaeb33af976d1cb1f97837627cc41276f10a305cade7cd33d080d2f2797b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "727617ff199200fb857fd95fb960a9ee345eda6ca7e00af2e1638dc62dff8362"
   end
 
   depends_on "go" => :build
