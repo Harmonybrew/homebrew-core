@@ -1,0 +1,76 @@
+diff -ruN nix-0.29.0/src/sys/socket/mod.rs nix-0.29.0-ohos/src/sys/socket/mod.rs
+--- nix-0.29.0/src/sys/socket/mod.rs	2006-07-24 01:21:28.000000000 +0000
++++ nix-0.29.0-ohos/src/sys/socket/mod.rs	2026-10-27 03:15:46.756528367 +0000
+@@ -1169,13 +1169,15 @@
+     /// The value of CMSG_LEN on this message.
+     /// Safe because CMSG_LEN is always safe
+     #[cfg(any(target_os = "android",
+-              all(target_os = "linux", not(target_env = "musl"))))]
++              all(target_os = "linux",
++                  not(any(target_env = "musl", target_env = "ohos")))))]
+     fn cmsg_len(&self) -> usize {
+         unsafe{CMSG_LEN(self.len() as libc::c_uint) as usize}
+     }
+ 
+     #[cfg(not(any(target_os = "android",
+-                  all(target_os = "linux", not(target_env = "musl")))))]
++                  all(target_os = "linux",
++                      not(any(target_env = "musl", target_env = "ohos"))))))]
+     fn cmsg_len(&self) -> libc::c_uint {
+         unsafe{CMSG_LEN(self.len() as libc::c_uint)}
+     }
+diff -ruN nix-0.29.0/src/sys/socket/sockopt.rs nix-0.29.0-ohos/src/sys/socket/sockopt.rs
+--- nix-0.29.0/src/sys/socket/sockopt.rs	2006-07-24 01:21:28.000000000 +0000
++++ nix-0.29.0-ohos/src/sys/socket/sockopt.rs	2026-10-27 03:17:47.720994201 +0000
+@@ -5,7 +5,9 @@
+ use crate::Result;
+ use cfg_if::cfg_if;
+ use libc::{self, c_int, c_void, socklen_t};
+-use std::ffi::{CStr, CString, OsStr, OsString};
++#[cfg(apple_targets)]
++use std::ffi::{CStr, CString};
++use std::ffi::{OsStr, OsString};
+ use std::mem::{self, MaybeUninit};
+ use std::os::unix::ffi::OsStrExt;
+ use std::os::unix::io::{AsFd, AsRawFd};
+@@ -1438,11 +1440,13 @@
+ }
+ 
+ /// Getter for an `u8` value.
++#[cfg(feature = "net")]
+ struct GetU8 {
+     len: socklen_t,
+     val: MaybeUninit<u8>,
+ }
+ 
++#[cfg(feature = "net")]
+ impl Get<u8> for GetU8 {
+     fn uninit() -> Self {
+         GetU8 {
+@@ -1470,10 +1474,12 @@
+ }
+ 
+ /// Setter for an `u8` value.
++#[cfg(feature = "net")]
+ struct SetU8 {
+     val: u8,
+ }
+ 
++#[cfg(feature = "net")]
+ impl<'a> Set<'a, u8> for SetU8 {
+     fn new(val: &'a u8) -> SetU8 {
+         SetU8 { val: *val }
+@@ -1590,11 +1596,13 @@
+ }
+ 
+ /// Getter for a `CString` value.
++#[cfg(apple_targets)]
+ struct GetCString<T: AsMut<[u8]>> {
+     len: socklen_t,
+     val: MaybeUninit<T>,
+ }
+ 
++#[cfg(apple_targets)]
+ impl<T: AsMut<[u8]>> Get<CString> for GetCString<T> {
+     fn uninit() -> Self {
+         GetCString {
