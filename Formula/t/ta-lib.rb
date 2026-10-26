@@ -1,12 +1,12 @@
 class TaLib < Formula
   desc "Tools for market analysis"
   homepage "https://ta-lib.org/"
-  url "https://github.com/ta-lib/ta-lib/releases/download/v0.8.1/ta-lib-0.8.1-src.tar.gz"
-  sha256 "ec59ccd88c0c77f618587d858787c8f9d06c40460a09d66751926f6fd670f985"
+  url "https://github.com/ta-lib/ta-lib/releases/download/v0.8.3/ta-lib-0.8.3-src.tar.gz"
+  sha256 "28b1179b178a0db15f3dad0d846ef77f18eb06db5dfc5b5a8ca153a9ea5d84e6"
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5840b250caae2f70042e7db090c7dd202b93e10b19771d357b391c795b30c88"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bcf63c97622291bf9fe7958cdb65b43351fe72f88dcca093e0ac5f134971aa87"
   end
 
   on_macos do
