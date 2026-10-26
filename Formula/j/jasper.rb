@@ -13,8 +13,7 @@ class Jasper < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "baa47e62ef5aa27d66bfa09210b1866044484f7dae37b57ee4b63786a3a262fb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "62fd56be8ae85b4acb5a031d053b774100486dcdaf2f2ce23fd1a4fc640448fd"
   end
 
   depends_on "cmake" => :build
