@@ -2,8 +2,8 @@ class Seaweedfs < Formula
   desc "Fast distributed storage system"
   homepage "https://seaweedfs.com"
   url "https://github.com/seaweedfs/seaweedfs.git",
-      tag:      "4.49",
-      revision: "b65832bdc9bbbcf3682465b1be598627ac386206"
+      tag:      "4.51",
+      revision: "153ab668c99731a6d29492bf6c61d0b4fa701101"
   license "Apache-2.0"
   head "https://github.com/seaweedfs/seaweedfs.git", branch: "master"
 
@@ -13,7 +13,7 @@ class Seaweedfs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ae5bc728bd3c18aa90571d1bc29cacac46422314388378b0d8a2ea5803b488e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "01e02a965f544079348bf2ec1af668c5d5403f272d00da71bfc900d2c1e28620"
   end
 
   depends_on "go" => :build
