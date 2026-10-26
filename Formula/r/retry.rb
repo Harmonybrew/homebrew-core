@@ -6,7 +6,7 @@ class Retry < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "daf37ae272f84134856f4283928300ff233812c0375c01afb1cef5fa07a3ec7d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "456a335f547e835f1a3b0ad6975b0eba85e0b45448455f8537dc89c802197121"
   end
 
   def install
