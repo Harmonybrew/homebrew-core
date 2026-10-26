@@ -1,8 +1,8 @@
 class Libsidplayfp < Formula
   desc "Library to play Commodore 64 music"
   homepage "https://github.com/libsidplayfp/libsidplayfp"
-  url "https://github.com/libsidplayfp/libsidplayfp/releases/download/v3.1.1/libsidplayfp-3.1.1.tar.gz"
-  sha256 "12b79190593bf480b2d11481b5c2de62bac07f344437a66cd8d887329875c626"
+  url "https://github.com/libsidplayfp/libsidplayfp/releases/download/v3.1.2/libsidplayfp-3.1.2.tar.gz"
+  sha256 "6d16c20e523ac4d3e385531dafe247a830b59bcb4eb73a557f15cf4e7ae6da84"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,7 +11,7 @@ class Libsidplayfp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4f368be7f32d98e917d8122ed4f0bad1bc35e9d1bc2903399a1ea22e74f6cf2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "15f85ef39bf48b4511038c7f0a2a7cac264a72ee9c0e61f44b4303f7a459992e"
   end
 
   head do
