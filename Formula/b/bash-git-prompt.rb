@@ -4,10 +4,19 @@ class BashGitPrompt < Formula
   url "https://github.com/magicmonty/bash-git-prompt/archive/refs/tags/2.7.1.tar.gz"
   sha256 "5e5fc6f5133b65760fede8050d4c3bc8edb8e78bc7ce26c16db442aa94b8a709"
   license "BSD-2-Clause"
+  revision 1
   head "https://github.com/magicmonty/bash-git-prompt.git", branch: "master"
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "a617b3b44591022e2bac600070a77b5d7e22066b46592b0665aefcda17788015"
+  end
+
+  if OS.ohos?
+    # OpenHarmony: use python3 as interpreter (no python alias in HarmonyBrew)
+    # and preserve PATH in subprocess env so git can be found in HarmonyBrew paths
+    patch do
+      file "Patches/bash-git-prompt/0001-fix-python3-shebang-and-env-preservation.patch"
+    end
   end
 
   def install
