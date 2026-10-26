@@ -1,13 +1,13 @@
 class Leetgo < Formula
   desc "CLI tool for LeetCode"
   homepage "https://github.com/j178/leetgo"
-  url "https://github.com/j178/leetgo/archive/refs/tags/v1.5.1.tar.gz"
-  sha256 "0bcd0b22ec53e527f06d9a12aa8540f0dfa97ba5ff0c5aa0a095002ff7c90c42"
+  url "https://github.com/j178/leetgo/archive/refs/tags/v1.5.2.tar.gz"
+  sha256 "d196b7daa0f5ecd49a9dfb735650d7ff8f4ab2df4ce8e3b4d0ec1cd00a457c61"
   license "MIT"
   head "https://github.com/j178/leetgo.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "70708baa0c94860450d8521828d73e3582069d6637a7fb4c820e64711adb167e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3298b9adbb1b20b0aa0b4ca5e2a8bba3c560dce7f9c03f7228829e821a6e480"
   end
 
   depends_on "go" => :build
