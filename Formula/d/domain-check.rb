@@ -7,7 +7,7 @@ class DomainCheck < Formula
   head "https://github.com/saidutt46/domain-check.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4065307afae40c545b44d625cbe44482ea1c28ff129c45281f63f7c8efa1da5d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb070fed9487e155cf84d12afbf7e749237b7a18df4aa809110a25f0f014b5dc"
   end
 
   depends_on "rust" => :build
