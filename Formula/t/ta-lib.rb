@@ -6,7 +6,7 @@ class TaLib < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5840b250caae2f70042e7db090c7dd202b93e10b19771d357b391c795b30c88"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bcf63c97622291bf9fe7958cdb65b43351fe72f88dcca093e0ac5f134971aa87"
   end
 
   on_macos do
