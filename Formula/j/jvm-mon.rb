@@ -11,6 +11,10 @@ class JvmMon < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "25f0470846d964a3375036b1487a561471950a1b2d7bb37440f2e458ce4ec05e"
+  end
+
   depends_on "go" => :build
   depends_on "openjdk" => :build
 
