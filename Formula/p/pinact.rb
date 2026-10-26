@@ -1,8 +1,8 @@
 class Pinact < Formula
   desc "Pins GitHub Actions to full hashes and versions"
   homepage "https://github.com/suzuki-shunsuke/pinact"
-  url "https://github.com/suzuki-shunsuke/pinact/archive/refs/tags/v5.0.1.tar.gz"
-  sha256 "37253e5545c5e27b04389df10bcc9b863dbe236117788e9841e416296b41036d"
+  url "https://github.com/suzuki-shunsuke/pinact/archive/refs/tags/v5.0.2.tar.gz"
+  sha256 "b01d407677164b59e21b3ff6f8c0bec4bfcfa42df7611c713de64c9ebf1e009d"
   license "MIT"
   head "https://github.com/suzuki-shunsuke/pinact.git", branch: "main"
 
@@ -14,7 +14,7 @@ class Pinact < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "70fa1f66d6c48a85cad2e9b3cd095012fcc5bb9cfc5c9badbfb3c2db58e76f7f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ece60da4c37d870e140ea62d4e59cb5262e0f11c3e9670beaf546c7ef5000a05"
   end
 
   depends_on "go" => :build
