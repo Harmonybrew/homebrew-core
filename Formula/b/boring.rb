@@ -4,6 +4,7 @@ class Boring < Formula
   url "https://github.com/alebeck/boring/archive/refs/tags/v0.13.0.tar.gz"
   sha256 "c74a771e98750bcd745e282d29dbbd0cc9282adc9674e0ff44381ab2a46dae17"
   license "MIT"
+  revision 1
   head "https://github.com/alebeck/boring.git", branch: "main"
 
   no_autobump! because: :bumped_by_upstream
@@ -16,6 +17,15 @@ class Boring < Formula
   depends_on "go" => :build
 
   deny_network_access!
+
+  # HiShell on HarmonyOS PC points TMPDIR at an hmdfs-mounted directory,
+  # and hmdfs does not support Unix domain socket files; patch switches
+  # the daemon to the abstract namespace when the socket directory is on hmdfs.
+  if OS.ohos?
+    patch do
+      file "Patches/boring/0001-use-abstract-namespace-socket-on-openharmony.patch"
+    end
+  end
 
   def fetch
     system "go", "mod", "download"
