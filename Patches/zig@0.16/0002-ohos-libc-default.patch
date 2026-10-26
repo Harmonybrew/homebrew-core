@@ -1,0 +1,71 @@
+diff --git a/build.zig b/build.zig
+--- a/build.zig
++++ b/build.zig
+@@ -134,6 +134,7 @@
+     const enable_macos_sdk = b.option(bool, "enable-macos-sdk", "Run tests requiring presence of macOS SDK and frameworks") orelse enable_ios_sdk;
+     const enable_symlinks_windows = b.option(bool, "enable-symlinks-windows", "Run tests requiring presence of symlinks on Windows") orelse false;
+     const config_h_path_option = b.option([]const u8, "config_h", "Path to the generated config.h");
++    const ohos_libc = b.option([]const u8, "ohos-libc", "Default libc descriptor for OpenHarmony targets") orelse "";
+ 
+     if (!skip_install_lib_files) {
+         b.installDirectory(.{
+@@ -233,6 +234,7 @@
+     exe_options.addOption(u32, "mem_leak_frames", mem_leak_frames);
+     exe_options.addOption(bool, "skip_non_native", skip_non_native);
+     exe_options.addOption(bool, "have_llvm", enable_llvm);
++    exe_options.addOption([]const u8, "ohos_libc", ohos_libc);
+     exe_options.addOption(bool, "llvm_has_m68k", llvm_has_m68k);
+     exe_options.addOption(bool, "llvm_has_csky", llvm_has_csky);
+     exe_options.addOption(bool, "llvm_has_arc", llvm_has_arc);
+@@ -689,6 +691,7 @@
+ 
+     exe_options.addOption(u32, "mem_leak_frames", 0);
+     exe_options.addOption(bool, "have_llvm", false);
++    exe_options.addOption([]const u8, "ohos_libc", "");
+     exe_options.addOption(bool, "debug_gpa", false);
+     exe_options.addOption([:0]const u8, "version", version);
+     exe_options.addOption(std.SemanticVersion, "semver", semver);
+diff --git a/src/main.zig b/src/main.zig
+--- a/src/main.zig
++++ b/src/main.zig
+@@ -4104,6 +4104,10 @@
+             for (paths.lib_dirs.items) |path| addLibDirectoryWarn2(io, &create_module.lib_directories, path, true);
+         }
+ 
++        if (create_module.libc_paths_file == null and target.abi.isOpenHarmony() and build_options.ohos_libc.len != 0) {
++            create_module.libc_paths_file = build_options.ohos_libc;
++        }
++
+         if (create_module.libc_paths_file) |paths_file| {
+             create_module.libc_installation = LibCInstallation.parse(arena, io, paths_file, target) catch |err|
+                 fatal("unable to parse libc paths file at path {s}: {t}", .{ paths_file, err });
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -100,6 +100,7 @@
+ set(ZIG_TARGET_MCPU "native" CACHE STRING "-mcpu parameter to output binaries for")
+ set(ZIG_TARGET_DYNAMIC_LINKER "" CACHE STRING
+   "Override the dynamic linker used by the Zig binary. Default is to auto-detect the dynamic linker.")
++set(ZIG_OHOS_LIBC "" CACHE STRING "Default libc descriptor for OpenHarmony targets")
+ set(ZIG_SINGLE_THREADED off CACHE BOOL "limit the zig compiler to use only 1 thread")
+ set(ZIG_AR_WORKAROUND off CACHE BOOL "append 'ar' subcommand to CMAKE_AR")
+ 
+@@ -757,6 +758,9 @@
+ if(ZIG_EXTRA_BUILD_ARGS)
+   list(APPEND ZIG_BUILD_ARGS ${ZIG_EXTRA_BUILD_ARGS})
+ endif()
++if(ZIG_OHOS_LIBC)
++  list(APPEND ZIG_BUILD_ARGS "-Dohos-libc=${ZIG_OHOS_LIBC}")
++endif()
+ 
+ set(ZIG_RELEASE_SAFE OFF CACHE BOOL "Build Zig as ReleaseSafe (with debug assertions on)")
+ 
+diff --git a/stage1/config.zig.in b/stage1/config.zig.in
+--- a/stage1/config.zig.in
++++ b/stage1/config.zig.in
+@@ -1,4 +1,5 @@
+ pub const have_llvm = true;
++pub const ohos_libc: []const u8 = "@ZIG_OHOS_LIBC@";
+ pub const llvm_has_m68k = false;
+ pub const llvm_has_csky = false;
+ pub const llvm_has_arc = false;
