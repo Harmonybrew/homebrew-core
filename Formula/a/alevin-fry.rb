@@ -1,13 +1,12 @@
 class AlevinFry < Formula
   desc "Efficient and flexible tool for processing single-cell sequencing data"
   homepage "https://github.com/COMBINE-lab/alevin-fry"
-  url "https://github.com/COMBINE-lab/alevin-fry/archive/refs/tags/v0.18.3.tar.gz"
-  sha256 "ec36543dd23041f46ffdbe9f0207c1301f72e6c03f4e017d5cde18be626868d7"
+  url "https://github.com/COMBINE-lab/alevin-fry/archive/refs/tags/v0.19.0.tar.gz"
+  sha256 "033ab877f00b01ae226bf3c20756883c8f97d1e44e682cea1a30723769d79cbc"
   license "BSD-3-Clause"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b0c9314cecfd2cccd5a069c98b23937cfc7c66b7f6687ba6c808937e3e8ae0d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3fb3b8ee998ea61b4284c73189c6aeeb5e6a42d710746545f9ec2a761bed447b"
   end
 
   depends_on "cmake" => :build
