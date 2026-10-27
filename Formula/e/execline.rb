@@ -11,6 +11,10 @@ class Execline < Formula
     regex(/href=.*?execline[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "132a1485655e1b0d512da282e9479ef9e1395e5e6921268c95f46fc9197b7f2a"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "skalibs"
 
