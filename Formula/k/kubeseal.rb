@@ -2,8 +2,8 @@ class Kubeseal < Formula
   desc "Kubernetes controller and tool for one-way encrypted Secrets"
   homepage "https://github.com/bitnami-labs/sealed-secrets"
   url "https://github.com/bitnami-labs/sealed-secrets.git",
-      tag:      "v0.41.1",
-      revision: "f845e8f80a1ff6d112e2116d552f4670bf22895c"
+      tag:      "v0.41.2",
+      revision: "51799eb6dd970239e356c1ccffd354fe74408700"
   license "Apache-2.0"
   head "https://github.com/bitnami-labs/sealed-secrets.git", branch: "main"
 
@@ -13,7 +13,7 @@ class Kubeseal < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3aa7a1eeb593341763367996985e2620ea383944a2750ac5ce14bcfce7645c54"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2b0429a2f7120120ad9760022939d1998d823e5da97499f4d328c40eb2c6396"
   end
 
   depends_on "go" => :build
