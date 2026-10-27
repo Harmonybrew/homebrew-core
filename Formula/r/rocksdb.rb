@@ -1,15 +1,14 @@
 class Rocksdb < Formula
   desc "Embeddable, persistent key-value store for fast storage"
   homepage "https://rocksdb.org/"
-  url "https://github.com/facebook/rocksdb/archive/refs/tags/v11.8.1.tar.gz"
-  sha256 "618d9726a7cb1cf4ce034f4cdca49de98aa64867dda06b91371a791ae8921aff"
+  url "https://github.com/facebook/rocksdb/archive/refs/tags/v11.12.tar.gz"
+  sha256 "d8a9d46f9182b47a8d4611c351d622518b1890b9e4e150d81478ab2f45ecd340"
   license any_of: ["GPL-2.0-only", "Apache-2.0"]
   compatibility_version 1
   head "https://github.com/facebook/rocksdb.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8831df3ae60b3badd17a07ea791fe8b4f4619d08c013eae9a36f0ba08e2ace20"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2027c88e394c9c4a36f9efa3a4d2d020ff70c4fa7366a4c51a77973d82fb757"
   end
 
   depends_on "cmake" => :build
