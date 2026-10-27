@@ -7,7 +7,7 @@ class SwaggerCodegen < Formula
   head "https://github.com/swagger-api/swagger-codegen.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d2f21d7a5b8ea7f030633893a60874e0180e30d66c2a1fb8725e1132345873d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d54e4504df271432eac111c2c6c5c498179b0643df7b4dd6c4ca910bb62325cb"
   end
 
   depends_on "maven" => :build
