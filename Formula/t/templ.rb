@@ -6,7 +6,7 @@ class Templ < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e6d3194ccd3c95831693f707a17ec456057a41182bbf92e473eaea74d967ac6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "beb622152afb8948f2bce6e026ae03b5303ade6cce1e45312251265cc56b8b4e"
   end
 
   depends_on "go" => :build
