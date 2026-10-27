@@ -1,0 +1,147 @@
+diff --git a/internal/daemon/daemon.go b/internal/daemon/daemon.go
+index 6d9c751..5fc70ee 100644
+--- a/internal/daemon/daemon.go
++++ b/internal/daemon/daemon.go
+@@ -30,6 +30,10 @@ var (
+ 	LogFile        string
+ 	Socket         string
+ 	AlreadyRunning = errors.New("already running")
++
++	// abstractMode is set when the daemon listens on an abstract namespace
++	// socket, where SO_PEERCRED is used to check connecting peers.
++	abstractMode bool
+ )
+ 
+ func init() {
+@@ -38,6 +42,16 @@ func init() {
+ 	}
+ 	if Socket = os.Getenv("BORING_SOCK"); Socket == "" {
+ 		Socket = filepath.Join(os.TempDir(), sockName)
++		// HiShell (the desktop shell on HarmonyOS PC) points TMPDIR at the user
++		// directory, which is mounted on hmdfs; hmdfs does not support Unix
++		// domain socket files. Fall back to the abstract namespace (kernel-
++		// managed, no file on disk) when the socket's parent directory is on
++		// hmdfs, so any future TMPDIR change that leaves hmdfs transparently
++		// restores the upstream path-based behavior.
++		if isHmdfs(filepath.Dir(Socket)) {
++			Socket = "\x00" + sockName
++			abstractMode = true
++		}
+ 	}
+ }
+ 
+@@ -247,6 +261,15 @@ func (d *daemon) serve() {
+ 			log.Errorf("Failed to accept connection: %v", err)
+ 			continue
+ 		}
++		if abstractMode {
++			// The abstract namespace socket is not subject to filesystem
++			// permission checks, so verify the peer's uid before serving it.
++			if err := checkPeerCred(conn); err != nil {
++				log.Warningf("Rejected connection: %v", err)
++				conn.Close()
++				continue
++			}
++		}
+ 		d.wg.Add(1)
+ 		go func() {
+ 			defer d.wg.Done()
+diff --git a/internal/daemon/fsdetect_linux.go b/internal/daemon/fsdetect_linux.go
+new file mode 100644
+index 0000000..6b03cc2
+--- /dev/null
++++ b/internal/daemon/fsdetect_linux.go
+@@ -0,0 +1,17 @@
++//go:build linux
++
++package daemon
++
++import "syscall"
++
++// hmdfsMagic is the statfs magic of OpenHarmony's hmdfs (distributed
++// filesystem), which does not support Unix domain socket files.
++const hmdfsMagic = 0x20200302
++
++func isHmdfs(path string) bool {
++	var st syscall.Statfs_t
++	if err := syscall.Statfs(path, &st); err != nil {
++		return false
++	}
++	return uint64(st.Type) == hmdfsMagic
++}
+diff --git a/internal/daemon/fsdetect_other.go b/internal/daemon/fsdetect_other.go
+new file mode 100644
+index 0000000..705a9db
+--- /dev/null
++++ b/internal/daemon/fsdetect_other.go
+@@ -0,0 +1,5 @@
++//go:build !linux
++
++package daemon
++
++func isHmdfs(_ string) bool { return false }
+diff --git a/internal/daemon/peercred_linux.go b/internal/daemon/peercred_linux.go
+new file mode 100644
+index 0000000..3e65f53
+--- /dev/null
++++ b/internal/daemon/peercred_linux.go
+@@ -0,0 +1,41 @@
++//go:build linux
++
++package daemon
++
++import (
++	"fmt"
++	"net"
++	"os"
++	"syscall"
++)
++
++// checkPeerCred verifies that the peer of a Unix domain socket connection
++// runs under the same user as this daemon. On OpenHarmony the daemon
++// listens on an abstract namespace socket, which is not subject to any
++// filesystem permission check, so SO_PEERCRED is used to retain the
++// "same user only" semantics of a path-based socket.
++func checkPeerCred(conn net.Conn) error {
++	uc, ok := conn.(*net.UnixConn)
++	if !ok {
++		return fmt.Errorf("not a unix connection")
++	}
++	rc, err := uc.SyscallConn()
++	if err != nil {
++		return fmt.Errorf("could not get raw connection: %w", err)
++	}
++	var ucred *syscall.Ucred
++	var gerr error
++	cerr := rc.Control(func(fd uintptr) {
++		ucred, gerr = syscall.GetsockoptUcred(int(fd), syscall.SOL_SOCKET, syscall.SO_PEERCRED)
++	})
++	if cerr != nil {
++		return fmt.Errorf("could not access raw connection: %w", cerr)
++	}
++	if gerr != nil {
++		return fmt.Errorf("could not get peer credentials: %w", gerr)
++	}
++	if ucred.Uid != uint32(os.Getuid()) {
++		return fmt.Errorf("peer uid %d is not the daemon owner", ucred.Uid)
++	}
++	return nil
++}
+diff --git a/internal/daemon/peercred_other.go b/internal/daemon/peercred_other.go
+new file mode 100644
+index 0000000..9e73c2d
+--- /dev/null
++++ b/internal/daemon/peercred_other.go
+@@ -0,0 +1,12 @@
++//go:build !linux
++
++package daemon
++
++import "net"
++
++// checkPeerCred is a no-op on platforms without SO_PEERCRED. There the
++// daemon listens on a path-based socket, whose filesystem permissions
++// already restrict access to the owning user.
++func checkPeerCred(_ net.Conn) error {
++	return nil
++}
