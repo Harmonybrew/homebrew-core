@@ -6,6 +6,7 @@ class PortableRuby < PortableFormula
   url "https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.9.tar.gz"
   sha256 "c35350682ff050b79702d57ade4516e7336063f510155d19fb2fb5b3f3909511"
   license "Ruby"
+  revision 1
 
   # This regex restricts matching to versions other than X.Y.0.
   livecheck do
@@ -14,7 +15,7 @@ class PortableRuby < PortableFormula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "14741c52e69cf47b4216c442efeeda82accc3a33ede52cb686b5685e6ae08a6f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "549fc3538628fa88af4cc9dfba3c713ad25da25fec3898841a46a9b614302126"
   end
 
   # OHOS: the tap patch below rewrites configure.ac, so the build must
@@ -71,7 +72,7 @@ class PortableRuby < PortableFormula
   # https://atomgit.com/Harmonybrew/homebrew-core/issues/45
   if OS.ohos?
     patch do
-      file "Patches/ruby/0003-dir-retry-eintr.patch"
+      file "Patches/ruby/0002-dir-retry-eintr.patch"
     end
   end
 
@@ -84,7 +85,7 @@ class PortableRuby < PortableFormula
   # https://atomgit.com/Harmonybrew/homebrew-core/issues/45
   if OS.ohos?
     patch do
-      file "Patches/ruby/0004-file-retry-eintr.patch"
+      file "Patches/ruby/0003-file-retry-eintr.patch"
     end
   end
 
@@ -198,7 +199,7 @@ class PortableRuby < PortableFormula
     # https://atomgit.com/Harmonybrew/brew/issues/10
     if OS.ohos?
       bootsnap_source = ".bundle/gems/bootsnap-#{resource("bootsnap").version}"
-      bootsnap_patch = File.expand_path("../../Patches/ruby/0002-bootsnap-retry-eintr.patch", __dir__)
+      bootsnap_patch = File.expand_path("../../Patches/portable-ruby/0001-bootsnap-retry-eintr.patch", __dir__)
       system "patch", "--batch", "--forward", "-p1", "-d", bootsnap_source, "-i", bootsnap_patch
     end
 
