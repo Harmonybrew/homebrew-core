@@ -10,6 +10,10 @@ class Tofrodos < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "82ea1cf8e3f73aecc9dffba9d6c5feb3458476d652b7c4e411e7a545933814f9"
+  end
+
   if OS.ohos?
     # OHOS is musl-based and has no <fts.h>; use a POSIX directory walker
     # instead of adding an external fts implementation.
