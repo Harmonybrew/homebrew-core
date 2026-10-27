@@ -7,8 +7,7 @@ class Asnmap < Formula
   head "https://github.com/projectdiscovery/asnmap.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ae58ae184003694765d632de4e2afe9301148f8b49273f70faa7ad329a38985"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a4dab058611e7b3fe4f066eecfc1fdf026d1bdcfaa8671001d3d741f1f8c720"
   end
 
   depends_on "go" => :build
