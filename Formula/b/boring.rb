@@ -10,8 +10,7 @@ class Boring < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f96fd012466130366750252bdf4ec80866ce2444dca136c3ff82f5cafba551fd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ad6e98169e310bc1393953143e075affd99fb4215575fcf90265f2979112344"
   end
 
   depends_on "go" => :build
