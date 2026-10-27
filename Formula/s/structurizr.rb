@@ -6,7 +6,7 @@ class Structurizr < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e9c2677a92c682bbd1db96997e6cfcc59dc80a85381dbd222545502629a950f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "83e32bbc9aebd54ad540c973415c7684a9e20b3e5dc2c771e91c2a3f42dd83d9"
   end
 
   depends_on "maven" => :build
