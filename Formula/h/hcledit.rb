@@ -7,8 +7,7 @@ class Hcledit < Formula
   head "https://github.com/minamijoyo/hcledit.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0543606ff11043afedabc120b28ee08262e54c205932a81a1b6c88adb04b6e21"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8610cd6c7edcea9c32d7c2f0d2a4723b8e8b760fb9ab1af0bd3dd300874e4752"
   end
 
   depends_on "go" => :build
