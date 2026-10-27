@@ -1,13 +1,12 @@
 class Overarch < Formula
   desc "Data driven description of software architecture"
   homepage "https://github.com/soulspace-org/overarch"
-  url "https://github.com/soulspace-org/overarch/releases/download/v0.42.0/overarch.jar"
-  sha256 "ee488782cbb2d976a606a93ecdb9f6957d3d6f0f5a652b380d4932ec7a0d8877"
+  url "https://github.com/soulspace-org/overarch/releases/download/v0.43.0/overarch.jar"
+  sha256 "9ad8fee363fa4e5e4b5aa88fc00f62c2f57faab279467f16981bae60b0ce7803"
   license "EPL-1.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a080b87e7bdc60de11403e0df66819d4c756741066ecae494866ebae8045f11d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "965921ffbd9e9314a66d073438ea784378bc544f54a9adddfcbb5aaa663033c9"
   end
 
   head do
