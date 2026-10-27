@@ -10,6 +10,10 @@ class Packetq < Formula
     regex(/href=.*?packetq[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "56b4d330025c39b9d7ad91a05c07d170f76be1d68db0435ea723788f88b51521"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "dnswire"
   depends_on "libmaxminddb"
