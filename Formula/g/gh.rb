@@ -13,7 +13,7 @@ class Gh < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "22ac3e23bc3a020f44595a83f7e190d4cc6c131ba5d3fc2796942840d91f2d89"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d349a6908aaaa986ed77d7d4926e3efffc841d37f45168dd3624e56b7fb5d9e8"
   end
 
   depends_on "go" => :build
