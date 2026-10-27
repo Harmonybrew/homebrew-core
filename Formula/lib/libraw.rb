@@ -12,7 +12,7 @@ class Libraw < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "002ad48c37b3dbf4870868d33ae37d2ee8489a4fb95d26f83cba71ff4659b1f2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "974f23f0bfebf44e964cb5904054b720556ae5fb6dd8032ece7716acbceaa7b7"
   end
 
   head do
