@@ -6,8 +6,7 @@ class Iir1 < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6407347f2449d1fcda2beebbdfe3efeef3faf4900d224bef45b4ef5b66e42ac0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2867bfd40242afd51f462ddde85ce0fd38c4f1aa67f8ed4a32f89fdf62d4d47a"
   end
 
   depends_on "cmake" => :build
