@@ -7,8 +7,7 @@ class Tfupdate < Formula
   head "https://github.com/minamijoyo/tfupdate.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6fd54b62d06b2eeeeeca3ab4226caa27524dcaed80ef543b6670a56f3719fe9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4415566158d82affd0e8080a9775bf0e36c63bd10d62cd70827170e5661b4112"
   end
 
   depends_on "go" => :build
