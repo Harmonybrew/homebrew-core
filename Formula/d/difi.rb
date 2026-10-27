@@ -1,8 +1,8 @@
 class Difi < Formula
   desc "Pixel-perfect terminal diff viewer"
   homepage "https://github.com/xguot/difi"
-  url "https://github.com/oug-t/difi/archive/refs/tags/v0.2.31.tar.gz"
-  sha256 "8b2d6dc51d0f39d56013434176724739287f7f6173ab7af27b03628f7ffc99e6"
+  url "https://github.com/oug-t/difi/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "8c368679e5d4257d6a62e30fc13db3a28a4947a75ba2222ab5990dec5a7be55d"
   license "MIT"
   head "https://github.com/xguot/difi.git", branch: "main"
 
