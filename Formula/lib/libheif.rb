@@ -7,7 +7,7 @@ class Libheif < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "28aa699b3520b94317b64d15e4250231028fbd3de0cf42112eb7f7c2d26fa1ce"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f5bc4c886a10118dd81ec3f0888e1c0a3fae297c961547b7213f74660d23a6f"
   end
 
   depends_on "cmake" => :build
