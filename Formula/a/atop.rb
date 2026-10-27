@@ -4,12 +4,11 @@ class Atop < Formula
   url "https://github.com/Atoptool/atop/archive/refs/tags/v2.13.0.tar.gz"
   sha256 "5ee38c93afd64767a09a06698a0e90bfc390189a5058d245878a559d476d8572"
   license "GPL-2.0-or-later"
-  revision 1
+  revision 2
   head "https://github.com/Atoptool/atop.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c00012816e18f913675a515d7923d48884c67f892ed2fc236d928c7faefade6a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "521f7d723f0d9bf6ffd33de42d7ca539f4da7914b50048deb52e1d339228ddff"
   end
 
   depends_on "pkgconf" => :build
@@ -22,6 +21,19 @@ class Atop < Formula
     # musl libc (OHOS) lacks glibc's qsort_r; ship a shim reimplemented on qsort.
     patch do
       file "Patches/atop/0001-add-qsort_r-shim-for-musl-libc.patch"
+    end
+    # OHOS kernel lacks System V IPC (semget/semop/semctl) and process
+    # accounting (acct()); calling them triggers SIGSYS.
+    patch do
+      file "Patches/atop/0002-skip-process-accounting-on-ohos.patch"
+    end
+    # OHOS loadavg and procfs can expose different task sets.
+    patch do
+      file "Patches/atop/0003-size-task-buffer-from-visible-procfs-on-ohos.patch"
+    end
+    # Restore procfs scan parents when a protected entry denies chdir("..").
+    patch do
+      file "Patches/atop/0004-restore-procfs-scan-directory-on-ohos.patch"
     end
   end
 
