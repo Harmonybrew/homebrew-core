@@ -1,18 +1,23 @@
 class Skalibs < Formula
   desc "Skarnet's library collection"
   homepage "https://skarnet.org/software/skalibs/"
-  url "https://skarnet.org/software/skalibs/skalibs-2.15.1.0.tar.gz"
-  mirror "https://distfiles.alpinelinux.org/distfiles/edge/skalibs-2.15.1.0.tar.gz" if OS.ohos?
-  sha256 "f9c905e74935c6fe911c7e344e3e89d5fbd2014c1a04650b524b15ce9b5635d1"
+  url "https://skarnet.org/software/skalibs/skalibs-2.16.0.0.tar.gz"
+  sha256 "90a3deda94a40d7d6a4495fe6feaf91c0185e0428d59cbd150a1a468741269aa"
   license "ISC"
   head "git://git.skarnet.org/skalibs.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "22aa569a7e61ca599506dd55226102c6b67eb0f20540bbb3edf079c409e804b2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0e31bd7465d1238131e5bb8ef4f4d7e29517fbdfd2414e95e7402aaff7a70e1"
   end
 
   def install
+    if OS.ohos?
+      # OHOS libc has no pthread_cancel(3); detach the worker if setup fails.
+      inreplace "src/libplaynice/pthread_create_flat.c",
+                "if (e) pthread_cancel(tth) ;",
+                "if (e) pthread_detach(tth) ;"
+    end
+
     args = %w[
       --disable-silent-rules
       --enable-shared
