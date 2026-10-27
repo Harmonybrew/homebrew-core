@@ -1,14 +1,13 @@
 class Tfmigrate < Formula
   desc "Terraform/OpenTofu state migration tool for GitOps"
   homepage "https://github.com/minamijoyo/tfmigrate"
-  url "https://github.com/minamijoyo/tfmigrate/archive/refs/tags/v0.4.5.tar.gz"
-  sha256 "306c8d14bfbe86a532c85fffca2c4ea2cca6412bcbc4016680f81643d0d630e9"
+  url "https://github.com/minamijoyo/tfmigrate/archive/refs/tags/v0.4.6.tar.gz"
+  sha256 "877b778ef2512a24623c3b96b00c883378b281bbcb2db6f2d106463883f9a145"
   license "MIT"
   head "https://github.com/minamijoyo/tfmigrate.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed47a1a589354d3e153e45b9e4140e5cdf04c032266beb43a65af5777e6822a5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fa1f55ff0915642482f8e610270878253a7b3eae90601ae7feac8cd3a2e03e1"
   end
 
   depends_on "go" => :build
