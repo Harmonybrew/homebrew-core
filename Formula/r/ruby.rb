@@ -2,6 +2,7 @@ class Ruby < Formula
   desc "Powerful, clean, object-oriented scripting language"
   homepage "https://www.ruby-lang.org/"
   license "Ruby"
+  revision 1
   compatibility_version 1
 
   stable do
@@ -58,6 +59,31 @@ class Ruby < Formula
   if OS.ohos?
     patch do
       file "Patches/ruby/0001-add-target-os.patch"
+    end
+  end
+
+  # OHOS: Ruby's dir.c retries EINTR for read(2)/write(2) but not for any of the
+  # directory syscalls it uses, so a SIGCHLD delivered while hmdfs is serving a
+  # directory request fails the whole Dir operation with Errno::EINTR.
+  # Covers opendir(3), readdir(3)/getdents64(2), fdopendir(3) and the glob
+  # opener (openat(2)).
+  # https://atomgit.com/Harmonybrew/homebrew-core/issues/45
+  if OS.ohos?
+    patch do
+      file "Patches/ruby/0002-dir-retry-eintr.patch"
+    end
+  end
+
+  # OHOS: the file syscalls Ruby does not retry — statx(2)/stat(2)/fstat(2)/
+  # lstat(2), symlink(2), link(2), rename(2), unlink(2), chmod(2), utimensat(2)/
+  # lutimes(2)/utimes(2) and readlink(2) — can all return EINTR on hmdfs, which
+  # makes File.stat, File.symlink/`brew link`, File.rename and friends fail at
+  # random.
+  # https://atomgit.com/Harmonybrew/brew/issues/10
+  # https://atomgit.com/Harmonybrew/homebrew-core/issues/45
+  if OS.ohos?
+    patch do
+      file "Patches/ruby/0003-file-retry-eintr.patch"
     end
   end
 
