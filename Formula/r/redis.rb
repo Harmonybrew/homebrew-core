@@ -22,7 +22,7 @@ class Redis < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bcf0defb26260eb63fc52dde0cddcf2b7ed84722ad7e94b3d260e16772ac7b2a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "83ca9c540fc8c13d54bd98f58f5f2b4439fd3f530c514a62219c9027b0c23cea"
   end
 
   # OHOS: these are only needed to build the bundled modules, which do not
