@@ -1,0 +1,10 @@
+--- a/lib/nbibout.c	2021-11-12 13:12:51.000000000 +0800
++++ b/lib/nbibout.c	2026-10-22 15:37:29.078755782 +0800
+@@ -49,6 +49,7 @@
+
+ 	pm->headerf = generic_writeheader;
+ 	pm->footerf = NULL;
++	pm->assemblef = NULL;
+ 	pm->writef  = nbibout_write;
+
+ 	if ( !pm->progname ) {
