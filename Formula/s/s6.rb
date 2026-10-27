@@ -6,6 +6,10 @@ class S6 < Formula
   license "ISC"
   head "git://git.skarnet.org/s6.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "229708a3431663775a5052a7f77e5d2120061019522aa39d27492ac9f8ea37dc"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "execline"
   depends_on "skalibs"
