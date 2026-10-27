@@ -7,7 +7,7 @@ class Tuios < Formula
   head "https://github.com/Gaurav-Gosain/tuios.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "82617576b94de1b433e2358034ea5e7d5e3a9ec604119b8acb45cef02ad98697"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b0e257d8d3ef06b1036deda36cbef6db3a797ef97a071a4c3330dfd8667d381"
   end
 
   depends_on "go" => :build
