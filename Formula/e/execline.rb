@@ -1,9 +1,8 @@
 class Execline < Formula
   desc "Interpreter-less scripting language"
   homepage "https://skarnet.org/software/execline/"
-  url "https://skarnet.org/software/execline/execline-2.9.9.2.tar.gz"
-  mirror "https://distfiles.alpinelinux.org/distfiles/edge/execline-2.9.9.2.tar.gz" if OS.ohos?
-  sha256 "908ed4db3a6b3a23a205d8fd4cf2a71089156f2aeae0f54656045aafad2dee32"
+  url "https://skarnet.org/software/execline/execline-2.10.0.0.tar.gz"
+  sha256 "561be2ce578604644e2263a889bbdf4736e7980401ee88556a7f9017c166dbab"
   license "ISC"
   head "git://git.skarnet.org/execline", branch: "main"
 
@@ -13,12 +12,13 @@ class Execline < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "60e7518ae899e4c645e60e12b14e02df1215a22cf4c4d7c4f34b270cd8b934ff"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "132a1485655e1b0d512da282e9479ef9e1395e5e6921268c95f46fc9197b7f2a"
   end
 
   depends_on "pkgconf" => :build
   depends_on "skalibs"
+
+  deny_network_access!
 
   def install
     args = %W[
