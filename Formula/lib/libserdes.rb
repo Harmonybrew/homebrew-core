@@ -2,13 +2,13 @@ class Libserdes < Formula
   desc "Schema ser/deserializer lib for Avro + Confluent Schema Registry"
   homepage "https://github.com/confluentinc/libserdes"
   url "https://github.com/confluentinc/libserdes.git",
-      tag:      "v8.3.2",
+      tag:      "v8.4.0",
       revision: "8cf97f7395bf5131d14bacfe896c6a5731b1f0c8"
   license "Apache-2.0"
   head "https://github.com/confluentinc/libserdes.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b19845f0fb57389fcb795469f5ef958076e7e9418985ad1da50b18234aee32c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8fa8b6502ff6c8a391216b4879ae2583f97b4aa7946faaad35d4da0caf45da65"
   end
 
   depends_on "avro-c"
