@@ -1,8 +1,8 @@
 class Libraw < Formula
   desc "Library for reading RAW files from digital photo cameras"
   homepage "https://www.libraw.org/"
-  url "https://www.libraw.org/data/LibRaw-0.22.2.tar.gz"
-  sha256 "de86b035655accff8d4010f1a221fdf50d353cb7b1422ba26f14a0db92612cfa"
+  url "https://www.libraw.org/data/LibRaw-0.22.3.tar.gz"
+  sha256 "789f3c33466210a1a0907f747a97c715d21bbf4af712f257fcbbd90111b227e4"
   license any_of: ["LGPL-2.1-only", "CDDL-1.0"]
   compatibility_version 2
 
@@ -12,7 +12,7 @@ class Libraw < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "002ad48c37b3dbf4870868d33ae37d2ee8489a4fb95d26f83cba71ff4659b1f2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "974f23f0bfebf44e964cb5904054b720556ae5fb6dd8032ece7716acbceaa7b7"
   end
 
   head do
