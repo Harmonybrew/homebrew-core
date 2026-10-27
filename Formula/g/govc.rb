@@ -1,8 +1,8 @@
 class Govc < Formula
   desc "Command-line tool for VMware vSphere"
   homepage "https://github.com/vmware/govmomi/tree/main/govc"
-  url "https://github.com/vmware/govmomi/archive/refs/tags/v0.56.1.tar.gz"
-  sha256 "da5ed306f41a0ee2e8bf56f85e39092863ea34a008d80fdf63d43062c75ec161"
+  url "https://github.com/vmware/govmomi/archive/refs/tags/v0.56.2.tar.gz"
+  sha256 "0a5b002dbf1e396465a62d90ca75c77c9c170e02886dce3b32c9f7cdfb224972"
   license "Apache-2.0"
   head "https://github.com/vmware/govmomi.git", branch: "main"
 
@@ -15,7 +15,7 @@ class Govc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e94477ccd9ea4f097d7b86139e5738c231fd92273d58bdd3dc870adce402ff6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b49d4de0fbc6b97554288b86b144fd57d659fbbbe72d64860c42ba0d323cb94"
   end
 
   depends_on "go" => :build
