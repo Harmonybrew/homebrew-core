@@ -1,14 +1,13 @@
 class Falcoctl < Formula
   desc "CLI tool for working with Falco and its ecosystem components"
   homepage "https://github.com/falcosecurity/falcoctl"
-  url "https://github.com/falcosecurity/falcoctl/archive/refs/tags/v0.14.2.tar.gz"
-  sha256 "2ac3bd90913933e7fb6f9a722e1b8999dedaaab158c1ea073405d28c491112c1"
+  url "https://github.com/falcosecurity/falcoctl/archive/refs/tags/v0.14.3.tar.gz"
+  sha256 "c9cf5bc0959e282a178ef2adbf96eb42532a6bf47569f74a923411df334606ca"
   license "Apache-2.0"
   head "https://github.com/falcosecurity/falcoctl.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d07e4563214bb5caf6584d2dc4628184a3e4c969f5d16acb485bd76525a3ebbc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa4534a348eec323bcff3afb7c6ebc8fea0d3f9c5bf615200281385c56020051"
   end
 
   depends_on "go" => :build
