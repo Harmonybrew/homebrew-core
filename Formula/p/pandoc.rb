@@ -1,14 +1,14 @@
 class Pandoc < Formula
   desc "Swiss-army knife of markup format conversion"
   homepage "https://pandoc.org/"
-  url "https://github.com/jgm/pandoc/archive/refs/tags/3.12.1.tar.gz"
-  sha256 "cf9b3725b90e471aa70c99ac3b351adcb6e40cd904d36fcbb0f70d712e135686"
+  url "https://github.com/jgm/pandoc/archive/refs/tags/3.13.tar.gz"
+  sha256 "fbf6044766b0c9be5ccbf18ffe657124449e8563a177d85662ecb6f031f9c308"
   license "GPL-2.0-or-later"
   compatibility_version 8
   head "https://github.com/jgm/pandoc.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9554952bc4d9b302c5e097d47c59446b5fe99be299e5706dfae13c5e110064c6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf03b132f4499cc364782d8011c01ddb3689deef3fa6d5f6a3ae17b5a0f1e186"
   end
 
   depends_on "cabal-install" => :build
