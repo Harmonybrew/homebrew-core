@@ -2,8 +2,8 @@ class LaceworkCli < Formula
   desc "CLI for managing Lacework"
   homepage "https://github.com/lacework/go-sdk"
   url "https://github.com/lacework/go-sdk.git",
-      tag:      "v2.21.0",
-      revision: "9b094a8197fc6776efe5ab1f560a5e3fb56d3f3f"
+      tag:      "v2.23.0",
+      revision: "7b6be39fb33888d4d8ca6455261ab7b35e2996d5"
   license "Apache-2.0"
   head "https://github.com/lacework/go-sdk.git", branch: "main"
 
