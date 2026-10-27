@@ -1,13 +1,13 @@
 class Cloudflared < Formula
   desc "Cloudflare Tunnel client (formerly Argo Tunnel)"
   homepage "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/"
-  url "https://github.com/cloudflare/cloudflared/archive/refs/tags/2026.10.3.tar.gz"
-  sha256 "68d298c522aef45fe8412e0ccf8f21ff12a6ad768aa69cbc23e10eac688ac8c8"
+  url "https://github.com/cloudflare/cloudflared/archive/refs/tags/2026.10.4.tar.gz"
+  sha256 "9e13353772430d29dd3a492ff55fb20d013f97dc79f4a24c306a834f3464bbba"
   license "Apache-2.0"
   head "https://github.com/cloudflare/cloudflared.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "62c155926ca41374e224b3aca48b97f56c0def7ffce480ea7d331e8dbab606dc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c319592645c7d8a821a4d23837751789d03f99de778d45cfb519ec26683d1f3"
   end
 
   depends_on "go" => :build
