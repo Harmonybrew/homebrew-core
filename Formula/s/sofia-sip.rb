@@ -1,10 +1,9 @@
 class SofiaSip < Formula
   desc "SIP User-Agent library"
   homepage "https://sofia-sip.sourceforge.net/"
-  url "https://github.com/freeswitch/sofia-sip/archive/refs/tags/v1.13.18.tar.gz"
-  sha256 "d2ad4e64753a7c9843b766b8de8081d9c1d7acfaeb53c12b3aed7fdb9235766c"
+  url "https://github.com/freeswitch/sofia-sip/archive/refs/tags/v1.13.19.tar.gz"
+  sha256 "99389b574dfcff5775b260dd9ef1bdd2bcb5a42e655bd229d477e488e658064f"
   license "LGPL-2.1-or-later"
-  revision 2
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "1ce0378f8c9743c476dc3509ed6c98f5955a24d20376bcf63a2b4be9df31681c"
