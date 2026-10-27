@@ -12,7 +12,7 @@ class Bibutils < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "06a89373203e6e95aa9714446d611112cc46398988cd89ff229b77334ea22317"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "82ca3ebb6b34000884634b55919bf6033d50acf6ec5d1cd4c4c692d8a7f4f33a"
   end
 
   # OpenHarmony: nbibout_initparams does not initialize the assemblef function
