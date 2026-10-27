@@ -1,8 +1,8 @@
 class Nmap < Formula
   desc "Port scanning utility for large networks"
   homepage "https://nmap.org/"
-  url "https://nmap.org/dist/nmap-7.992.tar.bz2"
-  sha256 "0c12660eddbf7eabeff6996cb0c044a4eadf2bb0c6fbcb340d6cf72b1caee402"
+  url "https://nmap.org/dist/nmap-7.993.tar.bz2"
+  sha256 "270e55f04915bfcecb5db8feb959d4c5ba86a48c094520a4f1c07571e1c79c59"
   license :cannot_represent
   compatibility_version 1
   head "https://svn.nmap.org/nmap/"
@@ -13,7 +13,7 @@ class Nmap < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "90e6d49cc1ed50cb5d1a5346485ffadc2046671cfc08b054b2f6711abd8c71ae"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f1f3db15202bc548d07ab77e456128673d718d08fdd94dbaea86a6503bbd6eb"
   end
 
   depends_on "python-setuptools" => :build
