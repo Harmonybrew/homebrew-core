@@ -1,14 +1,13 @@
 class Coffeescript < Formula
   desc "Unfancy JavaScript"
   homepage "https://coffeescript.org/"
-  url "https://registry.npmjs.org/coffeescript/-/coffeescript-2.7.0.tgz"
-  sha256 "590e2036bd24d3b54e598b56df2e0737a82c2aa966c1020338508035f3b4721f"
+  url "https://registry.npmjs.org/coffeescript/-/coffeescript-2.7.1.tgz"
+  sha256 "895be18c82b7310075571dfc1a032aaed36ecc1bf9a1803007bd6bd6e0c59b40"
   license "MIT"
   head "https://github.com/jashkenas/coffeescript.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4143e63a54570e4741093b8b0e3f9c2e6c785afb479f50a14af28b174c371e0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f72b3c15723d5c2158fb981cef28d3b9ae4558253153fef2ef01a9af562192e"
   end
 
   depends_on "node"
