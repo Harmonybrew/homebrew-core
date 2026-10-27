@@ -1,13 +1,13 @@
 class Upterm < Formula
   desc "Instant terminal sharing"
   homepage "https://upterm.dev"
-  url "https://github.com/owenthereal/upterm/archive/refs/tags/v0.39.0.tar.gz"
-  sha256 "896f2185f02cbf9821002a7eea864572f25cbcc52358975bcfee137418c1343a"
+  url "https://github.com/owenthereal/upterm/archive/refs/tags/v0.40.0.tar.gz"
+  sha256 "586a5f0c1912661c95fd47ede54d1e942490034d038fd5619059bf5689c86d8b"
   license "Apache-2.0"
   head "https://github.com/owenthereal/upterm.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6353449347e4ad37f8e768ebeb53fe983c4b5c3025f1991dfcdbbf7fcb4f5364"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e5750691724673eed4c29432c8db2c88a85b496729ccfbacfb0a4e6c2ddafdf"
   end
 
   depends_on "go" => :build
