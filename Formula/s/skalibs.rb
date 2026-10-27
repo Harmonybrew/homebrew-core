@@ -6,6 +6,10 @@ class Skalibs < Formula
   license "ISC"
   head "git://git.skarnet.org/skalibs.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0e31bd7465d1238131e5bb8ef4f4d7e29517fbdfd2414e95e7402aaff7a70e1"
+  end
+
   def install
     if OS.ohos?
       # OHOS libc has no pthread_cancel(3); detach the worker if setup fails.
