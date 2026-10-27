@@ -1,13 +1,13 @@
 class Panache < Formula
   desc "Language server, formatter, and linter for Markdown, Quarto, and R Markdown"
   homepage "https://panache.bz"
-  url "https://github.com/jolars/panache/archive/refs/tags/v3.17.0.tar.gz"
-  sha256 "cee13860512aa33dbbba621f683f949b021df04d78c8c623c4409cd62fbab84f"
+  url "https://github.com/jolars/panache/archive/refs/tags/v3.17.1.tar.gz"
+  sha256 "9febe78511568704f4cd7988afb7b7d5180fc8aedb3e3037f5c838f228308abe"
   license "MIT"
   head "https://github.com/jolars/panache.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "83132e57b8005ff55f1a44c45e79771e76ee57452fe57f1c940d7f22ac7c3ab5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b5033e1d27320c41dab0c6ac4702e4dcc0ce693187940e8249dfc089118fe90"
   end
 
   depends_on "rust" => :build
