@@ -7,7 +7,7 @@ class Trunk < Formula
   head "https://github.com/trunk-rs/trunk.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "37393476bb164e602b8297eedaa22b1abec6c7c8a95b0bac63cd1336bc53fd33"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e2ff84c746d7a1a81ca654ca0ac044e61c8b3e262ca5f026fae6c2f830dca51"
   end
 
   depends_on "pkgconf" => :build
