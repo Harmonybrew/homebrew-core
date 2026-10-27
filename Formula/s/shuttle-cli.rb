@@ -1,14 +1,13 @@
 class ShuttleCli < Formula
   desc "CLI for handling shared build and deploy tools between many projects"
   homepage "https://github.com/lunarway/shuttle"
-  url "https://github.com/lunarway/shuttle/archive/refs/tags/v0.25.1.tar.gz"
-  sha256 "7112b1b562aee1f2b9af17362aa18891a02571ab405d64719fb67ce887a3c5a3"
+  url "https://github.com/lunarway/shuttle/archive/refs/tags/v0.25.2.tar.gz"
+  sha256 "a7b6f4b0642ceef9fb3e1da96ec65a1784bf520a380dcd95992371fab4416a30"
   license "Apache-2.0"
   head "https://github.com/lunarway/shuttle.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d55843de11a01b875025dc75be8060f0a47372d2053f9badae18f37ad21c8829"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6f23c49c9feefb7cedd1dad148a179b68bcc874385ad003f4e40aa9ccd52938"
   end
 
   depends_on "go" => :build
