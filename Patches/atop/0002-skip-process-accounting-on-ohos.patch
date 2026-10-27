@@ -1,0 +1,16 @@
+--- a/acctproc.c
++++ b/acctproc.c
+@@ -121,6 +121,13 @@
+ int
+ acctswon(void)
+ {
++#ifdef __OHOS__
++	/*
++	** OpenHarmony: avoid unsupported System V IPC and acct() calls.
++	** Use the existing no-process-accounting mode instead.
++	*/
++	return 2;
++#endif
+ 	int			i, j, sematopid;
+ 	static unsigned short 		vals[] = {1, ATOPACCTTOT};
+ 	union {unsigned short *array;}	arg = {vals};

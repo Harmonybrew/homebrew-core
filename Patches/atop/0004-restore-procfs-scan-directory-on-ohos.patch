@@ -1,0 +1,28 @@
+--- a/photoproc.c
++++ b/photoproc.c
+@@ -169,6 +169,13 @@
+ 		/*
+ 		** change to the process' subdirectory
+ 		*/
++#ifdef __OHOS__
++		/* An inaccessible proc entry can also deny chdir("..").
++		** Restore the open parent before resolving the next PID.
++		*/
++		if (fchdir(dirfd(dirp)) == -1)
++			mcleanstop(54, "failed to return to /proc\n");
++#endif
+ 		if ( chdir(entp->d_name) != 0 )
+ 			continue;
+ 
+@@ -297,6 +304,11 @@
+ 					/*
+ 					** change to the thread's subdirectory
+ 					*/
++#ifdef __OHOS__
++					/* Keep a denied thread entry from hiding later threads. */
++					if (fchdir(dirfd(dirtask)) == -1)
++						break;
++#endif
+ 					if ( tent->d_name[0] == '.'  ||
+ 					     chdir(tent->d_name) != 0 )
+ 						continue;

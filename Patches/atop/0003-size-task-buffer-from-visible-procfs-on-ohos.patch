@@ -1,0 +1,59 @@
+--- a/photoproc.c
++++ b/photoproc.c
+@@ -430,6 +430,7 @@
+ 	struct dirent   *entp;
+ 	char            origdir[1024];
+ 
++#ifndef __OHOS__
+ 	/*
+ 	** determine total number of threads
+ 	*/
+@@ -448,6 +449,7 @@
+ 	else
+ 		mcleanstop(53, "can not open /proc/loadavg\n");
+ 
++#endif
+ 
+ 	/*
+ 	** add total number of processes
+@@ -466,7 +468,29 @@
+ 		** count subdirectory names under /proc starting with a digit
+ 		*/
+ 		if (isdigit(entp->d_name[0]))
++		{
+ 			nrproc++;
++#ifdef __OHOS__
++			/* OHOS loadavg and procfs may cover different task sets.
++			** Count visible entries only to size the snapshot buffer.
++			** Actual process/thread metrics are read by photoproc().
++			*/
++			char taskpath[512];
++			DIR *tasks;
++			struct dirent *task;
++			unsigned long visible = 0;
++
++			snprintf(taskpath, sizeof taskpath, "%s/task", entp->d_name);
++			if ((tasks = opendir(taskpath)) != NULL)
++			{
++				while ((task = readdir(tasks)) != NULL)
++					if (isdigit(task->d_name[0]))
++						visible++;
++				closedir(tasks);
++			}
++			nrthread += visible ? visible : 1;
++#endif
++		}
+ 	}
+ 
+ 	closedir(dirp);
+@@ -497,6 +521,10 @@
+ 		nrthread = nrproc;	// correct number of threads
+ 	}
+ 
++#ifdef __OHOS__
++	/* Leave spare capacity so a full snapshot is not mistaken for truncation. */
++	return nrproc + nrthread + 1;
++#endif
+ 	return nrproc + nrthread;
+ }
+ 
