@@ -7,8 +7,7 @@ class Falcoctl < Formula
   head "https://github.com/falcosecurity/falcoctl.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d07e4563214bb5caf6584d2dc4628184a3e4c969f5d16acb485bd76525a3ebbc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa4534a348eec323bcff3afb7c6ebc8fea0d3f9c5bf615200281385c56020051"
   end
 
   depends_on "go" => :build
