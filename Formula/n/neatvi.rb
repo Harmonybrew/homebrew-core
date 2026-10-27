@@ -7,6 +7,10 @@ class Neatvi < Formula
   license "ISC"
   head "https://repo.or.cz/neatvi.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e41a4a1f65f9421b6e74f53a2239ca0c638ae1e8ca2dbd2be7dcd03484c44d06"
+  end
+
   def install
     system "make"
     bin.install "vi" => "neatvi"
