@@ -4,6 +4,7 @@ class Bibutils < Formula
   url "https://downloads.sourceforge.net/project/bibutils/bibutils_7.2_src.tgz"
   sha256 "6e028aef1e8a6b3e5acef098584a7bb68708f35cfe74011b341c11fea5e4b5c3"
   license "GPL-2.0-only"
+  revision 1
 
   livecheck do
     url :stable
@@ -12,6 +13,16 @@ class Bibutils < Formula
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "06a89373203e6e95aa9714446d611112cc46398988cd89ff229b77334ea22317"
+  end
+
+  # OpenHarmony: nbibout_initparams does not initialize the assemblef function
+  # pointer, leaving it with a garbage stack value. On platforms where the
+  # stack is zeroed this is harmless, but on OpenHarmony the non-zero value
+  # causes bibl_writefp to call the garbage pointer, crashing xml2nbib (SIGSEGV).
+  if OS.ohos?
+    patch do
+      file "Patches/bibutils/0001-fix-uninitialized-assemblef-in-nbibout.patch"
+    end
   end
 
   def install
