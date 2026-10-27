@@ -1,0 +1,54 @@
+diff -ruN a/src/whoami.c b/src/whoami.c
+--- a/src/whoami.c	2026-10-27 15:36:35.506404063 +0800
++++ b/src/whoami.c	2026-10-27 15:36:35.690400469 +0800
+@@ -27,6 +27,31 @@
+ #include "long-options.h"
+ #include "quote.h"
+ 
++#ifdef __OHOS__
++/* OpenHarmony: musl's getpwuid reads /etc/passwd only, which contains no
++   entries for application-sandbox UIDs, so the lookup silently fails.
++   Fall back to the system account adapter (libaccount_posix_adapter.z.so),
++   which resolves sandbox users through the OHOS account service.  This
++   mirrors the approach of the system toybox (TOYBOX_OH_ADAPT). */
++#include <dlfcn.h>
++
++static struct passwd *(*oh_getpwuid_fn) (uid_t);
++
++static void
++oh_load_account_adapter (void)
++{
++  static bool loaded;
++  if (! loaded)
++    {
++      loaded = true;
++      void *handle = dlopen ("libaccount_posix_adapter.z.so", RTLD_LAZY);
++      if (handle)
++        oh_getpwuid_fn = (struct passwd *(*) (uid_t)) dlsym (handle,
++                                                             "oh_getpwuid");
++    }
++}
++#endif
++
+ /* The official name of this program (e.g., no 'g' prefix).  */
+ #define PROGRAM_NAME "whoami"
+ 
+@@ -78,6 +103,18 @@
+   errno = 0;
+   uid_t uid = geteuid ();
+   struct passwd *pw = uid == NO_UID && errno ? NULL : getpwuid (uid);
++#ifdef __OHOS__
++  /* getpwuid found nothing: try the OHOS account adapter before giving
++     up.  Preserve errno so the error below matches non-OHOS behavior. */
++  if (! pw)
++    {
++      int saved_errno = errno;
++      oh_load_account_adapter ();
++      if (oh_getpwuid_fn)
++        pw = oh_getpwuid_fn (uid);
++      errno = saved_errno;
++    }
++#endif
+   if (!pw)
+     error (EXIT_FAILURE, errno, _("cannot find name for user ID %ju"),
+            (uintmax_t) uid);

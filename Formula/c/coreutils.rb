@@ -5,11 +5,11 @@ class Coreutils < Formula
   mirror "https://ftp.gnu.org/gnu/coreutils/coreutils-9.12.tar.xz"
   sha256 "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210"
   license "GPL-3.0-or-later"
-  revision 1
+  revision 2
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7442ff41fe084a6bd1c2a01c97ac99de4a93656c1c055437bda39a497fcb11fe"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c8599e9e64eb5b4802d3b976a1ee11fcf69e37a87e7e8dda064ca340dbd1fda"
   end
 
   head do
@@ -48,6 +48,13 @@ class Coreutils < Formula
     # OHOS: hole punching is rejected with EPERM/EACCES rather than ENOTSUP.
     patch do
       file "Patches/coreutils/0002-cp-ignore-hole-punch-eperm-eacces.patch"
+    end
+    # OHOS: musl's getpwuid reads /etc/passwd only and cannot resolve
+    # application-sandbox UIDs, so `whoami` always fails. Fall back to the
+    # system account adapter (libaccount_posix_adapter.z.so), the same
+    # approach the system toybox uses.
+    patch do
+      file "Patches/coreutils/0003-ohos-whoami-account-adapter.patch"
     end
   end
 
