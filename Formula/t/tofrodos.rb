@@ -1,8 +1,8 @@
 class Tofrodos < Formula
   desc "Converts DOS <-> UNIX text files, alias tofromdos"
   homepage "https://github.com/ChristopherHeng/tofrodos"
-  url "https://github.com/ChristopherHeng/tofrodos/archive/refs/tags/2.1.1.tar.gz"
-  sha256 "77e6855917e5dd04ff445b6de3f8373531af15b2cb70e3b29058658f9d495c06"
+  url "https://github.com/ChristopherHeng/tofrodos/archive/refs/tags/3.0.0.tar.gz"
+  sha256 "3c2e14a33d704b48cde344540095a09e696f6b7907169ae6f2ff78ab54ad6f8d"
   license "GPL-2.0-only"
 
   livecheck do
@@ -11,7 +11,15 @@ class Tofrodos < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "540a2b10e7f48bef0f0f4c067cac6b7b1997f99f04f0b99fbe2d85fa42812ef2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "82ea1cf8e3f73aecc9dffba9d6c5feb3458476d652b7c4e411e7a545933814f9"
+  end
+
+  if OS.ohos?
+    # OHOS is musl-based and has no <fts.h>; use a POSIX directory walker
+    # instead of adding an external fts implementation.
+    patch do
+      file "Patches/tofrodos/0001-use-posix-directory-walker.patch"
+    end
   end
 
   def install
