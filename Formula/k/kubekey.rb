@@ -16,7 +16,7 @@ class Kubekey < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5758d891910667af50792d7faebc4a6ff33031856511af552928fa1cd915cfaf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "95381d228138fde71c722a0286681b6ebad56418d183a072f2a191f2c2384c5c"
   end
 
   depends_on "go" => :build
