@@ -1,12 +1,12 @@
 class SchemaEvolutionManager < Formula
   desc "Manage postgresql database schema migrations"
   homepage "https://github.com/mbryzek/schema-evolution-manager"
-  url "https://github.com/mbryzek/schema-evolution-manager/archive/refs/tags/0.9.61.tar.gz"
-  sha256 "489fe31b6699081f52813af9e1b5b1e35e017bdaa56217c370d4e41692ea1f85"
+  url "https://github.com/mbryzek/schema-evolution-manager/archive/refs/tags/0.9.62.tar.gz"
+  sha256 "b9dd1c8eb3bd78f467b61da42bc3c4e0495fd6bfb7664d9d041f3f0cf525a23c"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2e1d950bfe37602c7b9b8907bf001e4916ba00cb7afc7460f09a79fc91f9224"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b32ea0c9a6e6489261b33c0979bac1a5f0bce89f4cbe4fbbaed1fb30e7cee92b"
   end
 
   uses_from_macos "ruby"
