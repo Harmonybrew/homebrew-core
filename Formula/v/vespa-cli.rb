@@ -1,8 +1,8 @@
 class VespaCli < Formula
   desc "Command-line tool for Vespa.ai"
   homepage "https://vespa.ai"
-  url "https://github.com/vespa-engine/vespa/archive/refs/tags/v8.763.13.tar.gz"
-  sha256 "0dc8040ad4ddb63fe7dbd65632ac64457917dffc4495325c78001e722c83bfd0"
+  url "https://github.com/vespa-engine/vespa/archive/refs/tags/v8.778.45.tar.gz"
+  sha256 "24eabc6485d1ac46555ac3648c7c3ec5e0bc441a2931f996c377e1161cc034aa"
   license "Apache-2.0"
 
   livecheck do
@@ -12,7 +12,7 @@ class VespaCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6613cbc6d0b854ca94b033220a454c0ee0ef407d51cebbd70c9c70875a491f7a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a1cc814782b0d6e82f0392ccdd03b883487ea3babed608b4fffa2b43a818c20"
   end
 
   depends_on "go" => :build
