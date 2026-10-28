@@ -7,7 +7,7 @@ class Mongosh < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2140035dd12a956fd8bba9e2c323dcb98a5c62f45858b2d3206991d7c484ffc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "18bd5bbf0eb712f121e14a3aa3c72e1e8f42e2e8302be89b62273545d86c1a4c"
   end
 
   depends_on "node"
