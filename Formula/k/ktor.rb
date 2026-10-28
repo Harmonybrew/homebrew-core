@@ -7,8 +7,7 @@ class Ktor < Formula
   head "https://github.com/ktorio/ktor-cli.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9eddb8a36121c89d807f937ce1d2e87590b3d75028079f5b4af8f8ba9b21e7df"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "295cc2e388a9b9c9302cfb24dae86d772078e775caf845322ee006bba353334e"
   end
 
   depends_on "go" => :build
