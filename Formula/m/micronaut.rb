@@ -11,7 +11,7 @@ class Micronaut < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "101609f959d9e311cddf60283fa37d8fff09c386c32e436ac428dd71e9e44a14"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b201db5f99dbb2c6a778c087aa70f207c5f9944ddb7cdc6d35b38ca6a67f869"
   end
 
   depends_on "gradle" => :build
