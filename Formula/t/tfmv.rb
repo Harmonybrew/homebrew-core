@@ -1,14 +1,13 @@
 class Tfmv < Formula
   desc "CLI to rename Terraform resources and generate moved blocks"
   homepage "https://github.com/suzuki-shunsuke/tfmv"
-  url "https://github.com/suzuki-shunsuke/tfmv/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "2783acb97c2b24f311a971cb22ff478ecc2323e2bab402457ef070051f754e9d"
+  url "https://github.com/suzuki-shunsuke/tfmv/archive/refs/tags/v1.0.1.tar.gz"
+  sha256 "dd9bfc90354333876e46807e5f4a17105e799e59a8493171c61e32be7d816490"
   license "MIT"
   head "https://github.com/suzuki-shunsuke/tfmv.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fbe73259b5c095d91c5136b98c54e6eac108d4240ba06f61f9e02c0e27fab046"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "be917ae9e58ca34468a5a209160d80baefb85f316a26869b587e42e8d5b5ac1c"
   end
 
   depends_on "go" => :build
