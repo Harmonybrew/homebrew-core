@@ -6,7 +6,7 @@ class OhMyAgent < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "289944384d38854b56d333bad2dbba2533393d9082e43215b99e2936cd6b83b2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "47a8f7dc71df07e236184761fa4330796b5ecf9fb2b0283a5658ea89f279e6b3"
   end
 
   depends_on "node"
