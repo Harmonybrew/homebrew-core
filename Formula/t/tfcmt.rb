@@ -1,14 +1,13 @@
 class Tfcmt < Formula
   desc "Notify the execution result of terraform command"
   homepage "https://suzuki-shunsuke.github.io/tfcmt/"
-  url "https://github.com/suzuki-shunsuke/tfcmt/archive/refs/tags/v4.14.19.tar.gz"
-  sha256 "5c6fe5d838eb3019cad1f7ba1eb2d2ea4f74617529f0c61ed301036d4dd39fc9"
+  url "https://github.com/suzuki-shunsuke/tfcmt/archive/refs/tags/v4.14.20-1.tar.gz"
+  sha256 "360efddca0cf222a76fab2e9687e92f80d53dde8d0a1b227f5a0eed9ed0dfeb0"
   license "MIT"
   head "https://github.com/suzuki-shunsuke/tfcmt.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3f92f273395da17d2cfd2b9d185b4721c48f17830a7c7e42a0681aa578b29d2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba94289a793116854dd32512b0af2e760fee3fb0be39a1a18c63e0cae3e8670d"
   end
 
   depends_on "go" => :build
