@@ -13,7 +13,7 @@ class DeviceMapper < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f5a514fd8b824e0cc5fecbad0ca54243640c98355192fddc84e8b4c23e73e7c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f04c35a6ce61c49709a62d59a43e294df72256a49638655c67b4502ff3eccc9"
   end
 
   depends_on "pkgconf" => :build
