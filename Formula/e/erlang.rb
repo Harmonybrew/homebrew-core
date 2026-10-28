@@ -13,6 +13,10 @@ class Erlang < Formula
     regex(/^OTP[._-]v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "28c0cbcb6735e34d12e4438730d4de67f837aba5ef8ff775e98eae6b0397465f"
+  end
+
   head do
     url "https://github.com/erlang/otp.git", branch: "master"
 
