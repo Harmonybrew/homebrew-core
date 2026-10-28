@@ -1,8 +1,8 @@
 class Rhino < Formula
   desc "JavaScript engine"
   homepage "https://mozilla.github.io/rhino/"
-  url "https://repo.maven.apache.org/maven2/org/mozilla/rhino-all/1.9.1/rhino-all-1.9.1.jar"
-  sha256 "1cc2b468a51857747dcb29ae533e352a2abc04e81c5aa61e397dc774dd395329"
+  url "https://repo.maven.apache.org/maven2/org/mozilla/rhino-all/1.9.2/rhino-all-1.9.2.jar"
+  sha256 "9b4fc23fdd7902beabd542099b6f590f05638dbbb054e9784f444982a6296493"
   license "MPL-2.0"
 
   livecheck do
@@ -11,8 +11,7 @@ class Rhino < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "61945059221597785a68e63a4b98397ab80c234be452732aefe4c6098623902a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "52b0bcb4958141025469954c5c1aacaf1d55a36ed7201bf47cde544b5c4e72a4"
   end
 
   depends_on "openjdk@21"
