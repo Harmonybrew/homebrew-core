@@ -2,14 +2,13 @@ class Kn < Formula
   desc "Command-line interface for managing Knative Serving and Eventing resources"
   homepage "https://github.com/knative/client"
   url "https://github.com/knative/client.git",
-      tag:      "knative-v1.23.0",
-      revision: "e411e88475005c36abaa42530521065210c8588d"
+      tag:      "knative-v1.24.0",
+      revision: "f2bfc7f364743c60fefce78e392e5f547aa5ad71"
   license "Apache-2.0"
   head "https://github.com/knative/client.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7176ad9fa4724bc31fa4d854da2a27343fa7259793f2835c083745094294b5f5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "066f72626f6d02bd26d2606f758cb469e4ee2840527ef6e9b58262e668e33a7c"
   end
 
   depends_on "go" => :build
