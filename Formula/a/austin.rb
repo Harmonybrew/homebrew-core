@@ -7,7 +7,7 @@ class Austin < Formula
   head "https://github.com/P403n1x87/austin.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e77c73173b97f4a7e904f8fc027c447783c18099d147a96d9647068f98ca3dd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ebf35c7c5e971c4ad500fa5fc5a7974d20b7eea3e9024f5761777c156bb2f210"
   end
 
   depends_on "autoconf" => :build
