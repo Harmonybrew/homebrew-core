@@ -11,8 +11,7 @@ class Rhino < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "61945059221597785a68e63a4b98397ab80c234be452732aefe4c6098623902a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "52b0bcb4958141025469954c5c1aacaf1d55a36ed7201bf47cde544b5c4e72a4"
   end
 
   depends_on "openjdk@21"
