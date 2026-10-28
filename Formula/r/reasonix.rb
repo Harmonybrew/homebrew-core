@@ -1,8 +1,8 @@
 class Reasonix < Formula
   desc "Cache-first DeepSeek coding agent for the terminal"
   homepage "https://github.com/esengine/DeepSeek-Reasonix"
-  url "https://github.com/esengine/DeepSeek-Reasonix/archive/refs/tags/v2.52.0.tar.gz"
-  sha256 "a1902213e0500a9fdcf992fb5794fb1cea265acc8552179959bb550f7dbdbdb5"
+  url "https://github.com/esengine/DeepSeek-Reasonix/archive/refs/tags/v2.53.1.tar.gz"
+  sha256 "63373763b225ec489e1b25f96f38d6b127cf162391d7e007a41b0beaec2cad42"
   license "MIT"
 
   # CLI releases are tagged `v*` while desktop releases are tagged `desktop-v*`
@@ -14,7 +14,7 @@ class Reasonix < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a07642f516375d1289e66089d51a1ba00f3f30bde05e41f4c696110a18eb7c11"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "155b21cb17837b44d8aabbb6d492d25955765aff1ee1e769283c9078b635ac81"
   end
 
   depends_on "go" => :build
