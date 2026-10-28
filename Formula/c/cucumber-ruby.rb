@@ -1,8 +1,8 @@
 class CucumberRuby < Formula
   desc "Cucumber for Ruby"
   homepage "https://cucumber.io"
-  url "https://github.com/cucumber/cucumber-ruby/archive/refs/tags/v12.0.0.tar.gz"
-  sha256 "d1e1e3a4d6bebad2403c53982c9890dc0a0b8a31ef3f44b1b4dab32aa7414adf"
+  url "https://github.com/cucumber/cucumber-ruby/archive/refs/tags/v12.0.1.tar.gz"
+  sha256 "ebac70bfd680cff836f93586d9ced050197a71f7e67638a9401ccf41f5be2ce9"
   license "MIT"
 
   livecheck do
@@ -11,7 +11,7 @@ class CucumberRuby < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8130f835c6bfbeba70cfd78376eb774e456856f42dd30e5f757b722b92b71b02"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "912e478cda1f4c03ee143030e39d0f6db6f177b33c3d441a0827bcd647edc96c"
   end
 
   depends_on "pkgconf" => :build
