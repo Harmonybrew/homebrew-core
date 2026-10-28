@@ -1,8 +1,8 @@
 class Codex < Formula
   desc "OpenAI's coding agent that runs in your terminal"
   homepage "https://github.com/openai/codex"
-  url "https://github.com/openai/codex/archive/refs/tags/rust-v0.164.0.tar.gz"
-  sha256 "57f8c2f88fe5b6eaf08672212b6372362ca044bee43d6e57b6ad032152be772e"
+  url "https://github.com/openai/codex/archive/refs/tags/rust-v0.165.0.tar.gz"
+  sha256 "4e066a7dbd1234efa7458c2b137161bb7ddde1dde6be4ed4c8f38e6c45f862ab"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class Codex < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb43c6fed45d3e41742a00aab78732be8286af4b67234bb8c577bc4dfd2db9af"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc33d4915005ca51812adda2972225f4a59d5d4feb401e719028055d5d4da7a4"
   end
 
   depends_on "cmake" => :build
