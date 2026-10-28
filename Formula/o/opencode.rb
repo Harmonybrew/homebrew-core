@@ -1,8 +1,8 @@
 class Opencode < Formula
   desc "AI coding agent, built for the terminal"
   homepage "https://opencode.ai"
-  url "https://github.com/anomalyco/opencode/archive/refs/tags/v2.1.4.tar.gz"
-  sha256 "eb16e1b9c504fff1e7d8679d7a88421967a403a7bb223e8993879a46735ff61f"
+  url "https://github.com/anomalyco/opencode/archive/refs/tags/v2.2.0.tar.gz"
+  sha256 "0b1c39b2eec8a5c5d9391f5d3072043cf7817bef0624887e086cac060456e11f"
   license "MIT"
 
   livecheck do
@@ -12,7 +12,7 @@ class Opencode < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "69baec4113cf5d440f6b7b7c26c8467b4b10250be546fac595f29a97aa94b16f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9143ff3c7ba5a956c491e6efc562ab5fd856fcff62716d16674c1e2e5100c0f7"
   end
 
   depends_on "bun" => :build
@@ -77,8 +77,8 @@ class Opencode < Formula
     # Sources for the npm packages which opencode needs at build time. Their
     # OHOS bindings are built below rather than substituted from a third party.
     resource "opentui" do
-      url "https://github.com/anomalyco/opentui/archive/8d6065a3e60039d16c6ee697692dcfbc46d3c786.tar.gz"
-      sha256 "3947bd34d03348b3d5785cef5a8248ecd53521bc77b1f1d0cf0b8f0ebf893ec9"
+      url "https://github.com/anomalyco/opentui/archive/85339b24a1056b09bc729f488c99d6cfbe3a6125.tar.gz"
+      sha256 "4dce46f0111245f17e8ccc28475d7998e3701b9e09b4c9f351ee92bb9505a46d"
     end
 
     resource "parcel-watcher" do
@@ -234,7 +234,7 @@ class Opencode < Formula
     system "bun", "install", "--frozen-lockfile"
 
     if OS.ohos?
-      opentui = Pathname.pwd.glob("node_modules/.bun/@opentui+core@0.6.8*/node_modules/@opentui/core").first
+      opentui = Pathname.pwd.glob("node_modules/.bun/@opentui+core@0.7.0*/node_modules/@opentui/core").first
       odie "cannot find the installed @opentui/core package" if opentui.nil?
       system "patch", "-p1", "-d", opentui, "-i", patch_dir/"0005-opentui-loader.patch"
 
@@ -244,7 +244,7 @@ class Opencode < Formula
       (opentui_native/"package.json").write <<~JSON
         {
           "name": "@opentui/core-openharmony-arm64",
-          "version": "0.6.8",
+          "version": "0.7.0",
           "type": "module",
           "main": "index.js",
           "exports": {
