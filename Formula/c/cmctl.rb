@@ -1,14 +1,13 @@
 class Cmctl < Formula
   desc "Command-line tool to manage cert-manager"
   homepage "https://cert-manager.io"
-  url "https://github.com/cert-manager/cmctl/archive/refs/tags/v2.6.1.tar.gz"
-  sha256 "83226abe4516e4e39953dee0d341b26e4c6f5a7f2f62ea07074bd2f8dd55c664"
+  url "https://github.com/cert-manager/cmctl/archive/refs/tags/v2.6.2.tar.gz"
+  sha256 "5dd1bc9a68e0d3a76776746b4c20b60e44516176b97921dd5d8e71c304726182"
   license "Apache-2.0"
   head "https://github.com/cert-manager/cmctl.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2cb345d559cded5341510bee2cdd0b5820e5586ee0c69e013e97a5723060a15"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe8fd9640e2007c839f9199e6dab75aa28ad123747a6350de8dec7d0055b789e"
   end
 
   depends_on "go" => :build
