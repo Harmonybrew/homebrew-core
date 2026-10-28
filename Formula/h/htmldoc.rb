@@ -1,8 +1,8 @@
 class Htmldoc < Formula
   desc "Convert HTML to PDF or PostScript"
   homepage "https://www.msweet.org/htmldoc/"
-  url "https://github.com/michaelrsweet/htmldoc/archive/refs/tags/v1.9.24.tar.gz"
-  sha256 "2054791d013e0b9c356dddfeddc5ca920d25b3d97a7366f28e03ec0fd6684970"
+  url "https://github.com/michaelrsweet/htmldoc/archive/refs/tags/v1.9.25.tar.gz"
+  sha256 "aa9798b13c710cc940019d0473092aa13528e10635d66c59aed31144a0feb81e"
   license "GPL-2.0-only"
   head "https://github.com/michaelrsweet/htmldoc.git", branch: "master"
 
