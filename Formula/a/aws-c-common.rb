@@ -1,13 +1,13 @@
 class AwsCCommon < Formula
   desc "Core c99 package for AWS SDK for C"
   homepage "https://github.com/awslabs/aws-c-common"
-  url "https://github.com/awslabs/aws-c-common/archive/refs/tags/v1.0.3.tar.gz"
-  sha256 "3c204c2a457b0282dd7d1e7edf14ff81bced6928199d12839103e2d4311893a7"
+  url "https://github.com/awslabs/aws-c-common/archive/refs/tags/v1.0.5.tar.gz"
+  sha256 "d00f08b4e2eb173c2d2ce25993b64c3263b906581bd0315845b9b31b0b7799dc"
   license "Apache-2.0"
   compatibility_version 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "44747b7c9bbaa14ccf4df23ddadf766529c10d61927394610c04eac28bd19261"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e04ea19ed6432b4c6398dd9ecbda5132107d5f91584421a5807a3ba6100b979"
   end
 
   depends_on "cmake" => :build
