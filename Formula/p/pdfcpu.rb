@@ -11,7 +11,7 @@ class Pdfcpu < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fc50bbafeba58d81f6c287d6a000d83dd2a98152169aff4e8bb8009ec4d07a5f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "813d630ea439957fa7b24cfa32495e34c58aa87b2d1793b1e803c670783976aa"
   end
 
   depends_on "go" => :build
