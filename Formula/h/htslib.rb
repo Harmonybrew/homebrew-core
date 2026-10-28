@@ -12,7 +12,7 @@ class Htslib < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed5d5d525b57c2abad1ccdbcf5646bf88cde57dd9eac10681563cc94e70fc7ba"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e077a75bbf190564489742ebb7ab3ebf489b060510960e3dafaea1ada78253f8"
   end
 
   depends_on "libdeflate"
