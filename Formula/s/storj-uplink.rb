@@ -1,8 +1,8 @@
 class StorjUplink < Formula
   desc "Uplink CLI for the Storj network"
   homepage "https://storj.io"
-  url "https://github.com/storj/storj/archive/refs/tags/v1.165.5.tar.gz"
-  sha256 "55a8b22c0c8d2add263f917f205b81bcc833448e88daf29ed0adce5b82c98503"
+  url "https://github.com/storj/storj/archive/refs/tags/v1.165.6.tar.gz"
+  sha256 "cf4500baca96b190eb81d17a5cfa3f13a94992d70e8e93f46604cf2a23bd24ca"
   license "AGPL-3.0-only"
 
   # Upstream creates stable releases and marks them as "pre-release" before
@@ -18,7 +18,7 @@ class StorjUplink < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f0e36d5e6d8675c8832f8b6a7a1f627e2905e4f404d0ccb6057597a9d9da6c7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c6b3c28268bc69924949822f70ec40e5bda2309d47af612ef251840d1a32249"
   end
 
   depends_on "go" => :build
