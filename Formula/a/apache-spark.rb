@@ -16,8 +16,7 @@ class ApacheSpark < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "182deaca162775cf9052288d3ae1985f51c7017eedfa7352510e51c382890126"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2bbc892f0aa062a544351ceb51021b1eb426f44056b449310a07f127d4dea23"
   end
 
   depends_on "openjdk@21"
