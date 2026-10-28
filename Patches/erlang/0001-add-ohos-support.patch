@@ -1,0 +1,65 @@
+--- a/make/autoconf/config.sub
++++ b/make/autoconf/config.sub
+@@ -1766,7 +1766,7 @@
+ 	     | onefs* | tirtos* | phoenix* | fuchsia* | redox* | bme* \
+ 	     | midnightbsd* | amdhsa* | unleashed* | emscripten* | wasi* \
+ 	     | nsk* | powerunix* | genode* | zvmoe* | qnx* | emx* | zephyr* \
+-	     | fiwix* | mlibc* | cos* | mbr* )
++	     | fiwix* | mlibc* | cos* | mbr* | ohos* )
+ 		;;
+ 	# This one is extra strict with allowed versions
+ 	sco3.2v2 | sco3.2v[4-9]* | sco5v6*)
+@@ -1819,7 +1819,8 @@
+ # (given a valid OS), if there is a kernel.
+ case $kernel-$os-$obj in
+ 	linux-gnu*- | linux-dietlibc*- | linux-android*- | linux-newlib*- \
+-		   | linux-musl*- | linux-relibc*- | linux-uclibc*- | linux-mlibc*- )
++		   | linux-musl*- | linux-relibc*- | linux-uclibc*- | linux-mlibc*- \
++		   | linux-ohos*- )
+ 		;;
+ 	uclinux-uclibc*- )
+ 		;;
+--- a/lib/erl_interface/src/connect/ei_connect.c
++++ b/lib/erl_interface/src/connect/ei_connect.c
+@@ -2025,7 +2025,7 @@
+     uname(&s.name);
+     s.cpu  = clock();
+     s.pid  = getpid();
+-#if defined(__ANDROID__) || defined(__HAIKU__)
++#if defined(__ANDROID__) || defined(__HAIKU__) || defined(__OHOS__)
+     s.hid  = 0;
+ #else
+     s.hid  = gethostid();
+--- a/erts/emulator/beam/utils.c
++++ b/erts/emulator/beam/utils.c
+@@ -122,7 +122,7 @@
+ #undef M_MMAP_THRESHOLD
+ #undef M_MMAP_MAX
+ 
+-#if (defined(__GLIBC__) || defined(_AIX)) && defined(HAVE_MALLOC_H)
++#if (defined(__GLIBC__) || defined(_AIX) || defined(__OHOS__)) && defined(HAVE_MALLOC_H)
+ #include <malloc.h>
+ #endif
+ 
+--- a/erts/emulator/drivers/common/inet_drv.c
++++ b/erts/emulator/drivers/common/inet_drv.c
+@@ -7387,7 +7387,7 @@
+ 	    break;
+ 
+ 	case INET_OPT_PRIORITY: 
+-#ifdef SO_PRIORITY
++#if defined(SO_PRIORITY) && !defined(__OHOS__)
+             DDBG(desc,
+                  ("INET-DRV-DBG[%d][" SOCKET_FSTR ",%T] "
+                   "inet_set_opts(prio) -> %d\r\n",
+@@ -7397,7 +7397,9 @@
+ 	    break;
+ #else
+             /* inet_fill_opts always returns a value for this option,
+-             * so we need to ignore it if not implemented */
++             * so we need to ignore it if not implemented.
++             * OHOS refuses SO_PRIORITY with EPERM even when setting the
++             * default value, so it is treated as unimplemented there too. */
+             DDBG(desc,
+                  ("INET-DRV-DBG[%d][" SOCKET_FSTR ",%T] "
+                   "inet_set_opts(prio) -> SKIP\r\n",
