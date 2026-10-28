@@ -1,10 +1,9 @@
 class Htslib < Formula
   desc "C library for high-throughput sequencing data formats"
   homepage "https://www.htslib.org/"
-  url "https://github.com/samtools/htslib/releases/download/1.24/htslib-1.24.tar.bz2"
-  sha256 "28a8de191381c7a97a35675ceac76fa1ea95e7b678d6a2e9d600a7874e4077de"
+  url "https://github.com/samtools/htslib/releases/download/1.25/htslib-1.25.tar.bz2"
+  sha256 "158c271e4e2986bb2dd11283b640edc10c56695b293df77a109ce99480303730"
   license all_of: ["MIT", "BSD-3-Clause"]
-  revision 2
   compatibility_version 1
 
   livecheck do
@@ -13,7 +12,7 @@ class Htslib < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed5d5d525b57c2abad1ccdbcf5646bf88cde57dd9eac10681563cc94e70fc7ba"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e077a75bbf190564489742ebb7ab3ebf489b060510960e3dafaea1ada78253f8"
   end
 
   depends_on "libdeflate"
