@@ -6,7 +6,7 @@ class CppPeglib < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "47280dcb61e93033d3db44a62748bd96b96853991425d89615360d80159f1757"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "13e25415542977a428b8fb7693a6c09316997a548af1ace5100e1f0cd76fa044"
   end
 
   depends_on "cmake" => :build
