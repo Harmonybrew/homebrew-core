@@ -11,7 +11,7 @@ class Libmikmod < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "690056cb817f8b4b075b3ef0983f7b00bef877180580dd648579bd2f63a23ae5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "abb216048f6598d0a1a85f7afb30b2125f0a0ced8c44b82e615454db3dead0bb"
   end
 
   def install
