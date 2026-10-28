@@ -1,14 +1,13 @@
 class Difi < Formula
   desc "Pixel-perfect terminal diff viewer"
   homepage "https://github.com/xguot/difi"
-  url "https://github.com/oug-t/difi/archive/refs/tags/v0.2.31.tar.gz"
-  sha256 "8b2d6dc51d0f39d56013434176724739287f7f6173ab7af27b03628f7ffc99e6"
+  url "https://github.com/oug-t/difi/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "8c368679e5d4257d6a62e30fc13db3a28a4947a75ba2222ab5990dec5a7be55d"
   license "MIT"
   head "https://github.com/xguot/difi.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f7c331f5971273b010613973eb7a715fe1a62cb80ac243c4e87b7870cb1a887d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26f391fe5c838df62484a2872d28706d435d97f966bec8fa14f20ce11840fb6c"
   end
 
   depends_on "go" => :build
