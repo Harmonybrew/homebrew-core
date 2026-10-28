@@ -7,8 +7,7 @@ class Tfprovidercheck < Formula
   head "https://github.com/suzuki-shunsuke/tfprovidercheck.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b6b5ed73e06f5c6bb6ff4aa135e0d78c625c25d5e33e8413c27f414effc6a4e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8734db381ce90c6749d33a0af2ca4a6a753b474629aff32713ff16eee05947e"
   end
 
   depends_on "go" => :build
