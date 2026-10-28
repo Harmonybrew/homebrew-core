@@ -7,8 +7,7 @@ class Cmctl < Formula
   head "https://github.com/cert-manager/cmctl.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2cb345d559cded5341510bee2cdd0b5820e5586ee0c69e013e97a5723060a15"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe8fd9640e2007c839f9199e6dab75aa28ad123747a6350de8dec7d0055b789e"
   end
 
   depends_on "go" => :build
