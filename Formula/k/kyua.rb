@@ -1,8 +1,8 @@
 class Kyua < Formula
   desc "Testing framework for infrastructure software"
   homepage "https://github.com/freebsd/kyua"
-  url "https://github.com/freebsd/kyua/releases/download/kyua-0.15.0/kyua-0.15.0.tar.gz"
-  sha256 "08b0d498d1440c49413ef651ace410ef5bab83d48a2c5024b0a0e500da96d8c4"
+  url "https://github.com/freebsd/kyua/releases/download/kyua-0.15.1/kyua-0.15.1.tar.gz"
+  sha256 "19adf19c1cce83b0484ee786ff813a1745e2aa4c2e1a0cceefb41da91c43c87c"
   license "BSD-3-Clause"
   head "https://github.com/freebsd/kyua.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Kyua < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6978dabd3076581a9d11a634cb266e050b5009f2d84e2491ed96d0ba9fad2e73"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "25fd18b4ce2859bbcfb8017f7551e04c51108f809b04c37699ab2e5affb663a8"
   end
 
   depends_on "pkgconf" => [:build, :test]
