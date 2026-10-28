@@ -15,7 +15,7 @@ class Yara < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4eeaf639ff783c360fda677a76d7abee8c6d3d08a0be1c9f9835d523775880c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c00958aadbf7738182a32448f57960789898a15ba1bb1657f72eef98d391b15"
   end
 
   depends_on "autoconf" => :build
