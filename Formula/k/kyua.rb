@@ -12,7 +12,7 @@ class Kyua < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6978dabd3076581a9d11a634cb266e050b5009f2d84e2491ed96d0ba9fad2e73"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "25fd18b4ce2859bbcfb8017f7551e04c51108f809b04c37699ab2e5affb663a8"
   end
 
   depends_on "pkgconf" => [:build, :test]
