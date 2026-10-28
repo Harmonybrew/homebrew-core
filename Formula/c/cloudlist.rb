@@ -1,13 +1,13 @@
 class Cloudlist < Formula
   desc "Tool for listing assets from multiple cloud providers"
   homepage "https://github.com/projectdiscovery/cloudlist"
-  url "https://github.com/projectdiscovery/cloudlist/archive/refs/tags/v1.5.0.tar.gz"
-  sha256 "cecd9e860707139226672ad79812c0ba6b45ab4e92faaa53f3f39f8be239ebe8"
+  url "https://github.com/projectdiscovery/cloudlist/archive/refs/tags/v1.5.1.tar.gz"
+  sha256 "e75a769df7418f51b011b444c62fd4b758547e2dcc130369f69872a1b6e7009c"
   license "MIT"
   head "https://github.com/projectdiscovery/cloudlist.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee55cbddf877768510686ef3968b9ddeb7c02af23f81dece5665c5c67d0d077b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "12c637612fa348377f7ee2bd25c9027307c8ba7c2f2fb5797a5e40d791bf05f1"
   end
 
   depends_on "go" => :build
