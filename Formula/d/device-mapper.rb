@@ -1,9 +1,9 @@
 class DeviceMapper < Formula
   desc "Userspace library and tools for logical volume management"
   homepage "https://sourceware.org/dm"
-  url "https://sourceware.org/pub/lvm2/releases/LVM2.2.03.43.tgz"
-  version "2.03.43"
-  sha256 "d87ec0dac9061f1fa58ebced5c6b1360c87d4c5cd7b455dc0ebe1d3f036920d7"
+  url "https://sourceware.org/pub/lvm2/releases/LVM2.2.03.44.tgz"
+  version "2.03.44"
+  sha256 "42f829927d2d459f5733fcdb38a5bf2455a8b84072193092450a9c69d6596eca"
   license "LGPL-2.1-only"
   head "https://gitlab.com/lvmteam/lvm2.git", branch: "main"
 
@@ -13,7 +13,7 @@ class DeviceMapper < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f5a514fd8b824e0cc5fecbad0ca54243640c98355192fddc84e8b4c23e73e7c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f04c35a6ce61c49709a62d59a43e294df72256a49638655c67b4502ff3eccc9"
   end
 
   depends_on "pkgconf" => :build
