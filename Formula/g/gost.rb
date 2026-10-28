@@ -12,7 +12,7 @@ class Gost < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9e2621af7e34d5a9c556fd1fa1bc0bcc249b187c20dedba8c02cab393b78055"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f4a10fd832ad71cc92037f3f3f4d7cf6c47817ddc8481891c4f3dd20ddf2d87"
   end
 
   depends_on "go" => :build
