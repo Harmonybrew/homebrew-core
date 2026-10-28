@@ -7,8 +7,7 @@ class ChartReleaser < Formula
   head "https://github.com/helm/chart-releaser.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "31ccf55ef8efab72543d6f3a826e19d6d704e0799358f423f13b6e91dce399b9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e30083a72528d451e9d1f4c81da15e91a9df274bb3c5a18a6f2c56b701129fd"
   end
 
   depends_on "go" => :build
