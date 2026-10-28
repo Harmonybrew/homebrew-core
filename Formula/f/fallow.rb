@@ -7,7 +7,7 @@ class Fallow < Formula
   head "https://github.com/fallow-rs/fallow.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3e156c2179791dc5c4988c0c18c03b3021e9b80f6f5ee881f88c959ddbedd28"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1835a44ad26190a836059a7afb1fb4bf4f6346c72ea6a556b0754cb0c57596d7"
   end
 
   depends_on "rust" => :build
