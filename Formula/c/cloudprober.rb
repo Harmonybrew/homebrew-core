@@ -7,7 +7,7 @@ class Cloudprober < Formula
   head "https://github.com/cloudprober/cloudprober.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "619f1a77f17a9efc40ce367e954ef80838ce9c07f6b7a181ef44de21aa5b5bd4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fc61fd401490360de556ad2a198eb792e6fd313db1c54c49842444e0d7add543"
   end
 
   depends_on "go" => :build
