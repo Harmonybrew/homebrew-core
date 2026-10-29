@@ -1,12 +1,12 @@
 class Aicommits < Formula
   desc "Writes your git commit messages for you with AI"
   homepage "https://github.com/Nutlope/aicommits"
-  url "https://registry.npmjs.org/aicommits/-/aicommits-4.2.5.tgz"
-  sha256 "4674aaa061f7a732c01e4537ebfa19355d74d701f8feb07acfe9a6118f69b7af"
+  url "https://registry.npmjs.org/aicommits/-/aicommits-5.0.1.tgz"
+  sha256 "be31bfdab4fc077a288d0ab0e628099ad19d475fb5691e334a31ecb6ffe4169b"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "52a08731a6715303be365b7597b363a7f6df62b243abeee9083e7c7cb46af4b0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "16d7ce27c72bdaff52405e7b8d6d77bf873562f364f1e43d8c4697219bf9f526"
   end
 
   depends_on "node"
