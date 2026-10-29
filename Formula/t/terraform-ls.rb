@@ -12,8 +12,7 @@ class TerraformLs < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "83626792b9feb7834173b694d4403eaac921dc89ff790536d76b689cc6c75929"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6865972bc6c3ca94b4649dc8027df8ee18c0dc8844935ba6845d795277a81e1"
   end
 
   depends_on "go" => :build
