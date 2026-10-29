@@ -7,8 +7,7 @@ class Naabu < Formula
   head "https://github.com/projectdiscovery/naabu.git", branch: "dev"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "15c7614c0bad76edfb55494ab5db4c698165b1ffe7fe599ae4e2f92ffe741161"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "19ae48231705dd116724c5219e8ad0f46c7645e4d97b3fd0283f97fa39743534"
   end
 
   depends_on "go" => :build
