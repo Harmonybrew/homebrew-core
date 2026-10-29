@@ -14,7 +14,7 @@ class PnpmAT11 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "edcadbcbf3c9765e476ba51542d2c1fa24721f1c0471b4a1b3e6df92fc7c1644"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3418112ddf77714afe8d2ab1a78eb962eff4b945a931665df1dcdc0e798ffd8"
   end
 
   keg_only :versioned_formula
