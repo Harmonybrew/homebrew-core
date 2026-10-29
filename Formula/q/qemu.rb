@@ -13,7 +13,7 @@ class Qemu < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "054ea28b93fa0f29ffcaaca707cb341c1801a5fec7f917f9b1d9fb8645a2299e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "312217ef750e8207908921c3301f63b109b5b00b9f2d297be02a2d006496bf3c"
   end
 
   depends_on "bison" => :build # >= 3.0
