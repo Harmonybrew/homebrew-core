@@ -1,13 +1,13 @@
 class Openfga < Formula
   desc "High performance and flexible authorization/permission engine"
   homepage "https://openfga.dev/"
-  url "https://github.com/openfga/openfga/archive/refs/tags/v1.22.0.tar.gz"
-  sha256 "73c3672da826ce48c62736b7780aebcc1bb5650f272c310302d8ff778939993f"
+  url "https://github.com/openfga/openfga/archive/refs/tags/v1.22.1.tar.gz"
+  sha256 "48c409e8f58e48d0646cd64aac8cc81c9b17bf46b4be5dc2ac25a1c376610d46"
   license "Apache-2.0"
   head "https://github.com/openfga/openfga.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "012798da10aae8ea2c47cf2ff115b9dfae551e5a2686df28485fd1b2615e5785"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d6c067fc910e57fa6eefd0a22d9a6b03bf98e45416d7a913e657f1bac3adb12"
   end
 
   depends_on "go" => :build
