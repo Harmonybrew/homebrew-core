@@ -11,8 +11,7 @@ class AmplMp < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e15a6f2f27b4bc78393dd99df90612f9bd894cae057d036edda4d423c1bc6ffe"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5261049fb5c633ce3a67409b91ec69942b623ec4a11842b6e6565e9925052bbd"
   end
 
   depends_on "cmake" => :build
