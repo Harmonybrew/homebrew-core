@@ -15,7 +15,7 @@ class Mockery < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bceec24da906cc4cd7ac66ee944de3355f3e412ff61955deccb9fe5282b480ff"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d20592e570a6044f47bf5bcf74cf939c2ffa8c39f5ac1dbe40ae52f0b0efacea"
   end
 
   depends_on "go" => :build
