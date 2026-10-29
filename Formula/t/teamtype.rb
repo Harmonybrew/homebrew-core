@@ -7,7 +7,7 @@ class Teamtype < Formula
   head "https://github.com/teamtype/teamtype.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "89149d065f5cd6b25d0655f9b1c79ba66020512f5369f8e7257db27ad941bec3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a439b773e1b1794b35224c5b3cc4a941487c131e9af006830f1b3f58d6653bbc"
   end
 
   depends_on "rust" => :build
