@@ -1,14 +1,13 @@
 class Gotestwaf < Formula
   desc "Tool for API and OWASP attack simulation"
   homepage "https://lab.wallarm.com/test-your-waf-before-hackers/"
-  url "https://github.com/wallarm/gotestwaf/archive/refs/tags/v0.5.10.tar.gz"
-  sha256 "1e16260572ba1932014683b934d2f18df6c06aec960756d51eaedfe7e025a8c1"
+  url "https://github.com/wallarm/gotestwaf/archive/refs/tags/v0.5.11.tar.gz"
+  sha256 "4f80879d0e8e4fc81c98c720f3ee7352f4e50176dac84442124c92ea3a886027"
   license "MIT"
   head "https://github.com/wallarm/gotestwaf.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "949cf133df4d37e2b3dcd80d6814358b7b996a491cdf3fe8edf1a41bf49e36b6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ba9f1f5d07a17ae6e00d12b3107445e024d6399cc5872229d8288388e93e73a"
   end
 
   depends_on "go" => :build
