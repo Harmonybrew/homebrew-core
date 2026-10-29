@@ -7,7 +7,7 @@ class LolHtml < Formula
   head "https://github.com/cloudflare/lol-html.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "68f8cabef6a85e6430dc8307b268f0be8e1d209bd1977ff6d6ed30a621c1f71e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f7e1ae44e9fcea93f9ddd2bd032fb0f8ecc0928f23866c65b8d6af12d8bdd61"
   end
 
   depends_on "cargo-c" => :build
