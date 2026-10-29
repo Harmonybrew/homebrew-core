@@ -14,7 +14,7 @@ class Reasonix < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "155b21cb17837b44d8aabbb6d492d25955765aff1ee1e769283c9078b635ac81"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "94a549fd9f9ff489084b3768267e8e756f839f7499667dc12b51c2047b2a1c98"
   end
 
   depends_on "go" => :build
