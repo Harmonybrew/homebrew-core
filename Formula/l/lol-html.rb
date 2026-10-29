@@ -1,13 +1,13 @@
 class LolHtml < Formula
   desc "Low output latency streaming HTML parser/rewriter with CSS selector-based API"
   homepage "https://github.com/cloudflare/lol-html"
-  url "https://github.com/cloudflare/lol-html/archive/refs/tags/v3.0.2.tar.gz"
-  sha256 "a5a59c7d7cb6c33c2b001394dd05768f891aa1769b5bc855f62cbc496a782075"
+  url "https://github.com/cloudflare/lol-html/archive/refs/tags/v3.0.3.tar.gz"
+  sha256 "8f48db734cdbd2edbb2de08038244b4c4a9620ae2f0726f8a6f7ed05e965d220"
   license "BSD-3-Clause"
   head "https://github.com/cloudflare/lol-html.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "68f8cabef6a85e6430dc8307b268f0be8e1d209bd1977ff6d6ed30a621c1f71e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f7e1ae44e9fcea93f9ddd2bd032fb0f8ecc0928f23866c65b8d6af12d8bdd61"
   end
 
   depends_on "cargo-c" => :build
