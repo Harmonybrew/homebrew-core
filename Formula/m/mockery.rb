@@ -1,8 +1,8 @@
 class Mockery < Formula
   desc "Mock code autogenerator for Golang"
   homepage "https://vektra.github.io/mockery/"
-  url "https://github.com/vektra/mockery/archive/refs/tags/v3.8.1.tar.gz"
-  sha256 "6db3558b8c9f70b23458696b856d2207dcd7c0a48d02192ebcb10ee2e03924e4"
+  url "https://github.com/vektra/mockery/archive/refs/tags/v3.9.0.tar.gz"
+  sha256 "43f36de92e81f167fde38dd5806b5e01e341f84e18e498686c7cd7197d9a4d29"
   license "BSD-3-Clause"
   head "https://github.com/vektra/mockery.git", branch: "v3"
 
@@ -15,7 +15,7 @@ class Mockery < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bceec24da906cc4cd7ac66ee944de3355f3e412ff61955deccb9fe5282b480ff"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d20592e570a6044f47bf5bcf74cf939c2ffa8c39f5ac1dbe40ae52f0b0efacea"
   end
 
   depends_on "go" => :build
