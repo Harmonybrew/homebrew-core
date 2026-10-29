@@ -1,12 +1,12 @@
 class Seal < Formula
   desc "Easy-to-use homomorphic encryption library"
   homepage "https://github.com/microsoft/SEAL"
-  url "https://github.com/microsoft/SEAL/archive/refs/tags/v4.7.1.tar.gz"
-  sha256 "49dfc5eed8274c1aaa7cb7ccfea9ec448f8896ce9305db949e27d89f4f752931"
+  url "https://github.com/microsoft/SEAL/archive/refs/tags/v4.7.2.tar.gz"
+  sha256 "7a687f1a12fb0dcc8489293e2a20d48b9476ea27775dde5fa4ed672db1c03a14"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "999ea5ec62f1ebbe654f0ddc26ed30145af960d6df9e8cf0eb6fbfc9c20dfc99"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f2d4e8978c9062d342a0719d760cd13b04bb237d85a9ce72b74e2522303171cc"
   end
 
   depends_on "cmake" => [:build, :test]
