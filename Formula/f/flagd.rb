@@ -2,8 +2,8 @@ class Flagd < Formula
   desc "Feature flag daemon with a Unix philosophy"
   homepage "https://flagd.dev"
   url "https://github.com/open-feature/flagd.git",
-      tag:      "flagd/v0.18.1",
-      revision: "21c850300d05a3617a877ed6d0bb2d7b8c6b7204"
+      tag:      "flagd/v0.18.2",
+      revision: "71490eb4de5cc590de53ffbda99813ff41b8366c"
   license "Apache-2.0"
   head "https://github.com/open-feature/flagd.git", branch: "main"
 
@@ -18,7 +18,7 @@ class Flagd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "97c16aed3f40252234a28cdd8df2d683c648447e561faaee27d7b9646b62bda2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f78a32cd9568269e731dc8e0eb280d82376fa05430fccdbff113dd52a21e2f2"
   end
 
   depends_on "go" => :build
