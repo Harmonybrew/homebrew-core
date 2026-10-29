@@ -7,7 +7,7 @@ class Oj < Formula
   head "https://github.com/ohler55/ojg.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7000e2a2b864a8009adade2fe2c95d04eb40679405343f44b313c05fd64f6b0d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9dc73194ebb9f34bd98f2664116513fe4912178b1eb83e7883a99b5960551def"
   end
 
   depends_on "go" => :build
