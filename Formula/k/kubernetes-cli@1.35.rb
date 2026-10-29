@@ -2,8 +2,8 @@ class KubernetesCliAT135 < Formula
   desc "Kubernetes command-line interface"
   homepage "https://kubernetes.io/docs/reference/kubectl/"
   url "https://github.com/kubernetes/kubernetes.git",
-      tag:      "v1.35.9",
-      revision: "329000efd0b26bd78155e51e4df449130f0fca00"
+      tag:      "v1.35.10",
+      revision: "ae6fece6fea92ecfcccd13af7d5f2ea8cb9b33fe"
   license "Apache-2.0"
 
   livecheck do
@@ -12,8 +12,7 @@ class KubernetesCliAT135 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a07de21043a41aacda9a8cb35d43a2fb1bb6bb2d78005df4fca473e5777b8904"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1006f8ef61fe45f569bc212d0516911ec86cda61ec336ac97d5cbf6ed1288345"
   end
 
   keg_only :versioned_formula
