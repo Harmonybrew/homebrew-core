@@ -1,14 +1,13 @@
 class Act < Formula
   desc "Run your GitHub Actions locally"
   homepage "https://nektosact.com"
-  url "https://github.com/nektos/act/archive/refs/tags/v0.2.89.tar.gz"
-  sha256 "649cd5b91cad870871d2283fb3ad95c8fa1d5ced7a1db8d7b346d1a7dcd3ec71"
+  url "https://github.com/nektos/act/archive/refs/tags/v0.2.92.tar.gz"
+  sha256 "8b3ffbbb803007dfca19d5ea8e071876733d1390cfe358fe164ad67c6d7e549b"
   license "MIT"
   head "https://github.com/nektos/act.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f78b4bf865ac3be4ee50cb869cbacbd303e84cedfa3f53d5e661a0435715277d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "db35e695b8fc509a0b6615f54ba57bec2db3e8d852fdee90578a864adbb5e417"
   end
 
   depends_on "go" => :build
