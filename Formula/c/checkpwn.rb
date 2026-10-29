@@ -1,13 +1,13 @@
 class Checkpwn < Formula
   desc "Check Have I Been Pwned and see if it's time for you to change passwords"
   homepage "https://github.com/brycx/checkpwn"
-  url "https://static.crates.io/crates/checkpwn/checkpwn-0.6.2.crate"
-  sha256 "ab3ba2a2fe867307ae05121d24eef96527b25ca1ca8ef10d808b24e2e51c271e"
+  url "https://static.crates.io/crates/checkpwn/checkpwn-0.6.3.crate"
+  sha256 "8559fe476ecdbeb38d75896c817fa275ace1502cbe19e17f19bc9e81e735de2a"
   license "MIT"
   head "https://github.com/brycx/checkpwn.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fdc9b35a00addb3f8b33cdd31f6d0bb95bfbc59e2795b5824dcc1e817a91631a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "88644044ad7ce6b97ee7d3195d50b56e059400fa00bb888c4383e5d2f7145bd9"
   end
 
   depends_on "rust" => :build
