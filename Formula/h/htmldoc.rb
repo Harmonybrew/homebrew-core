@@ -7,7 +7,7 @@ class Htmldoc < Formula
   head "https://github.com/michaelrsweet/htmldoc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe644a391d074f8f609806649767487fa50a2b0363a14897d23008dede845070"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8cfbb252dbe5ce84128cbf54f12c5e2c4173cf6ae8dfb1a3321127c6e788f93"
   end
 
   depends_on "pkgconf" => :build
