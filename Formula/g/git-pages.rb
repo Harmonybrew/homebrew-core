@@ -1,12 +1,12 @@
 class GitPages < Formula
   desc "Scalable static site server for Git forges"
   homepage "https://codeberg.org/git-pages/git-pages"
-  url "https://codeberg.org/git-pages/git-pages/releases/download/v0.10.0/git-pages-src.zip"
-  sha256 "460b1ac9efbd30f807bbaf651b916b855e3629b4350b8ab1542a5b7972707ae4"
+  url "https://codeberg.org/git-pages/git-pages/releases/download/v0.10.1/git-pages-src.zip"
+  sha256 "d9a06bc1801a4f88302ecd96452238974c05ff17b06532c0a97671b47cd7bb27"
   license "0BSD"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "89c850ade44af72200c9608b63097ffb5a5e133e024a19855d9f71789ae6e5e9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b83188c2469c4e9b0cfa1b598d09d46c0cf6c5f31626e74e1157100b2fafad30"
   end
 
   depends_on "go" => :build
