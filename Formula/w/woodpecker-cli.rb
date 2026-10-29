@@ -1,8 +1,8 @@
 class WoodpeckerCli < Formula
   desc "CLI client for the Woodpecker Continuous Integration server"
   homepage "https://woodpecker-ci.org/"
-  url "https://github.com/woodpecker-ci/woodpecker/archive/refs/tags/v3.19.0.tar.gz"
-  sha256 "b0bd28b4c064ed82aa6d08b90e4924efb1e793607eb23e97ee265fc930efa6e0"
+  url "https://github.com/woodpecker-ci/woodpecker/archive/refs/tags/v3.20.0.tar.gz"
+  sha256 "04ee431a8e25ad6b0ff18c34277d53e46d9e6f06544edb31baf24a2256953fec"
   license "Apache-2.0"
   head "https://github.com/woodpecker-ci/woodpecker.git", branch: "main"
 
