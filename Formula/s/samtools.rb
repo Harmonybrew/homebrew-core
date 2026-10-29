@@ -5,6 +5,10 @@ class Samtools < Formula
   sha256 "8bbd2b3cb447953149a74ab0b00e3ec4e88a789a27b8373a31fa6b5b2dee02b1"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9a8d6628f45c00457ab44a86f9ea46c9d2b23797c2b960887ff8f147febabc9"
+  end
+
   depends_on "htslib"
 
   uses_from_macos "ncurses"
