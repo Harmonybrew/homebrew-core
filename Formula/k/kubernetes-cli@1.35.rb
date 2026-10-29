@@ -12,8 +12,7 @@ class KubernetesCliAT135 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a07de21043a41aacda9a8cb35d43a2fb1bb6bb2d78005df4fca473e5777b8904"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1006f8ef61fe45f569bc212d0516911ec86cda61ec336ac97d5cbf6ed1288345"
   end
 
   keg_only :versioned_formula
