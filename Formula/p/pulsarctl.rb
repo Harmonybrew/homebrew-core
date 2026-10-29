@@ -1,8 +1,8 @@
 class Pulsarctl < Formula
   desc "CLI for Apache Pulsar written in Go"
   homepage "https://streamnative.io/"
-  url "https://github.com/streamnative/pulsarctl/archive/refs/tags/v5.0.0.103.tar.gz"
-  sha256 "487fe1d569affc3adef3fa9b21bc12b410758b382b6ecb12c70f9e167360d956"
+  url "https://github.com/streamnative/pulsarctl/archive/refs/tags/v5.0.0.106.tar.gz"
+  sha256 "7baa08db9e75168bc954d8e7dfa14eb84175aab5827d60bc2441a151195b9f7c"
   license "Apache-2.0"
   head "https://github.com/streamnative/pulsarctl.git", branch: "master"
 
@@ -19,7 +19,7 @@ class Pulsarctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a415199ab68ea196fb5434dd78278fb81138efcf49a77c062034f70004f705e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e5375d0de2431be7c93f5a69816eb56fd01e58d7c80fbf60ef9c2e42be6b84ad"
   end
 
   depends_on "go" => :build
