@@ -3,8 +3,8 @@ class LinodeCli < Formula
 
   desc "CLI for the Linode API"
   homepage "https://github.com/linode/linode-cli"
-  url "https://files.pythonhosted.org/packages/50/0b/e7d29399cade814e1df366ae7d38e22e3ef2a2b9fe3fe4b9093504ac3e99/linode_cli-5.69.0.tar.gz"
-  sha256 "d08dbf8014fca1327537d3272f690bbf8f1f9f5d511ffd1ef812ba1f756cbaf9"
+  url "https://files.pythonhosted.org/packages/b6/0a/36c9413757ec5f0046fd547c864eb3903047e08adae6955a2865334ae815/linode_cli-5.70.0.tar.gz"
+  sha256 "4515ac4798293eb2dbba223e8e6fabac08c083cab1115e5c2e2ce171334bb07a"
   license "BSD-3-Clause"
   head "https://github.com/linode/linode-cli.git", branch: "dev"
 
@@ -24,8 +24,8 @@ class LinodeCli < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/e5/3f/143b048436775b0f76ac3eec145c019e8173ccc2885c8f20319b996d5e83/charset_normalizer-3.5.1.tar.gz"
-    sha256 "6117b84ea48435e5356dc737f5121485c30920ba43375fa7b434fd753df0eac3"
+    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
+    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
   end
 
   resource "h11" do
@@ -49,8 +49,8 @@ class LinodeCli < Formula
   end
 
   resource "linode-metadata" do
-    url "https://files.pythonhosted.org/packages/d9/fb/cf3b24584286f0e2a96bfe387914e3b1d77383084e85b049c7d05ffcf971/linode_metadata-0.3.5.tar.gz"
-    sha256 "7d83e1677173cc4c8702126c7c0ce09d678017fd24fdd8b809ef8c362bbb80fe"
+    url "https://files.pythonhosted.org/packages/96/9f/a4a6674cd555e8ee86767ef516065b23af3e42a583933f2e6fbe080667f3/linode_metadata-0.4.0.tar.gz"
+    sha256 "c1cd9762426ef467c387e40af3a9e7d8e619b5e05ed680f227a709db07043589"
   end
 
   resource "markdown-it-py" do
@@ -79,8 +79,8 @@ class LinodeCli < Formula
   end
 
   resource "pytimeparse" do
-    url "https://files.pythonhosted.org/packages/37/5d/231f5f33c81e09682708fb323f9e4041408d8223e2f0fb9742843328778f/pytimeparse-1.1.8.tar.gz"
-    sha256 "e86136477be924d7e670646a98561957e8ca7308d44841e21f5ddea757556a0a"
+    url "https://files.pythonhosted.org/packages/92/bf/87bd96fd60abf241cae10e6f7fc3882c8a81ebdbe76f49f9c3116b5b38ab/pytimeparse-1.1.10.tar.gz"
+    sha256 "ecf0ee613a72cb0b1d3d5404bd398a64266576fc36ccf3149178af6f2ec6f736"
   end
 
   resource "pyyaml" do
