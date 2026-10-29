@@ -11,8 +11,7 @@ class Cracklib < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "921f027539c18da34ddc566cfb8bf7e076ff3b14d2dfa1ce73a8444cf0cace4a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f7276e15a3b8583fd8745795d6481f62fac0d854902cb250b51d34d53281943"
   end
 
   head do
