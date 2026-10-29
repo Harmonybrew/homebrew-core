@@ -13,7 +13,7 @@ class Herdr < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e20e0aab78ea84c0f9692926630841cd9b34d119601dce0affe757f32495ad87"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6890e4bbcdb2232cb04e5339e67ed96d3d1aa822c472de3489c6032bfa133b91"
   end
 
   depends_on "rust" => :build
