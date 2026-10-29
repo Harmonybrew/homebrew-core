@@ -1,12 +1,12 @@
 class Iir1 < Formula
   desc "DSP IIR realtime filter library written in C++"
   homepage "https://berndporr.github.io/iir1/"
-  url "https://github.com/berndporr/iir1/archive/refs/tags/1.11.0.tar.gz"
-  sha256 "1a0f702f6787d9d38dd54e96ae82a4764766c506eeaff47f84f63eba9b5774e0"
+  url "https://github.com/berndporr/iir1/archive/refs/tags/1.11.1.tar.gz"
+  sha256 "ee3ffd1c8b7d406cd5610d537a9e033d93e00f5db208ea0341f0dbd0472e486a"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2867bfd40242afd51f462ddde85ce0fd38c4f1aa67f8ed4a32f89fdf62d4d47a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b7cb63f2654ae60843401414a33f56940a1c5e03c75840bab256ad89ec716c51"
   end
 
   depends_on "cmake" => :build
