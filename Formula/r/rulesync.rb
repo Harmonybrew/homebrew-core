@@ -6,7 +6,7 @@ class Rulesync < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eee8d55f1bfb10eb701b2e378b3744ae4e4afdead667ad20855ad50441fca9d0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "59d5c60b3566bad5771e5687e357bd8a0bba6f9d94a0d7406dad3b2ebfb66b50"
   end
 
   depends_on "node"
