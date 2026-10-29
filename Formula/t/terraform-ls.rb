@@ -1,8 +1,8 @@
 class TerraformLs < Formula
   desc "Terraform Language Server"
   homepage "https://github.com/hashicorp/terraform-ls"
-  url "https://github.com/hashicorp/terraform-ls/archive/refs/tags/v0.39.0.tar.gz"
-  sha256 "5a4fdd3e2a4fcf78b9d5e48c1f0a50d00a948f06d67f639f4a6217630eac396a"
+  url "https://github.com/hashicorp/terraform-ls/archive/refs/tags/v0.39.1.tar.gz"
+  sha256 "bd755d769b2116cd25b3634e120d5c7295c330f7179a5d9cdf13af67c95da34a"
   license "MPL-2.0"
   head "https://github.com/hashicorp/terraform-ls.git", branch: "main"
 
@@ -12,8 +12,7 @@ class TerraformLs < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "83626792b9feb7834173b694d4403eaac921dc89ff790536d76b689cc6c75929"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6865972bc6c3ca94b4649dc8027df8ee18c0dc8844935ba6845d795277a81e1"
   end
 
   depends_on "go" => :build
