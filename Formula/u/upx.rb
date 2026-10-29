@@ -7,8 +7,7 @@ class Upx < Formula
   head "https://github.com/upx/upx.git", branch: "devel"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab4ca4a0815b6af7206b62925a8a94afdacb9a8491c75c48a370ecc5de4f1f11"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c70d753a7ec3a262008ac0c740b3b8367d2893189fc5b6d030251ae463628a9"
   end
 
   depends_on "cmake" => :build
