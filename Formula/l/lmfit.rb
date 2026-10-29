@@ -7,8 +7,7 @@ class Lmfit < Formula
   compatibility_version 1
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ddb4949fcf06268f820e0ce730f3605cf6045d081651f2be5942c3b0d3ca940"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "97e49e10ad53222e56d3d79c99ee9f8eb6290db5bbdb22022daa4b8aff6e23e2"
   end
 
   depends_on "cmake" => :build
