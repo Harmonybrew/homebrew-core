@@ -1,8 +1,8 @@
 class Conduit < Formula
   desc "Streams data between data stores. Kafka Connect replacement. No JVM required"
   homepage "https://conduitio.github.io/"
-  url "https://github.com/ConduitIO/conduit/archive/refs/tags/v0.20.5.tar.gz"
-  sha256 "3a2ebbb179a1dc06fda318b02a880c4fe2c15afe9c2c38ed1ee85c46475b95b8"
+  url "https://github.com/ConduitIO/conduit/archive/refs/tags/v0.21.2.tar.gz"
+  sha256 "89a5d436beeb7152428fd22e75cbf25490d5e0d727503b8790ad8d6e10e2d8ad"
   license "Apache-2.0"
   head "https://github.com/ConduitIO/conduit.git", branch: "main"
 
@@ -35,8 +35,8 @@ class Conduit < Formula
       # redirect stdout to the file
       $stdout.reopen(file)
       pid = spawn bin/"conduit", "run", "--api.enabled", "true",
-                                 "--api.grpc.address", ":0",
-                                 "--api.http.address", ":0"
+                                 "--api.grpc.address", "127.0.0.1:0",
+                                 "--api.http.address", "127.0.0.1:0"
       sleep(5)
       # Kill process
       Process.kill("SIGKILL", pid)
