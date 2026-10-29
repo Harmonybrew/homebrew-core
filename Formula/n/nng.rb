@@ -1,8 +1,8 @@
 class Nng < Formula
   desc "Nanomsg-next-generation -- light-weight brokerless messaging"
   homepage "https://nng.nanomsg.org/"
-  url "https://github.com/nanomsg/nng/archive/refs/tags/v2.0.0.tar.gz"
-  sha256 "439241ca7afd059e2c5635491e430e37b591430c25aa57c0ba07995c3fbdffa6"
+  url "https://github.com/nanomsg/nng/archive/refs/tags/v2.1.0.tar.gz"
+  sha256 "e2fdcdf126b530e331b4727812b710629cdb5d90d230ce8f080e2eb520299d8d"
   license "MIT"
 
   livecheck do
@@ -11,7 +11,7 @@ class Nng < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "75373dbbfa72ab51c96fdd3fe8fd4e77f392c8598e503ba22a804eba4684901a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "66a26fcb3f2060bc1a8b85188a1af0bec51c3fb048bf59de649ee9b0165e3eda"
   end
 
   depends_on "asciidoctor" => :build
