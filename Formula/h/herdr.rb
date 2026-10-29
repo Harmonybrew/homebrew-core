@@ -4,7 +4,7 @@ class Herdr < Formula
   url "https://github.com/herdrdev/herdr/archive/refs/tags/v0.9.5.tar.gz"
   sha256 "a2486b09a8153630f6a19e72606ba1c961a6194bce13c09cba67ccce5e4252de"
   license "Apache-2.0"
-  revision 1
+  revision 2
   head "https://github.com/herdrdev/herdr.git", branch: "master"
 
   livecheck do
@@ -13,14 +13,15 @@ class Herdr < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e20e0aab78ea84c0f9692926630841cd9b34d119601dce0affe757f32495ad87"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6890e4bbcdb2232cb04e5339e67ed96d3d1aa822c472de3489c6032bfa133b91"
   end
 
   depends_on "rust" => :build
   depends_on "zig@0.16" => :build
 
   if OS.ohos?
-    # crates/ghostty-vt/build.rs's Rust-TARGET→zig-target table doesn't know OHOS; route onto musl.
+    # crates/ghostty-vt/build.rs's Rust-TARGET→zig-target table doesn't know OHOS;
+    # map it to Zig's native aarch64-linux-ohos target.
     patch do
       file "Patches/herdr/0001-build-rs-zig-target-ohos.patch"
     end
@@ -46,6 +47,11 @@ class Herdr < Formula
     patch do
       file "Patches/herdr/0005-host-theme-fallback.patch"
     end
+
+    # Fix native OHOS ABI builds in dependencies vendored by ghostty-vt.
+    patch do
+      file "Patches/herdr/0006-ghostty-native-ohos-build.patch"
+    end
   end
 
   deny_network_access!
@@ -60,7 +66,6 @@ class Herdr < Formula
   def install
     system "cargo", "install", *std_cargo_args
 
-    # No ohos-shim wrapper: hits none of its intercept points.
     generate_completions_from_executable(bin/"herdr", "completion")
   end
 

@@ -1,0 +1,32 @@
+# Building ghostty-vt for the native linux-ohos ABI exposes two assumptions in
+# its vendored dependencies that do not hold on OpenHarmony:
+#
+# 1. The Fontconfig package URL is now behind GitLab's Anubis challenge, which
+#    returns HTML rather than the archive. Use the same release's upstream
+#    source archive from GitHub.
+# 2. simdutf links into a dynamic OHOS build, but only requests PIC for musl,
+#    Android, and FreeBSD. Enable PIC for the OHOS ABI as well.
+
+--- a/vendor/libghostty-vt/pkg/fontconfig/build.zig.zon
++++ b/vendor/libghostty-vt/pkg/fontconfig/build.zig.zon
+@@ -6,8 +6,8 @@
+     .paths = .{""},
+     .dependencies = .{
+         .fontconfig = .{
+-            .url = "https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/2.18.3/fontconfig-2.18.3.tar.xz",
+-            .hash = "N-V-__8AAOgqbADacob-q2_DMQlmgaG4xKHRuW-6PJ4oJzMZ",
++            .url = "https://github.com/fontconfig/fontconfig/archive/refs/tags/2.18.3.tar.gz",
++            .hash = "N-V-__8AAKGDMADeS_f-iAyhuZkCNMel8tgu58hjBkKv-7lm",
+             .lazy = true,
+         },
+ 
+--- a/vendor/libghostty-vt/pkg/simdutf/build.zig
++++ b/vendor/libghostty-vt/pkg/simdutf/build.zig
+@@ -72,6 +72,7 @@
+     }
+ 
+     if (target.result.os.tag == .freebsd or
++        target.result.abi == .ohos or
+         target.result.abi == .musl or
+         target.result.abi == .android or
+         target.result.abi == .androideabi)
