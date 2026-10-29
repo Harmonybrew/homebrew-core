@@ -3,10 +3,9 @@ class OpentimestampsClient < Formula
 
   desc "Create and verify OpenTimestamps proofs"
   homepage "https://opentimestamps.org"
-  url "https://files.pythonhosted.org/packages/3d/cb/15156c9bc8ab404e1fc2750a3b5aa4ecafccd632923776d61c875f116702/opentimestamps-client-0.7.2.tar.gz"
-  sha256 "083a08f59c3123682d6742cc57d3e229ed7b3397807638836efe3a949517accb"
+  url "https://files.pythonhosted.org/packages/53/d0/f4dafe2577576515fc7b55324c6404cb2008b584c1c7cc29343a2340b59d/opentimestamps_client-0.8.0.tar.gz"
+  sha256 "df8a25be1163bb46b410f6e43e0129ca18427d0d16d2890164a1fda7e5199d1c"
   license "LGPL-3.0-or-later"
-  revision 4
   head "https://github.com/opentimestamps/opentimestamps-client.git", branch: "master"
 
   bottle do
@@ -18,29 +17,29 @@ class OpentimestampsClient < Formula
 
   pypi_packages exclude_packages: "certifi"
 
-  resource "appdirs" do
-    url "https://files.pythonhosted.org/packages/d7/d8/05696357e0311f5b5c316d7b95f46c669dd9c15aaeecbb48c7d0aeb88c40/appdirs-1.4.4.tar.gz"
-    sha256 "7d5d0167b2b1ba821647616af46a749d1c653740dd0d2415100fe26e27afdf41"
-  end
-
   resource "gitdb" do
     url "https://files.pythonhosted.org/packages/72/94/63b0fc47eb32792c7ba1fe1b694daec9a63620db1e313033d18140c2320a/gitdb-4.0.12.tar.gz"
     sha256 "5ef71f855d191a3326fcfbc0d5da835f26b13fbcba60c32c21091c349ffdb571"
   end
 
   resource "gitpython" do
-    url "https://files.pythonhosted.org/packages/6e/2d/6f6e649818da44d4499604802c89329b8d9799687a124e3a5e467a643336/gitpython-3.2.0.tar.gz"
-    sha256 "fb92310af6844d96adc95ca066ed2e617c00e1dbd146a326626c81e72e18cc2e"
+    url "https://files.pythonhosted.org/packages/c0/ff/fee293f1ec3e1b64db6eb270e00964f29c086d769201474cedb8d1608930/gitpython-3.2.1.tar.gz"
+    sha256 "0f1229ec5c057bdabdeeda8bda4f17bda679ab33dbccc00f24e6a480553c8613"
   end
 
   resource "opentimestamps" do
-    url "https://files.pythonhosted.org/packages/fb/2a/5f19420091d137e5a4c49cbe3de1964a3741d3264bad5e0a528e54aaef15/opentimestamps-0.4.5.tar.gz"
-    sha256 "56726ccde97fb67f336a7f237ce36808e5593c3089d68d900b1c83d0ebf9dcfa"
+    url "https://files.pythonhosted.org/packages/f5/f3/d99d0fee5bbfe7a36c62b89067a0f802fb107bc5c7cd720912640c840a6f/opentimestamps-0.5.0.tar.gz"
+    sha256 "c38e20e3970b821273c827a14365d3f8542aad390f26f340091daf10d4d2e428"
+  end
+
+  resource "platformdirs" do
+    url "https://files.pythonhosted.org/packages/40/28/1c058a9143d2304b3078f8dadcbb9dc27f7d3581b5d05157c84869c4cc0d/platformdirs-4.14.0.tar.gz"
+    sha256 "83f009c1e8c5fc36869b5171755b291887bd2cade7965233cdfabd23d754720b"
   end
 
   resource "pycryptodomex" do
-    url "https://files.pythonhosted.org/packages/c9/85/e24bf90972a30b0fcd16c73009add1d7d7cd9140c2498a68252028899e41/pycryptodomex-3.23.0.tar.gz"
-    sha256 "71909758f010c82bc99b0abf4ea12012c98962fbf0583c2164f8b84533c2e4da"
+    url "https://files.pythonhosted.org/packages/f4/e7/50e72301e32acb73a314e663c2014e1ddefc019d5f434ff14ec89861d664/pycryptodomex-3.24.1.tar.gz"
+    sha256 "09081666ffc599976c0b8b29caf2cf82212c0f05bed233c8f8ed53e4f6e1d356"
   end
 
   resource "pysocks" do
