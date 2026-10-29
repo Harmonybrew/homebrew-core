@@ -1,8 +1,8 @@
 class AmplMp < Formula
   desc "Open-source library for mathematical programming"
   homepage "https://ampl.com/"
-  url "https://github.com/ampl/mp/archive/refs/tags/v4.1.0.tar.gz"
-  sha256 "c75274fe2ef8b61f67826267e3c2cb339021c62d724659ab89a5b63c3959067d"
+  url "https://github.com/ampl/mp/archive/refs/tags/v4.2.0.tar.gz"
+  sha256 "4dc9e5e86e5b5c32764243e405f82b5168c300b85e3a5000485837cf0cfe3f69"
   license "MIT"
 
   livecheck do
@@ -11,8 +11,7 @@ class AmplMp < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e15a6f2f27b4bc78393dd99df90612f9bd894cae057d036edda4d423c1bc6ffe"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5261049fb5c633ce3a67409b91ec69942b623ec4a11842b6e6565e9925052bbd"
   end
 
   depends_on "cmake" => :build
