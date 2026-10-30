@@ -15,8 +15,7 @@ class RancherCli < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a909552efcae0ff953ed3fc43567b64827fe7d930a9a3cf28429d86001436ae4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b539f76db2a115510528132b23bfb4cc9d95dff2bf889760ae5ca2124fdfaf0a"
   end
 
   depends_on "go" => :build
