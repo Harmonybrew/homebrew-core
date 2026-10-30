@@ -8,7 +8,7 @@ class Moto < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a976efb6ce9c45abb879013623e6ce717ffe4a629c5707c40cca51855d8eb0f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2443858413fa24572a2238e5bd11f6aa34cf333645959f71e39fbec886d4084"
   end
 
   depends_on "rust" => :build
