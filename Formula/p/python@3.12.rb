@@ -1,11 +1,10 @@
 class PythonAT312 < Formula
   desc "Interpreted, interactive, object-oriented programming language"
   homepage "https://www.python.org/"
-  url "https://www.python.org/ftp/python/3.12.14/Python-3.12.14.tgz"
-  sha256 "6c6df908d2c3fd24e6d76869e92542abd0f33aec9dfc18df8875f89660286d43"
+  url "https://www.python.org/ftp/python/3.12.16/Python-3.12.16.tgz"
+  sha256 "710c3e75dac8b2f258d9cd0f76e5c4c2e9175fac9e249c98901552f7cf33b7dd"
   license "Python-2.0"
   compatibility_version 1
-  revision 9
 
   livecheck do
     url "https://www.python.org/downloads/source/"
@@ -13,7 +12,7 @@ class PythonAT312 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "293c99bfdf602b02572b4226d053e54ca77fa924288d9c219318caee56d8cfbf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e5fd14050f4f1b5442ad4391bf0b9266aa45314efc68b98498c3472e6c0c7905"
   end
 
   # https://devguide.python.org/versions/#versions
@@ -54,8 +53,8 @@ class PythonAT312 < Formula
                 extra_packages: %w[flit-core pip wheel]
 
   resource "flit-core" do
-    url "https://files.pythonhosted.org/packages/e7/91/add211b38c357bf1b94900b4f79c34661a92be65c0243d2b0a3393c5092d/flit_core-4.1.0.tar.gz"
-    sha256 "62e12b63ead8335b37f59fabb977c7167fe476dafb5e41785dfa8c9aff843bc6"
+    url "https://files.pythonhosted.org/packages/d3/8b/0370578a456986d6995344967a479dd5c9d4e064681550c2a9594bb58b4a/flit_core-4.2.0.tar.gz"
+    sha256 "84e4e4d8fdd45ba2613800a3ebc6834de26d47ec9746efc3719f94181137b460"
   end
 
   resource "packaging" do
@@ -64,20 +63,8 @@ class PythonAT312 < Formula
   end
 
   resource "pip" do
-    url "https://files.pythonhosted.org/packages/ae/15/4500e320e6b101ec3b719ae85b697d9940b6cda672bc555bd6016fc60c6f/pip-26.2.1.tar.gz"
-    sha256 "f6ad667e89a1fe78046c8f13232b247200f5258d7828f3f7883d660878e0813f"
-
-    if OS.ohos?
-      # OpenHarmony: vendor selfsign.py and hook pip auto-signing so that
-      # installed wheels are signed on OHOS.
-      patch do
-        file "Patches/python@3.12/0001-vendor-selfsign-py.patch"
-      end
-
-      patch do
-        file "Patches/python@3.12/0002-pip-autosign-hook.patch"
-      end
-    end
+    url "https://files.pythonhosted.org/packages/fa/e8/0842d757e483e895e670f655084cfe8b8c72580c6769a76b30b2789a0608/pip-26.2.2.tar.gz"
+    sha256 "3a8e5c800492787f33a4114ef54444546c340df428974ebba17e0fd47e11af2f"
   end
 
   resource "wheel" do
