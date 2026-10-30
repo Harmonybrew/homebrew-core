@@ -8,7 +8,7 @@ class Dunamai < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b615fce1d5c61d349b9f996743099f3b084958fc0726eabf195ef1a11cd5fce"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1dded11d04597eb51e32d286ef49594c5e0974dba3d77af153f5763b408bcd63"
   end
 
   depends_on "python@3.15"
