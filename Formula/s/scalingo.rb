@@ -1,12 +1,12 @@
 class Scalingo < Formula
   desc "CLI for working with Scalingo's PaaS"
   homepage "https://doc.scalingo.com/cli"
-  url "https://github.com/Scalingo/cli/archive/refs/tags/1.51.0.tar.gz"
-  sha256 "9ca519df68500547155045608a6c15d2f15a2949e44628e9637d74241b1bb9d3"
+  url "https://github.com/Scalingo/cli/archive/refs/tags/1.51.1.tar.gz"
+  sha256 "acb2e79abd90c4edb5d686f12f797b602907a2719d8a155e4b698e6833983de9"
   license "BSD-4-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "024ea97a2409aa9fd8e91e5aca5a99100eaae56fcd2a7c60d140a223e175df7d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e74d8b54eef000bf35d32afc3035cc5189e4fb4fe2bf28c6d4776f0542df19c7"
   end
 
   depends_on "go" => :build
