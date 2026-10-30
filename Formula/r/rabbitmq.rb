@@ -11,6 +11,10 @@ class Rabbitmq < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3658c03572a3e1507fb480627f484363fefb5f839e92d0216ad2a858629f34df"
+  end
+
   depends_on "erlang"
 
   uses_from_macos "python" => :build
