@@ -9,7 +9,7 @@ class Internetarchive < Formula
   head "https://github.com/jjjake/internetarchive.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "16fa79a845e61f3843bc02f79b17a48cc3f846948df2a7d39f4c618ed9f55d19"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe1cd95d90282685f3f9736c54f5392e6ff41bdf1b7d4bbc32132b754db84776"
   end
 
   depends_on "certifi"
