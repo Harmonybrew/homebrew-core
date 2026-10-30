@@ -1,13 +1,13 @@
 class Gauge < Formula
   desc "Test automation tool that supports executable documentation"
   homepage "https://gauge.org"
-  url "https://github.com/getgauge/gauge/archive/refs/tags/v1.6.41.tar.gz"
-  sha256 "74ffed36325b2b28b4d82dd799505cb0912efd9985812a2e50045dd4de117dd6"
+  url "https://github.com/getgauge/gauge/archive/refs/tags/v1.6.42.tar.gz"
+  sha256 "640c5543d12eb5c41ffac7acdc52355a1187d3874b0b6a1ad11a44064c2e3679"
   license "Apache-2.0"
   head "https://github.com/getgauge/gauge.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "242c3ff5479a340831d8120f689be715ee6724c6cd7c25974bad661ebe921741"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4cec32c1045f230368d5d5f27ddb263f2b4648931a010eea26e1c6476d04e27"
   end
 
   depends_on "go" => :build
