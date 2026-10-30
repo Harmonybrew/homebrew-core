@@ -12,7 +12,7 @@ class IpinfoCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "70e583b1a8ac3101a984355f3b1381b0fdc258bca39bb55aaa945171f8dd5e4c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a8e4a0e5d7ed636c873ac74c2ad1f4dad8cf3ddb0a40e2e44f77270bc3cf856c"
   end
 
   depends_on "go" => :build
