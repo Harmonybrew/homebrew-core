@@ -7,7 +7,7 @@ class Terratag < Formula
   head "https://github.com/env0/terratag.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e85f3001cf65a9c4b90fb94e987a0911dfe0bb2e65169a0265564ada3f8af6d3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "05780a6b7dcd27cb25a17eaad03b2ce60b193f283929ddd916f34d9930a32e38"
   end
 
   depends_on "go" => :build
