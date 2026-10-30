@@ -11,7 +11,7 @@ class PythonAT315 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f75f424c3cc98500e73f4b4635a2e1a30f245961e4c1b65088b1afcd1561d1a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9cd1855855601010c6cdeaf4385b7465fd713998bc6c31c1dd5dd4f7a727b038"
   end
 
   # https://devguide.python.org/versions/#versions
