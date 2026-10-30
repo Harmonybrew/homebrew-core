@@ -6,7 +6,7 @@ class CppHttplib < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6931c432308c9ea2b5682bc51a4dfb20cf98d20ecae5a2f82c50c112899b0f9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "81de5d9728fb8e6e3089773b306d140c3b82b8b4e9d49892cc5668b7e9000ffb"
   end
 
   depends_on "cmake" => :build
