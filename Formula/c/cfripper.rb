@@ -8,7 +8,7 @@ class Cfripper < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb68b8f6742facd231694af7d5b0a56190854e18d0b7b3fae449aa3b392c606c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6241a5e479357f10d11e5d798724c4ca2e2e69eeb11cfb292c0db7cda5a437be"
   end
 
   depends_on "libyaml"
