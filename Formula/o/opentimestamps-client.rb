@@ -9,7 +9,7 @@ class OpentimestampsClient < Formula
   head "https://github.com/opentimestamps/opentimestamps-client.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b266da638526a98d2e5f0e03b0280c065302008c01d3667e99c4ea4f81fee47"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "561f35fa0427c6f44bb165b4db4374d079724c3032bf09df20465a9d0aabc0d1"
   end
 
   depends_on "certifi" => :no_linkage
