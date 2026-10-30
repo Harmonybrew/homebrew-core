@@ -9,7 +9,7 @@ class PulpCli < Formula
   head "https://github.com/pulp/pulp-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9daced96336e958bd0b14953f17a559984e16161ad37cb5c5648cb107eb9a1e8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "68c840aa6175cb011539f79dfa6b538060e8463a502b02b45f7975f4217dd17f"
   end
 
   depends_on "certifi" => :no_linkage
