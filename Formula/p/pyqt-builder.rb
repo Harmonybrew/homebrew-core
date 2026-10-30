@@ -10,7 +10,7 @@ class PyqtBuilder < Formula
   head "https://github.com/Python-PyQt/PyQt-builder.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "72f00dba3b7e1cca1c79ba6d5b7b9882aa201a24b487822066424babbc83934c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "737fd430a9dc355eacc71924c8536b62b96ee8c8d48c8829b29b4d8c646eb6b4"
   end
 
   depends_on "python@3.14"
