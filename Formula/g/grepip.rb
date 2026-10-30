@@ -1,8 +1,8 @@
 class Grepip < Formula
   desc "Filters IPv4 & IPv6 addresses with a grep-compatible interface"
   homepage "https://ipinfo.io"
-  url "https://github.com/ipinfo/cli/archive/refs/tags/grepip-3.3.3.tar.gz"
-  sha256 "0c76734ce34573999def6abf0eb3087669af6898ec307308d39aae7994d57389"
+  url "https://github.com/ipinfo/cli/archive/refs/tags/grepip-3.3.4.tar.gz"
+  sha256 "c3d843248818733f032474ac19357d32f3d35b81c4276dcd091dbe65a4b50f45"
   license "Apache-2.0"
   head "https://github.com/ipinfo/cli.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Grepip < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "920194414a47ebdd3b57d8a6767def435a5be3103cdb225b9449a3aa8e082393"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb59fe43178e07d6a146fabdc9f201b9fa16a3466e5d68a0c03c4055224c778f"
   end
 
   depends_on "go" => :build
