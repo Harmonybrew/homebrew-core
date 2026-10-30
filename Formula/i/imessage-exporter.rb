@@ -1,13 +1,12 @@
 class ImessageExporter < Formula
   desc "Command-line tool to export and inspect local iMessage database"
   homepage "https://github.com/ReagentX/imessage-exporter"
-  url "https://github.com/ReagentX/imessage-exporter/archive/refs/tags/4.3.0.tar.gz"
-  sha256 "aaa19f21a3144bf9d115ce02a77a988bfdf3485fcd1d35cdb9ac4c81b86e2400"
+  url "https://github.com/ReagentX/imessage-exporter/archive/refs/tags/5.0.1.tar.gz"
+  sha256 "4c1f3ce78b36547c68196a5d4557b1bdf6864e3cc542930b523938d71985a1a7"
   license "GPL-3.0-only"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2dfe156b4f2563b009f4cade0c67b61448126fc359c6701b7e38db110ddb59f9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "95bf0ea4494acb7118d407078dbf1ebfbdc04a30a3e1d8a37ae50a017078ba52"
   end
 
   depends_on "rust" => :build
