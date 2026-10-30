@@ -9,7 +9,7 @@ class Charmcraft < Formula
   head "https://github.com/canonical/charmcraft.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7e301dd458ea150442f3f64cadd0c235d5bb23506bf0f3abd4eaf36008458cf5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "34b5db6c8871a3278b09ae231fc5f81278c076d118be8c69ccfaccd36565768c"
   end
 
   depends_on "certifi" => :no_linkage
