@@ -13,7 +13,7 @@ class Groonga < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed3eea3341b36797438b4fb967a9b92204c2ba782b03c815f4219a9b4d8aa0f5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e17d5554cc55967937a315252841afbee68430358d8f8d4458295a88ce966c8"
   end
 
   depends_on "cmake" => :build
