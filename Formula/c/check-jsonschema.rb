@@ -9,7 +9,7 @@ class CheckJsonschema < Formula
   head "https://github.com/python-jsonschema/check-jsonschema.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "65db081e1398c6ccafc55991498524c16a617e287733f9f5d8653b62ae7aca13"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a153a149e637d226ffa5ed83401ff0fb1e68005c490b6751293528e6f900120a"
   end
 
   depends_on "rust" => :build # for regress
