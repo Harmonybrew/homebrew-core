@@ -9,7 +9,7 @@ class Flit < Formula
   head "https://github.com/pypa/flit.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c584bf115e2c4b0474a809bc94d1466efabdc2b103354c2f8f2c7866bb31db36"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d78c0223c79ebecdf402297128e714678541f5ff65f9f9802c809cb580c63d1b"
   end
 
   depends_on "certifi"
