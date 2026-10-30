@@ -6,8 +6,7 @@ class ImessageExporter < Formula
   license "GPL-3.0-only"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2dfe156b4f2563b009f4cade0c67b61448126fc359c6701b7e38db110ddb59f9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "95bf0ea4494acb7118d407078dbf1ebfbdc04a30a3e1d8a37ae50a017078ba52"
   end
 
   depends_on "rust" => :build
