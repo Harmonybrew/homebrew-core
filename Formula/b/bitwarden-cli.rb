@@ -12,7 +12,7 @@ class BitwardenCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a52c9fea43e5f63913fa3b9190ddf69509857280cdd9b94e9c2d455b6902f5a3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4b20e1798a4eebbaef2726c2a72774696e0b8bcc431145b8dda2ff285ede59b"
   end
 
   depends_on "node"
