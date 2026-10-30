@@ -7,7 +7,7 @@ class TomcatNative < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7d71e17ea2a4e2ec0c95b0534b2633cc052b2f006f8631ce284eab6a37a2c43"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d00a2470ce6d825a0d2d5f453e08893905cee6fc4617d438c9f0317df7d5fdea"
   end
 
   depends_on "tomcat" => :test
