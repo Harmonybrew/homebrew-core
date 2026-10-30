@@ -7,7 +7,7 @@ class Pycparser < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8a35297812729632caa94ab836cc31f6d858c5fc182c38a6adb4acc88b9f8de"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a56d3704db6ee3c602e5d3360182f46439ec5b1e161d1fbbf11e90c6dc639acb"
   end
 
   depends_on "python-setuptools" => :build
