@@ -7,8 +7,7 @@ class ApiLinter < Formula
   head "https://github.com/googleapis/api-linter.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f76087c727267f419d5c6f7ee47139ce30a376a60263405e9bd51936aedfb1af"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7cf5573bbe82e178a2fc1a6337a7d23f537d8c70f2463be937ebe838c938a561"
   end
 
   depends_on "go" => :build
