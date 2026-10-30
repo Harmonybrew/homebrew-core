@@ -9,7 +9,7 @@ class PreCommit < Formula
   head "https://github.com/pre-commit/pre-commit.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d59cebf38cbe6056ce37c258c00848f0c1e8ec049bb8855ae6efcbfeca769359"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f0df5bd08988c0c8fda7af3df9abc467b95bdfec7cc31058f8b8ea7fc9be1d3"
   end
 
   depends_on "libyaml"
