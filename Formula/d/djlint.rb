@@ -9,7 +9,7 @@ class Djlint < Formula
   head "https://github.com/djlint/djLint.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d076ecd0dc79ed2d8b83fc407a770610f047aaf62d8def48c70ede745ce779a4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5e7d076da10428e4ab6b44c4662bc33471dccc1df190d9ae5a70b47a189fb5a"
   end
 
   depends_on "libyaml"
