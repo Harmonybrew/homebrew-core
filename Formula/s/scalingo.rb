@@ -6,7 +6,7 @@ class Scalingo < Formula
   license "BSD-4-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "024ea97a2409aa9fd8e91e5aca5a99100eaae56fcd2a7c60d140a223e175df7d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e74d8b54eef000bf35d32afc3035cc5189e4fb4fe2bf28c6d4776f0542df19c7"
   end
 
   depends_on "go" => :build
