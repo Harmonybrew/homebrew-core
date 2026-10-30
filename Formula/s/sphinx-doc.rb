@@ -9,7 +9,7 @@ class SphinxDoc < Formula
   head "https://github.com/sphinx-doc/sphinx.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd3c7d305850aa619f551553ea49c15ed21535e5e43e1b00424e32451204336f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f340ddaf0fd68adb7ae5c5185b9f7162caa7d1192b64b07b6a85a441071e6f06"
   end
 
   depends_on "certifi"
