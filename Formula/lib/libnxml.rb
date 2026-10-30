@@ -7,7 +7,7 @@ class Libnxml < Formula
   head "https://github.com/bakulf/libnxml.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b986d34631899985c420b5e7cc6033ea06cbf5556bbf074cba432be6ef3434b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3908351320b732912e25fc54c1eb9f744b48ab0b54860e1e1d1cd962105c3560"
   end
 
   depends_on "autoconf" => :build
