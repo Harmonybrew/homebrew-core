@@ -9,7 +9,7 @@ class Ggshield < Formula
   head "https://github.com/GitGuardian/ggshield.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5deb06ef5d29fcab1bc05e9bdb2a476cf8a286c974faf22981c65a814cc91aa5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6990fdd70717c503c56801605204530a5d564c253e806e4bf22f4fea4dffa42d"
   end
 
   depends_on "pkgconf" => :build # for `rfc3161_client`
