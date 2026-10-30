@@ -11,8 +11,7 @@ class Prog8 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "efec1b0cb287589d3d50a4063141d2501104455fc3aa0a0e2257b7e4ddf167e3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9816b2f2a078d82bbda844546ab44bfa893baf90317c9edebe16bce7ffc28c9d"
   end
 
   depends_on "gradle" => :build
