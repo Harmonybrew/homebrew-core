@@ -9,7 +9,7 @@ class Regipy < Formula
   head "https://github.com/mkorman90/regipy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c5638cad54301aac7bd5900fa9ac10e2a5bfc1cd928fd8063597bb7c787d584"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb4a333e50e96fd06667842a1832c1bd1d4130b0d169674c92ec00ced5ee4895"
   end
 
   depends_on "python@3.14"
