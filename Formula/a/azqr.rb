@@ -3,13 +3,13 @@ class Azqr < Formula
   homepage "https://azure.github.io/azqr/"
   # pull from git tag to get submodules
   url "https://github.com/Azure/azqr.git",
-      tag:      "v.4.3.0",
-      revision: "62bde8f9d2fecf9010c94b5c5a73b14e5f9783d6"
+      tag:      "v.4.3.1",
+      revision: "ec5adba112d22adb021943799fff9ad82c4d85bb"
   license "MIT"
   head "https://github.com/Azure/azqr.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "61deaecacd662dcf6eadb0f235ad4a2069e529b2e7128d80a1d7d3d8a3a9aad3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "63a2f9a0ba2320d9ac83576a26e47a661f5c9c130a2df67a8060d0caf2a19de5"
   end
 
   depends_on "go" => :build
