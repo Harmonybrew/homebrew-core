@@ -3,12 +3,12 @@ class SvtplayDl < Formula
 
   desc "Download videos from https://www.svtplay.se/"
   homepage "https://svtplay-dl.se/"
-  url "https://files.pythonhosted.org/packages/35/ed/7c28095881f133289284ca75c53ee64cb2e71f900e44b7da7acdfeba9f5b/svtplay_dl-4.199.tar.gz"
-  sha256 "ef7213ea504b339fec42cf1e6e99a048d1f75654d80325d45f418a971906c4ea"
+  url "https://files.pythonhosted.org/packages/0e/9e/b95e155f3e551caaf81f33610799728568b886cc835aa22426e094dcb24c/svtplay_dl-4.211.tar.gz"
+  sha256 "e7b4ce2ed481f000a442201477926036ba3ab647f8b53029d6afbf89a35cb0a8"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cab049e243dc15e72ceb02114bf0b8a52d77575992590f6da0abfed7c3de2994"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa4a71c5a2b17e27ab16474883a8b8385d892cafe7d5ae1f7cdf4f6e91db8ee6"
   end
 
   depends_on "certifi"
