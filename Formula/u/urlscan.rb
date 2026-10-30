@@ -9,7 +9,7 @@ class Urlscan < Formula
   head "https://github.com/firecat53/urlscan.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf410a55878af57b0232c1bf4802bd64a5f95c15e6cb27d71577bfe24f8cbb6a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec03709aa70e55bb2e89e4b85ef3d3c94fd392b503cf2e6805878b91aae9e841"
   end
 
   depends_on "python@3.14"
