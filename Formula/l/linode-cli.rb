@@ -9,7 +9,7 @@ class LinodeCli < Formula
   head "https://github.com/linode/linode-cli.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e5a0bb69c6f1e611711ccc1ef248b3d0d04857075ad90d9478688576ee9922ef"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "52702967fde729f25eb6bb8f0830ea811bbd8b7a74d773814ecc450bd3538719"
   end
 
   depends_on "certifi" => :no_linkage
