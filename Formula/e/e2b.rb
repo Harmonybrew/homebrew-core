@@ -6,7 +6,7 @@ class E2b < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e22350b59488f18f7f3dd2aaca3c6ab950f5509aaea8c735b6a5f64b9344b810"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1fda6faf8dd23b2a24eb27c140ea702d2650016cb34a589c08d8a6bfc2ebcda4"
   end
 
   depends_on "node"
