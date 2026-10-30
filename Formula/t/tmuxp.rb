@@ -8,7 +8,7 @@ class Tmuxp < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "362a45ccae27615d670cc9175ec7d5e12a7b32f0a99ece85ca2298a972022b27"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ffb548ccb7eedee5cc48f24177c1253df62164b5115fa18ad9a2c99dec9e4e1"
   end
 
   depends_on "libyaml"
