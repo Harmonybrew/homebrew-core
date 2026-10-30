@@ -9,7 +9,7 @@ class Checkdmarc < Formula
   head "https://github.com/domainaware/checkdmarc.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8f45b9b557fb915f14b723cf6671b22d30bbe32217d2e09c970201d4607e896"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f107cfbbb564f2330bac966a435100aeabfa1ebfde12a4097a10a5483281d21"
   end
 
   depends_on "rust" => :build # for dnspython > uv_build > maturin
