@@ -6,7 +6,7 @@ class Fribidi < Formula
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c88a30f48766b95f9d5837ae5e3a5c48c0c57839b0b4346e7ecd155deddcafe"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6ade40b076eb235960bfc44ae39d3fead7a2b723dc33bc4c433040c8dca23cf"
   end
 
   depends_on "help2man" => :build
