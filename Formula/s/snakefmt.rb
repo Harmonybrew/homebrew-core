@@ -9,7 +9,7 @@ class Snakefmt < Formula
   head "https://github.com/snakemake/snakefmt.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "abe4150a78b81c34ae60fcece72513237c53f72f35a2aaa6c158ad4004cc677f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b4b5ebec43b5586dfa58ab7e6ca22cfa923719c6be2ef2ed27d2c5791c080ad"
   end
 
   depends_on "rust" => :build # pytokens -> mypy -> ast-serialize
