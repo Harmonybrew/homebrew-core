@@ -9,7 +9,7 @@ class PythonMarkdown < Formula
   head "https://github.com/Python-Markdown/markdown.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b80095d9d4c17f4d497bc0528202a5fbfb40c15ee4d537e7857a33e71d570d25"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b1f6080d148479dd98b4643e7ec99bed9d2fac11e30298385b6e98cb2d46556"
   end
 
   depends_on "python@3.14"
