@@ -9,7 +9,7 @@ class ReorderPythonImports < Formula
   head "https://github.com/asottile/reorder-python-imports.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "138865c590a1d0b832e1eee0e884ca9228ecdfeba66dcb5677380fd638de2ed9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef3d66e04bb78ae8ef3ed108bb7cde42bd5897e3539396a6fe56c5dee9aef238"
   end
 
   depends_on "python@3.14"
