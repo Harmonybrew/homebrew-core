@@ -9,7 +9,7 @@ class Flake8 < Formula
   head "https://github.com/PyCQA/flake8.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd6a4f3989f116b9cbb61863c1f1742b56c7cb45437d076055976c1926064639"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff3b122a85db33680e8775aa7f93dcd0d82d9b66636a6ebea6a5e23fef6b09cb"
   end
 
   depends_on "python@3.15"
