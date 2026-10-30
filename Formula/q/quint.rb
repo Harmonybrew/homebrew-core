@@ -6,8 +6,7 @@ class Quint < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8765ae28489ea1e7c2c386062487f7890f18109b2c881e45bb9936811c5ebe5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "310726a02e69682db07a382b4e28e1964f4916c14103ed857f40936c392161d2"
   end
 
   depends_on "node"
