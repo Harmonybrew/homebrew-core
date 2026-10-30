@@ -1,8 +1,8 @@
 class ChainloopCli < Formula
   desc "CLI for interacting with Chainloop"
   homepage "https://docs.chainloop.dev"
-  url "https://github.com/chainloop-dev/chainloop/archive/refs/tags/v1.128.1.tar.gz"
-  sha256 "b9d2d43aaf17933043443c9fb4dd6277c3fc1e32923a6135ee578d612f70d50d"
+  url "https://github.com/chainloop-dev/chainloop/archive/refs/tags/v1.129.1.tar.gz"
+  sha256 "3bbacc75add48625864569a7ccdee4c4ece9bf56d9f5968399e6153a2b4037bc"
   license "Apache-2.0"
   head "https://github.com/chainloop-dev/chainloop.git", branch: "main"
 
@@ -12,7 +12,7 @@ class ChainloopCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "574b21268ce5628c2166783d553255bc0e3d5a7c3ce116f2e4c68e87ea736fec"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a9ad5dfae19247d9d9b135b20b9637390ee9f9df58f31cb76a8d223cd51fe32"
   end
 
   depends_on "go" => :build
