@@ -8,7 +8,7 @@ class RdiffBackup < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "10b078ea601acbc32d3d3d6c25bdd60eaddda567ed800503d1cc45a7999a992a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f6ff42f84473f9b278ae150b981f71b32247d87cd94a8cd548dd9e527c21280"
   end
 
   depends_on "librsync"
