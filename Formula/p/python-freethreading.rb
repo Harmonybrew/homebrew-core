@@ -10,7 +10,7 @@ class PythonFreethreading < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1efb6750cf81efb5a668e30e8fe66a3c8c5e5470a9739d805b94599f72204155"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f09c8db428c4d3f453bdc61184d545274d277941a45cc1a4e927c6383e2ed0a"
   end
 
   depends_on "pkgconf" => :build
