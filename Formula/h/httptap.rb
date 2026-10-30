@@ -8,7 +8,7 @@ class Httptap < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fd9b96931e541833aefba945d88bbd904bc2c19a0746eaea7a66e744b207976"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "672b0f17a92ce27f555840ce11ae90afd4ccc01ac50bbbcdbf7f0bb3113bd8a5"
   end
 
   depends_on "rust" => :build
