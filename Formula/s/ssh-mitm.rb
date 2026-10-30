@@ -9,7 +9,7 @@ class SshMitm < Formula
   head "https://github.com/ssh-mitm/ssh-mitm.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cae4dadf27442e48061d200b54578bf41cd041b589305789bbf9b71844c53515"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "82f6434b6a0526b5e5102edb060f9009eb8537774a52d651aca91a62ee5e6a05"
   end
 
   # `pkgconf` and `rust` are for bcrypt
