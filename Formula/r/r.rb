@@ -12,7 +12,7 @@ class R < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "444c02b680e9b906ded530a7ddd02dda6d857de3f3bd3dee46fb230e93b9b833"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1242a0c335e62067a1134749e79a38211fa38f7ae374f471d5eadbb28b929f49"
   end
 
   depends_on "pkgconf" => :build
