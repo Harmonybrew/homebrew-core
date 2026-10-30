@@ -9,7 +9,7 @@ class AwsSamCli < Formula
   head "https://github.com/aws/aws-sam-cli.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "91cc474b133d34dfd6d1105988703e72b10eab4f33293d78b911f7a531fdaf28"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d794a6a8e897271e74e8edb230a3fde6184da38b1067929454909e128c3e7ec"
   end
 
   depends_on "cmake" => :build # for `awscrt`
