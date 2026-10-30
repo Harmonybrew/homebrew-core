@@ -6,7 +6,7 @@ class PythonSetuptools < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b53782fb948cec9ac5517b982b72c38e4a4cf751b00e2d6699be8b9ae4d9d4aa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "330318ecdb6d32bae7acd8c99679716371e0ecbe2dd02697f28dbc5dc1c74b13"
   end
 
   depends_on "python@3.15" => [:build, :test]
