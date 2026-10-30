@@ -1,8 +1,8 @@
 class Libupnp < Formula
   desc "Portable UPnP development kit"
   homepage "https://pupnp.sourceforge.io/"
-  url "https://github.com/pupnp/pupnp/releases/download/release-22.1.9/libupnp-22.1.9.tar.bz2"
-  sha256 "9acebcd6f92c6161cf53c638b6f03ba56eb894893bb75c0894b2fb740822caf5"
+  url "https://github.com/pupnp/pupnp/releases/download/release-22.1.10/libupnp-22.1.10.tar.bz2"
+  sha256 "33b1dcb23a824a348ef4553f38b22a37f4d17e27d0998b3f33c156b3dcd8e06b"
   license "BSD-3-Clause"
 
   livecheck do
@@ -11,7 +11,7 @@ class Libupnp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "acbe83236cf1ff14ad13f2170785e4e2e1fadc1159d257249e8ebee1f0b33520"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "97cf11b5afafcf1119854b5e854c3511b657738cd4f8fbf9ab34882ecd0aae4f"
   end
 
   depends_on "cmake" => :build
