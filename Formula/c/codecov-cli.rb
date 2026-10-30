@@ -8,7 +8,7 @@ class CodecovCli < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "67feafcd0528f912155d1cebd9f38872277a9aba8ed99903ec196bdbf70d2895"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "099ad435a0a5b2cfee4db2c11a580e67a03d5b719ce7c28e8780f80dfd7d60ad"
   end
 
   depends_on "rust" => :build
