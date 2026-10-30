@@ -8,7 +8,7 @@ class Pygitup < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a76dd6e3e7b38c40141f9bb92ba94faeeec72e4babab72f3bd201eb352d4f8ec"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c3272fc83ce1fbcaf47df808eb4a9f46bdbdb85225e9112aafaa42da98f2218"
   end
 
   depends_on "python@3.14"
