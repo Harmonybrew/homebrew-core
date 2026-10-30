@@ -1,0 +1,196 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -46,6 +46,7 @@
+ option(USE_PCSC          "Enable experimental PCSC support"        OFF)
+ option(USE_WINHELLO      "Abstract Windows Hello as a FIDO device" ON)
+ option(NFC_LINUX         "Enable NFC support on Linux"             ON)
++option(NO_UDEV           "Build without libudev"                   OFF)
+ 
+ add_definitions(-D_FIDO_MAJOR=${FIDO_MAJOR})
+ add_definitions(-D_FIDO_MINOR=${FIDO_MINOR})
+@@ -245,8 +246,12 @@
+ 	endif()
+ 
+ 	if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+-		pkg_search_module(UDEV libudev REQUIRED)
+-		set(UDEV_NAME "udev")
++		if(NOT NO_UDEV)
++			pkg_search_module(UDEV libudev REQUIRED)
++			set(UDEV_NAME "udev")
++		else()
++			add_definitions(-DNO_UDEV)
++		endif()
+ 		# If using hidapi, use hidapi-hidraw.
+ 		set(HIDAPI_SUFFIX -hidraw)
+ 		if(NOT HAVE_CLOCK_GETTIME)
+@@ -501,7 +506,7 @@
+ 	if(FUZZ)
+ 		add_subdirectory(fuzz)
+ 	endif()
+-	if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
++	if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT NO_UDEV)
+ 		add_subdirectory(udev)
+ 	endif()
+ endif()
+--- a/src/hid_linux.c
++++ b/src/hid_linux.c
+@@ -13,7 +13,11 @@
+ #include <linux/input.h>
+ 
+ #include <errno.h>
++#include <dirent.h>
++#ifndef NO_UDEV
+ #include <libudev.h>
++#endif
++#include <stdio.h>
+ #include <time.h>
+ #include <unistd.h>
+ 
+@@ -113,6 +117,7 @@
+ 	return (0);
+ }
+ 
++#ifndef NO_UDEV
+ static char *
+ get_parent_attr(struct udev_device *dev, const char *subsystem,
+     const char *devtype, const char *attr)
+@@ -253,6 +258,139 @@
+ 
+ 	return (r);
+ }
++#else /* NO_UDEV */
++/*
++ * HarmonyOS has no libudev. Enumerate the hidraw devices exposed under
++ * /sys/class/hidraw directly and read the HID attributes from their uevent
++ * files, which carries the same information the udev path uses.
++ */
++static int
++read_sysfs_attr(const char *dir, const char *name, char *out, size_t len)
++{
++	char	 path[PATH_MAX];
++	FILE	*f;
++	size_t	 n;
++
++	if (snprintf(path, sizeof(path), "/sys/class/hidraw/%s/%s", dir,
++	    name) >= (int)sizeof(path))
++		return (-1);
++
++	if ((f = fopen(path, "r")) == NULL)
++		return (-1);
++
++	n = fread(out, 1, len - 1, f);
++	if (ferror(f))
++		n = 0;
++
++	(void)fclose(f);
++
++	if (n == 0)
++		return (-1);
++
++	out[n] = '\0';
++
++	return (0);
++}
++
++static int
++copy_info(fido_dev_info_t *di, const char *hidraw)
++{
++	char	 path[PATH_MAX];
++	char	 uevent[4096];
++	int	 bus = 0;
++	char	*hid_name = NULL;
++	int	 ok = -1;
++
++	memset(di, 0, sizeof(*di));
++
++	if (snprintf(path, sizeof(path), "/dev/%s", hidraw) >=
++	    (int)sizeof(path))
++		return (-1);
++
++	if (is_fido(path) == 0)
++		return (-1);
++
++	if (read_sysfs_attr(hidraw, "device/uevent", uevent,
++	    sizeof(uevent)) < 0) {
++		fido_log_debug("%s: uevent", __func__);
++		return (-1);
++	}
++
++	if (parse_uevent(uevent, &bus, &di->vendor_id, &di->product_id,
++	    &hid_name) < 0) {
++		fido_log_debug("%s: uevent", __func__);
++		return (-1);
++	}
++
++#ifndef FIDO_HID_ANY
++	if (bus != BUS_USB) {
++		fido_log_debug("%s: bus", __func__);
++		goto fail;
++	}
++#endif
++
++	di->path = strdup(path);
++
++	/* Without udev there is no USB parent to query; use HID_NAME. */
++	di->product = hid_name;
++	hid_name = NULL;
++	if (di->product == NULL)
++		di->product = strdup("");
++	di->manufacturer = strdup("");
++	if (di->path == NULL || di->manufacturer == NULL || di->product == NULL)
++		goto fail;
++
++	ok = 0;
++fail:
++	free(hid_name);
++
++	if (ok < 0) {
++		free(di->path);
++		free(di->manufacturer);
++		free(di->product);
++		explicit_bzero(di, sizeof(*di));
++	}
++
++	return (ok);
++}
++
++int
++fido_hid_manifest(fido_dev_info_t *devlist, size_t ilen, size_t *olen)
++{
++	DIR		*dir = NULL;
++	struct dirent	*entry;
++
++	*olen = 0;
++
++	if (ilen == 0)
++		return (FIDO_OK); /* nothing to do */
++
++	if (devlist == NULL)
++		return (FIDO_ERR_INVALID_ARGUMENT);
++
++	if ((dir = opendir("/sys/class/hidraw")) == NULL)
++		return (FIDO_OK); /* no hidraw devices */
++
++	while ((entry = readdir(dir)) != NULL) {
++		if (strncmp(entry->d_name, "hidraw", 6) != 0)
++			continue;
++		if (copy_info(&devlist[*olen], entry->d_name) == 0) {
++			devlist[*olen].io = (fido_dev_io_t) {
++				fido_hid_open,
++				fido_hid_close,
++				fido_hid_read,
++				fido_hid_write,
++			};
++			if (++(*olen) == ilen)
++				break;
++		}
++	}
++
++	(void)closedir(dir);
++
++	return (FIDO_OK);
++}
++#endif /* NO_UDEV */
+ 
+ void *
+ fido_hid_open(const char *path)
