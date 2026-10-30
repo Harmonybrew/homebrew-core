@@ -3,12 +3,12 @@ class LizardAnalyzer < Formula
 
   desc "Extensible Cyclomatic Complexity Analyzer"
   homepage "https://github.com/terryyin/lizard"
-  url "https://files.pythonhosted.org/packages/05/87/0352f911886e8b10b06b36dca674b9da91a25112bd08253b84346a1815e5/lizard-1.24.1.tar.gz"
-  sha256 "c022cf1aac8170994b175e2a700f0535088f66da7e6bdf6c59fbd3b716cd10ac"
+  url "https://files.pythonhosted.org/packages/3d/a8/0c0b1a46ad296d0f3ed7efafa94745e8c6beb779e7b42c80f905f1966d77/lizard-1.24.3.tar.gz"
+  sha256 "7d2570ca711288388de1cf0f25512e97fbbc5e189f551c87b4e20d11d028b297"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f9ea1ff456151f27a95c9a80300f85fe118038292d5ba9a9098cac31cd14c1f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "298643cc5815ffaa57e86259ec31450f2a6c3216b486203339b875fb28d27ce2"
   end
 
   depends_on "python@3.14"
