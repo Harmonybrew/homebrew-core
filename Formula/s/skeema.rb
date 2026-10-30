@@ -1,14 +1,13 @@
 class Skeema < Formula
   desc "Declarative pure-SQL schema management for MySQL and MariaDB"
   homepage "https://www.skeema.io/"
-  url "https://github.com/skeema/skeema/archive/refs/tags/v1.14.1.tar.gz"
-  sha256 "3c38cbf5aed5dccce918da3fab1be97bbe21ae3422bf74deb9cf40529e1b84b1"
+  url "https://github.com/skeema/skeema/archive/refs/tags/v1.14.2.tar.gz"
+  sha256 "d072315fbb941555b6c009d99ca2079950e5a18d9dffce80f54d4ddc6cc23c44"
   license "Apache-2.0"
   head "https://github.com/skeema/skeema.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1e61396b41d6bc4c8a9e1c7d537c0239f984a54e6b589acb922dc429b08ee67"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ddfa707088bef33ac32599b49c433ac66478c47e8db2b560b9d84a9a11baecb"
   end
 
   depends_on "go" => :build
