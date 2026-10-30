@@ -9,7 +9,7 @@ class Subliminal < Formula
   head "https://github.com/Diaoul/subliminal.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1efe8fc07756e6999454da1add771dc148ab97472b9b7a6b76a1fbf972060e4b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbebe7332c0fe3ee55698722b7cb79b496e2b4c7fb520ec71b0450d3296f4c77"
   end
 
   depends_on "rust" => :build # for rebulk > uv_build > maturin
