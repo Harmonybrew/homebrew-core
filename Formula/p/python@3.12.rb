@@ -12,7 +12,7 @@ class PythonAT312 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "293c99bfdf602b02572b4226d053e54ca77fa924288d9c219318caee56d8cfbf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e5fd14050f4f1b5442ad4391bf0b9266aa45314efc68b98498c3472e6c0c7905"
   end
 
   # https://devguide.python.org/versions/#versions
