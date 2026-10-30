@@ -1,12 +1,12 @@
 class Fribidi < Formula
   desc "Implementation of the Unicode BiDi algorithm"
   homepage "https://github.com/fribidi/fribidi"
-  url "https://github.com/fribidi/fribidi/releases/download/v1.0.17/fribidi-1.0.17.tar.xz"
-  sha256 "6949dcde27d41cebad1fd741fcafc36d55a1020d2d872d4a6eb3914caabbada2"
+  url "https://github.com/fribidi/fribidi/releases/download/v1.0.18/fribidi-1.0.18.tar.xz"
+  sha256 "1de5e8073d035388b71d0b2d452b1da1f8caeea8a7702997b401fe1b6250727f"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c88a30f48766b95f9d5837ae5e3a5c48c0c57839b0b4346e7ecd155deddcafe"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6ade40b076eb235960bfc44ae39d3fead7a2b723dc33bc4c433040c8dca23cf"
   end
 
   depends_on "help2man" => :build
