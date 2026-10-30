@@ -9,7 +9,7 @@ class Xonsh < Formula
   head "https://github.com/xonsh/xonsh.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6745ac9d7ba5e7fbf50225fbc6fd74bb08a3e6a21f0f7f7e3599cbd564bbbb0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f925c00c66f1993d0d037e25bdeb94d0a882ba735aac1b52014c0f919fec3035"
   end
 
   depends_on "python@3.15"
