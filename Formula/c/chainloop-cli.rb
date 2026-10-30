@@ -12,7 +12,7 @@ class ChainloopCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "574b21268ce5628c2166783d553255bc0e3d5a7c3ce116f2e4c68e87ea736fec"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a9ad5dfae19247d9d9b135b20b9637390ee9f9df58f31cb76a8d223cd51fe32"
   end
 
   depends_on "go" => :build
