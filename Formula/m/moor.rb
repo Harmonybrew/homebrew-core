@@ -7,7 +7,7 @@ class Moor < Formula
   head "https://github.com/walles/moor.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ec92c8ab32bb6f0f5bf7190b800ab7bf88c95ceaa898d3e1d2c07f4925386fe"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d99235cfcc094baf353cd69ba838d409f9f43f3d1e0c342e59f962cea53b1595"
   end
 
   depends_on "go" => :build
