@@ -1,14 +1,13 @@
 class Libnxml < Formula
   desc "C library for parsing, writing, and creating XML files"
   homepage "https://github.com/bakulf/libnxml"
-  url "https://github.com/bakulf/libnxml/archive/refs/tags/0.18.5.tar.gz"
-  sha256 "263d6424db3cd5f17a9f6300594548e82449ed22af59e9e5534646fa0dabd6a7"
+  url "https://github.com/bakulf/libnxml/archive/refs/tags/0.18.6.tar.gz"
+  sha256 "c6de3c486f37c064eeae7d94e74f8dd25328e23effd8409a26a1170c19203ab4"
   license "LGPL-2.1-or-later"
-  revision 1
   head "https://github.com/bakulf/libnxml.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b986d34631899985c420b5e7cc6033ea06cbf5556bbf074cba432be6ef3434b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3908351320b732912e25fc54c1eb9f744b48ab0b54860e1e1d1cd962105c3560"
   end
 
   depends_on "autoconf" => :build
