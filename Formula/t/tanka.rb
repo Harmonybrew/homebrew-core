@@ -1,8 +1,8 @@
 class Tanka < Formula
   desc "Flexible, reusable and concise configuration for Kubernetes using Jsonnet"
   homepage "https://tanka.dev"
-  url "https://github.com/grafana/tanka/archive/refs/tags/v0.40.0.tar.gz"
-  sha256 "7fcd8c7cd642e08b39f9218c980370e1390837db05ef5f5eb39328830841927d"
+  url "https://github.com/grafana/tanka/archive/refs/tags/v0.40.1.tar.gz"
+  sha256 "f4a67b4660042e0cedda414898c816ea188837e2e6132f82b73036b67dca87c9"
   license "Apache-2.0"
   head "https://github.com/grafana/tanka.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Tanka < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "56786a7a13548052682bf18a14d758888129e0e7ffd7ff0f3ebf4d40d16f2467"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6cb4dd056c5cabf48c7bfd672bb7b0ea6e8d8f023218152196947d2e3b2ad081"
   end
 
   depends_on "go" => :build
