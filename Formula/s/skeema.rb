@@ -7,8 +7,7 @@ class Skeema < Formula
   head "https://github.com/skeema/skeema.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1e61396b41d6bc4c8a9e1c7d537c0239f984a54e6b589acb922dc429b08ee67"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ddfa707088bef33ac32599b49c433ac66478c47e8db2b560b9d84a9a11baecb"
   end
 
   depends_on "go" => :build
