@@ -1,8 +1,8 @@
 class IpinfoCli < Formula
   desc "Official CLI for the IPinfo IP Address API"
   homepage "https://ipinfo.io/"
-  url "https://github.com/ipinfo/cli/archive/refs/tags/ipinfo-3.3.3.tar.gz"
-  sha256 "6227811eb7eb8da2931f66b1d4fe52e664610a101246ca6340a66a02723bce5d"
+  url "https://github.com/ipinfo/cli/archive/refs/tags/ipinfo-3.3.4.tar.gz"
+  sha256 "1cb2eeec72224d527a78e787ab51639d2fcefb21915e10842e66ec4acb699148"
   license "Apache-2.0"
   head "https://github.com/ipinfo/cli.git", branch: "master"
 
@@ -12,7 +12,7 @@ class IpinfoCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "70e583b1a8ac3101a984355f3b1381b0fdc258bca39bb55aaa945171f8dd5e4c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a8e4a0e5d7ed636c873ac74c2ad1f4dad8cf3ddb0a40e2e44f77270bc3cf856c"
   end
 
   depends_on "go" => :build
