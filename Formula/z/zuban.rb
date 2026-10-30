@@ -3,13 +3,13 @@ class Zuban < Formula
   homepage "https://zubanls.com/"
   # pull from git tag to get submodules
   url "https://github.com/zubanls/zuban.git",
-    tag:      "v0.10.1",
-    revision: "cbe74dc66a99472c1e64e9d9ca3d07fc028f439a"
+    tag:      "v0.10.2",
+    revision: "e16faf4016d343b358d2366ce9ab743f6f55167f"
   license "AGPL-3.0-only"
   head "https://github.com/zubanls/zuban.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4875eb07113b27071eeae7d63fe39528496b7f11115430f4f49f0399547114d1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4dd1a734f3aa7aa974618939c5dd671f6239d2794139d7203426722d3855d9d"
   end
 
   depends_on "rust" => :build
