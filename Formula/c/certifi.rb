@@ -7,7 +7,7 @@ class Certifi < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5299671745fff1fb18cf57b25cce4469e6692cffd6b315ee63bc134ddc9cae51"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26f5aa007ff5eec10742ce4a58f549a4688a0ef151c0b64e14e71505232c6d82"
   end
 
   depends_on "python-setuptools" => :build
