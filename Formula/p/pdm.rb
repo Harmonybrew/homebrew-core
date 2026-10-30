@@ -9,7 +9,7 @@ class Pdm < Formula
   head "https://github.com/pdm-project/pdm.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "45a134b62f0a161f7218bd3db5cd0898a09f127807fc6f07bf89d918384223c3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d8e09d239c4025332129f93bed719c990c95b663c9426507eba7725d5439113"
   end
 
   depends_on "certifi" => :no_linkage
