@@ -13,7 +13,7 @@ class NodeBuild < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "66eb7f15748515a23ea924f1541eb393fa38835a16134ace2de01673940d44ba"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "898ca3e011b900bff09add8c213b8592dd4daaee6aebee0fb0291f7b17fb8d30"
   end
 
   depends_on "autoconf"
