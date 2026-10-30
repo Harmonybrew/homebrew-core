@@ -1,12 +1,12 @@
 class Neonctl < Formula
   desc "Neon CLI tool"
   homepage "https://neon.tech/docs/reference/neon-cli"
-  url "https://registry.npmjs.org/neonctl/-/neonctl-8.13.1.tgz"
-  sha256 "f8e6b8f547d398ff5b3c80d307a3c0707610da6a35acd53da519de5d8ec8c037"
+  url "https://registry.npmjs.org/neonctl/-/neonctl-8.13.2.tgz"
+  sha256 "c3bee64b1c2d8a5cd5160e5194bb078053c651b39b0dfc7f80d5f8c02be6e408"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b1638acc127eeeffb5208d26155fabb3911444f3215adf7332037a750677f90"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "887aa0daf313ef6c88ce66256a41f4c2123670c32303e553b8e0cdd8e8622e8e"
   end
 
   depends_on "node"
