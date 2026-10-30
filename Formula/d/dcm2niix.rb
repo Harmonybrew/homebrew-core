@@ -1,8 +1,8 @@
 class Dcm2niix < Formula
   desc "DICOM to NIfTI converter"
   homepage "https://www.nitrc.org/plugins/mwiki/index.php/dcm2nii:MainPage"
-  url "https://github.com/rordenlab/dcm2niix/archive/refs/tags/v1.0.20260724.tar.gz"
-  sha256 "be6478b15aaf1e0c396df242e272a6a695966dc916672f519844ad1682b59e59"
+  url "https://github.com/rordenlab/dcm2niix/archive/refs/tags/v1.0.20261029.tar.gz"
+  sha256 "be5d1a54604672110ec090fdb3a47904f8e742bbf0dbe193ccff85d33af3c5b7"
   license "BSD-3-Clause"
   version_scheme 1
   head "https://github.com/rordenlab/dcm2niix.git", branch: "master"
@@ -13,8 +13,7 @@ class Dcm2niix < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "52df183c51261b0610e02817f63495e245f11cefe1c45c9b17af75bee7ba95fc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d463dc2e4907525df93de8bf4d3ea7f941702098e6ae08ed6da10d1c8c1e3638"
   end
 
   depends_on "cmake" => :build
