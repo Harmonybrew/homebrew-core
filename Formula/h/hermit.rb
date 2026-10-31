@@ -7,7 +7,7 @@ class Hermit < Formula
   head "https://github.com/cashapp/hermit.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b9fe7b892e08c969eb187efbe8c7e3fb01b41499615d34f46fa821a75524ea93"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "edffecf64ba67e08958a37b6675d7c2f821b7eb973f6192b73fb6f435350ffe8"
   end
 
   depends_on "go" => :build
