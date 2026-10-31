@@ -11,7 +11,7 @@ class ReleaseIt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b08fcd4339c13141b2df062ab2049e54d3671d3b9d9f88c40e44091bf77c178c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a56ac60cc5cbebbd5e975713a9dc0c9188ead7b6590e7bb35a1ca8fd5b97eaca"
   end
 
   depends_on "node"
