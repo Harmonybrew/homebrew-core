@@ -6,7 +6,7 @@ class Lout < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d153f924cb75328f880ab383724bac6a792cae80114f41eb36cf7d97dc3011e2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b59981e13d92a5939c5419bb58816a3036d9845b657de275936c826a2c1e135c"
   end
 
   def install
