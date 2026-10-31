@@ -1,10 +1,10 @@
 class ApacheSpark < Formula
   desc "Engine for large-scale data processing"
   homepage "https://spark.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=spark/spark-4.2.1/spark-4.2.1-bin-hadoop3.tgz"
-  mirror "https://archive.apache.org/dist/spark/spark-4.2.1/spark-4.2.1-bin-hadoop3.tgz"
-  version "4.2.1"
-  sha256 "8766fd9132079ddf3f0b54a51796d05bf442871c62a51374ca9e18d345bb2bd6"
+  url "https://www.apache.org/dyn/closer.lua?path=spark/spark-4.3.0/spark-4.3.0-bin-hadoop3.tgz"
+  mirror "https://archive.apache.org/dist/spark/spark-4.3.0/spark-4.3.0-bin-hadoop3.tgz"
+  version "4.3.0"
+  sha256 "48f4eb55fe42758b3aff52c027b310479c7afe96205eddff3869cd951fa02505"
   license "Apache-2.0"
   head "https://github.com/apache/spark.git", branch: "master"
 
@@ -16,7 +16,7 @@ class ApacheSpark < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2bbc892f0aa062a544351ceb51021b1eb426f44056b449310a07f127d4dea23"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b42568bb1595afde4890afc828349a35f0ee35309c530ef0628d2a53bd8e3924"
   end
 
   depends_on "openjdk@21"
