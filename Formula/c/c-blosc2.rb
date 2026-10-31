@@ -8,7 +8,7 @@ class CBlosc2 < Formula
   head "https://github.com/Blosc/c-blosc2.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a60433fec8451ba18cd113e68be6dfd20441a3c46b2ab2a2952577a6d037725"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "18023f160d61d894f713e3984e66707c87a7134f35e2fcef7d769782fcfe8c17"
   end
 
   depends_on "cmake" => :build
