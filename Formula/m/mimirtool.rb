@@ -17,7 +17,7 @@ class Mimirtool < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "98a3dcd982a71c8fe924280758459d79c0ccc6e6d9fbc590e9837388e74bb3d1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f380c4ed0a35105cea449e7536c21b0c3efa4a3734bfa66ba906e6e1aefe8e0a"
   end
 
   depends_on "go" => :build
