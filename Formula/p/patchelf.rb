@@ -11,7 +11,7 @@ class Patchelf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9bf1d4a98c1f3cde11039b5d12f49c6c826f6c27f4195d58eeb109bbaa3d3f22"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd0c54d9ccea00276a654a319b3e84ab004cb86c04dd559a38c1b83e13450597"
   end
 
   head do
