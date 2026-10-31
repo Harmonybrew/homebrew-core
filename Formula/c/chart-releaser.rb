@@ -1,8 +1,8 @@
 class ChartReleaser < Formula
   desc "Hosting Helm Charts via GitHub Pages and Releases"
   homepage "https://github.com/helm/chart-releaser/"
-  url "https://github.com/helm/chart-releaser/archive/refs/tags/v1.9.0.tar.gz"
-  sha256 "454227be63cad9dd8449898ebb5649de165a32fdeb7fc8d96e3d2871f738ebe5"
+  url "https://github.com/helm/chart-releaser/archive/refs/tags/v1.10.1.tar.gz"
+  sha256 "eb0277025c5ab1e7281ad344e415b2721f1f3698c6a1f850cd42b1f1aae838b6"
   license "Apache-2.0"
   head "https://github.com/helm/chart-releaser.git", branch: "main"
 
