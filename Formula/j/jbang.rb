@@ -11,7 +11,7 @@ class Jbang < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee3fdbdcd7cea0c639979f0e218814089bcb5b3dc0a3c0ccacbfebcbab76bfdb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91b10fffc7d914e6d8de695ff4f166388c522d43af5ca24ca71cc90290d52715"
   end
 
   depends_on "openjdk"
