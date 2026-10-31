@@ -2,14 +2,13 @@ class Aom < Formula
   desc "Codec library for encoding and decoding AV1 video streams"
   homepage "https://aomedia.googlesource.com/aom"
   url "https://aomedia.googlesource.com/aom.git",
-      tag:      "v3.15.2",
-      revision: "af3dc9aadc793c1b00edc003e3fc19a44fdeb574"
+      tag:      "v3.15.3",
+      revision: "b141d9c45db236335351c8a4b2a14b3ade27c937"
   license "BSD-2-Clause"
   head "https://aomedia.googlesource.com/aom.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e103308eede0782702e0239cbcc747eae59d0dfd694e6f8f8552e8c799b94e1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "955580de213dd810980930e958f684a3d3844cf1aba4705bf6c8444ce7d49044"
   end
 
   depends_on "cmake" => :build
