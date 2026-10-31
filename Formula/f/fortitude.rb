@@ -7,7 +7,7 @@ class Fortitude < Formula
   head "https://github.com/PlasmaFAIR/fortitude.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e97c1ea8bb5025588b2b51f602fe8b2e2bd19772bf00d26234023f7de9fbcbec"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6dd4489b30b2c814010265399047e343a8a05836cc1ec49ae554ba5759acf65c"
   end
 
   depends_on "rust" => :build
