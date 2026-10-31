@@ -12,8 +12,7 @@ class Liblerc < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3787d1fa289ac235b8856e41cd3833dbe3ceb42e7e52bc937b55753fc9367491"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f135ab2c42282106081d8f432bbf91142e92dd5a33c92116ac31642a3ffddbe6"
   end
 
   depends_on "cmake" => :build
