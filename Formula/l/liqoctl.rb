@@ -1,14 +1,13 @@
 class Liqoctl < Formula
   desc "Is a CLI tool to install and manage Liqo-enabled clusters"
   homepage "https://liqo.io"
-  url "https://github.com/liqotech/liqo/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "a4fcd3a9acafc67c8eda1dfc1fd5914e827f4ace4843d97026520903ab37254d"
+  url "https://github.com/liqotech/liqo/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "a019185fb160aa93210b1701dece8571e029a089e213f8c1efeec4ebce18bb48"
   license "Apache-2.0"
   head "https://github.com/liqotech/liqo.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "21df24d9ed9476ae7f20414edc63bd22f713c812c647d38b403daa2c19903b59"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "89816ef76e9a1f3fdcd6b5718605412c457119a12623cc4f1d787ad11857d7fe"
   end
 
   depends_on "go" => :build
