@@ -1,13 +1,13 @@
 class GoParquetTools < Formula
   desc "Utility to deal with Parquet data"
   homepage "https://github.com/hangxie/parquet-tools"
-  url "https://github.com/hangxie/parquet-tools/archive/refs/tags/v1.56.5.tar.gz"
-  sha256 "12f99825ed3ef6647079f0ece4bebe105fe082a454e4c1b647e238f2d102035b"
+  url "https://github.com/hangxie/parquet-tools/archive/refs/tags/v1.57.0.tar.gz"
+  sha256 "92e863d763415d17ded0257cd5c05f712798c3a8b0394a68f155b8dff56882dd"
   license "BSD-3-Clause"
   head "https://github.com/hangxie/parquet-tools.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c4614e136dd2a9cea4977124098004a05978fb21b418b885ca2d23895566e63"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a8f54a5efd0eab5d39b6f3cae417ae34ec35b9c06558e158006dd2ea5a822b3"
   end
 
   depends_on "go" => :build
