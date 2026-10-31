@@ -1,8 +1,8 @@
 class Kumactl < Formula
   desc "Kuma control plane command-line utility"
   homepage "https://kuma.io/"
-  url "https://github.com/kumahq/kuma/archive/refs/tags/v3.0.0.tar.gz"
-  sha256 "cb28582f3da98c26588c54a6439b86228191a2a4439f533ac3387c39820d6a08"
+  url "https://github.com/kumahq/kuma/archive/refs/tags/v3.0.1.tar.gz"
+  sha256 "42873f8cea085979efe544472e561235c32055be822684b97959f5fb162fde64"
   license "Apache-2.0"
   head "https://github.com/kumahq/kuma.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Kumactl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f66a1d2c6ed3874d5d8fe984dc36ac0eec813211471a44a9ff537e57cc04031"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9068ccfefea5a7aa06d16e4b3ffc74c31d81b982697bf9f37e1ee81fc20b48d4"
   end
 
   depends_on "go" => :build
