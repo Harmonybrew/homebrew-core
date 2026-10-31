@@ -1,13 +1,13 @@
 class Sqruff < Formula
   desc "Fast SQL formatter/linter"
   homepage "https://github.com/quarylabs/sqruff"
-  url "https://github.com/quarylabs/sqruff/archive/refs/tags/v0.43.0.tar.gz"
-  sha256 "431a0fae3a184860fa0ac436cc0a9c14fa48cabc141f5993eeaed8fa27b80597"
+  url "https://github.com/quarylabs/sqruff/archive/refs/tags/v0.44.0.tar.gz"
+  sha256 "24345a86b4b5ec5f312f8951071f75d1b0b918077bfe23fa21642034abd8641d"
   license "Apache-2.0"
   head "https://github.com/quarylabs/sqruff.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8b4564f76a3e2d96e204d05c94c9ef89059a94f0a878c354787e7fe7a021b39"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c7a2c783d209d854c8f9e8b3fa616ffee527e208a25c1fe86bb3acd5d6f7632"
   end
 
   depends_on "rust" => :build
