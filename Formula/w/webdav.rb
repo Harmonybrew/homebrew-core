@@ -1,13 +1,13 @@
 class Webdav < Formula
   desc "Simple and standalone WebDAV server"
   homepage "https://github.com/hacdias/webdav"
-  url "https://github.com/hacdias/webdav/archive/refs/tags/v5.17.2.tar.gz"
-  sha256 "d4d84822f0ceb5255cf7b360e33218b3ff2f0e54c2167c39a392565561a11f96"
+  url "https://github.com/hacdias/webdav/archive/refs/tags/v5.17.3.tar.gz"
+  sha256 "326b3ceac4dfe8980b6afc6592076afc2a5b753c8586e615e5f5f13af3147e2c"
   license "MIT"
   head "https://github.com/hacdias/webdav.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c90c889802b113b9ecf0dfb8fb50b5f65dde7cec80c652dcc398783ea3ab0a1b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "81b2e81bf01fba542f9e41d5858bf3dbf02451964995147519c90591bfdb4def"
   end
 
   depends_on "go" => :build
