@@ -7,7 +7,7 @@ class Openexr < Formula
   compatibility_version 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "324a511cf1749adbd1ba53bd61e31e0ff38b036d22ba8386e43461882ffd64df"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "89289b56485eeab02b5f4866c23aeeed235a4fdb5cd03fbd4d255ea773872348"
   end
 
   depends_on "cmake" => :build
