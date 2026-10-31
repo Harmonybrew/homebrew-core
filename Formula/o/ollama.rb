@@ -2,9 +2,10 @@ class Ollama < Formula
   desc "Create, run, and share large language models (LLMs)"
   homepage "https://ollama.com/"
   url "https://github.com/ollama/ollama.git",
-      tag:      "v0.40.12",
-      revision: "f067033f9126993b6172bdfffa71a74ad693fda4"
+      tag:      "v0.40.13",
+      revision: "04088e7c9d41cba5d33bafbf788d87a465c79d5b"
   license "MIT"
+  compatibility_version 1
   head "https://github.com/ollama/ollama.git", branch: "main"
 
   # Upstream creates releases that use a stable tag (e.g., `v1.2.3`) but are
@@ -16,7 +17,7 @@ class Ollama < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e8a9bd0c4af5cce6c0f26028057b88d530cf2b7a94250a38c34aa920ef22744"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2223feeead17bad5a08cd86945252581356a3ced55aea5cdb4cd4c9ecb72d74c"
   end
 
   depends_on "ccache" => :build
@@ -40,8 +41,8 @@ class Ollama < Formula
   # Pinned dependency required by llama-server
   resource "llama.cpp" do
     url "https://github.com/ggml-org/llama.cpp.git",
-        tag:      "b11901",
-        revision: "5320c87ff0d994845b44ce7976f10055ec697447"
+        tag:      "b11963",
+        revision: "39febd2adb947b70da35e95f9351b3bf58ad170a"
 
     livecheck do
       url "https://raw.githubusercontent.com/ollama/ollama/refs/tags/v#{LATEST_VERSION}/LLAMA_CPP_VERSION"
