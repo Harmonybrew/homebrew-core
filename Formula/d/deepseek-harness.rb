@@ -4,6 +4,7 @@ class DeepseekHarness < Formula
   url "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.1-rc.5.tgz"
   sha256 "60987566f19e0ded1f7918c00a65c19c56ea25f5977ee0bfd5697c5c113ec4e1"
   license "MIT"
+  revision 1
 
   # npm `next` carries the rc line while `latest` may lag behind it, so read the
   # published version list and take the newest entry instead of trusting a
