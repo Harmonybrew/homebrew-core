@@ -13,6 +13,10 @@ class Mysql < Formula
     regex(/href=.*?mysql[._-](?:boost[._-])?v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0dcb497a18b44d4ec7a513c42878ce5e12a46be159f971fd6d5de16c3ad850c"
+  end
+
   depends_on "bison" => :build
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
