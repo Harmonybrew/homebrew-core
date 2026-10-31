@@ -1,13 +1,13 @@
 class AtuinServer < Formula
   desc "Sync server for atuin - Improved shell history for zsh, bash, fish and nushell"
   homepage "https://atuin.sh"
-  url "https://github.com/atuinsh/atuin/releases/download/v18.24.3/source.tar.gz"
-  sha256 "e132fedfe6ca8096f04a85887b93b029f2a2edbe1690bc713d02d9b8c846834d"
+  url "https://github.com/atuinsh/atuin/releases/download/v18.24.4/source.tar.gz"
+  sha256 "4106e8841321b8702497b2e84075706b7b14ddcf9401d4e638b338dc555e1fce"
   license "MIT"
   head "https://github.com/atuinsh/atuin.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b22111980484f720e96d5e9a5127a27e1d31e3d4b1d4b46a2ce9d2d19ee0cb7d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "58202faccc326b7e75e134d83dc85dfa6990e33fc7e1f78f1d24f63d4a98cc56"
   end
 
   depends_on "pkgconf" => :build
