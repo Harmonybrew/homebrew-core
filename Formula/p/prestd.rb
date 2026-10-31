@@ -12,7 +12,7 @@ class Prestd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4816252daa999bbdc3c8091f0610ac06e61ba18548232406ec9b0d0573a3531"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ea6474a7b1d120e25cf823212ce0fabb9ded68724393516d29bd8f7fa9b5052"
   end
 
   depends_on "go" => :build
