@@ -1,13 +1,13 @@
 class Tuios < Formula
   desc "Terminal UI OS (Terminal Multiplexer)"
   homepage "https://tuios.dev/"
-  url "https://github.com/Gaurav-Gosain/tuios/archive/refs/tags/v0.11.1.tar.gz"
-  sha256 "a083bafc5dd6d73c1d8564ee1b4151541738c26d28467a7b5ebcefeba1c1d057"
+  url "https://github.com/Gaurav-Gosain/tuios/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "2d1e177e5e6c500acd1a2833cc28677bd659f036bb15f96a869fb1cc13770140"
   license "MIT"
   head "https://github.com/Gaurav-Gosain/tuios.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b0e257d8d3ef06b1036deda36cbef6db3a797ef97a071a4c3330dfd8667d381"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "66ca03a21194a1dca005964da5c7993dbb15fbbc38bdcda78449fdaf9c6cbbe9"
   end
 
   depends_on "go" => :build
