@@ -12,8 +12,7 @@ class Incus < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3fe065b6077786cfc211a1827462b15cb887a00a811b78362016d47a36c6ebe9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6f522bf1923caa4d0b63642b7094d993e3942bf796bff84d8a83880d78b15c1"
   end
 
   depends_on "go" => :build
