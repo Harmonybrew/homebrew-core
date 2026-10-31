@@ -7,7 +7,7 @@ class AwsCrtCpp < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6207741f0b5f13eba266230b9f90f7cdb9e44c2676b53112846fab95390cc261"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a60068acfe2f2be4fb931f98060a5d8ba1bd719e593aa567b1216fc746c1d5c"
   end
 
   depends_on "cmake" => :build
