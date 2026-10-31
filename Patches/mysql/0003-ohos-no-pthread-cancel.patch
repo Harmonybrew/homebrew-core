@@ -1,0 +1,15 @@
+--- a/mysys/my_thread.cc
++++ b/mysys/my_thread.cc
+@@ -140,7 +140,12 @@
+ 
+ int my_thread_cancel(my_thread_handle *thread) {
+ #ifndef _WIN32
++#ifdef __OHOS__
++  (void)thread;
++  return ENOSYS;
++#else
+   return pthread_cancel(thread->thread);
++#endif
+ #else
+   bool ok = false;
+ 
