@@ -1,13 +1,13 @@
 class Ntfy < Formula
   desc "Send push notifications to your phone or desktop via PUT/POST"
   homepage "https://ntfy.sh/"
-  url "https://github.com/binwiederhier/ntfy/archive/refs/tags/v2.34.0.tar.gz"
-  sha256 "aec6aa2f5c329c18fe8882031934fceb527727989413d7f1604ab8e2f8c051fe"
+  url "https://github.com/binwiederhier/ntfy/archive/refs/tags/v2.35.0.tar.gz"
+  sha256 "27370ca9f7eb4fe29c106c57676a54e5ed9a95832beff4c3ecd9de28a4123473"
   license any_of: ["Apache-2.0", "GPL-2.0-only"]
   head "https://github.com/binwiederhier/ntfy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d7ae25008712d65a20476a80d9d42c5b17b4058752aaa5645722dc89f4291f6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d739305859aac20c0abc02c2ecc1ad1a1dcf0cd151c8ff7c0a7cf9da6ef10ac6"
   end
 
   depends_on "go" => :build
