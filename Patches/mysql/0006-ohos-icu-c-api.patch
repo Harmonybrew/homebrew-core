@@ -1,0 +1,270 @@
+--- a/router/src/harness/src/regex_matcher.cc
++++ b/router/src/harness/src/regex_matcher.cc
+@@ -25,10 +25,14 @@
+ 
+ #include "mysql/harness/regex_matcher.h"
+ 
+-#include <unicode/regex.h>
+-#include <unicode/unistr.h>
++#include <unicode/uregex.h>
++#include <unicode/ustring.h>
+ #include <unicode/utypes.h>
+ 
++#include <limits>
++#include <string_view>
++#include <vector>
++
+ namespace mysql_harness {
+ 
+ MatcherInterface::~MatcherInterface() = default;
+@@ -35,15 +39,57 @@
+ 
+-class RegexMatcher::Impl {
+- public:
+-  Impl(const std::string &pattern) {
+-    status_ = U_ZERO_ERROR;
+-    pattern_ = pattern;
++namespace {
+ 
+-    std::unique_ptr<icu::RegexPattern> regex_pattern(icu::RegexPattern::compile(
+-        icu::UnicodeString::fromUTF8(pattern_.c_str()),
+-        URegexpFlag::UREGEX_CASE_INSENSITIVE, status_));
++bool utf8_to_utf16(std::string_view input, std::vector<UChar> &output,
++                   UErrorCode &status) {
++  if (input.size() > std::numeric_limits<int32_t>::max()) {
++    status = U_BUFFER_OVERFLOW_ERROR;
++    return false;
++  }
+ 
+-    if (U_FAILURE(status_)) {
++  status = U_ZERO_ERROR;
++  int32_t length = 0;
++  u_strFromUTF8(nullptr, 0, &length, input.data(),
++                static_cast<int32_t>(input.size()), &status);
++  if (status != U_BUFFER_OVERFLOW_ERROR && U_FAILURE(status)) {
++    return false;
++  }
++
++  status = U_ZERO_ERROR;
++  output.resize(static_cast<size_t>(length));
++  u_strFromUTF8(output.data(), length, nullptr, input.data(),
++                static_cast<int32_t>(input.size()), &status);
++  return U_SUCCESS(status);
++}
++
++bool utf16_to_utf8(const std::vector<UChar> &input, std::string &output,
++                   UErrorCode &status) {
++  if (input.size() > std::numeric_limits<int32_t>::max()) {
++    status = U_BUFFER_OVERFLOW_ERROR;
++    return false;
++  }
++
++  status = U_ZERO_ERROR;
++  int32_t length = 0;
++  u_strToUTF8(nullptr, 0, &length, input.data(),
++              static_cast<int32_t>(input.size()), &status);
++  if (status != U_BUFFER_OVERFLOW_ERROR && U_FAILURE(status)) {
++    return false;
++  }
++
++  status = U_ZERO_ERROR;
++  output.resize(static_cast<size_t>(length));
++  u_strToUTF8(output.data(), length, nullptr, input.data(),
++              static_cast<int32_t>(input.size()), &status);
++  return U_SUCCESS(status);
++}
++
++}  // namespace
++
++class RegexMatcher::Impl {
++ public:
++  explicit Impl(std::string_view pattern) {
++    std::vector<UChar> utf16_pattern;
++    if (!utf8_to_utf16(pattern, utf16_pattern, status_)) {
+       return;
+     }
+ 
+@@ -50,42 +96,74 @@
+-    regex_pattern_ = std::move(regex_pattern);
++    regex_ = uregex_open(utf16_pattern.data(),
++                         static_cast<int32_t>(utf16_pattern.size()),
++                         UREGEX_CASE_INSENSITIVE, nullptr, &status_);
+   }
+ 
+-  bool matches(const icu::UnicodeString &input) const {
+-    if (U_FAILURE(status_)) {
+-      return false;
++  ~Impl() {
++    if (regex_ != nullptr) {
++      uregex_close(regex_);
+     }
++  }
+ 
+-    UErrorCode out_status = U_ZERO_ERROR;
+-    std::unique_ptr<icu::RegexMatcher> regex_matcher(
+-        regex_pattern_->matcher(input, out_status));
++  Impl(const Impl &) = delete;
++  Impl &operator=(const Impl &) = delete;
+ 
+-    return regex_matcher->matches(out_status) != 0;
++  bool matches(std::string_view input) const {
++    return apply(input, [](URegularExpression *regex, UErrorCode &status) {
++      return uregex_matches(regex, 0, &status) != 0;
++    });
+   }
+ 
+-  bool find(const icu::UnicodeString &input) const {
+-    if (U_FAILURE(status_)) {
+-      return false;
++  bool find(std::string_view input) const {
++    return apply(input, [](URegularExpression *regex, UErrorCode &status) {
++      return uregex_find(regex, 0, &status) != 0;
++    });
++  }
++
++  std::string replace_all(std::string_view input,
++                          std::string_view replacement) const {
++    std::string result(input);
++    if (U_FAILURE(status_) || regex_ == nullptr) {
++      return result;
+     }
+ 
+-    UErrorCode out_status = U_ZERO_ERROR;
+-    std::unique_ptr<icu::RegexMatcher> regex_matcher(
+-        regex_pattern_->matcher(input, out_status));
++    UErrorCode status = U_ZERO_ERROR;
++    std::vector<UChar> utf16_input;
++    std::vector<UChar> utf16_replacement;
++    if (!utf8_to_utf16(input, utf16_input, status) ||
++        !utf8_to_utf16(replacement, utf16_replacement, status)) {
++      return result;
++    }
+ 
+-    return regex_matcher->find(out_status) != 0;
+-  }
++    URegularExpression *regex = uregex_clone(regex_, &status);
++    if (regex == nullptr) {
++      return result;
++    }
++    uregex_setText(regex, utf16_input.data(),
++                   static_cast<int32_t>(utf16_input.size()), &status);
+ 
+-  std::string replace_all(icu::UnicodeString &input,
+-                          const icu::UnicodeString &replacement) const {
+-    if (!U_FAILURE(status_)) {
+-      UErrorCode out_status = U_ZERO_ERROR;
+-      std::unique_ptr<icu::RegexMatcher> regex_matcher(
+-          regex_pattern_->matcher(input, out_status));
++    status = U_ZERO_ERROR;
++    int32_t length = uregex_replaceAll(
++        regex, utf16_replacement.data(),
++        static_cast<int32_t>(utf16_replacement.size()), nullptr, 0, &status);
++    if (status != U_BUFFER_OVERFLOW_ERROR && U_FAILURE(status)) {
++      uregex_close(regex);
++      return result;
++    }
+ 
+-      input = regex_matcher->replaceAll(replacement, out_status);
++    status = U_ZERO_ERROR;
++    std::vector<UChar> utf16_result(static_cast<size_t>(length));
++    length = uregex_replaceAll(regex, utf16_replacement.data(),
++                               static_cast<int32_t>(utf16_replacement.size()),
++                               utf16_result.data(), length, &status);
++    uregex_close(regex);
++    if (U_FAILURE(status)) {
++      return result;
+     }
+ 
+-    std::string result;
+-    input.toUTF8String(result);
++    utf16_result.resize(static_cast<size_t>(length));
++    if (!utf16_to_utf8(utf16_result, result, status)) {
++      return std::string(input);
++    }
+     return result;
+   }
+ 
+@@ -92,6 +170,31 @@
+-  UErrorCode status_;
+-  std::string pattern_;
+-  std::unique_ptr<icu::RegexPattern> regex_pattern_;
++  UErrorCode status() const { return status_; }
++
++ private:
++  template <typename Callback>
++  bool apply(std::string_view input, Callback callback) const {
++    if (U_FAILURE(status_) || regex_ == nullptr) {
++      return false;
++    }
++
++    UErrorCode status = U_ZERO_ERROR;
++    std::vector<UChar> utf16_input;
++    if (!utf8_to_utf16(input, utf16_input, status)) {
++      return false;
++    }
++
++    URegularExpression *regex = uregex_clone(regex_, &status);
++    if (regex == nullptr) {
++      return false;
++    }
++    uregex_setText(regex, utf16_input.data(),
++                   static_cast<int32_t>(utf16_input.size()), &status);
++    const bool matched = U_SUCCESS(status) && callback(regex, status);
++    uregex_close(regex);
++    return matched;
++  }
++
++  UErrorCode status_{U_ZERO_ERROR};
++  URegularExpression *regex_{nullptr};
+ };
+ 
+ RegexMatcher::RegexMatcher(const std::string &pattern) {
+@@ -99,8 +202,8 @@
+ }
+ 
+ stdx::expected<void, std::string> RegexMatcher::is_valid() const {
+-  if (impl_ && U_FAILURE(impl_->status_)) {
+-    return stdx::unexpected(u_errorName(impl_->status_));
++  if (impl_ && U_FAILURE(impl_->status())) {
++    return stdx::unexpected(u_errorName(impl_->status()));
+   }
+ 
+   return {};
+@@ -109,9 +212,7 @@
+ bool RegexMatcher::find(const std::string &input) const {
+   if (!impl_) return false;
+ 
+-  const icu::UnicodeString us_input(input.data(), input.size());
+-
+-  return impl_->find(us_input);
++  return impl_->find(input);
+ }
+ 
+ bool RegexMatcher::matches(const std::string &input) const {
+@@ -118,8 +219,6 @@
+   if (!impl_) return false;
+ 
+-  const icu::UnicodeString us_input(input.data(), input.size());
+-
+-  return impl_->matches(us_input);
++  return impl_->matches(input);
+ }
+ 
+ std::string RegexMatcher::replace_all(std::string input,
+@@ -126,15 +225,7 @@
+                                       const std::string &replacement) const {
+   if (!impl_) return input;
+ 
+-  icu::UnicodeString us_input(input.data(), input.size());
+-  const icu::UnicodeString us_replacement(replacement.data(),
+-                                          replacement.size());
+-
+-  if (impl_->find(us_input)) {
+-    return impl_->replace_all(us_input, us_replacement);
+-  }
+-
+-  return input;
++  return impl_->replace_all(input, replacement);
+ }
+ 
+ }  // namespace mysql_harness
