@@ -7,7 +7,7 @@ class Timoni < Formula
   head "https://github.com/stefanprodan/timoni.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "89dbed893c00f69c5a24a455968523f5d512ee56a8b6a4020063cbbe07ac52d2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f99a71bb1fef8fc1710ee4e03f2d05663f90578fff55222dc25f11e24b6aa6be"
   end
 
   depends_on "go" => :build
