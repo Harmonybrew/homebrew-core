@@ -3,13 +3,13 @@ class Pipx < Formula
 
   desc "Execute binaries from Python packages in isolated environments"
   homepage "https://pipx.pypa.io"
-  url "https://files.pythonhosted.org/packages/d9/48/135b5ce453bdee14f5a7a20a432ec7bb51a079c0f3a85b011a68b9f25ebe/pipx-1.18.7.tar.gz"
-  sha256 "cdeac1c999977b1847bbbff6b39c14a7d27cf2284dddc911d4410bcaec4ccec4"
+  url "https://files.pythonhosted.org/packages/ca/cc/f5f30dec0af4b287c1ff4b5aead54db6c7982fde774e6237c893268738e0/pipx-1.18.10.tar.gz"
+  sha256 "f970a652eeccc1c1815234f539c924d8e2da207d4f39cfaf8c99c9c5d541370b"
   license "MIT"
   head "https://github.com/pypa/pipx.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5cfe917037a799095464dde41e7a228b664a42f6a7a8e3535ba0b43e46de2570"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2544e6a5b7fdd504c6911f153c62a5fb22ca1fd627814d07a48fbd73c8470852"
   end
 
   depends_on "python@3.15"
