@@ -8,8 +8,7 @@ class Aom < Formula
   head "https://aomedia.googlesource.com/aom.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e103308eede0782702e0239cbcc747eae59d0dfd694e6f8f8552e8c799b94e1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "955580de213dd810980930e958f684a3d3844cf1aba4705bf6c8444ce7d49044"
   end
 
   depends_on "cmake" => :build
