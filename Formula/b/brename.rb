@@ -6,8 +6,7 @@ class Brename < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6cbb362c211eef50bfd6c8b04a54201011359f60a81a3dca1ff9bd08474e696"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5da7d8487a2bee814125ff05df7a150a6c0c469b213afddfe74e27193a818908"
   end
 
   depends_on "go" => :build
