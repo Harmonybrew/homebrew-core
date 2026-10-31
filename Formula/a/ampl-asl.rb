@@ -6,8 +6,7 @@ class AmplAsl < Formula
   license "BSD-3-Clause"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "52a87ce4742debdb6b6eaf71eca95d47cf43b74a02907bd8d25eeed94fd9d0bb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4bc51b9ebdba817ad5391858c400dc7c663b3a41afcf47e6748601f45b9f5264"
   end
 
   depends_on "cmake" => :build
