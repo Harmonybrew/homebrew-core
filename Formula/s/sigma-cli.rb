@@ -8,6 +8,10 @@ class SigmaCli < Formula
   license "LGPL-2.1-or-later"
   head "https://github.com/SigmaHQ/sigma-cli.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f3f295e8d0c1d209baf32cb0d025e66c8efdafbffb62006033f95d16660229e"
+  end
+
   depends_on "pybind11" => :build # for `google-re2`
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
