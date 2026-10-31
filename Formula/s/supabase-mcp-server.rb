@@ -1,12 +1,12 @@
 class SupabaseMcpServer < Formula
   desc "MCP Server for Supabase"
   homepage "https://supabase.com/docs/guides/getting-started/mcp"
-  url "https://registry.npmjs.org/@supabase/mcp-server-supabase/-/mcp-server-supabase-0.14.0.tgz"
-  sha256 "24901d85f7585d4df8fe9e6b78d4bf002d913894ee44fcd6d9f4f41d5f8a5abb"
+  url "https://registry.npmjs.org/@supabase/mcp-server-supabase/-/mcp-server-supabase-0.15.0.tgz"
+  sha256 "f93a754b000e5b3729edf58224e994f8c59effc9072ddd708c47a4dd2a626f1e"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a1ded1862c3defffa6f2081085a3b0cf637060171d59368eccce71abaae3fae9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "64013918337fffff98bb0f9fe09d8cf2fa5a1f473a34c02472c9d2d5c94f67c9"
   end
 
   depends_on "node"
