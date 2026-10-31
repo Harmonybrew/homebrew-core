@@ -12,7 +12,7 @@ class Kumactl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f66a1d2c6ed3874d5d8fe984dc36ac0eec813211471a44a9ff537e57cc04031"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9068ccfefea5a7aa06d16e4b3ffc74c31d81b982697bf9f37e1ee81fc20b48d4"
   end
 
   depends_on "go" => :build
