@@ -1,13 +1,12 @@
 class Mandown < Formula
   desc "Man-page inspired Markdown viewer"
   homepage "https://github.com/Titor8115/mandown"
-  url "https://github.com/Titor8115/mandown/archive/refs/tags/v1.0.5.2.tar.gz"
-  sha256 "9903203fb95364a8b2774fe4eb4260daa725873d8f9a6e079d4c2ace81bede92"
+  url "https://github.com/Titor8115/mandown/archive/refs/tags/v1.1.tar.gz"
+  sha256 "870e3fa2bd6b8ad5d2259e7ef30a69d4faa87ef6cad7b2d8e34dc4944b651335"
   license "GPL-3.0-or-later"
-  revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6159a52e043353dd1802860a9ee31183e5ba0c0d8bacc7117bf64c2e6e14b67c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b73eb2c83fba9d53ca1c59897b49fda7fa4ba409c943fe63ce40ec10e2e7f33"
   end
 
   depends_on "pkgconf" => :build
