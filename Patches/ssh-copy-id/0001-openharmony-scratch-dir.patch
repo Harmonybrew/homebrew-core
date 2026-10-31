@@ -1,0 +1,11 @@
+--- a/contrib/ssh-copy-id
++++ b/contrib/ssh-copy-id
+@@ -346,7 +346,7 @@
+ 
+ 
+ # create a scratch dir for any temporary files needed
+-if SCRATCH_DIR=$(mktemp -d ~/.ssh/ssh-copy-id.XXXXXXXXXX) &&
++if SCRATCH_DIR=$(umask 007 && mktemp -d ~/.ssh/ssh-copy-id.XXXXXXXXXX) &&
+     [ "$SCRATCH_DIR" ] && [ -d "$SCRATCH_DIR" ]
+ then
+   chmod 0700 "$SCRATCH_DIR"
