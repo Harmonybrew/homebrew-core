@@ -4,6 +4,7 @@ class DeepseekHarness < Formula
   url "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.1-rc.5.tgz"
   sha256 "60987566f19e0ded1f7918c00a65c19c56ea25f5977ee0bfd5697c5c113ec4e1"
   license "MIT"
+  revision 1
 
   # npm `next` carries the rc line while `latest` may lag behind it, so read the
   # published version list and take the newest entry instead of trusting a
@@ -17,7 +18,7 @@ class DeepseekHarness < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3857a969e5843c49ae6c8d123c5832ef3d1a3467e2d927a9e253ec6e66e66fae"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6228b04a068dd3a3202be32c703f491898c0531abb9bca454ec91d1d7f728318"
   end
 
   depends_on "cmake" => :build
