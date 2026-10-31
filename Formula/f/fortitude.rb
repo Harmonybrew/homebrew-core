@@ -1,13 +1,13 @@
 class Fortitude < Formula
   desc "Fortran linter"
   homepage "https://fortitude.readthedocs.io/en/stable/"
-  url "https://github.com/PlasmaFAIR/fortitude/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "883d2b0448c7c81e380f07fa8d46780cb9503cd0be9e3434945c702fd18016ec"
+  url "https://github.com/PlasmaFAIR/fortitude/archive/refs/tags/v0.10.1.tar.gz"
+  sha256 "1b03901650199fb05e6c9f7afda0789b67a73b52bb0bf0f9d3e877b47890c736"
   license "MIT"
   head "https://github.com/PlasmaFAIR/fortitude.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e97c1ea8bb5025588b2b51f602fe8b2e2bd19772bf00d26234023f7de9fbcbec"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6dd4489b30b2c814010265399047e343a8a05836cc1ec49ae554ba5759acf65c"
   end
 
   depends_on "rust" => :build
