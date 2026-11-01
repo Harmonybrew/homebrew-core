@@ -6,6 +6,10 @@ class Auth0 < Formula
   license "MIT"
   head "https://github.com/auth0/auth0-cli.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eeddde6af8e62a6b3b64f5dd66d092321fa294b551c935746e72dd63354289c5"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
