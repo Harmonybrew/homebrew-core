@@ -11,6 +11,10 @@ class Joern < Formula
     throttle 10
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "430478863afbdec64ff39ff6048eeaf556ea89fd1597aea83482943bfad81e43"
+  end
+
   depends_on "sbt" => :build
   depends_on "astgen"
   depends_on "coreutils"
