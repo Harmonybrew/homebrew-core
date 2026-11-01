@@ -1,0 +1,16 @@
+--- a/Makefile.linux
++++ b/Makefile.linux
+@@ -54,7 +54,12 @@
+ endif
+ 	LDLIBS += -lpthread -ldl
+ else
+-	LDLIBS += -lssl -lcrypto -lz -lboost_program_options -lpthread -latomic
++	LDLIBS += -lssl -lcrypto -lz -lboost_program_options -lpthread
++ifneq ($(findstring ohos,$(SYS)),)
++# OHOS uses native aarch64 atomics and its toolchain does not ship libatomic.
++else
++	LDLIBS += -latomic
++endif
+ ifeq ($(USE_UPNP),yes)
+ 	LDLIBS += -lminiupnpc
+ endif

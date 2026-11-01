@@ -1,0 +1,80 @@
+--- a/libi2pd_client/I2PTunnel.cpp
++++ b/libi2pd_client/I2PTunnel.cpp
+@@ -21,6 +21,14 @@
+ namespace client
+ {
+ 
++#if defined(__OHOS__)
++	// OHOS libc++ does not implement std::basic_stringbuf::view(), which is
++	// used below to access the content of std::stringstream objects.
++	static std::string I2PTunnelStreamView (const std::stringstream& stream) { return stream.str (); }
++#else
++	static std::string_view I2PTunnelStreamView (const std::stringstream& stream) { return stream.view (); }
++#endif
++
+ 	/** set standard socket options */
+ 	static void I2PTunnelSetSocketOptions (std::shared_ptr<boost::asio::ip::tcp::socket> socket)
+ 	{
+@@ -448,12 +456,12 @@
+ 				if (!m_ConnectionSent) m_OutHeader << "Connection: close\r\n";
+ 				if (!m_ProxyConnectionSent) m_OutHeader << "Proxy-Connection: close\r\n";
+ 				m_OutHeader << "\r\n"; // end of header
+-				m_OutHeader << m_InHeader.view ().substr (m_InHeader.tellg ()); // data right after header
++				m_OutHeader << I2PTunnelStreamView (m_InHeader).substr (m_InHeader.tellg ()); // data right after header
+ 				m_InHeader.str ("");
+ 				m_HeaderSent = true;
+-				I2PTunnelConnection::Write ((const uint8_t *)m_OutHeader.view ().data (), m_OutHeader.view ().size ());
++				I2PTunnelConnection::Write ((const uint8_t *)I2PTunnelStreamView (m_OutHeader).data (), I2PTunnelStreamView (m_OutHeader).size ());
+ 			}
+-			else if (m_OutHeader.view ().size () < I2P_TUNNEL_HTTP_MAX_HEADER_SIZE && m_InHeader.view ().size () < I2P_TUNNEL_HTTP_MAX_HEADER_SIZE)
++			else if (I2PTunnelStreamView (m_OutHeader).size () < I2P_TUNNEL_HTTP_MAX_HEADER_SIZE && I2PTunnelStreamView (m_InHeader).size () < I2P_TUNNEL_HTTP_MAX_HEADER_SIZE)
+ 				StreamReceive (); // read more header
+ 			else
+ 			{
+@@ -554,12 +562,12 @@
+ 				// end of header
+ 				m_OutHeader << "\r\n";
+ 
+-				m_OutHeader << m_InHeader.view ().substr (m_InHeader.tellg ()); // data right after header
++				m_OutHeader << I2PTunnelStreamView (m_InHeader).substr (m_InHeader.tellg ()); // data right after header
+ 				m_InHeader.str ("");
+ 				m_HeaderSent = true;
+-				I2PTunnelConnection::Write ((const uint8_t *)m_OutHeader.view ().data (), m_OutHeader.view ().size ());
++				I2PTunnelConnection::Write ((const uint8_t *)I2PTunnelStreamView (m_OutHeader).data (), I2PTunnelStreamView (m_OutHeader).size ());
+ 			}
+-			else  if (m_OutHeader.view ().size () < I2P_TUNNEL_HTTP_MAX_HEADER_SIZE && m_InHeader.view ().size () < I2P_TUNNEL_HTTP_MAX_HEADER_SIZE)
++			else  if (I2PTunnelStreamView (m_OutHeader).size () < I2P_TUNNEL_HTTP_MAX_HEADER_SIZE && I2PTunnelStreamView (m_InHeader).size () < I2P_TUNNEL_HTTP_MAX_HEADER_SIZE)
+ 				StreamReceive (); // read more header
+ 			else
+ 			{
+@@ -576,7 +584,7 @@
+ 		else
+ 		{
+ 			m_InHeader.clear ();
+-			if (m_InHeader.view ().empty ()) m_OutHeader.str (""); // start of response
++			if (I2PTunnelStreamView (m_InHeader).empty ()) m_OutHeader.str (""); // start of response
+ 			m_InHeader.write ((const char *)buf, len);
+ 			std::string line;
+ 			bool endOfHeader = false;
+@@ -616,10 +624,10 @@
+ 			if (endOfHeader)
+ 			{
+ 				m_OutHeader << "\r\n"; // end of header
+-				m_OutHeader << m_InHeader.view ().substr (m_InHeader.tellg ()); // data right after header
++				m_OutHeader << I2PTunnelStreamView (m_InHeader).substr (m_InHeader.tellg ()); // data right after header
+ 				m_InHeader.str ("");
+ 				m_ResponseHeaderSent = true;
+-				I2PTunnelConnection::WriteToStream ((const uint8_t *)m_OutHeader.view ().data (), m_OutHeader.view ().size ());
++				I2PTunnelConnection::WriteToStream ((const uint8_t *)I2PTunnelStreamView (m_OutHeader).data (), I2PTunnelStreamView (m_OutHeader).size ());
+ 				m_OutHeader.str ("");
+ 			}
+ 			else
+@@ -672,7 +680,7 @@
+ 			else
+ 				m_OutPacket << line << '\n';
+ 		}
+-		I2PTunnelConnection::Write ((const uint8_t *)m_OutPacket.view ().data (), m_OutPacket.view ().size ());
++		I2PTunnelConnection::Write ((const uint8_t *)I2PTunnelStreamView (m_OutPacket).data (), I2PTunnelStreamView (m_OutPacket).size ());
+ 	}
+ 
+ 
