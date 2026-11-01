@@ -5,6 +5,10 @@ class Psysh < Formula
   sha256 "08693e019d30e30a22bb2a911186527d11d6070b2f7a5962be677b9d7ecfc1a1"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "775cd3701a6e816d80c5680d769a1cacd7cd1c3cdfb0c1634311abe2f11bf163"
+  end
+
   depends_on "php"
 
   deny_network_access!
