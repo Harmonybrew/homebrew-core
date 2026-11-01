@@ -8,6 +8,10 @@ class Khal < Formula
   license "MIT"
   head "https://github.com/pimutils/khal.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f79d76fec44e71b243996f2237085a94e4008f5d050e4c514e2ab5d001dd5304"
+  end
+
   depends_on "python@3.15"
 
   resource "click" do
