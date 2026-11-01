@@ -17,6 +17,10 @@ class Gping < Formula
 
   no_autobump! because: :bumped_by_upstream
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dcc3d28fc4d7c8e16579d81286ff4ea7b92abf478a65b46e956e24e1588d2002"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
