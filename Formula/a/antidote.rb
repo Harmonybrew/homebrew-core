@@ -5,6 +5,10 @@ class Antidote < Formula
   sha256 "c8b4f85d01c8c8715f279a8fed075a1e03e755e914bf1fd98688f24156fc110e"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "db01d8c73247282640535b0a71e71e0faa6ae5ab9ea3960a05e890cea85a3229"
+  end
+
   uses_from_macos "zsh"
 
   # `test do` block clones a plugin from GitHub
