@@ -8,6 +8,10 @@ class MacCleanupPy < Formula
   license "Apache-2.0"
   head "https://github.com/mac-cleanup/mac-cleanup-py.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7869c657ef3f3760e495fc60bd5b85786640ef22cb54e6e6460568fdbd6ca423"
+  end
+
   depends_on "rust" => :build
   depends_on "cffi"
   depends_on "python@3.15"
