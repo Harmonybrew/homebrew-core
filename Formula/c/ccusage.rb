@@ -5,6 +5,10 @@ class Ccusage < Formula
   sha256 "ef6530be9b83b79b9908a0e4d1c18c8c8d1ff0c62ca88b2437d73f9c865b4b29"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b9cdb57fb001656805667d5e97e05ea44e0dee0710de960b09f6ead844e15f3"
+  end
+
   depends_on "rust" => :build
 
   resource "litellm-pricing-json" do
