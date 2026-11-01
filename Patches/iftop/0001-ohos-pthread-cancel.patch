@@ -1,0 +1,40 @@
+--- a/config/pthread.c
++++ b/config/pthread.c
+@@ -24,10 +24,9 @@
+     pthread_mutex_lock(&mtx);
+     pthread_cond_signal(&cond);
+     pthread_mutex_unlock(&mtx);
+-    while (1) {
+-        sleep(1);
+-        pthread_testcancel();
+-    }
++    /* OHOS musl does not implement pthread_cancel/pthread_testcancel, so let
++     * the worker finish normally and join it instead. */
++    return NULL;
+ }
+ 
+ /* Start a thread, and have it set a variable to some other value, then signal
+@@ -55,8 +54,7 @@
+         return -1;
+     }
+ 
+-    if ((res = pthread_cancel(thr)) != 0
+-        || (res = pthread_join(thr, NULL)) != 0) {
++    if ((res = pthread_join(thr, NULL)) != 0) {
+         fprintf(stderr, "%s\n", strerror(res));
+         return -1;
+     }
+--- a/iftop.c
++++ b/iftop.c
+@@ -838,7 +838,10 @@
+       ui_loop();
+     }
+ 
+-    pthread_cancel(thread);
++    /* OHOS musl does not implement pthread_cancel, so stop the capture loop
++     * through libpcap and wait for the worker thread to return. */
++    pcap_breakloop(pd);
++    pthread_join(thread, NULL);
+ 
+     ui_finish();
+     
