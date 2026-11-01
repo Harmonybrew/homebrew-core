@@ -5,6 +5,10 @@ class Mosh < Formula
   sha256 "872e4b134e5df29c8933dff12350785054d2fd2839b5ae6b5587b14db1465ddd"
   license "GPL-3.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "733b234d2827f03ab966f65b9a549585667d239a4e12daf2043df0ab21125af4"
+  end
+
   head do
     url "https://github.com/mobile-shell/mosh.git", branch: "master"
 
