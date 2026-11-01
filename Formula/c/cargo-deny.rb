@@ -6,6 +6,10 @@ class CargoDeny < Formula
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/EmbarkStudios/cargo-deny.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cef5e97939e77398b6b68bf5a8e6f1eab39adb11589c66818378fdef0f5ef6cc"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "rustup" => :test
