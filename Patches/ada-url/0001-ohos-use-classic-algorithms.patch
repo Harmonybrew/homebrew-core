@@ -1,0 +1,92 @@
+diff -ruN a/include/ada/url_pattern-inl.h b/include/ada/url_pattern-inl.h
+--- a/include/ada/url_pattern-inl.h	2026-07-27 20:10:09.000000000 +0000
++++ b/include/ada/url_pattern-inl.h	2026-10-29 09:03:40.948868860 +0000
+@@ -156,7 +156,7 @@
+ 
+   // Detect pattern type early to potentially skip expensive regex compilation
+   const auto has_regexp = [](const auto& part) { return part.is_regexp(); };
+-  const bool has_regexp_groups = std::ranges::any_of(*part_list, has_regexp);
++  const bool has_regexp_groups = std::any_of(part_list->begin(), part_list->end(), has_regexp);
+ 
+   url_pattern_component_type component_type =
+       url_pattern_component_type::REGEXP;
+diff -ruN a/include/ada/url_pattern_helpers-inl.h b/include/ada/url_pattern_helpers-inl.h
+--- a/include/ada/url_pattern_helpers-inl.h	2026-07-27 20:10:09.000000000 +0000
++++ b/include/ada/url_pattern_helpers-inl.h	2026-10-29 09:03:40.949868876 +0000
+@@ -685,8 +685,9 @@
+   }
+   // If the result of running is a duplicate name given parser and name is
+   // true, then throw a TypeError.
+-  if (std::ranges::any_of(
+-          parts, [&name](const auto& part) { return part.name == name; })) {
++  if (std::any_of(
++          parts.begin(), parts.end(),
++          [&name](const auto& part) { return part.name == name; })) {
+     return errors::type_error;
+   }
+   // Let encoded prefix be the result of running parser's encoding callback
+diff -ruN a/include/ada/url_search_params-inl.h b/include/ada/url_search_params-inl.h
+--- a/include/ada/url_search_params-inl.h	2026-07-27 20:10:09.000000000 +0000
++++ b/include/ada/url_search_params-inl.h	2026-10-29 09:03:40.947868844 +0000
+@@ -82,8 +82,9 @@
+ 
+ inline std::optional<std::string_view> url_search_params::get(
+     const std::string_view key) {
+-  auto entry = std::ranges::find_if(
+-      params, [&key](const auto& param) { return param.first == key; });
++  auto entry = std::find_if(
++      params.begin(), params.end(),
++      [&key](const auto& param) { return param.first == key; });
+ 
+   if (entry == params.end()) {
+     return std::nullopt;
+@@ -106,14 +107,16 @@
+ }
+ 
+ inline bool url_search_params::has(const std::string_view key) noexcept {
+-  auto entry = std::ranges::find_if(
+-      params, [&key](const auto& param) { return param.first == key; });
++  auto entry = std::find_if(
++      params.begin(), params.end(),
++      [&key](const auto& param) { return param.first == key; });
+   return entry != params.end();
+ }
+ 
+ inline bool url_search_params::has(std::string_view key,
+                                    std::string_view value) noexcept {
+-  auto entry = std::ranges::find_if(params, [&key, &value](const auto& param) {
++  auto entry = std::find_if(params.begin(), params.end(),
++                            [&key, &value](const auto& param) {
+     return param.first == key && param.second == value;
+   });
+   return entry != params.end();
+@@ -127,8 +130,8 @@
+     auto value = ada::unicode::percent_encode(params[i].second, character_set);
+ 
+     // Performance optimization: Move this inside percent_encode.
+-    std::ranges::replace(key, ' ', '+');
+-    std::ranges::replace(value, ' ', '+');
++    std::replace(key.begin(), key.end(), ' ', '+');
++    std::replace(value.begin(), value.end(), ' ', '+');
+ 
+     if (i != 0) {
+       out += "&";
+@@ -144,7 +147,7 @@
+                                    const std::string_view value) {
+   const auto find = [&key](const auto& param) { return param.first == key; };
+ 
+-  auto it = std::ranges::find_if(params, find);
++  auto it = std::find_if(params.begin(), params.end(), find);
+ 
+   if (it == params.end()) {
+     params.emplace_back(key, value);
+@@ -170,7 +173,8 @@
+ inline void url_search_params::sort() {
+   // Keys are expected to be valid UTF-8, but percent_decode can produce
+   // arbitrary byte sequences. Handle truncated/invalid sequences gracefully.
+-  std::ranges::stable_sort(params, [](const key_value_pair& lhs,
++  std::stable_sort(params.begin(), params.end(),
++                   [](const key_value_pair& lhs,
+                                       const key_value_pair& rhs) {
+     size_t i = 0, j = 0;
+     uint32_t low_surrogate1 = 0, low_surrogate2 = 0;
