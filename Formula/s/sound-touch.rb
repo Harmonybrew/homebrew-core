@@ -5,6 +5,10 @@ class SoundTouch < Formula
   sha256 "35d404e6e8c2ebd12fb4000da6fadd75c99e37eed2126a04721828c11c0377ec"
   license "LGPL-2.1-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d4f70502508fba768803b91793d4351bbdd59a630ec16fcda79675c1462c757"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
