@@ -11,6 +11,10 @@ class ReconNg < Formula
   sha256 "18d05030b994c9b37f624628251d3376d590f3d1eec155f67aca88fa5f3490cc"
   license "GPL-3.0-only"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e98afa8d2b3e3241473b39498bbfe8669c4ee19d9071a465b69cc79fd7344b12"
+  end
+
   depends_on "rust" => :build # for dnspython > uv_build > maturin
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
