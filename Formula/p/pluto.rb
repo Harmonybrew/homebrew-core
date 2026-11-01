@@ -6,6 +6,10 @@ class Pluto < Formula
   license "Apache-2.0"
   head "https://github.com/FairwindsOps/pluto.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "46113b1cae47a85fa09987b720fb8802e2be1be99865f1e0bebbde1cd1f34b5c"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
