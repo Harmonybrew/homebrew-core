@@ -10,6 +10,10 @@ class Composer < Formula
     regex(%r{href=.*?/v?(\d+(?:\.\d+)+)/composer\.phar}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ca71764e209c2d54e9cff5bf9ff0c855f8f9c41888597b709e37c3f45d7264f"
+  end
+
   depends_on "php"
 
   # Keg-relocation breaks the formula when it replaces the prefix with a non-default value
