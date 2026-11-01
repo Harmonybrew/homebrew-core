@@ -5,6 +5,10 @@ class Q < Formula
   sha256 "1f56ebfb93fd380dee734cca9227149de2491c49db7b2c0f21019fd463081e4c"
   license "GPL-3.0-only"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1b8e251b485609c5a3d275af9fb9bd0954762d12283d05aa3e565fadf0506d8"
+  end
+
   depends_on "go" => :build
 
   allow_network_access! :test
