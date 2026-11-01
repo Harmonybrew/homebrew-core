@@ -6,6 +6,10 @@ class TRec < Formula
   license "GPL-3.0-only"
   head "https://github.com/sassman/t-rec-rs.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c35047ac083abbfb5875ab4459e8768355ffcc0794d525611869442a4f8ea2f5"
+  end
+
   depends_on "rust" => :build
   depends_on "imagemagick"
 
