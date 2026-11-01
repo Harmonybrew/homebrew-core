@@ -14,7 +14,7 @@ class Reuse < Formula
   head "https://github.com/fsfe/reuse-tool.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d29d963a2c3707ad85f7559ffdbd2a386293bb1e93cf2b0f0911199de270a9b9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8645d59c87301b65af53ef7a525a7b7d195aa3b1e795774035dec1ece0d1f02"
   end
 
   depends_on "python@3.14"
