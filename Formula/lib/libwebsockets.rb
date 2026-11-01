@@ -1,10 +1,9 @@
 class Libwebsockets < Formula
   desc "C websockets server library"
   homepage "https://github.com/warmcat/libwebsockets"
-  url "https://github.com/warmcat/libwebsockets/archive/refs/tags/v5.0.0.tar.gz"
-  sha256 "f853c6582101cfcee3a5a9e28ae92ab19d9735c5f31f0bb2e9794b5106123962"
+  url "https://github.com/warmcat/libwebsockets/archive/refs/tags/v5.1.0.tar.gz"
+  sha256 "9acbba00aaa9e6178ae09c6f920d95449b527c1417e81d2cdd4103bc6d64d13f"
   license "MIT"
-  revision 2
   compatibility_version 6
   head "https://github.com/warmcat/libwebsockets.git", branch: "main"
 
@@ -14,7 +13,7 @@ class Libwebsockets < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8af506a969b3fc2bd2329fa09b06c1dc2d5c29c08407ee394b961d5123fee78a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ee0ec30afffadd02608cb1804308884b5820bbca787d59b5795e7b0d311b062"
   end
 
   depends_on "cmake" => :build
