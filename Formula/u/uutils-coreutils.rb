@@ -11,6 +11,10 @@ class UutilsCoreutils < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb8f966713b20ba95947dd9c0aca5b557842068b357aaca120465966884a85c2"
+  end
+
   depends_on "rust" => :build
   depends_on "sphinx-doc" => :build
 
