@@ -6,6 +6,10 @@ class Tuxedo < Formula
   license "MIT"
   head "https://github.com/webstonehq/tuxedo.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "47d4b920f94f70e78a0b5477fb99253323d772041cb3bb124e105c62bbba7f5e"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
