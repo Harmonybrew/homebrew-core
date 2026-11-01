@@ -5,6 +5,10 @@ class Gifski < Formula
   sha256 "c9711473615cb20d7754e8296621cdd95cc068cb04b640f391cd71f8787b692c"
   license "AGPL-3.0-only"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b64305225e7ca88878655c8307ef1da44b368c59fe971823a90c244f018532e"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "ffmpeg"
