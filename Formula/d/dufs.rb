@@ -5,6 +5,10 @@ class Dufs < Formula
   sha256 "bab9d4fa1654adc6c88523b61bb8697f575334248cf554282e1f87e2329c0569"
   license any_of: ["Apache-2.0", "MIT"]
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "02b41993c9eda22950c92daded549025f00b05fd2ef50557afb66dc38722f068"
+  end
+
   depends_on "rust" => :build
 
   allow_network_access! :test
