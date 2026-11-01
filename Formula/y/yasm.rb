@@ -18,6 +18,10 @@ class Yasm < Formula
     regex(/href=["']?yasm[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "25720647a79fa5bc37ed77cd83a1aac479a74bf9aa8d3bda8d4e383097ba773d"
+  end
+
   head do
     url "https://github.com/yasm/yasm.git", branch: "master"
 
