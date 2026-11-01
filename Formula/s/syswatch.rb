@@ -6,6 +6,10 @@ class Syswatch < Formula
   license "MIT"
   head "https://github.com/matthart1983/syswatch.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "195051033baa775ac6ea1bcdd63f44c2bc36f912a2162a16e00d3d5b37081342"
+  end
+
   depends_on "rust" => :build
 
   on_macos do
