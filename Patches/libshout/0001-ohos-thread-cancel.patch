@@ -1,0 +1,14 @@
+--- a/src/common/thread/thread.c	2021-09-14 14:26:17.000000000 +0000
++++ b/src/common/thread/thread.c	2026-10-29 16:27:35.519321988 +0000
+@@ -661,7 +661,10 @@
+     LOG_INFO4("Added thread %d [%s] started at [%s:%d]", thread->thread_id, thread->name, thread->file, thread->line);
+ #endif
+ 
+-#ifndef __ANDROID__
++#if !defined(__ANDROID__) && !defined(__OHOS__)
++    /* OpenHarmony's musl-based libc does not implement the POSIX thread
++     * cancellation API.  libshout never cancels a thread, so leaving the
++     * default cancel state untouched is sufficient. */
+     pthread_setcancelstate (PTHREAD_CANCEL_ENABLE, NULL);
+ #endif
+ 
