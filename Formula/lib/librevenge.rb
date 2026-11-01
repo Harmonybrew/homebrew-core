@@ -11,6 +11,10 @@ class Librevenge < Formula
     regex(%r{url=.*?/librevenge[._-]v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a558e90cb85fe2fd87efe13b3e98781709771eb56026fede06fc7d23a06aeb98"
+  end
+
   depends_on "boost" => :build
   depends_on "pkgconf" => :build
 
