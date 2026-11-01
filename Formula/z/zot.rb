@@ -6,6 +6,10 @@ class Zot < Formula
   license "MIT"
   head "https://github.com/patriceckhart/zot.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6cc605bcad7fb03e6ed69f6b3d65b515eae1629153b68980b50cbc52bcc8ddc7"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
