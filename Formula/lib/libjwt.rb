@@ -11,6 +11,10 @@ class Libjwt < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "227d31b87ce75169fa809db1eb1b1fea87b77ee53fac40466220ee6ba64655ab"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "jansson"
