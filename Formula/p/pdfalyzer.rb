@@ -8,6 +8,10 @@ class Pdfalyzer < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/michelcrypt4d4mus/pdfalyzer.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0262111028a13628e6cba24d6baa20b22c972154d0d5a4af83d1e4907dcf9f29"
+  end
+
   depends_on "pillow"
   depends_on "python@3.15"
   depends_on "yara"
