@@ -1,8 +1,8 @@
 class Xray < Formula
   desc "Platform for building proxies to bypass network restrictions"
   homepage "https://xtls.github.io/"
-  url "https://github.com/XTLS/Xray-core/archive/refs/tags/v26.10.29.tar.gz"
-  sha256 "ee22c6f21855f70a52e19bff02fa71f4b28ce071d83ff9154fafcaa0f315a642"
+  url "https://github.com/XTLS/Xray-core/archive/refs/tags/v26.10.31.tar.gz"
+  sha256 "be44f95d497ad4ba6e9d1dcfbbd71e8e51f812aff077d4c15c9947eff5e3046a"
   license all_of: ["MPL-2.0", "CC-BY-SA-4.0"]
   head "https://github.com/XTLS/Xray-core.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Xray < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f7e16d462950f50a22293d3de4bc520e7c7e0b8496adf5e5abe5b16447cd60a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "da6491da76ab33bf25c01dbae2269c8bc0df18c047926c447dcddac5c5aa5df6"
   end
 
   depends_on "go" => :build
