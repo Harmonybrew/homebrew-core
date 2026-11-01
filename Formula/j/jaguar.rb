@@ -12,8 +12,7 @@ class Jaguar < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b720fd10d0138a070099dac9bea2222ad98bf178912ff9b441aa0dc09eb9949"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "049d8f4c141e7e73c557c715b8525ad91a8d92b0214c72701f3b98d4bcbeddfd"
   end
 
   depends_on "go" => :build
