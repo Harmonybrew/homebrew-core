@@ -10,6 +10,10 @@ class Bootloadhid < Formula
     regex(/href=.*?bootloadHID[._-]v?(\d{4}-\d{1,2}-\d{1,2})\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3cb46cfbf54747156dc3bdfdfbd05dade4c526136f05b89994cbe5888956e07"
+  end
+
   depends_on "libusb-compat"
 
   def install
