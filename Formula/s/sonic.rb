@@ -5,6 +5,10 @@ class Sonic < Formula
   sha256 "9cf63d9500286aeb77739e0ba441f0aeaf8fbaf8697fe93b2a7c4488285adc7f"
   license "MPL-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "592746018e15e980cdc22d712be41b43780d68eee9fd741ebc463540eedb24cb"
+  end
+
   depends_on "rust" => :build
 
   if OS.ohos?
