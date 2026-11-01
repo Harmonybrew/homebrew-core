@@ -6,6 +6,10 @@ class Rsgain < Formula
   license "BSD-2-Clause"
   head "https://github.com/complexlogic/rsgain.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b9869f613ad75cec8a7bc37dcc1251121f4c9e5aabae73ffda382e266ad9422b"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "ffmpeg"
