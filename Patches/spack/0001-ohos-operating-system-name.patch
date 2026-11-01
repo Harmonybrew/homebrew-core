@@ -1,0 +1,16 @@
+diff --git a/lib/spack/spack/operating_systems/linux_distro.py b/lib/spack/spack/operating_systems/linux_distro.py
+index 14a945f..84f8a0f 100644
+--- a/lib/spack/spack/operating_systems/linux_distro.py
++++ b/lib/spack/spack/operating_systems/linux_distro.py
+@@ -56,4 +56,11 @@ def __init__(self):
+         else:
+             version = version[0]
+ 
++        # OpenHarmony does not ship /etc/os-release, so distro.id() returns an
++        # empty string. Use an explicit OS name instead of emitting an empty
++        # field, which makes architecture specs such as
++        # "platform=linux os= target=aarch64" fail to parse.
++        if not distname:
++            distname = "ohos"
++
+         super().__init__(distname, version)
