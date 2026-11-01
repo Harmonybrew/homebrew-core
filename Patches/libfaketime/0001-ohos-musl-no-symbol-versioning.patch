@@ -1,0 +1,60 @@
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -129,6 +129,16 @@
+ IS_ANDROID := true
+ endif
+ 
++# OpenHarmony uses musl libc, which does not support glibc-style symbol
++# versioning. Detect the OHOS target so the glibc version script is skipped.
++ifneq ($(filter ohos%,$(subst -, ,$(CC))),)
++IS_OHOS := true
++endif
++
++ifeq ($(shell $(CC) -dM -E - < /dev/null | grep -c "__OHOS__"),1)
++IS_OHOS := true
++endif
++
+ ifeq ($(shell $(CC) -v 2>&1 | grep -c "clang version"), 1)
+ COMPILER := clang
+ else
+@@ -159,9 +169,11 @@
+ LDFLAGS += $(FAKETIME_LINK_FLAGS)
+ ifneq ($(PLATFORM),SunOS)
+ ifndef IS_ANDROID
++ifndef IS_OHOS
+ LDFLAGS += -Wl,--version-script=libfaketime.map
+ endif
+ endif
++endif
+ 
+ ifdef IS_ANDROID
+ LDADD += -ldl -lm
+--- a/src/libfaketime.c
++++ b/src/libfaketime.c
+@@ -3005,7 +3005,7 @@
+   return result;
+ }
+ 
+-#ifdef __ANDROID__
++#if defined(__ANDROID__) || defined(__OHOS__)
+ int timer_settime(timer_t timerid, int flags,
+       const struct itimerspec *new_value,
+       struct itimerspec *old_value)
+@@ -3020,7 +3020,7 @@
+     timer_t_or_int temp;
+     temp.timer_t_member = timerid;
+     return (timer_settime_common(temp, flags, new_value, old_value,
+-            FT_COMPAT_GLIBC_2_3_3, TIMER_ABSTIME));
++            FT_COMPAT_GLIBC_2_3_3, TIMER_ABSTIME, CLOCK_REALTIME));
+   }
+ }
+ 
+@@ -5226,7 +5226,7 @@
+   return pthread_cond_timedwait_common(cond, mutex, abstime, FT_COMPAT_GLIBC_2_3_2);
+ }
+ 
+-#ifdef __ANDROID__
++#if defined(__ANDROID__) || defined(__OHOS__)
+ int pthread_cond_timedwait(pthread_cond_t *cond, pthread_mutex_t *mutex, const struct timespec *abstime)
+ {
+   return pthread_cond_timedwait_common(cond, mutex, abstime, FT_COMPAT_GLIBC_2_3_2);
