@@ -11,6 +11,10 @@ class Cfitsio < Formula
     regex(/href=.*?cfitsio[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8feaea51797e91aee6ab54a1244a18c758a151059c1906ff307f6fc49986b17"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :test
 
