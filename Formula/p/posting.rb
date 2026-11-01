@@ -20,6 +20,10 @@ class Posting < Formula
     depends_on "tree-sitter" => :no_linkage
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d2c4e98bc7411762d70b4ccf81a78d2c5529deb7d15777c453f9c2f2b11ecb3b"
+  end
+
   head do
     url "https://github.com/darrenburns/posting.git", branch: "main"
     depends_on "go" => :build
