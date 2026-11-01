@@ -1,0 +1,22 @@
+diff --git a/src/common/freq.c b/src/common/freq.c
+index fecc720..fbfd032 100644
+--- a/src/common/freq.c
++++ b/src/common/freq.c
+@@ -89,11 +89,17 @@ int measure_freq_iters(uint64_t iters, uint32_t core, double* freq) {
+ 
+   fd = perf_event_open(&pe, pid, core, -1, 0);
+   if (fd == -1) {
++#ifdef __OHOS__
++    // OHOS does not allow unprivileged processes to use perf_event_open.
++    // Do not treat that as a fatal error; the frequency stays unknown.
++    printWarn("perf_event_open is unavailable on OHOS: %s", strerror(errno));
++#else
+     perror("perf_event_open");
+     if (errno == EPERM || errno == EACCES) {
+       printErr("You may not have permission to collect stats.\n"\
+       "Consider tweaking /proc/sys/kernel/perf_event_paranoid or running as root");
+     }
++#endif
+     return -1;
+   }
+ 
