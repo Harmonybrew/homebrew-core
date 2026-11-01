@@ -10,6 +10,10 @@ class Rumdl < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "11c1f44cafdffd35e87e28a9b9c2cf66908c6104e17fe39250340d5a88b31914"
+  end
+
   depends_on "rust" => :build
 
   if OS.ohos?
