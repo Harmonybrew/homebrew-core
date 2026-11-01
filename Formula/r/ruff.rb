@@ -6,6 +6,10 @@ class Ruff < Formula
   license "MIT"
   head "https://github.com/astral-sh/ruff.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "de4a7445b0b0989da8ec0e01c8ae174e766e4b357428f2754a7a40c726f692c5"
+  end
+
   depends_on "rust" => :build
 
   if OS.ohos?
