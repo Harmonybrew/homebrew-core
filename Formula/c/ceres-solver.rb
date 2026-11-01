@@ -26,6 +26,10 @@ class CeresSolver < Formula
     regex(/href=.*?ceres-solver[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "39a6d8b2426ab1bae036e62fa1b3e033c46173de8ebdc940f454a4c285780a68"
+  end
+
   head do
     url "https://ceres-solver.googlesource.com/ceres-solver.git", branch: "master"
 
