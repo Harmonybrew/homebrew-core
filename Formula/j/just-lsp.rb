@@ -6,6 +6,10 @@ class JustLsp < Formula
   license "CC0-1.0"
   head "https://github.com/terror/just-lsp.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "23118e7b40a28b4bf9b202a926980bbfed6883766b4b7986a8b5a0a976152da8"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
