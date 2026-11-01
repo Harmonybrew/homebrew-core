@@ -10,6 +10,10 @@ class Sponge < Formula
     formula "moreutils"
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1349261544b0b1b75e3951006fe85bde37898c11fbf60480dfb12b2a2d2104f"
+  end
+
   conflicts_with "moreutils", because: "both install a `sponge` executable"
 
   def install
