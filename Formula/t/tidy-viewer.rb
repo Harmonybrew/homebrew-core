@@ -12,6 +12,10 @@ class TidyViewer < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0523ac6011a980bab633e9c750a103e51682b9b33cded6842fd0a7dd5208930b"
+  end
+
   depends_on "rust" => :build
 
   conflicts_with "television", because: "both install `tv` binaries"
