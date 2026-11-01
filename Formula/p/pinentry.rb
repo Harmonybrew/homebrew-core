@@ -12,6 +12,10 @@ class Pinentry < Formula
     regex(/href=.*?pinentry[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb06f4d684a6eb8cb0a7b20b2be22b9813caa464dae02d7a26e8b06e0b6ac42b"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "libassuan"
   depends_on "libgpg-error"
