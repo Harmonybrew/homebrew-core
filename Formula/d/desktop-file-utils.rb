@@ -5,6 +5,10 @@ class DesktopFileUtils < Formula
   sha256 "4401d4e231d842c2de8242395a74a395ca468cd96f5f610d822df33594898a70"
   license "GPL-2.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5298ae719394562dee91bf4a875cc1a978cc4ac2062b10512e4c2c0ec0b1793"
+  end
+
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
