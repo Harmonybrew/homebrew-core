@@ -6,6 +6,10 @@ class Zeroclaw < Formula
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/zeroclaw-labs/zeroclaw.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1cfe152393cc1dd5c899b3663450fc664536b385ad268fdfba229d673a232f4f"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
