@@ -8,6 +8,10 @@ class SnowflakeCli < Formula
   license "Apache-2.0"
   head "https://github.com/snowflakedb/snowflake-cli.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "146f796705cac0f9c95cb59e17e9485e724877b407c573dceec02bcd6070f6a6"
+  end
+
   depends_on "protobuf" => :build
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
