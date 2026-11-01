@@ -10,6 +10,10 @@ class Fio < Formula
     regex(/^fio[._-]v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f9016fd515d4ca7764ba931cc526ac7b1c15703e1880dc162459a2e62eb0346"
+  end
+
   on_linux do
     depends_on "zlib-ng-compat"
   end
