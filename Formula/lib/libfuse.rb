@@ -10,6 +10,10 @@ class Libfuse < Formula
   compatibility_version 1
   head "https://github.com/libfuse/libfuse.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0918d27de04aafd8208880f16d1776ef0200a40716a291f9364572cbe3b7cf1"
+  end
+
   # OpenHarmony's musl-based libc provides neither pthread_cancel() nor
   # pthread_setcancelstate().  The patch makes the multi-threaded loop and the
   # LRU prune thread shut down cooperatively instead of by asynchronous
