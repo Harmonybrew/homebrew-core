@@ -1,0 +1,39 @@
+class Lune < Formula
+  desc "Standalone Luau script runtime"
+  homepage "https://lune-org.github.io/docs"
+  url "https://github.com/lune-org/lune/archive/refs/tags/v0.11.1.tar.gz"
+  sha256 "d1cde4a4bb82385d7cfa964b9910cc2bac85273a8088471a50f0223838fbd39c"
+  license "MPL-2.0"
+
+  depends_on "cmake" => :build
+  depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
+  def install
+    if OS.ohos?
+      # OHOS: aws-lc-sys's CPU jitter entropy source refuses optimized builds,
+      # but cargo's size-optimized release profile forces -Oz into its CMake
+      # build. Disable this optional extra entropy source on OHOS.
+      ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
+      # OHOS ships libc++ instead of libstdc++, but luau0-src defaults to
+      # libstdc++ for non-Android Unix targets.
+      ENV["CXXSTDLIB"] = "c++"
+      # Luau's code generator uses __clear_cache, which the OHOS SDK provides
+      # through its compiler builtins archive rather than libc.
+      builtins = Utils.safe_popen_read("clang", "--print-libgcc-file-name").strip
+      ENV.append "RUSTFLAGS", "-L #{File.dirname(builtins)} -C link-arg=-l:libclang_rt.builtins.a"
+    end
+
+    system "cargo", "install", "--all-features", *std_cargo_args(path: "crates/lune")
+  end
+
+  test do
+    (testpath/"test.lua").write("print(2 + 2)")
+    assert_equal "4", shell_output("#{bin}/lune run test.lua").chomp
+  end
+end
