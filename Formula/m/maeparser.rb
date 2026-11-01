@@ -6,6 +6,10 @@ class Maeparser < Formula
   license "MIT"
   head "https://github.com/schrodinger/maeparser.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "910dc8d10e6ecc678dba91b0358db14824e54811fe32fd47a439000e2d6f6e6a"
+  end
+
   depends_on "cmake" => :build
   depends_on "boost"
 
