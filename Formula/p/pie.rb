@@ -5,6 +5,10 @@ class Pie < Formula
   sha256 "34a1315073b6089d4cdf4cc5a8295ecc6d36cfde683ef785582f7da0d74f127b"
   license "BSD-3-Clause"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f17cceedc4d02ccef46bf1d0af635753f259da769b03f4610025728d0ed5b442"
+  end
+
   depends_on "pkgconf" => :test
   depends_on "re2c" => :test
   depends_on "php"
