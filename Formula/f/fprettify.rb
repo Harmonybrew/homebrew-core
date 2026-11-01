@@ -8,6 +8,10 @@ class Fprettify < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/fortran-lang/fprettify.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2b9c68d0aa213584f23b03ee3344285b7898ead20ce3514a48fbc3d5f9c2995"
+  end
+
   depends_on "gcc" => :test
   depends_on "python@3.15"
 
