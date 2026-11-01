@@ -13,6 +13,10 @@ class Nzbget < Formula
     patch :DATA
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "690798cf39868ac37bac5ef622b573fa66a3bcdf9b0fa730e89cb36dc28b4b8a"
+  end
+
   depends_on "cmake" => :build
   depends_on "boost"
   depends_on "openssl@4"
