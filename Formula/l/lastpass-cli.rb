@@ -6,6 +6,10 @@ class LastpassCli < Formula
   license "GPL-2.0-or-later" => { with: "openvpn-openssl-exception" }
   head "https://github.com/lastpass/lastpass-cli.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2838fce63814a62da4861bbe42d0aeefd4c97f534e2bb8af96f18b3cfeed53c1"
+  end
+
   depends_on "asciidoc" => :build
   depends_on "cmake" => :build
   depends_on "docbook-xsl" => :build
