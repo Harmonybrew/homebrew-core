@@ -6,6 +6,10 @@ class AbAv1 < Formula
   license "MIT"
   head "https://github.com/alexheretic/ab-av1.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "71f37530b6c22a72f4d84a57add1eba1919bc92bf98e2ec33472de5cf1c23361"
+  end
+
   depends_on "rust" => :build
   depends_on "ffmpeg"
 
