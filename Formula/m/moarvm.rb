@@ -10,6 +10,10 @@ class Moarvm < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d80f099d17f3e0687cc920f05cb878b1b2c2cd872588450505538e9d2386d77"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "libtommath"
   depends_on "mimalloc"
