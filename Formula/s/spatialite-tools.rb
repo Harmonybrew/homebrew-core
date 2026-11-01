@@ -10,6 +10,10 @@ class SpatialiteTools < Formula
     regex(/href=.*?spatialite-tools[._-]v?(\d+(?:\.\d+)+[a-z]?)\.(?:t|zip)/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86b79013d03a747207d9eb2834d981f14b617e06a46f72aa912f49828e58d038"
+  end
+
   depends_on "pkgconf" => :build
 
   depends_on "libspatialite"
