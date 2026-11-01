@@ -1,0 +1,19 @@
+--- a/configure
++++ b/configure
+@@ -15252,9 +15252,15 @@
+ 
+ case "$host" in
+ *-*-linux*)
+-    have_linux=true
++    # OpenHarmony reports a Linux target triple but does not provide the
++    # FireWire kernel interfaces; only the libusb backend is usable there.
++    if $CC -dM -E - </dev/null 2>/dev/null | grep -q __OHOS__; then
++        have_linux=false
++    else
++        have_linux=true
+ 
+ $as_echo "#define HAVE_LINUX /**/" >>confdefs.h
++    fi
+ 
+     # Check for the new version of libraw1394 first since they might have both
+     # installed and we want to use the newest version
