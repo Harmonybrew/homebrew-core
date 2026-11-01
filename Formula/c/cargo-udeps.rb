@@ -5,6 +5,10 @@ class CargoUdeps < Formula
   sha256 "c50b60817cf112fb8cfd4272bbdd3c342947c72aeb60435c87d45d197da96e77"
   license any_of: ["Apache-2.0", "MIT"]
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e13b401a4b5b57668c606de0d66707c6374ad04dc1e1ca8d12e38342e31d6fe"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "rustup" => :test
