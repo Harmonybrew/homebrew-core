@@ -1,0 +1,73 @@
+diff -ruN a/Cargo.toml b/Cargo.toml
+--- a/Cargo.toml	2024-09-27 03:46:03.000000000 +0000
++++ b/Cargo.toml	2026-10-31 11:26:32.866321944 +0000
+@@ -27,12 +27,14 @@
+ termion = "2.0"
+ error-chain = "0.12"
+ unicode-segmentation = "1.10"
+-cli-clipboard = "0.4"
+ yaml-rust = "0.4"
+ smallvec = "1.11"
+ lazy_static = "1.4"
+ mio = "0.6"
+ 
++[target.'cfg(not(target_env = "ohos"))'.dependencies]
++cli-clipboard = "0.4"
++
+ [dependencies.signal-hook]
+ version = "0.1"
+ features = ["mio-support"]
+diff -ruN a/src/models/application/clipboard.rs b/src/models/application/clipboard.rs
+--- a/src/models/application/clipboard.rs	2024-09-27 03:46:03.000000000 +0000
++++ b/src/models/application/clipboard.rs	2026-10-31 11:26:32.871322027 +0000
+@@ -1,6 +1,13 @@
+ use crate::errors::*;
++#[cfg(not(target_env = "ohos"))]
+ use cli_clipboard::{ClipboardContext, ClipboardProvider};
+ 
++// OHOS has no X11/Wayland clipboard service, so keep copies in-app only.
++#[cfg(target_env = "ohos")]
++type SystemClipboard = ();
++#[cfg(not(target_env = "ohos"))]
++type SystemClipboard = ClipboardContext;
++
+ /// In-app content can be captured in both regular and full-line selection
+ /// modes. This type describes the structure of said content, based on the
+ /// context in which it was captured. When OS-level clipboard contents are
+@@ -18,7 +25,7 @@
+ /// in scenarios where it differs from the in-app equivalent).
+ pub struct Clipboard {
+     content: ClipboardContent,
+-    system_clipboard: Option<ClipboardContext>,
++    system_clipboard: Option<SystemClipboard>,
+ }
+ 
+ impl Default for Clipboard {
+@@ -30,6 +37,9 @@
+ impl Clipboard {
+     pub fn new() -> Clipboard {
+         // Initialize and keep a reference to the system clipboard.
++        #[cfg(target_env = "ohos")]
++        let system_clipboard: Option<SystemClipboard> = None;
++        #[cfg(not(target_env = "ohos"))]
+         let system_clipboard = match ClipboardProvider::new() {
+             Ok(clipboard) => Some(clipboard),
+             Err(_) => None,
+@@ -46,6 +56,9 @@
+     /// be saved to the in-app clipboard as inline data and returned instead.
+     pub fn get_content(&mut self) -> &ClipboardContent {
+         // Check the system clipboard for newer content.
++        #[cfg(target_env = "ohos")]
++        let new_content = None;
++        #[cfg(not(target_env = "ohos"))]
+         let new_content = match self.system_clipboard {
+             Some(ref mut clipboard) => {
+                 match clipboard.get_contents() {
+@@ -90,6 +103,7 @@
+         self.content = content;
+ 
+         // Update the system clipboard.
++        #[cfg(not(target_env = "ohos"))]
+         match self.content {
+             ClipboardContent::Inline(ref app_content)
+             | ClipboardContent::Block(ref app_content) => {
