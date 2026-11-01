@@ -11,6 +11,10 @@ class GitGraph < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8576700f248ed87e7951884a9302cd562cd9c3477e0c260654d2edd4b897c638"
+  end
+
   depends_on "rust" => :build
 
   on_linux do
