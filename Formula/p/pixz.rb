@@ -6,6 +6,10 @@ class Pixz < Formula
   license "BSD-2-Clause"
   head "https://github.com/vasi/pixz.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e36356727e2914da06c9aeb19f14aed0a51fa1800faafb85cfa25ec80b85b64d"
+  end
+
   depends_on "asciidoc" => :build
   depends_on "docbook-xsl" => :build
   depends_on "pkgconf" => :build
