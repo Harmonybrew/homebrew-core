@@ -6,6 +6,10 @@ class Libjaylink < Formula
   license "GPL-2.0-or-later"
   head "https://gitlab.zapb.de/libjaylink/libjaylink.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a5cd1e6d3e0f4d62463a05a4670a4a801b8487505c892d587420bb2d609a7ad"
+  end
+
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
