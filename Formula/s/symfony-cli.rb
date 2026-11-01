@@ -5,6 +5,10 @@ class SymfonyCli < Formula
   sha256 "5cb2eb468eb90501519395d24f2023ed19cb1b49299124eeba2516335b2510d2"
   license "AGPL-3.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "127a101c17429131cf3828e07191a34ca06eafffb311257b77973300f456df47"
+  end
+
   depends_on "go" => :build
   depends_on "composer" => :test
 
