@@ -6,6 +6,10 @@ class Prek < Formula
   license "MIT"
   head "https://github.com/j178/prek.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b98fffb0acd9064b5b447cc1f672fef6b2f8479dc3a6692cf9e64c1efca8aaf5"
+  end
+
   depends_on "rust" => :build
 
   # HarmonyOS: reqwest pulls in rustls, whose default crypto provider aws-lc-rs
