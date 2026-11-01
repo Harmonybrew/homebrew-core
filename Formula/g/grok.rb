@@ -17,6 +17,10 @@ class Grok < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0a887ddfa85ee5bffa39ecdf596d89aa6aa6921b34926570ed7030607868a76"
+  end
+
   # Last release on 2011-10-28 and needs EOL `pcre`
   deprecate! date: "2026-01-11", because: :unmaintained
   disable! date: "2027-01-11", because: :unmaintained
