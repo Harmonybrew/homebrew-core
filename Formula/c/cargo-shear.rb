@@ -6,6 +6,10 @@ class CargoShear < Formula
   license "MIT"
   head "https://github.com/Boshen/cargo-shear.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c13dac711fde74c8e2cf6ebecee0bc9ba741b8dc8664f60d081bae9dc8126e7"
+  end
+
   depends_on "rust" => :build
   depends_on "rustup" => :test
 
