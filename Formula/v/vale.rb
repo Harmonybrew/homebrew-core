@@ -6,7 +6,7 @@ class Vale < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "99d0002a0130856b0cecfcf867ef032f9bedf0cd5e8baf8dc4b46b4d6c6c3dfe"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "899fdf063cbc2bb119f7596b9186ecdb274bac0a7c1c95bd0003fd341d949d2d"
   end
 
   depends_on "go" => :build
