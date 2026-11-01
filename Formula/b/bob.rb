@@ -1,17 +1,32 @@
 class Bob < Formula
   desc "Version manager for neovim"
   homepage "https://github.com/MordechaiHadad/bob"
-  url "https://github.com/MordechaiHadad/bob/archive/refs/tags/v4.2.0.tar.gz"
-  sha256 "eec4a76b145ab8cfb29cc4aa3fa668747050bd253f92667445583d19e9ea5aaa"
+  url "https://github.com/MordechaiHadad/bob/archive/refs/tags/v4.3.0.tar.gz"
+  sha256 "1f026e303bf79274da0ef2ad72ea5de3d3b75001fc17998437f9e3ce2ce87454"
   license "MIT"
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "f084676d1a586f482bd137a861b50852901a2179e0a881c62bde570c7ba16529"
   end
 
+  # OHOS: aws-lc-sys builds OHOS targets through CMake, which the OHOS
+  # build environment doesn't provide (upstream images have it preinstalled).
+  depends_on "cmake" => :build if OS.ohos?
   depends_on "rust" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
+    if OS.ohos?
+      # Its vendored jitterentropy needs -O0, which the OHOS superenv shim
+      # overrides, so opt out of building that entropy source.
+      ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
+    end
+
     system "cargo", "install", *std_cargo_args
 
     generate_completions_from_executable(bin/"bob", "complete")
