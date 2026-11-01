@@ -1,0 +1,77 @@
+--- a/lib/fuse_loop_mt.c
++++ b/lib/fuse_loop_mt.c
+@@ -138,9 +138,13 @@
+ 		int isforget = 0;
+ 		int res;
+ 
++#ifndef __OHOS__
+ 		pthread_setcancelstate(PTHREAD_CANCEL_ENABLE, NULL);
++#endif
+ 		res = fuse_session_receive_buf_internal(se, &w->fbuf, w->ch);
++#ifndef __OHOS__
+ 		pthread_setcancelstate(PTHREAD_CANCEL_DISABLE, NULL);
++#endif
+ 		if (res == -EINTR)
+ 			continue;
+ 		if (res <= 0) {
+@@ -409,8 +413,18 @@
+ 				 "fuse: session exited, terminating workers\n");
+ 
+ 		pthread_mutex_lock(&se->mt_lock);
++#ifndef __OHOS__
+ 		for (w = mt.main.next; w != &mt.main; w = w->next)
+ 			pthread_cancel(w->thread_id);
++#else
++		/*
++		 * OHOS's musl-based libc provides neither pthread_cancel() nor
++		 * pthread_setcancelstate().  The workers poll fuse_session_exited()
++		 * before each receive, so the exit flag set above makes them leave
++		 * once their current request has been handled.  Reap them with the
++		 * ordinary pthread_join() below instead of asynchronous cancellation.
++		 */
++#endif
+ 		pthread_mutex_unlock(&se->mt_lock);
+ 
+ 		while (mt.main.next != &mt.main)
+--- a/lib/fuse.c
++++ b/lib/fuse.c
+@@ -4982,7 +4982,16 @@
+ {
+ 	if (lru_enabled(f)) {
+ 		pthread_mutex_lock(&f->lock);
++#ifndef __OHOS__
+ 		pthread_cancel(f->prune_thread);
++#else
++		/*
++		 * OHOS has no pthread_cancel().  The node-pruning thread only sleeps
++		 * and scans the cache, so let the in-flight pass finish before it is
++		 * joined.  This mirrors the cooperative shutdown used by the
++		 * multi-threaded session loop.
++		 */
++#endif
+ 		pthread_mutex_unlock(&f->lock);
+ 		pthread_join(f->prune_thread, NULL);
+ 	}
+--- a/test/test_setattr.c
++++ b/test/test_setattr.c
+@@ -173,9 +173,20 @@
+     test_fs(fuse_opts.mountpoint);
+ 
+     /* Stop file system */
++#ifdef __OHOS__
++    /*
++     * OHOS has no pthread_cancel().  Ask the session to exit and unmount it,
++     * which makes the blocking read in the session thread return ENODEV, then
++     * reap the thread normally.
++     */
++    fuse_session_exit(se);
++    fuse_session_unmount(se);
++    assert(pthread_join(fs_thread, NULL) == 0);
++#else
+     assert(pthread_cancel(fs_thread) == 0);
+ 
+     fuse_session_unmount(se);
++#endif
+     assert(got_fh == 1);
+     fuse_remove_signal_handlers(se);
+     fuse_session_destroy(se);
