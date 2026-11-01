@@ -12,6 +12,10 @@ class Gperftools < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b1a99cd28329e098862264091d5c485de491687a0e445d0f60f4095da273e9c"
+  end
+
   head do
     url "https://github.com/gperftools/gperftools.git", branch: "master"
 
