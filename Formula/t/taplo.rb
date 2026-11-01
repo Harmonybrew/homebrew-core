@@ -17,6 +17,10 @@ class Taplo < Formula
     strategy :github_releases
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3dc3e4272fff811166f6173d805c9bbd4c6030ce6eae54a8cc1c183df885bfcf"
+  end
+
   depends_on "rust" => :build
 
   if OS.ohos?
