@@ -8,6 +8,10 @@ class Thefuck < Formula
   license "MIT"
   head "https://github.com/nvbn/thefuck.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f66c10fbeb5d25544cbef540b6a3b0ffa5f377ef7027cf9fec1ddb177dcf64c6"
+  end
+
   depends_on "python@3.15"
 
   resource "colorama" do
