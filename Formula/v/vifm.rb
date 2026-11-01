@@ -6,6 +6,10 @@ class Vifm < Formula
   license "GPL-2.0-or-later"
   head "https://github.com/vifm/vifm.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8cf84de45c3dfa14b179bd431d8cb7fae879ff09017f396e0b7c14a30cdf881e"
+  end
+
   depends_on "ncurses"
 
   uses_from_macos "mandoc" => :build
