@@ -1,0 +1,45 @@
+--- a/configure.ac
++++ b/configure.ac
+@@ -1372,7 +1372,9 @@
+ # GLIBC_VERSION is empty if a musl libc is used, so use the toolchain tuple
+ # in this case.
+ if test x$GLIBC_VERSION = x; then
+-    if $CC -dumpmachine | grep -q musl; then
++    # OpenHarmony uses a musl-derived libc but its compiler triple contains
++    # "ohos" rather than "musl", so accept both spellings here.
++    if $CC -dumpmachine | grep -Eq 'musl|ohos'; then
+         GLIBC_VERSION=musl
+     fi
+ fi
+--- a/configure
++++ b/configure
+@@ -9312,7 +9312,9 @@
+ # GLIBC_VERSION is empty if a musl libc is used, so use the toolchain tuple
+ # in this case.
+ if test x$GLIBC_VERSION = x; then
+-    if $CC -dumpmachine | grep -q musl; then
++    # OpenHarmony uses a musl-derived libc but its compiler triple contains
++    # "ohos" rather than "musl", so accept both spellings here.
++    if $CC -dumpmachine | grep -Eq 'musl|ohos'; then
+         GLIBC_VERSION=musl
+     fi
+ fi
+--- a/coregrind/vgdb.c
++++ b/coregrind/vgdb.c
+@@ -784,11 +784,12 @@
+ #if defined(VGPV_arm_linux_android) \
+     || defined(VGPV_x86_linux_android) \
+     || defined(VGPV_mips32_linux_android) \
+-    || defined(VGPV_arm64_linux_android)
+-      /* Android has no pthread_cancel. As it also does not have
+-         an invoker implementation, there is no need for cleanup action.
++    || defined(VGPV_arm64_linux_android) \
++    || defined(__OHOS__)
++      /* Android and OpenHarmony have no pthread_cancel. As they also do not
++         have an invoker implementation, there is no need for cleanup action.
+          So, we just do nothing. */
+-      DEBUG(1, "sigalrm received, no action on android\n");
++      DEBUG(1, "sigalrm received, no action on android/ohos\n");
+ #else
+       /* Note: we cannot directly invoke restore_and_detach : this must
+          be done by the thread that has attached.
