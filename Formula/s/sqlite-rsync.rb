@@ -12,6 +12,10 @@ class SqliteRsync < Formula
 
   no_autobump! because: :incompatible_version_format
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "71e7a9f476cd2c24c76873829ba121109009cc377eb1cf43eb30012d16ee77b7"
+  end
+
   uses_from_macos "tcl-tk" => :build
   uses_from_macos "sqlite" => :test
 
