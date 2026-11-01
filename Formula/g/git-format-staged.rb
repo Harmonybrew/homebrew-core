@@ -8,6 +8,10 @@ class GitFormatStaged < Formula
   license "MIT"
   head "https://github.com/hallettj/git-format-staged.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f64fa0ef62e107c18ba8631aad4f8a5fefd7132e4981e833ee848cbea46130f4"
+  end
+
   uses_from_macos "python"
 
   deny_network_access!
