@@ -7,7 +7,7 @@ class Envelope < Formula
   head "https://github.com/mattrighetti/envelope.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "13ac390b80d5ece8ddc9ea4eb31c9a9e31bd0b29a8af2b9f825e92a9ec85131f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26fa2dacf7fb794c3a61a12cf23015d6074758fec66ca8d659ab84946f4f16e4"
   end
 
   depends_on "pandoc" => :build
