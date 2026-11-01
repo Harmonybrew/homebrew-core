@@ -6,6 +6,10 @@ class SequoiaSq < Formula
   license "LGPL-2.0-or-later"
   head "https://gitlab.com/sequoia-pgp/sequoia-sq.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bfcfb3d62e6798942992afe2e50b7c5b281bd14da5755be0da9afc1412c76b42"
+  end
+
   depends_on "capnp" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
