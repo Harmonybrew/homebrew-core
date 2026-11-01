@@ -7,6 +7,10 @@ class Groff < Formula
   license "GPL-3.0-or-later"
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5a4ff7693afd8bff74156d539ec56f2bcdd2d184649c46f48ca74416818713e"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "ghostscript"
   depends_on "netpbm"
