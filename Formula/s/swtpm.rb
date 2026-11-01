@@ -5,6 +5,10 @@ class Swtpm < Formula
   sha256 "f61cf6f1e9bbcb4cefb30b70cafaf1c4df54c6961e65cfa63830e8ad0e220134"
   license "BSD-3-Clause"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "11949dfe9826f0777ce32226d4516cc2550c5b77a92caddad84bf7fd434c5c11"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "gawk" => :build
