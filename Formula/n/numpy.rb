@@ -9,6 +9,10 @@ class Numpy < Formula
   compatibility_version 1
   head "https://github.com/numpy/numpy.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f7c25cb8483f769b0d03f36ad8c9014d2994708ed6757c83f3ec684ad7bd6b49"
+  end
+
   depends_on "gcc" => :build # for gfortran
   depends_on "meson" => :build
   depends_on "ninja" => :build
