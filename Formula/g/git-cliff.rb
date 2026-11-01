@@ -5,6 +5,10 @@ class GitCliff < Formula
   sha256 "fbbb1f8ade8e9affeaacd632bedc94ac898fb726516f2f5a86d1bfba947635f4"
   license all_of: ["Apache-2.0", "MIT"]
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf805260ff4cc166a1e55ce3a0c884d467965fc13b1ef2793c1530fc92f11645"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "libgit2"
