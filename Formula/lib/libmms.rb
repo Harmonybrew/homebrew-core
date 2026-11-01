@@ -5,6 +5,10 @@ class Libmms < Formula
   sha256 "3c05e05aebcbfcc044d9e8c2d4646cd8359be39a3f0ba8ce4e72a9094bee704f"
   license "LGPL-2.1-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6323950e1cf1a851d803fe6b8e606075cede80463bc582660f31ba5347bc7fc"
+  end
+
   depends_on "pkgconf" => [:build, :test]
   depends_on "glib"
 
