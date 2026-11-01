@@ -1,0 +1,51 @@
+--- a/src/iperf_pthread.c
++++ b/src/iperf_pthread.c
+@@ -1,9 +1,10 @@
+ #include "iperf_config.h"
+ 
+-#if defined(HAVE_PTHREAD) && defined(__ANDROID__)
++#if defined(HAVE_PTHREAD) && (defined(__ANDROID__) || defined(__OHOS__))
+ 
+-/* Workaround for `pthread_cancel()` in Android, using `pthread_kill()` instead,
+- * as Android NDK does not support `pthread_cancel()`.
++/* Workaround for `pthread_cancel()` in Android and OHOS, using
++ * `pthread_kill()` instead, as their libc does not support
++ * `pthread_cancel()`.
+  */
+ 
+ #include <string.h>
+@@ -38,4 +39,4 @@
+     return status;
+ }
+ 
+-#endif // defined(HAVE_PTHREAD) && defined(__ANDROID__)
++#endif // defined(HAVE_PTHREAD) && (defined(__ANDROID__) || defined(__OHOS__))
+--- a/src/iperf_pthread.h
++++ b/src/iperf_pthread.h
+@@ -6,8 +6,8 @@
+ 
+ #if defined(__ANDROID__)
+ 
+-/* Adding missing `pthread` related definitions in Android.
+- */
++/* Android lacks the cancellation constants and declarations, while OHOS
++ * provides the constants but lacks the declarations. */
+ 
+  enum
+  {
+@@ -24,10 +24,14 @@
+  #define PTHREAD_CANCEL_ASYNCHRONOUS	PTHREAD_CANCEL_ASYNCHRONOUS
+  };
+ 
++#endif // defined(__ANDROID__)
++
++#if defined(__ANDROID__) || defined(__OHOS__)
++
+ int pthread_setcanceltype(int type, int *oldtype);
+ int pthread_setcancelstate(int state, int *oldstate);
+ int pthread_cancel(pthread_t thread_id);
+ 
+-#endif // defined(__ANDROID__)
++#endif // defined(__ANDROID__) || defined(__OHOS__)
+ 
+ #endif // defined(HAVE_PTHREAD)
