@@ -11,6 +11,10 @@ class Nspr < Formula
     regex(%r{href=.*?v?(\d+(?:\.\d+)+)/?["' >]}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1fe3eecba1ee4b95559e79309fc768db2761d2fd7ce00cdb66863ea16fed107"
+  end
+
   # OpenHarmony's libc is musl, which provides the IPv6 resolver functions
   # (gethostbyname2/getaddrinfo/inet_ntop), but NSPR's Linux header only
   # enables that netdb path for glibc and Android.
