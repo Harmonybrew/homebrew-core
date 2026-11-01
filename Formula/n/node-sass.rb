@@ -1,12 +1,12 @@
 class NodeSass < Formula
   desc "JavaScript implementation of a Sass compiler"
   homepage "https://github.com/sass/dart-sass"
-  url "https://registry.npmjs.org/sass/-/sass-1.107.0.tgz"
-  sha256 "62f8eb1316eceacc8e5096f38169633f3318193a59cfb3242ea2d5e258c6a4ce"
+  url "https://registry.npmjs.org/sass/-/sass-1.107.1.tgz"
+  sha256 "e983e8e3ecfa2d15fc67ae0aa613a68aecc27c30cfa141b1fb1b7ca07a288faa"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "20537d113e08de3a6b0c85206f2ce5be35dba2e3fedb529b79391d0867bf72bb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8447adbd7d2cad618f34349afd8301313327baeab7aaf3fc795ae48523929f8a"
   end
 
   depends_on "node"
