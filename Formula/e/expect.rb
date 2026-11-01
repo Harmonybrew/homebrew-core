@@ -10,6 +10,10 @@ class Expect < Formula
     regex(%r{url=.*?/expect-?v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae4e18529c67e6b5968ab3d876ffc97a6c7b112e8c9751839718072db26aecb2"
+  end
+
   # TODO: Can consider https://github.com/tcltk-depot/expect if it ever meets
   # out fork policy, see https://docs.brew.sh/Acceptable-Formulae#forks
   # Currently none of original Expect maintainers have commented on fork
