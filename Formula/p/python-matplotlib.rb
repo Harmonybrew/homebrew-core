@@ -7,6 +7,10 @@ class PythonMatplotlib < Formula
   sha256 "cec596316640f2b394b8f0daa0ea61a8eae82d017b620b9f202befb972a59ea4"
   license "PSF-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fc25917b928b5e8aa127aabc655e976653a06c017a89c317061f464d63095a15"
+  end
+
   depends_on "cmake" => :build # for contourpy
   depends_on "meson" => :build
   depends_on "ninja" => :build
