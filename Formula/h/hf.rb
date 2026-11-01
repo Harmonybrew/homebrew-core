@@ -8,6 +8,10 @@ class Hf < Formula
   license "Apache-2.0"
   head "https://github.com/huggingface/huggingface_hub.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c05fb91614cb9d10ed5e0a4ed089acdf3ed352e82e1fbb438118c00bace23d64"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build # for `hf-xet`
 
