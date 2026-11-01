@@ -5,6 +5,10 @@ class MermaidCli < Formula
   sha256 "b5b43bc60c2e6bc87f7d12ab3e6e78883c799213ea5b015363fecdd5e6363c84"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c1b54a21800216373bf37701303b688b5962b1cc1bf774bb6107de406240007e"
+  end
+
   depends_on "node"
 
   if OS.ohos?
