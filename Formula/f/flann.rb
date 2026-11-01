@@ -6,6 +6,10 @@ class Flann < Formula
   license "BSD-3-Clause"
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a946fface8fd81ce325de93ec7f4ead916a2251df6a3404117d235c5ca5dfaaf"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "hdf5"
