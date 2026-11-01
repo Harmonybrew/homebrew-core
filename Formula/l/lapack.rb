@@ -12,6 +12,10 @@ class Lapack < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d70ede139b121459bbb239a2cb03c398d96130c1ea3aab48b5170198d0f80403"
+  end
+
   keg_only :shadowed_by_macos, "macOS provides LAPACK in Accelerate.framework"
 
   depends_on "cmake" => :build
