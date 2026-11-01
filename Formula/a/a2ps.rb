@@ -6,6 +6,10 @@ class A2ps < Formula
   sha256 "8d13915a36ebbfa8e7b236b350cc81adc714acb217a18e8d8c60747c0ad353f9"
   license "GPL-3.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a3d94fa125e0277690c99eccb28e819e33ceeeac22ec1da5efc43fb01f125360"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "bdw-gc"
   depends_on "libpaper"
