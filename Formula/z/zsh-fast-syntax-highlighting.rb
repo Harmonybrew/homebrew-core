@@ -6,6 +6,10 @@ class ZshFastSyntaxHighlighting < Formula
   license "BSD-3-Clause"
   head "https://github.com/zdharma-continuum/fast-syntax-highlighting.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ccc011966a1f246e3181546818e6bb05b22201cb948870e963368f2df3ad40cd"
+  end
+
   uses_from_macos "zsh" => [:build, :test]
 
   deny_network_access!
