@@ -10,6 +10,10 @@ class Usbredir < Formula
     regex(/href=.*?usbredir[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d2f63643449791b0a21de51b2f25c2aab64a3e47570cb47927ab0929af265ef4"
+  end
+
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
