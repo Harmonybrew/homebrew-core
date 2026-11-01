@@ -8,6 +8,10 @@ class YleDl < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/aajanki/yle-dl.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "59e9d7363fbf4f4ca02b2b19238a6dc3aca3a9c74486c97caf8055de0e1c6f8d"
+  end
+
   depends_on "certifi"
   depends_on "ffmpeg"
   depends_on "python@3.15"
