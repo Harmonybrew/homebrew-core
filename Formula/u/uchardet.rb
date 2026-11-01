@@ -6,6 +6,10 @@ class Uchardet < Formula
   license any_of: ["MPL-1.1", "GPL-2.0-or-later", "LGPL-2.1-or-later"]
   head "https://gitlab.freedesktop.org/uchardet/uchardet.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "59677d316a3209cc3a8d0398ee7f2eef5633310734bb8771429adcfd2ba2992b"
+  end
+
   depends_on "cmake" => :build
 
   deny_network_access!
