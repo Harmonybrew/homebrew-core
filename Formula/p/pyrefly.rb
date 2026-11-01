@@ -6,6 +6,10 @@ class Pyrefly < Formula
   license "MIT"
   head "https://github.com/facebook/pyrefly.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b5ef3e4979d8451a6b074e262f7f70980efa602e21194152209f26a0dd42a9a"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
