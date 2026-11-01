@@ -10,6 +10,10 @@ class CargoNextest < Formula
     regex(/^cargo-nextest[._-]v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9882b7478f95700ff3c7aa143a131e2ab021c36d7a2c511565b55b09fedc9fd"
+  end
+
   depends_on "rust" => :build
   depends_on "rustup" => :test
 
