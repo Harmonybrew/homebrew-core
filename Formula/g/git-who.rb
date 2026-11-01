@@ -11,6 +11,10 @@ class GitWho < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a92534ed1b79cbfd75376c44d05634001e785f64c4c7aa466af0f9e993230dcd"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
