@@ -14,6 +14,10 @@ class DezoomifyRs < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fff953514ad6e2c2eff22465f3d836ebc9b3188ee13ceb28b1e864ac66d74451"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "imagemagick" => :test
