@@ -14,6 +14,10 @@ class LibusbCompat < Formula
     regex(%r{url=.*?/libusb-compat[._-]v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bde3f03041ba11ff018accddd9a7bc699877c22dbce57911eb1bfc9008b82b53"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
