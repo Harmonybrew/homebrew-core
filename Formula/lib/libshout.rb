@@ -12,6 +12,10 @@ class Libshout < Formula
     regex(%r{href=(?:["']?|.*?/)libshout[._-]v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e00d0ccb4010dcc4f3d680832fc055ffb1e2c630234743a3db0a4b78876402bf"
+  end
+
   depends_on "pkgconf" => [:build, :test]
   depends_on "libogg"
   depends_on "libvorbis"
