@@ -11,6 +11,10 @@ class Hunk < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b88ee428073d4b3f409d86679a337a9279465e1ce6f27678abb310ed34e5228a"
+  end
+
   depends_on "bun" => :build
 
   on_linux do
