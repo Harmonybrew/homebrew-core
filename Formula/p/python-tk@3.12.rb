@@ -9,6 +9,10 @@ class PythonTkAT312 < Formula
     formula "python@3.12"
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "def8babc0a7408c52c41c75d29ac8ecc945fcb5b1a3c93fba78bdb688db45b2d"
+  end
+
   # https://devguide.python.org/versions/#versions
   deprecate! date: "2028-11-01", because: :deprecated_upstream
   disable! date: "2029-11-01", because: :deprecated_upstream
