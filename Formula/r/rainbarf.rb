@@ -1,14 +1,13 @@
 class Rainbarf < Formula
   desc "CPU/RAM/battery stats chart bar for tmux (and GNU screen)"
   homepage "https://github.com/creaktive/rainbarf"
-  url "https://github.com/creaktive/rainbarf/archive/refs/tags/v1.5.tar.gz"
-  sha256 "5fc96ffc16929e2158e82baf2a39f5573e6013a280ad66067e1eaee594be98df"
+  url "https://github.com/creaktive/rainbarf/archive/refs/tags/v1.6.tar.gz"
+  sha256 "30d62e289177a99c07ca620dd20090caa44fc282cd1530f2383a0b4f4d37dcf8"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
   head "https://github.com/creaktive/rainbarf.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0cf6846cc30664ba817cb98153bcb378e45b933e317286af717130131433ce7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b73e22f51dddfbff7eb5dc9b92daf96eeb65f4195da40156847341fefcd0d4a0"
   end
 
   depends_on "pod2man" => :build
