@@ -6,6 +6,10 @@ class Rbw < Formula
   license "MIT"
   head "https://github.com/doy/rbw.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5ca0df9a88446f1ba6d047bfc93bdbaf27b35b5d09845256691758a2079274c"
+  end
+
   depends_on "rust" => :build
   depends_on "pinentry"
 
