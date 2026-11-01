@@ -5,6 +5,10 @@ class Feroxbuster < Formula
   sha256 "6f1f3466319ea5485b9d6f05000718c6ccbe1210c1cea7b2af83a5343d068a23"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "50e867e2d332fa4fa3128b7dcb162b0ce6b9dc93388081ed27c3005aebf3b62f"
+  end
+
   depends_on "openssl@4" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
