@@ -1,0 +1,19 @@
+diff --git a/src/core/util/posix/thd.cc b/src/core/util/posix/thd.cc
+index cc9956c993..c8802756a9 100644
+--- a/src/core/util/posix/thd.cc
++++ b/src/core/util/posix/thd.cc
+@@ -199,7 +199,13 @@ void Thread::Signal(gpr_thd_id tid, int sig) {
+   }
+ }
+ 
+-#ifndef GPR_ANDROID
++#if defined(__OHOS__)
++// OpenHarmony uses musl libc, which does not implement pthread_cancel().
++// Match the Android fallback and make Thread::Kill a no-op.
++void Thread::Kill(gpr_thd_id /* tid */) {
++  VLOG(2) << "Thread::Kill is not supported on OpenHarmony.";
++}
++#elif !defined(GPR_ANDROID)
+ void Thread::Kill(gpr_thd_id tid) {
+   auto cancel_err = pthread_cancel((pthread_t)tid);
+   if (cancel_err != 0) {
