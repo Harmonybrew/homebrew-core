@@ -6,6 +6,10 @@ class Sipp < Formula
       revision: "c44a9fe5a5896665b2c6a19bfd6190e10a9144e2"
   license "GPL-2.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "51ddd6ef4dc24f47a3b0cfd1954bc17572afd39daf755bc598fdbb39169f808c"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "openssl@4"
