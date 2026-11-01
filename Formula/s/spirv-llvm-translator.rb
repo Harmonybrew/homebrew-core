@@ -6,6 +6,10 @@ class SpirvLlvmTranslator < Formula
   license "Apache-2.0" => { with: "LLVM-exception" }
   compatibility_version 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e1f741ac1d59bf77dfcbf53d67376613d542233fda681856fbfad45cb705eb4"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "spirv-headers" => :build
