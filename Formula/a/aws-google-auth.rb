@@ -8,6 +8,10 @@ class AwsGoogleAuth < Formula
   license "MIT"
   head "https://github.com/cevoaustralia/aws-google-auth.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "41fc0ae1f04e7b2e86bab0343083a04ccc7f82e7aa08f01f467dd143d35eed98"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "pillow" => :no_linkage
   depends_on "python@3.15"
