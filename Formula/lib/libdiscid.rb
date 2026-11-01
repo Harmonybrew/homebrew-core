@@ -10,6 +10,10 @@ class Libdiscid < Formula
     regex(/href=.*?libdiscid[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8d3d7c6b65ecb0b96fea85aaccf5aa109660c270c46c628bf95d58b8ba4389f"
+  end
+
   depends_on "pkgconf" => :test
 
   deny_network_access!
