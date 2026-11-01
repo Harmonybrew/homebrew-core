@@ -9,6 +9,10 @@ class LibheifPlugins < Formula
     formula "libheif"
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5bfa5b9ef30226fff955b01b0c45ae43137db02734720aafb1f5d4699179e82b"
+  end
+
   depends_on "cmake" => :build
 
   depends_on "pkgconf" => :build
