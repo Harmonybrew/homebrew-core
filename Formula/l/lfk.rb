@@ -5,6 +5,10 @@ class Lfk < Formula
   sha256 "b671a5b374bbe01533931b4f4d6f4f5f50c53d6fc15f4c7a9e0d8b174b9983a8"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d22d5b2839f5c63672a5b064161516a2c528ce839b3fe0bd52a1e9919bde31d0"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
