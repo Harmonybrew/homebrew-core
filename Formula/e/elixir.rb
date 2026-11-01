@@ -12,6 +12,10 @@ class Elixir < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "232f5afb279984f420a70f416bf5390cbab84356abdd167563d5d004ebb19305"
+  end
+
   depends_on "erlang"
 
   deny_network_access!
