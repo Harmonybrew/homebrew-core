@@ -6,6 +6,10 @@ class Papilo < Formula
   license "Apache-2.0"
   version_scheme 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "af459d000b2d1ee78525e41fbf36a327b2dd016c6ecd91a8cbb26a0d1d86ff05"
+  end
+
   depends_on "cmake" => :build
   depends_on "boost"
   depends_on "gcc" # for gfortran
