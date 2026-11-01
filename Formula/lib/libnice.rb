@@ -12,6 +12,10 @@ class Libnice < Formula
     regex(/href=.*?libnice[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6fd61c00ada264a17d335904dc94e8fcd36a566eca710f20a9023eb274948f8"
+  end
+
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => [:build, :test]
