@@ -6,6 +6,10 @@ class Stlink < Formula
   license "BSD-3-Clause"
   head "https://github.com/stlink-org/stlink.git", branch: "testing"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "909aeb6248519dd55c1426cecc3951924104b6b503844c68cd4266386347ad6c"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "libusb"
