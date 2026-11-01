@@ -12,6 +12,10 @@ class Xorriso < Formula
     regex(/href=.*?xorriso[._-]v?(\d+(?:\.\d+)+(?:\.pl\d+)?)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "09d6cfabc6a595f6c329b15389e83e35dc45cfbcbdb9935365275990d5fc1388"
+  end
+
   on_linux do
     depends_on "acl"
     depends_on "zlib-ng-compat"
