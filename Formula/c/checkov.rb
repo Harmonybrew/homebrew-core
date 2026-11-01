@@ -16,6 +16,10 @@ class Checkov < Formula
     throttle 10
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "042f74a19c0cf5eb2a57689f6c59594a56868ed40a28588de2a8bc4f2d929681"
+  end
+
   depends_on "cmake" => :build # for igraph
   depends_on "rust" => :build # for orjson
   depends_on "certifi" => :no_linkage
