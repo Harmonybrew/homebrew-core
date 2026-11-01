@@ -5,6 +5,10 @@ class Superlu < Formula
   sha256 "86dcca1e086f8b8079990d07f00eb707fc9ef412cf3b2ce808b37956f0de2cb8"
   license "BSD-3-Clause-LBNL"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b357de681ef85a4280774218d3113cd8908a79b34f7b300af4d237c22f9203c"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :test
   depends_on "openblas"
