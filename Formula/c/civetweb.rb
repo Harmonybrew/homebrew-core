@@ -6,6 +6,10 @@ class Civetweb < Formula
   license "MIT"
   head "https://github.com/civetweb/civetweb.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c37343fa78b8707839329ec77e355c0a1d2af1a7a19e5c499b2fb488e63ef22"
+  end
+
   depends_on "cmake" => :build
   depends_on "openssl@4"
 
