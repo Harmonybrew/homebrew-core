@@ -11,6 +11,10 @@ class Gitoxide < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b810038af82924be0134750b5067f3295a4cfe53770f7d7228d6bb055eae5f4"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   uses_from_macos "curl"
