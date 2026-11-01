@@ -8,6 +8,10 @@ class Apm < Formula
   license "MIT"
   head "https://github.com/microsoft/apm.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb3dd02d0364547ce571588d97591e80abe9a9decddf798454708cceeab4387a"
+  end
+
   depends_on "rust" => :build # for jiter
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
