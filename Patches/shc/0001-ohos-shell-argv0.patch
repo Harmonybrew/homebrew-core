@@ -1,0 +1,17 @@
+--- a/src/shc.c
++++ b/src/shc.c
+@@ -703,8 +703,14 @@
+ "	varg[j++] = \"busybox\";",
+ "	varg[j++] = \"sh\";",
+ "#else",
++"#ifdef __OHOS__",
++"	/* OpenHarmony's mksh treats an argv[0] whose basename is \"test\" as",
++"	   its test builtin, so use the shell path instead of the script name. */",
++"	varg[j++] = shll;		/* OHOS: avoid special argv[0] names */",
++"#else",
+ "	varg[j++] = argv[0];		/* My own name at execution */",
+ "#endif",
++"#endif",
+ "	if (ret && *opts)",
+ "		varg[j++] = opts;	/* Options on 1st line of code */",
+ "	if (*inlo)",
