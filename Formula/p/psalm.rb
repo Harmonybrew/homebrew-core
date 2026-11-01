@@ -10,6 +10,10 @@ class Psalm < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "01715acbcd9b74e5cf9146d898e06c8001d678395c55070fe68ba6af854251a9"
+  end
+
   depends_on "composer" => :test
   depends_on "php"
 
