@@ -7,6 +7,10 @@ class Emacs < Formula
   license "GPL-3.0-or-later"
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a4438251d72d59c077c6295dcf2cd07953ea70501358e16eacefd794f24b8ad"
+  end
+
   head do
     url "https://github.com/emacs-mirror/emacs.git", branch: "master"
 
