@@ -29,6 +29,10 @@ class Povray < Formula
     regex(/^v?(\d+(?:\.\d+)+\.\d{1,4})$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "56563859256a16d6022fa87b73e0b6a7139d2ea7172a554e7ec6b4cf2b497b01"
+  end
+
   head do
     url "https://github.com/POV-Ray/povray.git", branch: "master"
     depends_on "boost" => :build
