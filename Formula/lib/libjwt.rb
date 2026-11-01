@@ -1,0 +1,49 @@
+class Libjwt < Formula
+  desc "JSON Web Token C library"
+  homepage "https://libjwt.io/"
+  url "https://github.com/benmcollins/libjwt/archive/refs/tags/v3.6.1.tar.gz"
+  sha256 "b483a5f77e548964553f54a0ec5f0c810cc6c0629c5ac5a03610bcced150e7be"
+  license "MPL-2.0"
+  head "https://github.com/benmcollins/libjwt.git", branch: "master"
+
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "227d31b87ce75169fa809db1eb1b1fea87b77ee53fac40466220ee6ba64655ab"
+  end
+
+  depends_on "cmake" => :build
+  depends_on "pkgconf" => :build
+  depends_on "jansson"
+  depends_on "openssl@4"
+
+  def install
+    args = %W[
+      -DCMAKE_INSTALL_RPATH=#{rpath}
+      -DWITH_TESTS=OFF
+    ]
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
+    system "cmake", "--build", "build"
+    system "cmake", "--install", "build"
+  end
+
+  test do
+    (testpath/"test.c").write <<~C
+      #include <stdlib.h>
+      #include <jwt.h>
+
+      int main(void) {
+        jwt_builder_t *builder = jwt_builder_new();
+        char *token = jwt_builder_generate(builder);
+        free(token);
+        jwt_builder_free(builder);
+        return 0;
+      }
+    C
+    system ENV.cc, "test.c", "-L#{lib}", "-I#{include}", "-ljwt", "-o", "test"
+    system "./test"
+  end
+end
