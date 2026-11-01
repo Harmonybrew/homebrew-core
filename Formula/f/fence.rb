@@ -6,6 +6,10 @@ class Fence < Formula
   license "Apache-2.0"
   head "https://github.com/fencesandbox/fence.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f0f2a7c5c35286629c8708e882ecddd0829185014cba65e9dde7cc491464bb7"
+  end
+
   depends_on "go" => :build
 
   on_linux do
