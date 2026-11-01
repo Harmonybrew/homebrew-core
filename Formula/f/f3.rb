@@ -6,6 +6,10 @@ class F3 < Formula
   license "GPL-3.0-only"
   head "https://github.com/AltraMayor/f3.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c80b1924d03d4b823df14f9e0e1776d10c579057167e6a92d19781332afde32a"
+  end
+
   on_macos do
     depends_on "argp-standalone"
   end
