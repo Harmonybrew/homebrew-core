@@ -6,6 +6,10 @@ class Difftastic < Formula
   license "MIT"
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea535c444eba7fd86684d8a7eb0d88320353e7025503502e2f2622f3b29f4688"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
