@@ -22,6 +22,10 @@ class Ocaml < Formula
     regex(%r{href=.*?/releases/v?(\d+(?:\.\d+)+)/?["']}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f91cfa505912bff392bff94b77b98aa411c385f84932ca717ac6fda7b1a9ce43"
+  end
+
   # The ocaml compilers embed prefix information in weird ways that the default
   # brew detection doesn't find, and so needs to be explicitly blocked.
   pour_bottle? only_if: :default_prefix
