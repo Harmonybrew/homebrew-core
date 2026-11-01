@@ -8,6 +8,10 @@ class ApacheArrow < Formula
   compatibility_version 4
   head "https://github.com/apache/arrow.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a87650e028c0652ab470a063d9b0ac898ec2617482e5a6194576e26ed314811b"
+  end
+
   depends_on "boost" => :build
   depends_on "cmake" => :build
   depends_on "gflags" => :build
