@@ -6,6 +6,10 @@ class Nullclaw < Formula
   license "MIT"
   head "https://github.com/nullclaw/nullclaw.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd070442fec6f53ce0b6de8171653d391671ba67bf657945cf2699f57b1356eb"
+  end
+
   depends_on "zig@0.16" => :build
 
   deny_network_access!
