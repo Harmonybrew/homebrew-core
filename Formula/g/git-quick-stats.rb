@@ -5,6 +5,10 @@ class GitQuickStats < Formula
   sha256 "7f522e604849a1c645d1379bca8e69d14382df3f1a29cb4a7cf1421c514f5562"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a8b231195e8dfe24494777cbd4ccd7242169a65ffb50207450b4480fd7d5a26"
+  end
+
   on_macos do
     depends_on "coreutils"
   end
