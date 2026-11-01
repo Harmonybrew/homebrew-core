@@ -5,6 +5,10 @@ class Tpack < Formula
   sha256 "c3d7937421c09bc7f746facb0d484c1ba23897e8fd9ddb8e92e795fcc03b19be"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "801eed2e52cdb4c23f46d2c8bbc628c85f9147af3e7dc92d14ddde537e129813"
+  end
+
   depends_on "go" => :build
   depends_on "tmux"
 
