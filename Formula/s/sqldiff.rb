@@ -12,6 +12,10 @@ class Sqldiff < Formula
 
   no_autobump! because: :incompatible_version_format
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb151c42be5ed4a0761a6e4c0d93a6d76677bbd61e6f0946e310560a4916fa07"
+  end
+
   uses_from_macos "tcl-tk" => :build
   uses_from_macos "sqlite" => :test
 
