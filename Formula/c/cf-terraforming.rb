@@ -6,6 +6,10 @@ class CfTerraforming < Formula
   license "MPL-2.0"
   head "https://github.com/cloudflare/cf-terraforming.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e1f9d0eae4d51c27af646fd76f1ed4129419532e0fc8752828e4a1f906a254a"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
