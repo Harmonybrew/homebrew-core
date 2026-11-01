@@ -1,0 +1,16 @@
+--- a/src/sysdep.c
++++ b/src/sysdep.c
+@@ -2578,6 +2578,13 @@
+ 
+ #if !(defined HAVE_ANDROID && !defined ANDROID_STUBIFY)
+ 
++/* OpenHarmony's <unistd.h> advertises POSIX_CLOSE_RESTART from the 2024
++   edition of POSIX, but its libc does not implement posix_close().  Undefine
++   the macro so that the fallback implementation below is compiled instead.  */
++#ifdef __OHOS__
++# undef POSIX_CLOSE_RESTART
++#endif
++
+ #ifndef POSIX_CLOSE_RESTART
+ # define POSIX_CLOSE_RESTART 1
+ static int
