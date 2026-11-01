@@ -11,6 +11,10 @@ class Highlight < Formula
     regex(/href=.*?highlight[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0c93eee6b4a98009868210e368b4c64cc6dcf840f35d09b9bb01a57acefc616"
+  end
+
   depends_on "boost" => :build
   depends_on "pkgconf" => :build
   depends_on "lua"
