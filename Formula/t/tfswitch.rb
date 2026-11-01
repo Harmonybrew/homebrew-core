@@ -11,6 +11,10 @@ class Tfswitch < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "786d89ea7f9bb12fb8ddc4441e2ed901211b1bbf291151481762f1f903581230"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
