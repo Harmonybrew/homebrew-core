@@ -7,6 +7,10 @@ class Copyparty < Formula
   sha256 "6ecf20b612e1e59f2fce54ee31fb47278747769036504c21720e75b5d2799725"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "53637dfd638b794054ab339116a58b26d2bf43de0a82bfad0ca370483d708042"
+  end
+
   # `pkgconf` and `rust` are for bcrypt
   depends_on "cmake" => :build
   depends_on "ninja" => :build
