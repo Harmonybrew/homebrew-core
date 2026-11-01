@@ -5,6 +5,10 @@ class Zimfw < Formula
   sha256 "f8398d723475ae408221d9f04854c5153710d3f29f8fe30edeed733a5f4ca703"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d4e4a3bcddd880a0d16e579355cafc26077487a36871e7152f881ea7ca00d1a"
+  end
+
   uses_from_macos "zsh" => :test
 
   deny_network_access!
