@@ -5,6 +5,10 @@ class StartupNotification < Formula
   sha256 "3c391f7e930c583095045cd2d10eb73a64f085c7fde9d260f2652c7cb3cfbe4a"
   license "LGPL-2.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "54b4cfe96e233e55ccc5af353da216b80aa1ec24ac83d55c2c1d74b05d24236c"
+  end
+
   depends_on "pkgconf" => [:build, :test]
   depends_on "libx11"
   depends_on "libxcb"
