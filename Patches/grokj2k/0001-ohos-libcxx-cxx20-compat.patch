@@ -1,0 +1,156 @@
+diff --git a/src/lib/core/canvas/tile/Tile.h b/src/lib/core/canvas/tile/Tile.h
+--- a/src/lib/core/canvas/tile/Tile.h
++++ b/src/lib/core/canvas/tile/Tile.h
+@@ -85,7 +85,7 @@
+   {
+     return layerDistortion_ ? layerDistortion_
+                             : (layerDistortion_ = std::make_unique<double[]>(maxCompressLayersGRK),
+-                               std::ranges::fill_n(layerDistortion_.get(), maxCompressLayersGRK, 0),
++                               std::fill_n(layerDistortion_.get(), maxCompressLayersGRK, 0),
+                                layerDistortion_);
+   }
+ 
+diff --git a/src/lib/core/stream/TPFetchSeq.h b/src/lib/core/stream/TPFetchSeq.h
+--- a/src/lib/core/stream/TPFetchSeq.h
++++ b/src/lib/core/stream/TPFetchSeq.h
+@@ -319,8 +319,14 @@
+    */
+   uint8_t incrementFetchCount()
+   {
++#if defined(__OHOS__)
++    // OHOS libc++ (Clang 15) has no std::atomic_ref; use the compiler builtin
++    // on the same underlying byte to preserve the atomic read-modify-write.
++    return __atomic_fetch_add(&fetchCount_, 1, __ATOMIC_SEQ_CST) + 1;
++#else
+     std::atomic_ref<uint8_t> atomicCount(fetchCount_);
+     return atomicCount.fetch_add(1, std::memory_order_seq_cst) + 1;
++#endif
+   }
+ 
+ private:
+diff --git a/src/lib/core/stream/fetchers/CurlFetcher.cpp b/src/lib/core/stream/fetchers/CurlFetcher.cpp
+--- a/src/lib/core/stream/fetchers/CurlFetcher.cpp
++++ b/src/lib/core/stream/fetchers/CurlFetcher.cpp
+@@ -850,8 +850,13 @@
+ 
+ void TileFetchContext::incrementCompleteCount()
+ {
++#if defined(__OHOS__)
++  // OHOS libc++ (Clang 15) has no std::atomic_ref; use the compiler builtin.
++  if((__atomic_fetch_add(&completeCount_, 1, __ATOMIC_SEQ_CST) + 1) == requests_->size())
++#else
+   std::atomic_ref<size_t> atomicCount(completeCount_);
+   if((atomicCount.fetch_add(1, std::memory_order_seq_cst) + 1) == requests_->size())
++#endif
+   {
+     fetcher_->onFetchTilesComplete(shared_from_this(), true);
+   }
+diff --git a/src/lib/core/codestream/CodingParams.cpp b/src/lib/core/codestream/CodingParams.cpp
+--- a/src/lib/core/codestream/CodingParams.cpp
++++ b/src/lib/core/codestream/CodingParams.cpp
+@@ -902,8 +902,13 @@
+   assert(headerData != nullptr);
+ 
+   /* Only one COD per tile */
++#if defined(__OHOS__)
++  // OHOS libc++ (Clang 15) has no std::atomic_ref; use the compiler builtin.
++  uint32_t codVal = __atomic_add_fetch(&cod_, 1, __ATOMIC_SEQ_CST);
++#else
+   std::atomic_ref<uint32_t> ref(cod_);
+   uint32_t codVal = ++ref;
++#endif
+   if(codVal > 1)
+   {
+     grklog.warn("Multiple COD markers detected."
+diff --git a/src/lib/core/codestream/markers/TLMMarker.cpp b/src/lib/core/codestream/markers/TLMMarker.cpp
+--- a/src/lib/core/codestream/markers/TLMMarker.cpp
++++ b/src/lib/core/codestream/markers/TLMMarker.cpp
+@@ -246,11 +246,20 @@
+ 
+ void TLMMarker::readComplete(uint64_t tileStreamStart) noexcept
+ {
++#if defined(__OHOS__)
++  // OHOS libc++ (Clang 15) has no <ranges>; use an equivalent explicit loop.
++  for(const auto& seq : tilePartsPerTile_)
++  {
++    if(seq != nullptr)
++      seq->complete(tileStreamStart);
++  }
++#else
+   for(const auto& seq :
+       tilePartsPerTile_ | std::views::filter([](const auto& ptr) { return ptr != nullptr; }))
+   {
+     seq->complete(tileStreamStart);
+   }
++#endif
+ }
+ 
+ void TLMMarker::rewind() noexcept
+@@ -258,8 +267,22 @@
+   if(!valid_)
+     return;
+ 
++#if defined(__OHOS__)
++  // OHOS libc++ (Clang 15) has no <ranges>; use an equivalent explicit loop.
++  bool allTilePartsPresent = true;
++  for(const auto& tpSeq : tilePartsPerTile_)
++  {
++    if(!tpSeq || tpSeq->empty())
++    {
++      allTilePartsPresent = false;
++      break;
++    }
++  }
++  if(!allTilePartsPresent)
++#else
+   if(!std::ranges::all_of(tilePartsPerTile_,
+                           [](const auto& tpSeq) { return tpSeq && !tpSeq->empty(); }))
++#endif
+   {
+     grklog.warn("TLM: number of tiles in TLM markers does not match signalled number of "
+                 "tiles. Disabling TLM");
+diff --git a/src/lib/core/tile_processor/TileProcessor_RateControl.cpp b/src/lib/core/tile_processor/TileProcessor_RateControl.cpp
+--- a/src/lib/core/tile_processor/TileProcessor_RateControl.cpp
++++ b/src/lib/core/tile_processor/TileProcessor_RateControl.cpp
+@@ -538,7 +538,20 @@
+             cblk->setNumPassesInPreviousLayers(cumulative_included_passes_in_block);
+         }
+         if(localDistortion != 0.0)
++#if defined(__OHOS__)
++        {
++          // OHOS libc++ (Clang 15) lacks atomic<double>::fetch_add; emulate it
++          // with a compare-exchange loop, which supports floating point.
++          double expectedDistortion = totalDistortion.load(std::memory_order_relaxed);
++          while(!totalDistortion.compare_exchange_weak(
++              expectedDistortion, expectedDistortion + localDistortion, std::memory_order_relaxed,
++              std::memory_order_relaxed))
++          {
++          }
++        }
++#else
+           totalDistortion.fetch_add(localDistortion, std::memory_order_relaxed);
++#endif
+         if(localChanged)
+           allocationChanged.store(true, std::memory_order_relaxed);
+       });
+@@ -1130,7 +1143,20 @@
+             cblk->setNumPassesInPreviousLayers(included_blk_passes);
+         }
+         if(localDistortion != 0.0)
++#if defined(__OHOS__)
++        {
++          // OHOS libc++ (Clang 15) lacks atomic<double>::fetch_add; emulate it
++          // with a compare-exchange loop, which supports floating point.
++          double expectedDistortion = totalDistortion.load(std::memory_order_relaxed);
++          while(!totalDistortion.compare_exchange_weak(
++              expectedDistortion, expectedDistortion + localDistortion, std::memory_order_relaxed,
++              std::memory_order_relaxed))
++          {
++          }
++        }
++#else
+           totalDistortion.fetch_add(localDistortion, std::memory_order_relaxed);
++#endif
+         if(localBodyBytes != 0)
+           totalBodyBytes.fetch_add(localBodyBytes, std::memory_order_relaxed);
+       });
