@@ -6,6 +6,10 @@ class GetIplayer < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/get-iplayer/get_iplayer.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d0ddbd4592bd3ab9dd608440cc4aa41b3b4cfb1d9b7507ff44bca52d3f34cd1"
+  end
+
   depends_on "atomicparsley"
   depends_on "ffmpeg"
 
