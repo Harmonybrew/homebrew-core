@@ -12,7 +12,7 @@ class Swc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "90cb5185ab4de50ad7af5725e52eba29a1dc9ab0fe7a9537ce3bc9b409a64655"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab1dc7c1d141e8fada2da11c9e434c4c89397170929ae7ef2f2390488be83a3f"
   end
 
   depends_on "rust" => :build
