@@ -13,6 +13,10 @@ class Unison < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ddec356669911141650fed54305024510614050d36cf0483d7e36fab35146b5d"
+  end
+
   depends_on "ocaml" => :build
 
   def install
