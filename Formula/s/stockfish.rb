@@ -11,6 +11,10 @@ class Stockfish < Formula
     regex(/^sf[._-]v?(\d+(?:\.\d+)*)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d681b9a18739a72a36f140ce4ccf7958a4db9a9605fdcd4d6b33ae4391e63814"
+  end
+
   def install
     arch = if !build.bottle?
       "native"
