@@ -11,6 +11,10 @@ class BoostPython3 < Formula
     formula "boost"
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa64345f5bb7de8d2d6cbf3758a646e899de4b4e555daa4770ce16d1550ca523"
+  end
+
   depends_on "numpy" => :build
   depends_on "boost"
   depends_on "python@3.15"
