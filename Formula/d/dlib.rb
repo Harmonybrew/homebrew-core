@@ -11,6 +11,10 @@ class Dlib < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "60427f7f619306defc1b119391e26e2ffc8b9d9ff7a9f59d81bf15aa8877e0a0"
+  end
+
   depends_on "cmake" => :build
   depends_on "jpeg-turbo"
   depends_on "libpng"
