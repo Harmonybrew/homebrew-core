@@ -10,6 +10,10 @@ class Mimalloc < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d6f09fb5496317e6e5e2afa37f6951189cd2b96ac523e843e531baa5adfb7c0"
+  end
+
   depends_on "cmake" => :build
 
   deny_network_access!
