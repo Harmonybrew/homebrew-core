@@ -8,6 +8,10 @@ class Gptline < Formula
   license "GPL-3.0-only"
   head "https://github.com/gnachman/gptline.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0b055af57e11d55eadd65777b6e534514911627ecae1ff5bc47b84ca1d1f3b3"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build # for jiter, tiktoken
   depends_on "certifi" => :no_linkage
