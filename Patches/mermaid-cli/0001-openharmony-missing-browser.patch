@@ -1,0 +1,24 @@
+--- a/src/cli.js
++++ b/src/cli.js
+@@ -3,6 +3,18 @@
+ import { cli, error } from "./index.js";
+ 
+ process.title = "mmdc";
+-cli().catch((exception) =>
+-  error(exception instanceof Error ? exception.stack : exception),
+-);
++cli().catch((exception) => {
++  // OHOS has no Chrome for Testing build, and Puppeteer does not recognise the
++  // `openharmony` platform. Report the unsupported platform as a missing
++  // browser so mmdc fails the same way it does on platforms without Chrome.
++  if (
++    process.platform === "openharmony" &&
++    exception instanceof Error &&
++    exception.message.startsWith(
++      "Cannot download a binary for the provided platform",
++    )
++  ) {
++    error(`Could not find chrome-headless-shell: ${exception.message}`);
++  }
++  error(exception instanceof Error ? exception.stack : exception);
++});
