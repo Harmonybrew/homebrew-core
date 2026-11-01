@@ -7,6 +7,10 @@ class AnsibleBuilder < Formula
   sha256 "8cd8639011127aaa5046fd60e56ae753eb599061bf493eca2c6b75c54cfc6212"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7943be85d78e07551db8d267b4fbb02bb457f194ed1a34d347f11948973eaeca"
+  end
+
   depends_on "libyaml"
   depends_on "python@3.15"
   depends_on "rpds-py" => :no_linkage
