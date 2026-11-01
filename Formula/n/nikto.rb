@@ -10,6 +10,10 @@ class Nikto < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "be590c4578d1f37a83f55de24b6f5128f87ecc73169086de6c87d64278fd80f3"
+  end
+
   uses_from_macos "perl"
 
   on_linux do
