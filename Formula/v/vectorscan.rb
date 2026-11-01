@@ -6,6 +6,10 @@ class Vectorscan < Formula
   license "BSD-3-Clause"
   head "https://github.com/VectorCamp/vectorscan.git", branch: "develop"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cad6f0fff3ff80aefc226e37e6f05133c04e9ccacd1887f817ca238e5edbcd93"
+  end
+
   depends_on "boost" => :build
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
