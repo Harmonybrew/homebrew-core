@@ -6,6 +6,10 @@ class LeafMarkdownViewer < Formula
   license "MIT"
   head "https://github.com/RivoLink/leaf.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0b0dc0e45f1cdd238051a49ff5dceb11370b7a922eeb4636ffed952860fc42e"
+  end
+
   depends_on "rust" => :build
 
   conflicts_with "leaf", because: "both install `leaf` binaries"
