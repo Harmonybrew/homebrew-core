@@ -6,6 +6,10 @@ class Wdiff < Formula
   sha256 "29a4457eb0ed35c902e6732d71f25e1d6c7fe7fa0eda0fb6c371ed6779b49fd6"
   license "GPL-3.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c78c2a6b35c6a64a42e91dc3d59605e6616a79759dfd5d033b8ba85874d77369"
+  end
+
   uses_from_macos "ncurses"
 
   on_macos do
