@@ -5,6 +5,10 @@ class Hunspell < Formula
   sha256 "9c650ace31d4d8cc1da925a9507c3de1d50f1a54857af2f72429f517d5d53467"
   license any_of: ["MPL-1.1", "GPL-2.0-or-later", "LGPL-2.1-or-later"]
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e95ebf572f8bcd8f6c45f3f449b01b6fac9e86aeaa7a2629178423e618dff99"
+  end
+
   depends_on "gettext" => :build
   depends_on "readline"
 
