@@ -1,0 +1,17 @@
+OpenHarmony: treat OHOS as Linux in font-list.
+
+Node reports process.platform as "openharmony" on OHOS, which font-list does
+not know, so requiring the module throws before yamlresume can even print its
+version. The Linux backend is a small fc-list wrapper and works on OHOS with
+fontconfig installed, so reuse it.
+
+--- a/libs/core.js
++++ b/libs/core.js
+@@ -24,6 +24,7 @@
+     getDetailedFontsFunc = win32Module.getDetailedFonts;
+     break;
+   case "linux":
++  case "openharmony":
+     const linuxModule = require("./linux");
+     getFontsFunc = linuxModule.getFonts;
+     getDetailedFontsFunc = linuxModule.getDetailedFonts;
