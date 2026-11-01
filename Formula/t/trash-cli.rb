@@ -8,6 +8,10 @@ class TrashCli < Formula
   license "GPL-2.0-or-later"
   head "https://github.com/andreafrancia/trash-cli.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "df38a10519d5bfe2cb1047d15756bae2cdecf1f5e2e44c69541eebd1c90e6b7a"
+  end
+
   keg_only :shadowed_by_macos
 
   depends_on "python@3.15"
