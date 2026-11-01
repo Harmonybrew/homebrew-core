@@ -6,6 +6,10 @@ class Lc0 < Formula
       revision: "fd71a2d921b689c5f479d3227c3806c8e272d9c5"
   license "GPL-3.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "979e57f239dddaec7fcfe7ab506cdda3e468137bf9b170e4949f68ff71727311"
+  end
+
   depends_on "cmake" => :build
   depends_on "meson" => :build
   depends_on "ninja" => :build
