@@ -5,6 +5,10 @@ class Procs < Formula
   sha256 "f2fab583fe98a9ae9505c5eecf4f3d9d4ad9bcb5d478a8222d52c87aa1ac602e"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e50d7e4a71cc15f41ce36b6e1dfef77cc59138c8d51c07b414579e5b68aa334a"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
