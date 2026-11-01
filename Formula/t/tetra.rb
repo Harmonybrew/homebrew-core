@@ -11,7 +11,7 @@ class Tetra < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "71d7ce52a8cb7c3419134938098934172b649d4c629da6dde24bac3c7792709f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d4fbec16709369ed22bd850d5a39a1d13e3aa65899fe1a5d04cb19a6013e762"
   end
 
   depends_on "go" => :build
