@@ -11,6 +11,10 @@ class Oxlint < Formula
     regex(/^oxlint_v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef3ef1b3fdf540f0f106f99299565c3c1a8dfbb9840c20ae85d7cec210e7341c"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
