@@ -8,6 +8,10 @@ class Toot < Formula
   license "GPL-3.0-only"
   head "https://github.com/ihabunek/toot.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8bb3b152baf734ded0e192e6300f736c4403e535c216da0d8d15ff2445ec79e8"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "pillow" => :no_linkage
   depends_on "python@3.15"
