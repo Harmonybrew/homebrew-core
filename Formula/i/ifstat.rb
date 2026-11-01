@@ -12,6 +12,10 @@ class Ifstat < Formula
     regex(/href=["']?ifstat[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1bffe4ba70c0f50c3fc61e211a1c7cf1389a0ced86f68b6be60f09db02ddb04"
+  end
+
   # Fixes 32/64 bit incompatibility
   patch :DATA
 
