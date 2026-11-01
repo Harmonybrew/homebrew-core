@@ -6,6 +6,10 @@ class Alembic < Formula
   license "BSD-3-Clause"
   head "https://github.com/alembic/alembic.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d7ab2d6cee05cd7b15b95ae73db77351f80c0fe34e0d5bd9252d97bc40f9cf1f"
+  end
+
   depends_on "cmake" => :build
   depends_on "hdf5"
   depends_on "imath"
