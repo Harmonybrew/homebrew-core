@@ -3,12 +3,12 @@ class Pipdeptree < Formula
 
   desc "CLI to display dependency tree of the installed Python packages"
   homepage "https://github.com/tox-dev/pipdeptree"
-  url "https://files.pythonhosted.org/packages/f0/ec/1a384c5f240c2a274001f3719595c87a80eb051e158efad5cf6a278579ad/pipdeptree-4.2.12.tar.gz"
-  sha256 "1a441b1918dc70afb64cbb3f715f159459bb74395539ebbd0c0a2893c5cedeb7"
+  url "https://files.pythonhosted.org/packages/1a/8f/33fa66f8ccdecb8ce9ffb381267437d4951bbcaf651f46d07bcaa84bb254/pipdeptree-4.2.13.tar.gz"
+  sha256 "ee8f334ce6e51ff86c7e42192824a7047b79c2eec91ad99d377fcc98183d2254"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "acdf97c0a607b4569e4bfba124827f31455c83d86be126a3e56feafb1fe40e61"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "55f50a919cfb4f1cff8cffcf559ef80842cd7e0429ecd12693f841a0e3fd31a9"
   end
 
   depends_on "meson" => :build
