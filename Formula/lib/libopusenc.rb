@@ -11,6 +11,10 @@ class Libopusenc < Formula
     regex(%r{href=(?:["']?|.*?/)libopusenc[._-]v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbc587a098d223f3f104ace366c32a0777af6ced316f3a448863f45047e93aa0"
+  end
+
   head do
     url "https://gitlab.xiph.org/xiph/libopusenc.git", branch: "master"
 
