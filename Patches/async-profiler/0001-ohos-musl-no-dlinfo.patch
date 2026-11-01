@@ -1,0 +1,24 @@
+--- a/src/symbols_linux.cpp	2026-10-12 21:23:44.000000000 +0000
++++ b/src/symbols_linux.cpp	2026-10-31 11:55:43.297182119 +0000
+@@ -876,6 +876,13 @@
+ 
+ // Check that the base address of the shared object has not changed
+ static bool verifyBaseAddress(const CodeCache* cc, void* lib_handle) {
++#if defined(__OHOS__)
++    // OHOS musl libc does not provide dlinfo(); the unload protection path
++    // already skips disabled libraries on musl, so no verification is needed.
++    (void)cc;
++    (void)lib_handle;
++    return true;
++#else
+     Dl_info dl_info;
+     struct link_map* map;
+ 
+@@ -884,6 +891,7 @@
+     }
+ 
+     return cc->imageBase() == (const char*)dl_info.dli_fbase;
++#endif
+ }
+ 
+ UnloadProtection::UnloadProtection(const CodeCache *cc) {
