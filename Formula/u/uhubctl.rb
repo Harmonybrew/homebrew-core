@@ -6,6 +6,10 @@ class Uhubctl < Formula
   license "GPL-2.0-only"
   head "https://github.com/mvp/uhubctl.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "68a4d151e71ab249240dd072459f66fd8029fc64b1941dc147412b5d00e8598d"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "libusb"
 
