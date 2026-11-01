@@ -1,0 +1,22 @@
+class Pie < Formula
+  desc "PHP Installer for Extensions"
+  homepage "https://github.com/php/pie"
+  url "https://github.com/php/pie/releases/download/1.5.3/pie.phar"
+  sha256 "34a1315073b6089d4cdf4cc5a8295ecc6d36cfde683ef785582f7da0d74f127b"
+  license "BSD-3-Clause"
+
+  depends_on "pkgconf" => :test
+  depends_on "re2c" => :test
+  depends_on "php"
+
+  allow_network_access! :test
+
+  def install
+    bin.install "pie.phar" => "pie"
+    generate_completions_from_executable("php", bin/"pie", "completion")
+  end
+
+  test do
+    system bin/"pie", "build", "apcu/apcu"
+  end
+end
