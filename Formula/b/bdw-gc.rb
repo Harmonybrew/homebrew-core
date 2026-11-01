@@ -15,6 +15,10 @@ class BdwGc < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "476299492486538061f4f2e7ff6436a0a0cfe9c6cc232960eefbd8672d696f50"
+  end
+
   depends_on "cmake" => :build
 
   if OS.ohos?
