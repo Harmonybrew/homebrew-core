@@ -1,0 +1,13 @@
+diff --git a/examples/ZydisPerfTest.c b/examples/ZydisPerfTest.c
+--- a/examples/ZydisPerfTest.c
++++ b/examples/ZydisPerfTest.c
+@@ -196,7 +196,8 @@
+         }
+     }
+ 
+-#elif defined(ZYAN_LINUX) || defined(ZYAN_FREEBSD)
++#elif (defined(ZYAN_LINUX) && !defined(__OHOS__)) || defined(ZYAN_FREEBSD)
++    /* OHOS uses musl libc, which does not provide pthread_setaffinity_np. */
+ 
+     pthread_t thread = pthread_self();
+ 
