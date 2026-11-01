@@ -13,6 +13,10 @@ class Circleci < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3035476dbab327eed23a473b9220f6fb61d20aae19b5a044670296616d303592"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
