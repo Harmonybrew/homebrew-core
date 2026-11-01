@@ -10,6 +10,10 @@ class OcamlFindlib < Formula
     regex(/href=.*?findlib[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8be696b59ad18cf84f1636c8e023eacd958d0cda0b910a305868a796a4043bdc"
+  end
+
   depends_on "ocaml"
 
   uses_from_macos "m4" => :build
