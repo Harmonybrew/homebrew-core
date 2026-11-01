@@ -7,6 +7,10 @@ class Cpprestsdk < Formula
   license "MIT"
   head "https://github.com/microsoft/cpprestsdk.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cada51924175e94a908ca216e6ce872d75d2564f506c7c2e144d9e0a8dc8c866"
+  end
+
   # https://github.com/microsoft/cpprestsdk/commit/7c3f8782e36303c896d1b75a9d23160d4e76b4c7
   deprecate! date: "2026-06-12", because: :repo_archived
   disable! date: "2027-06-12", because: :repo_archived
