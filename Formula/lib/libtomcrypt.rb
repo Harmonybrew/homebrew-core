@@ -5,6 +5,10 @@ class Libtomcrypt < Formula
   sha256 "d870fad1e31cb787c85161a8894abb9d7283c2a654a9d3d4c6d45a1eba59952c"
   license "Unlicense"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "edbf4425736c8559d76fe3eddf729264450726a9a11f8b42971c3666b9aaec03"
+  end
+
   depends_on "libtool" => :build
   depends_on "gmp"
   depends_on "libtommath"
