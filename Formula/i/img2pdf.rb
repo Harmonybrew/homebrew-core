@@ -7,6 +7,10 @@ class Img2pdf < Formula
   sha256 "219518020f5bd242bdc46493941ea3f756f664c2e86f2454721e74353f58cd95"
   license "LGPL-3.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf6ffa2ccbbf287507e26dcd51c945b996fa8639890ea5803fe3119a2ef5b610"
+  end
+
   depends_on "pillow" => :no_linkage
   depends_on "python@3.15"
   depends_on "qpdf"
