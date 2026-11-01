@@ -7,6 +7,10 @@ class Linecast < Formula
   sha256 "4bf7717635a662559b40bb85a5fc90dc5f55451bada18071bbfc030a681f0391"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "37e99034ccc4bbd542adf6a00aa4d967a0b2d2c57cba2897d1aa518701068a56"
+  end
+
   depends_on "python@3.15"
 
   def install
