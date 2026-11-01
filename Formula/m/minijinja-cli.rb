@@ -10,6 +10,10 @@ class MinijinjaCli < Formula
     url :stable
     strategy :github_latest
   end
+
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "19f3587669abc692bd8efee0714a4655de06ce44d63cc61f2d362714f7890702"
+  end
   depends_on "rust" => :build
 
   deny_network_access!
