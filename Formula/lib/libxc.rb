@@ -6,6 +6,10 @@ class Libxc < Formula
   license "MPL-2.0"
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "42fc9ba98af66ff61ff544bd9011def294ad4b6adbc28cdaed5f3e8cdf4eb501"
+  end
+
   depends_on "cmake" => [:build, :test]
   depends_on "gcc" # for gfortran
 
