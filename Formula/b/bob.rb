@@ -6,7 +6,7 @@ class Bob < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f084676d1a586f482bd137a861b50852901a2179e0a881c62bde570c7ba16529"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e01195874d2cdbbcdce2bcaf16ce7fe48bfb630867680d838b90fb074fcd545f"
   end
 
   # OHOS: aws-lc-sys builds OHOS targets through CMake, which the OHOS
