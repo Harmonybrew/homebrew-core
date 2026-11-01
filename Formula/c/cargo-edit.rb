@@ -5,6 +5,10 @@ class CargoEdit < Formula
   sha256 "52f49ea8f76e2caa48d3b57bbcdfe1768268f25ad9a1f07878d9c670488180fb"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca7d6f7cad09c6f7583aac503a62625b43d315a90742f8157bf81d45c0180502"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "rustup" => :test
