@@ -12,6 +12,10 @@ class Imapsync < Formula
     regex(/href=.*?imapsync[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "baba4589028f42cc86e04dd41714dc2833b5dbbe849b2253a0a076bbc9dfd6b8"
+  end
+
   depends_on "pod2man" => :build
 
   uses_from_macos "perl"
