@@ -1,0 +1,58 @@
+--- a/src/torrent/system/scheduler.cc
++++ b/src/torrent/system/scheduler.cc
+@@ -19,7 +19,7 @@
+ Scheduler::time_type
+ Scheduler::next_timeout(Scheduler::time_type max_timeout) {
+   while (!m_heap.empty() && m_heap.front()->entry == nullptr) {
+-    std::ranges::pop_heap(m_heap, [](auto& a, auto& b) { return a->time > b->time; });
++    std::pop_heap(m_heap.begin(), m_heap.end(), [](auto& a, auto& b) { return a->time > b->time; });
+ 
+     m_heap.pop_back();
+   }
+@@ -62,7 +62,7 @@
+   entry->set_handle(handle.get());
+ 
+   m_heap.push_back(std::move(handle));
+-  std::ranges::push_heap(m_heap, [](auto& a, auto& b) { return a->time > b->time; });
++  std::push_heap(m_heap.begin(), m_heap.end(), [](auto& a, auto& b) { return a->time > b->time; });
+ }
+ 
+ void
+@@ -144,7 +144,7 @@
+ void
+ Scheduler::perform(Scheduler::time_type current_time) {
+   while (!m_heap.empty() && m_heap.front()->time <= current_time) {
+-    std::ranges::pop_heap(m_heap, [](auto& a, auto& b) { return a->time > b->time; });
++    std::pop_heap(m_heap.begin(), m_heap.end(), [](auto& a, auto& b) { return a->time > b->time; });
+ 
+     auto handle = std::move(m_heap.back());
+     m_heap.pop_back();
+--- a/src/download/download_constructor.cc
++++ b/src/download/download_constructor.cc
+@@ -282,20 +282,18 @@
+ 
+ Path
+ DownloadConstructor::create_path(const Object::list_type& plist) {
+-  auto view = [&plist]() {
+-      if (!plist.empty() && plist.front().as_string().empty())
+-        return plist | std::views::drop(1);
++  auto begin = plist.begin();
+ 
+-      return plist | std::views::drop(0);
+-    }();
++  if (!plist.empty() && plist.front().as_string().empty())
++    ++begin;
+ 
+-  if (view.empty())
++  if (begin == plist.end())
+     throw input_error("Bad torrent file, \"path\" has zero entries or only an empty entry.");
+ 
+   Path p;
+ 
+-  for (const auto& path : view) {
+-    auto sanitized_name = sanitize_file_name(path.as_string(), "a value in dict-key \"path\"");
++  for (auto itr = begin; itr != plist.end(); ++itr) {
++    auto sanitized_name = sanitize_file_name(itr->as_string(), "a value in dict-key \"path\"");
+ 
+     if (!Path::is_valid_component(sanitized_name))
+       throw input_error("Bad torrent file, a value in dict-key \"path\" contains invalid characters or is empty.");
