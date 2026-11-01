@@ -19,6 +19,10 @@ class Grpc < Formula
     strategy :github_releases
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "401b5157f018fb8d2fb2fbcf927e5225cb3e2dc19555ce78a27b4192df27ba08"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :test
   depends_on "abseil"
