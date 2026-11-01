@@ -5,6 +5,10 @@ class DfuUtil < Formula
   sha256 "b4b53ba21a82ef7e3d4c47df2952adf5fa494f499b6b0b57c58c5d04ae8ff19e"
   license "GPL-2.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7e261dd39660aa73ed998c738863ce5ecdeaaca7b7612b840a4ecc8abedefeb6"
+  end
+
   head do
     url "https://git.code.sf.net/p/dfu-util/dfu-util.git", branch: "master"
 
