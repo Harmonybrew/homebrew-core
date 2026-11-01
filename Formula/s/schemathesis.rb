@@ -7,6 +7,10 @@ class Schemathesis < Formula
   sha256 "d9b85738621f860e03cb69c66529bfebe6e20474b13c2e57d946aa4ed23c729f"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "be0a7d0758521bd2e6481fe29a556d3842ed2a002f61129f39e58c275d7796ce"
+  end
+
   depends_on "rust" => :build # for jsonschema-rs
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
