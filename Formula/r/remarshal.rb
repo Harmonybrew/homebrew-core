@@ -8,6 +8,10 @@ class Remarshal < Formula
   license "MIT"
   head "https://github.com/remarshal-project/remarshal.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "314c2654ce1253d827375dfb03c4528d8585e651df8d08e1a2bbada0d7fe9fa5"
+  end
+
   depends_on "python@3.15"
 
   conflicts_with "msgpack-tools", because: "both install 'json2msgpack' binary"
