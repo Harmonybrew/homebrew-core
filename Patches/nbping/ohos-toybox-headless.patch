@@ -1,0 +1,121 @@
+--- a/src/network.rs
++++ b/src/network.rs
+@@ -5,7 +5,9 @@
+ use std::time::Duration;
+ use anyhow::{anyhow, Context};
+ 
+-use pinger::{ping, PingOptions, PingResult};
++use pinger::{PingOptions, PingResult};
++#[cfg(not(target_env = "ohos"))]
++use pinger::ping;
+ use crate::ping_event::PingEvent;
+ 
+ // get host ip address default to ipv4
+@@ -93,6 +95,15 @@
+         );
+ 
+         // star ping
++        // OHOS ships toybox ping, which does not understand `ping -V`. The
++        // pinger crate probes that flag to choose its Linux backend, so select
++        // the BusyBox-compatible argument style directly on OHOS instead.
++        #[cfg(target_env = "ohos")]
++        let stream = {
++            use pinger::Pinger;
++            pinger::linux::LinuxPinger::BusyBox(options).start()?
++        };
++        #[cfg(not(target_env = "ohos"))]
+         let stream = ping(options)?;
+ 
+         let mut ping_count = 0;
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -222,6 +222,74 @@
+     Ok(())
+ }
+ 
++#[cfg(target_env = "ohos")]
++async fn run_headless(
++    targets: Vec<String>,
++    count: usize,
++    interval: i32,
++    force_ipv6: bool,
++    multiple: i32,
++) -> Result<(), Box<dyn std::error::Error>> {
++    // There is no terminal to put into raw mode when stdout is redirected.
++    // Reuse the normal ping path but print results instead of drawing the TUI.
++    let mut ips = Vec::new();
++    if targets.len() == 1 && multiple > 0 {
++        ips = network::get_multiple_host_ipaddr(&targets[0], force_ipv6, multiple as usize)?;
++    } else {
++        for target in &targets {
++            ips.push(network::get_host_ipaddr(target, force_ipv6)?);
++        }
++    }
++
++    let running = Arc::new(Mutex::new(true));
++    let errs = Arc::new(Mutex::new(Vec::new()));
++    let (ping_event_tx, ping_event_rx) = mpsc::sync_channel::<PingEvent>(0);
++
++    let printer = std::thread::spawn(move || {
++        while let Ok(event) = ping_event_rx.recv() {
++            match event {
++                PingEvent::Success { addr, ip, rtt } => println!("{} ({}) {:.2} ms", addr, ip, rtt),
++                PingEvent::Timeout { addr, ip } => println!("{} ({}) timeout", addr, ip),
++            }
++        }
++    });
++
++    let interval_ms = if interval == 0 { 500 } else { interval.saturating_mul(1000) };
++    let mut tasks = Vec::new();
++    for (i, ip) in ips.iter().enumerate() {
++        let ip = ip.clone();
++        let addr = if targets.len() == 1 {
++            targets[0].clone()
++        } else {
++            targets[i].clone()
++        };
++        let running = running.clone();
++        let errs = errs.clone();
++        let ping_event_tx = Arc::new(ping_event_tx.clone());
++        tasks.push(task::spawn(async move {
++            if let Err(err) =
++                send_ping(addr, ip, errs, count, interval_ms, running, ping_event_tx).await
++            {
++                eprintln!("ping error: {}", err);
++            }
++        }));
++    }
++    // Drop the main sender so the printer thread finishes once all pings are done.
++    drop(ping_event_tx);
++
++    for t in tasks {
++        t.await?;
++    }
++    *running.lock().unwrap() = false;
++    let _ = printer.join();
++
++    let errors = errs.lock().unwrap();
++    if !errors.is_empty() {
++        eprintln!("{}", errors.join("\n"));
++    }
++    Ok(())
++}
++
+ async fn run_app(
+     targets: Vec<String>,
+     count: usize,
+@@ -233,6 +301,14 @@
+     output_file: Option<String>,
+ ) -> Result<(), Box<dyn std::error::Error>> {
+ 
++    #[cfg(target_env = "ohos")]
++    {
++        use std::io::IsTerminal;
++        if !std::io::stdout().is_terminal() {
++            return run_headless(targets, count, interval, force_ipv6, multiple).await;
++        }
++    }
++
+     // init terminal
+     let terminal = draw::init_terminal()?;
+     let terminal_guard = Arc::new(Mutex::new(terminal::TerminalGuard::new(terminal)));
