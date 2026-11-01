@@ -30,6 +30,10 @@ class Innoextract < Formula
     regex(/href=.*?innoextract[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a26be02203f3f0ffb5bedc6b32d9b7425eb43215b3a3b04215aa42aaf1f6db7"
+  end
+
   depends_on "cmake" => :build
   depends_on "boost"
   depends_on "xz"
