@@ -1,0 +1,24 @@
+--- a/libdjvu/GThreads.cpp
++++ b/libdjvu/GThreads.cpp
+@@ -375,10 +375,10 @@
+   pthread_setasynccancel(CANCEL_ON);
+ # endif
+ #else // !DCETHREADS
+-# ifdef PTHREAD_CANCEL_ENABLE
++# if defined(PTHREAD_CANCEL_ENABLE) && !defined(__OHOS__)
+   pthread_setcancelstate(PTHREAD_CANCEL_ENABLE, 0);
+ # endif
+-# ifdef PTHREAD_CANCEL_ASYNCHRONOUS
++# if defined(PTHREAD_CANCEL_ASYNCHRONOUS) && !defined(__OHOS__)
+   pthread_setcanceltype(PTHREAD_CANCEL_ASYNCHRONOUS, 0);
+ # endif
+ #endif
+@@ -446,7 +446,7 @@
+ void 
+ GThread::terminate()
+ {
+-#ifndef __ANDROID__
++#if !defined(__ANDROID__) && !defined(__OHOS__)
+   if (xentry || xarg)
+     pthread_cancel(hthr);
+ #endif
