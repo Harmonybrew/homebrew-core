@@ -11,6 +11,10 @@ class Ecl < Formula
     regex(/href=.*?ecl[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3960d5b2f2f6afc6c74a8dc787d7ed2f1f3372d2166f025bfc244a1ee2a0fd60"
+  end
+
   depends_on "texinfo" => :build # Apple's is too old
   depends_on "bdw-gc"
   depends_on "gmp"
