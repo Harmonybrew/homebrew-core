@@ -1,0 +1,59 @@
+diff --git a/tiledb/common/indexed_list.h b/tiledb/common/indexed_list.h
+--- a/tiledb/common/indexed_list.h
++++ b/tiledb/common/indexed_list.h
+@@ -64,12 +64,12 @@
+    * Iterator handle to a mutable element of an `IndexedList`.
+    */
+   class iterator {
+-    Elements::iterator elt_;
+-    Indexes::iterator idx_;
++    typename Elements::iterator elt_;
++    typename Indexes::iterator idx_;
+ 
+     friend class IndexedList<T>;
+ 
+-    iterator(Elements::iterator elt, Indexes::iterator idx)
++    iterator(typename Elements::iterator elt, typename Indexes::iterator idx)
+         : elt_(elt)
+         , idx_(idx) {
+     }
+@@ -123,12 +123,12 @@
+    * Iterator handle to an immutable element of an `IndexedList`.
+    */
+   class const_iterator {
+-    Elements::const_iterator elt_;
+-    Indexes::const_iterator idx_;
++    typename Elements::const_iterator elt_;
++    typename Indexes::const_iterator idx_;
+ 
+     friend class IndexedList<T>;
+ 
+-    const_iterator(Elements::const_iterator elt, Indexes::const_iterator idx)
++    const_iterator(typename Elements::const_iterator elt, typename Indexes::const_iterator idx)
+         : elt_(elt)
+         , idx_(idx) {
+     }
+diff --git a/tiledb/sm/compressors/dd_compressor.cc b/tiledb/sm/compressors/dd_compressor.cc
+--- a/tiledb/sm/compressors/dd_compressor.cc
++++ b/tiledb/sm/compressors/dd_compressor.cc
+@@ -268,7 +268,7 @@
+     return 0;
+   }
+ 
+-  using DeltaType = common::integral_64<T>::type;
++  using DeltaType = typename common::integral_64<T>::type;
+ 
+   uint64_t max_delta = 0;
+   std::optional<int64_t> prev_delta;
+diff --git a/tiledb/sm/filesystem/uri.cc b/tiledb/sm/filesystem/uri.cc
+--- a/tiledb/sm/filesystem/uri.cc
++++ b/tiledb/sm/filesystem/uri.cc
+@@ -414,7 +414,7 @@
+ }
+ 
+ std::strong_ordering URI::operator<=>(const URI& uri) const {
+-  return uri_ <=> uri.uri_;
++  return uri_.compare(uri.uri_) <=> 0;
+ }
+ 
+ }  // namespace tiledb::sm
