@@ -10,6 +10,10 @@ class Aubio < Formula
     regex(/href=.*?aubio[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "07307e3af32854065304d8aaffc81d8e69f285d0250cdbec01602f2f8e26257a"
+  end
+
   depends_on "libtool" => :build
   depends_on "pkgconf" => :build
   depends_on "python-setuptools" => :build
