@@ -8,6 +8,10 @@ class Sherlock < Formula
   license "MIT"
   head "https://github.com/sherlock-project/sherlock.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "16a30fa88ecec59f1675f551b7471cbd651aee1d1e602b24e55e74e20640a306"
+  end
+
   depends_on "cmake" => :build
   depends_on "certifi" => :no_linkage
   depends_on "numpy"
