@@ -5,6 +5,10 @@ class GitlabCiLocal < Formula
   sha256 "fa5c8be4b097fab69ae91fc90156636b624f3240d485992834d76aec957749ed"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a077b155bb193dfc63f5d2c6da1fc6f4d6337101b24a935f60120a94ed7615ed"
+  end
+
   depends_on "node"
 
   def install
