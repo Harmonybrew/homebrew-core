@@ -6,6 +6,10 @@ class OpentelemetryCpp < Formula
   license "Apache-2.0"
   head "https://github.com/open-telemetry/opentelemetry-cpp.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "16db09b5b9308970dfaab9fc17ce8ecece5d7477813f5b70a9d8bae28dddeea1"
+  end
+
   depends_on "cmake" => :build
   depends_on "abseil"
   depends_on "grpc"
