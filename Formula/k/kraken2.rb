@@ -11,6 +11,10 @@ class Kraken2 < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "149e18d1501da59579413f703c2ef025f49f0ffbd876d4e298c9258394ce53d3"
+  end
+
   depends_on "gperftools"
   depends_on "wget"
 
