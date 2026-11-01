@@ -6,6 +6,10 @@ class Sslscan < Formula
   license "GPL-3.0-or-later" => { with: "cryptsetup-OpenSSL-exception" }
   head "https://github.com/rbsec/sslscan.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "639c16cde83465352ee92a5b8e439f8098b2cf52443686c94d30867a6f2b9550"
+  end
+
   depends_on "openssl@3" # TODO: OpenSSL 4 issue - https://github.com/rbsec/sslscan/issues/361
 
   def install
