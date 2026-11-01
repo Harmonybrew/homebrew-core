@@ -6,6 +6,10 @@ class Ty < Formula
   license "MIT"
   head "https://github.com/astral-sh/ty.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6593dc01f3e36ff1f2bc24ffe6ff453d14e832aae0df2d17f7f69a799e6cafcd"
+  end
+
   depends_on "rust" => :build
 
   if OS.ohos?
