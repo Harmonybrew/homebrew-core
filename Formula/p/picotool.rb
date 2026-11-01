@@ -19,6 +19,10 @@ class Picotool < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d17449b41daf8ace9381b1bd5758ab1cefbaf1909b59264dd7be8979435b39f"
+  end
+
   head do
     url "https://github.com/raspberrypi/picotool.git", branch: "master"
 
