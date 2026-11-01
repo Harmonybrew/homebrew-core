@@ -1,12 +1,12 @@
 class Miniaudio < Formula
   desc "Audio playback and capture library"
   homepage "https://miniaud.io"
-  url "https://github.com/mackron/miniaudio/archive/refs/tags/0.11.25.tar.gz"
-  sha256 "b900edcffe979816e2560a0580b9b1216d674b4f17fbadeca8f777a7f8ab0274"
+  url "https://github.com/mackron/miniaudio/archive/refs/tags/0.11.26.tar.gz"
+  sha256 "838ba55a21c9142adf7b76bdc4351e5cd8b7ae128f46b25ec25f94ae9969c600"
   license any_of: [:public_domain, "MIT-0"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b93f7dbd70ca79ec93e3e4faaacb84928531f868d3d53e86cd8bf91bf5f79304"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a8d4dac16478428e962ebefeeb3cd3d71626ba415687fcdfdbfa746d2697158"
   end
 
   depends_on "cmake" => :build
