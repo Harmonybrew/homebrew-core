@@ -5,6 +5,10 @@ class EasCli < Formula
   sha256 "2e3ee482e7725a70a5bce081e9b366eba75dcd7dc16b45c288869449de6c4bcc"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5f2ca0278bf12446cf834f20a87074aba55294c1ecfb002e8768b5293a16ba5"
+  end
+
   depends_on "node"
 
   def install
