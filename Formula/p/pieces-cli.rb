@@ -8,6 +8,10 @@ class PiecesCli < Formula
   license "MIT"
   head "https://github.com/pieces-app/cli-agent.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "52213e05b569750747a5262b32af0ac71df3068a3712bdb967f0fe04ca523166"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "libyaml"
