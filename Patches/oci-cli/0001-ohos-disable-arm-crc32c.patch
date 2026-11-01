@@ -1,0 +1,23 @@
+Disable ARM CRC32 hardware acceleration on OHOS
+
+OHOS clang lowers the arm_acle.h CRC32 intrinsics to calls to compiler
+runtime helpers such as __crc32cd. The OHOS musl runtime does not provide
+these helpers, so the built extension fails to relocate at import time.
+The ARM path is only an optional acceleration; the bundled slicing-by-8
+software implementation produces identical checksums.
+
+Only skip IS_ARM on OHOS/AArch64 so the Linux and macOS hardware paths are
+left unchanged.
+
+diff --git a/src/crc32c/ext/common.h b/src/crc32c/ext/common.h
+--- a/src/crc32c/ext/common.h
++++ b/src/crc32c/ext/common.h
+@@ -28,7 +28,7 @@
+ 
+ #if defined(__x86_64__) || defined(_M_X64) || defined(i386) || defined(__i386__) || defined(__i386) || defined(_M_IX86)
+ # define IS_INTEL
+-#elif defined(__aarch64__) || defined(_M_ARM64)
++#elif (defined(__aarch64__) || defined(_M_ARM64)) && !(defined(__OHOS__) && defined(__aarch64__))
+ # define IS_ARM
+ #endif
+ 
