@@ -10,6 +10,10 @@ class Sftpgo < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca39658e9fc3fceba5c38a0bc0b87534094e4465f790357dd3f3b411d24f64bc"
+  end
+
   depends_on "go" => :build
 
   allow_network_access! :test
