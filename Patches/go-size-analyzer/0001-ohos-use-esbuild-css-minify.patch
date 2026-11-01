@@ -1,0 +1,12 @@
+--- a/ui/vite.common.ts
++++ b/ui/vite.common.ts
+@@ -70,6 +70,9 @@
+   return {
+     outDir: path.join("dist", dir),
+     minify: "terser",
++    // OpenHarmony has no lightningcss native module; esbuild ships a WASM
++    // fallback for OpenHarmony and can minify CSS instead.
++    cssMinify: "esbuild",
+     terserOptions: {
+       compress: {
+         passes: 2,
