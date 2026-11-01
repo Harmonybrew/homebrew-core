@@ -11,6 +11,10 @@ class Chafa < Formula
     regex(/href=.*?chafa[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "412fd1f74039fcee0a8b870d7a326f61ba47854e1f5ef467fadda2fc3bf5e8dc"
+  end
+
   head do
     url "https://github.com/hpjansson/chafa.git", branch: "master"
     depends_on "autoconf" => :build
