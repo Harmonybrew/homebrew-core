@@ -10,6 +10,10 @@ class Iperf3 < Formula
     regex(/href=.*?iperf[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc01e961e81ddf3f9ab074b2e04228917661379b2354260a1140188694288928"
+  end
+
   if OS.ohos?
     # OHOS is musl-based and does not provide pthread_cancel() or the pthread
     # cancellation state/type functions. Reuse upstream's Android fallback,
