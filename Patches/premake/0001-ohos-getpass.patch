@@ -1,0 +1,59 @@
+--- a/src/host/os_getpass.c
++++ b/src/host/os_getpass.c
+@@ -6,6 +6,43 @@
+ 
+ #include "premake.h"
+ 
++#if defined(__OHOS__)
++#include <stdio.h>
++#include <string.h>
++#include <termios.h>
++
++/*
++ * OpenHarmony's musl libc does not provide getpass(3), so read the password
++ * here with echo disabled.  This mirrors the traditional POSIX behaviour.
++ */
++static char *os_getpass_ohos(const char *prompt)
++{
++	static char buffer[256];
++	struct termios oldattr, newattr;
++	int restore = 0;
++
++	fputs(prompt, stderr);
++	fflush(stderr);
++
++	if (tcgetattr(STDIN_FILENO, &oldattr) == 0)
++	{
++		newattr = oldattr;
++		newattr.c_lflag &= ~ECHO;
++		restore = (tcsetattr(STDIN_FILENO, TCSAFLUSH, &newattr) == 0);
++	}
++
++	if (fgets(buffer, sizeof(buffer), stdin) == NULL)
++		buffer[0] = '\0';
++
++	if (restore)
++		tcsetattr(STDIN_FILENO, TCSAFLUSH, &oldattr);
++
++	fputc('\n', stderr);
++	buffer[strcspn(buffer, "\r\n")] = '\0';
++	return buffer;
++}
++#endif
++
+ 
+ int os_getpass(lua_State* L)
+ {
+@@ -36,7 +73,11 @@
+ 		luaL_error(L, "Not supported by this platform");
+ 		return 0;
+ 	#elif PLATFORM_POSIX
+-		lua_pushstring(L, getpass(prompt));
++		#if defined(__OHOS__)
++			lua_pushstring(L, os_getpass_ohos(prompt));
++		#else
++			lua_pushstring(L, getpass(prompt));
++		#endif
+ 		return 1;
+ 	#else
+ 		#error Not implemented yet for this platform
