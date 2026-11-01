@@ -6,6 +6,10 @@ class Treemd < Formula
   license "MIT"
   head "https://github.com/epistates/treemd.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "db32f1b40098528fa6b6d27d101121df90714f9cdc0660c9ee302c50eb760249"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
