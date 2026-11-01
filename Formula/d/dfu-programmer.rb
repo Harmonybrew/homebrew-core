@@ -5,6 +5,10 @@ class DfuProgrammer < Formula
   sha256 "844e469be559657bc52c9d9d03c30846acd11ffbb1ddd42438fa8af1d2b8587d"
   license "GPL-2.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "35ab7d44a696b5f62773ec1793a57ff96b6cd8bdb57e9cfcebb4f87343f51e39"
+  end
+
   head do
     url "https://github.com/dfu-programmer/dfu-programmer.git", branch: "master"
 
