@@ -7,6 +7,10 @@ class Croaring < Formula
   compatibility_version 2
   head "https://github.com/RoaringBitmap/CRoaring.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b26b7da54652cd5a2402fb78cc8f2ea2c4e0f7a987e70662f226fc9ba277dc55"
+  end
+
   depends_on "cmake" => :build
 
   deny_network_access!
