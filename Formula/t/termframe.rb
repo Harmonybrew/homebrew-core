@@ -1,13 +1,13 @@
 class Termframe < Formula
   desc "Terminal output SVG screenshot tool"
   homepage "https://github.com/pamburus/termframe"
-  url "https://github.com/pamburus/termframe/archive/refs/tags/v0.9.0.tar.gz"
-  sha256 "8dca78c34281272e74fd8b9f8dbe8bba1da40609beb8891c71d2bdc6019e4e48"
+  url "https://github.com/pamburus/termframe/archive/refs/tags/v0.9.1.tar.gz"
+  sha256 "b4d8a5360b87ecce3f5ce4ccbd78f2765bc20915ac703c65f4339c58dc585197"
   license "MIT"
   head "https://github.com/pamburus/termframe.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5772bc816d1687f8ed31c9ffa3e72a155182b2b5867107d2b4caae88f0c905e8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "44c3725a86bcaaf903822e37544db47f948a5394d9170b73f3e843b2247d22e5"
   end
 
   depends_on "rust" => :build
