@@ -8,6 +8,10 @@ class Certbot < Formula
   license "Apache-2.0"
   head "https://github.com/certbot/certbot.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "64ae400cb06f34bf1ce07a42a7cc77dedafb95f305d8820ab6dc356080b3722a"
+  end
+
   depends_on "augeas"
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
