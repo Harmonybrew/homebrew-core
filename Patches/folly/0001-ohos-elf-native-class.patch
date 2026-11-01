@@ -1,0 +1,16 @@
+--- a/folly/debugging/symbolizer/Elf.cpp	2026-10-30 02:27:20.790648121 +0000
++++ b/folly/debugging/symbolizer/Elf.cpp	2026-10-30 02:27:20.816648543 +0000
+@@ -47,6 +47,13 @@
+ #endif
+ #elif defined(__ANDROID__)
+ #define FOLLY_ELF_NATIVE_CLASS __WORDSIZE
++#elif defined(__OHOS__)
++// OHOS uses musl libc, whose <elf.h> does not define __ELF_NATIVE_CLASS.
++#if __SIZEOF_POINTER__ == 8
++#define FOLLY_ELF_NATIVE_CLASS 64
++#else
++#define FOLLY_ELF_NATIVE_CLASS 32
++#endif
+ #endif // __ELF_NATIVE_CLASS
+ 
+ namespace folly {
