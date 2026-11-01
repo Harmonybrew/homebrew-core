@@ -6,7 +6,7 @@ class Jreleaser < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b44e722d5d8255a9884e66c43d8d7bfe07d4c85c494cdb14e453f7cf22f65e59"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d5b8484a0deb7db100376c7dcda7c89528dcdcd203cd136605856b20a4f96f1"
   end
 
   depends_on "openjdk"
