@@ -6,6 +6,10 @@ class ZshAutocomplete < Formula
   license "MIT"
   head "https://github.com/marlonrichert/zsh-autocomplete.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "be4af27ff62300defea6705d2e9f14313c0178ea5d026f5b64f40620a8e31f75"
+  end
+
   depends_on "clitest" => :test
   uses_from_macos "zsh" => :test
 
