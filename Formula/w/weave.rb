@@ -6,6 +6,10 @@ class Weave < Formula
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/Ataraxy-Labs/weave.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "70316abfc4e58050772e040ae7341523f15f9a3ee9b0bc947fc87fce56802255"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "libgit2"
