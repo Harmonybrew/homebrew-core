@@ -15,6 +15,10 @@ class Tcpflow < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6ebf0421b7800e4413857cbb55a5e79d08fafb4d3fa6064ace6e1856cec603d"
+  end
+
   head do
     url "https://github.com/simsong/tcpflow.git", branch: "main"
     depends_on "autoconf" => :build
