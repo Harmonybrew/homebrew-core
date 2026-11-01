@@ -7,6 +7,10 @@ class Hatch < Formula
   sha256 "7f365f1a5b8f1a8162813daed9bf9fce83f15dc933fc99c6d04cbb942e64f4d0"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91d6849a400eb2494f945beabbd6c462c0965183a328e32607e91df781500a96"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "python@3.15"
