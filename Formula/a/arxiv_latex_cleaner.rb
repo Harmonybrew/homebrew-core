@@ -8,6 +8,10 @@ class ArxivLatexCleaner < Formula
   license "Apache-2.0"
   head "https://github.com/google-research/arxiv-latex-cleaner.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f51e8549ea446528aefeacc064ced1d38d4bc3dc6a966bf81d27020fbc53f96a"
+  end
+
   depends_on "libyaml"
   depends_on "pillow" => :no_linkage
   depends_on "python@3.15"
