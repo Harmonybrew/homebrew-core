@@ -12,6 +12,10 @@ class Libcuefile < Formula
     regex(/href=.*?libcuefile[._-](r\d+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4db635a7c03ae29c065799af073c0680a9e12bae483213ce8369fda92ea01c8"
+  end
+
   depends_on "cmake" => :build
 
   # Fix comparison operators for proper range checking.
