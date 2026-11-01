@@ -6,6 +6,10 @@ class Navidrome < Formula
   license "GPL-3.0-only"
   head "https://github.com/navidrome/navidrome.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a83e25fa19fd1a21ca4ad8611656abdcd2a57fe056649b89a983680239c3d93a"
+  end
+
   depends_on "go" => :build
   depends_on "node" => :build
   depends_on "pkgconf" => :build
