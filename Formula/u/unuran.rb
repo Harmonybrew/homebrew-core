@@ -12,6 +12,10 @@ class Unuran < Formula
     regex(/^unuran[._-](\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2997559f4d201415cf1f45b05b02e5e21af7211f5dedc6ccbc6a5bd485d302e7"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
