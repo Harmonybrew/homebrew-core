@@ -12,6 +12,10 @@ class Metals < Formula
     regex(/"(\d+(?:\.\d+)+)"/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "51b44cf927f84fae93e7dabb86eaf1e63952721b02a591ba816c5322dacde96e"
+  end
+
   depends_on "sbt" => :build
   depends_on "openjdk@25"
 
