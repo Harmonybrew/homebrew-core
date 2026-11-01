@@ -10,6 +10,10 @@ class Lldpd < Formula
     regex(/href=.*?lldpd[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb7dba21b62856b14b557029990702bade3eb196bcfd364fd87562b7534415aa"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "libevent"
   depends_on "readline"
