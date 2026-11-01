@@ -9,6 +9,10 @@ class Netpbm < Formula
   compatibility_version 2
   head "https://svn.code.sf.net/p/netpbm/code/trunk"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d233865cac30786400107eede7adbc9b446a290de9c135684349f9bd6b3434e"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "jasper"
   depends_on "jpeg-turbo"
