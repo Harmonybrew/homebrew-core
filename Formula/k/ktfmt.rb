@@ -5,6 +5,10 @@ class Ktfmt < Formula
   sha256 "e03e4627481c4b078a9f3b263b486161937770ba7f9babebf938dbc06c6a7fe3"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "43633dd5289de3867a0ab0113adf0c559ba548f969dbc63338b5c7fd542c2cce"
+  end
+
   depends_on "gradle" => :build
   depends_on "openjdk@17"
 
