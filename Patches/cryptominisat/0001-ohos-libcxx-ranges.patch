@@ -1,0 +1,69 @@
+diff --git a/src/constants.h b/src/constants.h
+--- a/src/constants.h
++++ b/src/constants.h
+@@ -31,7 +31,11 @@
+ 
+ using std::cerr;
+ using std::exit;
++// OHOS libc++ 15 does not provide std::views; the single caller uses a
++// plain index loop there instead (see solver.cpp).
++#if !defined(__OHOS__)
+ using std::views::iota;
++#endif
+ 
+ #define unif_uint_dist(x,y) std::uniform_int_distribution<uint32_t> x(0, y)
+ inline uint32_t rnd_uint(std::mt19937_64& mtrand, const uint32_t maximum_inclusive) {
+diff --git a/src/alg.h b/src/alg.h
+--- a/src/alg.h
++++ b/src/alg.h
+@@ -32,7 +32,12 @@
+ template<class V, class T>
+ static inline void remove(V& ts, const T& t)
+ {
++#if defined(__OHOS__)
++    // OHOS libc++ 15 lacks the std::ranges algorithms.
++    auto it = std::find(ts.begin(), ts.end(), t);
++#else
+     auto it = std::ranges::find(ts, t);
++#endif
+     assert(it != ts.end());
+     std::move(it + 1, ts.end(), it);
+     ts.resize(ts.size() - 1);
+diff --git a/src/solver.cpp b/src/solver.cpp
+--- a/src/solver.cpp
++++ b/src/solver.cpp
+@@ -3822,7 +3822,12 @@
+ vector<Lit> Solver::get_weight_translation() const {
+     vector<Lit> ret(nVarsOuter()*2, lit_Undef);
+     assert(get_clause_query);
++#if defined(__OHOS__)
++    // OHOS libc++ 15 lacks std::views::iota.
++    for(uint32_t i = 0; i < nVarsOuter()*2; i++) {
++#else
+     for(const auto&i: iota(0u, nVarsOuter()*2)) {
++#endif
+         Lit l = Lit(i/2, i%2);
+         l = var_replacer->get_lit_replaced_with_outer(l);
+         l = map_outer_to_inter(l);
+diff --git a/src/main_exe.cpp b/src/main_exe.cpp
+--- a/src/main_exe.cpp
++++ b/src/main_exe.cpp
+@@ -20,7 +20,7 @@
+ THE SOFTWARE.
+ */
+ 
+-#if defined(__GNUC__) && defined(__linux__)
++#if defined(__GNUC__) && defined(__linux__) && !defined(__OHOS__)
+ #ifndef _GNU_SOURCE
+ #define _GNU_SOURCE
+ #endif
+@@ -35,7 +35,8 @@
+ {
+     // Only for the executable: the python module must not trap, as numpy &
+     // friends rely on FP exceptions being masked
+-    #if defined(__GNUC__) && defined(__linux__)
++    // OHOS musl does not provide the GNU feenableexcept() extension.
++    #if defined(__GNUC__) && defined(__linux__) && !defined(__OHOS__)
+     feenableexcept(FE_INVALID | FE_DIVBYZERO | FE_OVERFLOW);
+     #endif
+ 
