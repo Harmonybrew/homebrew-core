@@ -10,6 +10,10 @@ class RakudoStar < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f7697adec03cd6e8b877be6a80e7ead0c57a36c78f6f3180cfaceb29a2d504e"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "sqlite" => [:build, :test]
   depends_on "libtommath"
