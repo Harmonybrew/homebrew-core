@@ -1,0 +1,90 @@
+diff --git a/libs/kproc/unix/systhread.c b/libs/kproc/unix/systhread.c
+--- a/libs/kproc/unix/systhread.c
++++ b/libs/kproc/unix/systhread.c
+@@ -34,6 +34,9 @@
+ #include <pthread.h>
+ #include <stdlib.h>
+ #include <errno.h>
++#if defined(__OHOS__)
++#include <signal.h>
++#endif
+ 
+ 
+ /*--------------------------------------------------------------------------
+@@ -54,6 +57,23 @@
+ };
+ 
+ 
++#if defined(__OHOS__)
++/* OpenHarmony's musl-based libc does not implement pthread_cancel().
++ * Use a dedicated real-time signal to terminate the target thread, as the
++ * Android port of similar software does.  The handler runs in the target
++ * thread, so pthread_exit() releases its stack and makes pthread_join()
++ * report PTHREAD_CANCELED. */
++#define KTHREAD_CANCEL_SIGNAL (SIGRTMIN + 6)
++
++static
++void KThreadCancelHandler ( int sig )
++{
++    ( void ) sig;
++    pthread_exit ( PTHREAD_CANCELED );
++}
++#endif
++
++
+ /* Whack
+  */
+ static
+@@ -129,6 +149,19 @@
+                 t -> join = true;
+                 *tp = t; /* it is not thread-safe to assign this AFTER the thread has started */
+ 
++#if defined(__OHOS__)
++                {
++                    /* Install before pthread_create() so that a cancellation
++                     * request cannot race with handler setup. */
++                    struct sigaction sa;
++
++                    sa . sa_handler = KThreadCancelHandler;
++                    sigemptyset ( & sa . sa_mask );
++                    sa . sa_flags = 0;
++                    sigaction ( KTHREAD_CANCEL_SIGNAL, & sa, NULL );
++                }
++#endif
++
+                 for ( ; ; ) {
+                     int status;
+                     pthread_attr_t attr;
+@@ -227,7 +260,11 @@
+     if ( self == NULL )
+         return RC ( rcPS, rcThread, rcSignaling, rcSelf, rcNull );
+ 
++#if defined(__OHOS__)
++    status = pthread_kill ( self -> thread, KTHREAD_CANCEL_SIGNAL );
++#else
+     status = pthread_cancel ( self -> thread );
++#endif
+     switch ( status )
+     {
+     case 0:
+diff --git a/libs/ext/zstd/zstd.c b/libs/ext/zstd/zstd.c
+--- a/libs/ext/zstd/zstd.c
++++ b/libs/ext/zstd/zstd.c
+@@ -87,7 +87,7 @@
+  */
+ #if defined(__linux) || defined(__linux__) || defined(linux) || defined(__gnu_linux__) || \
+     defined(__CYGWIN__) || defined(__MSYS__)
+-#if !defined(_GNU_SOURCE) && !defined(__ANDROID__) /* NDK doesn't ship qsort_r(). */
++#if !defined(_GNU_SOURCE) && !defined(__ANDROID__) && !defined(__OHOS__) /* NDK/OHOS don't ship qsort_r(). */
+ #define _GNU_SOURCE
+ #endif
+ #endif
+@@ -43268,7 +43268,7 @@
+ /* qsort_r is an extension. */
+ #if defined(__linux) || defined(__linux__) || defined(linux) || defined(__gnu_linux__) || \
+     defined(__CYGWIN__) || defined(__MSYS__)
+-#if !defined(_GNU_SOURCE) && !defined(__ANDROID__) /* NDK doesn't ship qsort_r(). */
++#if !defined(_GNU_SOURCE) && !defined(__ANDROID__) && !defined(__OHOS__) /* NDK/OHOS don't ship qsort_r(). */
+ #define _GNU_SOURCE
+ #endif
+ #endif
