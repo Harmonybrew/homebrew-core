@@ -1,0 +1,37 @@
+--- a/src/mt/pthread.c
++++ b/src/mt/pthread.c
+@@ -19,6 +19,14 @@
+ #  include "../systems/mingw/mingw.h"
+ #endif
+ 
++#ifdef __OHOS__
++/* OpenHarmony's musl-based libc does not implement POSIX thread cancellation.
++ * PARI only uses it to interrupt workers in the pthread engine, so ignore the
++ * cancel-state changes and shut the worker pool down cooperatively below. */
++#  define pthread_setcanceltype(state, oldstate) ((void)0)
++#  define pthread_cancel(thread) ((void)0)
++#endif
++
+ #define DEBUGLEVEL DEBUGLEVEL_mt
+ 
+ struct mt_queue
+@@ -359,11 +367,19 @@
+   struct mt_pstate *mt = pari_mt;
+   long i;
+   BLOCK_SIGINT_START
++#ifdef __OHOS__
++  /* pthread_cancel() is unavailable, so ask the workers to stop through
++   * their input queue and wait for them to exit normally. */
++  (void) mt;
++  (void) i;
++  mtpthread_queue_end();
++#else
+   for (i=0; i<mt->n; i++)
+     pthread_cancel(mt->th[i]);
+   for (i=0; i<mt->n; i++)
+     pthread_join(mt->th[i],NULL);
+   mtpthread_queue_cleanup(mt);
++#endif
+   BLOCK_SIGINT_END
+ }
+ 
