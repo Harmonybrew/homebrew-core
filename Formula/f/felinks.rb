@@ -6,6 +6,10 @@ class Felinks < Formula
   license "GPL-2.0-only"
   head "https://github.com/rkd77/elinks.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c8dac3dc1be3e4c4fb57a727c5f33e9c0a7b35dbda06d019ea6ad6b583e639f"
+  end
+
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
