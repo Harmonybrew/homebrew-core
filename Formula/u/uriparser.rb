@@ -8,7 +8,7 @@ class Uriparser < Formula
   head "https://github.com/uriparser/uriparser.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f633c6a251584cc13645f83845b582ed4002d62b89d76d56a11940ce3afca63e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e6588517e8fa76ad55e18d02204db3523b14ccd9ffd2eb96a95a2ae07fd361f"
   end
 
   depends_on "cmake" => :build
