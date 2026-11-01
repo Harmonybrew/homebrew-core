@@ -12,6 +12,10 @@ class Sbt < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "871b4f1aea1936838e2b637858f35c1b81cf27904cee2a2f4d56930f7a4440d3"
+  end
+
   depends_on "openjdk"
 
   if OS.ohos?
