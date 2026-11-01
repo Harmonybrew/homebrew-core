@@ -1,0 +1,22 @@
+--- a/src/sysdep.c
++++ b/src/sysdep.c
+@@ -2160,6 +2160,19 @@
+ #ifdef SIGTALRM
+   sigaction (SIGTALRM, &thread_fatal_action, 0);
+ #endif
++
++#ifdef __OHOS__
++  /* OpenHarmony's libc posts SIGRTMIN + 7 to the process while it exits;
++     the default disposition would terminate Emacs after a successful run.
++     Ignore that internal shutdown notification so exit status is preserved.  */
++  {
++    struct sigaction ohos_ignore;
++    ohos_ignore.sa_handler = SIG_IGN;
++    sigemptyset (&ohos_ignore.sa_mask);
++    ohos_ignore.sa_flags = 0;
++    sigaction (SIGRTMIN + 7, &ohos_ignore, 0);
++  }
++#endif
+ }
+ 
+ #ifndef HAVE_RANDOM
