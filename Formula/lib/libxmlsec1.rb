@@ -14,6 +14,10 @@ class Libxmlsec1 < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ecbe04b6d807e643ea30f9b76124f21fa390a166f404933f085fed0a9794f85"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "gnutls" # Yes, it wants both ssl/tls variations
   depends_on "libxml2"
