@@ -11,6 +11,10 @@ class MsgpackCxx < Formula
     regex(/^cpp[._-]v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5938150e707cafac1c63ec6dd9c71570c80e4c989e66d70fb4360b981cb13f4b"
+  end
+
   depends_on "cmake" => :build
   depends_on "boost" => :no_linkage
 
