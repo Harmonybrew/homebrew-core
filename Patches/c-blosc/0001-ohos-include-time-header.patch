@@ -1,0 +1,11 @@
+diff --git a/bench/bench.c b/bench/bench.c
+--- a/bench/bench.c
++++ b/bench/bench.c
+@@ -42,6 +42,7 @@
+     #include <time.h>
+   #else
+     #include <sys/time.h>
++    #include <time.h> /* OHOS: CLOCK_MONOTONIC is declared in <time.h> */
+   #endif
+ #else
+   #error Unable to detect platform.
