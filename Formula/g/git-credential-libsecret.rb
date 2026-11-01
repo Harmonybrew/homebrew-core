@@ -10,6 +10,10 @@ class GitCredentialLibsecret < Formula
     formula "git"
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "473c80960ad130dfdfa85d5b68ced2230b021182228c30a75ab95198bf3dde04"
+  end
+
   depends_on "pkgconf" => :build
 
   depends_on "glib"
