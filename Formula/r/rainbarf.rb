@@ -7,8 +7,7 @@ class Rainbarf < Formula
   head "https://github.com/creaktive/rainbarf.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0cf6846cc30664ba817cb98153bcb378e45b933e317286af717130131433ce7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b73e22f51dddfbff7eb5dc9b92daf96eeb65f4195da40156847341fefcd0d4a0"
   end
 
   depends_on "pod2man" => :build
