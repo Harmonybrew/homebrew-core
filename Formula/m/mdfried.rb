@@ -11,6 +11,10 @@ class Mdfried < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "37f3d12f50aeb4c0644aa46d56ade9cce0808786ff0c64410d5dceacf90b6e3c"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "chafa"
