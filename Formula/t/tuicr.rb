@@ -6,6 +6,10 @@ class Tuicr < Formula
   license "MIT"
   head "https://github.com/agavra/tuicr.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb4db71c0436f4f275da3d5125d511626644d5123e29529a8439e6c9e7dc40c6"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "libgit2"
