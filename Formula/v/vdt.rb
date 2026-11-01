@@ -6,6 +6,10 @@ class Vdt < Formula
   license "LGPL-3.0-or-later"
   head "https://github.com/dpiparo/vdt.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "160dc9498c508a590cf4b5eb73d66035d5f73b24c7ab82198fa2b2936babb599"
+  end
+
   depends_on "cmake" => :build
 
   uses_from_macos "python" => :build
