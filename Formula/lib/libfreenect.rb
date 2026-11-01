@@ -6,6 +6,10 @@ class Libfreenect < Formula
   license any_of: ["Apache-2.0", "GPL-2.0-only"]
   head "https://github.com/OpenKinect/libfreenect.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2881e63cef93d4aa6fa145779d11b5d96513a211d6d5b3c2465d6cd62fa91445"
+  end
+
   depends_on "cmake" => :build
   depends_on "libusb"
 
