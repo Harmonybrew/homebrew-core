@@ -7,6 +7,10 @@ class AdaUrl < Formula
   compatibility_version 2
   head "https://github.com/ada-url/ada.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d64580793dba832179ca7a5c9683893da9abcb32b9f1a0077c06aeefbd269f1"
+  end
+
   depends_on "cmake" => :build
   depends_on "cxxopts" => :build
   depends_on "fmt"
