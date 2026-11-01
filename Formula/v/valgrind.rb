@@ -10,6 +10,10 @@ class Valgrind < Formula
     regex(/href=.*?valgrind[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c143e2e3d4d5c786c4e7a4c557f5344ab75b3597d812810d6a76c56c1d0b506"
+  end
+
   head do
     url "https://sourceware.org/git/valgrind.git", branch: "master"
 
