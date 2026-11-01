@@ -1,0 +1,28 @@
+class AbAv1 < Formula
+  desc "AV1 re-encoding using ffmpeg, svt-av1 & vmaf"
+  homepage "https://github.com/alexheretic/ab-av1"
+  url "https://github.com/alexheretic/ab-av1/archive/refs/tags/v0.11.7.tar.gz"
+  sha256 "7c464cec24a40889ebb73ae22c86ff169678cd13f6e3e89293725043daf5b2d2"
+  license "MIT"
+  head "https://github.com/alexheretic/ab-av1.git", branch: "main"
+
+  depends_on "rust" => :build
+  depends_on "ffmpeg"
+
+  deny_network_access! [:postinstall, :test]
+
+  def install
+    system "cargo", "install", *std_cargo_args
+    generate_completions_from_executable(bin/"ab-av1", "print-completions", shells: [:bash, :zsh, :fish, :pwsh])
+  end
+
+  test do
+    assert_match version.to_s, shell_output("#{bin}/ab-av1 --version")
+
+    # Create a 5 second test MP4 (same as ffmpeg test) as the test fixture is too minimal
+    system formula_opt_bin("ffmpeg")/"ffmpeg", "-filter_complex", "testsrc=rate=1:duration=5", "test.mp4"
+
+    system bin/"ab-av1", "auto-encode", "-i", "test.mp4", "-o", testpath/"test.av1.mp4"
+    assert_path_exists testpath/"test.av1.mp4"
+  end
+end
