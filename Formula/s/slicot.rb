@@ -5,6 +5,10 @@ class Slicot < Formula
   sha256 "0f812933a07577db8c80dc53fc3663844114d43880f4c2fb383622891e931504"
   license "BSD-3-Clause"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "287894bfc0d816f6f09132af5d82ed599e3fc9a2a85bec1b61cbac05c6ab0125"
+  end
+
   depends_on "cmake" => :build
   depends_on "gcc" # for gfortran
   depends_on "openblas"
