@@ -6,7 +6,7 @@ class Hblock < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "45abe2cca65bae2989891dd1744dff4cab56d4c1b2343ee425a6ef8093099dcc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "774eb5b093679e234c9dfb443b1a31e63071ff6422f9eb5ee306b9ab8e8beea6"
   end
 
   uses_from_macos "curl"
