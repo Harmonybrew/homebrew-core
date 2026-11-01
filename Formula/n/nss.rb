@@ -14,6 +14,10 @@ class Nss < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f91c9e1a671219df259f5666261dd166b1eee18b2323d415a8040665337319a5"
+  end
+
   depends_on "nspr"
 
   uses_from_macos "sqlite"
