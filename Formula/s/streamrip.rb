@@ -8,6 +8,10 @@ class Streamrip < Formula
   sha256 "fd7889d02c56ceca66a0f8e2e066d6c403242450ca3a82429e25889b819e4e4b"
   license "GPL-3.0-only"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ede946ec9e974f17aa3c0468668df047ae689cf2db23c715ba06eb52dff6db6d"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "cffi" => :no_linkage
   depends_on "ffmpeg"
