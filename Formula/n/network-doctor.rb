@@ -5,6 +5,10 @@ class NetworkDoctor < Formula
   sha256 "fb0add9dce23ab8e2d40585ddc73be66a92a75e5c041bb675e68d54c8d5c7148"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "901dca92c97494dac644c7a758825590e8db06941308a28e198dd9309fa95b18"
+  end
+
   depends_on "go" => :build
 
   allow_network_access! :test
