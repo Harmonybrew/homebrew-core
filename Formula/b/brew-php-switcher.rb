@@ -6,6 +6,10 @@ class BrewPhpSwitcher < Formula
   license "MIT"
   head "https://github.com/philcook/brew-php-switcher.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "444f1f24d5cddd1698e4ba89e3963dbe87f7d44198150b4a995659409d1e1fac"
+  end
+
   depends_on "php" => :test
 
   deny_network_access!
