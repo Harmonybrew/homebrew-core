@@ -5,6 +5,10 @@ class Librime < Formula
   sha256 "a60274da5d8b8a7187e6c7e9ba5023334ed7bdd182535e93c4e96de8cf188377"
   license "BSD-3-Clause"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a43ee3a66581b424f08751a60e07fabcf6e78f1f1c1a3d5746a17ebd4a19ef7"
+  end
+
   depends_on "boost" => :build
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
