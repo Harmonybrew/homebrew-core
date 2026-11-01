@@ -6,6 +6,10 @@ class Libmatio < Formula
   license "BSD-2-Clause"
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f0b0bb89b21b56acdd04b4bb8d9ed0f209973f90ddcfece937b4f102bafbc4c"
+  end
+
   depends_on "pkgconf" => :test
   depends_on "hdf5"
 
