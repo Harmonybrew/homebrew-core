@@ -13,6 +13,10 @@ class GlibNetworking < Formula
     regex(/glib-networking[._-]v?(\d+\.\d*[02468](?:\.\d+)*)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed5e143a04e6a668d4d296b888a8b816ffab67625b9479512e742f9720338e42"
+  end
+
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
