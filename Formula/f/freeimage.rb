@@ -9,6 +9,10 @@ class Freeimage < Formula
 
   no_autobump! because: :incompatible_version_format
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "48c7ac9f8ab338031834097094851f91e76c809abbdb3e5dee5a7ce3d895b612"
+  end
+
   # Last release on 2018-07-31 which has 16 outstanding CVEs as of deprecation date:
   # https://nvd.nist.gov/vuln/search#/nvd/home?cpeFilterMode=cpe&cpeName=cpe:2.3:a:freeimage_project:freeimage:3.18.0:*:*:*:*:*:*:*&resultType=records
   deprecate! date: "2026-01-10", because: "has outstanding CVEs and requires patches to build"
