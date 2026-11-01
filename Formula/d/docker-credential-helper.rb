@@ -6,6 +6,10 @@ class DockerCredentialHelper < Formula
   license "MIT"
   head "https://github.com/docker/docker-credential-helpers.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b44f92e537ce3a6ef836f4ca537ae97507734801a2fb8f1b0a3bac65ff75ac4"
+  end
+
   depends_on "go" => :build
   depends_on "pkgconf" => :build
 
