@@ -10,6 +10,10 @@ class Fig2dev < Formula
     regex(%r{url=.*?/fig2dev[._-]v?(\d+(?:\.\d+)+[a-z]?)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "50368ea8f236f7e586b21749f73e770d6e2f7de1035b8829ade255d064894c1b"
+  end
+
   depends_on "ghostscript"
   depends_on "libpng"
   depends_on "netpbm"
