@@ -6,6 +6,10 @@ class TheSilverSearcher < Formula
   license "Apache-2.0"
   head "https://github.com/ggreer/the_silver_searcher.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "61d39988ff83367c48163b5f1510ad6556b91cecfb7cfaf4aba72b436123d250"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "pkgconf" => :build
