@@ -7,7 +7,7 @@ class Ghorg < Formula
   head "https://github.com/gabrie30/ghorg.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7db5055c6f6b5ba486209f6857e4dc61bb53aa8da2dc06569b555f97b75361b7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8297ae030b565fde8ac4b06c08490bae099109e2f7ac76e9b382d1ce680fc489"
   end
 
   depends_on "go" => :build
