@@ -10,6 +10,10 @@ class Jags < Formula
     regex(%r{url=.*?/JAGS[._-]v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4001e788af3ed31e3a7f18c8dc31b13584927b2f02c0409be37ca0ec414a8d6c"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "gcc"
   depends_on "openblas"
