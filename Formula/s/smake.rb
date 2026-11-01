@@ -5,6 +5,10 @@ class Smake < Formula
   sha256 "fd3db00278caecd94b3802e1f903bf235a7137511ac0a450b31d855e3a52917b"
   license "CDDL-1.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f0e50284147431e9f428b2beb3c61800bf921c0610fede9aea59381ae37a637"
+  end
+
   def install
     cd "psmake" do
       system "./MAKE-all"
