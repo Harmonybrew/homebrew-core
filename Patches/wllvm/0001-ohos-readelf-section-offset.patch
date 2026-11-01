@@ -1,0 +1,49 @@
+--- a/wllvm/extraction.py
++++ b/wllvm/extraction.py
+@@ -57,30 +57,30 @@
+ def getSectionSizeAndOffset(sectionName, filename):
+     """Returns the size and offset of the section, both in bytes.
+ 
+-    Use objdump on the provided binary; parse out the fields
+-    to find the given section.  Parses the output,and
+-    extracts thesize and offset of that section (in bytes).
++    OHOS ships LLVM binutils: llvm-objdump -h omits the section file offset,
++    so parse "readelf -S -W" instead, whose Off and Size columns are reliable.
+     """
+ 
+     binUtilsTargetPrefix = os.getenv(binutilsTargetPrefixEnv)
+-    objdumpBin = f'{binUtilsTargetPrefix}-{"objdump"}' if binUtilsTargetPrefix else 'objdump'
+-    objdumpCmd = [objdumpBin, '-h', '-w', filename]
+-    objdumpProc = Popen(objdumpCmd, stdout=sp.PIPE)
++    readelfBin = f'{binUtilsTargetPrefix}-{"readelf"}' if binUtilsTargetPrefix else 'readelf'
++    readelfCmd = [readelfBin, '-S', '-W', filename]
++    readelfProc = Popen(readelfCmd, stdout=sp.PIPE)
+ 
+-    objdumpOutput = objdumpProc.communicate()[0]
+-    if objdumpProc.returncode != 0:
+-        _logger.error('Could not dump %s', filename)
++    readelfOutput = readelfProc.communicate()[0]
++    if readelfProc.returncode != 0:
++        _logger.error('Could not read %s', filename)
+         sys.exit(-1)
+ 
+-    for line in [l.decode('utf-8') for l in objdumpOutput.splitlines()]:
+-        fields = line.split()
+-        if len(fields) <= 7:
+-            continue
+-        if fields[1] != sectionName:
++    sectionHeader = re.compile(
++        r'^\s*\[\s*\d+\]\s+(\S+)\s+\S+\s+[0-9a-fA-F]+\s+([0-9a-fA-F]+)\s+([0-9a-fA-F]+)'
++    )
++    for line in [l.decode('utf-8') for l in readelfOutput.splitlines()]:
++        match = sectionHeader.match(line)
++        if not match or match.group(1) != sectionName:
+             continue
+         try:
+-            size = int(fields[2], 16)
+-            offset = int(fields[5], 16)
++            offset = int(match.group(2), 16)
++            size = int(match.group(3), 16)
+             return (size, offset)
+         except ValueError:
+             continue
