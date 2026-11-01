@@ -11,6 +11,10 @@ class FlowCli < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "255b6e8f48da2a1a663170fcc6da5d57defce86f5f5ad1ecafe710e99b064ad7"
+  end
+
   depends_on "go@1.26" => :build
 
   conflicts_with "flow", "flow-control", because: "both install `flow` binaries"
