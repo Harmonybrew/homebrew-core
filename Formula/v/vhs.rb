@@ -6,6 +6,10 @@ class Vhs < Formula
   license "MIT"
   head "https://github.com/charmbracelet/vhs.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e5c7e7ba154312d8039ad0241d3d48aba96081ad1b12ca9f2f840ebd473fd72e"
+  end
+
   depends_on "go" => :build
   depends_on "ffmpeg"
   depends_on "ttyd"
