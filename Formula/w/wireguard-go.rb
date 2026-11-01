@@ -14,6 +14,10 @@ class WireguardGo < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "070ffc30ebb3d7c9fb6eb67ae724baee7f2f1d2bd1562bbdbe9bc75d4579d8ae"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
