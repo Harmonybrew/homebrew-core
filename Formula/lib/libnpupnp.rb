@@ -11,6 +11,10 @@ class Libnpupnp < Formula
     regex(/href=.*?libnpupnp[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "684774984db64ad440f4c4761783bb54383682cf3f4e8bc1db987716709cc739"
+  end
+
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
