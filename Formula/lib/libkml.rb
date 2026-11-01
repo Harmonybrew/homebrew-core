@@ -6,6 +6,10 @@ class Libkml < Formula
   license "BSD-3-Clause"
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8381021e6ec5064bf643e3c0067b3e8c6feb3aceb4fa57161fbaad1a378581d"
+  end
+
   depends_on "boost" => [:build, :test]
   depends_on "cmake" => :build
   depends_on "googletest" => :test
