@@ -7,6 +7,10 @@ class Thrift < Formula
   license "Apache-2.0"
   compatibility_version 4
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6813fa542a105095ee7d485dccd8db7af0c82aed656e5932bbef900a143e602a"
+  end
+
   head do
     url "https://github.com/apache/thrift.git", branch: "master"
 
