@@ -1,0 +1,30 @@
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -40,10 +40,9 @@
+ 
+ # Including the generated grammar sources in BUILT_SOURCES ensures
+ # they are built first. jhrg 6/18/15
+-BUILT_SOURCES = $(BISON_SRC) $(FLEX_SRC) dods-datatypes.h xdr-datatypes.h \
+-	getdap.1 dap-config.1 getdap4.1
++BUILT_SOURCES = $(BISON_SRC) $(FLEX_SRC) dods-datatypes.h xdr-datatypes.h
+ 
+-man_MANS = getdap.1 dap-config.1 getdap4.1
++man_MANS =
+ 
+ %.1: %.man1
+ 	groff -t -e -mandoc -Tascii $< | col -bx > $@
+--- a/Makefile.in
++++ b/Makefile.in
+@@ -1250,10 +1250,9 @@
+ 
+ # Including the generated grammar sources in BUILT_SOURCES ensures
+ # they are built first. jhrg 6/18/15
+-BUILT_SOURCES = $(BISON_SRC) $(FLEX_SRC) dods-datatypes.h xdr-datatypes.h \
+-	getdap.1 dap-config.1 getdap4.1
++BUILT_SOURCES = $(BISON_SRC) $(FLEX_SRC) dods-datatypes.h xdr-datatypes.h
+ 
+-man_MANS = getdap.1 dap-config.1 getdap4.1
++man_MANS =
+ libparsers_la_SOURCES = $(FLEX_SRC) $(BISON_SRC)  
+ libparsers_la_CPPFLAGS = $(XML2_CFLAGS) $(TIRPC_CFLAGS)
+ libparsers_la_LIBADD = $(XML2_LIBS)
