@@ -1,0 +1,65 @@
+--- a/tests/check_confuse.h
++++ b/tests/check_confuse.h
+@@ -4,6 +4,36 @@
+ #include "../src/confuse.h"
+ #include <stdlib.h>
+ 
++#ifdef __OHOS__
++#include <unistd.h>
++
++/* OHOS' musl libc implements tmpfile() using a hard-coded
++ * /data/local/tmp path, which is not guaranteed to exist.  Use a
++ * TMPDIR-aware mkstemp() file instead. */
++static inline FILE *ohos_tmpfile(void)
++{
++    const char *tmpdir = getenv("TMPDIR");
++    char name[4096];
++    int fd;
++    FILE *fp;
++
++    if (!tmpdir || !*tmpdir)
++        tmpdir = "/tmp";
++    if (snprintf(name, sizeof(name), "%s/confuse-XXXXXX", tmpdir) >= (int)sizeof(name))
++        return NULL;
++
++    fd = mkstemp(name);
++    if (fd < 0)
++        return NULL;
++    unlink(name);
++    fp = fdopen(fd, "w+");
++    if (!fp)
++        close(fd);
++    return fp;
++}
++#define tmpfile() ohos_tmpfile()
++#endif
++
+ #define fail_unless(test) \
+     do { if(!(test)) { \
+         fprintf(stderr, \
+--- a/tests/print_filter.c
++++ b/tests/print_filter.c
+@@ -48,6 +48,11 @@
+ 	f = fmemopen(buf, sizeof(buf), "w+");
+ 	fail_unless(f != NULL);
+ 	fail_unless(cfg_print(cfg, f) == CFG_SUCCESS);
++#ifdef __OHOS__
++	/* OHOS' fmemopen() only updates the caller's buffer when the stream
++	 * is explicitly flushed; fclose() alone leaves the buffer empty. */
++	fail_unless(fflush(f) == 0);
++#endif
+ 	fclose(f);
+ 
+ #if __has_feature(memory_sanitizer)
+@@ -63,6 +68,11 @@
+ 	f = fmemopen(buf, sizeof(buf), "w+");
+ 	fail_unless(f != NULL);
+ 	fail_unless(cfg_print(cfg, f) == CFG_SUCCESS);
++#ifdef __OHOS__
++	/* OHOS' fmemopen() only updates the caller's buffer when the stream
++	 * is explicitly flushed; fclose() alone leaves the buffer empty. */
++	fail_unless(fflush(f) == 0);
++#endif
+ 	fclose(f);
+ 
+ 	fprintf(stderr, "----\n");
