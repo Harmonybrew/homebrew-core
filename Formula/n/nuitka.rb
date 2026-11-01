@@ -8,6 +8,10 @@ class Nuitka < Formula
   license "AGPL-3.0-only"
   head "https://github.com/Nuitka/Nuitka.git", branch: "develop"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b582e078919de280b9a869989fadbf453cb5a7d261053e7184afd1b04ef186f6"
+  end
+
   depends_on "ccache"
   depends_on "python@3.15"
 
