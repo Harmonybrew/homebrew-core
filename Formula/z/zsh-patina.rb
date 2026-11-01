@@ -1,0 +1,45 @@
+class ZshPatina < Formula
+  desc "Blazingly fast Zsh syntax highlighter"
+  homepage "https://github.com/michel-kraemer/zsh-patina"
+  url "https://github.com/michel-kraemer/zsh-patina/archive/refs/tags/1.11.0.tar.gz"
+  sha256 "08577fdb5bc2dcc4ee5ebec6c0511afb6ff0f5f9b3a18bdfa94ae2d35765e56d"
+  license "MIT"
+  head "https://github.com/michel-kraemer/zsh-patina.git", branch: "main"
+
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1d658e19d62193bf0260626fbc5338ae34972d199ee2b60f83ae1b046c3b877"
+  end
+
+  depends_on "rust" => :build
+
+  uses_from_macos "zsh" => :test
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
+  def install
+    ENV["CARGO_PROFILE_RELEASE_LTO"] = "fat"
+    ENV["CARGO_PROFILE_RELEASE_CODEGEN_UNITS"] = "1"
+
+    system "cargo", "install", *std_cargo_args
+    generate_completions_from_executable(bin/"zsh-patina", "completion",
+      shell_parameter_format: :none, shells: [:zsh])
+  end
+
+  def caveats
+    <<~EOS
+      Initialize zsh-patina at the end of your `.zshrc` file by executing:
+        echo 'eval "$(#{opt_bin}/zsh-patina activate)"' >> ~/.zshrc
+    EOS
+  end
+
+  test do
+    assert_match version.to_s, shell_output("#{bin}/zsh-patina --version")
+
+    output = shell_output("zsh -c 'eval \"$(#{bin}/zsh-patina activate)\" && type -w zsh-patina'")
+    assert_match "zsh-patina: function", output
+  end
+end
