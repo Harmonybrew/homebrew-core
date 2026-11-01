@@ -5,6 +5,10 @@ class Chromaprint < Formula
   sha256 "d54ada62c16b2db396d3251ec54fc7a58909c163131a1cfcf7fa6407dbc14360"
   license "LGPL-2.1-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "301bb61b7f1681eeee2d334e023d8a1af527d22808f00a2bd1b942329e3b3f6f"
+  end
+
   depends_on "cmake" => :build
   depends_on "ffmpeg"
 
