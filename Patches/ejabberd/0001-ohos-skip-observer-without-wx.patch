@@ -1,0 +1,17 @@
+--- a/mix.exs
++++ b/mix.exs
+@@ -206,7 +206,13 @@
+       _ -> [stun: true, zlib: true]
+     end
+     case Mix.env() do
+-      :dev -> List.keystore(config2, :tools, 0, {:tools, true})
++      :dev ->
++        # OHOS: the Erlang runtime has no wx, so the dev profile must not pull
++        # in observer/debugger/wx, which would prevent ejabberd from starting.
++        case :code.lib_dir(:wx) do
++          {:error, _} -> config2
++          _ -> List.keystore(config2, :tools, 0, {:tools, true})
++        end
+       _ -> config2
+     end
+   end
