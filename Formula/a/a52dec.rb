@@ -10,6 +10,10 @@ class A52dec < Formula
     regex(/href=.*?a52dec[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ed3a14b979bba2c9fbfac5c5d0a967152133d7310420a7605b00bd52956285b"
+  end
+
   def install
     # Fixes duplicate symbols errors on arm64
     ENV.append_to_cflags "-std=gnu89" if OS.mac?
