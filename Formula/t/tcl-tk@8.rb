@@ -11,6 +11,10 @@ class TclTkAT8 < Formula
     regex(%r{url=.*?/(?:tcl|tk).?v?(8(?:\.\d+)+)[._-]src\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "11c7a1a8394932fb167fc11a8eb44c7c42bbde2f4e1272dbbe54745d403d1381"
+  end
+
   keg_only :versioned_formula
 
   # See https://sourceforge.net/p/tcl/mailman/message/59333692/
