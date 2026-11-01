@@ -6,6 +6,10 @@ class Lcov < Formula
   license "GPL-2.0-or-later"
   head "https://github.com/linux-test-project/lcov.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6ad72de7247771b4becd13b4cf5d579f2c60fead18cb6fd444a5aea19318246"
+  end
+
   depends_on "sphinx-doc" => :build
 
   uses_from_macos "perl"
