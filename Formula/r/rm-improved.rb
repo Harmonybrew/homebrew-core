@@ -11,6 +11,10 @@ class RmImproved < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b7852aeb3e9d479b7c5191e918a84d869fc27f407a9ab48ae7eed1af96dd759d"
+  end
+
   depends_on "rust" => :build
 
   conflicts_with "rip2", because: "both install `rip` binaries"
