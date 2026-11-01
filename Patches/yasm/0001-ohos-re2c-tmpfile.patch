@@ -1,0 +1,13 @@
+--- a/tools/re2c/code.c
++++ b/tools/re2c/code.c
+@@ -901,6 +901,10 @@
+     orgVFillIndexes = vFillIndexes;
+ #ifdef _WIN32
+     tmpo = win32_tmpfile();
++#elif defined(__OHOS__)
++    /* OpenHarmony's musl tmpfile() fails with ENOENT; this stream is only a
++       scratch buffer, so /dev/null preserves the original behaviour. */
++    tmpo = fopen("/dev/null", "w");
+ #else
+     tmpo = tmpfile();
+ #endif
