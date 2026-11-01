@@ -5,6 +5,10 @@ class Stoken < Formula
   sha256 "102e2d112b275efcdc20ef438670e4f24f08870b9072a81fda316efcc38aef9c"
   license "LGPL-2.1-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9088f98b2e525693170f56beb04ac8eedb87f979848b37d74676abf5bb1a5b08"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
