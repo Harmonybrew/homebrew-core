@@ -6,6 +6,10 @@ class CargoAuditable < Formula
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/rust-secure-code/cargo-auditable.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dcaa5d3e87ef1c702133051cf411bac82987c61d7ba91969e95705849078e1da"
+  end
+
   depends_on "rust" => :build
   depends_on "rustup" => :test
 
