@@ -6,6 +6,10 @@ class Cask < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/cask/cask.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "95e581c82b0b0556c17333f205f9eb1760574435ea4a1bc1a42739aa17857595"
+  end
+
   depends_on "coreutils"
   depends_on "emacs"
 
