@@ -10,6 +10,10 @@ class Timidity < Formula
     regex(%r{url=.*?/TiMidity%2B%2B[._-]v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e9ab55cf27218c56aa375f697d0b5415bbd9c4b1f4fa6a93b717d4293fe2d56"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
