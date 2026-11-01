@@ -1,0 +1,169 @@
+--- a/erasure_code/aarch64/gf_nvect_dot_prod_sve.c
++++ b/erasure_code/aarch64/gf_nvect_dot_prod_sve.c
+@@ -30,11 +30,31 @@
+ #include <arm_sme.h>
+ #define ARM_STREAMING __arm_streaming
+ #else
++#if defined(__OHOS__)
++/* The OHOS clang 15 sysroot ships arm_sve.h but the compiler does not set
++ * __ARM_FEATURE_SVE unless -march enables SVE.  The functions below carry
++ * explicit SVE target attributes, so define the macro only while parsing the
++ * header and keep the default translation unit baseline SVE-free. */
++#define __ARM_FEATURE_SVE 1
++#endif
+ #include <arm_sve.h>
++#if defined(__OHOS__)
++#undef __ARM_FEATURE_SVE
++#endif
+ #define ARM_STREAMING
+ #endif
+ #include <stdint.h>
+ 
++#if defined(__OHOS__)
++/* clang 15 in the OHOS SDK expects target feature names without a leading
++ * '+' and does not imply SVE from SVE2. */
++#define ISAL_SVE_TARGET "sve"
++#define ISAL_SVE2_TARGET "sve,sve2"
++#else
++#define ISAL_SVE_TARGET "+sve"
++#define ISAL_SVE2_TARGET "+sve+sve2"
++#endif
++
+ // This implementation of the nvect_dot_prod uses several techniques for optimization:
+ //
+ //  1. Instead of a separate assembly implementation for each n-vect function, a single
+@@ -60,7 +80,7 @@
+ #ifdef __APPLE__
+ __attribute__((target("+sme"), always_inline))
+ #else
+-__attribute__((target("+sve"), always_inline))
++__attribute__((target(ISAL_SVE_TARGET), always_inline))
+ #endif
+ static inline void
+ gf_nvect_dot_prod_sve_unrolled(int len, int vlen, unsigned char *gftbls, unsigned char **src,
+@@ -268,7 +288,7 @@
+ #ifdef __APPLE__
+ __attribute__((target("+sme")))
+ #else
+-__attribute__((target("+sve")))
++__attribute__((target(ISAL_SVE_TARGET)))
+ #endif
+ void
+ gf_vect_dot_prod_sve(int len, int vlen, unsigned char *gftbls, unsigned char **src,
+@@ -281,7 +301,7 @@
+ #ifdef __APPLE__
+ __attribute__((target("+sme")))
+ #else
+-__attribute__((target("+sve")))
++__attribute__((target(ISAL_SVE_TARGET)))
+ #endif
+ void
+ gf_2vect_dot_prod_sve(int len, int vlen, unsigned char *gftbls, unsigned char **src,
+@@ -293,7 +313,7 @@
+ #ifdef __APPLE__
+ __attribute__((target("+sme")))
+ #else
+-__attribute__((target("+sve")))
++__attribute__((target(ISAL_SVE_TARGET)))
+ #endif
+ void
+ gf_3vect_dot_prod_sve(int len, int vlen, unsigned char *gftbls, unsigned char **src,
+@@ -305,7 +325,7 @@
+ #ifdef __APPLE__
+ __attribute__((target("+sme")))
+ #else
+-__attribute__((target("+sve")))
++__attribute__((target(ISAL_SVE_TARGET)))
+ #endif
+ void
+ gf_4vect_dot_prod_sve(int len, int vlen, unsigned char *gftbls, unsigned char **src,
+@@ -317,7 +337,7 @@
+ #ifdef __APPLE__
+ __attribute__((target("+sme")))
+ #else
+-__attribute__((target("+sve")))
++__attribute__((target(ISAL_SVE_TARGET)))
+ #endif
+ void
+ gf_5vect_dot_prod_sve(int len, int vlen, unsigned char *gftbls, unsigned char **src,
+@@ -329,7 +349,7 @@
+ #ifdef __APPLE__
+ __attribute__((target("+sme")))
+ #else
+-__attribute__((target("+sve")))
++__attribute__((target(ISAL_SVE_TARGET)))
+ #endif
+ void
+ gf_6vect_dot_prod_sve(int len, int vlen, unsigned char *gftbls, unsigned char **src,
+@@ -341,7 +361,7 @@
+ #ifdef __APPLE__
+ __attribute__((target("+sme")))
+ #else
+-__attribute__((target("+sve")))
++__attribute__((target(ISAL_SVE_TARGET)))
+ #endif
+ void
+ gf_7vect_dot_prod_sve(int len, int vlen, unsigned char *gftbls, unsigned char **src,
+@@ -354,7 +374,7 @@
+ #ifdef __APPLE__
+ __attribute__((target("+sme+sme2")))
+ #else
+-__attribute__((target("+sve+sve2")))
++__attribute__((target(ISAL_SVE2_TARGET)))
+ #endif
+ void
+ gf_vect_dot_prod_sve2(int len, int vlen, unsigned char *gftbls, unsigned char **src,
+@@ -367,7 +387,7 @@
+ #ifdef __APPLE__
+ __attribute__((target("+sme+sme2")))
+ #else
+-__attribute__((target("+sve+sve2")))
++__attribute__((target(ISAL_SVE2_TARGET)))
+ #endif
+ void
+ gf_2vect_dot_prod_sve2(int len, int vlen, unsigned char *gftbls, unsigned char **src,
+@@ -379,7 +399,7 @@
+ #ifdef __APPLE__
+ __attribute__((target("+sme+sme2")))
+ #else
+-__attribute__((target("+sve+sve2")))
++__attribute__((target(ISAL_SVE2_TARGET)))
+ #endif
+ void
+ gf_3vect_dot_prod_sve2(int len, int vlen, unsigned char *gftbls, unsigned char **src,
+@@ -391,7 +411,7 @@
+ #ifdef __APPLE__
+ __attribute__((target("+sme+sme2")))
+ #else
+-__attribute__((target("+sve+sve2")))
++__attribute__((target(ISAL_SVE2_TARGET)))
+ #endif
+ void
+ gf_4vect_dot_prod_sve2(int len, int vlen, unsigned char *gftbls, unsigned char **src,
+@@ -403,7 +423,7 @@
+ #ifdef __APPLE__
+ __attribute__((target("+sme+sme2")))
+ #else
+-__attribute__((target("+sve+sve2")))
++__attribute__((target(ISAL_SVE2_TARGET)))
+ #endif
+ void
+ gf_5vect_dot_prod_sve2(int len, int vlen, unsigned char *gftbls, unsigned char **src,
+@@ -415,7 +435,7 @@
+ #ifdef __APPLE__
+ __attribute__((target("+sme+sme2")))
+ #else
+-__attribute__((target("+sve+sve2")))
++__attribute__((target(ISAL_SVE2_TARGET)))
+ #endif
+ void
+ gf_6vect_dot_prod_sve2(int len, int vlen, unsigned char *gftbls, unsigned char **src,
+@@ -427,7 +447,7 @@
+ #ifdef __APPLE__
+ __attribute__((target("+sme+sme2")))
+ #else
+-__attribute__((target("+sve+sve2")))
++__attribute__((target(ISAL_SVE2_TARGET)))
+ #endif
+ void
+ gf_7vect_dot_prod_sve2(int len, int vlen, unsigned char *gftbls, unsigned char **src,
