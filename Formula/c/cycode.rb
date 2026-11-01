@@ -8,6 +8,10 @@ class Cycode < Formula
   license "MIT"
   head "https://github.com/cycodehq/cycode-cli.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27607a079fdc4353ba937690b5c4898f32b68f21bd995480c8480e616c1ceea6"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "libyaml"
