@@ -10,6 +10,10 @@ class Memcached < Formula
     regex(/href=.*?memcached[._-]v?(\d+(?:\.\d+){2,})\./i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "705dd2481d235329fceeff8830bc2e0234f5f91b4544c5edbf423a0b00cd8966"
+  end
+
   head do
     url "https://github.com/memcached/memcached.git", branch: "master"
 
