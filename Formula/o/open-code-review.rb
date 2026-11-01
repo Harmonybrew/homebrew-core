@@ -6,6 +6,10 @@ class OpenCodeReview < Formula
   license "Apache-2.0"
   head "https://github.com/alibaba/open-code-review.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fa5fd79437c1e8f80be30c0749bf4462ca54c36f2d3687ef83b8fc89f46abc0"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
