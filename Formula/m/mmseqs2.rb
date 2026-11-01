@@ -7,6 +7,10 @@ class Mmseqs2 < Formula
   license "MIT"
   head "https://github.com/soedinglab/MMseqs2.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff1f4fa6472072e2f0784709829657548123cf0892c62edb095f8eebbdf6ee5a"
+  end
+
   depends_on "cmake" => [:build, :test]
   depends_on "wget"
 
