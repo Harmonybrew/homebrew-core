@@ -5,6 +5,10 @@ class Walk < Formula
   sha256 "9f62377438908757fcb2210bd08bf346391858f21d0ef664d7998abf635880cb"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e7bd195299c0877a7cbccdd9c6812675aa9c15b5aca252652c9785b35b09242"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
