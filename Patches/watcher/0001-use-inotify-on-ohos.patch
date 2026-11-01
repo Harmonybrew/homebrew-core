@@ -1,0 +1,27 @@
+diff --git a/include/wtr/watcher.hpp b/include/wtr/watcher.hpp
+--- a/include/wtr/watcher.hpp
++++ b/include/wtr/watcher.hpp
+@@ -1006,7 +1006,12 @@
+ 
+ #include <linux/version.h>
+ 
+-#if (KERNEL_VERSION(5, 9, 0) <= LINUX_VERSION_CODE) && ! __ANDROID_API__
++/*  OHOS ships an older <sys/fanotify.h> which lacks the
++    FAN_REPORT_DIR_FID, FAN_REPORT_NAME and FAN_EVENT_INFO_TYPE_DFID_NAME
++    definitions used below. Fall back to the inotify adapter, which is
++    fully supported on OHOS. */
++#if (KERNEL_VERSION(5, 9, 0) <= LINUX_VERSION_CODE) && ! __ANDROID_API__ \
++  && ! defined(__OHOS__)
+ 
+ #include <errno.h>
+ #include <fcntl.h>
+@@ -1803,7 +1808,8 @@
+   */
+   auto try_fanotify = [&]()
+   {
+-#if (KERNEL_VERSION(5, 9, 0) <= LINUX_VERSION_CODE) && ! __ANDROID_API__
++#if (KERNEL_VERSION(5, 9, 0) <= LINUX_VERSION_CODE) && ! __ANDROID_API__ \
++  && ! defined(__OHOS__)
+     if (geteuid() == 0)
+       return platform_watch(fanotify::make_sysres, fanotify::do_ev_recv);
+ #endif
