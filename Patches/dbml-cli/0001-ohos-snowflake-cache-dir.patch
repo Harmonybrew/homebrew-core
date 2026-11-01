@@ -1,0 +1,10 @@
+--- a/snowflake-sdk/dist/lib/disk_cache.js
++++ b/snowflake-sdk/dist/lib/disk_cache.js
+@@ -27,6 +27,7 @@
+         case 'win32':
+             return path_1.default.join(rootDir, 'AppData', 'Local', 'Snowflake', 'Caches');
+         case 'linux':
++        case 'openharmony':
+             return path_1.default.join(rootDir, '.cache', 'snowflake');
+         case 'darwin':
+             return path_1.default.join(rootDir, 'Library');
