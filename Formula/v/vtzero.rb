@@ -10,6 +10,10 @@ class Vtzero < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4667cf44cb2f947ce7d79da703c0223a1632fab9f498d53762fcc775ec0ed8da"
+  end
+
   depends_on "boost" => :build
   depends_on "cmake" => :build
   depends_on "protozero" => :no_linkage
