@@ -1,0 +1,13 @@
+--- a/Makefile
++++ b/Makefile
+@@ -221,8 +221,8 @@
+ endif
+ 	for d in example tests ; do \
+ 		$(MAKE) -C $$d clean ; \
+-		find $$d -type d -exec mkdir -p -m 755 "$(SHARE_INST_DIR)/{}" \; ; \
+-		find $$d -type f -exec $(INSTALL) -m 644 "{}" "$(SHARE_INST_DIR)/{}" \; ; \
++		find $$d -type d -exec sh -c 'mkdir -p -m 755 "$$1/$$2"' sh "$(SHARE_INST_DIR)" {} \; ; \
++		find $$d -type f -exec sh -c '$(INSTALL) -m 644 "$$1" "$$2/$$1"' sh {} "$(SHARE_INST_DIR)" \; ; \
+ 	done
+ 	@chmod -R ugo+x $(SHARE_INST_DIR)/tests/bin
+ 	@find $(SHARE_INST_DIR)/tests \( -name '*.sh' -o -name '*.pl' \) -exec chmod ugo+x {} \;
