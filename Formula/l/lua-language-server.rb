@@ -8,6 +8,10 @@ class LuaLanguageServer < Formula
   license "MIT"
   head "https://github.com/LuaLS/lua-language-server.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7cefb4c885dc530f36e08aba9f702ff719284eaeb74e89bd53bd32afedb34c86"
+  end
+
   depends_on "ninja" => :build
 
   if OS.ohos?
