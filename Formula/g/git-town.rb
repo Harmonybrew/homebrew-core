@@ -6,6 +6,10 @@ class GitTown < Formula
   license "MIT"
   head "https://github.com/git-town/git-town.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c1772c03069864179be19afe169adb125afb7bb4cbfb597c5195c187b444ef1d"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
