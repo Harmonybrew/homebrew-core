@@ -13,6 +13,10 @@ class Yaz < Formula
     regex(/href=.*?yaz[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1896c55c0043d5a29edce7aa010799a6856e7a8ef0ab6c657907abdccff1396"
+  end
+
   head do
     url "https://github.com/indexdata/yaz.git", branch: "master"
 
