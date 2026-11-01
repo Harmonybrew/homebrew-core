@@ -15,6 +15,10 @@ class Hdf5 < Formula
     strategy :github_releases
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "31bdbc1d0ea1c7e285365ce7c396b88cfc83fc890004023538a7871f62e465b6"
+  end
+
   depends_on "cmake" => :build
   depends_on "gcc" # for gfortran
   depends_on "libaec"
