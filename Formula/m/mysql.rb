@@ -14,7 +14,8 @@ class Mysql < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0dcb497a18b44d4ec7a513c42878ce5e12a46be159f971fd6d5de16c3ad850c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fab02470a9bcb01c0a4c3e9b0eac20c27d5ac366e6aedf57e0938d3a37891401"
   end
 
   depends_on "bison" => :build
@@ -98,6 +99,7 @@ class Mysql < Formula
       file "Patches/mysql/0004-ohos-keyword-generator.patch"
     end
 
+    # RapidJSON rejects the ambiguous integer constructors used by the host cache.
     patch do
       file "Patches/mysql/0005-ohos-strict-integer-conversions.patch"
     end
@@ -168,9 +170,16 @@ class Mysql < Formula
     end
 
     if OS.ohos?
+      # OHOS dependencies such as ICU, protobuf and abseil are ELF DSOs whose
+      # DT_NEEDED entries request libc++_shared.so. Build a private runtime from
+      # the `llvm` formula used for this build so the executable and every DSO use
+      # the same libc++ version instead of also loading the host's older runtime.
       libcxx_static = formula_opt_prefix("llvm")/"lib/aarch64-linux-ohos"
       libcxx_runtime = lib/"mysql"
       libcxx_runtime.mkpath
+
+      # libc++_static already contains the libc++abi objects; adding libc++abi
+      # separately here produces duplicate runtime symbols.
       system formula_opt_bin("llvm")/"clang++",
              "-shared", "-fPIC", "-fuse-ld=lld", "-nostdlib++",
              "-Wl,--whole-archive",
@@ -178,6 +187,11 @@ class Mysql < Formula
              "-Wl,--no-whole-archive", "-lc",
              "-Wl,-soname,libc++_shared.so",
              "-o", libcxx_runtime/"libc++_shared.so"
+
+      # OHOS libc exports the pthread affinity functions but omits their
+      # declarations from pthread.h. Use lookup at runtime so older systems that
+      # do not export them still fail gracefully, then fall back to sched_* for
+      # the current thread only.
       (buildpath/"ohos-pthread-affinity.h").write <<~EOS
         #ifndef HARMONYBREW_OHOS_PTHREAD_AFFINITY_H
         #define HARMONYBREW_OHOS_PTHREAD_AFFINITY_H
@@ -196,17 +210,20 @@ class Mysql < Formula
         using setaffinity_fn =
             int (*)(pthread_t, size_t, const cpu_set_t *);
 
+        // sched_* take a kernel TID, whereas pthread_t is opaque.
         inline int current_tid() {
           return static_cast<int>(syscall(SYS_gettid));
         }
 
         inline int pthread_getaffinity_np(pthread_t thread, size_t cpusetsize,
                                           cpu_set_t *cpuset) {
+          // Avoid a link-time dependency on symbols unavailable in older OHOS.
           static const auto real = reinterpret_cast<getaffinity_fn>(
               dlsym(RTLD_DEFAULT, "pthread_getaffinity_np"));
           if (real != nullptr) {
             return real(thread, cpusetsize, cpuset);
           }
+          // pthread_t cannot be safely converted to a TID for other threads.
           if (pthread_equal(thread, pthread_self()) == 0) {
             return ENOTSUP;
           }
@@ -217,11 +234,13 @@ class Mysql < Formula
 
         inline int pthread_setaffinity_np(pthread_t thread, size_t cpusetsize,
                                           const cpu_set_t *cpuset) {
+          // Prefer the platform implementation when it is available.
           static const auto real = reinterpret_cast<setaffinity_fn>(
               dlsym(RTLD_DEFAULT, "pthread_setaffinity_np"));
           if (real != nullptr) {
             return real(thread, cpusetsize, cpuset);
           }
+          // The sched_* fallback can only target the calling thread.
           if (pthread_equal(thread, pthread_self()) == 0) {
             return ENOTSUP;
           }
@@ -239,18 +258,36 @@ class Mysql < Formula
 
         #endif
       EOS
+
+      # Make the private runtime the first match for every Homebrew-compiled
+      # target. The three CMake flags below extend that RUNPATH to executables,
+      # shared libraries and loadable modules.
       ENV.append "LDFLAGS", "-L#{libcxx_runtime} -Wl,-rpath,#{libcxx_runtime}"
+
+      # The OHOS SDK headers do not expose these standard declarations in some
+      # translation units. Include the affinity shim here as well.
       ENV.append "CXXFLAGS",
                  "-include new -include cstdlib -include sys/time.h " \
                  "-include #{buildpath}/ohos-pthread-affinity.h"
+
+      # The Alpine branch already has the res_init/res_search fallback needed by
+      # musl; select it for OHOS in addition to the CMake feature-detection patch.
       inreplace "libmysql/dns_srv.cc", "#ifdef LINUX_ALPINE",
                 "#if defined(LINUX_ALPINE) || defined(__OHOS__)"
       args << "-DCMAKE_EXE_LINKER_FLAGS=-L#{libcxx_runtime} -Wl,-rpath,#{libcxx_runtime}"
       args << "-DCMAKE_SHARED_LINKER_FLAGS=-L#{libcxx_runtime} -Wl,-rpath,#{libcxx_runtime}"
       args << "-DCMAKE_MODULE_LINKER_FLAGS=-L#{libcxx_runtime} -Wl,-rpath,#{libcxx_runtime}"
+
+      # Enable the OHOS-specific CMake branches used by the local patches.
       args << "-DHARMONYBREW_OHOS=ON"
+
+      # hmdfs does not support Unix domain socket files. Compile both MySQL and
+      # X Plugin defaults into /data/storage/el2/base/files, which is on hmfs.
       args << "-DMYSQL_UNIX_ADDR=/data/storage/el2/base/files/mysql.sock"
       args << "-DMYSQLX_UNIX_ADDR=/data/storage/el2/base/files/mysqlx.sock"
+
+      # rpcsvc-proto is keg-only, so pass the generator path instead of relying
+      # on FIND_PROGRAM to discover it through PATH.
       args << "-DRPCGEN_EXECUTABLE=#{formula_opt_bin("rpcsvc-proto")}/rpcgen"
     end
 
