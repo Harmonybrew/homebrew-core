@@ -8,6 +8,10 @@ class Glances < Formula
   license "LGPL-3.0-or-later"
   head "https://github.com/nicolargo/glances.git", branch: "develop"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a62430cafae44cb1bfe9867d51f973cc4cb384db22f528656a47217867f50761"
+  end
+
   depends_on "rust" => :build # for annotated-docs
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
