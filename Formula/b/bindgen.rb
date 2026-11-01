@@ -6,6 +6,10 @@ class Bindgen < Formula
   license "BSD-3-Clause"
   head "https://github.com/rust-lang/rust-bindgen.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa74a492d472a80a6c9091f85f16869f8248386f5920f83d62cae5cdf758f312"
+  end
+
   depends_on "rust" => :build
 
   uses_from_macos "llvm" # for libclang
