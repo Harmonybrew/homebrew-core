@@ -8,6 +8,10 @@ class Jrnl < Formula
   license "GPL-3.0-only"
   head "https://github.com/jrnl-org/jrnl.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7abc0cd9b5685ccfd1684adb4338a773893e7963e88c0c91d6ef74b4ae7381a3"
+  end
+
   depends_on "cryptography" => :no_linkage
   depends_on "libyaml"
   depends_on "python@3.15"
