@@ -1,0 +1,169 @@
+--- a/src/setup.h
++++ b/src/setup.h
+@@ -31,6 +31,49 @@
+ #include <stdlib.h>
+ #include <sys/types.h>
+ #include <pthread.h>
++
++#if defined(__OHOS__)
++/*
++ * OpenHarmony's musl libc does not implement POSIX thread cancellation.
++ * Timed runs only need this API to stop worker threads early, so provide
++ * no-op cancel-state helpers and implement pthread_cancel() with a private
++ * signal that makes the target thread call pthread_exit().  Linux and
++ * macOS keep using the real libc implementation.
++ */
++# include <signal.h>
++static inline int
++ohos_pthread_setcancelstate(int state, int *oldstate)
++{
++  if (oldstate != NULL)
++    *oldstate = state;
++  return 0;
++}
++
++static inline int
++ohos_pthread_setcanceltype(int type, int *oldtype)
++{
++  if (oldtype != NULL)
++    *oldtype = type;
++  return 0;
++}
++
++static inline void
++ohos_pthread_testcancel(void)
++{
++  return;
++}
++
++static inline int
++ohos_pthread_cancel(pthread_t thread)
++{
++  return pthread_kill(thread, SIGUSR1);
++}
++
++# define pthread_setcancelstate ohos_pthread_setcancelstate
++# define pthread_setcanceltype  ohos_pthread_setcanceltype
++# define pthread_testcancel     ohos_pthread_testcancel
++# define pthread_cancel         ohos_pthread_cancel
++#endif /* __OHOS__ */
+ #include <ctype.h>
+ #include <stdarg.h>
+ 
+--- a/src/crew.c
++++ b/src/crew.c
+@@ -28,6 +28,32 @@
+ #include <joedog/defs.h>
+ #include <joedog/boolean.h>
+ 
++#if defined(__OHOS__)
++/*
++ * OpenHarmony does not provide pthread_cancel().  setup.h maps it to this
++ * private signal; the handler terminates the receiving worker thread.
++ */
++static pthread_once_t ohos_cancel_once = PTHREAD_ONCE_INIT;
++
++private void
++ohos_cancel_handler(int sig)
++{
++  (void)sig;
++  pthread_exit(NULL);
++}
++
++private void
++ohos_cancel_init(void)
++{
++  struct sigaction sa;
++
++  sigemptyset(&sa.sa_mask);
++  sa.sa_handler = ohos_cancel_handler;
++  sa.sa_flags   = 0;
++  sigaction(SIGUSR1, &sa, NULL);
++}
++#endif /* __OHOS__ */
++
+ private void *crew_thread(void *);
+ 
+ struct CREW_T
+@@ -71,6 +97,10 @@
+   this->closed   = FALSE;  
+   this->shutdown = FALSE; 
+ 
++#if defined(__OHOS__)
++  pthread_once(&ohos_cancel_once, ohos_cancel_init);
++#endif /* __OHOS__ */
++
+   if ((c = pthread_mutex_init(&(this->lock), NULL)) != 0)
+     return NULL;
+   if ((c = pthread_cond_init(&(this->not_empty), NULL)) != 0)
+@@ -80,8 +110,23 @@
+   if ((c = pthread_cond_init(&(this->empty), NULL)) != 0)
+     return NULL;
+ 
++#if defined(__OHOS__)
++  /*
++   * OpenHarmony worker threads use a smaller default stack than Linux.
++   * cookies_header() needs about 160 KiB of scratch space, which overflows
++   * that stack, so give each worker a 1 MiB stack explicitly.
++   */
++  pthread_attr_t attr;
++  pthread_attr_init(&attr);
++  pthread_attr_setstacksize(&attr, 1024 * 1024);
++#endif /* __OHOS__ */
++
+   for (x = 0; x != size; x++) {
++#if defined(__OHOS__)
++    if ((c = pthread_create(&(this->threads[x]), &attr, crew_thread, (void *)this)) != 0) {
++#else
+     if ((c = pthread_create(&(this->threads[x]), NULL, crew_thread, (void *)this)) != 0) {
++#endif /* __OHOS__ */
+       switch (errno) {
+         case EINVAL: { NOTIFY(ERROR, "Error creating additional threads %s:%d",     __FILE__, __LINE__);  break; }
+         case EPERM:  { NOTIFY(ERROR, "Inadequate permission to create pool %s:%d",  __FILE__, __LINE__);  break; }
+@@ -91,6 +136,11 @@
+       } return NULL;
+     } 
+   }
++
++#if defined(__OHOS__)
++  pthread_attr_destroy(&attr);
++#endif /* __OHOS__ */
++
+   return this;
+ }
+ 
+--- a/src/parser.c
++++ b/src/parser.c
+@@ -83,7 +83,10 @@
+         __parse_control(array, base, tmp);
+       }
+     }
+-    ptr++;
++    /* Do not step past the terminating NUL when a tag is unterminated. */
++    if (*ptr != '\0') {
++      ptr++;
++    }
+   }
+   xfree(str);
+   return TRUE;
+@@ -350,13 +353,17 @@
+ __xstrip(const char * str, const char *pat)
+ {
+   int i = 0;
+-  int tbl[128] = {0};
++  int tbl[256] = {0};
+   while (*pat != '\0') 
+-    tbl[(int)*(pat++)] = 1;
++    tbl[(unsigned char)*(pat++)] = 1;
+  
+   char *ret = xmalloc(strlen(str) + 1);
+   do {
+-    if (!tbl[(int)*str])
++    /*
++     * OpenHarmony/aarch64 uses signed char.  Indexing the lookup table with
++     * a raw UTF-8 byte reads before the table, so widen the index first.
++     */
++    if (!tbl[(unsigned char)*str])
+       ret[i++] = *str;
+   } while (*(str++) != '\0');
+ 
