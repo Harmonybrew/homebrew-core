@@ -13,6 +13,10 @@ class Openimageio < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e79317ea1e7e8aa043dbec90190f1679726c1db8d5170b88dc70cce97a3daf85"
+  end
+
   depends_on "cmake" => :build
   depends_on "nanobind" => :build
   depends_on "pkgconf" => :build
