@@ -10,6 +10,10 @@ class Nest < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1271921fb1bab9a5b8f35799b7d38ce2a6fd80bbbf6ddd39b695a021568cc200"
+  end
+
   depends_on "cmake" => :build
   depends_on "cython" => :build
   depends_on "gsl"
