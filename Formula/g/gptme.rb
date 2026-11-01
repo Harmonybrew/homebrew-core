@@ -8,6 +8,10 @@ class Gptme < Formula
   license "MIT"
   head "https://github.com/ErikBjare/gptme.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b7063dc03200b47b9cb09ef3e2498d55fdc371533feb1179dd01ee45943b899"
+  end
+
   depends_on "rust" => :build # for jitter
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
