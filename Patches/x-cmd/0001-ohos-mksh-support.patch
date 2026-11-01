@@ -1,0 +1,11 @@
+--- a/mod/xrc/latest
++++ b/mod/xrc/latest
+@@ -80,7 +80,7 @@
+     zmodload zsh/system
+ elif [ -n "$KSH_VERSION" ]; then
+     case "$KSH_VERSION" in
+-        *PD\ KSH*)      ___X_CMD_SHELL=ksh ;;
++        *PD\ KSH*|*MIRBSD*) ___X_CMD_SHELL=ksh ;;
+         *)              printf "%s\n" "- E|x: Unsupported this shell"
+                         return 1 ;;
+     esac
