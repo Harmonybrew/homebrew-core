@@ -1,0 +1,50 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Harmonybrew <harmonybrew@example.com>
+Date: Thu, 30 Oct 2026 00:00:00 +0000
+Subject: [PATCH] Drop -lstdc++fs from Linux link commands for OHOS
+
+OHOS uses libc++ from the OHOS SDK, so the GCC-only libstdc++fs
+compatibility library does not exist. std::filesystem is already part
+of libc++ and needs no extra library. Remove the flag from every link
+command used by the Linux build of luamake and bee.lua.
+
+--- a/3rd/luamake/compile/ninja/linux.ninja
++++ b/3rd/luamake/compile/ninja/linux.ninja
+@@ -127,7 +127,7 @@ build $obj/source_bootstrap/bootstrap_init.obj: cxx_source_bootstrap $
+ build $obj/source_bootstrap/main.obj: cxx_source_bootstrap $
+     bee.lua/bootstrap/main.cpp
+ rule link_bootstrap
+-  command = $cc $in -o $out -Wl,-E -static-libgcc -lstdc++fs -pthread -lm $
++  command = $cc $in -o $out -Wl,-E -static-libgcc -pthread -lm $
+     -ldl -Wl,-Bstatic -lstdc++ -Wl,-Bdynamic -s
+   description = Link    Exe $out
+ rule copy
+@@ -139,7 +139,7 @@ rule test
+   description = Run test.
+   pool = console
+ rule link_luamake
+-  command = $cc $in -o $out -lstdc++fs -pthread -lm -ldl -lstdc++ -s
++  command = $cc $in -o $out -pthread -lm -ldl -lstdc++ -s
+   description = Link    Exe $out
+ rule build_luamake_test
+   command = $bin/luamake bee.lua/test/test.lua
+--- a/3rd/bee.lua/compile/common.lua
++++ b/3rd/bee.lua/compile/common.lua
+@@ -270,7 +270,6 @@ lm:source_set "source_bee" {
+     linux = {
+         ldflags = "-pthread",
+         links = {
+-            "stdc++fs",
+             --"unwind",
+             --"bfd",
+         }
+--- a/3rd/luamake/bee.lua/compile/common.lua
++++ b/3rd/luamake/bee.lua/compile/common.lua
+@@ -270,7 +270,6 @@ lm:source_set "source_bee" {
+     linux = {
+         ldflags = "-pthread",
+         links = {
+-            "stdc++fs",
+             --"unwind",
+             --"bfd",
+         }
