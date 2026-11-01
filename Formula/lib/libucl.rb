@@ -6,7 +6,7 @@ class Libucl < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6af71163aca217f78ef2f4d2c65290a3063754806b3565628f80ac8536068e59"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27a4cb3975e8395cdef76652ff26c8626243772099faa42079126e4325ed2067"
   end
 
   depends_on "autoconf" => :build
