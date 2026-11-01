@@ -6,6 +6,10 @@ class Awsdac < Formula
   license "Apache-2.0"
   head "https://github.com/awslabs/diagram-as-code.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "16e7113175a93fcb80ea7504724c4287c4f93011f9d3e3164590a46758889287"
+  end
+
   depends_on "go" => :build
 
   allow_network_access! :test
