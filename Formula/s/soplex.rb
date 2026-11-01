@@ -10,6 +10,10 @@ class Soplex < Formula
     regex(/["']name["']:\s*?["']soplex[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a3794de8baaaf9630deb6c4f7bb7b3ceb91d90714a3ff3a9cf2895444f01c30"
+  end
+
   depends_on "cmake" => :build
   depends_on "boost"
   depends_on "gmp"
