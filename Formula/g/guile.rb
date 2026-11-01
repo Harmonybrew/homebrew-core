@@ -7,6 +7,10 @@ class Guile < Formula
   license "LGPL-3.0-or-later"
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fbdc02e50ce514e2c29ab99835f9334e081a3787878d531ec1b9fbd32764623"
+  end
+
   head do
     url "https://git.savannah.gnu.org/git/guile.git", branch: "main"
 
