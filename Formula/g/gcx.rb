@@ -6,6 +6,10 @@ class Gcx < Formula
   license "Apache-2.0"
   head "https://github.com/grafana/gcx.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c7370bf5ebf826d004350bfa7cd76eb2be6a28fd90b1871dfcbf529500e5580"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
