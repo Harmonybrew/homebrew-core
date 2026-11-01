@@ -11,6 +11,10 @@ class Osi < Formula
     regex(%r{^releases/v?(\d+(?:\.\d+)+)$}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "20d6d7922fd0ceca4685412e8196ff6436d57135ca47b310f2943d3c6cedca3c"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "coinutils"
 
