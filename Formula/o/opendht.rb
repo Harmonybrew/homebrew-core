@@ -13,6 +13,10 @@ class Opendht < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86669fa702d65027d30b3f0cf1701f61269179dabb9e67e643f31c1aea14f084"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "argon2"
