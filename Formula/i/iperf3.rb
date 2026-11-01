@@ -1,0 +1,57 @@
+class Iperf3 < Formula
+  desc "Update of iperf: measures TCP, UDP, and SCTP bandwidth"
+  homepage "https://github.com/esnet/iperf"
+  url "https://downloads.es.net/pub/iperf/iperf-3.22.tar.gz"
+  sha256 "1c0d0fb02c52626111d6e132db80edfbf27bbaff8bd9245df2a371dcb0b35a92"
+  license "BSD-3-Clause"
+
+  livecheck do
+    url "https://downloads.es.net/pub/iperf/"
+    regex(/href=.*?iperf[._-]v?(\d+(?:\.\d+)+)\.t/i)
+  end
+
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc01e961e81ddf3f9ab074b2e04228917661379b2354260a1140188694288928"
+  end
+
+  if OS.ohos?
+    # OHOS is musl-based and does not provide pthread_cancel() or the pthread
+    # cancellation state/type functions. Reuse upstream's Android fallback,
+    # which emulates cancellation with pthread_kill(), for OHOS as well.
+    patch do
+      file "Patches/iperf3/0001-ohos-pthread-cancel.patch"
+    end
+  end
+
+  head do
+    url "https://github.com/esnet/iperf.git", branch: "master"
+
+    depends_on "autoconf" => :build
+    depends_on "automake" => :build
+    depends_on "libtool" => :build
+  end
+
+  depends_on "openssl@4"
+
+  allow_network_access! :test
+
+  def install
+    system "./bootstrap.sh" if build.head?
+    system "./configure", "--disable-silent-rules",
+                          "--disable-profiling",
+                          "--with-openssl=#{formula_opt_prefix("openssl@4")}",
+                          *std_configure_args
+    system "make", "clean" # there are pre-compiled files in the tarball
+    system "make", "install"
+  end
+
+  test do
+    port = free_port
+    pid = spawn bin/"iperf3", "--server", "--port", port.to_s
+    sleep 1
+    assert_match "Bitrate", shell_output("#{bin}/iperf3 --client 127.0.0.1 --port #{port} --time 1")
+  ensure
+    Process.kill("SIGINT", pid)
+    Process.wait(pid)
+  end
+end
