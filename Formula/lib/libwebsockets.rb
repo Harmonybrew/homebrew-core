@@ -13,7 +13,7 @@ class Libwebsockets < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8af506a969b3fc2bd2329fa09b06c1dc2d5c29c08407ee394b961d5123fee78a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ee0ec30afffadd02608cb1804308884b5820bbca787d59b5795e7b0d311b062"
   end
 
   depends_on "cmake" => :build
