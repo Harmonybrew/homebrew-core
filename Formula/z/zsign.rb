@@ -6,6 +6,10 @@ class Zsign < Formula
   license "MIT"
   head "https://github.com/zhlynn/zsign.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "158f362fc3b9afc0e0b4fb1444d66cc87de76577b034bb7bb26476355cc5e3b2"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "minizip-ng"
   depends_on "openssl@4"
