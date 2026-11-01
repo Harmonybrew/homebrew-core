@@ -6,6 +6,10 @@ class Libuvc < Formula
   license "BSD-3-Clause"
   head "https://github.com/libuvc/libuvc.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b9f044528c8326355c65a59c628d9a12894251f7db278b7912fdb7df87cb45f3"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => [:build, :test]
   depends_on "libusb"
