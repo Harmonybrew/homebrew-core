@@ -13,6 +13,10 @@ class Tt < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0600c83f239d7920678eca83df11b4a892e9651d2593aeaa42e8d5b53491f182"
+  end
+
   depends_on "go" => :build
   depends_on "mage" => :build
   depends_on "pkgconf" => :build
