@@ -7,6 +7,10 @@ class Folly < Formula
   compatibility_version 1
   head "https://github.com/facebook/folly.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e17da169e717476dac991c6c569514af0c5aa80c9a095f5ced137d031297bbe3"
+  end
+
   depends_on "cmake" => :build
   depends_on "fast_float" => :build
   depends_on "pkgconf" => :build
