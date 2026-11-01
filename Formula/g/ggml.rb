@@ -7,6 +7,10 @@ class Ggml < Formula
   compatibility_version 1
   head "https://github.com/ggml-org/ggml.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f62812b75fa1e5d277af7fb42970c01e39f3da0e2c8d71e03ee7e815caeaa2be"
+  end
+
   depends_on "cmake" => [:build, :test]
 
   on_macos do
