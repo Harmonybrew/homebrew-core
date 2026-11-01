@@ -14,6 +14,10 @@ class Gitleaks < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d33c1c2de9454834f633ad54ef336587bb9991100c2df1417e87a3d3a6ada23b"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
