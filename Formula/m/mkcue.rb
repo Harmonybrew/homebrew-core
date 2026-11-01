@@ -10,6 +10,10 @@ class Mkcue < Formula
     regex(/href=.*?mkcue[._-]v?(\d+(?:\.\d+)*)\.orig\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d951ccec39a2a11e6592b0d5433877fed1b6cf2e6e39be2fb47fea3e49ab407"
+  end
+
   def install
     ENV.cxx11
     args = []
