@@ -8,6 +8,10 @@ class Scdl < Formula
   license "GPL-2.0-only"
   head "https://github.com/scdl-org/scdl.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b305e77cf33aefa6504048f39571c0e3523bb38ebe8122cd28403eed1f41cea"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "cffi" => :no_linkage
   depends_on "ffmpeg"
