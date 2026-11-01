@@ -1,8 +1,8 @@
 class Vcpkg < Formula
   desc "C++ Library Manager"
   homepage "https://github.com/microsoft/vcpkg"
-  url "https://github.com/microsoft/vcpkg-tool/archive/refs/tags/2026-09-26.tar.gz"
-  sha256 "05d11adc0bfc5e4d0a9d559e8f98a70222e1ff06f2ce866b0a4c690c41b6a5f5"
+  url "https://github.com/microsoft/vcpkg-tool/archive/refs/tags/2026-10-29.tar.gz"
+  sha256 "7f73aff8f3b1bd8a5da7b229ee709aa9d58a4199bb26f2ad160d0a4678ff3dc7"
   license "MIT"
   head "https://github.com/microsoft/vcpkg-tool.git", branch: "main"
 
@@ -20,7 +20,7 @@ class Vcpkg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c530b663072ead221ca51090d233aa58b4c893ba038fdbf17c1293f440b92413"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d3da783cb7f389366d00f4fca0a6ad3f28522a49a49c3079602f91e409b9552"
   end
 
   depends_on "cmake" => :build
