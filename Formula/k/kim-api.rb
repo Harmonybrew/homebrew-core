@@ -10,6 +10,10 @@ class KimApi < Formula
     regex(/href=.*?kim-api[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f4824aef9e4a120dc1a17dd1d6a2d56bbb02be18507897169959cc08fd5cd6f"
+  end
+
   depends_on "cmake" => :build
   depends_on "doxygen" => :build
   depends_on "gcc" # for gfortran
