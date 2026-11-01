@@ -1,0 +1,75 @@
+class McpInspector < Formula
+  desc "Visual testing tool for MCP servers"
+  homepage "https://modelcontextprotocol.io/docs/tools/inspector"
+  url "https://registry.npmjs.org/@modelcontextprotocol/inspector/-/inspector-2.12.0.tgz"
+  sha256 "696004839ca25e3baa621c7c3ad6289be06d67df0039e374d80e19e93e5f3c23"
+  license "MIT"
+
+  depends_on "node"
+
+  on_macos do
+    depends_on "cmake" => :build
+    depends_on "rust" => :build
+  end
+
+  resource "rolldown" do
+    url "https://github.com/rolldown/rolldown/archive/refs/tags/v1.2.13.tar.gz"
+    sha256 "f22d36d1dc3fc068274149b5e699058657a3f7da1802aee42e7e667f3a31cf04"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/modelcontextprotocol/inspector/#{LATEST_VERSION}/package-lock.json"
+      regex(/^v?(\d+(?:\.\d+)+)$/i)
+      strategy :json do |json, regex|
+        json.dig("packages", "node_modules/rolldown", "version")&.[](regex, 1)
+      end
+    end
+  end
+
+  resource "keyring" do
+    url "https://github.com/Brooooooklyn/keyring-node/archive/refs/tags/v2.1.1.tar.gz"
+    sha256 "b1f4847eb61306e8c4f1a0418bf9e47231e8fdbc41a88631777d5cfa515eaaaf"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/modelcontextprotocol/inspector/#{LATEST_VERSION}/package-lock.json"
+      regex(/^v?(\d+(?:\.\d+)+)$/i)
+      strategy :json do |json, regex|
+        json.dig("packages", "node_modules/@napi-rs/keyring", "version")&.[](regex, 1)
+      end
+    end
+  end
+
+  def install
+    system "npm", "install", *std_npm_args
+    bin.install_symlink libexec.glob("bin/*")
+
+    return unless OS.mac?
+
+    node_modules = libexec/"lib/node_modules/@modelcontextprotocol/inspector/node_modules"
+    resource("rolldown").stage do
+      system "cargo", "build", "--lib", "--release", "--locked", "--package", "rolldown_binding"
+      dylib = Pathname.pwd/"target/release/librolldown_binding.dylib"
+      node_modules.glob("@rolldown/binding-darwin-*/*.node").each { |prebuilt| cp dylib, prebuilt }
+    end
+
+    resource("keyring").stage do
+      system "cargo", "build", "--lib", "--release"
+      dylib = Pathname.pwd/"target/release/libnapi_keyring.dylib"
+      node_modules.glob("@napi-rs/keyring-darwin-*/*.node").each { |prebuilt| cp dylib, prebuilt }
+    end
+
+    deuniversalize_machos node_modules/"fsevents/fsevents.node"
+  end
+
+  test do
+    port = free_port
+    ENV["CLIENT_PORT"] = port.to_s
+
+    read, write = IO.pipe
+    fork do
+      exec bin/"mcp-inspector", out: write
+    end
+    sleep 3
+
+    assert_match "Starting MCP inspector...", read.gets
+  end
+end
