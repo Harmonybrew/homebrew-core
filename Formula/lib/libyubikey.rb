@@ -10,6 +10,10 @@ class Libyubikey < Formula
     regex(/href=.*?libyubikey[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c73b9995cb140177d314599dbe8cf6ad82ca37d33c4c10cad97e4d2623957f05"
+  end
+
   deny_network_access!
 
   def install
