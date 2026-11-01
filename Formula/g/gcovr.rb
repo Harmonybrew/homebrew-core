@@ -8,6 +8,10 @@ class Gcovr < Formula
   license "BSD-3-Clause"
   head "https://github.com/gcovr/gcovr.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "382fc745582ac328efde32e1763aa9ae81e565192d7df52acd07a51284364ded"
+  end
+
   depends_on "python@3.15"
 
   uses_from_macos "libxml2", since: :ventura
