@@ -7,6 +7,10 @@ class Esptool < Formula
   sha256 "86c7249e9cc3a824e032ede9ba20abad057a2c49e231418cc4f02b177bb36f42"
   license "GPL-2.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f121037156f76cbe72a500b2b72a3736f167c855649524713e2303fe98ede12"
+  end
+
   depends_on "rust" => :build # for tibs
   depends_on "cryptography" => :no_linkage
   depends_on "libyaml"
