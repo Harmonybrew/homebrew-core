@@ -7,6 +7,10 @@ class Cronboard < Formula
   sha256 "af60bc6ee7894e527e59d4efa5374eaff6d5bb61d45afdb4ad614ae65b44a310"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7296dd07fb4ca08b336b11fccf7f7854c7680fc3678dab70f97e78179ce5956e"
+  end
+
   # `pkgconf` and `rust` are for bcrypt
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
