@@ -7,6 +7,10 @@ class Specify < Formula
   sha256 "d1012fc6d905472e842a7e0bb1805e4290bc11eb316d9ca6f570a20b7bab1268"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "23666a4058d02be48c01b52e8ba797b196478ed81760fd6e7752c029a3169e5a"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "libyaml"
