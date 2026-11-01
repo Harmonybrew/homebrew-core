@@ -12,8 +12,7 @@ class Ghalint < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f480ff67a47ee68f9a60c9155cb20978e0207dad8b1097a42dbf5f2d818ef9b5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea91c2475f395a781a9a69714d10d9afc267088d762fb040b8ba3a6c1f8d2973"
   end
 
   depends_on "go" => :build
