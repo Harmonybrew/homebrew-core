@@ -11,6 +11,10 @@ class VulkanValidationlayers < Formula
     regex(/^vulkan-sdk[._-]v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "317aab5ab6cd8ed4e527420ddb31c7d19a2732e4e093a14d78d81bcf855d955f"
+  end
+
   depends_on "cmake" => :build
   depends_on "spirv-headers" => :build
   depends_on "vulkan-tools" => :test
