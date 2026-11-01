@@ -7,6 +7,10 @@ class Opencolorio < Formula
   compatibility_version 1
   head "https://github.com/AcademySoftwareFoundation/OpenColorIO.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "64a9639f76db3726dc81211918534bb5d489d7b528754acdf76bd8c1e42d81ad"
+  end
+
   depends_on "cmake" => :build
   depends_on "pybind11" => :build
   depends_on "python@3.15" => [:build, :test]
