@@ -5,6 +5,10 @@ class Minidlna < Formula
   sha256 "39026c6d4a139b9180192d1c37225aa3376fdf4f1a74d7debbdbb693d996afa4"
   license "GPL-2.0-only"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8fc0f1f91871fdb5e4dd5ca30c342b02774518fcc1a061cd289f6bfa18bda80"
+  end
+
   head do
     url "https://git.code.sf.net/p/minidlna/git.git", branch: "master"
 
