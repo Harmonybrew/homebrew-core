@@ -6,6 +6,10 @@ class CargoExpand < Formula
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/dtolnay/cargo-expand.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d2aad9847d39e5069c981081f9fd17d1027b6c98559a40df43145ef30057d25"
+  end
+
   depends_on "rust" => :build
   depends_on "rustup" => :test
 
