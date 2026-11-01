@@ -12,6 +12,10 @@ class Coinutils < Formula
     regex(%r{^(?:releases/)?(\d+(?:\.\d+)+)$}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e5796f8aace2e157b8f6417e5fc04971bbb17ae2858b43b189992a882d7e6be7"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "openblas"
 
