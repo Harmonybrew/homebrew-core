@@ -5,6 +5,10 @@ class Glyr < Formula
   sha256 "77e8da60221c8d27612e4a36482069f26f8ed74a1b2768ebc373c8144ca806e8"
   license "LGPL-3.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1d2af0390d4a5645e9924931233792dc7f48ae2489ca933fd70594c4ef61e93"
+  end
+
   # Various lyrics providers broken, https://github.com/sahib/glyr/issues/102
   deprecate! date: "2025-12-08", because: :unmaintained
   disable! date: "2026-12-08", because: :unmaintained
