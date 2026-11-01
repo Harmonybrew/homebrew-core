@@ -5,6 +5,10 @@ class CBlosc < Formula
   sha256 "9fcd60301aae28f97f1301b735f966cc19e7c49b6b4321b839b4579a0c156f38"
   license "BSD-3-Clause"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b43bb71818eb0498a3b781e0972c53997b665973faecbc266e4634396001885"
+  end
+
   depends_on "cmake" => :build
 
   # Update minimal cmake version
