@@ -13,6 +13,10 @@ class GitSpice < Formula
 
   no_autobump! because: :bumped_by_upstream
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "be3dfda7e8b1c33cb5970d6fd02454711e4ae04169ac3515062e112164db8412"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
