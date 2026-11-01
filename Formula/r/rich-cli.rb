@@ -7,6 +7,10 @@ class RichCli < Formula
   sha256 "16992bcbd454974dc53671ba1a12e189148566164aaa7370bdf6648c8b1438c3"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "507dc3f366cb4ed1e5c978a5f0e22d90a3590f3f937816185fed924de8d11154"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "python@3.15"
 
