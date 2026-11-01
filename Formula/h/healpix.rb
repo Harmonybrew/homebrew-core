@@ -8,6 +8,10 @@ class Healpix < Formula
 
   no_autobump! because: :incompatible_version_format
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86f1689eb889657dbee2c98676048bd9af11fb4aa11a4483095bf012e846642b"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
