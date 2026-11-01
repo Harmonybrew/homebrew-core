@@ -1,0 +1,47 @@
+OHOS: disable the skim-based interactive commit selector on OHOS.
+tuikit (pulled in by skim 0.15) depends on nix 0.24.3, which does not
+recognize target_env = "ohos" and fails to compile against the OHOS libc.
+
+--- a/git-branchless-navigation/Cargo.toml
++++ b/git-branchless-navigation/Cargo.toml
+@@ -17,5 +17,8 @@
+ lib = { workspace = true }
+ tracing = { workspace = true }
+ 
+-[target.'cfg(unix)'.dependencies]
++# OHOS: skim 0.15 pulls in tuikit, whose nix 0.24 dependency does not build
++# with target_env = "ohos". The interactive commit selector is optional, so
++# omit it on OHOS instead of patching the vendored nix crate.
++[target.'cfg(all(unix, not(target_env = "ohos")))'.dependencies]
+ skim = { workspace = true }
+--- a/git-branchless-navigation/src/prompt.rs
++++ b/git-branchless-navigation/src/prompt.rs
+@@ -5,7 +5,8 @@
+ 
+ /// Prompt the user to select a commit from the provided list
+ /// of commits, and returns the OID of the selected commit.
+-#[cfg(unix)]
++// OHOS: skim/tuikit is unavailable on this target (see Cargo.toml).
++#[cfg(all(unix, not(target_env = "ohos")))]
+ pub fn prompt_select_commit(
+     header: Option<&str>,
+     initial_query: &str,
+@@ -15,7 +16,8 @@
+     skim::prompt_skim(header, initial_query, commits, commit_descriptors)
+ }
+ 
+-#[cfg(not(unix))]
++// Keep the fallback for non-unix platforms and for OHOS.
++#[cfg(any(not(unix), target_env = "ohos"))]
+ pub fn prompt_select_commit(
+     header: Option<&str>,
+     initial_query: &str,
+@@ -25,7 +27,7 @@
+     unimplemented!("Non-unix targets are currently unsupported for prompting")
+ }
+ 
+-#[cfg(unix)]
++#[cfg(all(unix, not(target_env = "ohos")))]
+ mod skim {
+     use eyre::eyre;
+     use std::borrow::Cow;
