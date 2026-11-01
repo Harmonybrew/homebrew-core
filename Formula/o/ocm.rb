@@ -6,6 +6,10 @@ class Ocm < Formula
   license "Apache-2.0"
   head "https://github.com/openshift-online/ocm-cli.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e9e3ee01a1e19450d9c6b94a4c839ae9ff56278443ea4071edfbc01923b8daf"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
