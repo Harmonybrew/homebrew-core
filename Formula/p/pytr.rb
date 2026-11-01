@@ -7,6 +7,10 @@ class Pytr < Formula
   sha256 "41dbb9446d290fc36b21410b5547504088e7fdf49a6e637675c900ec353381d5"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5dcb070166a46da5fda5f2d02d04d5dd6a44fc351721cf7c034cfeb5017dc64f"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "node"
