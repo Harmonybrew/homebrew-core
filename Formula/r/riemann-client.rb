@@ -8,6 +8,10 @@ class RiemannClient < Formula
   license "EUPL-1.2"
   head "https://git.madhouse-project.org/algernon/riemann-c-client.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "547014272b3635e99d45a79cc0a09aa1a1852a9f072be534135179a8914767a5"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
