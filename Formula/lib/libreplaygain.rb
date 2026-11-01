@@ -12,6 +12,10 @@ class Libreplaygain < Formula
     regex(/href=.*?libreplaygain[._-](r\d+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dfd8a977ba7bf75ceac450316aeefa579154c71b3c001fdc36e3384d8b11903c"
+  end
+
   depends_on "cmake" => :build
 
   deny_network_access!
