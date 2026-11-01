@@ -6,6 +6,10 @@ class Xplr < Formula
   license "MIT"
   head "https://github.com/sayanarijit/xplr.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb65ab72514e3caa65f533da7cac906ca0fa8ec2abc9b12c19ea142b5dbc38d8"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "luajit"
