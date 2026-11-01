@@ -6,6 +6,10 @@ class Unpaper < Formula
   license "GPL-2.0-or-later"
   head "https://github.com/unpaper/unpaper.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9338e92a7ef5b9ddb5e4afe1f5a16825421762e306ea66d3045f83ad7c8daf9b"
+  end
+
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
