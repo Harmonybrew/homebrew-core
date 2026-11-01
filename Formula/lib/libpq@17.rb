@@ -10,6 +10,10 @@ class LibpqAT17 < Formula
     regex(%r{href=["']?v?(17(?:\.\d+)+)/?["' >]}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e6b534db43563aac9a06d848a4fd940cf1d05b36390c370120dd05abcabe8d6"
+  end
+
   keg_only :versioned_formula
 
   depends_on "docbook" => :build
