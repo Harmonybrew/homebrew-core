@@ -11,6 +11,10 @@ class JpegXl < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "512130929683c83e7f86e285b957a2eb450adce6e015e5c3a96474383f35df9b"
+  end
+
   depends_on "asciidoc" => :build
   depends_on "cmake" => :build
   depends_on "docbook-xsl" => :build
