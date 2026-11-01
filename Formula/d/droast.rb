@@ -5,6 +5,10 @@ class Droast < Formula
   sha256 "5acfdb95d78aa6dbef4ee31abc954aeb7c7a84b6bc6de14307d1e061e583da64"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ea052c7fec7e430b8e2291506073a9255144eb6b081afe3c161438c8662284a"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
