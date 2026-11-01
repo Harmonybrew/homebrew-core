@@ -6,6 +6,10 @@ class Litehtml < Formula
   license "BSD-3-Clause"
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6fc1c8a82346bc4340e4418f9e1df9760e8b879aedca95505ae002e571eb869"
+  end
+
   depends_on "cmake" => :build
   depends_on "gumbo-parser"
 
