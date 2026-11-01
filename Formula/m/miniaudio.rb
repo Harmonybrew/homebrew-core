@@ -6,7 +6,7 @@ class Miniaudio < Formula
   license any_of: [:public_domain, "MIT-0"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b93f7dbd70ca79ec93e3e4faaacb84928531f868d3d53e86cd8bf91bf5f79304"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a8d4dac16478428e962ebefeeb3cd3d71626ba415687fcdfdbfa746d2697158"
   end
 
   depends_on "cmake" => :build
