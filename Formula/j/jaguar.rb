@@ -1,8 +1,8 @@
 class Jaguar < Formula
   desc "Live reloading for your ESP32"
   homepage "https://toitlang.org/"
-  url "https://github.com/toitlang/jaguar/archive/refs/tags/v1.72.0.tar.gz"
-  sha256 "716b61cd32e6759352fc41021e91fbc56e23b0960bb61d88b70253a55392308c"
+  url "https://github.com/toitlang/jaguar/archive/refs/tags/v1.73.0.tar.gz"
+  sha256 "1bdc3171854c9fadb8c70e6809fd88faa90e1c0cd25cdeef1e331e87c3cde3ba"
   license "MIT"
   head "https://github.com/toitlang/jaguar.git", branch: "main"
 
@@ -12,8 +12,7 @@ class Jaguar < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b720fd10d0138a070099dac9bea2222ad98bf178912ff9b441aa0dc09eb9949"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "049d8f4c141e7e73c557c715b8525ad91a8d92b0214c72701f3b98d4bcbeddfd"
   end
 
   depends_on "go" => :build
