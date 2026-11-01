@@ -18,6 +18,10 @@ class SuiteSparse < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b532c3885e4be1bc4ca6ccd93000e63d61d191960a2118f7a1fd9bcaa85fb00c"
+  end
+
   depends_on "cmake" => :build
   depends_on "gcc" # for gfortran
   depends_on "gmp"
