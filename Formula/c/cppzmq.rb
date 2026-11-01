@@ -5,6 +5,10 @@ class Cppzmq < Formula
   sha256 "0fff4ff311a7c88fdb76fceefba0e180232d56984f577db371d505e4d4c91afd"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e753f95ca3b5b79d51c6259b2859a3dfafb9323277e57c3d0c49d327a64dd22"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "zeromq"
