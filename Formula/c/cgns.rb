@@ -12,6 +12,10 @@ class Cgns < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b04d98a0df8aa46dd39e1d3c07df346839190c40711f8d12eaf75d9ed6b439d6"
+  end
+
   depends_on "cmake" => :build
   depends_on "gcc" # for gfortran
   depends_on "hdf5"
