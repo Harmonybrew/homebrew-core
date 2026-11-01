@@ -6,6 +6,10 @@ class Nerdfetch < Formula
   license "MIT"
   head "https://github.com/ThatOneCalculator/NerdFetch.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "59062a55aaadede67db855676e13eef041aa57e8d6c5d027115ad89221b03f81"
+  end
+
   def install
     bin.install "nerdfetch"
   end
