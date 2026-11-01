@@ -5,6 +5,10 @@ class DyldHeaders < Formula
   sha256 "509c8b081153a7b9ff08d6ddf0a681c0ab5190e1e336ef2e9748b801bdb9c59e"
   license "APSL-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0a5b7381291ead0e706eaec250a7e6e5cd648f54d22e7aed8b8891ade2bea70"
+  end
+
   keg_only :provided_by_macos
 
   def install
