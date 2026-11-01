@@ -5,6 +5,10 @@ class McpInspector < Formula
   sha256 "696004839ca25e3baa621c7c3ad6289be06d67df0039e374d80e19e93e5f3c23"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d46f662ee3f1b8f899bd73a71c145396fceab5da74a0a341b3c7becf649020bc"
+  end
+
   depends_on "node"
 
   on_macos do
