@@ -6,6 +6,10 @@ class Libvatek < Formula
   license "BSD-2-Clause"
   head "https://github.com/VisionAdvanceTechnologyInc/vatek_sdk_2.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf896f3fc5af04f2b28b2a66fe3923536d99585057ac0d7e51ef8c7f95ac6350"
+  end
+
   depends_on "cmake" => :build
   depends_on "libusb"
 
