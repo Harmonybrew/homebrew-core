@@ -9,6 +9,10 @@ class CodeServer < Formula
     skip "Newer versions use non-FOSS @github/copilot"
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf373fd1f55351927ff339c2992dcd388c98dccd37ed08f6f7cc57e82dc6e66f"
+  end
+
   # https://github.com/microsoft/vscode/commit/98f15b55eaa9ec24b60cad2905d53f721ad67357
   # https://github.com/github/copilot-cli/blob/main/LICENSE.md
   # https://github.com/github/copilot-cli/issues/19#issuecomment-3335871033
