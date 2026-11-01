@@ -11,6 +11,10 @@ class TokyoCabinet < Formula
     regex(/href=.*?tokyocabinet[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b93c926600cc1cf68b34f7c21b9d78eee8880d7e3ba3662f4fde56401e160695"
+  end
+
   depends_on "pkgconf" => :test
 
   uses_from_macos "bzip2"
