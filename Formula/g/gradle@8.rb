@@ -10,6 +10,10 @@ class GradleAT8 < Formula
     regex(/href=.*?gradle[._-]v?(8(?:\.\d+)+)-all\.(?:zip|t)/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f0d465a8d7758b94b3eac6dc6d35fc86ecd627235778768235f1daa1ab6b692"
+  end
+
   keg_only :versioned_formula
 
   # https://github.com/gradle/gradle/blob/master/platforms/documentation/docs/src/docs/userguide/releases/compatibility.adoc
