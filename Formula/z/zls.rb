@@ -6,6 +6,10 @@ class Zls < Formula
   license "MIT"
   head "https://github.com/zigtools/zls.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "afeee74eedc7e7a799d356f831b39b5e13ea699a93494dd2de374f5ec44cd251"
+  end
+
   depends_on "zig"
 
   deny_network_access!
