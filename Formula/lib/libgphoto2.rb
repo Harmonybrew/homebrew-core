@@ -10,6 +10,10 @@ class Libgphoto2 < Formula
     regex(%r{url=.*?/libgphoto2[._-]v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a1b199c29bf374a87c88817fd9c4c22c26a0005065a5ba16ebb2bb787785eea1"
+  end
+
   head do
     url "https://github.com/gphoto/libgphoto2.git", branch: "master"
 
