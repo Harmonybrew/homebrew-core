@@ -5,6 +5,10 @@ class Diskwatch < Formula
   sha256 "0c85e1f3d7edb600fff80778813f9c507db4c663f61b2fc017c1ba1ad3d2caf8"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "974dd13285baba1e2c947b77bcaef9cf6aea14264babe75601a849304c6dd5a3"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
