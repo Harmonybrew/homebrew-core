@@ -14,6 +14,10 @@ class Hurl < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e3cb6f3302c039b91b148eeeb356296a82e3b58b9a42a97cd05f77667cb1e2c5"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
