@@ -7,6 +7,10 @@ class Bagels < Formula
   sha256 "c3ebd4a727ddd62450528676a1ce3e475f92bd36edfed5f9c0b110bb24592608"
   license "GPL-3.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "02f8c0d90aaaacdc67581a9e9949edfa2877aa22d68c42fd9cc6e21c97e3b2c6"
+  end
+
   depends_on "rust" => :build
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
