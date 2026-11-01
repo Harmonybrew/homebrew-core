@@ -5,6 +5,10 @@ class Libosmium < Formula
   sha256 "eb47d8163396c73870dbf27819dcadda0c56f0191935c4f8659d1e61b261552f"
   license "BSL-1.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed819fc611b039e1363297333d087f35268a3317f39400cebda3354798788029"
+  end
+
   depends_on "boost" => :build
   depends_on "cmake" => :build
   depends_on "protozero" => :build
