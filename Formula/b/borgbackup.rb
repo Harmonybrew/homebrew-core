@@ -8,6 +8,10 @@ class Borgbackup < Formula
   license "BSD-3-Clause"
   head "https://github.com/borgbackup/borg.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b50a1593149ed9811ef2659abea7702fbd08deeb14118b47a111e7cb14a30b43"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "libb2"
   depends_on "lz4"
