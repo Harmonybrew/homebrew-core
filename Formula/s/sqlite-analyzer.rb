@@ -12,6 +12,10 @@ class SqliteAnalyzer < Formula
 
   no_autobump! because: :incompatible_version_format
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f06782916634ae4621db166d24a5fc5c1293e3c712265e805fe791c07c89a37"
+  end
+
   deprecate! date: "2026-10-17", because: :deprecated_upstream
 
   disable! date: "2027-10-17", because: :deprecated_upstream
