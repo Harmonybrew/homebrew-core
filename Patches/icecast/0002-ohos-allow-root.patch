@@ -1,0 +1,26 @@
+--- a/src/main.c
++++ b/src/main.c
+@@ -20,6 +20,9 @@
+ #include <stdio.h>
+ #include <string.h>
+ #include <errno.h>
++#ifdef __OHOS__
++#include <stdlib.h>
++#endif
+ 
+ #ifdef WIN32
+ #define _WIN32_WINNT 0x0400
+@@ -504,6 +507,13 @@
+ #ifdef HAVE_SETUID 
+     /* We'll only have getuid() if we also have setuid(), it's reasonable to
+      * assume */
++#ifdef __OHOS__
++    /* OpenHarmony's Homebrew build and test environment runs as root. Allow
++       an explicit opt-in, so ordinary root invocations still fail. */
++    if (!getuid() && getenv("ICECAST_ALLOW_ROOT"))
++        fprintf(stderr, "WARNING: running icecast as root on OHOS\n");
++    else
++#endif
+     if(!getuid()) /* Running as root! Don't allow this */
+     {
+         fprintf(stderr, "ERROR: You should not run icecast2 as root\n");
