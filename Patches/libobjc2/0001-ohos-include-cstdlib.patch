@@ -1,0 +1,13 @@
+--- a/selector_table.cc
++++ b/selector_table.cc
+@@ -8,6 +8,10 @@
+ #include <stdio.h>
+ #include <assert.h>
+ #include <ctype.h>
++#if defined(__OHOS__)
++// musl libc does not pull in abort() through the other C++ headers.
++#	include <cstdlib>
++#endif
+ #include <vector>
+ #include <mutex>
+ #include <forward_list>
