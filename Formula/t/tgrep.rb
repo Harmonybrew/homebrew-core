@@ -6,6 +6,10 @@ class Tgrep < Formula
   license "MIT"
   head "https://github.com/microsoft/tgrep.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "605376285c78c1722d436b503bb132df387a771bd95d00706a61d3ee641b1ea7"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
