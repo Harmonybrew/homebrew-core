@@ -7,6 +7,10 @@ class Skaffold < Formula
   license "Apache-2.0"
   head "https://github.com/GoogleContainerTools/skaffold.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1bb7ae7b0a8727fdd0109511eb7c6cf7cb9fcacad48171749316120af5bb3018"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
