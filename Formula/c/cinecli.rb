@@ -8,6 +8,10 @@ class Cinecli < Formula
   license "MIT"
   head "https://github.com/eyeblech/cinecli.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26196e825d3e133e16d077c6cfeb39861ddb2997e6e1703ee469e624d608f95f"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "python@3.15"
 
