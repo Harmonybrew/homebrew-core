@@ -18,6 +18,10 @@ class Pulseaudio < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e44d40cdbbfd226ed8ef1733c6bca323c93315702ea4b6e6ad4b298c2be478c5"
+  end
+
   if OS.ohos?
     # OHOS uses musl libc, which has no gethostid(), and targets 64-bit ARM,
     # where PulseAudio's NEON sources still use 32-bit ARM assembly syntax.
