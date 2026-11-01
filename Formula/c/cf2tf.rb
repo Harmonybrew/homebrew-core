@@ -8,6 +8,10 @@ class Cf2tf < Formula
   license "GPL-3.0-only"
   head "https://github.com/DontShaveTheYak/cf2tf.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e86e5ea619d4cabf316aa24ee2ac0816a137ef62ccd78143debf0eef3ea92d3"
+  end
+
   depends_on "cmake" => :build
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
