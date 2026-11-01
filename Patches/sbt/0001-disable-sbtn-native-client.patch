@@ -1,0 +1,17 @@
+sbt 2.x runs a prebuilt native client ("sbtn") by default. Upstream only
+publishes sbtn for glibc-based Linux, macOS and Windows; the Linux/aarch64
+binary cannot be executed on OHOS because its ELF interpreter and glibc
+symbols are unavailable. Default to the in-process JVM launcher instead
+(the same path taken by `sbt --server`), which is pure Java.
+
+--- a/bin/sbt
++++ b/bin/sbt
+@@ -21,7 +21,7 @@
+ declare sbt_verbose=
+ declare sbt_debug=
+ declare build_props_sbt_version=
+-declare use_sbtn=
++declare use_sbtn=0
+ declare use_jvm_client=
+ declare no_server=
+ declare sbtn_command="$SBTN_CMD"
