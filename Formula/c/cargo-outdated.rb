@@ -16,6 +16,10 @@ class CargoOutdated < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c78381a57ef368839ed1fa50eee69b3f24470d5372fd84ce1cdbde2272effa08"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "rustup" => :test
