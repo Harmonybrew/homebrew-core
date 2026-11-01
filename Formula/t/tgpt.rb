@@ -6,6 +6,10 @@ class Tgpt < Formula
   license "GPL-3.0-only"
   head "https://github.com/aandrew-me/tgpt.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5fe314ea1c43fbad07d5cd48f72bf47cec5255d75a056263927dafafa1533b2a"
+  end
+
   depends_on "go" => :build
 
   on_linux do
