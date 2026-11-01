@@ -6,6 +6,10 @@ class Diffnav < Formula
   license "MIT"
   head "https://github.com/dlvhdr/diffnav.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c033b50966562d9c741414df5e5d1726cfa0899d1bdf4aa701547af74bbb629e"
+  end
+
   depends_on "go" => :build
   depends_on "git-delta"
 
