@@ -8,6 +8,10 @@ class Safety < Formula
   license "MIT"
   head "https://github.com/pyupio/safety.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "83c1e0e0220167dcbf58f327385d8a87616eeb06282a875a18bb943b26cb86a6"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "pydantic" => :no_linkage
