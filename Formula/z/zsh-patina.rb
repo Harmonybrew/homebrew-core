@@ -6,6 +6,10 @@ class ZshPatina < Formula
   license "MIT"
   head "https://github.com/michel-kraemer/zsh-patina.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1d658e19d62193bf0260626fbc5338ae34972d199ee2b60f83ae1b046c3b877"
+  end
+
   depends_on "rust" => :build
 
   uses_from_macos "zsh" => :test
