@@ -8,6 +8,10 @@ class Commitizen < Formula
   license "MIT"
   head "https://github.com/commitizen-tools/commitizen.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "387b2b0c0c1eb2d0c7a722af0c79732a654185b3520e7bfe09fed545f1554b2b"
+  end
+
   depends_on "rust" => :build
   depends_on "libyaml"
   depends_on "python@3.15"
