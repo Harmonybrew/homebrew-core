@@ -1,0 +1,13 @@
+--- a/src/misc.h
++++ b/src/misc.h
+@@ -33,7 +33,9 @@
+ #define set_transaction_active(rig) {pthread_mutex_lock(&STATE(rig)->mutex_set_transaction);STATE(rig)->transaction_active = 1;}
+ #define set_transaction_inactive(rig) {STATE(rig)->transaction_active = 0;pthread_mutex_unlock(&STATE(rig)->mutex_set_transaction);}
+ 
+-#if defined(IN_HAMLIB) && defined(__ANDROID__)
++#if defined(IN_HAMLIB) && (defined(__ANDROID__) || defined(__OHOS__))
++/* OHOS uses a musl-based libc that does not provide pthread_cancel().
++ * Hamlib never needs asynchronous cancellation, so make it a no-op. */
+ #define pthread_cancel(x) ((void)0)
+ #endif
+ 

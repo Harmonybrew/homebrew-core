@@ -1,0 +1,14 @@
+--- a/rigs/harris/harris.h
++++ b/rigs/harris/harris.h
+@@ -27,6 +27,11 @@
+ #ifndef _HARRIS_H
+ #define _HARRIS_H
+ 
++#if defined(__OHOS__)
++/* OHOS uses a musl-based libc where rig.h does not pull in mode_t. */
++#include <sys/types.h>
++#endif
++
+ #include "hamlib/rig.h"
+ 
+ struct harris_priv_data {
