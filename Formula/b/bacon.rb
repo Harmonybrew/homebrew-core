@@ -6,6 +6,10 @@ class Bacon < Formula
   license "AGPL-3.0-or-later"
   head "https://github.com/Canop/bacon.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "585142d53eec3215a9ed509507dd751e0ba07562338730e0d9715a360e1da6e6"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "rustup" => :test
