@@ -6,6 +6,10 @@ class GitFlowNext < Formula
   license "BSD-2-Clause"
   head "https://github.com/gittower/git-flow-next.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a973559f7e653f2963b9931d25fba2c5778f4c900d57bc904ea8fbcab5e89d8"
+  end
+
   depends_on "go" => :build
 
   conflicts_with "git-flow", because: "both install the same binaries"
