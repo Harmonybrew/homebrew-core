@@ -5,6 +5,10 @@ class VscodeLangserversExtracted < Formula
   sha256 "d6e2d090d09c4b91daa74e9e7462a3d3f244efb96aa5111004cfffa49d6dc9ef"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f37c5f2e7cf29cbcecdc9b575e2250ee7319ad4b6c9e0e8eebf50b2666bc5e36"
+  end
+
   depends_on "node"
 
   def install
