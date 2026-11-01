@@ -12,6 +12,10 @@ class MitScheme < Formula
     strategy :page_match
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ff7da48b79ec2e26630f7bfc32ab89d34b7133958b86157e750ea31beca0855"
+  end
+
   uses_from_macos "m4" => :build
   uses_from_macos "ncurses"
 
