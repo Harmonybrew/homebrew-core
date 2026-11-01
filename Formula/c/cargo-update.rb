@@ -6,6 +6,10 @@ class CargoUpdate < Formula
   license "MIT"
   head "https://github.com/nabijaczleweli/cargo-update.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c81e3c3713cfa10af0f3c5bf339c9bcf497f2ebed1fb7e065e4a622a7980bdd"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "rustup" => :test
