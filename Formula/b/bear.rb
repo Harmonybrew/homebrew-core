@@ -6,6 +6,10 @@ class Bear < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/rizsotto/Bear.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "13501b3d6e88ad0c3743e8beb712f2cff90035f0f7489bd5b117f4c2da9be084"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
