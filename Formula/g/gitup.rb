@@ -8,6 +8,10 @@ class Gitup < Formula
   license "MIT"
   head "https://github.com/earwig/git-repo-updater.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5fbb0f92302b312e1e259b8b92bf792e924e8b0aefc1e297fea1149cbcf6dd35"
+  end
+
   depends_on "python@3.15"
 
   resource "colorama" do
