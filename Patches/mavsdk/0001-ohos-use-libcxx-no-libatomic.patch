@@ -1,0 +1,33 @@
+diff --git a/cpp/src/mavsdk/CMakeLists.txt b/cpp/src/mavsdk/CMakeLists.txt
+index a1ab40f..33fd2fb 100644
+--- a/cpp/src/mavsdk/CMakeLists.txt
++++ b/cpp/src/mavsdk/CMakeLists.txt
+@@ -24,7 +24,9 @@ target_link_libraries(mavsdk
+     fmt::fmt
+ )
+ 
+-if (NOT APPLE AND NOT ANDROID AND NOT MSVC
++# OHOS builds with libc++ from the OHOS SDK. std::filesystem is part of
++# libc++ there, and the GCC-only libstdc++fs library does not exist.
++if (NOT APPLE AND NOT ANDROID AND NOT MSVC AND NOT OHOS
+     AND NOT (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 9))
+     target_link_libraries(mavsdk
+         PRIVATE
+diff --git a/cpp/src/mavsdk/core/CMakeLists.txt b/cpp/src/mavsdk/core/CMakeLists.txt
+index e9e1791..1a75c55 100644
+--- a/cpp/src/mavsdk/core/CMakeLists.txt
++++ b/cpp/src/mavsdk/core/CMakeLists.txt
+@@ -179,8 +179,11 @@ if(ANDROID)
+     )
+ endif()
+ 
+-if((BUILD_STATIC_MAVSDK_SERVER AND ("${CMAKE_C_COMPILER_ID}" STREQUAL "GNU")) OR
+-    (${CMAKE_HOST_SYSTEM_PROCESSOR} MATCHES "(armv6|armv7|aarch64)"))
++# OHOS's musl toolchain has no standalone libatomic; the compiler builtins
++# already provide the atomics used here, so skip it on OHOS.
++if(NOT OHOS AND
++   ((BUILD_STATIC_MAVSDK_SERVER AND ("${CMAKE_C_COMPILER_ID}" STREQUAL "GNU")) OR
++    (${CMAKE_HOST_SYSTEM_PROCESSOR} MATCHES "(armv6|armv7|aarch64)")))
+     target_link_libraries(mavsdk PRIVATE atomic)
+ endif()
+ 
