@@ -11,6 +11,10 @@ class Mcap < Formula
     regex(%r{^releases/mcap-cli/v?(\d+(?:\.\d+)+)$}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd3135412b017eadd69b87c59f2a0243f1ef7c1471d5a2687bb6d9ee2479c590"
+  end
+
   depends_on "rust" => :build
 
   resource "homebrew-testdata-OneMessage", :test do
