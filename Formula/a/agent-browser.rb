@@ -5,6 +5,10 @@ class AgentBrowser < Formula
   sha256 "20b13ab1f5e260f182291200f1e0945202160677f290b2b2fc2626a5f520352e"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b33c876c570db97d07c091f954c15dfdcc37edaddee3b3ebfa243517f9cb91c"
+  end
+
   if OS.ohos?
     # OHOS Node reports "openharmony" as process.platform. Teach the bundled
     # launcher to resolve the native binary built by `npm run build:native`.
