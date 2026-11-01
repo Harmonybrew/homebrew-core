@@ -23,6 +23,10 @@ class Dovecot < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7cfafa269338defaf58513e1496af18055b8cdcc6fef9270aa78e4cfa8acea81"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "lua"
   depends_on "openldap"
