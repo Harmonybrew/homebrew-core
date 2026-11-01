@@ -7,8 +7,7 @@ class Vnstat < Formula
   head "https://github.com/vergoh/vnstat.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "73c8314f8a702fa610d0a662f68025db8e94adff4ee361bc4f0de458ed84faf1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f07f7b3e5579e6c185a285e3080ab8fa8e75ee1568ac5ebd124cf8266d7dea24"
   end
 
   depends_on "gd"
