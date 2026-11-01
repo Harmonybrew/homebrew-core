@@ -12,6 +12,10 @@ class Netcdf < Formula
     regex(/^(?:netcdf[._-])?v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "45fe04dc2aad60a20db7349dcd4f359413f8a4d15eefcfdeb528c9d8bc2eeb4c"
+  end
+
   depends_on "cmake" => :build
   depends_on "hdf5"
   depends_on "libaec"
