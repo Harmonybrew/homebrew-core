@@ -5,6 +5,10 @@ class ProtonPassCli < Formula
   sha256 "cd7df559f428f04010d5f3d940accf0765c2acd57c7f5e54f3a8701affc9d662"
   license "GPL-3.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c41e504444c37d2dc7beeabfabbaf3959cdf422b5cab8c7f36133150bea53972"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "openssl@4"
