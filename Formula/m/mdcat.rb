@@ -6,6 +6,10 @@ class Mdcat < Formula
   license "MPL-2.0"
   head "https://github.com/BIRSAx2/mdcat.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7284ccea1d606732d051dba2745129e0ffb3c2bb04369f213e68002e4ad8390d"
+  end
+
   depends_on "asciidoctor" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
