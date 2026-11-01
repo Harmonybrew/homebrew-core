@@ -1,0 +1,30 @@
+--- a/wrangler-dist/cli.js
++++ b/wrangler-dist/cli.js
+@@ -1,5 +1,27 @@
+ 'use strict';
+ 
++// OpenHarmony: workerd is distributed only as prebuilt binaries for glibc
++// Linux, macOS and Windows, so requiring it aborts every wrangler command.
++// Seed the module cache with a stub; commands that need the local Workers
++// runtime (e.g. `wrangler dev`) will fail when they try to execute it, while
++// the rest of the CLI (including shell completions) keeps working.
++if (process.platform === "openharmony") {
++  const path = require("path");
++  const workerdPath = require.resolve("workerd");
++  const workerdDir = path.dirname(workerdPath);
++  const workerdStub = {
++    default: path.join(workerdDir, "workerd-unsupported-on-ohos"),
++    version: require(path.join(workerdDir, "..", "package.json")).version,
++    compatibilityDate: "2024-01-01",
++  };
++  require.cache[workerdPath] = {
++    id: workerdPath,
++    filename: workerdPath,
++    loaded: true,
++    exports: workerdStub,
++  };
++}
++
+ var fs14 = require('fs');
+ var path29 = require('path');
+ var nodeModule = require('module');
