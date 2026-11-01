@@ -10,6 +10,10 @@ class Libphonenumber < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa11c204fa615d30b49e920e4b92bb309e1a8a6ddca0e3ca7dd36974a733c00d"
+  end
+
   depends_on "cmake" => [:build, :test]
   depends_on "openjdk" => :build
   depends_on "abseil"
