@@ -7,6 +7,10 @@ class Gamdl < Formula
   sha256 "9b119e26a337b3b51ebd0af302cbf80586ec9317d7eefa493eca4d87360bc92b"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "03a3f7de760ceeb7a56efd1294951572e000afd3659895892559162152801140"
+  end
+
   depends_on "rust" => :build
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
