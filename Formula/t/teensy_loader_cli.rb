@@ -6,6 +6,10 @@ class TeensyLoaderCli < Formula
   license "GPL-3.0-only"
   head "https://github.com/PaulStoffregen/teensy_loader_cli.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "44c6b92792e39894418a88e0fbf5c2fc1ca71c5ca90b03d2d3504670ec8e75ac"
+  end
+
   on_linux do
     depends_on "libusb-compat"
   end
