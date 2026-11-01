@@ -8,6 +8,10 @@ class OciCli < Formula
   license any_of: ["UPL-1.0", "Apache-2.0"]
   head "https://github.com/oracle/oci-cli.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b910249fc8a83484a6014e3a3e3ea4855a814fa75772fc2bb0a5161a2c88a48a"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "libyaml"
