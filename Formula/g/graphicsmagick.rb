@@ -11,6 +11,10 @@ class Graphicsmagick < Formula
     url "https://sourceforge.net/projects/graphicsmagick/rss?path=/graphicsmagick"
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "02daaf7a94bbeaa2464cbeed975327cf1a159adb186b2e0567f4bced8f5c628e"
+  end
+
   depends_on "pkgconf" => :build
 
   depends_on "freetype"
