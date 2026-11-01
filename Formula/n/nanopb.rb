@@ -14,6 +14,10 @@ class Nanopb < Formula
     regex(/href=.*?nanopb[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a36f28f7abd49e248350abe836f0ef49ff63c75bb30c0f7f22bcec3a6a6de315"
+  end
+
   depends_on "cmake" => :build
   depends_on "protobuf" => :no_linkage
   depends_on "python@3.15"
