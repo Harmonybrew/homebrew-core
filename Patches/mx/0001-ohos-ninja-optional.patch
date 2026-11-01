@@ -1,0 +1,13 @@
+--- a/mx.mx/suite.py
++++ b/mx.mx/suite.py
+@@ -922,6 +922,10 @@
+             "version" : "1.10.2",
+             "urls" : ["https://lafo.ssw.uni-linz.ac.at/pub/graal-external-deps/ninja-{version}-linux-amd64-musl.zip"],
+             "digest": "sha512:5f23099cac6d9e852c2368930ecf0eb859afc17aeba48cbcba844ecb7a020e30aae2f637186544d780a1319162a4b4dc8b230996f19ce0b4f1aeb61be6a56653"
++          },
++          # OHOS is musl-based but has no prebuilt ninja; NINJA is optional there.
++          "aarch64" : {
++            "optional" : True
+           }
+         },
+         "freebsd" : {
