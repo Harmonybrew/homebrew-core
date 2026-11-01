@@ -6,6 +6,10 @@ class Autojump < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/wting/autojump.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0290296590aef4012301164c720ff62a7d7d23e85dfaf90aaab689ca947ad5e6"
+  end
+
   depends_on "python@3.15"
 
   def install
