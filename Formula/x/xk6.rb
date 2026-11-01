@@ -11,6 +11,10 @@ class Xk6 < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "85bcba48f1564121409c304961713f5966d7f2f7c16a258d42d4b1311ddad035"
+  end
+
   depends_on "go"
   depends_on "gosec"
   depends_on "govulncheck"
