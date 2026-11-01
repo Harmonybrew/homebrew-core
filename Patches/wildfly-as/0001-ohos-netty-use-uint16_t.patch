@@ -1,0 +1,11 @@
+--- a/transport-native-epoll/src/main/c/netty_epoll_linuxsocket.c	2026-10-06 08:34:24.000000000 +0000
++++ b/transport-native-epoll/src/main/c/netty_epoll_linuxsocket.c	2026-10-31 12:22:41.030851558 +0000
+@@ -512,7 +512,7 @@
+             netty_unix_errors_throwIOException(env, "key is too long");
+             return;
+        }
+-        md5sig.tcpm_keylen = (u_int16_t) keylen;
++        md5sig.tcpm_keylen = (uint16_t) keylen;
+         (*env)->GetByteArrayRegion(env, key, 0, keylen, (void *) &md5sig.tcpm_key);
+         if ((*env)->ExceptionCheck(env) == JNI_TRUE) {
+             return;
