@@ -1,0 +1,16 @@
+diff -ruN a/storage/innobase/os/os0file.cc b/storage/innobase/os/os0file.cc
+--- a/storage/innobase/os/os0file.cc	2026-09-30 12:02:46.229635102 +0800
++++ b/storage/innobase/os/os0file.cc	2026-09-30 12:02:47.858636572 +0800
+@@ -1607,6 +1607,12 @@
+ 		return false;
+ 	case EINVAL:
+ 	case EOPNOTSUPP:
++	case EACCES:
++		/* OpenHarmony's hmdfs (the user data file system) does not
++		implement fallocate() and reports EACCES instead of the
++		EOPNOTSUPP/EINVAL expected for an unsupported operation.
++		Treat it like the other "not supported" errors and fall back
++		to zero-filling the file below. */
+ 		/* fall back to the code below */
+ 		break;
+ 	}
