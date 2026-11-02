@@ -17,6 +17,10 @@ class Buku < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "af11642cb8bf3c049cbbd9a6d1b0d6f2256200e99ce75ccf3b41d86553ba15d7"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "libyaml"
