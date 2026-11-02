@@ -10,6 +10,10 @@ class IsaL < Formula
     regex(/^v?(\d+(:?\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7251f63d30fa15983acb8117b5e7b0993ef7fc5bac03e99de22bd89beb7d92e9"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
