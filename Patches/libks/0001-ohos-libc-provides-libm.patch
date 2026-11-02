@@ -1,0 +1,21 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -407,7 +407,8 @@
+ TEST_BIG_ENDIAN(IS_BIG_ENDIAN)
+ 
+ # Need libm on linux
+-if (KS_PLAT_LIN)
++# OHOS uses musl libc, which provides libm, librt and libatomic symbols in libc.
++if (KS_PLAT_LIN AND NOT KS_PLAT_OHOS)
+ 	include(cmake/FindLibM.cmake)
+ endif()
+ 
+@@ -562,7 +563,7 @@
+ 	)
+ endif()
+ 
+-if (KS_PLAT_LIN)
++if (KS_PLAT_LIN AND NOT KS_PLAT_OHOS)
+ 	target_link_libraries(ks2 PRIVATE LIBM::LIBM)
+ 	target_link_libraries(ks2 PUBLIC rt atomic)
+ endif()
