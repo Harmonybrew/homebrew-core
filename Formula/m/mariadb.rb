@@ -18,7 +18,7 @@ class Mariadb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0e603cca58284ee35dbb5e121263a87174d3682c258944aa3615eab2ee701ba"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ee28c8ea74590e5cc5b3650ba79ba7636ea34cc74edd5b42073e02f661748ce"
   end
 
   depends_on "bison" => :build
