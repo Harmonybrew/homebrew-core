@@ -11,6 +11,10 @@ class Librespot < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3f3c74fa63ac5cb256a11be19e18f40edde3cdda5fd6664511b63fbfc8c069b"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
