@@ -5,6 +5,10 @@ class Yamlresume < Formula
   sha256 "12cf7610e1de184f6e8e60363c1f7be8d894b5d5c9f345c01f626297ff6754c9"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "284f655dd920836b3a133dba07d3ae72e39618d6528e521a8e11d224362e99b2"
+  end
+
   depends_on "node"
 
   on_linux do
