@@ -6,6 +6,10 @@ class AsyncProfiler < Formula
   license "Apache-2.0"
   head "https://github.com/async-profiler/async-profiler.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "88dd3b56b4c5e28f3ba7163e5ac4506e9b87c35a5f6e74dff80342ed280cfdcc"
+  end
+
   depends_on "cmake" => :build
   depends_on "openjdk" => [:build, :test]
 
