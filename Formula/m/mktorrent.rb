@@ -5,6 +5,10 @@ class Mktorrent < Formula
   sha256 "d0f47500192605d01b5a2569c605e51ed319f557d24cfcbcb23a26d51d6138c9"
   license "GPL-2.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb73f3d26a572acebaa2af1147a92677b8d04feab65b690e2c092b2f42e39220"
+  end
+
   depends_on "openssl@4"
 
   if OS.ohos?
