@@ -5,6 +5,10 @@ class Libdc1394 < Formula
   sha256 "537ceb78dd3cef271a183f4a176191d1cecf85f025520e6bd3758b0e19e6609f"
   license "LGPL-2.1-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0ff905e1495bd7ad9132900ed75c03ec1afec57f0e80e8f7b100e3593448e89"
+  end
+
   on_linux do
     depends_on "pkgconf" => :build
     depends_on "libusb"
