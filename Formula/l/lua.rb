@@ -32,6 +32,10 @@ class Lua < Formula
     # See https://www.linuxfromscratch.org/blfs/view/cvs/general/lua.html
     ENV.append_to_cflags "-fPIC" if OS.linux?
 
+    # OpenHarmony's linker uses namespaced symbol resolution: dlopen'ed C modules
+    # cannot resolve symbols back into liblua, so mark it DF_1_GLOBAL.
+    ENV.append "LDFLAGS", "-Wl,-z,global" if OS.ohos?
+
     # Substitute formula prefix in `src/Makefile` for install name (dylib ID) from our patch
     inreplace "src/Makefile", "@OPT_LIB@", opt_lib if OS.mac?
 
