@@ -21,6 +21,10 @@ class Click < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d7cf995ef76f94436a902f8f204d1245cbc3e23b95fcac4669586e2629f04a96"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
