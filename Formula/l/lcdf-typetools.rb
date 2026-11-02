@@ -11,6 +11,10 @@ class LcdfTypetools < Formula
     regex(/href=.*?lcdf-typetools[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "20c07dedd87444d60817f820df9676bf0d24e80a94757c9e08068ee82cd6c6e5"
+  end
+
   conflicts_with "texlive", because: "both install a `cfftot1` executable"
 
   def install
