@@ -5,6 +5,10 @@ class I2pd < Formula
   sha256 "e82d4cdcce71180a42f89a753012db9aa303a792afc3e442802761f099ee39e4"
   license "BSD-3-Clause"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a0a37577f578987f2ead60238e17e7ea2d9f902c4ebbb0c14ad1fd0e793a323"
+  end
+
   depends_on "boost"
   depends_on "miniupnpc"
   depends_on "openssl@4"
