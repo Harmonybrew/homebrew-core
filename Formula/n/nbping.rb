@@ -6,6 +6,10 @@ class Nbping < Formula
   license "MIT"
   head "https://github.com/hanshuaikang/NBping.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d7f2c44de983051233489c2e174e4ebfa88ad64ce936e30243985cd1273ff67"
+  end
+
   depends_on "rust" => :build
 
   if OS.ohos?
