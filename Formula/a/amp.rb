@@ -6,6 +6,10 @@ class Amp < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/jmacdonald/amp.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdfe95902641e8b2c14561c1454a174a3f5c8aeea9cd9560b1affefda675acd4"
+  end
+
   depends_on "cmake" => :build
   depends_on "rust" => :build
 
