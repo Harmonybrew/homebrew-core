@@ -1,0 +1,26 @@
+--- a/libi2pd_client/TorrentsDHT.h
++++ b/libi2pd_client/TorrentsDHT.h
+@@ -185,8 +185,9 @@
+ 		{
+ 			bool operator() (const NodeToRequest& n1, const NodeToRequest& n2) const
+ 			{
+-				auto cmp = n1.first <=> n2.first;
+-				if (cmp != 0) return cmp < 0;
++				// OHOS libc++ does not provide the C++20 three-way comparison
++				// operators for std::array.
++				if (n1.first != n2.first) return n1.first < n2.first;
+ 				return n1.second->id < n2.second->id;
+ 			}
+ 		};
+@@ -195,8 +196,9 @@
+ 		{
+ 			bool operator() (const NodeToken& n1, const NodeToken& n2) const
+ 			{
+-				auto cmp = std::get<0>(n1) <=> std::get<0>(n2);
+-				if (cmp != 0) return cmp < 0;
++				// OHOS libc++ does not provide the C++20 three-way comparison
++				// operators for std::array.
++				if (std::get<0>(n1) != std::get<0>(n2)) return std::get<0>(n1) < std::get<0>(n2);
+ 				return std::get<1>(n1)->id < std::get<1>(n2)->id;
+ 			}
+ 		};
