@@ -7,6 +7,10 @@ class Libint < Formula
   license "LGPL-3.0-only"
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ebd0be2912d3fb02732d5e2c2bc3b6002083fe7ae4f8f0a875a12d9dddca2715"
+  end
+
   depends_on "cmake" => :build
   depends_on "gcc" => :build # for gfortran
   depends_on "gmp" => :build
