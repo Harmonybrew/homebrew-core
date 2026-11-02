@@ -10,6 +10,10 @@ class Ivykis < Formula
     regex(/^v?(\d+(?:\.\d+)+)(?:[._-]trunk)?$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dac83021610ba12bcfd92ebe17b2b8396dba7b1daa7fb773b30271a1f6b8eb28"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
