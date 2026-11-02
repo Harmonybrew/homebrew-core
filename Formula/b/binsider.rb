@@ -6,6 +6,10 @@ class Binsider < Formula
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/orhun/binsider.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "834f26e64643e008170aeef1f7ae01ee26f9c83d3aab31f77d2bb7ef806d800b"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
