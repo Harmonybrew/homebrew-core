@@ -6,6 +6,10 @@ class Msolve < Formula
   license "GPL-2.0-or-later"
   head "https://github.com/algebraic-solving/msolve.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d0c018943787c00b49a6b2b69a63266e859cbd2ec05ea08995bff514823d521"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
