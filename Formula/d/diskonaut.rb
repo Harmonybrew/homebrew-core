@@ -5,6 +5,10 @@ class Diskonaut < Formula
   sha256 "355367dbc6119743d88bfffaa57ad4f308596165a57acc2694da1277c3025928"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "695bee0b877a5f4aaca2478b06b09f4989bf6c5a5dedbef58e6abd11fa6c9dca"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
