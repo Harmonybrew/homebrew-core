@@ -7,6 +7,10 @@ class Makepkg < Formula
   license "GPL-2.0-or-later"
   head "https://gitlab.archlinux.org/pacman/pacman.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "37a23ec71f62c1e9ba318088f66aed3f861b8008a96d94b704cc5b4a86f5a763"
+  end
+
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
