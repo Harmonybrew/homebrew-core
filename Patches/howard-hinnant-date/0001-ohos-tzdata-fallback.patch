@@ -1,0 +1,61 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -150,6 +150,12 @@
+         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+         $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}> )
+ 
++    # OHOS may not provide an IANA zoneinfo tree; allow the formula to point
++    # the library at a small bundled fallback database.
++    if ( DEFINED DATE_OHOS_TZ_DIR AND NOT DATE_OHOS_TZ_DIR STREQUAL "" )
++      target_compile_definitions( date-tz PRIVATE DATE_OHOS_TZ_DIR="${DATE_OHOS_TZ_DIR}" )
++    endif()
++
+     if ( USE_SYSTEM_TZ_DB OR MANUAL_TZ_DB )
+       target_compile_definitions( date-tz PRIVATE AUTO_DOWNLOAD=0 HAS_REMOTE_API=0 )
+     else()
+--- a/src/tz.cpp
++++ b/src/tz.cpp
+@@ -497,6 +497,21 @@
+         return tz_dir_fallback;
+     else
+         throw runtime_error("discover_tz_dir failed to find zoneinfo\n");
++#  elif defined(__OHOS__)
++    // Prefer the IANA database installed by the OHOS system, then fall back
++    // to the small UTC database installed by the formula when it is absent.
++    CONSTDATA auto tz_dir_ohos = "/etc/zoneinfo";
++    CONSTDATA auto tz_dir_default = "/usr/share/zoneinfo";
++    if(stat(tz_dir_ohos, &sb) == 0 && S_ISDIR(sb.st_mode))
++        return tz_dir_ohos;
++    else if(stat(tz_dir_default, &sb) == 0 && S_ISDIR(sb.st_mode))
++        return tz_dir_default;
++#    ifdef DATE_OHOS_TZ_DIR
++    else if(stat(DATE_OHOS_TZ_DIR, &sb) == 0 && S_ISDIR(sb.st_mode))
++        return DATE_OHOS_TZ_DIR;
++#    endif
++    else
++        throw runtime_error("discover_tz_dir failed to find zoneinfo\n");
+ #  elif !defined(__APPLE__)
+     CONSTDATA auto tz_dir_default = "/usr/share/zoneinfo";
+     CONSTDATA auto tz_dir_buildroot = "/usr/share/zoneinfo/uclibc";
+@@ -4360,6 +4375,21 @@
+             }
+         }
+     }
++#if defined(__OHOS__)
++    // OHOS images are not required to provide /etc/localtime or /etc/TZ.
++    // Honour TZ when it names a zone in the database, otherwise use UTC.
++    if (auto* tz = std::getenv("TZ"); tz != nullptr && tz[0] != '\0')
++    {
++        try
++        {
++            return locate_zone(tz);
++        }
++        catch (...)
++        {
++        }
++    }
++    return locate_zone("UTC");
++#endif
+     throw std::runtime_error("Could not get current timezone");
+ }
+ 
