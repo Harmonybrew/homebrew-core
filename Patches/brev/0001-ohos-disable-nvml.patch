@@ -1,0 +1,21 @@
+--- a/pkg/cmd/register/gpu_nvml.go
++++ b/pkg/cmd/register/gpu_nvml.go
+@@ -1,4 +1,4 @@
+-//go:build linux || windows
++//go:build (linux || windows) && !ohos
+ 
+ package register
+ 
+--- /dev/null
++++ b/pkg/cmd/register/gpu_ohos.go
+@@ -0,0 +1,10 @@
++//go:build ohos
++
++package register
++
++// probeGPUsNVML is a no-op on OpenHarmony: the NVIDIA NVML driver is not
++// available, and go-nvml relies on unresolved symbols that the musl loader
++// cannot resolve at startup.
++func probeGPUsNVML() ([]GPU, []Interconnect) {
++	return nil, nil
++}
