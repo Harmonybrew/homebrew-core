@@ -6,6 +6,10 @@ class TreCommand < Formula
   license "MIT"
   head "https://github.com/dduan/tre.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5410c5676beddc0fb4389c44f55a44d9664a7f745eef8d24b19e61a6e87354ac"
+  end
+
   depends_on "rust" => :build
 
   if OS.ohos?
