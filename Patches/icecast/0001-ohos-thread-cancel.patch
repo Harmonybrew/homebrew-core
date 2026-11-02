@@ -1,0 +1,14 @@
+--- a/src/thread/thread.c
++++ b/src/thread/thread.c
+@@ -651,7 +651,11 @@
+     LOG_INFO4("Added thread %d [%s] started at [%s:%d]", thread->thread_id, thread->name, thread->file, thread->line);
+ #endif
+ 
++    /* OpenHarmony's musl-based libc does not provide pthread_setcancelstate().
++       Icecast never cancels its threads, so the default cancel state is fine. */
++#ifndef __OHOS__
+     pthread_setcancelstate (PTHREAD_CANCEL_ENABLE, NULL);
++#endif
+     free (start);
+ 
+     (start_routine)(real_arg);
