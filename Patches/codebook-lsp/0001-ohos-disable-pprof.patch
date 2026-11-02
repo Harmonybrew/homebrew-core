@@ -1,0 +1,47 @@
+--- a/crates/codebook/Cargo.toml
++++ b/crates/codebook/Cargo.toml
+@@ -65,7 +65,9 @@
+ codebook_config.workspace = true
+ codebook_downloader.workspace = true
+ 
+-[target.'cfg(not(target_os = "windows"))'.dependencies]
++# pprof pulls in nix 0.26, which has no OHOS support. Profiling is only used
++# by the internal benchmark binary, so leave it out on OHOS.
++[target.'cfg(all(not(target_os = "windows"), not(target_env = "ohos")))'.dependencies]
+ pprof.workspace = true
+ 
+ 
+--- a/crates/codebook/src/main.rs
++++ b/crates/codebook/src/main.rs
+@@ -196,7 +196,12 @@
+     println!("Not supported in windows");
+ }
+ 
+-#[cfg(not(target_os = "windows"))]
++#[cfg(target_env = "ohos")]
++fn run_benchmark(_processor: &Codebook) {
++    println!("Not supported on OHOS");
++}
++
++#[cfg(not(any(target_os = "windows", target_env = "ohos")))]
+ fn run_benchmark(processor: &Codebook) {
+     const ITERATIONS: usize = 100;
+ 
+@@ -207,7 +212,7 @@
+     benchmark_javascript_file(processor, ITERATIONS);
+ }
+ 
+-#[cfg(not(target_os = "windows"))]
++#[cfg(not(any(target_os = "windows", target_env = "ohos")))]
+ fn benchmark_text_file(processor: &Codebook, iterations: usize) {
+     println!("Running text file spell_check benchmark...");
+ 
+@@ -237,7 +242,7 @@
+     }
+ }
+ 
+-#[cfg(not(target_os = "windows"))]
++#[cfg(not(any(target_os = "windows", target_env = "ohos")))]
+ fn benchmark_javascript_file(processor: &Codebook, iterations: usize) {
+     println!("\nRunning JavaScript code benchmark...");
+ 
