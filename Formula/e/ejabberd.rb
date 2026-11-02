@@ -14,6 +14,10 @@ class Ejabberd < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "af23e160dde090a505bde34abaf70661284d2dbaa9bd5b84e6e7809476993a5c"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "elixir"
