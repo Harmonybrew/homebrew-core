@@ -10,6 +10,10 @@ class Ttfautohint < Formula
     regex(%r{url=.*?/ttfautohint[._-]v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d015f621d8ad95dc70482797e0d90844f2514eebbb6e287f628c280bd7b4ac97"
+  end
+
   head do
     url "https://repo.or.cz/ttfautohint.git", branch: "master"
 
