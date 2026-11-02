@@ -1,0 +1,15 @@
+--- a/wrapbf.c
++++ b/wrapbf.c
+@@ -21,6 +21,12 @@
+ 
+   getEndian(&myEndian);
+ 
++  /* The caller's buffer only guarantees one spare byte (see padInput), but
++     the two flag bytes below are inserted before the payload. Grow the
++     buffer before shifting it so the write stays in bounds. */
++  if ((*input = realloc(*input, sz + 3)) == NULL)
++    memerror();
++
+   memmove(*input+2, *input, sz);
+ 
+   memcpy(*input, myEndian, 1);
