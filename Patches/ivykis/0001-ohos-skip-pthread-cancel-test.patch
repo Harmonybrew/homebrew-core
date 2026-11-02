@@ -1,0 +1,30 @@
+--- a/test.mt/iv_thread_test.c
++++ b/test.mt/iv_thread_test.c
+@@ -31,11 +31,17 @@
+ }
+ 
+ #ifndef _WIN32
++#ifndef __OHOS__
++/*
++ * OpenHarmony's musl libc does not provide pthread_cancel() or
++ * pthread_testcancel(), so do not start the self-cancelling thread.
++ */
+ static void thr_selfcancel(void *cookie)
+ {
+ 	pthread_cancel(pthread_self());
+ 	pthread_testcancel();
+ }
++#endif
+ 
+ static void thr_exit(void *cookie)
+ {
+@@ -51,7 +57,9 @@
+ 
+ 	iv_thread_create("return", thr_return, NULL);
+ #ifndef _WIN32
++#ifndef __OHOS__
+ 	iv_thread_create("selfcancel", thr_selfcancel, NULL);
++#endif
+ 	iv_thread_create("exit", thr_exit, NULL);
+ #endif
+ 
