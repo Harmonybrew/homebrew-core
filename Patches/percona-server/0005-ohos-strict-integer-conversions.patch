@@ -1,0 +1,7 @@
+--- a/router/src/rest_host_cache/src/rest_host_cache_entries.cc
++++ b/router/src/rest_host_cache/src/rest_host_cache_entries.cc
+@@ -66,2 +66,3 @@
+-        object.AddMember("secondsRemainingTtl", remaining_ttl.count(),
++        object.AddMember("secondsRemainingTtl",
++                         static_cast<int64_t>(remaining_ttl.count()),
+                          allocator);

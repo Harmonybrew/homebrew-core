@@ -1,0 +1,12 @@
+--- a/components/uuid_vx_udf/CMakeLists.txt
++++ b/components/uuid_vx_udf/CMakeLists.txt
+@@ -33,6 +33,8 @@
+ 
+ target_include_directories(component_uuid_vx_udf SYSTEM PRIVATE ${BOOST_PATCHES_DIR} ${BOOST_INCLUDE_DIR})
+ 
+-if(NOT APPLE)
++# OpenHarmony has no libatomic and its aarch64 inline atomics are enough, so the
++# Homebrew formula sets NO_LIBATOMIC there.
++if(NOT APPLE AND NOT NO_LIBATOMIC)
+   target_link_libraries(component_uuid_vx_udf PRIVATE atomic)
+ endif()
