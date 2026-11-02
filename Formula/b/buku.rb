@@ -7,7 +7,7 @@ class Buku < Formula
   url "https://github.com/jarun/buku/archive/refs/tags/v5.1.tar.gz"
   sha256 "0f1a3e15f882fe9a0f8e550abae7388d3cb81d4718a1b4309dcf4363633cb7b1"
   license "GPL-3.0-or-later"
-  revision 6
+  revision 7
   head "https://github.com/jarun/buku.git", branch: "master"
 
   livecheck do
@@ -18,7 +18,7 @@ class Buku < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "57eafd63a03fdc84be4301f16cf82fe55707d67891ecb1217c0220941b054bbd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "af11642cb8bf3c049cbbd9a6d1b0d6f2256200e99ce75ccf3b41d86553ba15d7"
   end
 
   depends_on "certifi" => :no_linkage
