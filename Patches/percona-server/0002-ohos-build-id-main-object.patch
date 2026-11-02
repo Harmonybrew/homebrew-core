@@ -1,0 +1,22 @@
+--- a/mysys/build_id.cc
++++ b/mysys/build_id.cc
+@@ -73,11 +73,19 @@
+   /*
+     The first object visited by the callback is the main program.
+     For the main program, the dlpi_name field will be an empty string.
+   */
++#ifdef __OHOS__
++  static bool first_object = true;
++  if (!first_object) {
++#else
+   if (info->dlpi_name == nullptr || strcmp(info->dlpi_name, "") != 0) {
++#endif
+     assert(false);
+     return 0;
+   }
++#ifdef __OHOS__
++  first_object = false;
++#endif
+ 
+   auto *data = reinterpret_cast<callback_data *>(data_);
+ 

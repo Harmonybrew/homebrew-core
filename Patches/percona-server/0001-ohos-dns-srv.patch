@@ -1,0 +1,10 @@
+--- a/libmysql/CMakeLists.txt
++++ b/libmysql/CMakeLists.txt
+@@ -257,7 +257,7 @@
+   SET(HAVE_DNS_SRV 1)
+   MESSAGE(STATUS "Found Win32 DNS SRV APIs")
+-ELSEIF(FREEBSD)
++ELSEIF(FREEBSD OR HARMONYBREW_OHOS)
+   SET(HAVE_DNS_SRV 1)
+   SET(HAVE_UNIX_DNS_SRV 1 PARENT_SCOPE)
+   MESSAGE(STATUS "BSD built in DNS SRV APIs")
