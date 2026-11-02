@@ -11,6 +11,10 @@ class Libks < Formula
   ]
   head "https://github.com/signalwire/libks.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f955ba037bfd2a335a353ca3b55406d86734f9b7935d0bd4b94584b243f6c48"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "openssl@4"
