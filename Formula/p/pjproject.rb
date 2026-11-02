@@ -22,6 +22,10 @@ class Pjproject < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1f326c1cd15b6d409d4210b0e76c784b9049bcbeccf9494cb4012fe261713eb"
+  end
+
   depends_on "openssl@4"
 
   def install
