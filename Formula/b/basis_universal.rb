@@ -14,6 +14,10 @@ class BasisUniversal < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c0bc0e706d21036ae3606ac69e6328c1d2106e5535eb91d6494954497d309f0"
+  end
+
   depends_on "cmake" => :build
 
   deny_network_access!
