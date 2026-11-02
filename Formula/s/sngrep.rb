@@ -5,6 +5,10 @@ class Sngrep < Formula
   sha256 "db1d45a27c5682a83ac9caedbca9a0af530c6da744b645d3f9b336d7ad2fc6a9"
   license "GPL-3.0-or-later" => { with: "cryptsetup-OpenSSL-exception" }
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bfdb202b97025267e9adf11158754b8673ea0a69f98c4d4e3311e3c849c45e13"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "pkgconf" => :build
