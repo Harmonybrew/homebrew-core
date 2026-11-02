@@ -11,6 +11,10 @@ class Pocl < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f30cfb108bc3f9fb791b4228181ac96e7b5a1cef6646e8979f1b082e4b0c0681"
+  end
+
   depends_on "cmake" => :build
   depends_on "opencl-headers" => :build
   depends_on "pkgconf" => :build
