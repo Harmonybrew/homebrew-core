@@ -9,6 +9,10 @@ class Libbtbb < Formula
   license "GPL-2.0-or-later"
   head "https://github.com/greatscottgadgets/libbtbb.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0cfb057dda7c57121ac88b0a176f39a6173b430440ab2f3e788294905b437d51"
+  end
+
   # OHOS uses a musl-based libc that does not provide the BSD u_char type.
   if OS.ohos?
     patch do
