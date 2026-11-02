@@ -1,0 +1,33 @@
+diff --git a/meson.build b/meson.build
+index 1e8bd8f8..09cef467 100644
+--- a/meson.build
++++ b/meson.build
+@@ -370,7 +370,9 @@ pacman_bin = executable(
+   pacman_sources,
+   include_directories : includes,
+   link_with : [libalpm, libcommon],
+-  dependencies : [libarchive],
++  # On musl systems gettext is not provided by libc, so link libintl
++  # explicitly for the command-line tools that call gettext.
++  dependencies : [libarchive, libintl],
+   install : true,
+ )
+ 
+@@ -379,7 +381,7 @@ executable(
+   pacman_conf_sources,
+   include_directories : includes,
+   link_with : [libalpm, libcommon],
+-  dependencies : [libarchive],
++  dependencies : [libarchive, libintl],
+   install : true,
+ )
+ 
+@@ -388,7 +390,7 @@ executable(
+   testpkg_sources,
+   include_directories : includes,
+   link_with : [libalpm],
+-  dependencies : [libarchive],
++  dependencies : [libarchive, libintl],
+   install : true,
+ )
+ 

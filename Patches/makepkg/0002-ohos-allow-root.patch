@@ -1,0 +1,17 @@
+diff --git a/scripts/makepkg.sh.in b/scripts/makepkg.sh.in
+index 5d68d028..71d35e92 100644
+--- a/scripts/makepkg.sh.in
++++ b/scripts/makepkg.sh.in
+@@ -1116,9 +1116,9 @@ fi
+ 
+ if (( ! INFAKEROOT )); then
+ 	if (( EUID == 0 )); then
+-		error "$(gettext "Running %s as root is not allowed as it can cause permanent,\n\
+-catastrophic damage to your system.")" "makepkg"
+-		exit $E_ROOT
++		# Homebrew on OHOS commonly runs as root, so allow makepkg to
++		# proceed after a warning instead of aborting.
++		warning "$(gettext "Running %s as root.")" "makepkg"
+ 	fi
+ else
+ 	if [[ -z $FAKEROOTKEY ]]; then
