@@ -10,6 +10,10 @@ class Librasterlite2 < Formula
     regex(/href=.*?librasterlite2[._-]v?(\d+(?:\.\d+)+[^.]*?)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4af53f952a2937381bdab999c32e48132fefa4c222cc56d80669ae8cfece17d"
+  end
+
   depends_on "pkgconf" => [:build, :test]
   depends_on "cairo"
   depends_on "fontconfig"
