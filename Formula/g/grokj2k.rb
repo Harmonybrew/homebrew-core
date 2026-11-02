@@ -11,6 +11,10 @@ class Grokj2k < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0eeeb48ffa942c07c1d838e796e2487ff655b55c32834ad75bb6f370b9362a23"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "exiftool" => :test
