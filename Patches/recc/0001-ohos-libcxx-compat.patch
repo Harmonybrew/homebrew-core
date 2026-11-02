@@ -1,0 +1,191 @@
+diff --git a/casd/buildboxcasd_localcasinstance.cpp b/casd/buildboxcasd_localcasinstance.cpp
+index 98618b6..0add9b8 100644
+--- a/casd/buildboxcasd_localcasinstance.cpp
++++ b/casd/buildboxcasd_localcasinstance.cpp
+@@ -343,7 +343,7 @@ google::rpc::Status LocalCasInstance::writeBlob(const Digest &digest,
+     return writeToLocalStorage(digest, data);
+ }
+ 
+-std::expected<std::shared_ptr<Server>, grpc::Status>
++buildboxcommon::expected<std::shared_ptr<Server>, grpc::Status>
+ LocalCasInstance::createNestedServer(
+     const RemoteApisSocketConfig &config, Server *baseServer,
+     const std::string &rootPath, const std::shared_ptr<InodeCache> &inodeCache)
+@@ -352,7 +352,7 @@ LocalCasInstance::createNestedServer(
+     const bool hasInstanceMap = config.instance_map_size() > 0;
+ 
+     if (hasInstanceName && hasInstanceMap) {
+-        return std::unexpected(
++        return buildboxcommon::unexpected(
+             Status(grpc::StatusCode::INVALID_ARGUMENT,
+                    "Cannot specify both instance_name and instance_map"));
+     }
+@@ -373,7 +373,7 @@ LocalCasInstance::createNestedServer(
+     // Validate that all base instances exist.
+     for (const auto &[cloneName, baseName] : cloneMap) {
+         if (!baseServer->getInstanceManager()->contains(baseName)) {
+-            return std::unexpected(
++            return buildboxcommon::unexpected(
+                 Status(grpc::StatusCode::INVALID_ARGUMENT,
+                        "Invalid instance name \"" + baseName + "\""));
+         }
+diff --git a/casd/buildboxcasd_localcasinstance.h b/casd/buildboxcasd_localcasinstance.h
+index b207e15..749ab23 100644
+--- a/casd/buildboxcasd_localcasinstance.h
++++ b/casd/buildboxcasd_localcasinstance.h
+@@ -24,7 +24,7 @@
+ #include <buildboxcommon_merklize.h>
+ 
+ #include <cstddef>
+-#include <expected>
++#include <buildboxcommon_expected.h>
+ #include <memory>
+ #include <optional>
+ #include <stdexcept>
+@@ -239,7 +239,7 @@ class LocalCasInstance
+     // If instance_map is provided, clones each base instance to its mapped
+     // name. If instance_name is provided, clones that single instance to "".
+     // Returns an error status if both are specified.
+-    static std::expected<std::shared_ptr<Server>, grpc::Status>
++    static buildboxcommon::expected<std::shared_ptr<Server>, grpc::Status>
+     createNestedServer(const buildboxcommon::RemoteApisSocketConfig &config,
+                        Server *baseServer, const std::string &rootPath,
+                        const std::shared_ptr<InodeCache> &inodeCache);
+diff --git a/common/buildboxcommon_casclient.h b/common/buildboxcommon_casclient.h
+index 427445d..91baff7 100644
+--- a/common/buildboxcommon_casclient.h
++++ b/common/buildboxcommon_casclient.h
+@@ -19,7 +19,7 @@
+ 
+ #include <atomic>
+ #include <cstdint>
+-#include <expected>
++#include <buildboxcommon_expected.h>
+ #include <filesystem>
+ #include <functional>
+ #include <memory>
+@@ -814,7 +814,7 @@ class CASClient {
+                                     const std::vector<Digest> &orderedChunks,
+                                     bool chunkedLocally) = 0;
+ 
+-    typedef std::expected<std::vector<Digest>, grpc::Status> SplitBlobResult;
++    typedef buildboxcommon::expected<std::vector<Digest>, grpc::Status> SplitBlobResult;
+ 
+     /* Issue a SplitBlob RPC. On success the value is the ordered chunk list to
+      * assemble from: per the REAPI spec an OK response always carries a valid
+diff --git a/common/buildboxcommon_expected.h b/common/buildboxcommon_expected.h
+new file mode 100644
+index 0000000..83bab62
+--- /dev/null
++++ b/common/buildboxcommon_expected.h
+@@ -0,0 +1,61 @@
++/*
++ * Minimal std::expected substitute for toolchains whose C++ standard library
++ * does not provide <expected> yet (for example the OpenHarmony clang 15
++ * libc++). Only the operations used by buildbox are implemented.
++ */
++#ifndef INCLUDED_BUILDBOXCOMMON_EXPECTED
++#define INCLUDED_BUILDBOXCOMMON_EXPECTED
++
++#include <type_traits>
++#include <utility>
++#include <variant>
++
++namespace buildboxcommon {
++
++template <typename E> class unexpected {
++  public:
++    explicit unexpected(E error) : d_error(std::move(error)) {}
++
++    const E &value() const & { return d_error; }
++    E &value() & { return d_error; }
++    E &&value() && { return std::move(d_error); }
++
++  private:
++    E d_error;
++};
++
++template <typename E> unexpected(E) -> unexpected<E>;
++
++template <typename T, typename E> class expected {
++  public:
++    expected(T value) : d_value(std::in_place_type<T>, std::move(value)) {}
++
++    expected(unexpected<E> error)
++        : d_value(std::in_place_type<E>, std::move(error).value())
++    {
++    }
++
++    bool has_value() const { return std::holds_alternative<T>(d_value); }
++
++    const T &value() const & { return std::get<T>(d_value); }
++    T &value() & { return std::get<T>(d_value); }
++    T &&value() && { return std::get<T>(std::move(d_value)); }
++
++    const T &operator*() const & { return value(); }
++    T &operator*() & { return value(); }
++    T &&operator*() && { return std::move(*this).value(); }
++
++    const T *operator->() const { return &value(); }
++    T *operator->() { return &value(); }
++
++    const E &error() const & { return std::get<E>(d_value); }
++    E &error() & { return std::get<E>(d_value); }
++    E &&error() && { return std::get<E>(std::move(d_value)); }
++
++  private:
++    std::variant<T, E> d_value;
++};
++
++} // namespace buildboxcommon
++
++#endif
+diff --git a/common/buildboxcommon_fileutils.cpp b/common/buildboxcommon_fileutils.cpp
+index bbac13a..4081357 100644
+--- a/common/buildboxcommon_fileutils.cpp
++++ b/common/buildboxcommon_fileutils.cpp
+@@ -693,7 +693,7 @@ int FileUtils::cloneOrCopyFdRange(int srcFd, int dstFd, int64_t dstOffset,
+             ? static_cast<size_t>(
+                   std::min(static_cast<int64_t>(COPY_BUFFER_BYTES), *limit))
+             : COPY_BUFFER_BYTES;
+-    auto buf = std::make_unique_for_overwrite<char[]>(bufsize);
++    auto buf = std::make_unique<char[]>(bufsize);
+ 
+     int64_t copied = 0;
+     while (!limit.has_value() || copied < *limit) {
+diff --git a/common/buildboxcommon_grpccasclient.cpp b/common/buildboxcommon_grpccasclient.cpp
+index 8bd234f..cad3c35 100644
+--- a/common/buildboxcommon_grpccasclient.cpp
++++ b/common/buildboxcommon_grpccasclient.cpp
+@@ -647,7 +647,7 @@ CASClient::SplitBlobResult GrpcCASClient::splitBlob(const Digest &blobDigest)
+         if (e.status.error_code() == grpc::StatusCode::UNIMPLEMENTED) {
+             d_splitBlobSupported.store(false, std::memory_order_relaxed);
+         }
+-        return std::unexpected(e.status);
++        return buildboxcommon::unexpected(e.status);
+     }
+ 
+     // OK: ordered chunk digests that concatenate to the blob.
+diff --git a/common/buildboxcommon_merklize.h b/common/buildboxcommon_merklize.h
+index 5b3a3bc..dd2c365 100644
+--- a/common/buildboxcommon_merklize.h
++++ b/common/buildboxcommon_merklize.h
+@@ -31,6 +31,18 @@
+ #include <unordered_map>
+ #include <vector>
+ 
++#if defined(__OHOS__)
++// OpenHarmony's libc++ does not specialize std::hash for filesystem::path.
++namespace std {
++template <> struct hash<std::filesystem::path> {
++    std::size_t operator()(const std::filesystem::path &p) const noexcept
++    {
++        return std::filesystem::hash_value(p);
++    }
++};
++} // namespace std
++#endif
++
+ namespace buildboxcommon {
+ 
+ class CASClient;
