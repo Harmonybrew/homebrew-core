@@ -5,6 +5,10 @@ class Libcddb < Formula
   sha256 "35ce0ee1741ea38def304ddfe84a958901413aa829698357f0bee5bb8f0a223b"
   license "LGPL-2.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3290c145e5bfa15d41ad48debe5f5d12e9c55a4129793b9efe8bef2be0593543"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "libcdio"
 
