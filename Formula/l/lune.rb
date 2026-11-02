@@ -5,6 +5,10 @@ class Lune < Formula
   sha256 "d1cde4a4bb82385d7cfa964b9910cc2bac85273a8088471a50f0223838fbd39c"
   license "MPL-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb29b6469ddf9dc18c9568e59c2e2469fd5d87bde8adcc5709391fcd4bcc8aaf"
+  end
+
   depends_on "cmake" => :build
   depends_on "rust" => :build
 
