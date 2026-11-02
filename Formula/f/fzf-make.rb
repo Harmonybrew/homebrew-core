@@ -8,6 +8,10 @@ class FzfMake < Formula
 
   no_autobump! because: :bumped_by_upstream
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "592d0b799ef686e9ff4d5ee564cc76361647a1b8c920527b724c8a53492d0d14"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
