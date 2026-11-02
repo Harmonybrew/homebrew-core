@@ -8,6 +8,10 @@ class Vunnel < Formula
   license "Apache-2.0"
   head "https://github.com/anchore/vunnel.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "93b35d7dbfddb404feca67131538df3371c8d5808d045ba3089ed6b489bc1eec"
+  end
+
   depends_on "rust" => :build
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
