@@ -15,6 +15,10 @@ class Icecast < Formula
     regex(%r{href=(?:["']?|.*?/)icecast[._-]v?(\d+\.\d+(?:\.(?:\d|[1-8]\d+)(?:\.\d+)*)?)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "968c5165eb9729185943d421c50a81b4ddd24c05986270c0ad38045db50434c7"
+  end
+
   # OpenHarmony's musl-based libc does not provide pthread_setcancelstate(),
   # which icecast calls when starting worker threads. Icecast never cancels
   # its threads, so skip that call on OHOS only.
