@@ -1,0 +1,26 @@
+--- a/src/capture.c
++++ b/src/capture.c
+@@ -1127,11 +1127,23 @@
+                  * you can only break pcap_loop from within the same thread.
+                  * @see: https://www.tcpdump.org/manpages/pcap_breakloop.3pcap.html
+                  */
++#if defined(__OHOS__)
++                /* OpenHarmony's musl-based libc does not provide the POSIX
++                 * thread cancellation API. Wake up pcap_loop() with
++                 * pcap_breakloop() for pcap sources, then join the thread. */
++                if (capinfo->handle) {
++                    pcap_breakloop(capinfo->handle);
++                }
++                if (capinfo->ispcap) {
++                    pthread_join(capinfo->capture_t, NULL);
++                }
++#else
+                 if (capinfo->ispcap) {
+                     pcap_breakloop(capinfo->handle);
+                 }
+                 pthread_cancel(capinfo->capture_t);
+                 pthread_join(capinfo->capture_t, NULL);
++#endif
+             }
+         }
+     }
