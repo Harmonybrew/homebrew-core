@@ -6,6 +6,10 @@ class Zydis < Formula
   license "MIT"
   head "https://github.com/zyantific/zydis.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bcacb316fea69c2906bd95ed1f56973832fbcb7730e120472c4b0f790dfa6e77"
+  end
+
   depends_on "cmake" => :build
   depends_on "ronn-ng" => :build
   depends_on "zycore-c"
