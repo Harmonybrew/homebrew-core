@@ -7,6 +7,10 @@ class Wllvm < Formula
   sha256 "3e057a575f05c9ecc8669a8c4046f2bfdf0c69533b87b4fbfcabe0df230cc331"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d68a556bba7f345d6f3bcc9a969a50003cd7b20d711a46592338a508bf9fc5d"
+  end
+
   depends_on "llvm" => :test
   depends_on "python@3.15"
 
