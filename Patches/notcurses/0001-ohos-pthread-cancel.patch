@@ -1,0 +1,121 @@
+diff --git a/src/compat/compat.h b/src/compat/compat.h
+--- a/src/compat/compat.h
++++ b/src/compat/compat.h
+@@ -88,6 +88,13 @@
+ // pthread_cond_clockwait(), which is highly nonportable.
+ int pthread_condmonotonic_init(pthread_cond_t* cond);
+ 
++#ifdef __OHOS__
++// OpenHarmony's musl does not export the POSIX thread cancellation API.
++// Provide a stub so that the library links; it reports ENOSYS like the
++// corresponding (empty) static libc member.
++int pthread_cancel(pthread_t tid);
++#endif
++
+ int set_fd_nonblocking(int fd, unsigned state, unsigned* oldstate);
+ int set_fd_cloexec(int fd, unsigned state, unsigned* oldstate);
+ 
+diff --git a/src/compat/compat.c b/src/compat/compat.c
+--- a/src/compat/compat.c
++++ b/src/compat/compat.c
+@@ -1,6 +1,9 @@
+ #include "compat/compat.h"
+ #include <builddef.h>
+ #include <pthread.h>
++#ifdef __OHOS__
++#include <errno.h>
++#endif
+ #ifdef  __MINGW32__
+ #include <string.h>
+ #include <stdlib.h>
+@@ -192,3 +195,12 @@
+   pthread_condattr_destroy(&cat);
+   return 0;
+ }
++
++#ifdef __OHOS__
++// OpenHarmony's musl omits the POSIX thread cancellation API from libc.so;
++// the static libc archive only contains an ENOSYS stub. Mirror that here.
++int pthread_cancel(pthread_t tid){
++  (void)tid;
++  return ENOSYS;
++}
++#endif
+diff --git a/src/lib/in.c b/src/lib/in.c
+--- a/src/lib/in.c
++++ b/src/lib/in.c
+@@ -90,6 +90,9 @@
+   pthread_cond_t ccond;  // condvar for csrs ringbuffer
+   tinfo* ti;          // link back to tinfo
+   pthread_t tid;      // tid for input thread
++#ifdef __OHOS__
++  volatile unsigned quit; // cooperative shutdown request for the input thread
++#endif
+ 
+   unsigned midescape; // we're in the middle of a potential escape. we need
+                       //  to do a nonblocking read and try to complete it.
+@@ -1992,6 +1995,9 @@
+                             i->stats = stats;
+                             i->ti = ti;
+                             i->stdineof = 0;
++#ifdef __OHOS__
++                            i->quit = 0;
++#endif
+ #ifdef __MINGW32__
+                             i->stdinhandle = ti->inhandle;
+ #endif
+@@ -2519,7 +2525,12 @@
+ #else
+   // do *not* use POLLRDHUP; it is not necessary, and causes trouble on BSD
+   const int inevents = POLLIN;
++#ifdef __OHOS__
++  // stdin, the terminal fd and the always-polled wakeup pipe can coexist.
++  struct pollfd pfds[3];
++#else
+   struct pollfd pfds[2];
++#endif
+   int pfdcount = 0;
+   if(!ictx->stdineof){
+     if(ictx->ibufvalid != sizeof(ictx->ibuf)){
+@@ -2529,7 +2540,13 @@
+       ++pfdcount;
+     }
+   }
++#ifdef __OHOS__
++  // Always poll the wakeup pipe so stop_inputlayer() can interrupt ppoll()
++  // and ask the input thread to exit without pthread_cancel().
++  if(1){
++#else
+   if(pfdcount == 0){
++#endif
+     loginfo("output queues full; blocking on ipipes");
+     pfds[pfdcount].fd = ictx->ipipes[0];
+     pfds[pfdcount].events = inevents;
+@@ -2628,6 +2645,11 @@
+     handoff_initial_responses_late(ictx);
+   }
+   for(;;){
++#ifdef __OHOS__
++    if(ictx->quit){
++      break;
++    }
++#endif
+     read_inputs_nblock(ictx);
+     // process anything we've read
+     process_ibuf(ictx);
+@@ -2659,7 +2681,15 @@
+ #ifndef __MINGW32__
+     if(ti->ictx){
+       loginfo("tearing down input thread");
++#ifdef __OHOS__
++      // OHOS' musl has no pthread_cancel(); wake the thread through its
++      // pollable pipe and join it after it observes the quit flag.
++      ti->ictx->quit = 1;
++      mark_pipe_ready(ti->ictx->ipipes);
++      ret |= pthread_join(ti->ictx->tid, NULL);
++#else
+       ret |= cancel_and_join("input", ti->ictx->tid, NULL);
++#endif
+       ret |= set_fd_nonblocking(ti->ictx->stdinfd, ti->stdio_blocking_save, NULL);
+       free_inputctx(ti->ictx);
+       ti->ictx = NULL;
