@@ -8,6 +8,10 @@ class OrganizeTool < Formula
   license "MIT"
   head "https://github.com/tfeldmann/organize.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1728b9f37b824c084b887945cfeaf1709550d4f3449ce85183d89c35bd2ef7d7"
+  end
+
   depends_on "cmake" => :build
   depends_on "ninja" => :build # for macos-tags
   depends_on "rust" => :build
