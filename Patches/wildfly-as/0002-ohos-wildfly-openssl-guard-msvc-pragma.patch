@@ -1,0 +1,51 @@
+--- a/libwfssl/src/alpn.c	2026-03-12 12:43:10.000000000 +0000
++++ b/libwfssl/src/alpn.c	2026-10-31 12:22:43.289889118 +0000
+@@ -201,7 +201,9 @@
+ 
+ WF_OPENSSL(void, setAlpnProtos)(JNIEnv *e, jobject o, jlong ssl, jobjectArray alpn_protos)
+ {
++#ifdef _MSC_VER
+ #pragma comment(linker, "/EXPORT:"__FUNCTION__"="__FUNCDNAME__)
++#endif
+     SSL *ssl_;
+     unsigned char * alpn_proto_data;
+     unsigned int alpn_proto_len;
+@@ -223,7 +225,9 @@
+ WF_OPENSSL(void, enableAlpn)(JNIEnv *e, jobject o, jlong ctx)
+ {
+ 
++#ifdef _MSC_VER
+ #pragma comment(linker, "/EXPORT:"__FUNCTION__"="__FUNCDNAME__)
++#endif
+     tcn_ssl_ctxt_t *c;
+     if(ssl_methods.SSL_set_alpn_protos == NULL) {
+         return;
+@@ -238,7 +242,9 @@
+ 
+ 
+ WF_OPENSSL(jstring, getAlpnSelected)(JNIEnv *e, jobject o, jlong ssl /* SSL * */) {
++#ifdef _MSC_VER
+ #pragma comment(linker, "/EXPORT:"__FUNCTION__"="__FUNCDNAME__)
++#endif
+     SSL *ssl_ = J2P(ssl, SSL *);
+     const unsigned char *proto;
+     unsigned int proto_len;
+@@ -258,7 +264,9 @@
+ }
+ 
+ WF_OPENSSL(void, setServerALPNCallback)(JNIEnv *e, jobject o, jlong ssl, jobject callback) {
++#ifdef _MSC_VER
+ #pragma comment(linker, "/EXPORT:"__FUNCTION__"="__FUNCDNAME__)
++#endif
+     SSL *ssl_;
+     tcn_ssl_conn_t *con;
+     if(ssl_methods.SSL_set_alpn_protos == NULL) {
+@@ -276,6 +284,8 @@
+ }
+ 
+ WF_OPENSSL(jboolean, isAlpnSupported)(JNIEnv *e, jobject o) {
++#ifdef _MSC_VER
+ #pragma comment(linker, "/EXPORT:"__FUNCTION__"="__FUNCDNAME__)
++#endif
+     return ssl_methods.SSL_set_alpn_protos != NULL;
+ }
