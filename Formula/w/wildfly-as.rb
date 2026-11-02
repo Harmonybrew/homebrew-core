@@ -10,6 +10,10 @@ class WildflyAs < Formula
     regex(/href=.*?wildfly[._-]v?(\d+(?:\.\d+)+)\.Final\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "12f550a6a0adc34eb745d75c29e539af6ece5d95de0b99a74136ff8a390c5097"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
