@@ -1,0 +1,12 @@
+--- a/tc.func.c
++++ b/tc.func.c
+@@ -731,7 +731,8 @@
+         (apw = getauthuid(euid)) != NULL) 	/* enhanced ultrix passwd */
+ 	srpp = apw->a_password;
+ 
+-#elif defined(HAVE_SHADOW_H)
++/* OHOS (musl) provides <shadow.h> but does not implement getspnam(). */
++#elif defined(HAVE_SHADOW_H) && !defined(__OHOS__)
+ 
+     struct spwd *spw;
+ 
