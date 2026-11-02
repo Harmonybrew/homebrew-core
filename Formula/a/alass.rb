@@ -5,6 +5,10 @@ class Alass < Formula
   sha256 "ce88f92c7a427b623edcabb1b64e80be70cca2777f3da4b96702820a6cdf1e26"
   license "GPL-3.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4b9ac03b19d8d48d8c644f35dcc23889ce14ba049df980787731f3e317e45f7"
+  end
+
   depends_on "rust" => :build
 
   if OS.ohos?
