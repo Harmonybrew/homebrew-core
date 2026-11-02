@@ -10,6 +10,10 @@ class Bcrypt < Formula
     regex(/href=.*?bcrypt[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b06f4f087e910eb3903a0471e995106e692690d1fdb60972b1c5bde25ba8f428"
+  end
+
   on_linux do
     depends_on "zlib-ng-compat"
   end
