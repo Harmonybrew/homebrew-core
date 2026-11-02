@@ -1,0 +1,24 @@
+diff --git a/ifconfig/changeif.c b/ifconfig/changeif.c
+index 4aae177..bfd528f 100644
+--- a/ifconfig/changeif.c
++++ b/ifconfig/changeif.c
+@@ -253,6 +253,11 @@ set_hwaddr (int sfd, struct ifreq *ifr, char *hwaddr)
+   ether = ether_aton (hwaddr);
+   if (!ether)
+     {
++#if defined(__OHOS__)
++      /* OHOS libc does not provide ether_hostton(3).  */
++      error (0, 0, "`%s' is not a valid hardware address", hwaddr);
++      return -1;
++#else
+       err = ether_hostton (hwaddr, &addr);
+       if (err)
+ 	{
+@@ -261,6 +266,7 @@ set_hwaddr (int sfd, struct ifreq *ifr, char *hwaddr)
+ 	}
+ 
+       ether = &addr;
++#endif
+     }
+ 
+   /* Reading the present hardware address is a simple
