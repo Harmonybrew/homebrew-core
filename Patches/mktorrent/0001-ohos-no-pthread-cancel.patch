@@ -1,0 +1,52 @@
+--- a/hash_pthreads.c
++++ b/hash_pthreads.c
+@@ -75,6 +75,9 @@
+ 	unsigned int done;
+ 	unsigned int pieces;
+ 	unsigned int pieces_hashed;
++#ifdef __OHOS__
++	volatile int stop;
++#endif
+ };
+ 
+ static piece_t *get_free(queue_t *q, size_t piece_length)
+@@ -172,6 +175,7 @@
+ static void *print_progress(void *data)
+ {
+ 	queue_t *q = data;
++#ifndef __OHOS__
+ 	int err;
+ 
+ 	err = pthread_setcanceltype(PTHREAD_CANCEL_ASYNCHRONOUS, NULL);
+@@ -180,8 +184,14 @@
+ 				strerror(err));
+ 		exit(EXIT_FAILURE);
+ 	}
++#endif
+ 
++	/* OHOS musl has no pthread_cancel(); stop through a cooperative flag. */
++#ifdef __OHOS__
++	while (!q->stop) {
++#else
+ 	while (1) {
++#endif
+ 		/* print progress and flush the buffer immediately */
+ 		printf("\rHashed %u of %u pieces.", q->pieces_hashed, q->pieces);
+ 		fflush(stdout);
+@@ -332,12 +342,16 @@
+ 	read_files(m, &q, hash_string);
+ 
+ 	/* we're done so stop printing our progress. */
++#ifdef __OHOS__
++	q.stop = 1;
++#else
+ 	err = pthread_cancel(print_progress_thread);
+ 	if (err) {
+ 		fprintf(stderr, "Error cancelling thread: %s\n",
+ 				strerror(err));
+ 		exit(EXIT_FAILURE);
+ 	}
++#endif
+ 
+ 	/* inform workers we're done */
+ 	set_done(&q);
