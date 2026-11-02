@@ -7,7 +7,7 @@ class Buku < Formula
   url "https://github.com/jarun/buku/archive/refs/tags/v5.1.tar.gz"
   sha256 "0f1a3e15f882fe9a0f8e550abae7388d3cb81d4718a1b4309dcf4363633cb7b1"
   license "GPL-3.0-or-later"
-  revision 6
+  revision 7
   head "https://github.com/jarun/buku.git", branch: "master"
 
   livecheck do
@@ -15,10 +15,6 @@ class Buku < Formula
     strategy :json do |json|
       json.dig("info", "version")
     end
-  end
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "57eafd63a03fdc84be4301f16cf82fe55707d67891ecb1217c0220941b054bbd"
   end
 
   depends_on "certifi" => :no_linkage
