@@ -14,6 +14,10 @@ class GitBranchless < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "93fd669d92d4786598cca2ad030baf63c886710ff159016f979c1b2bdc0ce2d9"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "libgit2"
