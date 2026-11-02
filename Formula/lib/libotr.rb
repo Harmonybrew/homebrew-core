@@ -11,6 +11,10 @@ class Libotr < Formula
     regex(/href=.*?libotr[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f00709f68e6422a83b3492fc77fd21eac7d9ff600d3d89b9468268189b3da07"
+  end
+
   depends_on "pkgconf" => :test
   depends_on "libgcrypt"
 
