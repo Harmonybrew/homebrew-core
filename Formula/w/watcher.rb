@@ -6,6 +6,10 @@ class Watcher < Formula
   license "MIT"
   head "https://github.com/e-dant/watcher.git", branch: "release"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9dc4bf131269c755009f280350a021d48e4e029a3c1b5091366247e67660bbd7"
+  end
+
   depends_on "cmake" => :build
 
   conflicts_with "tabiew", because: "both install `tw` binaries"
