@@ -6,6 +6,10 @@ class Gcli < Formula
   license "BSD-2-Clause"
   head "https://github.com/herrhotzenplotz/gcli.git", branch: "trunk"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b0145cf72fd08719bb1e3f7eca51bab2923610dc91d0f9a472525e93f871902"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "readline" => :build
   depends_on "lowdown"
