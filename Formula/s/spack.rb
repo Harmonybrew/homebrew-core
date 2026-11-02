@@ -11,6 +11,10 @@ class Spack < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2690fc6b2f9ccfde92ede64e317d7dfb5b0d99e83c9746f142e739240e1110d4"
+  end
+
   if OS.ohos?
     # OpenHarmony has no /etc/os-release, and its top-level /bin is a real
     # directory instead of a symlink to /usr/bin. Both break Spack's host
