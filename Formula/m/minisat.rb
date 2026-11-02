@@ -6,6 +6,10 @@ class Minisat < Formula
   license "MIT"
   head "https://github.com/stp/minisat.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6c500b073e8b3d81ebee3f6d29f5685055380f1730df8eab590070f5e621748"
+  end
+
   depends_on "cmake" => :build
 
   on_linux do
