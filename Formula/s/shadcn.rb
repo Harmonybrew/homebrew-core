@@ -5,6 +5,10 @@ class Shadcn < Formula
   sha256 "d47c1aaae4d274b0f4343ca61be34eac0976c81de3c79965c2ab9b4e5dc09e3b"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "af572c28197fb8f11b886f4206beb480f55e28110e96a2aee2bf9068cfbfe2ad"
+  end
+
   depends_on "node"
 
   def install
