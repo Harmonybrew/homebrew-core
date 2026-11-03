@@ -9,6 +9,10 @@ class Gerbv < Formula
     url :stable
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "757e13c9a202c5d97fad6b389c7696b6c69383994dff11b51c4eb01e311201c7"
+  end
+
   # Can be undeprecated if upstream moves to GTK 3/4: https://github.com/gerbv/gerbv/issues/71
   deprecate! date: "2026-08-28", because: "needs EOL `gtk+`"
   disable! date: "2027-08-28", because: "needs EOL `gtk+`"
