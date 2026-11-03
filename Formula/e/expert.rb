@@ -1,0 +1,59 @@
+class Expert < Formula
+  desc "Official Elixir Language Server Protocol implementation"
+  homepage "https://expert-lsp.org"
+  url "https://github.com/expert-lsp/expert/archive/refs/tags/v0.2.2.tar.gz"
+  sha256 "386b87925978899128fcd0282dbd7c8fb45698f378e1513d849d8b4a8920b486"
+  license "Apache-2.0"
+  head "https://github.com/expert-lsp/expert.git", branch: "main"
+
+  depends_on "elixir" => :build
+  depends_on "erlang" => :build
+  depends_on "just" => :build
+  depends_on "openssl@4"
+
+  uses_from_macos "ncurses"
+
+  on_linux do
+    depends_on "zlib-ng-compat"
+  end
+
+  def install
+    # Erlang's built-in CA loader does not probe the OHOS system bundle, so
+    # point it at the Homebrew-provided CA certificate for Mix downloads.
+    if OS.ohos?
+      ENV["ELIXIR_ERL_OPTIONS"] =
+        %Q(-public_key cacerts_path "#{Formula["openssl@4"].pkgetc}/cert.pem")
+    end
+
+    system "mix", "local.hex", "--force", "--if-missing"
+    system "mix", "local.rebar", "--force", "--if-missing"
+
+    system "just", "install", "--prefix=#{prefix}"
+
+    # Use brewed ca-certificates PEM file instead of the bundled copy
+    cacerts = libexec.glob("expert/lib/*/priv/engine_source/apps/engine/deps/castore/priv/cacerts.pem").fetch(0)
+    rm cacerts
+    cacerts.make_relative_symlink Formula["openssl@4"].pkgetc/"cert.pem"
+  end
+
+  test do
+    require "open3"
+
+    json = <<~JSON
+      {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "rootUri": null,
+          "capabilities": {}
+        }
+      }
+    JSON
+
+    Open3.popen3(bin/"expert", "--stdio") do |stdin, stdout|
+      stdin.write "Content-Length: #{json.size}\r\n\r\n#{json}"
+      assert_match(/^Content-Length: \d+/i, stdout.readline)
+    end
+  end
+end
