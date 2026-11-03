@@ -5,6 +5,10 @@ class Coordgen < Formula
   sha256 "f67697434f7fec03bca150a6d84ea0e8409f6ec49d5aab43badc5833098ff4e3"
   license "BSD-3-Clause"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1acfa29786dd9d216af24b70258d24be69dced564d3f17f660fc899fa7ec4ccb"
+  end
+
   depends_on "boost" => :build
   depends_on "cmake" => :build
   depends_on "maeparser"
