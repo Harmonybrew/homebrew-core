@@ -6,6 +6,10 @@ class Inetutils < Formula
   sha256 "57b3cf4f77555992881e5ba2a09a63b05aa2c56342a60ed4305b5f45938390b5"
   license "GPL-3.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf2099352ec061fa14f85889aa511a4aff723fd818d6a6a23cbd304406b8f6ab"
+  end
+
   if OS.ohos?
     # OHOS libc lacks ether_hostton(3); keep ifconfig's hardware address
     # lookup from referencing the missing symbol.
