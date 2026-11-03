@@ -6,6 +6,10 @@ class Gnirehtet < Formula
   license "Apache-2.0"
   head "https://github.com/Genymobile/gnirehtet.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "993bde1e3b9dc8758f32fb0ba7e4c7f730bb9b91e838f5bae09eab1ad7d6dbbf"
+  end
+
   depends_on "rust" => :build
   depends_on "socat" => :test
 
