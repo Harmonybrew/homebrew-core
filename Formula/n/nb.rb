@@ -8,6 +8,10 @@ class Nb < Formula
 
   no_autobump! because: :bumped_by_upstream
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d24ccac325336b3e19aeac65eb7f3ffaed2ab7482a671b5babaed885b830f71"
+  end
+
   depends_on "bat"
   depends_on "nmap"
   depends_on "pandoc"
