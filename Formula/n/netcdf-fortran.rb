@@ -5,6 +5,10 @@ class NetcdfFortran < Formula
   sha256 "fc8df99e78cd2aa5ea7b312bce5307b1bea73a118d4860b3b4358971ec376c54"
   license "NetCDF"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "604d6037a9d0e4b206ae516d2e7c62df00111eaf0fb5824a83605973e6559f70"
+  end
+
   depends_on "cmake" => :build
   depends_on "hdf5" => :build
   depends_on "gcc" # for gfortran
