@@ -11,6 +11,10 @@ class Most < Formula
     regex(/href=.*?most[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bfab0a96ac48313b90b595bd9f6ac8e48d190c438b77a5ae8802c2af26a45f39"
+  end
+
   depends_on "s-lang"
 
   def install
