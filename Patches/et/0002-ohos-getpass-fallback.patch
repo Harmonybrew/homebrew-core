@@ -1,0 +1,53 @@
+--- a/src/terminal/EtctlMain.cpp
++++ b/src/terminal/EtctlMain.cpp
+@@ -29,6 +29,50 @@
+ 
+ using namespace et;
+ 
++#if defined(__OHOS__)
++namespace {
++// OHOS's musl libc does not provide getpass(3).  Read a line from the
++// controlling terminal (falling back to stdin) with echo disabled.
++char* ohosGetpass(const char* prompt) {
++  static char buf[256];
++  FILE* tty = fopen("/dev/tty", "r+");
++  FILE* in = tty ? tty : stdin;
++  FILE* out = tty ? tty : stderr;
++  if (prompt != nullptr && *prompt != '\0') {
++    fputs(prompt, out);
++    fflush(out);
++  }
++  termios oldt = {};
++  bool changed = false;
++  if (isatty(fileno(in)) && tcgetattr(fileno(in), &oldt) == 0) {
++    termios newt = oldt;
++    newt.c_lflag &= ~static_cast<tcflag_t>(ECHO);
++    if (tcsetattr(fileno(in), TCSAFLUSH, &newt) == 0) changed = true;
++  }
++  size_t len = 0;
++  bool ok = false;
++  if (fgets(buf, sizeof(buf), in) != nullptr) {
++    ok = true;
++    len = strlen(buf);
++    if (len > 0 && buf[len - 1] == '\n') {
++      buf[--len] = '\0';
++    } else {
++      int c;
++      while ((c = fgetc(in)) != EOF && c != '\n') {
++      }
++    }
++  }
++  if (changed) tcsetattr(fileno(in), TCSAFLUSH, &oldt);
++  if (tty != nullptr) {
++    fputc('\n', out);
++    fclose(tty);
++  }
++  return ok ? buf : nullptr;
++}
++}  // namespace
++#define getpass ohosGetpass
++#endif
++
+ namespace {
+ 
+ /*
