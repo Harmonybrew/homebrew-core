@@ -10,6 +10,10 @@ class Nqp < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3da38767b6f9cb91c3d4b10ca2f8a5f777899dfa2dc3c029461e680312ea70d0"
+  end
+
   depends_on "moarvm"
 
   uses_from_macos "perl" => :build
