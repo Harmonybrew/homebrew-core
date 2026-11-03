@@ -6,6 +6,10 @@ class Mqttui < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/EdJoPaTo/mqttui.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5466e8ec7be248fe7c3ffcf3b705e71f97011b407ab1f2f6eaad041f3466c634"
+  end
+
   depends_on "cmake" => :build if OS.ohos?
   depends_on "rust" => :build
 
