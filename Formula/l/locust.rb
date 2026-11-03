@@ -7,6 +7,10 @@ class Locust < Formula
   sha256 "70ffe28cdb7a3224a4efb60b31d585c26343d5679fec8d5b18017ffb6893b423"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "23351bbdfa4d6c116523924ec72cec13bae581db99ca799881a875fb33cc1fe9"
+  end
+
   depends_on "cmake" => :build # for pyzmq
   depends_on "ninja" => :build # for pyzmq
   depends_on "rust" => :build # for bidict
