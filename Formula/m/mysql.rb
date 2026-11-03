@@ -51,11 +51,7 @@ class Mysql < Formula
     depends_on "libtirpc"
   end
 
-  if OS.ohos?
-    conflicts_with "mariadb", because: "both install the same binaries"
-  else
-    conflicts_with "mariadb", "percona-server", because: "both install the same binaries"
-  end
+  conflicts_with "mariadb", "percona-server", because: "both install the same binaries"
 
   fails_with :gcc do
     version "12"
