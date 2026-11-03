@@ -1,0 +1,17 @@
+--- a/ntp_io_linux.c
++++ b/ntp_io_linux.c
+@@ -50,6 +50,14 @@
+ #include "sys_linux.h"
+ #include "util.h"
+ 
++/* OHOS kernel headers expose struct ethtool_cmd, but omit the userspace
++   ethtool_cmd_speed() helper that chrony uses to decode the link speed. */
++static inline unsigned int
++ethtool_cmd_speed(const struct ethtool_cmd *cmd)
++{
++  return ((unsigned int)cmd->speed_hi << 16) | cmd->speed;
++}
++
+ struct Interface {
+   char name[IF_NAMESIZE];
+   int if_index;
