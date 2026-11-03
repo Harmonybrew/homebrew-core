@@ -5,6 +5,10 @@ class Audiowaveform < Formula
   sha256 "cf827d835efe4edb48c16f48be7a9502d7572c9d6f92f811af5238d64b36bda2"
   license "GPL-3.0-only"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "608697df3965d8413500660baa530241dcba7b0e098ddd6fe96810da507abcb9"
+  end
+
   depends_on "cmake" => :build
   depends_on "boost"
   depends_on "gd"
