@@ -8,6 +8,10 @@ class Pwntools < Formula
   license "MIT"
   head "https://github.com/Gallopsled/pwntools.git", branch: "dev"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "42cde78a4b6f7fb07580f46b9e40549af84ab14258304244ec35c55e59fa6a78"
+  end
+
   # `pkgconf` and `rust` are for bcrypt
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
