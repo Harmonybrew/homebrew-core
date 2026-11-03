@@ -11,6 +11,10 @@ class Libcaca < Formula
     url :stable
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a70a6dc5f293f14b54e41438b2c1f9753b2f0bc7fb8872686164ac7683656291"
+  end
+
   head do
     url "https://github.com/cacalabs/libcaca.git", branch: "main"
 
