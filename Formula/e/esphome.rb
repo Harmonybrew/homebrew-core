@@ -11,6 +11,10 @@ class Esphome < Formula
   # Issue ref: https://github.com/Homebrew/homebrew-core/issues/257992
   no_autobump! because: "macOS resources cannot be updated on linux CI"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d1475620cecb1fb2966190ca45a5b778f6ff4787305e8213a0751b13e4e908e"
+  end
+
   depends_on "cmake" => :build
   depends_on "rust" => :build
   depends_on "certifi" => :no_linkage
