@@ -12,6 +12,10 @@ class Luarocks < Formula
     regex(%r{/luarocks[._-]v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "00b5c2beb3f4e9da7aab8b7e4739cfca49499e7330d67f34e61b3f4352540a9a"
+  end
+
   depends_on "luajit" => :test
   depends_on "lua"
 
