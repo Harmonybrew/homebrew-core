@@ -6,6 +6,10 @@ class Openvdb < Formula
   license "MPL-2.0"
   head "https://github.com/AcademySoftwareFoundation/openvdb.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3590f0830a5102c9f141adf2f6e28f45669673f400f68806f7d076c3d21ab005"
+  end
+
   depends_on "cmake" => :build
 
   depends_on "boost"
