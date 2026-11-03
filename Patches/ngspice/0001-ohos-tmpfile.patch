@@ -1,0 +1,28 @@
+diff --git a/src/main.c b/src/main.c
+index 67ada5d8ebf6..f05fdcb6ea66 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -1394,7 +1394,23 @@
+                current algorithm is uniform at the expense of a little
+                startup time.  */
+ 
++#ifdef __OHOS__
++            /* OHOS musl's tmpfile() uses /data/local/tmp, which does not
++               exist in the Homebrew build environment.  Use mkstemp() with
++               the standard /tmp path instead.  */
++            FILE *tempfile = NULL;
++            char tmpname[] = "/tmp/ngspiceXXXXXX";
++            int tmpfd = mkstemp(tmpname);
++
++            if (tmpfd >= 0) {
++                unlink(tmpname);
++                tempfile = fdopen(tmpfd, "w+b");
++                if (tempfile == NULL)
++                    close(tmpfd);
++            }
++#else
+             FILE *tempfile = tmpfile();
++#endif
+             char *dname = NULL;   /* input file */
+ 
+ #if defined(HAS_WINGUI) || defined(_MSC_VER) || defined(__MINGW32__)
