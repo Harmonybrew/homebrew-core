@@ -10,6 +10,10 @@ class Msmtp < Formula
     regex(/href=.*?msmtp[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7cf30db9dfe5c8170b4d848097ac462b418ab31fdeaed515f6c6b43fc77395e6"
+  end
+
   if OS.ohos?
     # OpenHarmony's musl libc does not provide getpass(3); supply a small
     # POSIX implementation so the password prompt links.
