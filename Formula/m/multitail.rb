@@ -11,6 +11,10 @@ class Multitail < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e28296f7a6bdebd589571ce25334f15a70c33b69a07bbcbc3a8c4e5b8ed6954d"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "ncurses"
 
