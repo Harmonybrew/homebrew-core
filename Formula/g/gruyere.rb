@@ -8,6 +8,10 @@ class Gruyere < Formula
   license "MIT"
   head "https://github.com/savannahostrowski/gruyere.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "621c6efcfaaeda94457e6b1a758f6d8d7324e85ad601f01ec6b89038c4ef9759"
+  end
+
   depends_on "python@3.15"
 
   resource "annotated-doc" do
