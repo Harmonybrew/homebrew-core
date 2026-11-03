@@ -13,6 +13,10 @@ class Cryptominisat < Formula
     regex(%r{^(?:release/)?v?(\d+(?:\.\d+)+)$}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a00ae8c3e73f6920c0b870c228f253dda2da235837c7794666e252c81515ec61"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "python@3.15" => [:build, :test]
