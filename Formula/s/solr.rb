@@ -6,6 +6,10 @@ class Solr < Formula
   sha256 "67c2303404fbce6ca12e82b1f88bde74359b0068a0c882b1046dfb06f9671c38"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "36f5bf91ec9e35fc4a35d5793db36e1f093774b1f7fc6c98e468c983292f6ae8"
+  end
+
   # Can be updated after https://github.com/apache/solr/pull/3153
   depends_on "openjdk@21"
 
