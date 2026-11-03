@@ -10,6 +10,10 @@ class Chrony < Formula
     regex(/href=.*?chrony[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f2faafabda50fcb00f7fd88b1bab64e326532641eb9785bc99ea4554f4e085d"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "gnutls"
   depends_on "nettle"
