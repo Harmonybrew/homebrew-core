@@ -11,6 +11,10 @@ class Pari < Formula
     regex(/href=.*?pari[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b07d815bf65743fb81954b0e7164596a9a74f96cfeff0a06139b4293639f2835"
+  end
+
   if OS.ohos?
     # OHOS uses a musl-based libc that does not implement POSIX thread
     # cancellation, which libpari references from its pthread engine.
