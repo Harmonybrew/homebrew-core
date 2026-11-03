@@ -6,6 +6,10 @@ class Hamlib < Formula
   license "LGPL-2.1-or-later"
   head "https://github.com/hamlib/hamlib.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea80f4d8c3dcb8f8eeec2ab9822e788116f7ba4e5a9366088ae4e7925ac30c48"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "pkgconf" => :build
