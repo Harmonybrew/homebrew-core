@@ -5,6 +5,10 @@ class OcamlZarith < Formula
   sha256 "5db9dcbd939153942a08581fabd846d0f3f2b8c67fe68b855127e0472d4d1859"
   license "LGPL-2.0-only"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ee6c756177fac3e4c2c1aac6b086eebaf8206d41821abf6fc7b6f122969edd3"
+  end
+
   depends_on "ocaml-findlib" => :build
   depends_on "gmp"
   depends_on "ocaml"
