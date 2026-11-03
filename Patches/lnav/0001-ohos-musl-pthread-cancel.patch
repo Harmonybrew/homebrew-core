@@ -1,0 +1,30 @@
+--- a/src/lnav.cc
++++ b/src/lnav.cc
+@@ -45,6 +45,10 @@
+ 
+ #include "config.h"
+ 
++#ifdef __OHOS__
++#    include <pthread.h>
++#endif
++
+ #if defined(__OpenBSD__) && defined(__clang__) \
+     && !defined(_WCHAR_H_CPLUSPLUS_98_CONFORMANCE_)
+ #    define _WCHAR_H_CPLUSPLUS_98_CONFORMANCE_
+@@ -4595,3 +4599,16 @@
+ 
+     return retval;
+ }
++
++#ifdef __OHOS__
++// OHOS uses musl libc, which does not provide thread cancellation.  The
++// bundled notcurses code references pthread_cancel() when tearing down file
++// descriptor planes, but lnav does not create those planes.  Provide a no-op
++// stub so the final link succeeds; normal pthread_join() still applies.
++extern "C" int
++pthread_cancel(pthread_t tid)
++{
++    (void) tid;
++    return 0;
++}
++#endif
