@@ -5,6 +5,10 @@ class Sol2 < Formula
   sha256 "86c0f6d2836b184a250fc2907091c076bf53c9603dd291eaebade36cc342e13c"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe80c28a12acbad43d09e375f9068b2637e380578a750b80136448459a0be4c0"
+  end
+
   depends_on "cmake" => :build
   depends_on "lua" => [:build, :test]
   depends_on "pkgconf" => :build
