@@ -6,6 +6,10 @@ class Soapyrtlsdr < Formula
   license "MIT"
   head "https://github.com/pothosware/SoapyRTLSDR.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "70a644386e5ea2f872c988844d7e35625509008c0fc45e5918dc30c02cd479e3"
+  end
+
   depends_on "cmake" => :build
   depends_on "librtlsdr"
   depends_on "soapysdr"
