@@ -11,6 +11,10 @@ class Oras < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "15514816b7736e6481497f756d3e48bb48f094af1eaba0ccf19d8736e3c3abd9"
+  end
+
   depends_on "go" => :build
 
   # `test do` block binds a local port
