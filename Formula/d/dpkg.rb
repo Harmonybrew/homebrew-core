@@ -14,6 +14,10 @@ class Dpkg < Formula
     regex(/href=.*?dpkg[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2cb289ae014320363438b8277679b58745c55e287a28cc2b90495c5550761f88"
+  end
+
   depends_on "gettext" => :build
   depends_on "pkgconf" => :build
   depends_on "po4a" => :build
