@@ -8,6 +8,10 @@ class Cppman < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/aitjcize/cppman.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "100a216bda0b046ef6b58caeaeaee4dfcafed783df5a57e6392696968a927d65"
+  end
+
   depends_on "python@3.15"
 
   uses_from_macos "libxml2", since: :ventura
