@@ -15,6 +15,10 @@ class PcscLite < Formula
     regex(/href=.*?pcsc-lite[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b350be8189ebfe20981c2b3fe748d4118c93569b4f933359ce1ca1bba28c0f3"
+  end
+
   if OS.ohos?
     # OHOS musl libc does not implement pthread_cancel(), so use the
     # driver's cooperative stop path instead of cancelling its thread.
