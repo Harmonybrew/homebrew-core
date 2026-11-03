@@ -9,6 +9,10 @@ class Texi2html < Formula
     skip "No longer developed or maintained"
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fed5ff966b5fc2a3c3ad06a30fab4ceaded34da60105405d18375da943fd1f7"
+  end
+
   on_macos do
     depends_on "gettext"
   end
