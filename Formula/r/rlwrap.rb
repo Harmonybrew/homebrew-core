@@ -11,6 +11,10 @@ class Rlwrap < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b20f9975cc4bb6fedf14ab345f5c9eec91d8ea0de309472a81d9ca05561a76c"
+  end
+
   head do
     url "https://github.com/hanslub42/rlwrap.git", branch: "master"
 
