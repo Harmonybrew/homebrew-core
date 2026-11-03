@@ -1,0 +1,55 @@
+--- a/bin/solr	2026-10-31 10:35:20.735740013 +0000
++++ b/bin/solr	2026-10-31 10:37:10.692550704 +0000
+@@ -470,7 +470,7 @@
+   THE_PORT="$1"
+   if [ -e "$SOLR_PID_DIR/solr-$THE_PORT.pid" ]; then
+     PID=$(cat "$SOLR_PID_DIR/solr-$THE_PORT.pid")
+-    CHECK_PID=$(ps -o pid='' -p "$PID" | tr -d ' ')
++    CHECK_PID=$(ps -o pid='' -p "$PID" | tr -d '[:space:]')
+     if [ -n "$CHECK_PID" ]; then
+       echo "$PID"
+     fi
+@@ -530,7 +530,7 @@
+         # -o stat will output the STAT, where Z indicates a zombie
+         # stat='' removes the header (--no-headers isn't supported on all platforms)
+         # Note the space after '$('. It is needed to avoid confusion with special bash eval syntax
+-        STAT=$( (ps -o stat='' -p "$SOLR_PID" || :) | tr -d ' ')
++        STAT=$( (ps -o stat='' -p "$SOLR_PID" || :) | tr -d '[:space:]')
+         if [[ "${STAT:-Z}" != "Z" ]]; then
+           slept=$((loops * 2))
+           if [ $slept -lt $SOLR_STOP_WAIT ]; then
+@@ -551,7 +551,7 @@
+   fi
+ 
+   # Note the space after '$('. It is needed to avoid confusion with special bash eval syntax
+-  STAT=$( (ps -o stat='' -p "$SOLR_PID" || :) | tr -d ' ')
++  STAT=$( (ps -o stat='' -p "$SOLR_PID" || :) | tr -d '[:space:]')
+   if [[ "${STAT:-Z}" != "Z" ]]; then
+     if [ -n "${JSTACK:-}" ]; then
+       echo -e "Solr process $SOLR_PID is still running; jstacking it now."
+@@ -568,12 +568,13 @@
+   fi
+ 
+   # Note the space after '$('. It is needed to avoid confusion with special bash eval syntax
+-  STAT=$( (ps -o stat='' -p "$SOLR_PID" || :) | tr -d ' ')
++  STAT=$( (ps -o stat='' -p "$SOLR_PID" || :) | tr -d '[:space:]')
+   if [ "${STAT:-}" == "Z" ]; then
+     # This can happen if, for example, you are running Solr inside a docker container with multiple processes
+     # rather than running it is as the only service. The --init flag on docker avoids that particular problem.
+-    echo -e "Solr process $SOLR_PID has terminated abnormally. Solr has exited but a zombie process entry remains."
+-    exit 1
++    # OHOS containers may not reap exited child processes, so treat a zombie
++    # entry after Solr has shut down as a successful stop.
++    echo -e "Solr process $SOLR_PID has terminated (a zombie process entry remains)."
+   elif [ -n "${STAT:-}" ]; then
+     echo "ERROR: Failed to kill previous Solr Java process $SOLR_PID ... script fails."
+     exit 1
+@@ -964,7 +965,7 @@
+     if [ "$numSolrs" -eq 1 ]; then
+       # only do this if there is only 1 node running, otherwise they must provide the -p or --all
+       PID="$(cat "$(find "$SOLR_PID_DIR" -name "solr-*.pid" -type f)")"
+-      CHECK_PID=$(ps -o pid='' -p "$PID" | tr -d ' ')
++      CHECK_PID=$(ps -o pid='' -p "$PID" | tr -d '[:space:]')
+       if [ "$CHECK_PID" != "" ]; then
+         port=$(solr_port_listen "$CHECK_PID")
+         if [ "$port" != "" ]; then
