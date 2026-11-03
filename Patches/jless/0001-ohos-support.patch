@@ -1,0 +1,494 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index d5877f7..1d915bd 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -22,12 +22,6 @@ dependencies = [
+  "winapi",
+ ]
+ 
+-[[package]]
+-name = "autocfg"
+-version = "1.0.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cdb031dd78e28731d87d56cc8ffef4a8f36ca26c38fe2de700543e627f8a464a"
+-
+ [[package]]
+ name = "beef"
+ version = "0.5.1"
+@@ -40,6 +34,12 @@ version = "1.2.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "cf1de2fe8c75bc145a2f577add951f8134889b4795d47466a54a5c846d691693"
+ 
++[[package]]
++name = "bitflags"
++version = "2.13.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
++
+ [[package]]
+ name = "block"
+ version = "0.1.6"
+@@ -60,9 +60,15 @@ checksum = "4785bdd1c96b2a846b2bd7cc02e86b6b3dbf14e7e53446c4f54c92a361040822"
+ 
+ [[package]]
+ name = "cfg-if"
+-version = "1.0.0"
++version = "1.0.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
++
++[[package]]
++name = "cfg_aliases"
++version = "0.2.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd"
++checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
+ 
+ [[package]]
+ name = "clap"
+@@ -71,7 +77,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "2148adefda54e14492fb9bddcc600b4344c5d1a3123bd666dcb939c6f0e0e57e"
+ dependencies = [
+  "atty",
+- "bitflags",
++ "bitflags 1.2.1",
+  "clap_derive",
+  "clap_lex",
+  "once_cell",
+@@ -125,62 +131,24 @@ dependencies = [
+ 
+ [[package]]
+ name = "clipboard-win"
+-version = "4.2.1"
++version = "5.4.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4e4ea1881992efc993e4dc50a324cdbd03216e41bdc8385720ff47efc9bd2ca8"
++checksum = "052af7878466feccda12ba7a6a67d019d712f296809559b47c12c8cc196d3a9a"
+ dependencies = [
+  "error-code",
+- "str-buf",
+- "winapi",
+-]
+-
+-[[package]]
+-name = "dirs-next"
+-version = "2.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b98cf8ebf19c3d1b223e151f99a4f9f0690dca41414773390fc824184ac833e1"
+-dependencies = [
+- "cfg-if 1.0.0",
+- "dirs-sys-next",
+-]
+-
+-[[package]]
+-name = "dirs-sys-next"
+-version = "0.1.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4ebda144c4fe02d1f7ea1a7d9641b6fc6b580adcfa024ae48797ecdeb6825b4d"
+-dependencies = [
+- "libc",
+- "redox_users",
+- "winapi",
+ ]
+ 
+ [[package]]
+ name = "endian-type"
+-version = "0.1.2"
++version = "0.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c34f04666d835ff5d62e058c3995147c06f42fe86ff053337632bca83e42702d"
++checksum = "869b0adbda23651a9c5c0c3d270aac9fcb52e8622a8f2b17e57802d7791962f2"
+ 
+ [[package]]
+ name = "error-code"
+-version = "2.3.0"
++version = "3.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b5115567ac25674e0043e472be13d14e537f37ea8aa4bdc4aef0c89add1db1ff"
+-dependencies = [
+- "libc",
+- "str-buf",
+-]
+-
+-[[package]]
+-name = "fd-lock"
+-version = "3.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b8806dd91a06a7a403a8e596f9bfbfb34e469efbc363fc9c9713e79e26472e36"
+-dependencies = [
+- "cfg-if 1.0.0",
+- "libc",
+- "winapi",
+-]
++checksum = "a0474425d51df81997e2f90a21591180b38eccf27292d755f3e30750225c175b"
+ 
+ [[package]]
+ name = "fnv"
+@@ -188,17 +156,6 @@ version = "1.0.7"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
+ 
+-[[package]]
+-name = "getrandom"
+-version = "0.2.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7fcd999463524c52659517fe2cea98493cfe485d10565e7b0fb07dbba7ad2753"
+-dependencies = [
+- "cfg-if 1.0.0",
+- "libc",
+- "wasi",
+-]
+-
+ [[package]]
+ name = "heck"
+ version = "0.4.0"
+@@ -214,6 +171,15 @@ dependencies = [
+  "libc",
+ ]
+ 
++[[package]]
++name = "home"
++version = "0.5.12"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "cc627f471c528ff0c4a49e1d5e60450c8f6461dd6d10ba9dcd3a61d3dff7728d"
++dependencies = [
++ "windows-sys",
++]
++
+ [[package]]
+ name = "indoc"
+ version = "1.0.4"
+@@ -252,7 +218,7 @@ dependencies = [
+  "signal-hook",
+  "termion",
+  "unicode-segmentation",
+- "unicode-width",
++ "unicode-width 0.1.8",
+  "yaml-rust",
+ ]
+ 
+@@ -264,9 +230,9 @@ checksum = "e2abad23fbc42b3700f2f279844dc832adb2b2eb069b2df918f455c4e18cc646"
+ 
+ [[package]]
+ name = "libc"
+-version = "0.2.99"
++version = "0.2.191"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a7f823d141fe0a24df1e23b4af4e3c7ba9e5966ec514ea068c93024aa7deb765"
++checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+ 
+ [[package]]
+ name = "libc-stdhandle"
+@@ -286,12 +252,9 @@ checksum = "7fb9b38af92608140b86b693604b9ffcc5824240a484d1ecd4795bacb2fe88f3"
+ 
+ [[package]]
+ name = "log"
+-version = "0.4.14"
++version = "0.4.34"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "51b9bbe6c47d51fc3e1a9b945965946b4c44142ab8792c50835a980d362c2710"
+-dependencies = [
+- "cfg-if 1.0.0",
+-]
++checksum = "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6"
+ 
+ [[package]]
+ name = "logos"
+@@ -328,18 +291,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "memchr"
+-version = "2.4.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "308cc39be01b73d0d18f82a0e7b2a3df85245f84af96fdddc5d202d27e47b86a"
+-
+-[[package]]
+-name = "memoffset"
+-version = "0.6.4"
++version = "2.8.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "59accc507f1338036a0477ef61afdae33cde60840f4dfe481319ce3ad116ddf9"
+-dependencies = [
+- "autocfg",
+-]
++checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
+ 
+ [[package]]
+ name = "nibble_vec"
+@@ -352,15 +306,14 @@ dependencies = [
+ 
+ [[package]]
+ name = "nix"
+-version = "0.22.1"
++version = "0.31.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7555d6c7164cc913be1ce7f95cbecdabda61eb2ccd89008524af306fb7f5031"
++checksum = "cf20d2fde8ff38632c426f1165ed7436270b44f199fc55284c38276f9db47c3d"
+ dependencies = [
+- "bitflags",
+- "cc",
+- "cfg-if 1.0.0",
++ "bitflags 2.13.2",
++ "cfg-if 1.0.5",
++ "cfg_aliases",
+  "libc",
+- "memoffset",
+ ]
+ 
+ [[package]]
+@@ -454,9 +407,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "radix_trie"
+-version = "0.2.1"
++version = "0.3.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c069c179fcdc6a2fe24d8d18305cf085fdbd4f922c041943e203685d6a1c58fd"
++checksum = "3b4431027dcd37fc2a73ef740b5f233aa805897935b8bce0195e41bbf9a3289a"
+ dependencies = [
+  "endian-type",
+  "nibble_vec",
+@@ -470,11 +423,11 @@ checksum = "41cc0f7e4d5d4544e8861606a285bb08d3e70712ccc7d2b84d7c0ccfaf4b05ce"
+ 
+ [[package]]
+ name = "redox_syscall"
+-version = "0.2.6"
++version = "0.2.16"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8270314b5ccceb518e7e578952f0b72b88222d02e8f77f5ecf7abbb673539041"
++checksum = "fb5a58c1855b4b6819d59012155603f0b22ad30cad752600aadfcb695265519a"
+ dependencies = [
+- "bitflags",
++ "bitflags 1.2.1",
+ ]
+ 
+ [[package]]
+@@ -483,17 +436,7 @@ version = "0.1.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "8440d8acb4fd3d277125b4bd01a6f38aee8d814b3b5fc09b3f2b825d37d3fe8f"
+ dependencies = [
+- "redox_syscall 0.2.6",
+-]
+-
+-[[package]]
+-name = "redox_users"
+-version = "0.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "528532f3d801c87aec9def2add9ca802fe569e44a544afe633765267840abe64"
+-dependencies = [
+- "getrandom",
+- "redox_syscall 0.2.6",
++ "redox_syscall 0.2.16",
+ ]
+ 
+ [[package]]
+@@ -515,34 +458,25 @@ checksum = "f497285884f3fcff424ffc933e56d7cbca511def0c9831a7f9b5f6153e3cc89b"
+ 
+ [[package]]
+ name = "rustyline"
+-version = "9.0.0"
++version = "18.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "790487c3881a63489ae77126f57048b42d62d3b2bafbf37453ea19eedb6340d6"
++checksum = "53f6a737db68eb1a8ccff86b584b2fc13eca6a7bb6f78ebc7c529547e3ab9684"
+ dependencies = [
+- "bitflags",
+- "cfg-if 1.0.0",
+- "clipboard-win 4.2.1",
+- "dirs-next",
+- "fd-lock",
++ "bitflags 2.13.2",
++ "cfg-if 1.0.5",
++ "clipboard-win 5.4.3",
++ "home",
+  "libc",
+  "log",
+  "memchr",
+  "nix",
+  "radix_trie",
+- "scopeguard",
+- "smallvec",
+  "unicode-segmentation",
+- "unicode-width",
++ "unicode-width 0.2.3",
+  "utf8parse",
+- "winapi",
++ "windows-sys",
+ ]
+ 
+-[[package]]
+-name = "scopeguard"
+-version = "1.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d29ab0c6d3fc0ee92fe66e2d99f700eab17a8d57d1c1d3b748380fb20baa78cd"
+-
+ [[package]]
+ name = "signal-hook"
+ version = "0.3.8"
+@@ -568,12 +502,6 @@ version = "1.6.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "fe0f37c9e8f3c5a4a66ad655a93c74daac4ad00c441533bf5c6e7990bb42604e"
+ 
+-[[package]]
+-name = "str-buf"
+-version = "1.0.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d44a3643b4ff9caf57abcee9c2c621d6c03d9135e0d8b589bd9afb5992cb176a"
+-
+ [[package]]
+ name = "strsim"
+ version = "0.10.0"
+@@ -608,7 +536,7 @@ checksum = "077185e2eac69c3f8379a4298e1e07cd36beb962290d4a51199acf0fdc10607e"
+ dependencies = [
+  "libc",
+  "numtoa",
+- "redox_syscall 0.2.6",
++ "redox_syscall 0.2.16",
+  "redox_termios",
+ ]
+ 
+@@ -620,9 +548,9 @@ checksum = "22049a19f4a68748a168c0fc439f9516686aa045927ff767eca0a85101fb6e73"
+ 
+ [[package]]
+ name = "unicode-segmentation"
+-version = "1.7.1"
++version = "1.13.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bb0d2e7be6ae3a5fa87eed5fb451aff96f2573d2694942e40543ae0bbe19c796"
++checksum = "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8"
+ 
+ [[package]]
+ name = "unicode-width"
+@@ -630,6 +558,12 @@ version = "0.1.8"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "9337591893a19b88d8d87f2cec1e73fad5cdfd10e5a6f349f498ad6ea2ffb1e3"
+ 
++[[package]]
++name = "unicode-width"
++version = "0.2.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ca718471876992059f251e33aafc334346ada08042b7661dd1fe313a9bced557"
++
+ [[package]]
+ name = "unicode-xid"
+ version = "0.2.1"
+@@ -660,12 +594,6 @@ version = "0.9.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "5fecdca9a5291cc2b8dcf7dc02453fee791a280f3743cb0905f8822ae463b3fe"
+ 
+-[[package]]
+-name = "wasi"
+-version = "0.10.2+wasi-snapshot-preview1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fd6fbd9a79829dd1ad0cc20627bf1ed606756a7f77edff7b66b7064f9cb327c6"
+-
+ [[package]]
+ name = "winapi"
+ version = "0.3.9"
+@@ -684,11 +612,11 @@ checksum = "ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6"
+ 
+ [[package]]
+ name = "winapi-util"
+-version = "0.1.5"
++version = "0.1.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "70ec6ce85bb158151cae5e5c87f95a8e97d2c0c4b001223f33a334e3ce5de178"
++checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
+ dependencies = [
+- "winapi",
++ "windows-sys",
+ ]
+ 
+ [[package]]
+@@ -697,6 +625,21 @@ version = "0.4.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
+ 
++[[package]]
++name = "windows-link"
++version = "0.2.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
++
++[[package]]
++name = "windows-sys"
++version = "0.61.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
++dependencies = [
++ "windows-link",
++]
++
+ [[package]]
+ name = "x11-clipboard"
+ version = "0.3.3"
+diff --git a/Cargo.toml b/Cargo.toml
+index 5b90093..556b981 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -16,7 +16,7 @@ rust-version = "1.67"
+ logos = "0.12.0"
+ unicode-width = "0.1.5"
+ unicode-segmentation = "1.7.1"
+-rustyline = "9.0.0"
++rustyline = "18.0.1"
+ regex = "1.5"
+ lazy_static = "1.4.0"
+ termion = "1.5.6"
+diff --git a/src/app.rs b/src/app.rs
+index 5db44ff..b221c74 100644
+--- a/src/app.rs
++++ b/src/app.rs
+@@ -4,6 +4,7 @@ use std::io::Write;
+ 
+ use clipboard::{ClipboardContext, ClipboardProvider};
+ use rustyline::error::ReadlineError;
++use rustyline::history::DefaultHistory;
+ use rustyline::Editor;
+ use termion::event::Key;
+ use termion::event::MouseButton::{Left, WheelDown, WheelUp};
+@@ -114,7 +115,13 @@ impl App {
+         viewer.scrolloff_setting = opt.scrolloff;
+ 
+         let screen_writer =
+-            ScreenWriter::init(opt, stdout, Editor::<()>::new(), TTYDimensions::default());
++            ScreenWriter::init(
++                opt,
++                stdout,
++                Editor::<(), DefaultHistory>::new()
++                    .map_err(|err| format!("Unable to initialize input editor: {err}"))?,
++                TTYDimensions::default(),
++            );
+ 
+         Ok(App {
+             viewer,
+diff --git a/src/screenwriter.rs b/src/screenwriter.rs
+index 115fbaa..aff032c 100644
+--- a/src/screenwriter.rs
++++ b/src/screenwriter.rs
+@@ -3,6 +3,7 @@ use std::fmt::Write;
+ use std::iter::Peekable;
+ use std::ops::Range;
+ 
++use rustyline::history::DefaultHistory;
+ use rustyline::Editor;
+ use termion::raw::RawTerminal;
+ use unicode_segmentation::UnicodeSegmentation;
+@@ -22,7 +23,7 @@ use crate::viewer::{JsonViewer, Mode};
+ 
+ pub struct ScreenWriter {
+     pub stdout: RawTerminal<Box<dyn std::io::Write>>,
+-    pub command_editor: Editor<()>,
++    pub command_editor: Editor<(), DefaultHistory>,
+     pub dimensions: TTYDimensions,
+     pub terminal: AnsiTerminal,
+ 
+@@ -57,7 +58,7 @@ impl ScreenWriter {
+     pub fn init(
+         options: &Opt,
+         stdout: RawTerminal<Box<dyn std::io::Write>>,
+-        command_editor: Editor<()>,
++        command_editor: Editor<(), DefaultHistory>,
+         dimensions: TTYDimensions,
+     ) -> Self {
+         ScreenWriter {
