@@ -8,6 +8,10 @@ class Bbot < Formula
   license "AGPL-3.0-only"
   head "https://github.com/blacklanternsecurity/bbot.git", branch: "stable"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4004b9ed6fbca5f581ee4af003685c788c36e78fc68d8f98d78b615e05b6b3b8"
+  end
+
   depends_on "cmake" => :build
   depends_on "ninja" => :build
   depends_on "openjdk" => :build
