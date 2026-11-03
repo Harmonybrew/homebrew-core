@@ -15,6 +15,10 @@ class Cryptopp < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c209b4ce68971e3e4fbdbf26e5009eff3f8468da9cec9abd15afda649a1ae17"
+  end
+
   deny_network_access!
 
   def install
