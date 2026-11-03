@@ -6,6 +6,10 @@ class Pspg < Formula
   license "BSD-2-Clause"
   head "https://github.com/okbob/pspg.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b50cced1a395d0d159bdabce95ee6ba8c6784960256f108da2cd049205af2cae"
+  end
+
   if OS.ohos?
     # OpenHarmony's musl libc does not declare or provide getpass(3); supply
     # a minimal implementation for pspg's interactive password prompt.
