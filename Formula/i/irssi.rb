@@ -10,6 +10,10 @@ class Irssi < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1aaa5b6a490425e652456248f2f229ac92252b6054b2c7350246d624d431a36b"
+  end
+
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
