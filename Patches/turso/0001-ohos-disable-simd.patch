@@ -1,0 +1,10 @@
+--- a/core/Cargo.toml
++++ b/core/Cargo.toml
+@@ -26,7 +26,6 @@
+     "encryption",
+     "percentile",
+     "autovacuum",
+-    "simd",
+ ]
+ tracing_release = ["tracing/release_max_level_info"]
+ conn_raw_api = []
