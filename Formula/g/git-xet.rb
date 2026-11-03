@@ -10,6 +10,10 @@ class GitXet < Formula
     regex(/^git[._-]xet[._-]v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cad17a7ec15a3f4804a8fa941815091629a59073e6a96f7336ff8062caa8dcf1"
+  end
+
   # OHOS: aws-lc-sys (pulled in through rustls) only builds through CMake, so
   # require CMake instead of the cc builder.
   depends_on "cmake" => :build if OS.ohos?
