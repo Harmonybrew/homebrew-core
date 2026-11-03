@@ -7,6 +7,10 @@ class Fizz < Formula
   compatibility_version 1
   head "https://github.com/facebookincubator/fizz.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ecd74a894d608760442ebd84afdfa229ada157f26b1303c6d96adeefd2f7d5e8"
+  end
+
   depends_on "cmake" => [:build, :test]
   depends_on "gflags" => :build
   depends_on "libevent" => :build
