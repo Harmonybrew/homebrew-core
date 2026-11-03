@@ -11,6 +11,10 @@ class Clp < Formula
     regex(%r{^(?:releases/)?v?(\d+(?:\.\d+)+)$}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1ae9d663621864a243caebc358971e4d1c01fc01035a3b17ed21123ceb83939"
+  end
+
   depends_on "pkgconf" => [:build, :test]
   depends_on "coinutils"
   depends_on "openblas"
