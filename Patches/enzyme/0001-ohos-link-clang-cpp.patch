@@ -1,0 +1,27 @@
+diff --git a/enzyme/Enzyme/CMakeLists.txt b/enzyme/Enzyme/CMakeLists.txt
+index 1111111..2222222 100644
+--- a/enzyme/Enzyme/CMakeLists.txt
++++ b/enzyme/Enzyme/CMakeLists.txt
+@@ -47,6 +47,11 @@ list(REMOVE_ITEM ENZYME_SRC "eopt.cpp")
+ set(CMAKE_CXX_STANDARD 17)
+ set(CMAKE_CXX_STANDARD_REQUIRED ON)
+ 
++# OpenHarmony uses musl, whose loader does not resolve clang symbols from the
++# host executable's dependency scope for a dlopen()ed plugin. Link the Clang
++# plugin against libclang-cpp so those symbols become direct dependencies.
++option(ENZYME_OHOS_LINK_CLANG_CPP "Link ClangEnzyme against libclang-cpp" OFF)
++
+ list(APPEND ENZYME_SRC TypeAnalysis/TypeTree.cpp TypeAnalysis/TypeAnalysis.cpp
+      TypeAnalysis/TypeAnalysisPrinter.cpp)
+ 
+@@ -169,6 +175,10 @@ if(ENZYME_ENABLE_PLUGINS)
+   endif() # WIN32 OR CYGWIN AND LLVM_LINK_LLVM_DYLIB
+ endif() # ENZYME_ENABLE_PLUGINS
+ 
++if(ENZYME_OHOS_LINK_CLANG_CPP AND TARGET ClangEnzyme-${LLVM_VERSION_MAJOR})
++  target_link_libraries(ClangEnzyme-${LLVM_VERSION_MAJOR} PRIVATE clang-cpp)
++endif()
++
+ if(${ENZYME_STATIC_LIB})
+   add_llvm_library(EnzymeStatic-${LLVM_VERSION_MAJOR} ${ENZYME_SRC}
+                    PARTIAL_SOURCES_INTENDED STATIC DEPENDS intrinsics_gen)
