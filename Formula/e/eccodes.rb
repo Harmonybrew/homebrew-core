@@ -11,6 +11,10 @@ class Eccodes < Formula
     regex(/href=.*?eccodes[._-]v?(\d+(?:\.\d+)+)-Source\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "122d9c7a85e0945d3eddf5b9c65ed821d3dbc12f5cba023dc6f30030f952569b"
+  end
+
   depends_on "cmake" => :build
   depends_on "gcc" # for gfortran
   depends_on "libaec"
