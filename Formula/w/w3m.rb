@@ -7,6 +7,10 @@ class W3m < Formula
   compatibility_version 1
   head "https://git.sr.ht/~rkta/w3m", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27b0f046663d257b789ad0085f245352b93132064ad5e81a21041dd74c926813"
+  end
+
   depends_on "gettext" => :build
   depends_on "pkgconf" => :build
   depends_on "bdw-gc"
