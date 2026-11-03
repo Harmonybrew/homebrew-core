@@ -5,6 +5,10 @@ class Libstrophe < Formula
   sha256 "d079668474d5c3aa4555347c33e77014a1071629603557cc506a6bc6f82e01f5"
   license all_of: ["GPL-3.0-only", "MIT"]
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "30365c603145c5e7c7af06f3b76a81864b4dad9989c489ba67c6644333f0d9c6"
+  end
+
   head do
     url "https://github.com/strophe/libstrophe.git", branch: "master"
 
