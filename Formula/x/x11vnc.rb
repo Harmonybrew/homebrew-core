@@ -6,6 +6,10 @@ class X11vnc < Formula
   license "GPL-2.0-or-later" => { with: "x11vnc-openssl-exception" }
   head "https://github.com/LibVNC/x11vnc.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7b62cbdcff67dc3a49a57f527aa143c520e70ac7f6a6f79f721495c08e67de1"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "pkgconf" => :build
