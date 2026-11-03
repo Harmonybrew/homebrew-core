@@ -1,0 +1,17 @@
+--- a/src/fe-common/core/fe-recode.c
++++ b/src/fe-common/core/fe-recode.c
+@@ -148,8 +148,14 @@
+ 	if (settings_get_bool("recode_transliterate")) {
+ 		/* check if transliterations are supported in this system */
+ 		if (!is_valid_charset("ASCII")) {
++#ifdef __OHOS__
++			/* OpenHarmony's musl-based libc iconv does not implement
++			 * the GNU //TRANSLIT suffix.  Disable transliteration
++			 * quietly instead of printing a startup error. */
++#else
+ 			printformat(NULL, NULL, MSGLEVEL_CLIENTERROR,
+ 				    TXT_CONVERSION_NO_TRANSLITS);
++#endif
+ 			settings_set_bool("recode_transliterate", FALSE);
+ 		}
+ 	}
