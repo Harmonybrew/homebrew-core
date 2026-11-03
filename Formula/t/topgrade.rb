@@ -13,6 +13,10 @@ class Topgrade < Formula
 
   no_autobump! because: :bumped_by_upstream
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7681250f92de3929142cc5d6faa681b4c446213fb56e688f32614053c35fa83"
+  end
+
   # aws-lc-sys, pulled in by reqwest's TLS stack, requires CMake at build time.
   depends_on "cmake" => :build if OS.ohos?
   depends_on "rust" => :build
