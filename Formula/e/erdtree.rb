@@ -5,6 +5,10 @@ class Erdtree < Formula
   sha256 "1758e7ad8f7be59bc3c6bda8b058097509f9db6f40ad57c4b0b361e3be439297"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "922d2d5b6a3497205951de4a5d71e6339895990dc12222fb49665855f9bb3517"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
