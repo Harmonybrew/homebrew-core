@@ -11,6 +11,10 @@ class Djvulibre < Formula
     regex(%r{url=.*?/djvulibre[._-]v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ba00c326c859df43d5df44afaabfb8b64377cc76fbbc73fc79297f54c92d393"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
