@@ -8,6 +8,10 @@ class Ipython < Formula
   license "BSD-3-Clause"
   head "https://github.com/ipython/ipython.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1a5e691fec65b738a148edf59620fc4dab217515b8c2d7da11cbfc42175f2b7"
+  end
+
   depends_on "python@3.15"
 
   resource "asttokens" do
