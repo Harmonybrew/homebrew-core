@@ -10,6 +10,10 @@ class Xgboost < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b296edc3ea4a7fe8461b5f426f106f61ef90187cf97fa5a0a213652aa1d6dc35"
+  end
+
   depends_on "cmake" => :build
 
   on_macos do
