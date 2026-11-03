@@ -11,6 +11,10 @@ class Mavsdk < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1574fe8d25fb80628245ef217fc0d44c25519574a8dae8a37eeca775bef46cb"
+  end
+
   depends_on "asio" => :build
   depends_on "cmake" => :build
   depends_on "rust" => :build
