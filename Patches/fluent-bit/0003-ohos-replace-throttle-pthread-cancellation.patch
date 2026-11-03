@@ -1,0 +1,72 @@
+--- a/plugins/filter_throttle/throttle.h
++++ b/plugins/filter_throttle/throttle.h
+@@ -37,6 +37,9 @@
+ struct ticker {
+     pthread_t thr;
+     double seconds;
++#if defined(__OHOS__)
++    volatile int stop;
++#endif
+ };
+ 
+ struct flb_filter_throttle_ctx {
+--- a/plugins/filter_throttle/throttle.c
++++ b/plugins/filter_throttle/throttle.c
+@@ -75,7 +75,11 @@
+     long timestamp;
+     struct flb_filter_throttle_ctx *ctx = args;
+ 
++#if defined(__OHOS__)
++    while (!ctx->ticker_data.stop) {
++#else
+     while (1) {
++#endif
+         flb_time_get(&ftm);
+         timestamp = flb_time_to_double(&ftm);
+         pthread_mutex_lock(&throttle_mut);
+@@ -94,7 +98,9 @@
+         pthread_mutex_unlock(&throttle_mut);
+         /* Windows sleep is not a pthread cancellation point. */
+         sleep(ctx->ticker_data.seconds);
++#if !defined(__OHOS__)
+         pthread_testcancel();
++#endif
+     }
+ }
+ 
+@@ -275,22 +281,34 @@
+ {
+     void *thr_res;
+     struct flb_filter_throttle_ctx *ctx = data;
++    int s;
+ 
+-    int s = pthread_cancel(ctx->ticker_data.thr);
++#if defined(__OHOS__)
++    /*
++     * OHOS's musl libc has no pthread_cancel(). Ask the ticker thread to
++     * leave its loop and wait for it instead.
++     */
++    ctx->ticker_data.stop = 1;
++    s = pthread_join(ctx->ticker_data.thr, &thr_res);
++#else
++    s = pthread_cancel(ctx->ticker_data.thr);
+     if (s != 0) {
+         flb_plg_error(ctx->ins, "Unable to cancel ticker. Leaking context to avoid memory corruption.");
+         return 1;
+     }
+ 
+     s = pthread_join(ctx->ticker_data.thr, &thr_res);
++#endif
+     if (s != 0) {
+         flb_plg_error(ctx->ins, "Unable to join ticker. Leaking context to avoid memory corruption.");
+         return 1;
+     }
+ 
++#if !defined(__OHOS__)
+     if (thr_res != PTHREAD_CANCELED) {
+         flb_plg_error(ctx->ins, "Thread joined but was not canceled which is impossible.");
+     }
++#endif
+ 
+     flb_free(ctx->hash->table);
+     flb_free(ctx->hash);
