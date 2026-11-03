@@ -6,6 +6,10 @@ class Atac < Formula
   license "MIT"
   head "https://github.com/Julien-cpsn/ATAC.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "70fc7a0dacd66806e3a6e46dcc9e35d99ddf0cb4617c215de03097768ac251d8"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   # aws-lc-sys (pulled in by reqwest/rustls) builds with CMake, which is not implicit on OHOS.
