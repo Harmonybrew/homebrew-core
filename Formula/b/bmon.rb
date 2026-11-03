@@ -6,6 +6,10 @@ class Bmon < Formula
   license "BSD-2-Clause"
   head "https://github.com/tgraf/bmon.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c1d139cc581dff97ab3646ae01547d1ff0914eafb54d4e3ec4744e5fc670ddc"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "pkgconf" => :build
