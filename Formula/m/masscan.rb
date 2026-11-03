@@ -11,6 +11,10 @@ class Masscan < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2594b0c1f86e189c3955058c7f997e4d81d328052b25c7c3a2ced97489a594a4"
+  end
+
   if OS.ohos?
     # OHOS's musl-based SDK libc lacks the GNU getservbyport_r() and
     # pthread_setaffinity_np() extensions; use the portable equivalents.
