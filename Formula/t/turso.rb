@@ -11,6 +11,10 @@ class Turso < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4130b51cc17a32a51c609fd63188f8b4288bfea5e99843a1530d10ad1e7c681b"
+  end
+
   depends_on "rust" => :build
   uses_from_macos "sqlite" => :test
 
