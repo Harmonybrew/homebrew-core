@@ -6,6 +6,10 @@ class Kubefwd < Formula
   license "Apache-2.0"
   head "https://github.com/txn2/kubefwd.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6b25a37026e5a2fc33d646ac2868914472651247ff4eeebceb34cc7d83f7526"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
