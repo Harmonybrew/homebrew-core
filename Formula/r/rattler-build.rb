@@ -14,6 +14,10 @@ class RattlerBuild < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9e245a6accc3eca62516ad0afe57656bd022e8a451885783864c1b197b3159d"
+  end
+
   depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
