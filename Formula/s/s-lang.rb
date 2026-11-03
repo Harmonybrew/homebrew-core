@@ -10,6 +10,10 @@ class SLang < Formula
     regex(/href=.*?slang[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8d7ef823262d21f36c1d86a2915136f45bcdd93450b7bfd1ca9609032bab2c1"
+  end
+
   depends_on "libpng"
   # OHOS has no system terminfo database and ncurses is keg-only here;
   # link Homebrew's ncurses instead of falling back to libtermcap.
