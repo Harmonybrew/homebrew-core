@@ -19,6 +19,10 @@ class Libusrsctp < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6165d4fa632555bee0041ace2d99ad1fd3f547f0828362ad043e81b92825829d"
+  end
+
   depends_on "cmake" => :build
 
   deny_network_access!
