@@ -10,6 +10,10 @@ class I2p < Formula
     regex(/^i2p[._-]v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d36b73ec7d14c98dddd570ce0211d26a94b242319ba8165e0705b325543f3af3"
+  end
+
   depends_on "ant" => :build
   depends_on "gettext" => :build
   depends_on "java-service-wrapper"
