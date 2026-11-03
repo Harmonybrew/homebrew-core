@@ -1,0 +1,12 @@
+diff --git a/Ui.cpp b/Ui.cpp
+index 42f0e551..3c5ab2c4 100644
+--- a/Ui.cpp
++++ b/Ui.cpp
+@@ -22,6 +22,7 @@
+ #include "BastetBlockChooser.hpp"
+ #include "BlockChooser.hpp"
+ 
++#include <sys/select.h>
+ #include <cstdio>
+ #include <cstdlib>
+ #include <boost/format.hpp>
