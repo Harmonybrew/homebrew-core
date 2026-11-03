@@ -6,6 +6,10 @@ class Openfortivpn < Formula
   license "GPL-3.0-or-later" => { with: "cryptsetup-OpenSSL-exception" }
   head "https://github.com/adrienverge/openfortivpn.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f9d0323b05fc0071bb29e09ebb16a74f980d6145b4c1655668917d64175de619"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "pkgconf" => :build
