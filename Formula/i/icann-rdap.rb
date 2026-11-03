@@ -5,6 +5,10 @@ class IcannRdap < Formula
   sha256 "cde23e68f4a80216187f80a658f583adc68ee3d81776bded7abe116b1198ea9f"
   license any_of: ["Apache-2.0", "MIT"]
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e9f3e8a78de11f63a9d0d36246b5ba3780b093c676474951d0cd4ffc3c697dd9"
+  end
+
   # aws-lc-sys (pulled in by reqwest's rustls backend) only builds through CMake
   # on OHOS.
   depends_on "cmake" => :build if OS.ohos?
