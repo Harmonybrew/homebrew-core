@@ -1,0 +1,21 @@
+diff --git a/psutil/arch/posix/users.c b/psutil/arch/posix/users.c
+--- a/psutil/arch/posix/users.c
++++ b/psutil/arch/posix/users.c
+@@ -12,7 +12,16 @@
+ #include <Python.h>
+ #include <string.h>
+ 
+-#include <utmpx.h>
++#if defined(__OHOS__)
++/* OpenHarmony libc only exports the legacy utmp entry points, while
++   <utmp.h> maps struct utmp to struct utmpx. */
++#include <utmp.h>
++#define getutxent getutent
++#define setutxent setutent
++#define endutxent endutent
++#else
++#include <utmpx.h>
++#endif
+ 
+ 
+ static void
