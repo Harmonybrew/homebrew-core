@@ -11,6 +11,10 @@ class Ispell < Formula
     regex(/href=.*?ispell[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3740b7e5f225e265e0af9cbf36f7db06103db7bd7d163845942107491fcccd09"
+  end
+
   uses_from_macos "bison" => :build
   uses_from_macos "ncurses"
 
