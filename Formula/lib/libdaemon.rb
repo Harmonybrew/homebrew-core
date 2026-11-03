@@ -10,6 +10,10 @@ class Libdaemon < Formula
     regex(/href=.*?libdaemon[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5daa9624988a318943fab4d675033515e7fcb7fd5cac1c67de1f10c5302ea4ef"
+  end
+
   depends_on "pkgconf" => :test
 
   # Fix -flat_namespace being used on Big Sur and later.
