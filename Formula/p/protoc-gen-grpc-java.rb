@@ -5,6 +5,10 @@ class ProtocGenGrpcJava < Formula
   sha256 "67436b0b6666cd928dc6b7f32c738fce63c2b1b98984dbf351049af5203a853c"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a349ca8424d1b428d18c3e49acb62887a379afb611f1bfa38d06ea1a1f462e0"
+  end
+
   depends_on "gradle@8" => :build
   depends_on "openjdk" => :build
   depends_on "pkgconf" => :build
