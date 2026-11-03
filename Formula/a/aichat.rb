@@ -6,6 +6,10 @@ class Aichat < Formula
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/sigoden/aichat.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b6dcd7315d9b0185ccf4d9af174b4fe75e1d6af5612cb3da69f1ad1c4845e79"
+  end
+
   if OS.ohos?
     # Bump locked transitive dependencies to versions that understand target_env "ohos".
     patch do
