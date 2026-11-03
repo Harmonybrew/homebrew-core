@@ -1,0 +1,27 @@
+diff --git a/Foundation/src/Thread_POSIX.cpp b/Foundation/src/Thread_POSIX.cpp
+index 98081bf..288c837 100644
+--- a/Foundation/src/Thread_POSIX.cpp
++++ b/Foundation/src/Thread_POSIX.cpp
+@@ -529,9 +529,12 @@ int ThreadImpl::reverseMapPrio(int prio, int policy)
+ }
+ 
+ 
++// OpenHarmony is musl-based and does not implement the GNU pthread affinity
++// APIs. CPU affinity is optional, so report it as unsupported there instead of
++// breaking the build. Other Linux systems keep the pthread implementation.
+ bool ThreadImpl::setAffinityImpl(int coreID)
+ {
+-#if POCO_OS == POCO_OS_LINUX
++#if POCO_OS == POCO_OS_LINUX && !defined(__OHOS__)
+ 	int numCores = sysconf(_SC_NPROCESSORS_ONLN);
+ 	if (coreID < 0 || coreID >= numCores)
+ 		return false;
+@@ -549,7 +552,7 @@ bool ThreadImpl::setAffinityImpl(int coreID)
+ 
+ int ThreadImpl::getAffinityImpl() const
+ {
+-#if POCO_OS == POCO_OS_LINUX
++#if POCO_OS == POCO_OS_LINUX && !defined(__OHOS__)
+ 	cpu_set_t cpuset;
+ 	CPU_ZERO(&cpuset);
+ 	if (0 == pthread_getaffinity_np(_pData->thread, sizeof(cpu_set_t), &cpuset))
