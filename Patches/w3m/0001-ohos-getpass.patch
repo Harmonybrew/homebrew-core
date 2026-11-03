@@ -1,0 +1,59 @@
+diff --git a/util.c b/util.c
+index 0f5de00..3d9c2af 100644
+--- a/util.c
++++ b/util.c
+@@ -9,6 +9,54 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ 
++#ifdef __OHOS__
++#include <string.h>
++#include <termios.h>
++#include <unistd.h>
++
++/*
++ * OHOS's libc keeps getpass() only in the static libc archive, so it is not
++ * available when linking against libc.so.  Provide the traditional
++ * /dev/tty-based implementation for the two interactive password prompts.
++ */
++char *
++getpass(const char *prompt)
++{
++    static char buf[128];
++    struct termios oldt, newt;
++    FILE *tty;
++    int fd, restore = 0;
++    size_t len;
++
++    tty = fopen("/dev/tty", "r+");
++    if (tty == NULL)
++	tty = stdin;
++    fd = fileno(tty);
++
++    fputs(prompt, stderr);
++    fflush(stderr);
++    if (tcgetattr(fd, &oldt) == 0) {
++	newt = oldt;
++	newt.c_lflag &= ~ECHO;
++	if (tcsetattr(fd, TCSAFLUSH, &newt) == 0)
++	    restore = 1;
++    }
++
++    if (fgets(buf, sizeof(buf), tty) == NULL)
++	buf[0] = '\0';
++    len = strlen(buf);
++    if (len > 0 && buf[len - 1] == '\n')
++	buf[len - 1] = '\0';
++
++    if (restore)
++	tcsetattr(fd, TCSAFLUSH, &oldt);
++    fputc('\n', stderr);
++    if (tty != stdin)
++	fclose(tty);
++    return buf;
++}
++#endif /* __OHOS__ */
++
+ int
+ exec_cmd(char *cmd)
+ {
