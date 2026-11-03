@@ -11,6 +11,10 @@ class Cgl < Formula
     regex(%r{^releases/v?(\d+(?:\.\d+)+)$}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "505c3f4a2aea666c10de52c42e9b8a0300ec599c4980841d1d10270646d1dff6"
+  end
+
   depends_on "pkgconf" => [:build, :test]
 
   depends_on "clp"
