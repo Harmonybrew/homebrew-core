@@ -10,6 +10,10 @@ class Clingo < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd1412681430d0d05e0556da259d190ab394196e30a8d4fb6d382e4d0340fca8"
+  end
+
   head do
     url "https://github.com/potassco/clingo.git", branch: "master"
     depends_on "bison" => :build
