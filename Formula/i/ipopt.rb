@@ -7,6 +7,10 @@ class Ipopt < Formula
   compatibility_version 1
   head "https://github.com/coin-or/Ipopt.git", branch: "stable/3.14"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f738e838d6c1a3e95c94a685fc3d1bb79be11e98c5894aa4f06ad71e08e70717"
+  end
+
   depends_on "openjdk" => :build
   depends_on "pkgconf" => [:build, :test]
   depends_on "ampl-asl"
