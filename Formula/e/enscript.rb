@@ -7,6 +7,10 @@ class Enscript < Formula
   license "GPL-3.0-or-later"
   head "https://git.savannah.gnu.org/git/enscript.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "303e1bfa468970ad32efeb2b707c3e4e58e21aba5c0379d3faf94c261005cf70"
+  end
+
   on_macos do
     depends_on "gettext"
   end
