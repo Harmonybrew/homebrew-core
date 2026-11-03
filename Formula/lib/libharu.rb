@@ -7,6 +7,10 @@ class Libharu < Formula
   compatibility_version 1
   head "https://github.com/libharu/libharu.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "72a68f1227869874c2e5d822575be003e27fd6cc380b97c0f5e992156ef24685"
+  end
+
   depends_on "cmake" => :build
   depends_on "libpng"
 
