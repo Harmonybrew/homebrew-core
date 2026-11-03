@@ -5,6 +5,10 @@ class SignalwireClientC < Formula
   sha256 "336c88a28015cf666bdbb070e9e11ce53dfd05baec074171fe8866945b68e8f9"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "84862c814864bb8dcca7194b32b773dc24aca9a42da8eadd27df93ac0bd38adc"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => [:build, :test]
   depends_on "libks"
