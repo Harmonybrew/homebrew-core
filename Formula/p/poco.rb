@@ -12,6 +12,10 @@ class Poco < Formula
     regex(%r{href=.*?poco[._-]v?(\d+(?:\.\d+)+\w*)/?["' >]}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d25818e20d483fd980000c606f8c2d452e99cec9759290aef91b2f8edb28dee8"
+  end
+
   depends_on "cmake" => :build
   depends_on "openssl@4"
   depends_on "pcre2"
