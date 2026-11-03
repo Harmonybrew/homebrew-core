@@ -1,0 +1,27 @@
+--- a/source/adios2/toolkit/sst/dp/mpi_dp.c	2026-10-31 08:05:42.243941753 +0000
++++ b/source/adios2/toolkit/sst/dp/mpi_dp.c	2026-10-31 08:05:42.718949567 +0000
+@@ -44,6 +44,24 @@
+ #include <sys/queue.h>
+ #include <unistd.h>
+ 
++#if defined(__OHOS__)
++/* OpenHarmony's musl-based libc does not provide gethostid(). Derive a
++ * stable host identifier from the hostname instead, keeping the task ID
++ * unique across processes and hosts. */
++#include <limits.h>
++static long ohos_gethostid(void)
++{
++    char hostname[HOST_NAME_MAX + 1] = {0};
++    unsigned long hash = 5381;
++    if (gethostname(hostname, sizeof(hostname)) != 0)
++        return 0;
++    for (const char *p = hostname; *p != '\0'; ++p)
++        hash = ((hash << 5) + hash) ^ (unsigned char)*p;
++    return (long)hash;
++}
++#define gethostid() ohos_gethostid()
++#endif
++
+ #define MPI_DP_CONTACT_STRING_LEN 64
+ #define QUOTE(name) #name
+ #define MACRO_TO_STR(name) QUOTE(name)
