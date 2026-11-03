@@ -6,6 +6,10 @@ class Verilator < Formula
   license any_of: ["LGPL-3.0-only", "Artistic-2.0"]
   head "https://github.com/verilator/verilator.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "72fa5b6cfc41b3fb3654323eef74283af496ad8a1102bd358b7f9f25b866faec"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   # macOS 27's system flex emits `yy_create_buffer(FILE *, yy_size_t)`, mismatching `src/V3PreLex.h`
