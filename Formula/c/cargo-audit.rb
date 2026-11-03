@@ -11,6 +11,10 @@ class CargoAudit < Formula
     regex(%r{^cargo-audit/v?(\d+(?:\.\d+)+)$}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b68bf9bf68dc2e8a909b5036233f02788db5b19a27d4f2ba0eb3f910035d3dc9"
+  end
+
   # aws-lc-sys (pulled in by rustls) only builds through CMake on OHOS.
   depends_on "cmake" => :build if OS.ohos?
   depends_on "rust" => :build
