@@ -10,6 +10,10 @@ class Iperf < Formula
     regex(%r{url=.*?/iperf[._-]v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c9ebfba913d6697a60fa06d53a1a68acf2e83205812d56fe77bc4d47dd582d21"
+  end
+
   if OS.ohos?
     # OHOS libc names the UDP checksum field uh_sum instead of check.
     patch do
