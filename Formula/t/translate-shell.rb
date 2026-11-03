@@ -6,6 +6,10 @@ class TranslateShell < Formula
   license "Unlicense"
   head "https://github.com/soimort/translate-shell.git", branch: "develop"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef67dae5124c81f1d1a2f1d43aea3d2c72b76d40bfc65168b1137425ed20c500"
+  end
+
   depends_on "fribidi"
   depends_on "gawk"
   depends_on "rlwrap"
