@@ -1,0 +1,10 @@
+--- a/src/buffer_utils.cc
++++ b/src/buffer_utils.cc
+@@ -9,6 +9,7 @@
+ #include "selection.hh"
+ #include "changes.hh"
+ 
++#include <cstdio>
+ #include <unistd.h>
+ 
+ #if defined(__APPLE__)
