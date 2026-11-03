@@ -1,0 +1,123 @@
+--- a/src/output_rtltcp.c
++++ b/src/output_rtltcp.c
+@@ -57,6 +57,12 @@
+ 
+ #include <time.h>
+ 
++#ifdef __OHOS__
++#include <errno.h>
++#include <fcntl.h>
++#include <poll.h>
++#endif
++
+ #ifdef _WIN32
+     #define _POSIX_HOST_NAME_MAX  128
+     #define perror(str)           ws2_perror(str)
+@@ -112,6 +118,9 @@
+     unsigned data_cnt;       ///< data buffer update counter
+ 
+     pthread_t thread;
++#ifdef __OHOS__
++    volatile sig_atomic_t stop; ///< request the server thread to exit
++#endif
+     pthread_mutex_t lock; ///< lock for data buffer
+     pthread_cond_t cond;  ///< wait for data buffer
+     r_cfg_t *cfg;
+@@ -270,7 +279,23 @@
+     }
+     // print_log(LOG_DEBUG, "rtl_tcp", "rtl_tcp listening...");
+ 
++#ifdef __OHOS__
++    // OHOS's musl libc has no pthread_cancel(). Use a non-blocking accept
++    // loop so the worker can periodically observe the stop request.
++    int flags = fcntl(listen_sock, F_GETFL, 0);
++    if (flags != -1)
++        fcntl(listen_sock, F_SETFL, flags | O_NONBLOCK);
++#endif
++
+     for (;;) {
++#ifdef __OHOS__
++        if (srv->stop)
++            break;
++
++        struct pollfd pfd = {.fd = listen_sock, .events = POLLIN, .revents = 0};
++        if (poll(&pfd, 1, 100) <= 0)
++            continue;
++#endif
+         // Accept actual connection from the client
+         struct sockaddr_storage addr = {0};
+         unsigned addr_len = sizeof(addr);
+@@ -278,6 +303,10 @@
+ 
+         // TODO: ignore ECONNABORTED (Software caused connection abort)
+         if (sock < 0) {
++#ifdef __OHOS__
++            if (errno == EAGAIN || errno == EWOULDBLOCK || errno == EINTR)
++                continue;
++#endif
+             perror("ERROR on accept");
+             continue;
+         }
+@@ -313,6 +342,10 @@
+ 
+         // Client loop
+         for (;;) {
++#ifdef __OHOS__
++            if (srv->stop)
++                break;
++#endif
+             // Read available commands
+             int abort = 0;
+             for (;;) {
+@@ -355,8 +388,25 @@
+ 
+             // Wait for next frame
+             pthread_mutex_lock(&srv->lock);
++#ifdef __OHOS__
++            while (!srv->stop && (srv->data_cnt == prev_cnt || srv->data_buf == NULL)) {
++                struct timespec ts;
++                clock_gettime(CLOCK_REALTIME, &ts);
++                ts.tv_nsec += 100000000;
++                if (ts.tv_nsec >= 1000000000) {
++                    ts.tv_sec += 1;
++                    ts.tv_nsec -= 1000000000;
++                }
++                pthread_cond_timedwait(&srv->cond, &srv->lock, &ts);
++            }
++            if (srv->stop) {
++                pthread_mutex_unlock(&srv->lock);
++                break;
++            }
++#else
+             while (srv->data_cnt == prev_cnt || srv->data_buf == NULL)
+                 pthread_cond_wait(&srv->cond, &srv->lock);
++#endif
+             // Maybe timeout to check recv()
+             // pthread_cond_timedwait(&srv->cond, &srv->lock, const struct timespec *abstime);
+ 
+@@ -467,9 +517,25 @@
+     print_logf(LOG_NOTICE, "rtl_tcp server", "Stopping rtl_tcp server...");
+ 
+     // thread is likely blocking in accept, recv, or send
++#ifdef __OHOS__
++    // OHOS's musl libc has no pthread_cancel(). Ask the worker to stop, wake
++    // it from the condition variable, and wait for it to exit cleanly.
++    srv->stop = 1;
++    pthread_mutex_lock(&srv->lock);
++    pthread_cond_broadcast(&srv->cond);
++    pthread_mutex_unlock(&srv->lock);
++    if (srv->sock != INVALID_SOCKET)
++        shutdown(srv->sock, SHUT_RDWR);
++    int r = pthread_join(srv->thread, NULL);
++#else
+     int r = pthread_cancel(srv->thread);
++#endif
+     if (r) {
++#ifdef __OHOS__
++        fprintf(stderr, "%s: error in pthread_join, rc: %d\n", __func__, r);
++#else
+         fprintf(stderr, "%s: error in pthread_cancel, rc: %d\n", __func__, r);
++#endif
+     }
+     pthread_mutex_destroy(&srv->lock);
+     pthread_cond_destroy(&srv->cond);
