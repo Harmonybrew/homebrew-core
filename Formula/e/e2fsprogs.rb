@@ -18,6 +18,10 @@ class E2fsprogs < Formula
     regex(%r{url=.*?/e2fsprogs[._-]v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f77ee48d442013fae2547298160888c95b7d37971fc4649975c914a2feb88084"
+  end
+
   keg_only :shadowed_by_macos
 
   depends_on "pkgconf" => :build
