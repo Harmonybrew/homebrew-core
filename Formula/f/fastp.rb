@@ -6,6 +6,10 @@ class Fastp < Formula
   license "MIT"
   head "https://github.com/OpenGene/fastp.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce188996e1b9ab685c4263248c11eb63d604fd34a86d7ebb5087fcfa0c452f4a"
+  end
+
   depends_on "highway"
   depends_on "isa-l"
   depends_on "libdeflate"
