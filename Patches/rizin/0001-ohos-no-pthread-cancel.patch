@@ -1,0 +1,13 @@
+diff --git a/librz/util/thread.c b/librz/util/thread.c
+--- a/librz/util/thread.c
++++ b/librz/util/thread.c
+@@ -12,7 +12,8 @@
+  */
+ static RZ_TH_RET_T thread_main_function(void *_th) {
+ #if HAVE_PTHREAD
+-#ifndef __ANDROID__
++#if !defined(__ANDROID__) && !defined(__OHOS__)
++	// OpenHarmony's musl libc does not implement thread cancellation.
+ 	pthread_setcancelstate(PTHREAD_CANCEL_ENABLE, NULL);
+ 	pthread_setcanceltype(PTHREAD_CANCEL_ASYNCHRONOUS, NULL);
+ #endif
