@@ -6,6 +6,10 @@ class Libfaketime < Formula
   license "GPL-2.0-only"
   head "https://github.com/wolfcw/libfaketime.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bcffbcb54d99e3c64aef7613be587ff9ab4dc4896ccd24ddc9d573a591abf279"
+  end
+
   on_macos do
     # The `faketime` command needs GNU `gdate` not BSD `date`.
     # See https://github.com/wolfcw/libfaketime/issues/158 and
