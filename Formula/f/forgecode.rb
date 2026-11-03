@@ -6,6 +6,10 @@ class Forgecode < Formula
   license "Apache-2.0"
   head "https://github.com/tailcallhq/forgecode.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b9eacf35351ddbf9252756bad5a1ab66d42984feacd619b8a9c405de7a0b3b89"
+  end
+
   depends_on "protobuf" => :build
   depends_on "rust" => :build
 
