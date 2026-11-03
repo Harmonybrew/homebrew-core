@@ -6,6 +6,10 @@ class Cmus < Formula
   license "GPL-2.0-or-later"
   head "https://github.com/cmus/cmus.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "633d82d30e435308d28d02b89982a5bdb262b25009b6ff816fa52ed620501f6a"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "faad2"
   depends_on "ffmpeg"
