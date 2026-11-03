@@ -1,0 +1,41 @@
+diff --git a/libbeat/cmd/instance/beat.go b/libbeat/cmd/instance/beat.go
+index 3c03b3cc7f..768272c7a0 100644
+--- a/libbeat/cmd/instance/beat.go
++++ b/libbeat/cmd/instance/beat.go
+@@ -935,20 +935,24 @@ func (b *Beat) configure(settings Settings) error {
+ 		// Try to get the host's FQDN and set it.
+ 		h, err := sysinfo.Host()
+ 		if err != nil {
+-			return fmt.Errorf("failed to get host information: %w", err)
+-		}
+-
+-		fqdnLookupCtx, cancel := context.WithTimeout(context.Background(), 1*time.Minute)
+-		defer cancel()
+-
+-		fqdn, err := h.FQDNWithContext(fqdnLookupCtx)
+-		if err != nil {
+-			// FQDN lookup is "best effort".  We log the error, fallback to
+-			// the OS-reported hostname, and move on.
+-			logger.Warnf("unable to lookup FQDN: %s, using hostname = %s as FQDN", err.Error(), b.Info.Hostname)
++			// OpenHarmony does not ship /etc/os-release, which go-sysinfo
++			// requires to identify the host. FQDN lookup is best effort, so
++			// fall back to the configured hostname instead of failing startup.
++			logger.Warnf("unable to get host information: %s, using hostname = %s as FQDN", err.Error(), b.Info.Hostname)
+ 			b.Info.FQDN = b.Info.Hostname
+ 		} else {
+-			b.Info.FQDN = fqdn
++			fqdnLookupCtx, cancel := context.WithTimeout(context.Background(), 1*time.Minute)
++			defer cancel()
++
++			fqdn, err := h.FQDNWithContext(fqdnLookupCtx)
++			if err != nil {
++				// FQDN lookup is "best effort".  We log the error, fallback to
++				// the OS-reported hostname, and move on.
++				logger.Warnf("unable to lookup FQDN: %s, using hostname = %s as FQDN", err.Error(), b.Info.Hostname)
++				b.Info.FQDN = b.Info.Hostname
++			} else {
++				b.Info.FQDN = fqdn
++			}
+ 		}
+ 	}
+ 
