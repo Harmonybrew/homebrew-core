@@ -6,6 +6,10 @@ class Libnfc < Formula
   license "LGPL-3.0-or-later"
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e79d6078c49f35d7da93acc13ec411cc05f8372a5449902f941658dc02e02ca0"
+  end
+
   head do
     url "https://github.com/nfc-tools/libnfc.git", branch: "master"
 
