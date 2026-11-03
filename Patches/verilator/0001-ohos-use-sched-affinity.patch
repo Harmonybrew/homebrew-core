@@ -1,0 +1,24 @@
+--- a/include/verilatedos_c.h
++++ b/include/verilatedos_c.h
+@@ -118,7 +118,8 @@
+ #if defined(__linux) || defined(CPU_ZERO)  // Linux-like; assume we have pthreads etc
+     cpu_set_t cpuset;
+     CPU_ZERO(&cpuset);
+-#ifdef __TERMUX__
++#if defined(__TERMUX__) || defined(__OHOS__)
++    // OHOS (musl) does not provide pthread_getaffinity_np(), but does provide sched_getaffinity().
+     const int rc = sched_getaffinity(pthread_self(), sizeof(cpuset), &cpuset);
+ #else
+     const int rc = pthread_getaffinity_np(pthread_self(), sizeof(cpuset), &cpuset);
+--- a/include/verilated_threads.cpp
++++ b/include/verilated_threads.cpp
+@@ -278,7 +278,8 @@
+         }
+         status += ";";
+ 
+-#ifdef __TERMUX__
++#if defined(__TERMUX__) || defined(__OHOS__)
++        // OHOS (musl) does not provide pthread_setaffinity_np(), but does provide sched_setaffinity().
+         const int rc = sched_setaffinity(m_workers[thread]->m_cthread.native_handle(),
+                                          sizeof(cpu_set_t), &cpuset);
+ #else
