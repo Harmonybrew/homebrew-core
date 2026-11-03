@@ -11,6 +11,10 @@ class Rover < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4ccec0b7bbd44cd4a0e415fc8d812ed9767bdf411115957898049f5e138fbb3"
+  end
+
   depends_on "cmake" => :build if OS.ohos?
   depends_on "rust" => :build
 
