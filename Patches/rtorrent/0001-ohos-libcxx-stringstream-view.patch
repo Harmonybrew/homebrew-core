@@ -1,0 +1,16 @@
+--- a/src/session/download_storer.cc
++++ b/src/session/download_storer.cc
+@@ -144,7 +144,13 @@
+   if (file_mode != 0 && ::fchmod(fd, file_mode) == -1)
+     mode_error = errno;
+ 
++#ifdef __OHOS__
++  // The libc++ shipped with the OHOS SDK does not implement the C++20
++  // std::basic_stringstream::view(), so keep an owning string instead.
++  const auto  data      = stream.str();
++#else
+   const auto  data      = stream.view();
++#endif
+   std::size_t remaining = data.size();
+   const char* cursor    = data.data();
+ 
