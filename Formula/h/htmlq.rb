@@ -6,6 +6,10 @@ class Htmlq < Formula
   license "MIT"
   head "https://github.com/mgdm/htmlq.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed2e96c0c8f32fd609f70a55b84dae60544ec44f6d517d01c8edca8d483a9ee3"
+  end
+
   depends_on "rust" => :build
 
   if OS.ohos?
