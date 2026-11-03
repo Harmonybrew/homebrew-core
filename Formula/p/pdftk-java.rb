@@ -11,6 +11,10 @@ class PdftkJava < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "749b9f029a9f5f27a84385b9d235b4e8f7c45b6378322aa9b331c8b7fe87ecb1"
+  end
+
   # Issue ref: https://gitlab.com/pdftk-java/pdftk/-/issues/182
   depends_on "gradle@8" => :build
   depends_on "openjdk"
