@@ -10,6 +10,10 @@ class LibtorrentRakshasa < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb752a5dbaaa7e5a01cd99f2dd777a8936fd0acaf490d0ea223333cbe1f0cf7b"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
