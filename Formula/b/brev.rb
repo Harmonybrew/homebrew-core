@@ -14,6 +14,10 @@ class Brev < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c411be5759907d34ece3886dbe17779bbf7d921a3e98afc462203749fd796721"
+  end
+
   depends_on "go" => :build
 
   allow_network_access! :test
