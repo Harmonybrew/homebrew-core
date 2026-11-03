@@ -1,0 +1,28 @@
+diff --git a/rust/vendor/nix/src/sys/ioctl/linux.rs b/rust/vendor/nix/src/sys/ioctl/linux.rs
+--- a/rust/vendor/nix/src/sys/ioctl/linux.rs
++++ b/rust/vendor/nix/src/sys/ioctl/linux.rs
+@@ -1,10 +1,10 @@
+ use cfg_if::cfg_if;
+ 
+ /// The datatype used for the ioctl number
+-#[cfg(any(target_os = "android", target_env = "musl"))]
++#[cfg(any(target_os = "android", target_env = "musl", target_env = "ohos"))]
+ #[doc(hidden)]
+ pub type ioctl_num_type = ::libc::c_int;
+-#[cfg(not(any(target_os = "android", target_env = "musl")))]
++#[cfg(not(any(target_os = "android", target_env = "musl", target_env = "ohos")))]
+ #[doc(hidden)]
+ pub type ioctl_num_type = ::libc::c_ulong;
+ /// The datatype used for the 3rd argument
+diff --git a/rust/Cargo.toml.in b/rust/Cargo.toml.in
+--- a/rust/Cargo.toml.in
++++ b/rust/Cargo.toml.in
+@@ -92,3 +92,8 @@
+ 
+ [dev-dependencies]
+ test-case = "~3.3.1"
++
++# OHOS: use the vendored nix as a path dependency so its musl-specific
++# ioctl fix can be applied without breaking cargo's vendor checksums.
++[patch.crates-io]
++nix = { path = "vendor/nix" }
