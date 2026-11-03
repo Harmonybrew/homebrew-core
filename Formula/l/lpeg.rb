@@ -12,6 +12,10 @@ class Lpeg < Formula
     regex(/href=.*?lpeg[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b040c82d77afe6ba8ee9d20a11fa9f974af97eb26851595fad0102e212a1ee4"
+  end
+
   depends_on "lua" => [:build, :test]
   depends_on "luajit" => [:build, :test]
 
