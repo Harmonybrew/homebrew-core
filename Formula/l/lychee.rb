@@ -6,6 +6,10 @@ class Lychee < Formula
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/lycheeverse/lychee.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b3af46275b5fcb4120f342fea35f89768c11c06d28c05d71d7cfbce84aeb5cb"
+  end
+
   # OpenHarmony: the OHOS build environment does not provide cmake, which the
   # aws-lc-sys build script (pulled in by rustls) requires.
   depends_on "cmake" => :build if OS.ohos?
