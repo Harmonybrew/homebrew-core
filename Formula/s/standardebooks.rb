@@ -8,6 +8,10 @@ class Standardebooks < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/standardebooks/tools.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed096f7d2b511988b8904c8733b945d8cd30b2879d27b11e7aa98dace71ebfb2"
+  end
+
   depends_on "rust" => :build # for selenium
   depends_on "certifi" => :no_linkage
   depends_on "cffi" => :no_linkage
