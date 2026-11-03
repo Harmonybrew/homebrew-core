@@ -5,6 +5,10 @@ class Notcurses < Formula
   sha256 "b0fbe824984fe25b5a16770dbd00b85d44db5d09cc35bd881b95335d0db53128"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e807c16bcf68239ed264dfa58e3ac1afd47cbebe433a540d7751a180da75557"
+  end
+
   depends_on "cmake" => :build
   depends_on "doctest" => :build
   depends_on "pandoc" => :build
