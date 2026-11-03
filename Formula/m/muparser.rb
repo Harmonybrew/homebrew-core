@@ -6,6 +6,10 @@ class Muparser < Formula
   license "BSD-2-Clause"
   head "https://github.com/beltoforion/muparser.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b360cf9d272c2b45f2d8cc9732dd88565c3f444ea052fdd846018c123da611db"
+  end
+
   depends_on "cmake" => :build
 
   on_macos do
