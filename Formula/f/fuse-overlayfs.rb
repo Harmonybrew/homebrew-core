@@ -13,6 +13,10 @@ class FuseOverlayfs < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d51318fc533900895d9535cc01640782d92b637b364810bcf2e3b0063f3f2991"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "pkgconf" => :build
