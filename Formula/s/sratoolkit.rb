@@ -30,6 +30,10 @@ class Sratoolkit < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f63ffde41f7ae1518a213edbda900c34e97b296f2a94a2884b86a63bf74beaa0"
+  end
+
   head do
     url "https://github.com/ncbi/sra-tools.git", branch: "master"
 
