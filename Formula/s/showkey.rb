@@ -16,6 +16,10 @@ class Showkey < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b39cd920d59e17c8d479f445665b1e082903af9742946d1dbc48a1651baaa40"
+  end
+
   depends_on "asciidoctor" => :build
   depends_on "util-linux" => :test if OS.ohos?
 
