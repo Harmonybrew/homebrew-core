@@ -11,6 +11,10 @@ class Calc < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "02677e973f90aeb0d32f132f2a69aacc621f27a24d9ff75e58a8344cd6267048"
+  end
+
   depends_on "readline"
 
   on_linux do
