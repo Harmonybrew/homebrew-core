@@ -5,6 +5,10 @@ class Arping < Formula
   sha256 "387955d6ba8eedcf242bb3784bebf8e40fad39703117e21e02cec12820990a5c"
   license "GPL-2.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3562cf2e5fca72c8c98c045e74b2a659219beb75f1d3afed53361cec0955f4ae"
+  end
+
   # OpenHarmony's sys/prctl.h already defines the PR_* constants and struct
   # prctl_mm_map, so upstream's additional linux/prctl.h include is a
   # redefinition error. Keep the upstream source path on other platforms.
