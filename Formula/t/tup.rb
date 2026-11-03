@@ -6,6 +6,10 @@ class Tup < Formula
   license "GPL-2.0-only"
   head "https://github.com/gittup/tup.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c930990f66ed349c0641b40d5699da1cde8264eacbc03fe7fcc337c212ab708"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "libfuse"
   depends_on :linux # on macOS, requires closed-source macFUSE
