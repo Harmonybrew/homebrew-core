@@ -1,0 +1,19 @@
+diff --git a/src/rtl_adsb.c b/src/rtl_adsb.c
+--- a/src/rtl_adsb.c
++++ b/src/rtl_adsb.c
+@@ -493,7 +493,15 @@
+ 	else {
+ 		fprintf(stderr, "\nLibrary error %d, exiting...\n", r);}
+ 	rtlsdr_cancel_async(dev);
++#ifdef __OHOS__
++	/* OpenHarmony's musl-based libc does not implement pthread_cancel().
++	 * Set the exit flag and wake the demod thread so that it leaves its wait
++	 * loop and returns normally instead of being asynchronously cancelled. */
++	do_exit = 1;
++	safe_cond_signal(&ready, &ready_m);
++#else
+ 	pthread_cancel(demod_thread);
++#endif
+ 	pthread_join(demod_thread, NULL);
+ 	pthread_cond_destroy(&ready);
+ 	pthread_mutex_destroy(&ready_m);
