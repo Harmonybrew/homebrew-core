@@ -1,0 +1,15 @@
+--- a/src/unix/osd.c	2026-08-31 23:18:26.268965294 +0000
++++ b/src/unix/osd.c	2026-10-30 09:56:52.670434746 +0000
+@@ -265,7 +265,11 @@
+ 
+ int ofi_set_thread_affinity(const char *s)
+ {
+-#ifndef __APPLE__
++	/*
++	 * OHOS uses musl, which does not provide pthread_setaffinity_np().
++	 * Return the same -FI_ENOSYS fallback used on Apple platforms.
++	 */
++#if !defined(__APPLE__) && !defined(__OHOS__)
+ 	char *saveptra = NULL, *saveptrb = NULL, *saveptrc = NULL;
+ 	char *dup_s, *a, *b, *c;
+ 	int j, first, last, stride, ret = FI_SUCCESS;
