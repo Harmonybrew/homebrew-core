@@ -14,6 +14,10 @@ class WireguardTools < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "43d0198162f6cc7c51ee384eac70319211c5c4520972c3e1e663106c16b54d98"
+  end
+
   depends_on "wireguard-go"
 
   on_macos do
