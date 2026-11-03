@@ -24,6 +24,10 @@ class Wstunnel < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "330624e9aff0f7dbcb70c41b5a002e2ff726d5e4ef1ac1b9163ff7eee78891ae"
+  end
+
   depends_on "cmake" => :build if OS.ohos?
   depends_on "rust" => :build
 
