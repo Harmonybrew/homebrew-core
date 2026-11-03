@@ -6,6 +6,10 @@ class Mad < Formula
   license "GPL-2.0-or-later"
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac8d92a5faa66ef9cde25d2868ff30532e0691bc620b7bd550b7d2f83ce4e1ea"
+  end
+
   depends_on "cmake" => :build
 
   deny_network_access!
