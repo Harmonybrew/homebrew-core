@@ -10,6 +10,10 @@ class Libptytty < Formula
     regex(/href=.*?libptytty[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "85a97583a1b1ed657356faaaa183f08a84da91abc8aa2592e129ba9f5f1007a2"
+  end
+
   depends_on "cmake" => :build
 
   deny_network_access!
