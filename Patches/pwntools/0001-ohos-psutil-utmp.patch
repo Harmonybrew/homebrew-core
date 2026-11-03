@@ -1,0 +1,48 @@
+--- a/psutil/arch/posix/users.c
++++ b/psutil/arch/posix/users.c
+@@ -10,19 +10,33 @@
+ #include <Python.h>
+ #include <string.h>
+ 
++// OHOS only provides the legacy utmp API and its <utmpx.h> does not declare
++// the getutxent/setutxent/endutxent family, so use <utmp.h> there.
++#if defined(__OHOS__)
++#include <utmp.h>
++#else
+ #include <utmpx.h>
++#endif
+ 
+ 
+ static void
+ setup() {
+     UTXENT_MUTEX_LOCK();
++#if defined(__OHOS__)
++    setutent();
++#else
+     setutxent();
++#endif
+ }
+ 
+ 
+ static void
+ teardown() {
++#if defined(__OHOS__)
++    endutent();
++#else
+     endutxent();
++#endif
+     UTXENT_MUTEX_UNLOCK();
+ }
+ 
+@@ -42,7 +56,11 @@
+ 
+     setup();
+ 
++#if defined(__OHOS__)
++    while ((ut = getutent()) != NULL) {
++#else
+     while ((ut = getutxent()) != NULL) {
++#endif
+         if (ut->ut_type != USER_PROCESS)
+             continue;
+         py_tuple = NULL;
