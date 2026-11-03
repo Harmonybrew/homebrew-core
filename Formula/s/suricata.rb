@@ -12,6 +12,10 @@ class Suricata < Formula
     regex(/href=.*?suricata[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f30ec70b39806233f47c692183f49dcd3aedb91c07a43b090638512d527bb59f"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "jansson"
