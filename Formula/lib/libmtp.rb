@@ -5,6 +5,10 @@ class Libmtp < Formula
   sha256 "74a2b6e8cb4a0304e95b995496ea3ac644c29371649b892b856e22f12a0bdeed"
   license "LGPL-2.1-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "14f90cd17c5c06f39abf594740751de61e6dcea0f655de05d5bd7ee98a6031da"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "libusb"
 
