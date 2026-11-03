@@ -13,8 +13,8 @@ class Lua < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "74e97f87e617309435d159d3e47a3ce66a0475c5f460a96ab6ee0342f802d385"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b89312792044d592d585f3a749bf26531eb9f20f226b9e9f9c99c93b73a307b"
   end
 
   # Be sure to build a dylib, or else runtime modules will pull in another static copy of liblua = crashy
@@ -31,6 +31,10 @@ class Lua < Formula
     # when making a shared object; recompile with -fPIC
     # See https://www.linuxfromscratch.org/blfs/view/cvs/general/lua.html
     ENV.append_to_cflags "-fPIC" if OS.linux?
+
+    # OpenHarmony's linker uses namespaced symbol resolution: dlopen'ed C modules
+    # cannot resolve symbols back into liblua, so mark it DF_1_GLOBAL.
+    ENV.append "LDFLAGS", "-Wl,-z,global" if OS.ohos?
 
     # Substitute formula prefix in `src/Makefile` for install name (dylib ID) from our patch
     inreplace "src/Makefile", "@OPT_LIB@", opt_lib if OS.mac?
