@@ -8,6 +8,10 @@ class Aqtinstall < Formula
   license "MIT"
   head "https://github.com/miurahr/aqtinstall.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "895452be947010d6d762d38c23d5d415b98fb2b199b1ec2d873ee7f3bf785448"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "python@3.15"
 
