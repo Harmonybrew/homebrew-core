@@ -6,6 +6,10 @@ class Selene < Formula
   license "MPL-2.0"
   head "https://github.com/Kampfkarren/selene.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "08adde09609e40076c0fb6ac2be5a00a54212abc0d4df464f330cce13194d280"
+  end
+
   depends_on "rust" => :build
 
   if OS.ohos?
