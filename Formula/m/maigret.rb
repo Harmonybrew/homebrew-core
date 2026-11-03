@@ -8,6 +8,10 @@ class Maigret < Formula
   license "MIT"
   head "https://github.com/soxoj/maigret.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d02e66d6097983703247ecb6af344523091a3e5fd103e536adc55788b516db4"
+  end
+
   depends_on "cmake" => :build # for pycares
   depends_on "rust" => :build
   depends_on "certifi" => :no_linkage
