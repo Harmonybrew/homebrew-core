@@ -9,6 +9,10 @@ class Libnetworkit < Formula
     formula "networkit"
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f34b0c176f912b8a8cfce5f43b9453ed0a34df211fb0e39b0cbb830ac6e5696"
+  end
+
   depends_on "cmake" => :build
 
   if OS.ohos?
