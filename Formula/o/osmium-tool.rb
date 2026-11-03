@@ -5,6 +5,10 @@ class OsmiumTool < Formula
   sha256 "e629d2f3e500ffa5df6f1b1689161ab3dea3a82f66beec2b453a74b8d782f949"
   license "GPL-3.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6559b7266b0fa4dc1fe5910b53b02e494ccd05008982c4146100cb14b67eb9f7"
+  end
+
   depends_on "cmake" => :build
   depends_on "libosmium" => :build
   depends_on "nlohmann-json" => :build
