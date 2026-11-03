@@ -6,6 +6,10 @@ class PySpy < Formula
   license "MIT"
   head "https://github.com/benfred/py-spy.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b881d6ff1a0b1224646c334991a14d165ff01ff445fdf0c04173b2779b634b93"
+  end
+
   depends_on "rust" => :build
 
   on_linux do
