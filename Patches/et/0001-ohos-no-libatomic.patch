@@ -1,0 +1,17 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -376,8 +376,13 @@
+     ZLIB::ZLIB
+     util
+     resolv
+-    atomic
+   )
++  # OpenHarmony's musl toolchain does not ship a standalone libatomic and
++  # the compiler's builtins already provide the atomics used here, so only
++  # link libatomic on other Unix systems.
++  if(NOT OHOS)
++    list(APPEND CORE_LIBRARIES atomic)
++  endif()
+   # stdc++fs was a separate library for <filesystem> in GCC 8 and earlier.
+   # Starting with GCC 9, filesystem support is part of libstdc++ proper, and
+   # the separate -lstdc++fs was removed entirely in GCC 15.
