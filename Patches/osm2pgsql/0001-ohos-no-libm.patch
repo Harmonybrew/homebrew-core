@@ -1,0 +1,15 @@
+--- a/cmake/FindLuaJIT.cmake	2026-10-31 07:31:09.333839971 +0000
++++ b/cmake/FindLuaJIT.cmake	2026-10-31 07:31:09.359840399 +0000
+@@ -36,7 +36,11 @@
+ 
+ if(LUAJIT_LIBRARY)
+   # include the math library for Unix
+-  if(UNIX AND NOT APPLE)
++  if(OHOS)
++    # OHOS's musl libc provides the math functions in libc; there is no
++    # separate libm.so, so keep LUAJIT_LIBRARIES free of a NOTFOUND entry.
++    set( LUAJIT_LIBRARIES "${LUAJIT_LIBRARY}" CACHE STRING "LuaJIT Libraries")
++  elseif(UNIX AND NOT APPLE)
+     find_library(LUA_MATH_LIBRARY m)
+     set( LUAJIT_LIBRARIES "${LUAJIT_LIBRARY};${LUA_MATH_LIBRARY}" CACHE STRING "LuaJIT Libraries")
+   # For Windows and Mac, don't need to explicitly include the math library
