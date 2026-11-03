@@ -5,6 +5,10 @@ class Diamond < Formula
   sha256 "a9cc37bd955fa7ed25447278a0b4f97e7036a9abd64f60e6565a56c28219c54c"
   license "GPL-3.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c581aea36788d71d1f3533a56c1855bfd40e5828398145ab9b2191d47fcd777"
+  end
+
   depends_on "cmake" => :build
 
   uses_from_macos "sqlite"
