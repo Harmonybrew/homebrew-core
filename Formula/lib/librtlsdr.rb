@@ -7,6 +7,10 @@ class Librtlsdr < Formula
   compatibility_version 1
   head "https://git.osmocom.org/rtl-sdr", using: :git, branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0227aa008a74c4de7ecd69921f97d3a1c89a86831169cd5991433faf5744814"
+  end
+
   # OpenHarmony's musl-based libc does not implement pthread_cancel(), which
   # rtl_adsb uses on exit. Wake the demod thread instead of cancelling it.
   if OS.ohos?
