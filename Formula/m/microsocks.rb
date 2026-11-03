@@ -6,6 +6,10 @@ class Microsocks < Formula
   license "MIT"
   head "https://github.com/rofl0r/microsocks.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "be14c07ec85305896226cb190d069c99dfdd25dfb2a77ba02da93ab82a2c4fba"
+  end
+
   if OS.ohos?
     # OHOS: musl libc needs a larger stack for getaddrinfo() during the SOCKS
     # handshake; the generic 16 KiB thread stack overflows and crashes.
