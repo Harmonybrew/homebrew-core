@@ -17,6 +17,10 @@ class Luacheck < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c25502ae9e360fa96b21ddf199800c20812b000e0d289d5693b6c832eda45c6c"
+  end
+
   depends_on "luarocks" => :build
   depends_on "lua"
 
