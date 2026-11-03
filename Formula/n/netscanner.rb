@@ -6,6 +6,10 @@ class Netscanner < Formula
   license "MIT"
   head "https://github.com/Chleba/netscanner.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "81d2ef6e29532546a4222bdc5278f5094c40dce2a6b57b1b27af6d9f5a96912e"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
