@@ -11,6 +11,10 @@ class OrTools < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "526a0e1b3c841fadb7d342447cd78b9055b67a904653c4556a59a5ba465891a1"
+  end
+
   depends_on "cmake" => [:build, :test]
   depends_on "pkgconf" => [:build, :test]
   depends_on "abseil"
