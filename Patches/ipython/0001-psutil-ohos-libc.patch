@@ -1,0 +1,16 @@
+--- a/psutil/arch/posix/users.c
++++ b/psutil/arch/posix/users.c
+@@ -11,6 +11,13 @@
+ #include <string.h>
+ 
+ #include <utmpx.h>
++#if defined(__OHOS__)
++// OHOS's musl libc only exports the legacy utmp entry points.
++#include <utmp.h>
++#define setutxent setutent
++#define getutxent getutent
++#define endutxent endutent
++#endif
+ 
+ 
+ static void
