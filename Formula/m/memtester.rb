@@ -12,6 +12,10 @@ class Memtester < Formula
     regex(/href=.*?memtester[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b9497bd31654bb05e7c54f4011fae05131cc3fb1fa8a88b9acf64f5be51cb40b"
+  end
+
   def install
     inreplace "Makefile" do |s|
       s.change_make_var! "INSTALLPATH", prefix
