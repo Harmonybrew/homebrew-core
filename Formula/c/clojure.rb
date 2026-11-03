@@ -12,6 +12,10 @@ class Clojure < Formula
     regex(/url ".*?clojure-tools-v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ecfd6ec152cbdbefe492adfe9613b3d1451b9ec6ee08a6332444d20c6a1863f"
+  end
+
   depends_on "openjdk"
   depends_on "rlwrap"
 
