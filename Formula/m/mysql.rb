@@ -14,8 +14,8 @@ class Mysql < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fab02470a9bcb01c0a4c3e9b0eac20c27d5ac366e6aedf57e0938d3a37891401"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e326c015f4031bc43bbd84e68067e9afdf192db738acee9bcd94ce77805f0dc3"
   end
 
   depends_on "bison" => :build
@@ -51,11 +51,7 @@ class Mysql < Formula
     depends_on "libtirpc"
   end
 
-  if OS.ohos?
-    conflicts_with "mariadb", because: "both install the same binaries"
-  else
-    conflicts_with "mariadb", "percona-server", because: "both install the same binaries"
-  end
+  conflicts_with "mariadb", "percona-server", because: "both install the same binaries"
 
   fails_with :gcc do
     version "12"
