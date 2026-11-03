@@ -6,6 +6,10 @@ class Rtl433 < Formula
   license "GPL-2.0-or-later"
   head "https://github.com/merbanan/rtl_433.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "02085fccc7ab01e7247fc97e4b924044144a3586bf023741f34b1ded8484f089"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "librtlsdr"
