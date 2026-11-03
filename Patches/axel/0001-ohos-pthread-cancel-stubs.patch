@@ -1,0 +1,31 @@
+--- a/compat-android.h
++++ b/compat-android.h
+@@ -62,4 +62,27 @@
+ 	PTHREAD_CANCEL_ASYNCHRONOUS,
+ };
+ 
+-#endif /* !defined(AXEL_COMPAT_ANDROID) && defined(__ANDROID__) */
++#elif !defined(AXEL_COMPAT_ANDROID) && defined(__OHOS__)
++/*
++ * OpenHarmony is musl-based and, like Android, does not provide the POSIX
++ * thread cancellation APIs.  Reuse the Android stubs; <pthread.h> already
++ * defines the PTHREAD_CANCEL_* constants, so only the functions are needed.
++ */
++inline static
++int pthread_cancel(pthread_t h) {
++	return pthread_kill(h, 0);
++}
++
++inline static
++int pthread_setcancelstate(int state, int *oldstate)
++{
++	return 0;
++}
++
++inline static
++int pthread_setcanceltype(int type, int *oldtype)
++{
++	return 0;
++}
++
++#endif /* !defined(AXEL_COMPAT_ANDROID) && (defined(__ANDROID__) || defined(__OHOS__)) */
