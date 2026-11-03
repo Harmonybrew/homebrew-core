@@ -6,6 +6,10 @@ class Pkgx < Formula
   license "Apache-2.0"
   head "https://github.com/pkgxdev/pkgx.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba863a4eaa62430bcb9fb1a11e6846d8bda08769aa7a681876c7f3b16dabaecd"
+  end
+
   depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
