@@ -6,6 +6,10 @@ class Mailutils < Formula
   sha256 "5e305de7fcf2f744c8b210f1cfe904d49842bfc6d13a913031ec4dbf0c669c54"
   license "GPL-3.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "033921ecb6871c12980c67f806ebac30742d365d7dffd7361f95028279fef63a"
+  end
+
   if OS.ohos?
     # OHOS's musl libc does not provide getpass(3), so use mailutils' own
     # stream-based password reader in popauth.
