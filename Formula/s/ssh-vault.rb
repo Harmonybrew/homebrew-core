@@ -8,6 +8,10 @@ class SshVault < Formula
 
   no_autobump! because: :bumped_by_upstream
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8293d972c2afdb554a941c52e86d72aecb18be1ae17697b652f5aa4abbec1e04"
+  end
+
   depends_on "cmake" => :build if OS.ohos?
   depends_on "rust" => :build
 
