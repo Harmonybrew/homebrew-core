@@ -1,0 +1,61 @@
+--- a/lib/monkey/include/monkey/mk_clock.h	2026-10-29 21:00:41.964066801 +0000
++++ b/lib/monkey/include/monkey/mk_clock.h	2026-10-29 21:00:42.025067800 +0000
+@@ -41,6 +41,10 @@
+ struct mk_clock_context {
+     pthread_t mk_clock_tid;
+ 
++#if defined(__OHOS__)
++    volatile int mk_clock_stop;
++#endif
++
+     time_t log_current_utime;
+     time_t monkey_init_time;
+ 
+--- a/lib/monkey/mk_server/mk_clock.c	2026-10-29 21:00:41.966066834 +0000
++++ b/lib/monkey/mk_server/mk_clock.c	2026-10-29 21:00:42.026067817 +0000
+@@ -109,12 +109,18 @@
+     struct mk_server *server = data;
+ 
+     mk_utils_worker_rename("monkey: clock");
++#if !defined(__OHOS__)
+     pthread_setcancelstate(PTHREAD_CANCEL_ENABLE, NULL);
+     pthread_setcanceltype(PTHREAD_CANCEL_ASYNCHRONOUS, NULL);
++#endif
+ 
+     server->clock_context->mk_clock_tid = pthread_self();
+ 
++#if defined(__OHOS__)
++    while (!server->clock_context->mk_clock_stop) {
++#else
+     while (1) {
++#endif
+         cur_time = time(NULL);
+ 
+         if(cur_time != ((time_t)-1)) {
+@@ -129,7 +135,15 @@
+ 
+ void mk_clock_exit(struct mk_server *server)
+ {
++#if defined(__OHOS__)
++    /*
++     * There is no pthread_cancel() on OHOS.  Ask the clock thread to leave
++     * its loop and wait for it instead.
++     */
++    server->clock_context->mk_clock_stop = 1;
++#else
+     pthread_cancel(server->clock_context->mk_clock_tid);
++#endif
+     pthread_join(server->clock_context->mk_clock_tid, NULL);
+ 
+     mk_mem_free(server->clock_context->header_time_buffers[0]);
+@@ -149,6 +163,10 @@
+         return;
+     }
+ 
++#if defined(__OHOS__)
++    server->clock_context->mk_clock_stop = 0;
++#endif
++
+     /* Time when monkey was started */
+     server->clock_context->monkey_init_time = time(NULL);
+ 
