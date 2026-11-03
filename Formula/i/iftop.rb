@@ -15,6 +15,10 @@ class Iftop < Formula
     regex(/href=.*?iftop[._-]v?(\d+(?:\.\d+)+(?:pre\d+)?)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a3ebeb1149050654ec157c7e576ceb26988f2f89325b4718c5f9814977b3edc3"
+  end
+
   head do
     url "https://code.blinkace.com/pdw/iftop.git", branch: "master"
     depends_on "autoconf" => :build
