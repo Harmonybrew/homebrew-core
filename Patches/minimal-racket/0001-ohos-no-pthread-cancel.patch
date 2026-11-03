@@ -1,0 +1,15 @@
+--- a/src/rktio/rktio_platform.h
++++ b/src/rktio/rktio_platform.h
+@@ -53,6 +53,12 @@
+ #  define NO_PTHREAD_CANCEL
+ # endif
+ 
++# ifdef __OHOS__
++/* OHOS's musl-based libc does not implement pthread_cancel() or
++   pthread_setcanceltype(), so use the regular blocking open path. */
++#  define NO_PTHREAD_CANCEL
++# endif
++
+ #endif
+ 
+   /********************* NetBSD ***********************/
