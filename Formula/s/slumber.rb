@@ -6,6 +6,10 @@ class Slumber < Formula
   license "MIT"
   head "https://github.com/LucasPickering/slumber.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "98ef4ad350b4e88e3daf9273b7a5ee0321c80d0c73ee850ccba54853470f1b8a"
+  end
+
   depends_on "cmake" => :build if OS.ohos?
   depends_on "rust" => :build
 
