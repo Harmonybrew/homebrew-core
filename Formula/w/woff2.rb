@@ -5,6 +5,10 @@ class Woff2 < Formula
   sha256 "add272bb09e6384a4833ffca4896350fdb16e0ca22df68c0384773c67a175594"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ef5e7e79d2332695e012a0f39587dfea0eea288dbf43711f4b1524c7193dd0c"
+  end
+
   depends_on "cmake" => :build
   # OHOS: toybox `file` reports "TrueType font" instead of GNU file's
   # "TrueType font data"; use GNU file for the test assertion.
