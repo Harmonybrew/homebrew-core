@@ -6,6 +6,10 @@ class Afflib < Formula
   license all_of: [
     "BSD-4-Clause", # AFFLIB 2.0a14 and before
     :public_domain, # contributions after 2.0a14
+
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c87d93e8cebd67bf53602ef2cf35cd789234dbf53e6545ac1f2ced624ccf5dfa"
+  end
   ]
 
   depends_on "autoconf" => :build
