@@ -8,6 +8,10 @@ class Bzt < Formula
   license "Apache-2.0"
   head "https://github.com/Blazemeter/taurus.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f38f84c4c5b90b066e90d627c099c42b20680e8d9fbd6ac5d2b07d6a5374c3f2"
+  end
+
   depends_on "cmake" => :build
   depends_on "ninja" => :build
   depends_on "rust" => :build
