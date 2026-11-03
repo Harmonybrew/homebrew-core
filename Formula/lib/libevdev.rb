@@ -5,6 +5,10 @@ class Libevdev < Formula
   sha256 "5a0966c7110648665983848bad696c7acba614a2160d2865d535397101007332"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5cc603b28b44acb8150fff969d65944fea15d69374b17534aa3f9e71d544599"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "python@3.15" => :build
   depends_on :linux
