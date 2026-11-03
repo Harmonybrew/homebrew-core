@@ -1,0 +1,11 @@
+--- a/src/postgres/include/port/pg_bitutils.h
++++ b/src/postgres/include/port/pg_bitutils.h
+@@ -303,7 +303,7 @@
+  * them (as indicated by __ARM_NEON).  As in simd.h, we assume that all
+  * available 64-bit hardware has Neon support.
+  */
+-#if defined(__aarch64__) && defined(__ARM_NEON)
++#if defined(__aarch64__) && defined(__ARM_NEON) && !defined(__OHOS__)
+ #define POPCNT_AARCH64 1
+ #endif
+ 

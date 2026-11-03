@@ -1,0 +1,33 @@
+--- a/src/pg_query.c
++++ b/src/pg_query.c
+@@ -34,7 +34,9 @@
+ 
+ #ifdef HAVE_PTHREAD
+ static pthread_key_t pg_query_thread_exit_key;
++static pthread_once_t pg_query_thread_exit_key_once = PTHREAD_ONCE_INIT;
+ static void pg_query_thread_exit(void *key);
++static void pg_query_thread_exit_key_init(void);
+ #endif
+ 
+ static __thread char *pg_query_lowest_stackaddr = NULL;
+@@ -52,7 +54,7 @@
+ 	SetDatabaseEncoding(PG_UTF8);
+ 
+ #ifdef HAVE_PTHREAD
+-	pthread_key_create(&pg_query_thread_exit_key, pg_query_thread_exit);
++	pthread_once(&pg_query_thread_exit_key_once, pg_query_thread_exit_key_init);
+ 	pthread_setspecific(pg_query_thread_exit_key, TopMemoryContext);
+ #endif
+ }
+@@ -86,6 +88,11 @@
+ }
+ 
+ #ifdef HAVE_PTHREAD
++static void pg_query_thread_exit_key_init(void)
++{
++	pthread_key_create(&pg_query_thread_exit_key, pg_query_thread_exit);
++}
++
+ static void pg_query_thread_exit(void *key)
+ {
+ 	MemoryContext context = (MemoryContext) key;
