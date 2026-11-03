@@ -6,6 +6,10 @@ class Whois < Formula
   license "GPL-2.0-or-later"
   head "https://github.com/rfc1036/whois.git", branch: "next"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ddefaf28429e0e3155f05b1162378d4b7db002a652ebefe27b09c01ed923b22a"
+  end
+
   keg_only :provided_by_macos
 
   depends_on "pkgconf" => :build
