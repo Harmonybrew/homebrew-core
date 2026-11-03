@@ -11,6 +11,10 @@ class Scip < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "55f1cb8fe83730feeb1c39975e306df10a61628c4a735f03edcceb8d2764a584"
+  end
+
   depends_on "cmake" => :build
   depends_on "papilo" => :build # for static libraries
   depends_on "soplex" => :build # for static libraries
