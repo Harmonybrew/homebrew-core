@@ -8,6 +8,10 @@ class Localstack < Formula
   license "Apache-2.0"
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7cccd9dde673fd590c4c01bbe4c390405726945dd9615545b4731ecdc2c56f8a"
+  end
+
   # Project got archived on 2026-03-23 per https://github.com/localstack/localstack/pull/13901
   deprecate! date: "2026-04-12", because: :unmaintained
   disable! date: "2027-04-12", because: :unmaintained
