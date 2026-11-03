@@ -1,0 +1,74 @@
+--- a/tools/omusrmsg.c	2026-10-20 15:47:58.356890714 +0000
++++ b/tools/omusrmsg.c	2026-10-30 09:10:21.528652598 +0000
+@@ -40,7 +40,12 @@
+ #include <signal.h>
+ #include <ctype.h>
+ #include <sys/param.h>
+-#ifdef HAVE_UTMPX_H
++/*
++ * OHOS is musl-based: its <utmpx.h> defines the struct but not the utmp
++ * accessors, which are only declared by <utmp.h>.  Keep using the utmp
++ * branch there so getutent()/setutent() have prototypes.
++ */
++#if defined(HAVE_UTMPX_H) && !defined(__OHOS__)
+     #include <utmpx.h>
+     #define STRUCTUTMP struct utmpx
+     #define UTNAME ut_user
+--- a/tools/omfwd.c	2026-10-20 15:47:58.356890714 +0000
++++ b/tools/omfwd.c	2026-10-30 09:10:24.409700014 +0000
+@@ -554,12 +554,26 @@
+         ABORT_FINALIZE(RS_RET_INTERNAL_ERROR);
+     }
+     #else
++    #ifdef __OHOS__
++    /*
++     * OHOS's musl resolver keeps its state private and does not export the
++     * global _res variable.  Allocate a private state for the option
++     * overrides; the legacy res_query() path below already uses the
++     * process-global resolver configuration.
++     */
++    CHKmalloc(*pres = (res_state)calloc(1, sizeof(struct __res_state)));
++    if (res_init() != 0) {
++        LogError(0, RS_RET_INTERNAL_ERROR, "omfwd: failed to init resolver state: %s", strerror(errno));
++        ABORT_FINALIZE(RS_RET_INTERNAL_ERROR);
++    }
++    #else
+     if (res_init() != 0) {
+         LogError(0, RS_RET_INTERNAL_ERROR, "omfwd: failed to init resolver state: %s", strerror(errno));
+         ABORT_FINALIZE(RS_RET_INTERNAL_ERROR);
+     }
+     *pres = &_res;
+     #endif
++    #endif
+ 
+ finalize_it:
+     RETiRet;
+--- a/runtime/rsyslog.h	2026-10-20 15:47:58.259890903 +0000
++++ b/runtime/rsyslog.h	2026-10-30 09:12:22.479643187 +0000
+@@ -101,6 +101,26 @@
+ 
+ #include <pthread.h>
+ #include <string.h>
++#ifdef __OHOS__
++    #include <signal.h>
++    /*
++     * OHOS's musl libc does not implement pthread cancellation.  The runtime
++     * already uses SIGTTIN as its cooperative thread-termination signal, so
++     * route cancellation requests through that signal.  Cancellation state
++     * is not tracked because no cancellation points exist on this platform.
++     */
++    #define pthread_cancel(thrd) pthread_kill((thrd), SIGTTIN)
++    static inline int pthread_setcancelstate(int state, int *oldstate) {
++        (void)state;
++        if (oldstate != NULL) *oldstate = PTHREAD_CANCEL_ENABLE;
++        return 0;
++    }
++    static inline int pthread_setcanceltype(int type, int *oldtype) {
++        (void)type;
++        if (oldtype != NULL) *oldtype = PTHREAD_CANCEL_DEFERRED;
++        return 0;
++    }
++#endif
+ #include "compat/asprintf.h"
+ #include "typedefs.h"
+ 
