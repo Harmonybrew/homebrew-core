@@ -13,6 +13,10 @@ class Keychain < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe1fd13ad844ebab9495f493f48c03c6bf717d4e9a0f049246a531be3f8d96bc"
+  end
+
   # OpenHarmony base images do not ship ssh-agent(1), which keychain needs at runtime.
   depends_on "openssh" if OS.ohos?
   depends_on "python@3.15"
