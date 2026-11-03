@@ -11,6 +11,10 @@ class ManDb < Formula
     regex(/href=.*?man-db[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b9bece1d19ceb10e7b20ac63ca50c9e4b0dd6617a16461237da53596bff8009"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "groff"
   depends_on "libpipeline"
