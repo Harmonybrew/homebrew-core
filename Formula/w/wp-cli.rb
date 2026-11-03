@@ -10,6 +10,10 @@ class WpCli < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1c12a030c7b6e5b07d308490505f86b871ecffdf5f940c1caebe0556557a0db"
+  end
+
   depends_on "php"
 
   # Keg-relocation breaks the formula when it replaces `/usr/local` with a non-default prefix
