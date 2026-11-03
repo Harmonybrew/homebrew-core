@@ -5,6 +5,10 @@ class Axel < Formula
   sha256 "938ee7c8c478bf6fcc82359bbf9576f298033e8b13908e53e3ea9c45c1443693"
   license "GPL-2.0-or-later" => { with: "cryptsetup-OpenSSL-exception" }
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a90e7040f8588d04485971be0006d14ed6a66b1523a937d869e083e410d5929f"
+  end
+
   head do
     url "https://github.com/axel-download-accelerator/axel.git", branch: "master"
 
