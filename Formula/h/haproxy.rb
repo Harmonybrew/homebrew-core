@@ -10,6 +10,10 @@ class Haproxy < Formula
     regex(/href=.*?haproxy[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "51ffaed35f6c64b12d9098961b324fed0e36a956ed2eb84738188349a4a9ed9f"
+  end
+
   depends_on "openssl@4"
   depends_on "pcre2"
 
