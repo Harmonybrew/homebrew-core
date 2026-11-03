@@ -1,0 +1,11 @@
+diff --git a/src/util/io/zlib_bridge.cpp b/src/util/io/zlib_bridge.cpp
+--- a/src/util/io/zlib_bridge.cpp
++++ b/src/util/io/zlib_bridge.cpp
+@@ -20,6 +20,7 @@
+ #include <string.h>
+ #include <errno.h>
+ #include <limits>
++#include <string>
+ #include "compressor.h"
+ 
+ ZlibDecompressor::ZlibDecompressor() {

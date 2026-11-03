@@ -1,0 +1,21 @@
+diff --git a/src/search/seed_array/seed_iterator.h b/src/search/seed_array/seed_iterator.h
+--- a/src/search/seed_array/seed_iterator.h
++++ b/src/search/seed_array/seed_iterator.h
+@@ -164,7 +164,7 @@
+ 		}
+ 	};
+ 	std::vector<Kmer> data_;
+-	std::vector<Kmer>::const_iterator it_;
++	typename std::vector<Kmer>::const_iterator it_;
+ };
+ 
+ /* Computes the spaced seed of a window by masking instead of by gathering the letters of
+@@ -323,7 +323,7 @@
+ 		}
+ 	};
+ 	std::vector<Kmer> data_;
+-	std::vector<Kmer>::const_iterator it_;
++	typename std::vector<Kmer>::const_iterator it_;
+ };
+ 
+ template<int L, uint64_t B, typename Filter>
