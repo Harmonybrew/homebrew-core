@@ -1,0 +1,16 @@
+diff --git a/src/nlmsg.c b/src/nlmsg.c
+--- a/src/nlmsg.c
++++ b/src/nlmsg.c
+@@ -19,10 +19,10 @@
+ #define __aligned_le64 __le64 __attribute__((aligned(8)))
+ #endif
+ 
+-#include <linux/netfilter/nfnetlink_queue.h>
+-
+ #include <libnetfilter_queue/libnetfilter_queue.h>
+ 
++#include <linux/netfilter/nfnetlink_queue.h>
++
+ #include "internal.h"
+ 
+ /**
