@@ -5,6 +5,10 @@ class Jless < Formula
   sha256 "43527a78ba2e5e43a7ebd8d0da8b5af17a72455c5f88b4d1134f34908a594239"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d3d4644ef2ec9538c474e7fa147a383d03d7967edb39ae671dae2c2fe37b94f"
+  end
+
   depends_on "rust" => :build
 
   uses_from_macos "python" => :build # for xcb < 0.10.0
