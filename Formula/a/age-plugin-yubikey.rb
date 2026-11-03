@@ -6,6 +6,10 @@ class AgePluginYubikey < Formula
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/str4d/age-plugin-yubikey.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "689cdbd4b0e73038a960739485a9e79b008fcd0371d0d10c37df0dc01bcd6918"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
