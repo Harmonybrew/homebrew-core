@@ -5,6 +5,10 @@ class Et < Formula
   sha256 "6c1eacb22f3465af8edcdd814318e5e23a4cf3b8fc2e50a2525d2b2b3bf44016"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8e54c2b4374bac771a1f3560e3dd450d975ef1305fbdc3e80d6431b0385a01f"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "abseil"
