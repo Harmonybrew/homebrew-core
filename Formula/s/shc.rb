@@ -6,6 +6,10 @@ class Shc < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/neurobin/shc.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "43407af6e8185e74c8b3b5de89066b2c513579f74b7c36daee4885878265fed6"
+  end
+
   if OS.ohos?
     # OpenHarmony's /bin/sh (mksh) treats an argv[0] whose basename is "test"
     # as its test builtin, which breaks shc's self-reexec step for wrappers
