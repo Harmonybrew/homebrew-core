@@ -5,6 +5,10 @@ class Lit < Formula
   sha256 "74f38863e22900e8203a5482e01f4a4f15b6bef4d36d6193483a8c76d95e5109"
   license "Apache-2.0" => { with: "LLVM-exception" }
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d1fcbd10988679f0291b1c21995433fdcbb01dc7bfeff21e79434c9da8740a7"
+  end
+
   depends_on "llvm" => :test
   depends_on "python@3.15"
 
