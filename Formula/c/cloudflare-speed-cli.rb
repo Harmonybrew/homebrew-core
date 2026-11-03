@@ -6,6 +6,10 @@ class CloudflareSpeedCli < Formula
   license "GPL-3.0-only"
   head "https://github.com/kavehtehrani/cloudflare-speed-cli.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "96fdc80ae011455d6c05afd0bd75e85cfa86051cdefaaa93c6ab4724c8f3648d"
+  end
+
   depends_on "cmake" => :build if OS.ohos?
   depends_on "rust" => :build
 
