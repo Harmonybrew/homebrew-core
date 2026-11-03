@@ -6,6 +6,10 @@ class Libpathrs < Formula
   license any_of: ["MPL-2.0", "LGPL-3.0-or-later"]
   head "https://github.com/cyphar/libpathrs.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4a887936fc6ab9b90bbf4f9c14e653b8cf66d666dd53fe37f09183c5af8823b"
+  end
+
   depends_on "lld" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
