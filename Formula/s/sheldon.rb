@@ -13,6 +13,10 @@ class Sheldon < Formula
     patch :DATA
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cb88c74fec98c2c742c51f8633a90140aca2efe9fecded9d7148cbdac250eeff"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "libgit2"
