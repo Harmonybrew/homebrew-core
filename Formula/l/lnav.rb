@@ -10,6 +10,10 @@ class Lnav < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6cb6c09ad118b638c7ceaa0b6ed15b37475fd4b635a5e04641c1d688db92a5a0"
+  end
+
   head do
     url "https://github.com/tstack/lnav.git", branch: "master"
 
