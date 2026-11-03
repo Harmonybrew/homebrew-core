@@ -5,6 +5,10 @@ class Alda < Formula
   sha256 "ff99d01029f081cd8f180ddc4cad06732b4d32f6817f5f8ceb73c96b7741f01b"
   license "EPL-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "491079e51ffe2103c969b5844caa800732b9a6d98015210f1bcae24bf3ddbe42"
+  end
+
   depends_on "go" => :build
   # Issue ref: https://github.com/alda-lang/alda/issues/510
   depends_on "gradle@8" => :build
