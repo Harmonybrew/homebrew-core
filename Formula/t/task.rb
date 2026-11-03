@@ -12,6 +12,10 @@ class Task < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec7067e1365921a7ce77d8de5cb2a1120be99a71ac601d3ce7a426d488198b49"
+  end
+
   depends_on "cmake" => :build
   depends_on "corrosion" => :build
   depends_on "rust" => :build
