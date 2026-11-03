@@ -10,6 +10,10 @@ class Ntl < Formula
     regex(/href=.*?ntl[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "482f964d33bc043c7e3d38421377c5736f88fecddac9c52fefa8459959115d80"
+  end
+
   depends_on "gmp"
 
   def install
