@@ -11,6 +11,10 @@ class Apkeep < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0954a17cdd624424fa4a77f1e0c60f3aa72d9b921d10bb0b6eebeb48bdb055c1"
+  end
+
   depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
