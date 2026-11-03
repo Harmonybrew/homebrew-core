@@ -11,6 +11,10 @@ class Clinfo < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "24c8a8a8a7d58aab4f1b222c0e3000e0f910dc3cbab2972822187b2ab6801246"
+  end
+
   on_linux do
     depends_on "opencl-headers" => :build
     depends_on "opencl-icd-loader"
