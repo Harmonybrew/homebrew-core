@@ -1,0 +1,14 @@
+diff --git a/examples/pathutils.c b/examples/pathutils.c
+--- a/examples/pathutils.c
++++ b/examples/pathutils.c
+@@ -132,9 +132,9 @@ find_filetype (const char * filename)
+   char *ptype;
+   LIBMTP_filetype_t filetype;
+ 
+-#ifdef __WIN32__
++#if defined(__WIN32__) || defined(__OHOS__)
+   ptype = strrchr(filename, '.');
+ #else
+   ptype = rindex(filename,'.');
+ #endif
+   // This accounts for the case with a filename without any "." (period).
