@@ -7,6 +7,10 @@ class SstpClient < Formula
   version_scheme 1
   head "https://gitlab.com/sstp-project/sstp-client.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ef6390b3b8c899f1bdfa0f3b8c120632a389307ffeb141cff58e2804bea9db1"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "libevent"
   depends_on "openssl@4"
