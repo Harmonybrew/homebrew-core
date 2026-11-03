@@ -10,6 +10,10 @@ class Limine < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a11e94256c5cd8e0bcbb44c32d661a39d3e77df04e93c4700ce8c54735bb02be"
+  end
+
   # The reason to have LLVM and LLD as dependencies here is because building the
   # bootloader is essentially decoupled from building any other normal host program;
   # the compiler, LLVM tools, and linker are used similarly as any other generator
