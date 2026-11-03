@@ -6,6 +6,10 @@ class Pup < Formula
   license "Apache-2.0"
   head "https://github.com/DataDog/pup.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e498de7a54630248dfe72d44eb343b5d1928f6482bce1660ffc99191509dd5fb"
+  end
+
   depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
