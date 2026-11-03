@@ -13,8 +13,8 @@ class Lua < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "74e97f87e617309435d159d3e47a3ce66a0475c5f460a96ab6ee0342f802d385"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b89312792044d592d585f3a749bf26531eb9f20f226b9e9f9c99c93b73a307b"
   end
 
   # Be sure to build a dylib, or else runtime modules will pull in another static copy of liblua = crashy
