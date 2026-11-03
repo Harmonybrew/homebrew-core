@@ -11,6 +11,10 @@ class SoxNg < Formula
     regex(/^sox_ng[._-]v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26325546ed088011607235fb10f777bb2a51f6db4d2cd3f192712a43800576ac"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "flac"
   depends_on "lame"
