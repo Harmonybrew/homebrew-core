@@ -1,0 +1,29 @@
+class AgePluginYubikey < Formula
+  desc "Plugin for encrypting files with age and PIV tokens such as YubiKeys"
+  homepage "https://github.com/str4d/age-plugin-yubikey"
+  url "https://github.com/str4d/age-plugin-yubikey/archive/refs/tags/v0.5.1.tar.gz"
+  sha256 "51e4680ad7ad7f56535e4f3018531bd0196815659378709979617d4f17102700"
+  license any_of: ["Apache-2.0", "MIT"]
+  head "https://github.com/str4d/age-plugin-yubikey.git", branch: "main"
+
+  depends_on "pkgconf" => :build
+  depends_on "rust" => :build
+
+  uses_from_macos "pcsc-lite"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
+  def install
+    system "cargo", "install", *std_cargo_args
+  end
+
+  test do
+    ENV["LANG"] = "en_US.UTF-8"
+    assert_match "Let's get your YubiKey set up for age!",
+      shell_output("#{bin}/age-plugin-yubikey 2>&1", 1)
+  end
+end
