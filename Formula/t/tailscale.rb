@@ -12,6 +12,10 @@ class Tailscale < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "48c29b6f41ad66a5913c0e6f4c2c81b5f205a5d3102120c1223860930ead4cbd"
+  end
+
   depends_on "go" => :build
 
   # `test do` block runs tailscaled, which attempts network connections
