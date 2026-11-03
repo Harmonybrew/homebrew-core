@@ -5,6 +5,10 @@ class OpenSp < Formula
   sha256 "57f4898498a368918b0d49c826aa434bb5b703d2c3b169beb348016ab25617ce"
   license "X11"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "21535fdfb21bbb70a02f8cef8f2dc95dc0fe104d10f6c07583b0351d44cf36a6"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "docbook" => :build
