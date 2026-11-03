@@ -11,6 +11,10 @@ class Wcslib < Formula
     regex(/href=.*?wcslib[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d17f5b3fcf5700c36f45c456612cd9dc46d00c0f2addc837dbcf3bc99c53b1ce"
+  end
+
   depends_on "cfitsio"
 
   deny_network_access!
