@@ -1,0 +1,20 @@
+--- a/pop3d/popauth.c
++++ b/pop3d/popauth.c
+@@ -736,9 +736,17 @@
+       oldpass = mu_alloc (contents.mu_dsize + 1);
+       memcpy (oldpass, contents.mu_dptr, contents.mu_dsize);
+       oldpass[contents.mu_dsize] = 0;
++#ifdef __OHOS__
++      /* OHOS's musl libc does not provide getpass(3); use the
++	 stream-based helper from libmailutils instead. */
++      p = NULL;
++      if (mu_getpass (mu_strin, mu_strout, _("Old Password: "), &p) || !p)
++	return 1;
++#else
+       p = getpass (_("Old Password:"));
+       if (!p)
+ 	return 1;
++#endif
+       if (strcmp (oldpass, p))
+ 	{
+ 	  mu_error (_("Sorry"));
