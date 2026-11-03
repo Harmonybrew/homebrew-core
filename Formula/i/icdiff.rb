@@ -8,6 +8,10 @@ class Icdiff < Formula
   license "PSF-2.0"
   head "https://github.com/jeffkaufman/icdiff.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e37e0580dcddcd4db149ca1b72db46127546b3a92121a857b660fb0388701dc8"
+  end
+
   uses_from_macos "python"
 
   # OpenHarmony does not provide the `less` pager used by git-icdiff.
