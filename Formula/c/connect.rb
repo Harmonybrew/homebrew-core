@@ -11,6 +11,10 @@ class Connect < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d2107f75f1d3cc20d06e1ec853b1628825997747691794c99124d7cb4c4468a6"
+  end
+
   if OS.ohos?
     # OHOS's musl libc does not export the global resolver state (_res), so
     # reject the -R <nameserver> option instead of failing to compile.
