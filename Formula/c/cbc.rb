@@ -11,6 +11,10 @@ class Cbc < Formula
     regex(%r{^releases/v?(\d+(?:\.\d+)+)$}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ce524257644182bb730feac6c38b09f10db956a3fb4065ab2d7763cf0786b62"
+  end
+
   depends_on "pkgconf" => [:build, :test]
 
   depends_on "cgl"
