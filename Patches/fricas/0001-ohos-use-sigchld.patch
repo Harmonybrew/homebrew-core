@@ -1,0 +1,15 @@
+--- a/src/hyper/hyper.c
++++ b/src/hyper/hyper.c
+@@ -258,7 +258,12 @@
+ #if defined(BSDplatform) || defined(MACOSXplatform)
+         bsdSignal(SIGCHLD, sigcld_handler,RestartSystemCalls);
+ #else
++/* OHOS uses musl libc, which does not define the legacy SIGCLD alias. */
++#ifdef SIGCLD
+         bsdSignal(SIGCLD, sigcld_handler,RestartSystemCalls);
++#else
++        bsdSignal(SIGCHLD, sigcld_handler,RestartSystemCalls);
++#endif
+ #endif
+         bsdSignal(SIGINT, SIG_IGN,RestartSystemCalls);
+ 
