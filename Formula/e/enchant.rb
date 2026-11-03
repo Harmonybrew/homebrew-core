@@ -6,6 +6,10 @@ class Enchant < Formula
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff861f199e9868396e0b3b1d5b544cba698fb2a2d12b9cfee298015b8972ac27"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "aspell"
   depends_on "glib"
