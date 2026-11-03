@@ -11,6 +11,10 @@ class TaskwarriorTui < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "39632abb5ebdb0fa2058b58e143e28d6f86129120d4bff695b8bd5bc3ee36150"
+  end
+
   depends_on "pandoc" => :build
   depends_on "rust" => :build
   depends_on "task"
