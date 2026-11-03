@@ -11,6 +11,10 @@ class FluentBit < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "799ecd16e68664d774c553ff1502a0f5d254fb8404849b4291f89fbfc1f06a66"
+  end
+
   depends_on "bison" => :build
   depends_on "cmake" => :build
   depends_on "flex" => :build
