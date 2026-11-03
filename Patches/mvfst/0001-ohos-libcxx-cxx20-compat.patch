@@ -1,0 +1,61 @@
+diff --git a/ohos/libcxx_compat.h b/ohos/libcxx_compat.h
+new file mode 100644
+index 0000000..4dc8f5a
+--- /dev/null
++++ b/ohos/libcxx_compat.h
+@@ -0,0 +1,55 @@
++// OHOS SDK Clang 15 ships a libc++ that predates the C++20
++// std::lexicographical_compare_three_way algorithm.  Folly's
++// heap_vector_types.h and small_vector.h unconditionally call it, so provide
++// the standard implementation here and force-include this header when
++// building mvfst on OHOS.
++#pragma once
++
++#include <compare>
++#include <iterator>
++#include <type_traits>
++
++#if defined(__cplusplus) && __cplusplus >= 202002L
++namespace std {
++namespace __ohos_compat {
++template <class _CmpResult>
++constexpr bool __is_compare_category_v =
++    is_same_v<_CmpResult, weak_ordering> ||
++    is_same_v<_CmpResult, strong_ordering> ||
++    is_same_v<_CmpResult, partial_ordering>;
++} // namespace __ohos_compat
++
++template <class _InputIterator1, class _InputIterator2, class _Compare>
++constexpr auto lexicographical_compare_three_way(
++    _InputIterator1 __first1,
++    _InputIterator1 __last1,
++    _InputIterator2 __first2,
++    _InputIterator2 __last2,
++    _Compare __comp) -> decltype(__comp(*__first1, *__first2)) {
++  using _Result = decltype(__comp(*__first1, *__first2));
++  static_assert(__ohos_compat::__is_compare_category_v<_Result>,
++                "comparator must return a comparison category");
++  for (; __first1 != __last1 && __first2 != __last2; ++__first1, ++__first2) {
++    _Result __r = __comp(*__first1, *__first2);
++    if (__r != 0) {
++      return __r;
++    }
++  }
++  if (__first1 == __last1) {
++    return __first2 == __last2 ? strong_ordering::equal
++                               : strong_ordering::less;
++  }
++  return strong_ordering::greater;
++}
++
++template <class _InputIterator1, class _InputIterator2>
++constexpr auto lexicographical_compare_three_way(
++    _InputIterator1 __first1,
++    _InputIterator1 __last1,
++    _InputIterator2 __first2,
++    _InputIterator2 __last2) {
++  return ::std::lexicographical_compare_three_way(
++      __first1, __last1, __first2, __last2, ::std::compare_three_way{});
++}
++} // namespace std
++#endif
