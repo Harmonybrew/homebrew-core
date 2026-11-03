@@ -6,6 +6,10 @@ class Zizmor < Formula
   license "MIT"
   head "https://github.com/zizmorcore/zizmor.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "af97cca425afac951742ed664d6ec6241360689827a9b01acca21431e07713b2"
+  end
+
   # OHOS: aws-lc-sys (via reqwest's rustls backend) only builds through CMake,
   # so CMake is a real build dependency here.
   depends_on "cmake" => :build if OS.ohos?
