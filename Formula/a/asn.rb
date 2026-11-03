@@ -6,6 +6,10 @@ class Asn < Formula
   license "MIT"
   head "https://github.com/nitefood/asn.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cce0672cb72fdfd4d7fe08bffed80d6fade84db9d229d3ff073fee98c19b747d"
+  end
+
   depends_on "aha"
   depends_on "coreutils"
   depends_on "grepcidr"
