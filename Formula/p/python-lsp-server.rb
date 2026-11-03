@@ -8,6 +8,10 @@ class PythonLspServer < Formula
   license "MIT"
   head "https://github.com/python-lsp/python-lsp-server.git", branch: "develop"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "97cde4362b7bdaa464b9c7c858aaa2900f953f368db7b1397b0e748a8d691cc7"
+  end
+
   depends_on "rust" => :build
   depends_on "python@3.15"
 
