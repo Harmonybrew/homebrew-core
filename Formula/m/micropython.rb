@@ -5,6 +5,10 @@ class Micropython < Formula
   sha256 "d925a7c664e79a2bdf3dfcb285ba5e2237041cc35a0bd4ee573b6c5711efeca0"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d76027009ddf8e3ed986073788d100f0b54022537f271390244cabee855c758"
+  end
+
   # OpenHarmony's musl-based libc lacks pthread_cancel() and
   # pthread_setcanceltype(), so use the existing Android signal-based fallback.
   if OS.ohos?
