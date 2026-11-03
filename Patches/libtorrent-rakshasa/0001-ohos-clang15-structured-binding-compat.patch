@@ -1,0 +1,43 @@
+--- a/src/torrent/runtime/proxy_manager.cc
++++ b/src/torrent/runtime/proxy_manager.cc
+@@ -24,8 +24,12 @@
+     return clear_proxy();
+ 
+   auto schema           = net::parse_uri_scheme(url);
+-  auto [host, port]     = net::parse_uri_host_port(url);
+-  auto [user, password] = net::parse_uri_user_password(url);
++  auto host_port        = net::parse_uri_host_port(url);
++  auto user_password    = net::parse_uri_user_password(url);
++  auto host             = host_port.first;
++  auto port             = host_port.second;
++  auto user             = user_password.first;
++  auto password         = user_password.second;
+ 
+   // TODO: Verify there's no junk after the port number?
+ 
+--- a/src/data/hash_queue.cc
++++ b/src/data/hash_queue.cc
+@@ -136,7 +136,9 @@
+     };
+ 
+   while (true) {
+-    auto [hash_chunk, hash_value] = pop_next_fn();
++    auto done_chunk = pop_next_fn();
++    auto hash_chunk = done_chunk.first;
++    auto hash_value = std::move(done_chunk.second);
+ 
+     if (hash_chunk == nullptr)
+       break;
+--- a/src/net/listen.cc
++++ b/src/net/listen.cc
+@@ -136,7 +136,9 @@
+   if (bind_address->sa_family != AF_INET && bind_address->sa_family != AF_INET6)
+     throw input_error("Listening socket must be inet or inet6 address type");
+ 
+-  auto [listen_fd, listen_port] = listen_open_range(options, bind_address, device_name);
++  auto listen_result = listen_open_range(options, bind_address, device_name);
++  auto listen_fd     = std::get<0>(listen_result);
++  auto listen_port   = std::get<1>(listen_result);
+ 
+   if (listen_fd == -1) {
+     LT_LOG("failed to find a suitable listen port : options.last_port error : %s", system::errno_enum(errno));
