@@ -1,0 +1,21 @@
+--- a/include/linux/compiler.h	2026-10-30 16:31:54.913599909 +0000
++++ b/include/linux/compiler.h	2026-10-30 16:31:54.940600351 +0000
+@@ -3,6 +3,18 @@
+ #ifndef __LINUX_COMPILER_H
+ #define __LINUX_COMPILER_H
+ 
++/*
++ * libbpf's vendored linux/compiler.h shadows the libc UAPI header of the
++ * same name. OHOS UAPI headers (e.g. linux/keyctl.h) expect __user to be
++ * defined there, so provide the user-space definitions here.
++ */
++#ifndef __user
++#define __user
++#endif
++#ifndef __force
++#define __force
++#endif
++
+ #define likely(x)		__builtin_expect(!!(x), 1)
+ #define unlikely(x)		__builtin_expect(!!(x), 0)
+ 
