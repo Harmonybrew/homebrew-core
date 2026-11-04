@@ -7,6 +7,10 @@ class Wangle < Formula
   compatibility_version 1
   head "https://github.com/facebook/wangle.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b8a9d614a526b8e481cb3cf1bc0a37a3ed116095a9c063e2ec2f90aa325c38c6"
+  end
+
   depends_on "cmake" => [:build, :test]
   depends_on "libevent" => :build
   depends_on "double-conversion"
