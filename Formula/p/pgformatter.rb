@@ -5,6 +5,10 @@ class Pgformatter < Formula
   sha256 "563619e13294b3db55d7a98a761786024ea3609d007fa94654a69a7346b8fd67"
   license "PostgreSQL"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6569108083bb2b0af7ceeb9825d8b58ed7a44208c3f2ae6402a3983b2604b550"
+  end
+
   def install
     if OS.ohos?
       # The OHOS system Perl installs below its own /opt prefix and ships with
