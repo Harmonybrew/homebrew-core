@@ -10,6 +10,10 @@ class LibnetfilterQueue < Formula
     regex(/href=.*?libnetfilter_queue[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b56243e0cc96b563a28346a182e08fe9aecef0a7fbb90d9a7935b0d2b650e41"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "libmnl"
   depends_on "libnfnetlink"
