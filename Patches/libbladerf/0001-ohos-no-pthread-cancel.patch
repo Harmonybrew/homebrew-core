@@ -1,0 +1,19 @@
+--- a/host/common/include/thread.h
++++ b/host/common/include/thread.h
+@@ -97,7 +97,15 @@
+ #   define THREAD_CREATE(x,y,z) pthread_create(x, NULL, y, z)
+ #   define THREAD_SUCCESS 0
+ #   define THREAD_TIMEOUT ETIMEDOUT
+-#   define THREAD_CANCEL(m) pthread_cancel(m)
++#   if defined(__OHOS__)
++/* OHOS's musl-based libc does not provide pthread_cancel().  It is only
++ * used as a last-resort fallback after a timeout, immediately before
++ * pthread_join(); the workers already poll their stop requests, so make
++ * cancellation a no-op instead of introducing an undefined symbol. */
++#       define THREAD_CANCEL(m) ((void)(m))
++#   else
++#       define THREAD_CANCEL(m) pthread_cancel(m)
++#   endif
+ #   define THREAD_JOIN(t, s) pthread_join(t, s)
+ #   define THREAD_EXIT(s) pthread_exit(s)
+ 
