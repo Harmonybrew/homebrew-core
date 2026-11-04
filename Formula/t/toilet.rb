@@ -11,6 +11,10 @@ class Toilet < Formula
     regex(/href=.*?toilet[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "16724d83c73e4ce9ab4525519bea9b20c7c64d2964654b9ab45153f156385509"
+  end
+
   head do
     url "https://github.com/cacalabs/toilet.git", branch: "master"
 
