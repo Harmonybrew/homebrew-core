@@ -6,6 +6,10 @@ class Ffmpegthumbnailer < Formula
   license "GPL-2.0-or-later"
   head "https://github.com/dirkvdb/ffmpegthumbnailer.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab95fe973a0a2d9a7dadef906fc383a39546ab063df09ccc602f6ba58100a626"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "ffmpeg"
