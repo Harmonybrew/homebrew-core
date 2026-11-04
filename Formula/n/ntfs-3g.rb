@@ -13,6 +13,10 @@ class Ntfs3g < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c129ebc6038c69a5b50221ffb038cb6d358ada63c0a6a51ccdae3eb3109fb60"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libgcrypt" => :build
