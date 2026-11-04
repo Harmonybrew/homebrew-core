@@ -6,6 +6,10 @@ class Libusbmuxd < Formula
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0475308887acdd1a6287163f24b58db15e4e170e40904750283b9b0f90cbc518"
+  end
+
   head do
     url "https://github.com/libimobiledevice/libusbmuxd.git", branch: "master"
 
