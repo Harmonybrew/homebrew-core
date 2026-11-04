@@ -16,6 +16,10 @@ class Heimdal < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2b3c964c41f3aea8ece41a5aef70ac7e5b6c9aa151ac596c3b6d4e40aea5535"
+  end
+
   keg_only "it conflicts with Kerberos"
 
   if OS.ohos?
