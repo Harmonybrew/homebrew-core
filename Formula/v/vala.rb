@@ -5,6 +5,10 @@ class Vala < Formula
   sha256 "5ad7cbbfcc0de61b403d6797c9ef60455bfbebd8e162aec33b5b0b097adfb9d5"
   license "LGPL-2.1-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5fe977ec34792aff51c8f9b58f81dbf70e99140eed49a6b4b44cea2b2647f0f"
+  end
+
   depends_on "gobject-introspection" => :build
   depends_on "glib"
   depends_on "graphviz"
