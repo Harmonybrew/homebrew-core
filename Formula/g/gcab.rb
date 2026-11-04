@@ -12,6 +12,10 @@ class Gcab < Formula
     regex(/gcab[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "02ae07d758883658525fe3bedefdb727bf2a1600e264920d97bf16cc5d0cc7b5"
+  end
+
   depends_on "gettext" => :build
   depends_on "gobject-introspection" => :build
   depends_on "meson" => :build
