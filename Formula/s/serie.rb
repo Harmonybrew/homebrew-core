@@ -6,6 +6,10 @@ class Serie < Formula
   license "MIT"
   head "https://github.com/lusingander/serie.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c184d667ec643f8f0100b44e142b0aeebc4ec4692f120b67b26e48d810c7d27"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
