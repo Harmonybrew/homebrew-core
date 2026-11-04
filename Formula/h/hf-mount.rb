@@ -6,6 +6,10 @@ class HfMount < Formula
   license "Apache-2.0"
   head "https://github.com/huggingface/hf-mount.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6091f5ebd3c11c5bb1dbdc0dcbb8cf1b224b75c30b9783add4e6a63280b4d9f1"
+  end
+
   depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
