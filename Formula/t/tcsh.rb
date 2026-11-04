@@ -11,6 +11,10 @@ class Tcsh < Formula
     regex(/href=.*?tcsh[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f43512a1ae2e607a6c4e608629eb94ba48dcc030092f0de5c270a86c0355ae44"
+  end
+
   uses_from_macos "libxcrypt"
   uses_from_macos "ncurses"
 
