@@ -5,6 +5,10 @@ class Tinyproxy < Formula
   sha256 "f05644fdf1211ba13754a354bebed909b5b39371b12cce8563c46929a75bedf6"
   license "GPL-2.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3db597a53aaecba8dbfe12504a28e2074181f212efd4d4bab162e2ee53365da7"
+  end
+
   depends_on "asciidoc" => :build
   depends_on "docbook-xsl" => :build
 
