@@ -6,6 +6,10 @@ class Transcrypt < Formula
   license "MIT"
   head "https://github.com/elasticdog/transcrypt.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7f1e3cdc62573370b34af6e15336c9ff3d6f7d04390a1b6a2736b30dc12ce62"
+  end
+
   on_linux do
     depends_on "util-linux"
   end
