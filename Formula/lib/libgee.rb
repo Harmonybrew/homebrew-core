@@ -6,6 +6,10 @@ class Libgee < Formula
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "57b536adabea542da1a2c81e74180bf771b289ca1326d97e2c1749502bd6a0cb"
+  end
+
   depends_on "gobject-introspection" => :build
   depends_on "pkgconf" => [:build, :test]
   depends_on "vala" => :build
