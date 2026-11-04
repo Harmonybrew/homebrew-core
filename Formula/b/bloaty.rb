@@ -17,6 +17,10 @@ class Bloaty < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0bca6bf2ea4feca2c1783df82823afb946195b6f331ff207b8a26fe5e6aa667e"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "abseil"
