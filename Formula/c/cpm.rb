@@ -6,6 +6,10 @@ class Cpm < Formula
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
   head "https://github.com/skaji/cpm.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "166e1cea8d081f3a289d1fa1dfc459a3bc05f3d7c2ceaa6d42863dad3d2cf533"
+  end
+
   depends_on "perl"
 
   conflicts_with "yaze-ag", because: "both install `cpm` binaries"
