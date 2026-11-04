@@ -10,6 +10,10 @@ class Openfst < Formula
     regex(/href=.*?openfst[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ae178b645b360d7a33de233823651c734b71eed6e470bf806afa4cafd476b7b"
+  end
+
   def install
     system "./configure", "--disable-silent-rules",
                           "--enable-fsts",
