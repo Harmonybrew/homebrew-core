@@ -6,6 +6,10 @@ class Rizin < Formula
   license "LGPL-3.0-only"
   head "https://github.com/rizinorg/rizin.git", branch: "dev"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4f07d41e2d2fe92acc2c90dd266c482a00a37a8bd3b3940c3705a8f462c1eef"
+  end
+
   depends_on "cmake" => :build
   depends_on "meson" => :build
   depends_on "ninja" => :build
