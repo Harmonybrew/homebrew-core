@@ -1,0 +1,14 @@
+--- a/gl/glthread/lock.h
++++ b/gl/glthread/lock.h
+@@ -148,7 +148,10 @@
+ #   pragma weak pthread_self
+ #  endif
+ 
+-#  if !PTHREAD_IN_USE_DETECTION_HARD
++#  if defined __OHOS__
++/* OHOS has no pthread_cancel, so libpthread is always present.  */
++#   define pthread_in_use() 1
++#  elif !PTHREAD_IN_USE_DETECTION_HARD
+ #   pragma weak pthread_cancel
+ #   define pthread_in_use() (pthread_cancel != NULL)
+ #  endif
