@@ -34,6 +34,10 @@ class Manticoresearch < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d178daf6f5b8b557f5d2e7bfeee9163f3f13516bcbda9ee0bb66adcfdf37a4fe"
+  end
+
   depends_on "cmake" => :build
   depends_on "nlohmann-json" => :build
   depends_on "snowball" => :build # for libstemmer.a
