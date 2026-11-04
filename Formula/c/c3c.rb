@@ -14,6 +14,10 @@ class C3c < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "666a4db03976a1267b54cfe6bd916fa82e8ebef897afdc7dc6de0e57d59a6a76"
+  end
+
   depends_on "cmake" => :build
   depends_on "lld"
   depends_on "llvm"
