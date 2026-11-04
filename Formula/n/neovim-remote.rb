@@ -8,6 +8,10 @@ class NeovimRemote < Formula
   license "MIT"
   head "https://github.com/mhinz/neovim-remote.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "971e201975a2adc9a7f361a8cf946273bc97f6e05ef8dcf5a7623c7539fea930"
+  end
+
   depends_on "neovim"
   depends_on "python@3.15"
 
