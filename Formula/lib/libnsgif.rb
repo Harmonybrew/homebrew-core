@@ -11,6 +11,10 @@ class Libnsgif < Formula
     regex(/href=.*?libnsgif[._-]v?(\d+(?:\.\d+)+)[._-]src\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a69159c0b4fa29411c1e273b3f0d149eba1ba6598ffe89071fbffd5bddbfa813"
+  end
+
   depends_on "netsurf-buildsystem" => :build
 
   def install
