@@ -6,6 +6,10 @@ class Bookokrat < Formula
   license "AGPL-3.0-or-later"
   head "https://github.com/bugzmanov/bookokrat.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d894f531402111867f22a64ee9cf0d3e742b83cd74c7ad23640974ef44ba597e"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
