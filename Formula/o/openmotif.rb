@@ -6,6 +6,10 @@ class Openmotif < Formula
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f2058685c6b708cbc931f1ca730e65c5a27c7d73f4c2fb760f4b91acd98d705"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "fontconfig"
   depends_on "freetype"
