@@ -6,6 +6,10 @@ class Esbuild < Formula
   license "MIT"
   head "https://github.com/evanw/esbuild.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2fb06c1a952e994a2db91774896732680886b58ed3d6a038429d0cab57be66b0"
+  end
+
   depends_on "go" => :build
   depends_on "node" => :test
 
