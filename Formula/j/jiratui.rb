@@ -8,6 +8,10 @@ class Jiratui < Formula
   license "MIT"
   head "https://github.com/whyisdifficult/jiratui.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "22b6596dc065aa387c3b0a7eea90f6617c3a52267289d2c6c29076b1c8b13f09"
+  end
+
   depends_on "rust" => :build
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
