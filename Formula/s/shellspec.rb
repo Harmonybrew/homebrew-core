@@ -6,6 +6,10 @@ class Shellspec < Formula
   license "MIT"
   head "https://github.com/shellspec/shellspec.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e7c4ba53d70a6b2f14d88cb9843f2bd1cf1ee357b58f5ea6e2603c71961a579"
+  end
+
   # OHOS ships toybox find, which does not expand "{}" inside a larger path.
   depends_on "findutils" => :build if OS.ohos?
 
