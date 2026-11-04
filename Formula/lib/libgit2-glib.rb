@@ -6,6 +6,10 @@ class Libgit2Glib < Formula
   license "LGPL-2.1-only"
   head "https://gitlab.gnome.org/GNOME/libgit2-glib.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "390912210ad6a6b7248d8d3dbad889068918302ff878331fc58575e5f9d15100"
+  end
+
   depends_on "gobject-introspection" => :build
   depends_on "meson" => :build
   depends_on "ninja" => :build
