@@ -8,6 +8,10 @@ class Fwupd < Formula
   license "LGPL-2.1-or-later"
   head "https://github.com/fwupd/fwupd.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6da64ee6d882e882c298dceb7e12c5ba8894878b13e05165b824dabef4527fef"
+  end
+
   depends_on "gettext" => :build # for msgfmt
   depends_on "gobject-introspection" => :build
   depends_on "meson" => :build
