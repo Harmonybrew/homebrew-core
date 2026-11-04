@@ -1,0 +1,107 @@
+--- a/lib/compiler/Cargo.toml
++++ b/lib/compiler/Cargo.toml
+@@ -51,13 +51,17 @@
+ phf = { workspace = true, features = ["macros"] }
+ 
+ [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+-libwild.workspace = true
+ wasmer-vm = { path = "../vm", version = "=7.5.0" }
+ region.workspace = true
+ which.workspace = true
+ rayon.workspace = true
+ crossbeam-channel.workspace = true
+ 
++# libwild pulls in perf-event, whose ioctl bindings do not support OHOS.
++# Static artifact linking is therefore unavailable on OHOS.
++[target.'cfg(all(not(target_arch = "wasm32"), not(target_env = "ohos")))'.dependencies]
++libwild.workspace = true
++
+ [target.'cfg(target_os = "windows")'.dependencies]
+ windows-sys = { workspace = true, features = [
+   "Win32_System_Diagnostics_Debug",
+--- a/lib/compiler/src/compiler.rs
++++ b/lib/compiler/src/compiler.rs
+@@ -20,6 +20,7 @@
+ use crossbeam_channel::unbounded;
+ use enumset::EnumSet;
+ use itertools::Itertools;
++#[cfg(not(target_env = "ohos"))]
+ use libwild::{
+     Args, FileSystem, FileType, InputFileData, Linker, OutputFileData, OutputOptions, error,
+ };
+@@ -587,26 +588,31 @@
+         .map_err(|e| format!("failed to serialize Wasmer meta object: {e}"))
+ }
+ 
++#[cfg(not(target_env = "ohos"))]
+ #[derive(Clone, Default)]
+ struct InMemoryFileSystem {
+     files: Arc<Mutex<HashMap<PathBuf, Arc<Vec<u8>>>>>,
+ }
+ 
++#[cfg(not(target_env = "ohos"))]
+ #[derive(Debug)]
+ struct InMemoryInput(Arc<Vec<u8>>);
+ 
++#[cfg(not(target_env = "ohos"))]
+ impl InputFileData for InMemoryInput {
+     fn bytes(&self) -> &[u8] {
+         &self.0
+     }
+ }
+ 
++#[cfg(not(target_env = "ohos"))]
+ struct InMemoryOutput {
+     path: PathBuf,
+     bytes: Vec<u8>,
+     files: Arc<Mutex<HashMap<PathBuf, Arc<Vec<u8>>>>>,
+ }
+ 
++#[cfg(not(target_env = "ohos"))]
+ impl OutputFileData for InMemoryOutput {
+     fn bytes(&self) -> &[u8] {
+         &self.bytes
+@@ -623,6 +629,7 @@
+     }
+ }
+ 
++#[cfg(not(target_env = "ohos"))]
+ impl FileSystem for InMemoryFileSystem {
+     type Input = InMemoryInput;
+     type Output = InMemoryOutput;
+@@ -690,9 +697,13 @@
+     }
+ }
+ 
++#[cfg(not(target_env = "ohos"))]
+ const WASMER_IMAGE_FILENAME: &str = "wasmer-image.so";
++
++#[cfg(not(target_env = "ohos"))]
+ const WASMER_META_FILENAME: &str = "__wasmer_meta.o";
+ 
++#[cfg(not(target_env = "ohos"))]
+ /// Emits Wasmer metadata sections and links backend-generated object buffers into a shared object.
+ pub fn emit_metadata_and_link(
+     pool: &rayon::ThreadPool,
+@@ -784,6 +795,21 @@
+     })
+ }
+ 
++/// OHOS has no usable perf-event bindings, so the Wild linker is disabled.
++#[cfg(target_env = "ohos")]
++pub fn emit_metadata_and_link(
++    _pool: &rayon::ThreadPool,
++    _target: &Target,
++    _compile_info_blob: &[u8],
++    _compiled_objects: CompiledObjects,
++    _debug_dir: Option<PathBuf>,
++    _module_hash: Option<String>,
++) -> Result<Vec<u8>, CompileError> {
++    Err(CompileError::Codegen(
++        "static artifact linking is not supported on OHOS".to_string(),
++    ))
++}
++
+ /// Check that the total number of elements in local fixed-size function-reference
+ /// tables does not exceed `max_table_elements`.
+ pub fn validate_module_fixed_table_size(
