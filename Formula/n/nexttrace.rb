@@ -13,6 +13,10 @@ class Nexttrace < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3822c5c11ba06ca85526bedc381d0fc1ac21f0ac55dc0f5e14bff072b1a4c4c8"
+  end
+
   depends_on "go" => :build
 
   allow_network_access! :test
