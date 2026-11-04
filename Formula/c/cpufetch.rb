@@ -6,6 +6,10 @@ class Cpufetch < Formula
   license "GPL-2.0-only"
   head "https://github.com/Dr-Noob/cpufetch.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5615c9d1a4bb9b817d2c52e2becba6be7aef51ce2e7d123c21c19daadd10c623"
+  end
+
   # Compile with `src/common/sysctl.c` on x86_64 Macs
   # https://github.com/Dr-Noob/cpufetch/issues/375
   patch :DATA
