@@ -7,6 +7,10 @@ class Flexget < Formula
   sha256 "3c5a2ef3c4d393f57c7903bf166c84d5e8f70e455bbf86244a4d7df403dc4b47"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0af3764d5aa98b7a131a0c6b1bcb366bb9dda0df337cee4737cd3cdf4fc24a44"
+  end
+
   depends_on "rust" => :build
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
