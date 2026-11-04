@@ -5,6 +5,10 @@ class Primecount < Formula
   sha256 "9e2a3a779d5a274607cc40119544317b5eb41761b84cebb348d5af7d75d073b6"
   license "BSD-2-Clause"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8eaf853556ffb738253d40e776dc372dd7eb5e1855f76eadad0038c5a6b6ed4a"
+  end
+
   depends_on "cmake" => :build
   # OHOS's Clang ships OpenMP headers but not an install-prefix runtime.
   depends_on "libomp" if OS.ohos?
