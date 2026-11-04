@@ -7,6 +7,10 @@ class Premake < Formula
   version_scheme 1
   head "https://github.com/premake/premake-core.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "80d8739788ce77672e1ad685bef5725284a771d27459853d3302bbecd91ebb42"
+  end
+
   on_linux do
     depends_on "util-linux" # for uuid
   end
