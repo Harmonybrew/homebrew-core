@@ -6,6 +6,10 @@ class IosWebkitDebugProxy < Formula
   license "BSD-3-Clause"
   head "https://github.com/google/ios-webkit-debug-proxy.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a14da7f502fe0fcca7999a4b95abfc644149701514649a8a2e360548f7064558"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
