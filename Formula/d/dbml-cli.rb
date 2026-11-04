@@ -5,6 +5,10 @@ class DbmlCli < Formula
   sha256 "015214f2f64dacd32818af6892b3cecaf4549861817e35de7b453e212b53d8fe"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "269615ce8874077cb8d8854e969d3442fb8626f2798b13b214434cbd96abff5b"
+  end
+
   depends_on "node"
 
   def install
