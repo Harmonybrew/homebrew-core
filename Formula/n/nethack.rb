@@ -38,6 +38,10 @@ class Nethack < Formula
 
   no_autobump! because: :incompatible_version_format
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2768229a4a94e51ceeab356aff144d4564311cdfe834f3b3fd5da17dff5837b"
+  end
+
   depends_on "groff" => :build
   depends_on "ncurses"
 
