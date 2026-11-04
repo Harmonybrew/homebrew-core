@@ -11,6 +11,10 @@ class Libftdi < Formula
     regex(/href=.*?libftdi1[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "096875771a355a94c5430e276c5a3448e742322c43421a05bb89bbe1b3caa8d9"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "swig" => :build
