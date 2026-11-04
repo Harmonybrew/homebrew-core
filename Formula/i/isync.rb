@@ -5,6 +5,10 @@ class Isync < Formula
   sha256 "28cc90288036aa5b6f5307bfc7178a397799003b96f7fd6e4bd2478265bb22fa"
   license "GPL-2.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "62ca6c64e537fa0a991383e27d2ae3e1f70b2a77285d16214137a498f780a7f8"
+  end
+
   head do
     url "https://git.code.sf.net/p/isync/isync.git", branch: "master"
     depends_on "autoconf" => :build
