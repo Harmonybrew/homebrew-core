@@ -5,6 +5,10 @@ class PayloadDumperGo < Formula
   sha256 "a08b778cab580d3e30b4867f9598ffa99b85d63cab2b4dab7a4c29694f04112c"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0bdbd14ce298dbcb08665aebcd18acddd72d57782c2afa213c071872247be67"
+  end
+
   if OS.ohos?
     # OHOS's libc linker stub omits qsort_r even though musl exports it at
     # runtime; provide a local implementation so gozstd's bundled libzstd links.
