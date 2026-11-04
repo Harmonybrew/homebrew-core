@@ -1,0 +1,31 @@
+--- a/common/sysutils.c
++++ b/common/sysutils.c
+@@ -814,7 +814,27 @@
+ 
+ #else /*!HAVE_W32_SYSTEM*/
+ 
+-  return tmpfile ();
++  {
++    FILE *fp;
++
++    fp = tmpfile ();
++    if (!fp)
++      {
++        /* Some filesystems do not support O_TMPFILE, and musl's
++           tmpfile() has no named-file fallback.  */
++        char tmpl[] = "/tmp/gpg-XXXXXX";
++        int fd = mkstemp (tmpl);
++
++        if (fd != -1)
++          {
++            unlink (tmpl);
++            fp = fdopen (fd, "w+b");
++            if (!fp)
++              close (fd);
++          }
++      }
++    return fp;
++  }
+ 
+ #endif /*!HAVE_W32_SYSTEM*/
+ }
