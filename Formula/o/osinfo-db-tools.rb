@@ -6,6 +6,10 @@ class OsinfoDbTools < Formula
   license "GPL-2.0-or-later"
   head "https://gitlab.com/libosinfo/osinfo-db-tools.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b9055238b49c45142a2b18c3f477710ced389c589da3a247eccf6019a2c242e0"
+  end
+
   depends_on "gettext" => :build
   depends_on "meson" => :build
   depends_on "ninja" => :build
