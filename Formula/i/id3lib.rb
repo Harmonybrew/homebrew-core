@@ -6,6 +6,10 @@ class Id3lib < Formula
   license "LGPL-2.0-or-later"
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dcf465100270bd30e611cbde5f084ee98ef74119c114c31a24aba413e763c395"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
