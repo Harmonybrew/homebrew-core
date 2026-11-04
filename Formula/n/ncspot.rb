@@ -5,6 +5,10 @@ class Ncspot < Formula
   sha256 "08a0be7e099bc40cf087a4ed8665a425c345a0e83019257d7c4affb7a1bbb881"
   license "BSD-2-Clause"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f3e99a4f85517cdd3362438475a7beb14082c66886c5720db12363c0a1f7a66"
+  end
+
   depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
