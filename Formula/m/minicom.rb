@@ -10,6 +10,10 @@ class Minicom < Formula
     regex(/href=.*?minicom[._-]v?(\d+(?:\.\d+)+)\.orig\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a5572d603c321048b17ae2a0bda407d8343a43ee9b5b2f35e4d67ba4003ad5d"
+  end
+
   head do
     url "https://salsa.debian.org/minicom-team/minicom.git", branch: "master"
     depends_on "autoconf" => :build
