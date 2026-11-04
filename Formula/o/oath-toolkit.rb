@@ -11,6 +11,10 @@ class OathToolkit < Formula
     regex(/href=.*?oath-toolkit[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "78f839618f43791cd31d9eb3aa04aacbc49d605a768f05d57883ebe24608c143"
+  end
+
   head do
     url "https://codeberg.org/oath-toolkit/oath-toolkit.git", branch: "main"
 
