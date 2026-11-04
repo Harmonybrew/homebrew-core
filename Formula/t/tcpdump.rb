@@ -11,6 +11,10 @@ class Tcpdump < Formula
     regex(/href=.*?tcpdump[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e3575c5e23ea93d73dbd6cde39be3d639761ddd2e8caad0066b6f100e15a198"
+  end
+
   depends_on "libpcap"
   depends_on "openssl@4"
 
