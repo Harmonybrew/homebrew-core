@@ -1,0 +1,59 @@
+diff --git a/src/remoteapi.cpp b/src/remoteapi.cpp
+index 3e0b457..dffa51e 100644
+--- a/src/remoteapi.cpp
++++ b/src/remoteapi.cpp
+@@ -6,6 +6,10 @@
+ #include "logger.h"
+ #include <unistd.h>
+ 
++#ifdef __OHOS__
++#include <termios.h>
++#endif
++
+ #include "configcontainer.h"
+ #include "utils.h"
+ 
+@@ -16,6 +20,31 @@ RemoteApi::RemoteApi(ConfigContainer& c)
+ {
+ }
+ 
++#ifdef __OHOS__
++// OpenHarmony's musl-based libc does not provide getpass(), so read the
++// password with terminal echo disabled.
++static std::string read_password_without_echo(const char* prompt)
++{
++	struct termios oldt {};
++	struct termios newt {};
++	const bool have_termios = tcgetattr(STDIN_FILENO, &oldt) == 0;
++	if (have_termios) {
++		newt = oldt;
++		newt.c_lflag &= ~static_cast<tcflag_t>(ECHO);
++		tcsetattr(STDIN_FILENO, TCSANOW, &newt);
++	}
++	std::cout << prompt;
++	std::cout.flush();
++	std::string pass;
++	std::getline(std::cin, pass);
++	if (have_termios) {
++		tcsetattr(STDIN_FILENO, TCSANOW, &oldt);
++	}
++	std::cout << std::endl;
++	return pass;
++}
++#endif
++
+ bool RemoteApi::mark_articles_read(const std::vector<std::string>& guids)
+ {
+ 	bool success = true;
+@@ -110,7 +139,11 @@ Credentials RemoteApi::get_credentials(const std::string& scope,
+ 			}
+ 			// Find a way to do this in C++ by removing cin echoing.
+ 			std::string pass_prompt = "Password for " + name + ": ";
++#ifdef __OHOS__
++			pass = read_password_without_echo(pass_prompt.c_str());
++#else
+ 			pass = std::string(getpass(pass_prompt.c_str()));
++#endif
+ 		}
+ 
+ 		if (pass.empty()) {
