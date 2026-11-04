@@ -6,6 +6,10 @@ class Libirecovery < Formula
   license "LGPL-2.1-only"
   head "https://github.com/libimobiledevice/libirecovery.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aec4c723992e18b8c6cc75ed55339e8807ab3666009f3db543093f4fd27b5bfb"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
