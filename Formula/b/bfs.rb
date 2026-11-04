@@ -5,6 +5,10 @@ class Bfs < Formula
   sha256 "8c3dcc9a7998c7a5550fbbc792f4e090748cf57ea5d118215da2f537b78d36fd"
   license "0BSD"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1fc1e40adf5c9c38df131ff47b6b11c6a5926c1adab26c8f6693129aa77080d4"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "oniguruma"
 
