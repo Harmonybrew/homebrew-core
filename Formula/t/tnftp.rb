@@ -15,6 +15,10 @@ class Tnftp < Formula
     regex(/href=.*?tnftp[._-]v?(\d+(?:\.\d+)*)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f6d8d3411ee1ed3d2358769e1ec8d159f19ae13531e48e95c2539cc5da2989f"
+  end
+
   # OHOS: musl does not provide getpass(3), and its libc aborts when a
   # descriptor is wrapped twice with fdopen(3); patch both for OpenHarmony.
   if OS.ohos?
