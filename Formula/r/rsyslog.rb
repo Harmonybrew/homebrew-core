@@ -10,6 +10,10 @@ class Rsyslog < Formula
     regex(/href=.*?rsyslog[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "217b4c146363c0a7b7029b6dcd0783a5907ee5a6c39604c44c29697034763673"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "gnutls"
   depends_on "libestr"
