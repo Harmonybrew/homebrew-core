@@ -1,0 +1,13 @@
+diff --git a/lib/std/libc/libc.c3 b/lib/std/libc/libc.c3
+--- a/lib/std/libc/libc.c3
++++ b/lib/std/libc/libc.c3
+@@ -154,7 +154,8 @@
+ extern fn void siglongjmp(SigJmpBuf* buffer, CInt value) @cname("__siglongjmp14") @feat(NETBSD);
+ extern fn CInt sigsetjmp(SigJmpBuf* buffer, CInt savemask) @feat(!WIN32) @feat(!NETBSD) @feat(!EMSCRIPTEN) @feat(!LINUX);
+ extern fn CInt sigsetjmp(SigJmpBuf* buffer, CInt savemask) @cname("__sigsetjmp14") @feat(NETBSD);
+-extern fn CInt sigsetjmp(SigJmpBuf* buffer, CInt savemask) @cname("__sigsetjmp") @feat(LINUX);
++// OHOS libc exports sigsetjmp but not the glibc-internal __sigsetjmp alias.
++extern fn CInt sigsetjmp(SigJmpBuf* buffer, CInt savemask) @cname("sigsetjmp") @feat(LINUX);
+ extern fn CInt snprintf(char* buffer, usz size, ZString format, ...);
+ extern fn CInt sprintf(char* buffer, ZString format, ...);
+ extern fn void srand(uint seed);
