@@ -8,6 +8,10 @@ class Ykman < Formula
   license "BSD-2-Clause"
   head "https://github.com/Yubico/yubikey-manager.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b7429186174c896141013465c9f397c3d07aa4ac38e17d152ccdc015c5f1f15"
+  end
+
   depends_on "cmake" => :build # for more-itertools
   depends_on "swig" => :build
   depends_on "cryptography" => :no_linkage
