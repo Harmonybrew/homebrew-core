@@ -11,6 +11,10 @@ class ElixirLs < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1057b4b4035d321323d777b531f691fe65b07b13fb4950c637f3318e3756f37e"
+  end
+
   depends_on "elixir"
 
   def install
