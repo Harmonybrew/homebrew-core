@@ -5,6 +5,10 @@ class Camlpdf < Formula
   sha256 "b90f79dacd9cfbae140581c8548b3d2e5cdda7176ce62d2724e616f94750f6cb"
   license "LGPL-2.1-only" => { with: "OCaml-LGPL-linking-exception" }
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b4ef75b0aa70c11b7588aea2c17dd3d3e42fbe8543304608666170ec409cea9"
+  end
+
   depends_on "ocaml-findlib" => :build
   depends_on "ocaml"
 
