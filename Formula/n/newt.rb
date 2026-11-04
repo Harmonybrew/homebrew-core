@@ -10,6 +10,10 @@ class Newt < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "357adbd3fa24c0e8294571adec737115a979605c1db02527943d62f572b916a4"
+  end
+
   head do
     url "https://gitlab.com/newt-ui/newt.git", branch: "master"
 
