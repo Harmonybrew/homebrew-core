@@ -6,6 +6,10 @@ class Spectra < Formula
   license "MPL-2.0"
   head "https://github.com/yixuan/spectra.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6073ffd8eabde3e0346f3b54a0630bd624878f1286a0d5500946e31a32f173a"
+  end
+
   depends_on "cmake" => :build
   depends_on "eigen"
 
