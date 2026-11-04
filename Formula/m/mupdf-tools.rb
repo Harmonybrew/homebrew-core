@@ -10,6 +10,10 @@ class MupdfTools < Formula
     formula "mupdf"
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0e68d86a4d74b6ab23c7fcde5dff3f001731babbb5e7a544b51ead3689f492f"
+  end
+
   conflicts_with "mupdf", because: "mupdf and mupdf-tools install the same binaries"
 
   deny_network_access!
