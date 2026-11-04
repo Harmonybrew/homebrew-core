@@ -6,6 +6,10 @@ class Libsoup < Formula
   license "LGPL-2.0-or-later"
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac2aaf64f3d6d427423fb50cbc29323e9f7baa4743edba00df2e764d4985abe4"
+  end
+
   depends_on "gobject-introspection" => :build
   depends_on "meson" => :build
   depends_on "ninja" => :build
