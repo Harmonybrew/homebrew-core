@@ -6,6 +6,10 @@ class Actionlint < Formula
   license "MIT"
   head "https://github.com/rhysd/actionlint.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e292f122447b5cd1b10898615d73af18e7352b6ca3dd9af87f87c5a47fefb28"
+  end
+
   depends_on "go" => :build
   depends_on "ronn" => :build
   depends_on "shellcheck"
