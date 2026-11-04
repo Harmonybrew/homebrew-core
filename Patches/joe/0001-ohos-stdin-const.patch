@@ -1,0 +1,15 @@
+--- a/joe/main.c
++++ b/joe/main.c
+@@ -754,8 +754,10 @@
+ 			cstart ((BW *)maint->curwin->object, NULL, NULL, NULL, NULL, 0, 1, NULL, SHELL_TYPE_RAW);
+ 			/* Close stdin, so that if user kills the copying the program feeding stdin sees a SIGPIPE */
+ 			/* It won't if there are any extra file descriptors open */
+-			fclose(stdin);
+-			stdin = fopen("/dev/tty", "rb");
++			/* OpenHarmony's libc declares stdin as const-qualified, so it
++			 * cannot be reassigned.  freopen closes the old stream and
++			 * reopens it on the controlling terminal in one step. */
++			freopen("/dev/tty", "rb", stdin);
+ 		}
+ 	}
+ 
