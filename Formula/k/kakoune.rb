@@ -11,6 +11,10 @@ class Kakoune < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "727a9a6465463df32c251fce53fbe8015efb583ad18970a4faebc653e0aaf704"
+  end
+
   on_linux do
     depends_on "binutils" => :build
   end
