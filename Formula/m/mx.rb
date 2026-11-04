@@ -10,6 +10,10 @@ class Mx < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e79a81fd88073023fb3f129ea43bd429e77daa7b3c694d4fa19bd9489d52160"
+  end
+
   depends_on "openjdk" => [:build, :test]
   depends_on "python@3.15"
 
