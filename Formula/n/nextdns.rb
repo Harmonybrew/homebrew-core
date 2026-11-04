@@ -1,0 +1,45 @@
+class Nextdns < Formula
+  desc "CLI for NextDNS's DNS-over-HTTPS (DoH)"
+  homepage "https://nextdns.io"
+  url "https://github.com/nextdns/nextdns/archive/refs/tags/v1.47.3.tar.gz"
+  sha256 "73a57ff41074d32a7707b751da36c0a618edc6d2b41ddf61ca565222448f567b"
+  license "MIT"
+  head "https://github.com/nextdns/nextdns.git", branch: "master"
+
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1999cb1f18f56fb2c32e9a985e3c9f16f7a77d40e56def421ffd24015d343f90"
+  end
+
+  depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
+  def install
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
+  end
+
+  test do
+    assert_match version.to_s, shell_output("#{bin}/nextdns version")
+
+    # Requires root to start
+    output = if OS.mac?
+      "Error: permission denied"
+    elsif OS.ohos?
+      # OHOS has no init system supported by nextdns, so the service
+      # backend reports that service management is unavailable.
+      "system not supported"
+    else
+      "Error: service nextdns start: exit status 1: nextdns: unrecognized service"
+    end
+    assert_match output, shell_output("#{bin}/nextdns start 2>&1", 1)
+  end
+end
