@@ -6,6 +6,10 @@ class BoreCli < Formula
   license "MIT"
   head "https://github.com/ekzhang/bore.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "761db97c194fa80839b923d5e693518a913b3787ad52e306218c3e9828b6c38c"
+  end
+
   depends_on "rust" => :build
 
   allow_network_access! :test
