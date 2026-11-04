@@ -21,6 +21,10 @@ class Opensc < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "671c9c7c2e7b92d8de285c623df10b17ce66f7f61a8853060d879b541bf3c370"
+  end
+
   head do
     url "https://github.com/OpenSC/OpenSC.git", branch: "master"
 
