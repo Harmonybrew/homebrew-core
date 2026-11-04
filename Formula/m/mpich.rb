@@ -11,6 +11,10 @@ class Mpich < Formula
     regex(%r{href=.*?v?(\d+(?:\.\d+)+)/?["' >]}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e34bc51ead17854029c28f4712dd9d93edcfdb3f51f22ce85e5feb43f2045008"
+  end
+
   head do
     url "https://github.com/pmodels/mpich.git", branch: "main"
 
