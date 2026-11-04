@@ -1,0 +1,23 @@
+--- a/src/cui.cpp	2026-07-11 10:04:14.000000000 +0000
++++ b/src/cui.cpp	2026-10-30 05:43:19.211275135 +0000
+@@ -24,6 +24,7 @@
+ #include <algorithm>
+ #include <cerrno>
+ #include <cstdlib>
++#include <cstring>
+ #include <pwd.h>
+ #include <string>
+ #include <strings.h>
+@@ -159,7 +160,12 @@
+                                       std::size_t max_len) {
+   if (showBasename) {
+     if (index(progname, FILE_SEPARATOR) != NULL) {
++#if defined(__OHOS__)
++      /* musl-based OHOS has no BSD rindex() alias; use the standard strrchr(). */
++      progname = strrchr(progname, FILE_SEPARATOR) + 1;
++#else
+       progname = rindex(progname, FILE_SEPARATOR) + 1;
++#endif
+     }
+   }
+ 
