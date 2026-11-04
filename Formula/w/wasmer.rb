@@ -7,6 +7,10 @@ class Wasmer < Formula
   license "MIT"
   head "https://github.com/wasmerio/wasmer.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4943a9f37fcc20f7e9c8dd8dd9d63f1750d309b9d8e727c207c123dfcab772f"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
