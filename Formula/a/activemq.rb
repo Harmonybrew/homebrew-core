@@ -6,6 +6,10 @@ class Activemq < Formula
   sha256 "75d0c6cbf32a9381b875e70e59f4ce855bf80948fa0520f8a7c4ae38c31ea6af"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ccbad07b68899c5bc74333fef11495db5857696eab1fc4a5ae5a6ea5883846c8"
+  end
+
   depends_on "java-service-wrapper"
   depends_on "openjdk"
 
