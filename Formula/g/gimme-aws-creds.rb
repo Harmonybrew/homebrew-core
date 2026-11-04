@@ -8,6 +8,10 @@ class GimmeAwsCreds < Formula
   license "Apache-2.0"
   head "https://github.com/Nike-Inc/gimme-aws-creds.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a00688f34e4309a76c831d2fc396fc7779073f187b2bed57c5c010a580341ec"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "libyaml"
