@@ -1,0 +1,58 @@
+class Vgmstream < Formula
+  desc "Library for playing streamed audio formats from video games"
+  homepage "https://vgmstream.org"
+  url "https://github.com/vgmstream/vgmstream.git",
+      tag:      "r2168",
+      revision: "d9875b1fff307e4759dfb85e49e3d5e6fb196f7c"
+  version "r2168"
+  license "ISC"
+  version_scheme 1
+  head "https://github.com/vgmstream/vgmstream.git", branch: "master"
+
+  livecheck do
+    url :stable
+    regex(/([^"' >]+)/i)
+    strategy :github_latest
+  end
+
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "42821fe3f23d7bd836c2589223f7c41fc82f8be29cbb1ee06f1eb6fae4a766dd"
+  end
+
+  depends_on "cmake" => :build
+  depends_on "pkgconf" => :build
+
+  depends_on "ffmpeg"
+  depends_on "libao"
+  depends_on "libvorbis"
+  depends_on "mpg123"
+  depends_on "speex"
+
+  on_macos do
+    depends_on "libogg"
+  end
+
+  if OS.ohos?
+    # OpenHarmony's Clang 15 rejects a declaration directly after a case
+    # label, so make the decoder switch in codec_info.c valid ISO C.
+    patch do
+      file "Patches/vgmstream/0001-ohos-case-label-declarations.patch"
+    end
+  end
+
+  def install
+    # TODO: Try adding `-DBUILD_SHARED_LIBS=ON` in a future release.
+    # Currently failing with requires target "g719_decode" that is not in any export set
+    system "cmake", "-S", ".", "-B", "build",
+                    "-DBUILD_AUDACIOUS:BOOL=OFF",
+                    "-DUSE_CELT=OFF",
+                    *std_cmake_args
+    system "cmake", "--build", "build"
+    system "cmake", "--install", "build"
+    lib.install "build/src/libvgmstream.a" # remove when switching to shared libs
+  end
+
+  test do
+    assert_match "decode", shell_output("#{bin}/vgmstream-cli 2>&1", 1)
+  end
+end
