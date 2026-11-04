@@ -1,0 +1,15 @@
+--- a/lib/thread-utils.h
++++ b/lib/thread-utils.h
+@@ -55,7 +55,12 @@
+ thread_cancel(ThreadId tid)
+ {
+ #ifndef _WIN32
++# ifdef __OHOS__
++  /* OHOS libc does not declare pthread_cancel(); the helper is unused there. */
++  (void) tid;
++# else
+   pthread_cancel(tid);
++# endif
+ #else
+   TerminateThread(tid, 0);
+ #endif
