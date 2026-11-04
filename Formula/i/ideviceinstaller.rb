@@ -6,6 +6,10 @@ class Ideviceinstaller < Formula
   license "GPL-2.0-or-later"
   head "https://github.com/libimobiledevice/ideviceinstaller.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ed2817b9f70744b096af2d62310ab386bbc95c04ed23ff9741785668d614b48"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
