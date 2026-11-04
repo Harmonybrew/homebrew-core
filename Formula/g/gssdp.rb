@@ -5,6 +5,10 @@ class Gssdp < Formula
   sha256 "767d2275254ce0efeaeac64419ff9f4f0ad470d134ef672f5c556b2abb786bcb"
   license "LGPL-2.1-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1796017ba9a1c3958d35aff3eac79ccb6572874efcaa2675a27ca34a037f5df0"
+  end
+
   depends_on "gobject-introspection" => :build
   depends_on "meson" => :build
   depends_on "ninja" => :build
