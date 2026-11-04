@@ -8,6 +8,10 @@ class Minipro < Formula
   license "GPL-3.0-or-later"
   head "https://gitlab.com/DavidGriffith/minipro.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6ba2a101628441d7aa16f40efe27554426cc5f6e1abc0abe98ee2d0b27447f2"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "libusb"
   depends_on "srecord"
