@@ -13,6 +13,10 @@ class SyslogNg < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b77d45c9569330829431476cce79c96a3d57a071ed9e158673e4d24dd9adf40d"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build # for kubernetes > pydantic > pydantic-core
 
