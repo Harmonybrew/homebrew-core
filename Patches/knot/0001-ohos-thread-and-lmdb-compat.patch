@@ -1,0 +1,203 @@
+--- a/src/knot/common/stats.c
++++ b/src/knot/common/stats.c
+@@ -282,6 +282,9 @@
+ 	pthread_t dumper;
+ 	uint32_t timer;
+ 	server_t *server;
++#ifdef __OHOS__
++	bool stopping;
++#endif
+ } stats = { 0 };
+ 
+ typedef struct {
+@@ -470,13 +473,25 @@
+ 
+ 	while (true) {
+ 		assert(stats.timer > 0);
++#ifdef __OHOS__
++		/* OHOS's musl libc has no pthread_cancel(); poll the stop flag instead. */
++		for (uint32_t slept = 0; slept < stats.timer && !stats.stopping; ++slept) {
++			sleep(1);
++		}
++		if (stats.stopping || stats.timer == 0) {
++			break;
++		}
++#else
+ 		sleep(stats.timer);
+ 
+ 		pthread_setcancelstate(PTHREAD_CANCEL_DISABLE, NULL);
++#endif
+ 		rcu_read_lock();
+ 		dump_stats(stats.server);
+ 		rcu_read_unlock();
++#ifndef __OHOS__
+ 		pthread_setcancelstate(PTHREAD_CANCEL_ENABLE, NULL);
++#endif
+ 	}
+ 
+ 	pthread_cleanup_pop(1);
+@@ -508,8 +523,14 @@
+ 		}
+ 	// Stop current dumping.
+ 	} else if (stats.active_dumper) {
++#ifdef __OHOS__
++		stats.stopping = true;
++		pthread_join(stats.dumper, NULL);
++		stats.stopping = false;
++#else
+ 		pthread_cancel(stats.dumper);
+ 		pthread_join(stats.dumper, NULL);
++#endif
+ 		stats.active_dumper = false;
+ 	}
+ }
+@@ -517,8 +538,14 @@
+ void stats_deinit(void)
+ {
+ 	if (stats.active_dumper) {
++#ifdef __OHOS__
++		stats.stopping = true;
++		pthread_join(stats.dumper, NULL);
++		stats.stopping = false;
++#else
+ 		pthread_cancel(stats.dumper);
+ 		pthread_join(stats.dumper, NULL);
++#endif
+ 	}
+ 
+ 	memset(&stats, 0, sizeof(stats));
+--- a/src/knot/modules/cookies/cookies.c
++++ b/src/knot/modules/cookies/cookies.c
+@@ -55,6 +55,9 @@
+ 	} secret[2];
+ 	pthread_t update_secret;
+ 	uint32_t secret_lifetime;
++#ifdef __OHOS__
++	bool stopping;
++#endif
+ 	uint32_t badcookie_slip;
+ 	knot_atomic_uint16_t badcookie_ctr; // Counter for BADCOOKIE answers.
+ 	uint8_t secret_cnt;
+@@ -93,14 +96,28 @@
+ 	cookies_ctx_t *ctx = knotd_mod_ctx(mod);
+ 
+ 	while (true) {
++#ifdef __OHOS__
++		/* OHOS's musl libc has no pthread_cancel(); poll the stop flag instead. */
++		if (ctx->stopping) {
++			break;
++		}
++#endif
++#ifndef __OHOS__
+ 		pthread_setcancelstate(PTHREAD_CANCEL_DISABLE, NULL);
++#endif
+ 		int ret = generate_secret(ctx);
+ 		if (ret != KNOT_EOK) {
+ 			knotd_mod_log(mod, LOG_ERR, "failed to generate a secret (%s)",
+ 			              knot_strerror(ret));
+ 		}
++#ifndef __OHOS__
+ 		pthread_setcancelstate(PTHREAD_CANCEL_ENABLE, NULL);
+ 		sleep(ctx->secret_lifetime);
++#else
++		for (uint32_t slept = 0; slept < ctx->secret_lifetime && !ctx->stopping; ++slept) {
++			sleep(1);
++		}
++#endif
+ 	}
+ 
+ 	return NULL;
+@@ -306,8 +323,13 @@
+ {
+ 	cookies_ctx_t *ctx = knotd_mod_ctx(mod);
+ 	if (ctx->secret_lifetime > 0) {
++#ifdef __OHOS__
++		ctx->stopping = true;
++		(void)pthread_join(ctx->update_secret, NULL);
++#else
+ 		(void)pthread_cancel(ctx->update_secret);
+ 		(void)pthread_join(ctx->update_secret, NULL);
++#endif
+ 	}
+ 	ATOMIC_DEINIT(ctx->badcookie_ctr);
+ 	for (int i = 0; i < 2; ++i) {
+--- a/src/contrib/conn_pool.c
++++ b/src/contrib/conn_pool.c
+@@ -64,6 +64,12 @@
+ 	conn_pool_t *pool = _arg;
+ 
+ 	while (true) {
++#ifdef __OHOS__
++		/* OHOS's musl libc has no pthread_cancel(); poll the stop flag instead. */
++		if (pool->closing) {
++			break;
++		}
++#endif
+ 		knot_time_t now = knot_time(), next = 0;
+ 		knot_timediff_t timeout = conn_pool_timeout(pool, 0);
+ 		assert(timeout != 0);
+@@ -77,14 +83,24 @@
+ 			}
+ 		}
+ 
++#ifdef __OHOS__
++		knot_timediff_t delay = (next == 0) ? timeout : next + timeout - now;
++		if (delay < 1) {
++			delay = 1;
++		}
++		for (knot_timediff_t slept = 0; slept < delay && !pool->closing; ++slept) {
++			sleep(1);
++		}
++#else
+ 		if (next == 0) {
+ 			sleep(timeout);
+ 		} else {
+ 			sleep(next + timeout - now);
+ 		}
++#endif
+ 	}
+ 
+-	return NULL; // we never get here since the thread will be cancelled instead
++	return NULL;
+ }
+ 
+ conn_pool_t *conn_pool_init(size_t capacity, knot_timediff_t timeout,
+@@ -128,8 +144,13 @@
+ void conn_pool_deinit(conn_pool_t *pool)
+ {
+ 	if (pool != NULL) {
++#ifdef __OHOS__
++		pool->closing = true;
++		pthread_join(pool->closing_thread, NULL);
++#else
+ 		pthread_cancel(pool->closing_thread);
+ 		pthread_join(pool->closing_thread, NULL);
++#endif
+ 		conn_pool_purge(pool);
+ 		pthread_mutex_destroy(&pool->mutex);
+ 		free(pool);
+--- a/src/contrib/conn_pool.h
++++ b/src/contrib/conn_pool.h
+@@ -32,6 +32,9 @@
+ 	knot_timediff_t timeout;
+ 	pthread_mutex_t mutex;
+ 	pthread_t closing_thread;
++#ifdef __OHOS__
++	bool closing;
++#endif
+ 	conn_pool_close_cb_t close_cb;
+ 	conn_pool_invalid_cb_t invalid_cb;
+ 	conn_pool_memb_t conns[];
+--- a/src/contrib/lmdb/mdb.c
++++ b/src/contrib/lmdb/mdb.c
+@@ -279,8 +279,8 @@
+  * (Posix semaphores are not robust.)
+  */
+ #ifndef MDB_USE_ROBUST
+-/* Android currently lacks Robust Mutex support. So does glibc < 2.4. */
+-# if defined(MDB_USE_POSIX_MUTEX) && (defined(ANDROID) || \
++/* Android and OHOS currently lack Robust Mutex support. So does glibc < 2.4. */
++# if defined(MDB_USE_POSIX_MUTEX) && (defined(ANDROID) || defined(__OHOS__) || \
+ 	(defined(__GLIBC__) && GLIBC_VER < 0x020004))
+ #  define MDB_USE_ROBUST	0
+ # else
