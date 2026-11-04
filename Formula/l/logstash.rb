@@ -12,6 +12,10 @@ class Logstash < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc5c158567d43e152a799298d8342af7e05790b36a4883ba6bc3b6cad0102a94"
+  end
+
   depends_on "gradle@8" => :build # gradle 9 support issue, https://github.com/elastic/logstash/issues/16641
   depends_on "openjdk@21"
 
