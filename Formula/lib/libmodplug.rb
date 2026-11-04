@@ -11,6 +11,10 @@ class Libmodplug < Formula
     regex(%r{url=.*?/libmodplug[._-]v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b5fe8bc64e69c404d92eccc87797f5dd87ba38bb07f1a9c9da7dfb4ce3e56a55"
+  end
+
   resource "testmod", :test do
     # Most favourited song on modarchive:
     # https://modarchive.org/index.php?request=view_by_moduleid&query=212083
