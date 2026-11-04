@@ -11,6 +11,10 @@ class Knot < Formula
     regex(/href=.*?knot[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cfbd56e562433afecd3e2f47340148c4a4e8142cc7d02785d1c3d21e465d2676"
+  end
+
   head do
     url "https://gitlab.nic.cz/knot/knot-dns.git", branch: "master"
 
