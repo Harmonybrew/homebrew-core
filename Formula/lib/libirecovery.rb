@@ -1,0 +1,49 @@
+class Libirecovery < Formula
+  desc "Library and utility to talk to iBoot/iBSS via USB"
+  homepage "https://www.libimobiledevice.org/"
+  url "https://github.com/libimobiledevice/libirecovery/releases/download/1.3.1/libirecovery-1.3.1.tar.bz2"
+  sha256 "28a3a521782063c8eb2ee5f4c0f38a517e023853edb55856052cdd7ac400381b"
+  license "LGPL-2.1-only"
+  head "https://github.com/libimobiledevice/libirecovery.git", branch: "master"
+
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aec4c723992e18b8c6cc75ed55339e8807ab3666009f3db543093f4fd27b5bfb"
+  end
+
+  depends_on "autoconf" => :build
+  depends_on "automake" => :build
+  depends_on "libtool" => :build
+  depends_on "pkgconf" => :build
+  depends_on "libimobiledevice-glue"
+
+  on_macos do
+    depends_on "libplist"
+  end
+
+  on_linux do
+    depends_on "libusb"
+    depends_on "readline"
+  end
+
+  def install
+    configure = build.head? ? "./autogen.sh" : "./configure"
+
+    if OS.ohos?
+      # OHOS has no udev userspace or activation groups, so skip installing udev rules.
+      args = ["--without-udev"]
+      # The OHOS libimobiledevice-glue bottle needs an obsolete libplist soname,
+      # so link the static glue archive against the current libplist instead.
+      glue_lib = formula_opt_lib("libimobiledevice-glue")
+      ENV["limd_glue_LIBS"] = "#{glue_lib}/libimobiledevice-glue-1.0.a -lplist-2.0"
+    else
+      args = nil
+      args = ["--with-udevrulesdir=#{lib}/udev/rules.d"] if OS.linux?
+    end
+    system configure, "--disable-silent-rules", *args, *std_configure_args
+    system "make", "install"
+  end
+
+  test do
+    assert_match "ERROR: Unable to connect to device", shell_output("#{bin}/irecovery -f nothing 2>&1", 255)
+  end
+end
