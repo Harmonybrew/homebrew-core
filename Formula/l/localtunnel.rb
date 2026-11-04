@@ -5,6 +5,10 @@ class Localtunnel < Formula
   sha256 "6fb76f0ac6b92989669a5b7bb519361e07301965ea1f5a04d813ed59ab2e0c34"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a15ecc32915ba4fae6dd2d5b95d4b963eb5a51fd944e9b9eaf8f4f98cf81a418"
+  end
+
   depends_on "node"
 
   if OS.ohos?
