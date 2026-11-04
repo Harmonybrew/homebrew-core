@@ -9,6 +9,10 @@ class Filebeat < Formula
   license "Apache-2.0"
   head "https://github.com/elastic/beats.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "222cce25410b707e308f29606e69326e57e7926b86818eca1f3e52edef6049ff"
+  end
+
   # OpenHarmony does not provide /etc/os-release, so go-sysinfo cannot
   # identify the host and filebeat aborts before starting. Make the FQDN
   # lookup fall back to the local hostname instead.
