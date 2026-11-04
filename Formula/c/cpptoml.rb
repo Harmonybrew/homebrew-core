@@ -6,6 +6,10 @@ class Cpptoml < Formula
   license "MIT"
   head "https://github.com/skystrife/cpptoml.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "32eda35058f9a01f6318b11d4a16a6634cf87687d21689f1955ce025c1bb1e20"
+  end
+
   depends_on "cmake" => :build
 
   # Fix library support for GCC 11+ by adding include for limits header.
