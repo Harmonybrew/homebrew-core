@@ -15,6 +15,10 @@ class Libbladerf < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f7a1ffe47eb83e66724fad6fa048349d01df6a4c1a7c7cbd4863a66a247f026"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "libusb"
