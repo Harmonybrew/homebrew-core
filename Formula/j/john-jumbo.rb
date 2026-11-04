@@ -11,6 +11,10 @@ class JohnJumbo < Formula
     regex(/^v?(\d+(?:\.\d+)+)-jumbo-\d$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "af643f27f9e859569be0b78a8c66b5bd14597b686324197d8488a877570f107b"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "gmp"
   depends_on "openssl@4"
