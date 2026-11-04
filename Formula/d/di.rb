@@ -13,6 +13,10 @@ class Di < Formula
     regex(%r{url=.*?/files/di[._-]v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7fc57987aa1fec2df3fc238b38cc9f4b7c8b7ad3dba10e9ecdb871f546d1a622"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
 
