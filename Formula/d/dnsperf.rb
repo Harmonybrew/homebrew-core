@@ -10,6 +10,10 @@ class Dnsperf < Formula
     regex(/href=.*?dnsperf[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "12de66c4dcd4da2b184a5b39aad635526b3510dfeebe2a52a7178416e19fa9bc"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "concurrencykit"
   depends_on "ldns"
