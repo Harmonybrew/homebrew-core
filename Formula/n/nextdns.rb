@@ -11,6 +11,10 @@ class Nextdns < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1999cb1f18f56fb2c32e9a985e3c9f16f7a77d40e56def421ffd24015d343f90"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
