@@ -6,6 +6,10 @@ class GnuIndent < Formula
   sha256 "9e64634fc4ce6797b204bcb8897ce14fdd0ab48ca57696f78767c59cae578095"
   license "GPL-3.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dc8edc3e11a71587f883aac4225d9238a4f35d49551db347eb0f3b1f1eb85bcb"
+  end
+
   on_macos do
     depends_on "gettext"
   end
