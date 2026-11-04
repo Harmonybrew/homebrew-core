@@ -5,6 +5,10 @@ class Sox < Formula
   sha256 "b45f598643ffbd8e363ff24d61166ccec4836fea6d3888881b8df53e3bb55f6c"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "22c175c9d2fa2ae2cf01c8ad1825ef86587436328ce7d5ab6c77de206c7857d6"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "flac"
   depends_on "lame"
