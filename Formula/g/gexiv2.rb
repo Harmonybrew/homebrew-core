@@ -7,6 +7,10 @@ class Gexiv2 < Formula
   sha256 "aad9e240fdffbe85e390f46ee0a567e251baea5c29c3d8690260388683dc8d0a"
   license "GPL-2.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a428773c5c018948ca5f660b413cbf3545246ef537716fe19db9efbb8e3854b9"
+  end
+
   depends_on "gobject-introspection" => :build
   depends_on "meson" => :build
   depends_on "ninja" => :build
