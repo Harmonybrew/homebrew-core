@@ -6,6 +6,10 @@ class Libproxy < Formula
   license "LGPL-2.1-or-later"
   head "https://github.com/libproxy/libproxy.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "78a2b54e3182c36bb729f99975678bed07c2cb560b6f01c876ac57ee76da9dc6"
+  end
+
   depends_on "gobject-introspection" => :build
   depends_on "gsettings-desktop-schemas" => :build
   depends_on "meson" => :build
