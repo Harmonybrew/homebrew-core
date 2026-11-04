@@ -6,6 +6,10 @@ class Osm2pgsql < Formula
   license "GPL-2.0-or-later"
   head "https://github.com/osm2pgsql-dev/osm2pgsql.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b76195a4d7795a223351c0f87ce11189a307cb33f24a533eae56d2f9d10dbe4a"
+  end
+
   depends_on "boost" => :build
   depends_on "cli11" => :build
   depends_on "cmake" => :build
