@@ -10,6 +10,10 @@ class Tiledb < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "79479865b1317b9f29d59ab7eefdd337f228f2f31ec75d5961f5b771fdf10b7c"
+  end
+
   depends_on "c-blosc2" => :build
   depends_on "cmake" => :build
   depends_on "nlohmann-json" => :build
