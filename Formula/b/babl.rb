@@ -12,6 +12,10 @@ class Babl < Formula
     regex(/href=.*?babl[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f3d2b15b104cf7f5ae53a772440a2ebd51c01cfa8d278e0d6cc07adbfd51b5c"
+  end
+
   depends_on "glib" => :build # to add to PKG_CONFIG_PATH for gobject-introspection
   depends_on "gobject-introspection" => [:build, :test]
   depends_on "meson" => :build
