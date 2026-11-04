@@ -1,0 +1,25 @@
+--- a/src/ftp.c
++++ b/src/ftp.c
+@@ -267,7 +267,22 @@
+ 	}
+ #endif
+ 	cin = fdopen(s, "r");
++#ifdef __OHOS__
++	/*
++	 * OHOS libc terminates the process with SIGRTMIN+7 when fdopen(3)
++	 * is called twice for the same descriptor.  Wrap a duplicate for
++	 * the output stream instead.
++	 */
++	{
++		int coutfd = dup(s);
++
++		cout = coutfd == -1 ? NULL : fdopen(coutfd, "w");
++		if (coutfd != -1 && cout == NULL)
++			(void)close(coutfd);
++	}
++#else
+ 	cout = fdopen(s, "w");
++#endif
+ 	if (cin == NULL || cout == NULL) {
+ 		warnx("Can't fdopen socket");
+ 		if (cin)
