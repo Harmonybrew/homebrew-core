@@ -11,6 +11,10 @@ class CodebookLsp < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bfcd24a3703d1c41fedd0de4378dc8a55dae0e4065237a02577865506f9ca526"
+  end
+
   depends_on "cmake" => :build if OS.ohos?
   depends_on "rust" => :build
 
