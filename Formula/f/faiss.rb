@@ -10,6 +10,10 @@ class Faiss < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb406fa1ca5f1b5042b3ab269ae083be3c58c55ec1574c63915d4e2c3722168a"
+  end
+
   depends_on "cmake" => :build
   depends_on "openblas"
 
