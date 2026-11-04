@@ -12,6 +12,10 @@ class Dcmtk < Formula
     regex(/^dcmtk[._-]v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f4a1c99b8f9a60779f298d0430aafb3d0cdd1b2ff19c081f4eed774ec4f40ce"
+  end
+
   depends_on "cmake" => :build
 
   depends_on "jpeg-turbo"
