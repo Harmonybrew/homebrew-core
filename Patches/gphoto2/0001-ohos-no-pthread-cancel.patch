@@ -1,0 +1,44 @@
+--- a/gphoto2/main.c
++++ b/gphoto2/main.c
+@@ -1162,6 +1162,9 @@
+ 
+ #ifdef HAVE_PTHREAD
+ 
++/* OHOS libc has no pthread_cancel(); use a flag polled by the timer thread. */
++static volatile int timeout_thread_stop;
++
+ typedef struct _ThreadData ThreadData;
+ struct _ThreadData {
+ 	Camera *camera;
+@@ -1186,13 +1189,12 @@
+ 	pthread_cleanup_push (thread_cleanup_func, td);
+ 
+ 	last = time (NULL);
+-	while (1) {
++	while (!timeout_thread_stop) {
+ 		t = time (NULL);
+ 		if (t - last > td->timeout) {
+ 			td->func (td->camera, NULL);
+ 			last = t;
+ 		}
+-		pthread_testcancel ();
+ 	}
+ 
+ 	pthread_cleanup_pop (1);
+@@ -1213,6 +1215,7 @@
+ 	td->timeout = timeout;
+ 	td->func = func;
+ 
++	timeout_thread_stop = 0;
+ 	pthread_create (&tid, NULL, thread_func, td);
+ 
+ 	return (unsigned int)tid;
+@@ -1224,7 +1227,7 @@
+ {
+ 	pthread_t tid = (pthread_t)id;
+ 
+-	pthread_cancel (tid);
++	timeout_thread_stop = 1;
+ 	pthread_join (tid, NULL);
+ }
+ 
