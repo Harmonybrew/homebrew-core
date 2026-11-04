@@ -5,6 +5,10 @@ class Fwup < Formula
   sha256 "7672c6568b7538ed81b8557c91bf3a198599dc9eb6f69ea4441cee8b1e87c098"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "46518e0ba2c51cc53c2a835ded4dad7c916411e86ed13c4d93126f72694710a7"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "confuse"
   depends_on "libarchive"
