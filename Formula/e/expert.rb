@@ -6,6 +6,10 @@ class Expert < Formula
   license "Apache-2.0"
   head "https://github.com/expert-lsp/expert.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "574d453f3c8b899d6530c6ba5ab575e7126a22c4968894c7621f37a651e21bb1"
+  end
+
   depends_on "elixir" => :build
   depends_on "erlang" => :build
   depends_on "just" => :build
