@@ -5,6 +5,10 @@ class Cpdf < Formula
   sha256 "21f33258f29458a31bd6dc6a0a327adb4b3d6db08fb278523412bc721df87d20"
   license "AGPL-3.0-only"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8ee2bdbda584d994f5849286bd76388668cceb9de9fe678f1150904f5da38a2"
+  end
+
   depends_on "camlpdf" => :build
   depends_on "ocaml" => :build
   depends_on "ocaml-findlib" => :build
