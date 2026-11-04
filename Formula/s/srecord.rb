@@ -5,6 +5,10 @@ class Srecord < Formula
   sha256 "81c3d07cf15ce50441f43a82cefd0ac32767c535b5291bcc41bd2311d1337644"
   license all_of: ["GPL-3.0-or-later", "LGPL-3.0-or-later"]
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "db1f668291d53f52c69f12a75dcb31e1ea99f650a32b888a5ee5ff33662be25d"
+  end
+
   depends_on "cmake" => :build
   depends_on "doxygen" => :build
   depends_on "ghostscript" => :build # for ps2pdf
