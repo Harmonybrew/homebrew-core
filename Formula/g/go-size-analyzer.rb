@@ -11,6 +11,10 @@ class GoSizeAnalyzer < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e674c0a52c2de961ea22b2a2b4f6f0fa1a67a7ccc75150d8548fc8dce01ac8e3"
+  end
+
   depends_on "go" => [:build, :test]
   depends_on "node" => :build
   depends_on "pnpm@10" => :build # frozen build (default on CI) needs upstream changes for pnpm 11
