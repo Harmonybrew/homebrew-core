@@ -1,0 +1,43 @@
+--- a/bin/lt.js
++++ b/bin/lt.js
+@@ -1,12 +1,30 @@
+ #!/usr/bin/env node
+ /* eslint-disable no-console */
+ 
+-const openurl = require('openurl');
++const { spawn } = require('child_process');
+ const yargs = require('yargs');
+ 
+ const localtunnel = require('../localtunnel');
+ const { version } = require('../package');
+ 
++function openBrowser(url) {
++  if (process.platform === 'openharmony') {
++    // OHOS has no openurl support; launch the system browser through aa.
++    const aa = spawn('/bin/aa', [
++      'start',
++      '-b',
++      'com.huawei.hmos.browser',
++      '-a',
++      'MainAbility',
++      '-U',
++      url,
++    ], { stdio: 'ignore' });
++    aa.on('error', () => console.warn('could not launch the browser:', url));
++    return;
++  }
++  require('openurl').open(url);
++}
++
+ const { argv } = yargs
+   .usage('Usage: lt --port [num] <options>')
+   .env(true)
+@@ -93,7 +111,7 @@
+   }
+ 
+   if (argv.open) {
+-    openurl.open(tunnel.url);
++    openBrowser(tunnel.url);
+   }
+ 
+   if (argv['print-requests']) {
