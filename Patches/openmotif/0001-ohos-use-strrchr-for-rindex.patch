@@ -1,0 +1,16 @@
+--- a/lib/Xm/XpmI.h
++++ b/lib/Xm/XpmI.h
+@@ -144,7 +144,12 @@
+ #include <strings.h>
+ #endif
+ 
+-
++/* OpenHarmony's musl libc does not provide the legacy rindex() symbol. */
++#if defined(__OHOS__)
++#ifndef rindex
++#define rindex strrchr
++#endif
++#endif
+ 
+ #if defined(SYSV) || defined(SVR4) || defined(VMS) || defined(WIN32)
+ #ifndef bcopy
