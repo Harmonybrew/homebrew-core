@@ -1,0 +1,13 @@
+--- a/liboath/usersfile.c
++++ b/liboath/usersfile.c
+@@ -494,7 +494,9 @@
+       if (l != 20)
+ 	return OATH_TIME_ERROR;
+ 
+-      old_umask = umask (~(S_IRUSR | S_IWUSR));
++      /* The OpenHarmony fortify headers reject umask() calls with bits
++	 outside 0777; mask the complement explicitly like the kernel does. */
++      old_umask = umask ((mode_t) (~(S_IRUSR | S_IWUSR) & 0777));
+ 
+       rc = update_usersfile (usersfile, username, otp, infh,
+ 			     &line, &n, timestamp, new_moving_factor,
