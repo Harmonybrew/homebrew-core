@@ -10,6 +10,10 @@ class Ronn < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3faf01ce6f3fc4d824ddd0efc6d32728342c22723bf9f7cbc454b158b941c75e"
+  end
+
   depends_on "groff" => :test
 
   uses_from_macos "ruby"
