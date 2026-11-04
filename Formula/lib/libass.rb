@@ -8,7 +8,7 @@ class Libass < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ad029bd4c88e372c0f4d1e118ba6caffffab87ac4b7d98948b5b57442ef7e70"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "28adf4affbdc367785b92b38cecf18e8505802a05e61deeab5feebbbb0579ff6"
   end
 
   head do
