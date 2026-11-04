@@ -5,6 +5,10 @@ class Nethogs < Formula
   sha256 "5961bef2155c05695d2fe7e79aa11194981b5afd1cad9bf1f259c7f30d5487c3"
   license "GPL-2.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "45753d85c8ee0c1e16236b708517473bad3f69b1de8bf825792863b3683e79cf"
+  end
+
   uses_from_macos "libpcap"
   uses_from_macos "ncurses"
 
