@@ -1,0 +1,22 @@
+--- a/numbat/src/datetime.rs
++++ b/numbat/src/datetime.rs
+@@ -12,6 +12,19 @@
+ }
+ 
+ pub fn parse_datetime(input: &str) -> Result<Zoned, jiff::Error> {
++    // OHOS does not ship a system time zone database. Translate the common
++    // UTC/GMT suffix into a numeric offset so that these values still parse.
++    let normalized;
++    let input = if let Some(rest) = input
++        .strip_suffix(" UTC")
++        .or_else(|| input.strip_suffix(" GMT"))
++    {
++        normalized = format!("{rest} +0000");
++        normalized.as_str()
++    } else {
++        input
++    };
++
+     if let zoned @ Ok(_) = Zoned::from_str(input) {
+         return zoned;
+     }
