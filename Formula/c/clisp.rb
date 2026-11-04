@@ -21,6 +21,10 @@ class Clisp < Formula
     strategy :page_match
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "18a1827dcc6309513bb78564b8f7d5ef4607ef6d342cb52c4b1c2cdf963f8a8a"
+  end
+
   depends_on "libffcall"
   depends_on "libsigsegv"
   depends_on "readline"
