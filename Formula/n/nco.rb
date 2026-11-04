@@ -5,6 +5,10 @@ class Nco < Formula
   sha256 "1908416c4c8c8754f48b797d1030ac847e07d7e49a6d5bf455bdee7808409aad"
   license "BSD-3-Clause"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cd7d15012d6aa1f6461670b565686f25c27492e5f6e5a5ebd08e42d02008b0bf"
+  end
+
   head do
     url "https://github.com/nco/nco.git", branch: "master"
     depends_on "autoconf" => :build
