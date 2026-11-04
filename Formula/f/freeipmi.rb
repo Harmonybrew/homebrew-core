@@ -6,6 +6,10 @@ class Freeipmi < Formula
   sha256 "9cc644530ee629ffb94d6fd209e7cb4a8b8ae6677f89d2dc461efed9b2e709f2"
   license "GPL-3.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f42316dd01248cd16b76707fc329beaff7900e289b75f53564641c67d1b7b572"
+  end
+
   depends_on "texinfo" => :build
   depends_on "libgcrypt"
 
