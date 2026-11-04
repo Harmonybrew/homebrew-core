@@ -10,6 +10,10 @@ class Icloudpd < Formula
   license "MIT"
   head "https://github.com/icloud-photos-downloader/icloud_photos_downloader.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd1d73addfee6ec77c527d3d61c2a3b3815070207285ee1784ac31460b34cae0"
+  end
+
   # TODO: Can be undeprecated if upstream responds:
   # https://github.com/icloud-photos-downloader/icloud_photos_downloader/issues/1362
   deprecate! date: "2026-09-17", because: :checksum_mismatch
