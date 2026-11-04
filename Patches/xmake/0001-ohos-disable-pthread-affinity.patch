@@ -1,0 +1,12 @@
+--- a/core/src/tbox/inc/linux/tbox.config.h
++++ b/core/src/tbox/inc/linux/tbox.config.h
+@@ -141,7 +141,8 @@
+ #define TB_CONFIG_POSIX_HAVE_PTHREAD_GETSPECIFIC 1
+ #define TB_CONFIG_POSIX_HAVE_PTHREAD_KEY_CREATE 1
+ #define TB_CONFIG_POSIX_HAVE_PTHREAD_KEY_DELETE 1
+-#if defined(__ANDROID__)
++/* OpenHarmony's musl-based libc does not provide pthread_setaffinity_np. */
++#if defined(__ANDROID__) || defined(__OHOS__)
+ /* #undef TB_CONFIG_POSIX_HAVE_PTHREAD_SETAFFINITY_NP */
+ #else
+ #   define TB_CONFIG_POSIX_HAVE_PTHREAD_SETAFFINITY_NP 1
