@@ -21,6 +21,10 @@ class Collectd < Formula
     regex(/href=.*?collectd[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d76bbd94dd6326bbaeceb82ed69d249a891a1c90495794d0b4e5ac959673633"
+  end
+
   head do
     url "https://github.com/collectd/collectd.git", branch: "main"
 
