@@ -6,6 +6,10 @@ class Phodav < Formula
   license "LGPL-2.1-only"
   head "https://gitlab.gnome.org/GNOME/phodav.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f4f1b90b6c6b253e370d7dc80e6f59f7ac47d166ecc634b42dd501915123427"
+  end
+
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => [:build, :test]
