@@ -6,6 +6,10 @@ class LibpgQuery < Formula
   license all_of: ["BSD-3-Clause", "PostgreSQL"]
   compatibility_version 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9cbf1d2899d9ee06e3816a1d94da307b2391add8efa576d6f54df92d51f013bf"
+  end
+
   if OS.ohos?
     # OHOS uses musl libc with a 128-key pthread limit, and its AArch64 clang
     # does not enable SVE.  The 18.1.0 tarball's extracted AArch64 popcount
