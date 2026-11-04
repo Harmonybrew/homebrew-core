@@ -6,6 +6,10 @@ class Xmake < Formula
   license "Apache-2.0"
   head "https://github.com/xmake-io/xmake.git", branch: "dev"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "98fee394daa182556a50e7a090a3de7e66f5c99262c5d6279c34cec4bd120c65"
+  end
+
   uses_from_macos "ncurses"
 
   on_linux do
