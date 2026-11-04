@@ -2,6 +2,7 @@ class Llvm < Formula
   desc "Next-gen compiler infrastructure"
   homepage "https://llvm.org/"
   license "Apache-2.0" => { with: "LLVM-exception" }
+  revision 1
   compatibility_version 2
   head "https://github.com/llvm/llvm-project.git", branch: "main"
 
@@ -12,8 +13,8 @@ class Llvm < Formula
     # Upstream keeps this fix as a file in homebrew-core. Use its remote
     # source here so the downstream tap does not carry an upstream patch.
     patch do
-      url "https://github.com/llvm/llvm-project/compare/1381ad497b9a6d3da630cbef53cbfa9ddf117bb6...40a8c7c0ff3f688b690e4c74db734de67f0f89e9.diff"
-      sha256 "f6dafd762737eb79761ab7ef814a9fc802ec4bb8d20f46691f07178053b0eb36"
+      url "https://raw.githubusercontent.com/Homebrew/homebrew-core/387bb81ddd33238404a43182d6daf36de73247e9/Patches/llvm/pull-111397.diff"
+      sha256 "88357e2d2e355ad1a58f406f046bf3c5985e77bbf4253ba5181adee36869b77a"
       type :unofficial
       resolves "https://github.com/llvm/llvm-project/pull/111397"
     end
@@ -208,7 +209,7 @@ class Llvm < Formula
           -DDEFAULT_SYSROOT=#{sysroot}
           -DLLVM_HOST_TRIPLE=#{HOST_TRIPLE}
           -DLLVM_DEFAULT_TARGET_TRIPLE=#{HOST_TRIPLE}
-          -DLLVM_TARGETS_TO_BUILD=AArch64;X86
+          -DLLVM_TARGETS_TO_BUILD=AArch64;X86;WebAssembly
         ]
         runtimes_cmake_args += %w[
           -DLLVM_INCLUDE_TESTS=OFF
