@@ -1,0 +1,33 @@
+diff --git a/src/Makefile.in b/src/Makefile.in
+index 3b66107..07387ba 100644
+--- a/src/Makefile.in
++++ b/src/Makefile.in
+@@ -458,10 +458,12 @@ CLEANFILES = dnsperf.1 resperf.1 *.gcda *.gcno *.gcov \
+   */*.gcda */*.gcno */*.gcov
+ 
+ SUBDIRS = test
++# OpenHarmony's libnghttp2 is not in the default include path; propagate its
++# pkg-config flags to net_doh.c.
+ AM_CFLAGS = -I$(srcdir) \
+   -I$(top_srcdir) \
+   $(PTHREAD_CFLAGS) $(libssl_CFLAGS) $(libcrypto_CFLAGS) $(libldns_CFLAGS) \
+-  $(json_c_CFLAGS)
++  $(libnghttp2_CFLAGS) $(json_c_CFLAGS)
+ 
+ EXTRA_DIST = dnsperf.1.in resperf-report resperf.1.in
+ dist_bin_SCRIPTS = resperf-report
+diff --git a/src/strerror.c b/src/strerror.c
+index e56b05f..4edd412 100644
+--- a/src/strerror.c
++++ b/src/strerror.c
+@@ -26,7 +26,9 @@
+ 
+ const char* perf_strerror_r(int errnum, char* str, size_t len)
+ {
+-#if ((_POSIX_C_SOURCE >= 200112L) && !_GNU_SOURCE) || defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__APPLE__)
++/* OpenHarmony's musl libc always implements the XSI strerror_r() variant,
++ * even when _GNU_SOURCE is defined, so use the XSI branch there. */
++#if ((_POSIX_C_SOURCE >= 200112L) && !_GNU_SOURCE) || defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__APPLE__) || defined(__OHOS__)
+     if (strerror_r(errnum, str, len)) {
+         (void)snprintf(str, len, "Error %d", errnum);
+     }
