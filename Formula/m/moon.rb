@@ -11,6 +11,10 @@ class Moon < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b18ae71d6de7c491542ff525a1a5af450c2309cc0ba0c5c1dbc573d237fbc78"
+  end
+
   depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "protobuf" => :build
