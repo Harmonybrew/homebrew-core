@@ -14,6 +14,10 @@ class MinimalRacket < Formula
     regex(/["'][^"']*?racket(?:-minimal)?[._-]v?(\d+(?:\.\d+)+)-src\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4a0c97e67b936dd9b6c2a0258f025bc09130d8b6ecfa4fa04062ca081a0a2f5"
+  end
+
   depends_on "openssl@4"
 
   uses_from_macos "libffi"
