@@ -4,11 +4,12 @@ class LibimobiledeviceGlue < Formula
   url "https://github.com/libimobiledevice/libimobiledevice-glue/releases/download/1.3.3/libimobiledevice-glue-1.3.3.tar.bz2"
   sha256 "920ce01382a32695f49b23292b4979a03f0afd16c58e8755d8b7f41804acc1a9"
   license "LGPL-2.1-or-later"
+  revision 1
   compatibility_version 1
   head "https://github.com/libimobiledevice/libimobiledevice-glue.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "70ef9ce8a01549cd64e9138a87b7b79340e3bae30a850136af3009d9fdb4cd45"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b2459cb07025dee4485b96f4572d0623ab0775bd82e9dc0e2d39bbaa866550d"
   end
 
   depends_on "autoconf" => :build
