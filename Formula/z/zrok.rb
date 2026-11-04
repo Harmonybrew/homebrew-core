@@ -7,6 +7,10 @@ class Zrok < Formula
   license all_of: ["Apache-2.0", "BSD-3-Clause", "MIT"]
   head "https://github.com/openziti/zrok.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91160d51ff26b712f8c3933c14f395bb8ab92e76c37e8a256a878cf916a41dba"
+  end
+
   depends_on "go" => :build
   depends_on "node" => :build
 
