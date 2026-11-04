@@ -14,6 +14,10 @@ class Rubyfmt < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "67d2fcc52482be999b088d41d126c4408547518168d404302e0cf80b54bb0bfd"
+  end
+
   depends_on "rust" => :build
   uses_from_macos "llvm" => :build # for libclang to build ruby-prism-sys
 
