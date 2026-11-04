@@ -6,6 +6,10 @@ class Trippy < Formula
   license "Apache-2.0"
   head "https://github.com/fujiapple852/trippy.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab53cfc89bcbcea516a828f1c4be7f953beaefb6ce265d53d8a3b41aaea74958"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
