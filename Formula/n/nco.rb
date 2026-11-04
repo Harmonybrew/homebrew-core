@@ -1,0 +1,85 @@
+class Nco < Formula
+  desc "Command-line operators for netCDF and HDF files"
+  homepage "https://nco.sourceforge.net/"
+  url "https://github.com/nco/nco/archive/refs/tags/5.4.1.tar.gz"
+  sha256 "1908416c4c8c8754f48b797d1030ac847e07d7e49a6d5bf455bdee7808409aad"
+  license "BSD-3-Clause"
+
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cd7d15012d6aa1f6461670b565686f25c27492e5f6e5a5ebd08e42d02008b0bf"
+  end
+
+  head do
+    url "https://github.com/nco/nco.git", branch: "master"
+    depends_on "autoconf" => :build
+    depends_on "automake" => :build
+  end
+
+  depends_on "gettext" => :build
+  depends_on "openjdk" => :build # needed for antlr2
+  depends_on "gsl"
+  depends_on "netcdf"
+  depends_on "texinfo"
+  depends_on "udunits"
+
+  uses_from_macos "flex" => :build
+
+  on_macos do
+    depends_on "gettext"
+  end
+
+  resource "antlr2" do
+    url "https://github.com/nco/antlr2/archive/refs/tags/antlr2-2.7.7-1.tar.gz"
+    sha256 "d06e0ae7a0380c806321045d045ccacac92071f0f843aeef7bdf5841d330a989"
+  end
+
+  resource "homebrew-example_nc", :test do
+    url "https://archive.unidata.ucar.edu/software/netcdf/examples/WMI_Lear.nc"
+    sha256 "e37527146376716ef335d01d68efc8d0142bdebf8d9d7f4e8cbe6f880807bdef"
+  end
+
+  if OS.ohos?
+    # OHOS musl libc does not provide the glibc resolver global _res,
+    # so use getdomainname() to build the local FQDN instead.
+    patch do
+      file "Patches/nco/0001-ohos-no-res-global.patch"
+    end
+  end
+
+  def install
+    resource("antlr2").stage do
+      args = ["--disable-csharp"]
+      # Help old config scripts identify arm64 linux
+      args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+
+      system "./configure", *args, *std_configure_args(prefix: buildpath)
+      system "make"
+
+      (buildpath/"libexec").install "antlr.jar"
+      (buildpath/"include").install "lib/cpp/antlr"
+      (buildpath/"lib").install "lib/cpp/src/libantlr.a"
+
+      (buildpath/"bin/antlr").write <<~SH
+        #!/bin/sh
+        exec "#{formula_opt_bin("openjdk")}/java" -classpath "#{buildpath}/libexec/antlr.jar" antlr.Tool "$@"
+      SH
+
+      chmod 0755, buildpath/"bin/antlr"
+    end
+
+    ENV.append "CPPFLAGS", "-I#{buildpath}/include"
+    ENV.append "LDFLAGS", "-L#{buildpath}/lib"
+    ENV.prepend_path "PATH", buildpath/"bin"
+    system "./autogen.sh" if build.head?
+    system "./configure", "--disable-dependency-tracking",
+                          "--prefix=#{prefix}",
+                          "--enable-netcdf4"
+    system "make", "install"
+  end
+
+  test do
+    testpath.install resource("homebrew-example_nc")
+    output = shell_output("#{bin}/ncks --json -M WMI_Lear.nc")
+    assert_match "\"time\": 180", output
+  end
+end

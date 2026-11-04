@@ -1,0 +1,22 @@
+--- a/src/nco/nco_fl_utl.c
++++ b/src/nco/nco_fl_utl.c
+@@ -1291,9 +1291,19 @@
+ 	  if(!strchr(host_nm_lcl,'.')){
+ 	    /* #ifdef HAVE_RES_ */
+ 	    /* Returned hostname did not include fully qualified Internet domain name (FQDN) */
++#if defined(__OHOS__)
++	    /* OHOS musl does not export the glibc resolver global _res; use getdomainname() instead. */
++	    char domain_nm[256];
++	    domain_nm[0]='\0';
++	    if(getdomainname(domain_nm,sizeof(domain_nm)) == 0 && domain_nm[0] != '\0'){
++	      (void)strcat(host_nm_lcl,".");
++	      (void)strcat(host_nm_lcl,domain_nm);
++	    } /* endif domain_nm */
++#else
+ 	    (void)res_init();
+ 	    (void)strcat(host_nm_lcl,".");
+ 	    (void)strcat(host_nm_lcl,_res.defdname);
++#endif /* !__OHOS__ */
+ 	    /* #endif HAVE_RES_ */
+ 	  } /* !host_nm_lcl */
+ 	  
