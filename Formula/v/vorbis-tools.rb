@@ -15,6 +15,10 @@ class VorbisTools < Formula
     regex(%r{href=(?:["']?|.*?/)vorbis-tools[._-]v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "900960eca087290c48ac8095044cbd962012822fcef747a952bae07a2de7608f"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "flac"
   depends_on "libao"
