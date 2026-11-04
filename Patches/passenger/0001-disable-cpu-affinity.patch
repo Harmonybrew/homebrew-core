@@ -1,0 +1,22 @@
+diff --git a/src/agent/Core/CoreMain.cpp b/src/agent/Core/CoreMain.cpp
+--- a/src/agent/Core/CoreMain.cpp
++++ b/src/agent/Core/CoreMain.cpp
+@@ -27,7 +27,7 @@
+ #ifndef _GNU_SOURCE
+ 	#define _GNU_SOURCE
+ #endif
+-#ifdef __linux__
++#if defined(__linux__) && !defined(__OHOS__)
+ 	#define SUPPORTS_PER_THREAD_CPU_AFFINITY
+ 	#include <sched.h>
+ 	#include <pthread.h>
+diff --git a/src/cxx_supportlib/vendor-copy/libuv/src/unix/internal.h b/src/cxx_supportlib/vendor-copy/libuv/src/unix/internal.h
+--- a/src/cxx_supportlib/vendor-copy/libuv/src/unix/internal.h
++++ b/src/cxx_supportlib/vendor-copy/libuv/src/unix/internal.h
+@@ -479,5 +479,5 @@
+-#if defined(__linux__) || (defined(__FreeBSD__) && __FreeBSD_version >= 1301000)
++#if (defined(__linux__) && !defined(__OHOS__)) || (defined(__FreeBSD__) && __FreeBSD_version >= 1301000)
+ #define UV__CPU_AFFINITY_SUPPORTED 1
+ #else
+ #define UV__CPU_AFFINITY_SUPPORTED 0
+ #endif
