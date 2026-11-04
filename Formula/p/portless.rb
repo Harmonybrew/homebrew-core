@@ -5,6 +5,10 @@ class Portless < Formula
   sha256 "ebf63e1c97079c9c6829a79c4a445408ad3267ca3c1a50b9167c4e5470e32b5b"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "03513fed27254f44361668332482b8a2e70b75fdf4fe8c088d3ed10c90cedf03"
+  end
+
   if OS.ohos?
     # OHOS procps lacks the BSD-style `ps` flags used to enumerate process
     # trees and to read process start times; use POSIX `ps` and /proc instead.
