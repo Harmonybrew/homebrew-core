@@ -6,6 +6,10 @@ class Enzyme < Formula
   license "Apache-2.0" => { with: "LLVM-exception" }
   head "https://github.com/EnzymeAD/Enzyme.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b7beda17805764171b4a100598683e9ed7890ddac33c8939204db6aebc0b04b"
+  end
+
   depends_on "cmake" => :build
   depends_on "llvm"
 
