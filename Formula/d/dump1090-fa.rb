@@ -10,6 +10,10 @@ class Dump1090Fa < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e32db2c9deef44ad90c84ea8132918f9407316e5d7b144072e1dc51b4476dbc"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "libbladerf"
   depends_on "librtlsdr"
