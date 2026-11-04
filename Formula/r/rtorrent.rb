@@ -5,6 +5,10 @@ class Rtorrent < Formula
   sha256 "645e5ea863fee2c3a0f745be6235a37e80cf7db6a07bc82ca31d49bf65f2a52a"
   license "GPL-2.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3be1be989f35aad05c4232411416fae493c57030957fc5d105dd3544d1c5c4e6"
+  end
+
   # The libc++ shipped with the OpenHarmony SDK lacks the C++20
   # std::basic_stringstream::view() member function.
   if OS.ohos?
