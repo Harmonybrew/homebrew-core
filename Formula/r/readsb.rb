@@ -5,6 +5,10 @@ class Readsb < Formula
   sha256 "6692ac30c768d0f683e383abc1f10cd5d762bad2dcc141edc8bd218a0d9fe29c"
   license "GPL-3.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d678fdea3065c55dc8190289514a756e81c689a747cbaeb3903f8e6ccd663b0"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "librtlsdr"
   depends_on "zstd"
