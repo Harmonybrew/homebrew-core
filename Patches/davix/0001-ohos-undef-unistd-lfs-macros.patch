@@ -1,0 +1,18 @@
+--- a/include/davix/file/davposix.hpp
++++ b/include/davix/file/davposix.hpp
+@@ -30,6 +30,15 @@
+ #include <params/davixrequestparams.hpp>
+ #include <status/davixstatusrequest.hpp>
+ 
++// OpenHarmony's musl <unistd.h> defines pread64/pwrite64/lseek64 as aliases of
++// the non-64-bit functions when _GNU_SOURCE is enabled. Those macros clash
++// with the 64-bit method names declared below, so undefine them here.
++#ifdef __OHOS__
++#undef pread64
++#undef pwrite64
++#undef lseek64
++#endif
++
+ 
+ /**
+   @file davposix.hpp
