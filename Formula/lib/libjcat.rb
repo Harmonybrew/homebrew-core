@@ -8,6 +8,10 @@ class Libjcat < Formula
   license "LGPL-2.1-or-later"
   head "https://github.com/hughsie/libjcat.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b0dd1ce34d115b537afd9594720ebf07b7199bb90d9cf9c7a0447d84b11038e"
+  end
+
   depends_on "gobject-introspection" => :build
   depends_on "meson" => :build
   depends_on "ninja" => :build
