@@ -7,6 +7,10 @@ class Luv < Formula
   compatibility_version 1
   head "https://github.com/luvit/luv.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "24b73bfbb84ba68ff1eda38b07e62d2e65dc8a687f5a9c4dfb9dd34134534970"
+  end
+
   depends_on "cmake" => :build
   depends_on "lua" => [:build, :test]
   depends_on "luajit" => [:build, :test]
