@@ -5,6 +5,10 @@ class Lmod < Formula
   sha256 "05292b7a1d9285a869129726f1429f86393fe274bf12d311828e16df27cdaaf3"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2acdf6e09c147806f5e4585740beee5481d968cc65a0672e904d232aa65aaab6"
+  end
+
   depends_on "luarocks" => :build
   depends_on "pkgconf" => :build
   depends_on "lua"
