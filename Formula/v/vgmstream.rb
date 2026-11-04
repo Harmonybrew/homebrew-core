@@ -15,6 +15,10 @@ class Vgmstream < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "42821fe3f23d7bd836c2589223f7c41fc82f8be29cbb1ee06f1eb6fae4a766dd"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
 
