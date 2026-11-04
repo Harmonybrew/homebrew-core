@@ -8,6 +8,10 @@ class Borgmatic < Formula
   license "GPL-3.0-or-later"
   head "https://projects.torsion.org/borgmatic-collective/borgmatic.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "22f35f7deb355eadc75d427eade17ff101fade8376411a85dbae27a677833984"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "python@3.15"
   depends_on "rpds-py" => :no_linkage
