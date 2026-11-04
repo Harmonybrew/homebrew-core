@@ -82,6 +82,10 @@ class Neovim < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e798b11eb797cf7779cc21af3c94af87de589019ad7778159ea9ce7bd74e8e8"
+  end
+
   depends_on "cmake" => :build
   depends_on "gettext" => :build
   # OHOS uses musl, which does not provide libintl; upstream only depends on
