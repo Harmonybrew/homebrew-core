@@ -1,0 +1,13 @@
+--- a/util.c
++++ b/util.c
+@@ -305,7 +305,9 @@
+     if (thread->joined)
+         return;
+     int err = 0;
+-    #ifdef __APPLE__
++    // OpenHarmony's musl libc lacks pthread_tryjoin_np(); fall back to the
++    // portable blocking join that this code already uses on macOS.
++    #if defined(__APPLE__) || defined(__OHOS__)
+     pthread_join(thread->pthread, NULL);
+     #else
+     int64_t timeout = Modes.joinTimeout;
