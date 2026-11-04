@@ -5,6 +5,10 @@ class Libobjc2 < Formula
   sha256 "5ead2276b42a534ac40437ce53b2231320b985539dc325453d93874be8d92869"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "077da0bd0a6a1ba959d67e75c62a90de3053e3559e9c0b8038a9a16a2c678f64"
+  end
+
   depends_on "cmake" => :build
   # While libobjc2 is built with clang, it does not use any LLVM runtime libraries.
   depends_on "llvm" => [:build, :test]
