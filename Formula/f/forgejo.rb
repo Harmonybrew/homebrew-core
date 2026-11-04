@@ -6,6 +6,10 @@ class Forgejo < Formula
   license "GPL-3.0-or-later"
   head "https://codeberg.org/forgejo/forgejo.git", branch: "forgejo"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4b5a13fabf2e8e099f563e5f6b2dfff363e9a62b8f2f818be05e6e69d3d6be7"
+  end
+
   depends_on "go" => :build
   depends_on "node" => :build
 
