@@ -1,0 +1,18 @@
+--- a/src/gllib/glthread/lock.h
++++ b/src/gllib/glthread/lock.h
+@@ -149,8 +149,13 @@
+ #  endif
+ 
+ #  if !PTHREAD_IN_USE_DETECTION_HARD
+-#   pragma weak pthread_cancel
+-#   define pthread_in_use() (pthread_cancel != NULL)
++#   if defined __OHOS__
++/* OHOS's musl libc provides no pthread_cancel; all pthread symbols live in libc.  */
++#    define pthread_in_use() 1
++#   else
++#    pragma weak pthread_cancel
++#    define pthread_in_use() (pthread_cancel != NULL)
++#   endif
+ #  endif
+ 
+ # else
