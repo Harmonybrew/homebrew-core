@@ -9,12 +9,12 @@ class Cdrtools < Formula
   livecheck do
     # For 3.0.2a we are temporarily using the "alpha" due to a long wait for release.
     # This can go back to "url :stable" later
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "543c2ead6fcc8c88c158ba96cf63c2e022e33a01eb6a764f0d86216ef3bd3374"
-  end
     url "https://downloads.sourceforge.net/project/cdrtools/alpha"
     regex(%r{url=.*?/cdrtools[._-]v?(\d+(?:\.\d+)+(a\d\d)?)\.t}i)
+  end
+
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "50e6182a18fba093125679602720c88c349ff6f831314863cfb0dace368d2d3b"
   end
 
   depends_on "smake" => :build
