@@ -11,6 +11,10 @@ class Flashrom < Formula
     regex(/href=.*?flashrom[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "88fdeb92a02024fafff8b8879cfeed483342e71e311efcd0521ab96d1c839226"
+  end
+
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
