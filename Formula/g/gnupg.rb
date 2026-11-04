@@ -17,6 +17,10 @@ class Gnupg < Formula
     regex(/The current version of GnuPG is v?(\d+(?:\.\d+)+)\. /i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "892aeeb08c5207f73288499e5f9d7f6b6cb4dd061be9cba65b7539f5eedf555b"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "gnutls"
   depends_on "libassuan"
