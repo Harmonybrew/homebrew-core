@@ -10,6 +10,10 @@ class DbxCli < Formula
     regex(/^packages-v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fde7288ede7647f80ac7b62b2aa044db479a7436fd6390036c884b045ea08fe7"
+  end
+
   # OHOS has no system cmake, and aws-lc-sys can only build through CMake there.
   depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
