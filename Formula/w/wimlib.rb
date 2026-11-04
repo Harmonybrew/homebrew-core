@@ -10,6 +10,10 @@ class Wimlib < Formula
     regex(/href=.*?wimlib[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "41e645e39f929c45bf269be6ad4017db9f0c86328564a2741a7e075300aee575"
+  end
+
   depends_on "pkgconf" => :build
 
   on_linux do
