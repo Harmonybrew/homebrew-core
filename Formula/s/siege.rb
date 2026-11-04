@@ -10,6 +10,10 @@ class Siege < Formula
     regex(/href=.*?siege[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c84a5ecd9338fd347b8a8541146bcbc194b7fff50fa288fa7a1fd06bb8bc66da"
+  end
+
   # OpenHarmony's musl libc lacks the POSIX thread cancellation APIs used by
   # siege, gives worker threads a smaller stack, and treats char as signed.
   # The patch provides cancellation shims, larger worker stacks, and safe
