@@ -11,6 +11,10 @@ class XCmd < Formula
     strategy :github_releases
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a7ffbeebc213ef7725ad75d2d40b548992649aa22202c45dc70c9cf49bf22e1"
+  end
+
   # OHOS ships mksh as /bin/sh. Upstream only recognizes pdksh's KSH_VERSION
   # and aborts with "Unsupported this shell"; mksh is a pdksh derivative, so
   # let it use the existing ksh code path.
