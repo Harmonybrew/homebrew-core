@@ -6,6 +6,10 @@ class Tailspin < Formula
   license "MIT"
   head "https://github.com/bensadeh/tailspin.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a159bf5de8a1a58f6dc1754b2e8e33ab7abdab49a35323ce74cd4947487591a4"
+  end
+
   depends_on "rust" => :build
 
   # OHOS does not provide the `less` pager that tailspin uses by default.
