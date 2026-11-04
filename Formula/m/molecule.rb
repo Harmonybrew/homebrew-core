@@ -7,6 +7,10 @@ class Molecule < Formula
   sha256 "32533aaba78c29eed80bcaab5d03ff63fe48b8f43071cf77953f391e0732d439"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4104d463198187016282366ffeeee90e29797e3beece3ed444a1092de859d23a"
+  end
+
   depends_on "ansible"
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
