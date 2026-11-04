@@ -12,6 +12,10 @@ class Msitools < Formula
     regex(/msitools[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8d109650e1a37c88234744f4811bc0df36593a694d65c53d1756a220fd8b298"
+  end
+
   depends_on "bison" => :build
   depends_on "gettext" => :build
   depends_on "gobject-introspection" => :build
