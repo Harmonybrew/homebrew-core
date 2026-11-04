@@ -10,6 +10,10 @@ class Libdap < Formula
     regex(/href=.*?libdap[._-]v?(\d+(?:[.-]\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7eddd9a915c1cfd45bf7ec095fa5ef88dee36d3b9991b7db3bfef410a98af7b5"
+  end
+
   head do
     url "https://github.com/OPENDAP/libdap4.git", branch: "master"
 
