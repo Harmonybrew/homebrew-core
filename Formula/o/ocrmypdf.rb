@@ -7,6 +7,10 @@ class Ocrmypdf < Formula
   sha256 "151c35d810eb628fbc5cb9bbe80b834ecf094737efa0e7a2e9e1fac3c730ed49"
   license "MPL-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "56d33bc7be6a635715f3be4ebd97f40f849b3da891a7b673409ce343e3151ccb"
+  end
+
   depends_on "cmake" => :build # for pikepdf
 
   if OS.ohos?
