@@ -10,6 +10,10 @@ class Joe < Formula
     regex(%r{url=.*?/joe[._-]v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cb9596bf8ec63d86dfcfdb02cd2d6e999276fbeab1f104051a0cce665468951b"
+  end
+
   conflicts_with "jupp", because: "both install the same binaries"
 
   if OS.ohos?
