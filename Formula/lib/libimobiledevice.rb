@@ -7,6 +7,10 @@ class Libimobiledevice < Formula
   compatibility_version 1
   head "https://github.com/libimobiledevice/libimobiledevice.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a34b3454500ca1321a1dd40bbaa6fc3f7489f2a88f9924dd8e8b46b8e260a5a7"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
