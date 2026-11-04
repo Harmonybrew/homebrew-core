@@ -7,6 +7,10 @@ class Mvfst < Formula
   compatibility_version 1
   head "https://github.com/facebook/mvfst.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "81f676d0c0b8cb27777b05c49cb46f6dfbd3620ae26725a21b63af1de149df6d"
+  end
+
   depends_on "cmake" => [:build, :test]
   depends_on "googletest" => :test
   depends_on "double-conversion"
