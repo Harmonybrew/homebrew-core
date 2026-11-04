@@ -10,6 +10,10 @@ class Gphoto2 < Formula
     regex(%r{url=.*?/gphoto2[._-]v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "30c38917b663b60697896e5f303da8d2a9e403ab4ca78ada33e4b0a000fcb69f"
+  end
+
   depends_on "pkgconf" => :build
 
   depends_on "jpeg-turbo"
