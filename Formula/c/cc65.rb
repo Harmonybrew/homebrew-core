@@ -6,6 +6,10 @@ class Cc65 < Formula
   license "Zlib"
   head "https://github.com/cc65/cc65.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9118ededa619b9eba0ae566fd8e74be9acf87cd8c1a62b120c5d2a7c8f9fc686"
+  end
+
   def install
     # ar65 writes a fixed "<library>.temp" file, which races when several
     # libraries are archived in parallel.
