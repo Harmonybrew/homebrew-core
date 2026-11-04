@@ -11,6 +11,10 @@ class Autogen < Formula
     regex(%r{href=.*?rel(\d+(?:\.\d+)+)/?["' >]}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "072efefcaeb004be3bb28f1cddb4ce1df59cc7dfc292468ff598fd5485ec4a49"
+  end
+
   depends_on "coreutils" => :build
   depends_on "pkgconf" => :build
 
