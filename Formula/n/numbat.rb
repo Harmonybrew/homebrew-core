@@ -6,6 +6,10 @@ class Numbat < Formula
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/sharkdp/numbat.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "320b4765ccba8185bb2ca19546d6250d56da146c034cb61f1347d23b7d6c56f2"
+  end
+
   depends_on "rust" => :build
 
   if OS.ohos?
