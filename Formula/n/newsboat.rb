@@ -11,6 +11,10 @@ class Newsboat < Formula
     regex(/href=.*?newsboat[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "75f55b68cd34ed9be29b816e87e87734eaa8832dc29a5b4490b1234bfaeece43"
+  end
+
   if OS.ohos?
     # OpenHarmony's musl-based libc has no getpass(); use a termios fallback.
     patch do
