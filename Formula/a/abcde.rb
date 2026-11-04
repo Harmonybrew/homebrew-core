@@ -11,6 +11,10 @@ class Abcde < Formula
     regex(/href=.*?abcde[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "269effdb579dcf1091e600602ba2d3de1057d94ee1fd31042a0b01157db9557a"
+  end
+
   # use deprecated glyr,
   # no new commits over the last four years and no new commits over the past six years
   deprecate! date: "2025-12-08", because: :unmaintained
