@@ -10,6 +10,10 @@ class YubicoPivTool < Formula
     regex(/href=.*?yubico-piv-tool[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0c176e21557538d3f148b54d273c934655f0023ae6d16252d1bb4564e7482a4"
+  end
+
   depends_on "check" => :build
   depends_on "cmake" => :build
   depends_on "gengetopt" => :build
