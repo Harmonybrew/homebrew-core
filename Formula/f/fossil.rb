@@ -11,6 +11,10 @@ class Fossil < Formula
     regex(/"title":\s*?"Version (\d+(?:\.\d+)+)\s*?\(/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0121afcd0bb55d0764121d671ddb54da103d285b654b0280f6105ef488a9980"
+  end
+
   depends_on "openssl@4"
 
   on_linux do
