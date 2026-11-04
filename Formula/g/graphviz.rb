@@ -12,6 +12,10 @@ class Graphviz < Formula
     regex(/href=.*?graphviz[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fce10c0e221115dcb311ce614ee9d6d8e93fdb27494517c22c8587d51de94bff"
+  end
+
   head do
     url "https://gitlab.com/graphviz/graphviz.git", branch: "main"
 
