@@ -8,6 +8,10 @@ class Snakemake < Formula
   license "MIT"
   head "https://github.com/snakemake/snakemake.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b3a3177a6114f8c3e5730f5ee5480c57cc898c83c88bea99b129df79bd08eaf"
+  end
+
   depends_on "rust" => :build # for appdirs
   depends_on "cbc"
   depends_on "certifi" => :no_linkage
