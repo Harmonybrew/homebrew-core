@@ -14,6 +14,10 @@ class Davix < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e67b01c1a8d9e17403b6f167acd16c13dd9c0dd917e571c24d06620936e9704c"
+  end
+
   depends_on "cmake" => :build
   depends_on "nlohmann-json" => :build
   depends_on "openssl@4"
