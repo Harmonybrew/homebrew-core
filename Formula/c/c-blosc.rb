@@ -6,7 +6,7 @@ class CBlosc < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b43bb71818eb0498a3b781e0972c53997b665973faecbc266e4634396001885"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c89fc4094e5d39fc396f816249d6fd63d44bc822d7f5d3491ea6b62c3559b4d8"
   end
 
   depends_on "cmake" => :build
