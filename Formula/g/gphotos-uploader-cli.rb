@@ -1,13 +1,12 @@
 class GphotosUploaderCli < Formula
   desc "Command-line tool to mass upload media folders to Google Photos"
   homepage "https://gphotosuploader.github.io/gphotos-uploader-cli/"
-  url "https://github.com/gphotosuploader/gphotos-uploader-cli/archive/refs/tags/v5.1.0.tar.gz"
-  sha256 "180ced2507d796b2305627097017aacd2b0206e1131e0b40da2a46563a823ec1"
+  url "https://github.com/gphotosuploader/gphotos-uploader-cli/archive/refs/tags/v6.0.0.tar.gz"
+  sha256 "99fdc60442f8ff39a01dc97544509749553279ea03caee230a055eb0fcdf0e7e"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d99952fd591f9e338f80469598e467eadd75ac6b04cd802bf88b7790732f079"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "61346d1a0de452726e78aa48b8a5e2f0ee629bcfee96080488e093960854d377"
   end
 
   depends_on "go" => :build
