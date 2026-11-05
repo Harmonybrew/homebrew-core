@@ -10,7 +10,7 @@ class LuaLanguageServer < Formula
   head "https://github.com/LuaLS/lua-language-server.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7cefb4c885dc530f36e08aba9f702ff719284eaeb74e89bd53bd32afedb34c86"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "29d0d8f1cfce698ad9c7a5fb80db0169265d513dab909697f4edea93ce58ed0b"
   end
 
   depends_on "ninja" => :build
