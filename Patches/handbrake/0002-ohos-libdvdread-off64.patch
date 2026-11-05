@@ -1,0 +1,16 @@
+--- a/libhb/handbrake/dvd.h
++++ b/libhb/handbrake/dvd.h
+@@ -10,6 +10,13 @@
+ #ifndef HANDBRAKE_DVD_H
+ #define HANDBRAKE_DVD_H
+ 
++#if defined(__OHOS__)
++/* OpenHarmony's musl headers do not provide off64_t, which libdvdread 7.x
++ * exposes in its public filesystem interface. off_t is already 64-bit here. */
++#include <stdint.h>
++typedef int64_t off64_t;
++#endif
++
+ #include "dvdnav/dvdnav.h"
+ #include "dvdread/ifo_read.h"
+ #include "dvdread/nav_read.h"
