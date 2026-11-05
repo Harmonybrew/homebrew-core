@@ -1,8 +1,8 @@
 class Depot < Formula
   desc "Build your Docker images in the cloud"
   homepage "https://depot.dev/"
-  url "https://github.com/depot/cli/archive/refs/tags/v2.103.5.tar.gz"
-  sha256 "d6fa19b1c9e7b00bdb4fe0a08a701e8bec365dd162e8e36534607d3ae8987e4d"
+  url "https://github.com/depot/cli/archive/refs/tags/v2.103.8.tar.gz"
+  sha256 "371fe5c5bc9ee1a711022065f2e7a38104c354fd7e1ca99b17453b0b969d9362"
   license "MIT"
   head "https://github.com/depot/cli.git", branch: "main"
 
