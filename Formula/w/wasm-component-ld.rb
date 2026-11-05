@@ -10,6 +10,10 @@ class WasmComponentLd < Formula
   ]
   head "https://github.com/bytecodealliance/wasm-component-ld.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d77e0d06b8bb940bc379fc76d4c5ea7b4c2d6df32b9e875579f285e74aa14c25"
+  end
+
   depends_on "rust" => :build
   depends_on "lld" => :test
   depends_on "llvm" => :test
