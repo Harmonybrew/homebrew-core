@@ -8,6 +8,10 @@ class Afflib < Formula
     :public_domain, # contributions after 2.0a14
 
   bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "40c1b40a7904b7ec1a6793982701982df495731343bd4a57e39f32626ba52052"
+  end
+
+  bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "c87d93e8cebd67bf53602ef2cf35cd789234dbf53e6545ac1f2ced624ccf5dfa"
   end
   ]
