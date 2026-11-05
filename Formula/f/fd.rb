@@ -1,15 +1,13 @@
 class Fd < Formula
   desc "Simple, fast and user-friendly alternative to find"
   homepage "https://github.com/sharkdp/fd"
-  url "https://github.com/sharkdp/fd/archive/refs/tags/v10.5.0.tar.gz"
-  sha256 "e6d9e90730bf316101691e49d59cc02565278dc3779d33a77423801569484851"
+  url "https://github.com/sharkdp/fd/archive/refs/tags/v10.5.1.tar.gz"
+  sha256 "3ea70c258d3390a601b436b6f4c545e3a944ff3de44c8ee5542c05588e337032"
   license any_of: ["Apache-2.0", "MIT"]
-  revision 1
   head "https://github.com/sharkdp/fd.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba0eb8699a1d3148986b8ba62498c4bf8ae103b0155ad9b9732dc36d1d8227dd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c12dac7ddbcd2653e58da60599b7c7bd6121e4661226e93d95ef69b2c0fe0a6f"
   end
 
   depends_on "rust" => :build
