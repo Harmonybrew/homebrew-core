@@ -50,7 +50,8 @@ class Zip < Formula
   # Fix compile with newer Clang
   # Otherwise configure thinks memset() and others are missing
   patch do
-    file "Patches/zip/xcode15.diff"
+    url "https://raw.githubusercontent.com/Homebrew/homebrew-core/387bb81ddd33238404a43182d6daf36de73247e9/Patches/zip/xcode15.diff"
+    sha256 "99cb7eeeb6fdb8df700f40bfffbc30516c94774cbf585f725d81c3224a2c530c"
     type :unofficial
   end
 
