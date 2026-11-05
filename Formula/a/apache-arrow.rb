@@ -9,7 +9,7 @@ class ApacheArrow < Formula
   head "https://github.com/apache/arrow.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a87650e028c0652ab470a063d9b0ac898ec2617482e5a6194576e26ed314811b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7e1d914714b1ef9783bf4bd00ce8d6200071ac50ddb166917622d4c7760243a8"
   end
 
   depends_on "boost" => :build
