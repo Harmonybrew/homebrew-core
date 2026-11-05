@@ -14,7 +14,8 @@ class NetSnmp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ba2eefb9549272cf8182a71aabaab70d194e0e91c13af4b4d7172a51763c72b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3832ee84cdc78537f2e1dc461785dd10b8e5eb76a2a3f845a1265c6a64fd8682"
   end
 
   keg_only :provided_by_macos
