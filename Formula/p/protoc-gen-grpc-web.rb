@@ -12,8 +12,8 @@ class ProtocGenGrpcWeb < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e9a3f493eacb373ac18fa895c1df2822331096cb61b53a1551f9365d9c0d510"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0f924619e6db22a82bd373d57a13f99dd8ab5701d11923042fbae5dadaecd21"
   end
 
   depends_on "cmake" => :build
@@ -24,7 +24,8 @@ class ProtocGenGrpcWeb < Formula
 
   # Workaround to build with Protobuf 30+.
   patch do
-    file "Patches/protoc-gen-grpc-web/protobuf-30.diff"
+    url "https://raw.githubusercontent.com/Homebrew/homebrew-core/387bb81ddd33238404a43182d6daf36de73247e9/Patches/protoc-gen-grpc-web/protobuf-30.diff"
+    sha256 "9c7e0ddf5ba68c179e7b8edc2c48de5b9b9d4801a6c8fd93ee199e27291aeebd"
     type :unofficial
     resolves "https://github.com/grpc/grpc-web/issues/1522"
   end
