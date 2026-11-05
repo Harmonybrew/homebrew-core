@@ -7,7 +7,7 @@ class Difftastic < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea535c444eba7fd86684d8a7eb0d88320353e7025503502e2f2622f3b29f4688"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce1197b09097e50da0e08efc81d3a26c6fbc8212a6018ee50df608bfcef5860f"
   end
 
   depends_on "rust" => :build
