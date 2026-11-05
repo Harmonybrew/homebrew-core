@@ -8,8 +8,7 @@ class Ghq < Formula
   head "https://github.com/x-motemen/ghq.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "186cb559d0646316c328d6661110fd23010d574f9cb2d1db92566d457c3b52a2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa5ed4172c12905d9da1f5d4d3b3afab8c073a6a645fd6d7a5a0063a4d306823"
   end
 
   depends_on "go" => :build
