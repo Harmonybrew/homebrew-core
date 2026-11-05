@@ -12,7 +12,7 @@ class Bitrise < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c77dcc74694cb0528f5e82ffac22a6d838f308bcae6b215b14fc9819ffc36cb8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "96c9107e913aafcaee80f0cd64dbdb383a6bb584e7a098d1d0a23c97fc37a384"
   end
 
   depends_on "go" => [:build, :test]
