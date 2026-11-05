@@ -1,8 +1,8 @@
 class Clingo < Formula
   desc "ASP system to ground and solve logic programs"
   homepage "https://potassco.org/clingo/"
-  url "https://github.com/potassco/clingo/archive/refs/tags/v5.8.2.tar.gz"
-  sha256 "af961e4e8122b9e1fa325ae20c98f0a17b2087e2c777832ae6e47025ec921331"
+  url "https://github.com/potassco/clingo/archive/refs/tags/v5.8.3.tar.gz"
+  sha256 "25d22cc25f95a8e7a8bac94cbe24b812574de9320250bdcb9d7f7e9e58c2a0d0"
   license "MIT"
 
   livecheck do
@@ -11,7 +11,7 @@ class Clingo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd1412681430d0d05e0556da259d190ab394196e30a8d4fb6d382e4d0340fca8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b8a5d228c46b26408a2d10343fc9b204fddaed2aacc7c80112b3c56de4f875b1"
   end
 
   head do
