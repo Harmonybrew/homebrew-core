@@ -1,14 +1,14 @@
 class Croaring < Formula
   desc "Roaring bitmaps in C (and C++)"
   homepage "https://roaringbitmap.org"
-  url "https://github.com/RoaringBitmap/CRoaring/archive/refs/tags/v5.4.0.tar.gz"
-  sha256 "45721e700880556d69e327da2fc322394960b8b85120f716c38615429c92e932"
+  url "https://github.com/RoaringBitmap/CRoaring/archive/refs/tags/v5.5.5.tar.gz"
+  sha256 "f78a93b8cf373fe4a3d31075cf2b3dc21dcfd7bbbc17674df35071ec8e461aef"
   license "Apache-2.0"
   compatibility_version 2
   head "https://github.com/RoaringBitmap/CRoaring.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b26b7da54652cd5a2402fb78cc8f2ea2c4e0f7a987e70662f226fc9ba277dc55"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "493811df1559d81596c779061bc7e361f9fc46fee9bcf0a7679da8ef283058e2"
   end
 
   depends_on "cmake" => :build
