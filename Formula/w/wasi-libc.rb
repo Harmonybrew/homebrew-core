@@ -27,6 +27,10 @@ class WasiLibc < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "507d7924835de314f6a23b908d6af5edf6243801c6df98140b057bd2cac0700e"
+  end
+
   depends_on "cmake" => :build
   depends_on "lld" => [:build, :test]
   depends_on "llvm" => [:build, :test]
