@@ -3,13 +3,13 @@ class Borgmatic < Formula
 
   desc "Simple wrapper script for the Borg backup software"
   homepage "https://torsion.org/borgmatic/"
-  url "https://files.pythonhosted.org/packages/db/77/c163debaf74354863ebcc64a1fadaf4ec930e17a6db8ceb6473339fa217b/borgmatic-2.1.10.tar.gz"
-  sha256 "cb98f1d893d5586fed43ece8bf6c75477b6892c536e7a5a2eaad189fe00d1541"
+  url "https://files.pythonhosted.org/packages/d9/6e/76e1bff53c336ad7d5698fa4abf948faf2d820e9f5c2b99917a14268a9a9/borgmatic-2.2.0.tar.gz"
+  sha256 "2f3a1e8f697b267e64fac9aaec628e68f89075854807436956c64d3b8542af3b"
   license "GPL-3.0-or-later"
   head "https://projects.torsion.org/borgmatic-collective/borgmatic.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "22f35f7deb355eadc75d427eade17ff101fade8376411a85dbae27a677833984"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0cc6c33098036b7b4ef605be789e1d32d6d87b731a02bd3e9c7c87ac818722d"
   end
 
   depends_on "certifi" => :no_linkage
