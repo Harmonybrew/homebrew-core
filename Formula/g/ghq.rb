@@ -2,14 +2,13 @@ class Ghq < Formula
   desc "Remote repository management made easy"
   homepage "https://github.com/x-motemen/ghq"
   url "https://github.com/x-motemen/ghq.git",
-      tag:      "v1.11.2",
-      revision: "b9273dd116d09b423073b83e7c0d82ef508d985a"
+      tag:      "v1.12.0",
+      revision: "2db7c02043f00d12edde29eb27cac9257d6fcf58"
   license "MIT"
   head "https://github.com/x-motemen/ghq.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "186cb559d0646316c328d6661110fd23010d574f9cb2d1db92566d457c3b52a2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa5ed4172c12905d9da1f5d4d3b3afab8c073a6a645fd6d7a5a0063a4d306823"
   end
 
   depends_on "go" => :build
