@@ -7,8 +7,7 @@ class Flecs < Formula
   head "https://github.com/SanderMertens/flecs.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2662503187f07f9e7a392e474af89b9044c50adaba172d04bdd45a00c4d26ce0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9da67591adc1c1be61d15ab757a3d7792c37cc06112aeb1d261a0731125c4f97"
   end
 
   depends_on "cmake" => [:build, :test]
