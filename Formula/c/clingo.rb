@@ -11,7 +11,7 @@ class Clingo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd1412681430d0d05e0556da259d190ab394196e30a8d4fb6d382e4d0340fca8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b8a5d228c46b26408a2d10343fc9b204fddaed2aacc7c80112b3c56de4f875b1"
   end
 
   head do
