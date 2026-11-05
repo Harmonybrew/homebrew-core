@@ -1,15 +1,13 @@
 class Inih < Formula
   desc "Simple .INI file parser in C"
   homepage "https://github.com/benhoyt/inih"
-  url "https://github.com/benhoyt/inih/archive/refs/tags/r62.tar.gz"
-  sha256 "9c15fa751bb8093d042dae1b9f125eb45198c32c6704cd5481ccde460d4f8151"
+  url "https://github.com/benhoyt/inih/archive/refs/tags/r63.tar.gz"
+  sha256 "5d7967de62c5bfdc4f9f5ab06ce44c9e498bae021c7dac5792c0696e76aa9963"
   license "BSD-3-Clause"
-  revision 1
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "be5c017c0fdde60e913b62a9791a6df134d84ce362e306526e5153ee80bacb12"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9cc24adafbd3f407d1ddb30923ef304c42d10d012eb756ccd561199291df630e"
   end
 
   depends_on "meson" => :build
