@@ -5,7 +5,7 @@ class LlvmAT21 < Formula
   sha256 "4633a23617fa31a3ea51242586ea7fb1da7140e426bd62fc164261fe036aa142"
   # The LLVM Project is under the Apache License v2.0 with LLVM Exceptions
   license "Apache-2.0" => { with: "LLVM-exception" }
-  revision 5
+  revision 6
   compatibility_version 1
 
   livecheck do
@@ -14,7 +14,7 @@ class LlvmAT21 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "141e079d4da1d7f8ca8e9dad5d7cb6ebb95eb4b0829a38a2595ff6078e738bad"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "031b7d324df463523af783bf5f63d58ec2336024f56234fe31789c5e03935c43"
   end
 
   keg_only :versioned_formula
@@ -525,6 +525,14 @@ class LlvmAT21 < Formula
         INPUT(-lc++_static -lc++abi -lunwind)
       LDSCRIPT
 
+      # The host libc++ headers installed by the main build carry the default
+      # configuration (`std::__2`, no musl rune table). Overwrite it with the
+      # OHOS target configuration so that every consumer of these headers gets
+      # the same ABI namespace (`__n1`) and musl rune tables as the libc++
+      # archives built here.
+      host_config = include/"c++/v1/__config_site"
+      target_config = target_incdir/"__config_site"
+      host_config.atomic_write(target_config.read) if target_config.exist?
       odie "target libc++ missing" unless (target_libdir/"libc++_static.a").exist?
     end
 
