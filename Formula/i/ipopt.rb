@@ -8,7 +8,8 @@ class Ipopt < Formula
   head "https://github.com/coin-or/Ipopt.git", branch: "stable/3.14"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f738e838d6c1a3e95c94a685fc3d1bb79be11e98c5894aa4f06ad71e08e70717"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8cd460ff7ac7fd39500a095f9d90db700cba212cba0ac50c9c2ac12f028b0087"
   end
 
   depends_on "openjdk" => :build
