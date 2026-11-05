@@ -5,6 +5,7 @@ class Icecast < Formula
   mirror "https://mirror.csclub.uwaterloo.ca/xiph/releases/icecast/icecast-2.4.4.tar.gz"
   sha256 "49b5979f9f614140b6a38046154203ee28218d8fc549888596a683ad604e4d44"
   license "GPL-2.0-only"
+  revision 1
 
   # Upstream has used a 999 patch version to presumably indicate an unstable
   # version. We've seen this in other projects that use a 90+ patch to indicate
@@ -16,7 +17,7 @@ class Icecast < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "968c5165eb9729185943d421c50a81b4ddd24c05986270c0ad38045db50434c7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "78bcac61af5a27075cf260a5004556a9a4fbc268349b59ce3deae54b86cfff17"
   end
 
   # OpenHarmony's musl-based libc does not provide pthread_setcancelstate(),
@@ -55,10 +56,6 @@ class Icecast < Formula
     ]
     system "./configure", *args, *std_configure_args
     system "make", "install"
-
-    # build-bottle installs skip post_install, but the server needs its log
-    # directory to exist before the test runs.
-    (var/"log/icecast").mkpath if OS.ohos?
   end
 
   post_install_steps do
