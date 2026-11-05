@@ -1,13 +1,13 @@
 class CargoZigbuild < Formula
   desc "Compile Cargo project with zig as linker"
   homepage "https://github.com/rust-cross/cargo-zigbuild"
-  url "https://github.com/rust-cross/cargo-zigbuild/archive/refs/tags/v0.24.0.tar.gz"
-  sha256 "611154096d2e751185bbab692600b7ff535fafb87c65c2e12e49da2d7d880bda"
+  url "https://github.com/rust-cross/cargo-zigbuild/archive/refs/tags/v0.24.1.tar.gz"
+  sha256 "eb2f3b363a110844d5a85005cb83b2cb83f7dc38fafd02ee4de20fd32a5f4884"
   license "MIT"
   head "https://github.com/rust-cross/cargo-zigbuild.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5faa5770be5f5eae4ec4f0f8654c845f7f24d08d26b7874d9b1aeff7993a497"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2cb3f85eeee842a2b89d91e34319556829281c2c3a8fdc3b6faa2c7750f62a32"
   end
 
   depends_on "rust" => :build
