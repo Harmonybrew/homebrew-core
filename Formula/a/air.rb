@@ -6,7 +6,7 @@ class Air < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "64aaa379a8c040d47f6482bbf449bb86ebf9b683d2e8917e25b295f432cc1e45"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "543cb3e92720f692820e124caded8767edaf33abb7499aa3964f669de1b60fa5"
   end
 
   depends_on "rust" => :build
