@@ -7,7 +7,7 @@ class Hoverfly < Formula
   head "https://github.com/SpectoLabs/hoverfly.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aed1f2fff4609a98aa7934aee48bbd42fa0d2a14ad4b60a4a5199bdb1c91b7c7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "56f7141ba12132e4ca5ab0cfd8e79ba058e130967013cc1788ab7aa4126d2a57"
   end
 
   depends_on "go" => :build
