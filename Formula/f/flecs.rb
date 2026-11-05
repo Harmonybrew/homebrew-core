@@ -1,14 +1,13 @@
 class Flecs < Formula
   desc "Fast entity component system for C & C++"
   homepage "https://www.flecs.dev"
-  url "https://github.com/SanderMertens/flecs/archive/refs/tags/v4.1.6.tar.gz"
-  sha256 "29ccf56961b7ffbd38cce2227a06c0722c7df464422e86619a65ee37bb31bae7"
+  url "https://github.com/SanderMertens/flecs/archive/refs/tags/v4.2.0.tar.gz"
+  sha256 "4107b0a36aa25f80ddcd6f939451ccfe1bacafcccdd2695840a4a8c413d05b40"
   license "MIT"
   head "https://github.com/SanderMertens/flecs.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2662503187f07f9e7a392e474af89b9044c50adaba172d04bdd45a00c4d26ce0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9da67591adc1c1be61d15ab757a3d7792c37cc06112aeb1d261a0731125c4f97"
   end
 
   depends_on "cmake" => [:build, :test]
