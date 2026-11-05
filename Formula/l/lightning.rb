@@ -18,7 +18,8 @@ class Lightning < Formula
   # Using local patch file as repository url can 502-error and server's cgit version is included in patch
   # https://cgit.git.savannah.gnu.org/cgit/lightning.git/patch/?id=bfd695a94668861a9447b29d2666f8b9c5dcd5bf
   patch do
-    file "Patches/lightning/bfd695a94668861a9447b29d2666f8b9c5dcd5bf.patch"
+    url "https://raw.githubusercontent.com/Homebrew/homebrew-core/387bb81ddd33238404a43182d6daf36de73247e9/Patches/lightning/bfd695a94668861a9447b29d2666f8b9c5dcd5bf.patch"
+    sha256 "57db78acba8aaa30ecd1d5f8dd8da23b229a31c988c85a52dbf1d7fd997650d6"
     type :backport
   end
 
