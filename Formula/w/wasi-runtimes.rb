@@ -10,6 +10,10 @@ class WasiRuntimes < Formula
     formula "llvm"
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7bf7e9b96265967f1e7e2e0690d6b3218693b52abec574092b836264baa684a1"
+  end
+
   depends_on "cmake" => :build
   depends_on "lld" => [:build, :test]
   depends_on "wasi-libc" => [:build, :test]
