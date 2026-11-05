@@ -1,12 +1,12 @@
 class Air < Formula
   desc "Fast and opinionated formatter for R code"
   homepage "https://posit-dev.github.io/air/"
-  url "https://github.com/posit-dev/air/archive/refs/tags/0.12.0.tar.gz"
-  sha256 "8f74d4a64213718a1611a8da2afae1e8196558ad46d15205e869a6642be4c228"
+  url "https://github.com/posit-dev/air/archive/refs/tags/0.13.0.tar.gz"
+  sha256 "2a7c8d7a64e0d2e7cb888e17266a8f543ac97831aa7c793d8378873dd109062f"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "64aaa379a8c040d47f6482bbf449bb86ebf9b683d2e8917e25b295f432cc1e45"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "543cb3e92720f692820e124caded8767edaf33abb7499aa3964f669de1b60fa5"
   end
 
   depends_on "rust" => :build
