@@ -8,8 +8,7 @@ class Gojq < Formula
   head "https://github.com/itchyny/gojq.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fbd135b4d7ec2620d4d592a43f58f2c9211ee1d01609238ed7c2601901aec6fd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff92bbea92f81a51e437e468b8aca6300e90e12117541aa63a82321969bb89ed"
   end
 
   depends_on "go" => :build
