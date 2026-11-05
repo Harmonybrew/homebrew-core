@@ -1,8 +1,8 @@
 class Dnscontrol < Formula
   desc "Synchronize your DNS to multiple providers from a simple DSL"
   homepage "https://dnscontrol.org/"
-  url "https://github.com/DNSControl/dnscontrol/archive/refs/tags/v5.7.1.tar.gz"
-  sha256 "5cf90a69313c601768d58719e48b934fe5995fa18fe48dc6f0036124d27ab52b"
+  url "https://github.com/DNSControl/dnscontrol/archive/refs/tags/v5.7.2.tar.gz"
+  sha256 "910b66993020feb9d2a01c1abf623b3c861c0c0f16ea5b7bf83bde5ce3040d83"
   license "MIT"
   version_scheme 1
   head "https://github.com/DNSControl/dnscontrol.git", branch: "main"
@@ -16,7 +16,7 @@ class Dnscontrol < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "67986efd4f43c08c9a1c2135253cd192066fd8c77472a9c885513fce13166e0b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9cf7267620d05339a4859722a013222ebde063fc061d4ebc85b9a069497647f"
   end
 
   depends_on "go" => :build
