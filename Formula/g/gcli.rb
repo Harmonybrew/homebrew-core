@@ -7,7 +7,7 @@ class Gcli < Formula
   head "https://github.com/herrhotzenplotz/gcli.git", branch: "trunk"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b0145cf72fd08719bb1e3f7eca51bab2923610dc91d0f9a472525e93f871902"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "db26d278ce0dd1901b7d91e5f718935c13d8bede191bd0d4d43e287435dff55b"
   end
 
   depends_on "pkgconf" => :build
