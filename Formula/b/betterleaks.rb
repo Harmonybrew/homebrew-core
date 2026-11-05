@@ -7,8 +7,7 @@ class Betterleaks < Formula
   head "https://github.com/betterleaks/betterleaks.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c14eed697ac7c52ee3954c2c1fafe62fbf27b648678c69331bc8d81663754edc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "464181d17fbdd28ba47e0d7984053008c7f25f89a46ab1355b1088136137570e"
   end
 
   depends_on "go" => :build
