@@ -1,8 +1,8 @@
 class Croc < Formula
   desc "Securely send things from one computer to another"
   homepage "https://github.com/schollz/croc"
-  url "https://github.com/schollz/croc/archive/refs/tags/v11.6.0.tar.gz"
-  sha256 "dfb0101c1ca656b3ddc4d0fce922f5feb0b9395b301515d771f496f3e8e514fb"
+  url "https://github.com/schollz/croc/archive/refs/tags/v11.6.4.tar.gz"
+  sha256 "e77f051d3470020d856b22240c2edb09fcd93b059611358157656d8833667722"
   license "MIT"
   head "https://github.com/schollz/croc.git", branch: "main"
 
