@@ -1,0 +1,44 @@
+--- a/rpmio/rpmglob.cc	2026-08-20 08:38:01.000000000 +0000
++++ b/rpmio/rpmglob.cc	2026-10-29 17:49:49.156212654 +0000
+@@ -78,7 +78,9 @@
+ 	goto exit;
+     }
+ 
++#ifdef GLOB_BRACE
+     gflags |= GLOB_BRACE;
++#endif
+     if (home != NULL && strlen(home) > 0) 
+ 	gflags |= GLOB_TILDE;
+ #if HAVE_GLOB_ONLYDIR
+--- a/lib/headerfmt.cc	2026-08-20 08:38:01.000000000 +0000
++++ b/lib/headerfmt.cc	2026-10-29 17:50:56.570317776 +0000
+@@ -741,7 +741,14 @@
+     /* Handle field width + justification formatting if specified */
+     if (tag->format && *tag->format) {
+ 	char *tval = NULL;
++#ifdef __OHOS__
++	/* libc++ 15 has no std::format; build the printf format manually. */
++	std::string fmtbuf = "%";
++	fmtbuf += tag->format;
++	fmtbuf += "s";
++#else
+ 	const std::string fmtbuf = std::format("%{}s", tag->format);
++#endif
+ 
+ 	rasprintf(&tval, fmtbuf.c_str(), val);
+ 	free(val);
+--- a/tools/elfdeps.cc	2026-08-20 08:38:01.000000000 +0000
++++ b/tools/elfdeps.cc	2026-10-29 17:50:56.571317793 +0000
+@@ -105,7 +105,12 @@
+     if (ver.empty() && marker.empty()) {
+ 	addDep(deps, soname);
+     } else {
++#ifdef __OHOS__
++	/* libc++ 15 has no std::format; concatenate the parts instead. */
++	auto dep = soname + "(" + ver + ")" + marker;
++#else
+ 	auto dep = std::format("{}({}){}", soname, ver, marker);
++#endif
+ 	addDep(deps, dep);
+     }
+ }
