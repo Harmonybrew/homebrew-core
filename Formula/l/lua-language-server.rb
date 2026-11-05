@@ -6,6 +6,7 @@ class LuaLanguageServer < Formula
       tag:      "3.19.2",
       revision: "b144c872f081373a893b55979142fed651e4425a"
   license "MIT"
+  revision 1
   head "https://github.com/LuaLS/lua-language-server.git", branch: "master"
 
   bottle do
