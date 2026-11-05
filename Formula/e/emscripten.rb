@@ -15,6 +15,10 @@ class Emscripten < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9599ea5072ec9403c0531b7dc4b9918c65c9e101170ab1a5c7b4c9ca10af167"
+  end
+
   depends_on "cmake" => :build
   # Use the binaryen bottle instead of building the bundled resource: it is
   # pinned to the same revision (133), and a private build would be compiled
