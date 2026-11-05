@@ -11,7 +11,7 @@ class CargoNextest < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9882b7478f95700ff3c7aa143a131e2ab021c36d7a2c511565b55b09fedc9fd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cae6e80e70d1f328533592d2f85629cc9f254ac3cfdac667e21847f3e9fd407c"
   end
 
   depends_on "rust" => :build
