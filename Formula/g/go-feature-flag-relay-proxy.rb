@@ -7,7 +7,7 @@ class GoFeatureFlagRelayProxy < Formula
   head "https://github.com/thomaspoignant/go-feature-flag.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e10e50af38fcd43d50ed8dffbc873d1c3acbb7dc79b9ea5e972ea0d3433b7e8a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3569dab1283b6bd1ee8997591d4ddca6739ac8a9d3684c39bc7e9d15a422f91"
   end
 
   depends_on "go" => :build
