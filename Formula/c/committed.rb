@@ -7,7 +7,7 @@ class Committed < Formula
   head "https://github.com/crate-ci/committed.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2809ef471c1c31f233be7adf42ba2c54e69fa9beea840be3ef2fcbf1f208ff1e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "61c049d04080f63ffa2408601cce674fd083c152275f2b883d29153ac10b4e26"
   end
 
   depends_on "rust" => :build
