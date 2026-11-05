@@ -17,7 +17,7 @@ class Icecast < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "968c5165eb9729185943d421c50a81b4ddd24c05986270c0ad38045db50434c7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "78bcac61af5a27075cf260a5004556a9a4fbc268349b59ce3deae54b86cfff17"
   end
 
   # OpenHarmony's musl-based libc does not provide pthread_setcancelstate(),
