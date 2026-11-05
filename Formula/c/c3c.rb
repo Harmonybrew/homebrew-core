@@ -4,6 +4,7 @@ class C3c < Formula
   url "https://github.com/c3lang/c3c/archive/refs/tags/v0.8.5.tar.gz"
   sha256 "9fc60b5092ec63bb77ee5cb80df49a0929e38b2d56ce76d4211ccedb391ca709"
   license "LGPL-3.0-only"
+  revision 1
   head "https://github.com/c3lang/c3c.git", branch: "master"
 
   # Upstream creates releases that use a stable tag (e.g., `v1.2.3`) but are
@@ -54,10 +55,10 @@ class C3c < Formula
     args << "-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON" if OS.linux?
 
     if OS.ohos?
-      # OHOS's LLVM is built with only the AArch64 and X86 backends, while c3c
-      # initializes the AVR, ARM, RISC-V and WebAssembly targets unconditionally.
+      # OHOS's LLVM is built without the AVR, ARM and RISC-V backends, while c3c
+      # initializes those targets unconditionally.
       args << "-DC3_AVR_DISABLE=ON"
-      args << "-DCMAKE_C_FLAGS=-DARM_DISABLE -DRISCV_DISABLE -DWASM_DISABLE"
+      args << "-DCMAKE_C_FLAGS=-DARM_DISABLE -DRISCV_DISABLE"
     end
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
