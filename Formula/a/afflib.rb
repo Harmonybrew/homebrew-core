@@ -1,11 +1,15 @@
 class Afflib < Formula
   desc "Advanced Forensic Format"
   homepage "https://github.com/sshock/AFFLIBv3"
-  url "https://github.com/sshock/AFFLIBv3/archive/refs/tags/v3.7.22.tar.gz"
-  sha256 "67481fc520ff927bf61aea0bf2d660feb73e24cc329335bebb064f8f12115dcb"
+  url "https://github.com/sshock/AFFLIBv3/archive/refs/tags/v3.7.23.tar.gz"
+  sha256 "b09334cd690ebe28ef182b00b59a426db662417b90bb9fd4985b11df5654fca4"
   license all_of: [
     "BSD-4-Clause", # AFFLIB 2.0a14 and before
     :public_domain, # contributions after 2.0a14
+
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "40c1b40a7904b7ec1a6793982701982df495731343bd4a57e39f32626ba52052"
+  end
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "c87d93e8cebd67bf53602ef2cf35cd789234dbf53e6545ac1f2ced624ccf5dfa"
