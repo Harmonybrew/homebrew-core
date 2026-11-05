@@ -7,7 +7,7 @@ class CloudflareSpeedCli < Formula
   head "https://github.com/kavehtehrani/cloudflare-speed-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "96fdc80ae011455d6c05afd0bd75e85cfa86051cdefaaa93c6ab4724c8f3648d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "51a25312844342b4dc4673f0a5f69a6e58a076f895b7906121de0e13a5c39cdd"
   end
 
   depends_on "cmake" => :build if OS.ohos?
