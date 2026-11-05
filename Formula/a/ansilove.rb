@@ -6,8 +6,7 @@ class Ansilove < Formula
   license "BSD-2-Clause"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "394b235be12473ebc6aee67c83b80f66d2e8abfe999c0b586496694a0403bc9f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b278f9afd1fd819fd45ca3434f63d2bede81aecd1dbc4f7943ec391bffdc8fb0"
   end
 
   depends_on "cmake" => :build
