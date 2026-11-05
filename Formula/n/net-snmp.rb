@@ -29,7 +29,8 @@ class NetSnmp < Formula
 
   # Fix -flat_namespace being used on x86_64 Big Sur and later.
   patch do
-    file "Patches/libtool/configure-big_sur.diff"
+    url "https://raw.githubusercontent.com/Homebrew/homebrew-core/387bb81ddd33238404a43182d6daf36de73247e9/Patches/libtool/configure-big_sur.diff"
+    sha256 "35acd6aebc19843f1a2b3a63e880baceb0f5278ab1ace661e57a502d9d78c93c"
   end
 
   # Apply Debian patch to fix link failure: undefined reference to `run_shell_command'
