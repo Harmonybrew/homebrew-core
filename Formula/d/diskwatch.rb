@@ -6,7 +6,7 @@ class Diskwatch < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "974dd13285baba1e2c947b77bcaef9cf6aea14264babe75601a849304c6dd5a3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d80e32c133ccf6f2b0199221a81764b705cf147cd3e90c8cddfd68d63aff4b0a"
   end
 
   depends_on "rust" => :build
