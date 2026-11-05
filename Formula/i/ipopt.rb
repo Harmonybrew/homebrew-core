@@ -8,7 +8,8 @@ class Ipopt < Formula
   head "https://github.com/coin-or/Ipopt.git", branch: "stable/3.14"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f738e838d6c1a3e95c94a685fc3d1bb79be11e98c5894aa4f06ad71e08e70717"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8cd460ff7ac7fd39500a095f9d90db700cba212cba0ac50c9c2ac12f028b0087"
   end
 
   depends_on "openjdk" => :build
@@ -26,7 +27,8 @@ class Ipopt < Formula
     patch do
       # MUMPS does not provide a Makefile.inc customized for macOS.
       on_macos do
-        file "Patches/ipopt/mumps-makefile-inc-generic-seq.patch"
+        url "https://raw.githubusercontent.com/Homebrew/homebrew-core/387bb81ddd33238404a43182d6daf36de73247e9/Patches/ipopt/mumps-makefile-inc-generic-seq.patch"
+        sha256 "0c570ee41299073ec2232ad089d8ee10a2010e6dfc9edc28f66912dae6999d75"
       end
 
       on_linux do
