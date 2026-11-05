@@ -8,7 +8,7 @@ class Harfbuzz < Formula
   head "https://github.com/harfbuzz/harfbuzz.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "82ef9bf84c49b92ce034218210fb117565fba8d70e853937ad708b2e5e9e9913"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2206f48152c423cd0c73b4cc50d13bb8074958565a959d90ec2656f7572ed101"
   end
 
   depends_on "gobject-introspection" => :build
