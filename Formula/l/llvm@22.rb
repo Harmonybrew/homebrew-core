@@ -5,7 +5,7 @@ class LlvmAT22 < Formula
   sha256 "922f1817a0df7b1489272d18134ee0087a8b068828f87ac63b9861b1a9965888"
   # The LLVM Project is under the Apache License v2.0 with LLVM Exceptions
   license "Apache-2.0" => { with: "LLVM-exception" }
-  revision 5
+  revision 6
 
   livecheck do
     url :stable
@@ -514,6 +514,14 @@ class LlvmAT22 < Formula
         INPUT(-lc++_static -lc++abi -lunwind)
       LDSCRIPT
 
+      # The host libc++ headers installed by the main build carry the default
+      # configuration (`std::__2`, no musl rune table). Overwrite it with the
+      # OHOS target configuration so that every consumer of these headers gets
+      # the same ABI namespace (`__n1`) and musl rune tables as the libc++
+      # archives built here.
+      host_config = include/"c++/v1/__config_site"
+      target_config = target_incdir/"__config_site"
+      host_config.atomic_write(target_config.read) if target_config.exist?
       odie "target libc++ missing" unless (target_libdir/"libc++_static.a").exist?
     end
 
