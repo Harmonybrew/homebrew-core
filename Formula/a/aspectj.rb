@@ -1,8 +1,8 @@
 class Aspectj < Formula
   desc "Aspect-oriented programming for Java"
   homepage "https://eclipse.dev/aspectj/"
-  url "https://github.com/eclipse-aspectj/aspectj/releases/download/V1_9_26/aspectj-1.9.26.jar"
-  sha256 "8c207931b685a5fdd28a12d6579e08ec8728f88ebe6eb95c87ed4dca5b623fd0"
+  url "https://github.com/eclipse-aspectj/aspectj/releases/download/V1_9_27/aspectj-1.9.27.jar"
+  sha256 "903dd70ddf2ea2ac81efa29a2fbd5ed47d76af711557fc289f4664c77cbf1cab"
   license "EPL-2.0"
 
   livecheck do
@@ -17,7 +17,7 @@ class Aspectj < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1604f16c7e1985885607948073487257feb7048da1e637b420c307a601a34a24"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "08fdadcdf26da5ae844926129f7c58052b99ae089944e9eaf2a7f092c503453e"
   end
 
   depends_on "openjdk"
