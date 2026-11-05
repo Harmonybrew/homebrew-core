@@ -2,8 +2,8 @@ class Docker < Formula
   desc "Pack, ship and run any application as a lightweight container"
   homepage "https://www.docker.com/"
   url "https://github.com/docker/cli.git",
-      tag:      "v29.9.2",
-      revision: "a82e528901260c8df6073311379eac65f92db204"
+      tag:      "v29.9.3",
+      revision: "5457199aa57c45e990c59c89cab5f02b817238d7"
   license "Apache-2.0"
   head "https://github.com/docker/cli.git", branch: "master"
 
@@ -13,7 +13,7 @@ class Docker < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d09c1bd2d9dc5140f08ec5b82cc1ebfcc4639eddc1e96692968b08ae8080ac99"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "489b320e127302a7aae1e69185be8ce60fabb7d41713813387f30c82a0406691"
   end
 
   depends_on "go" => :build
