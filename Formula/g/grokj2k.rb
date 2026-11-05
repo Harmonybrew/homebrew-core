@@ -1,8 +1,8 @@
 class Grokj2k < Formula
   desc "JPEG 2000 Library"
   homepage "https://github.com/GrokImageCompression/grok"
-  url "https://github.com/GrokImageCompression/grok/releases/download/v20.4.20/source-full.tar.gz"
-  sha256 "2e2053a8c31654eae6938cd517471d308d5ce59905afbc0fde35e72c3d50629b"
+  url "https://github.com/GrokImageCompression/grok/releases/download/v20.4.25/source-full.tar.gz"
+  sha256 "50b73aa372436366691b3e67caf57ab7fc19543e6aa15eeea597f8a412d15567"
   license "AGPL-3.0-or-later"
   head "https://github.com/GrokImageCompression/grok.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Grokj2k < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0eeeb48ffa942c07c1d838e796e2487ff655b55c32834ad75bb6f370b9362a23"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0ed31cc8eb8a5d831c6582bd19c147b9b685d394553e4ece2d9558d10be6e77"
   end
 
   depends_on "cmake" => :build
