@@ -12,7 +12,7 @@ class Grokj2k < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0eeeb48ffa942c07c1d838e796e2487ff655b55c32834ad75bb6f370b9362a23"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0ed31cc8eb8a5d831c6582bd19c147b9b685d394553e4ece2d9558d10be6e77"
   end
 
   depends_on "cmake" => :build
