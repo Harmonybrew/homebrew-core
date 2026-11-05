@@ -13,7 +13,7 @@ class Radare2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef36be19023ec645528c9411d02350f60bf3f397f4a6cf4cb871816a1926f27d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "20f6ccfe2283ee10f5bfd81c6ff025826d46a508ec563a1da54a6cb7c8cf530b"
   end
 
   # Required for r2pm (https://github.com/radareorg/radare2-pm/issues/170)
