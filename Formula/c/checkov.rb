@@ -17,7 +17,7 @@ class Checkov < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "042f74a19c0cf5eb2a57689f6c59594a56868ed40a28588de2a8bc4f2d929681"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "001c3c88f628ce89f8a8e198b72a8a007bf63ccbe80fda305879ae7d40bb44bf"
   end
 
   depends_on "cmake" => :build # for igraph
