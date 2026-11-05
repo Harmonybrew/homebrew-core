@@ -1,14 +1,13 @@
 class Committed < Formula
   desc "Nitpicking commit history since beabf39"
   homepage "https://github.com/crate-ci/committed"
-  url "https://github.com/crate-ci/committed/archive/refs/tags/v1.1.11.tar.gz"
-  sha256 "416aab32bf0cc2012259ee3ba264f3db0493164272694c6c4bef15e9258d4244"
+  url "https://github.com/crate-ci/committed/archive/refs/tags/v1.1.12.tar.gz"
+  sha256 "790c3d3a4cd65c0587e0aa5cfeebf3ad648bc5476f7d8ba2960dee114a30c3a5"
   license any_of: ["Apache-2.0", "MIT"]
-  revision 1
   head "https://github.com/crate-ci/committed.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2809ef471c1c31f233be7adf42ba2c54e69fa9beea840be3ef2fcbf1f208ff1e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "61c049d04080f63ffa2408601cce674fd083c152275f2b883d29153ac10b4e26"
   end
 
   depends_on "rust" => :build
