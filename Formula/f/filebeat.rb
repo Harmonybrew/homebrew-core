@@ -2,15 +2,15 @@ class Filebeat < Formula
   desc "File harvester to ship log files to Elasticsearch or Logstash"
   homepage "https://www.elastic.co/products/beats/filebeat"
   url "https://github.com/elastic/beats.git",
-      tag:      "v9.5.5",
-      revision: "b80bf8464fba72f582cefed91dd72909eb7116db"
+      tag:      "v9.5.6",
+      revision: "9c3843112456aa7984fc91d941139d4f78a34f1e"
   # Outside of the "x-pack" folder, source code in a given file is licensed
   # under the Apache License Version 2.0
   license "Apache-2.0"
   head "https://github.com/elastic/beats.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "222cce25410b707e308f29606e69326e57e7926b86818eca1f3e52edef6049ff"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "df094c071e00d0de080b2e8322b834456c58547cef012e6f55664f2e3d9a7419"
   end
 
   # OpenHarmony does not provide /etc/os-release, so go-sysinfo cannot
