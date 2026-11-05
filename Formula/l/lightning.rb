@@ -8,8 +8,8 @@ class Lightning < Formula
   revision 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eda3f06bf0af25c4e89a6789ea7a362041dec20d50b9523a5cffb482a8fca335"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a56d7f0ee74c8c50c0422b1492f4a5f0067d77fcc5d5b0812a8a259b9ac99305"
   end
 
   depends_on "binutils" => :build # for libopcodes.a
@@ -18,7 +18,8 @@ class Lightning < Formula
   # Using local patch file as repository url can 502-error and server's cgit version is included in patch
   # https://cgit.git.savannah.gnu.org/cgit/lightning.git/patch/?id=bfd695a94668861a9447b29d2666f8b9c5dcd5bf
   patch do
-    file "Patches/lightning/bfd695a94668861a9447b29d2666f8b9c5dcd5bf.patch"
+    url "https://raw.githubusercontent.com/Homebrew/homebrew-core/387bb81ddd33238404a43182d6daf36de73247e9/Patches/lightning/bfd695a94668861a9447b29d2666f8b9c5dcd5bf.patch"
+    sha256 "57db78acba8aaa30ecd1d5f8dd8da23b229a31c988c85a52dbf1d7fd997650d6"
     type :backport
   end
 
