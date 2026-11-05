@@ -13,7 +13,7 @@ class Elixir < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "232f5afb279984f420a70f416bf5390cbab84356abdd167563d5d004ebb19305"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "56735cd1ba3cddd573c2bdce3309d1e12692317c0657fde66b8021844b062cf9"
   end
 
   depends_on "erlang"
