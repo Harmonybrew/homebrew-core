@@ -1,13 +1,13 @@
 class Caddy < Formula
   desc "Powerful, enterprise-ready, open source web server with automatic HTTPS"
   homepage "https://caddyserver.com/"
-  url "https://github.com/caddyserver/caddy/archive/refs/tags/v2.11.7.tar.gz"
-  sha256 "86e39de5fa0bc433a9cd574a00e7751059903401f3389c61f8937fd0ad0180f5"
+  url "https://github.com/caddyserver/caddy/archive/refs/tags/v2.11.9.tar.gz"
+  sha256 "fefbe1f72b7a7e244f348c20eba377bb1e6964f51594229d2f38c49eaa2aa9a4"
   license "Apache-2.0"
   head "https://github.com/caddyserver/caddy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "383deeb5f637fff1b043f6ef83ce1a4122ae5075814fed0dc4a797b472fc558e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0280abbce3903793a324053a9002653ad7364efba782087501ef8e09f05776b5"
   end
 
   depends_on "go" => :build
