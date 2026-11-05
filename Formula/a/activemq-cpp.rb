@@ -8,7 +8,8 @@ class ActivemqCpp < Formula
   revision 4
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b04d50ede367cee7480debff3c66cdf9a1e92947b17bac2285b8c8cf9e462d0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "da919d56e05c58d30fe19da144497ce2ba4c2ee33cf205c8c9ba4ab6d1c5fdc9"
   end
 
   depends_on "pkgconf" => :build
@@ -17,7 +18,8 @@ class ActivemqCpp < Formula
 
   # Fix -flat_namespace being used on Big Sur and later.
   patch do
-    file "Patches/libtool/configure-big_sur.diff"
+    url "https://raw.githubusercontent.com/Homebrew/homebrew-core/387bb81ddd33238404a43182d6daf36de73247e9/Patches/libtool/configure-big_sur.diff"
+    sha256 "35acd6aebc19843f1a2b3a63e880baceb0f5278ab1ace661e57a502d9d78c93c"
     type :unofficial
   end
 
