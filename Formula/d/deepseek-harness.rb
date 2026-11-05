@@ -1,10 +1,9 @@
 class DeepseekHarness < Formula
   desc "Open-source agent harness developed by DeepSeek AI"
   homepage "https://github.com/deepseek-ai/deepseek-harness"
-  url "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.1-rc.5.tgz"
-  sha256 "60987566f19e0ded1f7918c00a65c19c56ea25f5977ee0bfd5697c5c113ec4e1"
+  url "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.2-rc.1.tgz"
+  sha256 "ad21968aed0337a326b853507a23b30eacbbec4d67ab07f3b6fde69b75b19cd6"
   license "MIT"
-  revision 1
 
   # npm `next` carries the rc line while `latest` may lag behind it, so read the
   # published version list and take the newest entry instead of trusting a
