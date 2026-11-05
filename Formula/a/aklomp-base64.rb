@@ -6,8 +6,7 @@ class AklompBase64 < Formula
   license "BSD-2-Clause"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b8db7855bceccfc4a0896e0ad20dfa1038e78a9a52a88ebcc2c77d2058c726bc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a93ad455a7bccfa8e516237a9a711d3e8e02dc455b11880f8b1598c365d0a36c"
   end
 
   depends_on "cmake" => :build
