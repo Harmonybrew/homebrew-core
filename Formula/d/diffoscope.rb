@@ -6,9 +6,10 @@ class Diffoscope < Formula
   url "https://files.pythonhosted.org/packages/fe/e9/28ff5a53e1e2ea4dbe49679cd76e5c473ee8ac2fe4e4ef546a3628460a3b/diffoscope-336.tar.gz"
   sha256 "eed72e799bcdb4c688b33c99e6174b216c0ddec711d5006f8bc6163f3ec030b0"
   license "GPL-3.0-or-later"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "939d01224cbd9dfd513afef8bac39bff44298eb3e25f0fa7b686d77e2535809a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ccb1a4f229e50aaee7078b088682c1128aa41463d24d5e34974cbc7a80c0ada"
   end
 
   depends_on "libarchive"
@@ -35,6 +36,12 @@ class Diffoscope < Formula
   resource "python-magic" do
     url "https://files.pythonhosted.org/packages/da/db/0b3e28ac047452d079d375ec6798bf76a036a08182dbb39ed38116a49130/python-magic-0.4.27.tar.gz"
     sha256 "c1ba14b08e4a5f5c31a302b7721239695b2f0f058d125bd5ce1ee36b9d9d3c3b"
+  end
+
+  if OS.ohos?
+    patch do
+      file "Patches/diffoscope/0001-ohos-fallback-tempfiles-when-no-fifo.patch"
+    end
   end
 
   def install
