@@ -13,7 +13,8 @@ class Zip < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e86ac4ac59161cace4d7e8625f3bf701e5b233742e2bd0e030d714cc38049eb"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "62b7bc4cf79023e99e86a1965b28f4b73647b2dc2eaf121d610c78d17af8ba02"
   end
 
   keg_only :provided_by_macos
@@ -50,7 +51,8 @@ class Zip < Formula
   # Fix compile with newer Clang
   # Otherwise configure thinks memset() and others are missing
   patch do
-    file "Patches/zip/xcode15.diff"
+    url "https://raw.githubusercontent.com/Homebrew/homebrew-core/387bb81ddd33238404a43182d6daf36de73247e9/Patches/zip/xcode15.diff"
+    sha256 "99cb7eeeb6fdb8df700f40bfffbc30516c94774cbf585f725d81c3224a2c530c"
     type :unofficial
   end
 
