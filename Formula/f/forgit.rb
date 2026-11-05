@@ -11,7 +11,7 @@ class Forgit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4ce6ef17c2120f6958e9f52203c2bf943155cbdb1406cf32733461a4739cd21"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "21cb4bfa297e5c0567b478205f51f895f337d52cd95fece2d6b7b8197acfef47"
   end
 
   depends_on "fzf"
