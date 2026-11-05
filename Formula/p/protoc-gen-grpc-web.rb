@@ -12,8 +12,8 @@ class ProtocGenGrpcWeb < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e9a3f493eacb373ac18fa895c1df2822331096cb61b53a1551f9365d9c0d510"
+    rebuild 2
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0f924619e6db22a82bd373d57a13f99dd8ab5701d11923042fbae5dadaecd21"
   end
 
   depends_on "cmake" => :build
