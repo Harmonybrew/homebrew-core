@@ -1,8 +1,8 @@
 class Et < Formula
   desc "Remote terminal with IP roaming"
   homepage "https://mistertea.github.io/EternalTerminal/"
-  url "https://github.com/MisterTea/EternalTerminal/archive/refs/tags/et-v7.1.0.tar.gz"
-  sha256 "6c1eacb22f3465af8edcdd814318e5e23a4cf3b8fc2e50a2525d2b2b3bf44016"
+  url "https://github.com/MisterTea/EternalTerminal/archive/refs/tags/et-v7.1.1.tar.gz"
+  sha256 "7f5ab26f5cc18e66184d806648a2437c447b549ca106a7e6107f793435e39270"
   license "Apache-2.0"
 
   bottle do
@@ -33,6 +33,12 @@ class Et < Formula
     # OHOS's musl libc has no getpass(3); use a local termios fallback.
     patch do
       file "Patches/et/0002-ohos-getpass-fallback.patch"
+    end
+
+    # Upstream's libgcc_s link workaround is Linux/glibc specific; OHOS
+    # has no libgcc_s.
+    patch do
+      file "Patches/et/0003-ohos-no-libgcc-s.patch"
     end
   end
 

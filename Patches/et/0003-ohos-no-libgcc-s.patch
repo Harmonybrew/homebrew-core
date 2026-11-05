@@ -1,0 +1,12 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -400,7 +400,8 @@
+ # Ubuntu's libunwind exports the GCC exception ABI. If it is earlier in
+ # DT_NEEDED than libgcc_s, thrown exceptions are unwound by libunwind and
+ # segfault (issue 903). Keep libgcc_s first; stack traces still use unw_*.
+-if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
++# OpenHarmony has no libgcc_s, so skip this workaround there.
++if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT OHOS)
+   list(INSERT CORE_LIBRARIES 0
+     "-Wl,--push-state,--no-as-needed" gcc_s "-Wl,--pop-state")
+ endif()
