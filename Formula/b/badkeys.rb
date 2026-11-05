@@ -9,7 +9,7 @@ class Badkeys < Formula
   head "https://github.com/badkeys/badkeys.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ffd0b4689da9d3dbfbbb97e9cf1484160c593ee8ac4db3c1dc6be7ac4b9404fd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5ffd406aaef662e6e7811c5de9da9980e2d0db4a0fe1a3eab1cedcc740aa3ce"
   end
 
   depends_on "cryptography" => :no_linkage
