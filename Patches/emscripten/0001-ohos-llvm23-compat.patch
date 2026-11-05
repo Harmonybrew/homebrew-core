@@ -1,0 +1,44 @@
+--- a/tools/shared.py
++++ b/tools/shared.py
+@@ -64,7 +64,7 @@
+ # We need at least v18.3.0 specifically because we make use of util.parseArg
+ # which was added in v18.3.0.
+ MINIMUM_NODE_VERSION = (18, 3, 0)
+-EXPECTED_LLVM_VERSION = 24
++EXPECTED_LLVM_VERSION = 23
+ 
+ # These get set by setup_temp_dirs
+ TEMP_DIR = None
+--- a/system/lib/libc/emscripten_memcpy.c
++++ b/system/lib/libc/emscripten_memcpy.c
+@@ -9,7 +9,7 @@
+ #include "emscripten_internal.h"
+ 
+ // Use the simple/naive version of memcpy when building with asan
+-#if __has_feature(address_sanitizer)
++#if __has_feature(address_sanitizer) || !__has_builtin(__builtin_wasm_memory_copy)
+ 
+ static void *__memcpy(void *dest, const void *src, size_t n) {
+   unsigned char *d = (unsigned char *)dest;
+--- a/system/lib/libc/emscripten_memmove.c
++++ b/system/lib/libc/emscripten_memmove.c
+@@ -10,7 +10,7 @@
+ #include "libc.h"
+ 
+ // Use the simple/naive version of memmove when building with asan
+-#if __has_feature(address_sanitizer)
++#if __has_feature(address_sanitizer) || !__has_builtin(__builtin_wasm_memory_copy)
+ 
+ static void *__memmove(void *dest, const void *src, size_t n) {
+   unsigned char *d = (unsigned char *)dest;
+--- a/system/lib/libc/emscripten_memset.c
++++ b/system/lib/libc/emscripten_memset.c
+@@ -14,7 +14,7 @@
+ // Note: ASan's shadow memory poisoner calls REAL(memset) directly on shadow
+ // memory, so this must remain uninstrumented to prevent ASan from checking
+ // the shadow memory of the shadow memory itself.
+-#if __has_feature(address_sanitizer)
++#if __has_feature(address_sanitizer) || !__has_builtin(__builtin_wasm_memory_fill)
+ 
+ static __attribute__((no_sanitize("address"))) void *__memset(void *dest, int c, size_t n) {
+   unsigned char *d = (unsigned char *)dest;
