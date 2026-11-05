@@ -1,0 +1,25 @@
+--- a/iwyu_driver.cc
++++ b/iwyu_driver.cc
+@@ -328,6 +328,22 @@
+     if (!resource_dir.empty()) {
+       extra_args.push_back("-resource-dir");
+       extra_args.push_back(SaveStringInSet(SavedStrings, resource_dir));
++
++#if defined(__OHOS__)
++      // IWYU is installed separately from Clang, so the driver cannot derive
++      // the libc++ header locations from its own executable prefix. Reuse the
++      // headers that were installed next to the configured LLVM resource dir.
++      SmallString<128> llvm_root(resource_dir);
++      llvm::sys::path::append(llvm_root, "..", "..", "..");
++      llvm::sys::path::remove_dots(llvm_root, /*remove_dot_dot=*/true);
++
++      SmallString<128> libcxx_include(llvm_root);
++      llvm::sys::path::append(libcxx_include, "include", "c++", "v1");
++      if (llvm::sys::fs::is_directory(libcxx_include)) {
++        extra_args.push_back("-isystem");
++        extra_args.push_back(SaveStringInSet(SavedStrings, libcxx_include));
++      }
++#endif
+     }
+   }
+ 
