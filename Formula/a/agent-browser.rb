@@ -6,7 +6,7 @@ class AgentBrowser < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b33c876c570db97d07c091f954c15dfdcc37edaddee3b3ebfa243517f9cb91c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ae70bc363d7975da16924fb9b8f5ded2456f3dd5d61aa42ffa1027c7a32179d"
   end
 
   if OS.ohos?
