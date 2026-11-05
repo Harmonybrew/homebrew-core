@@ -6,7 +6,7 @@ class Hawkeye < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cd66fa1219b4534538895dbba2e92df8f369dbdd2de8b21f3202523a481f9dae"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "90e5835ec10929b70629cda9fd2b05965d8e307e03674e9e1cef5ff70359d956"
   end
 
   depends_on "rust" => :build
