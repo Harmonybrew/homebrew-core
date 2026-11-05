@@ -2,7 +2,7 @@ class Llvm < Formula
   desc "Next-gen compiler infrastructure"
   homepage "https://llvm.org/"
   license "Apache-2.0" => { with: "LLVM-exception" }
-  revision 1
+  revision 2
   compatibility_version 2
   head "https://github.com/llvm/llvm-project.git", branch: "main"
 
@@ -706,6 +706,14 @@ class Llvm < Formula
         INPUT(-lc++_static -lc++abi -lunwind)
       LDSCRIPT
 
+      # The host libc++ headers installed by the main build carry the default
+      # configuration (`std::__2`, no musl rune table). Overwrite it with the
+      # OHOS target configuration so that every consumer of these headers gets
+      # the same ABI namespace (`__n1`) and musl rune tables as the libc++
+      # archives built here.
+      host_config = include/"c++/v1/__config_site"
+      target_config = target_incdir/"__config_site"
+      host_config.atomic_write(target_config.read) if target_config.exist?
       odie "target libc++ missing" unless (target_libdir/"libc++_static.a").exist?
     end
 
