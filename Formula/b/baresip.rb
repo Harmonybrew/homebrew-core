@@ -6,7 +6,7 @@ class Baresip < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3eb665e77b9eaceb737c0ac346b717c2acb7d15689bdaafb1c5ff09a0d43db77"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a418598f9086b555d0bd2323a9f8e5d7824548f600109bd23f7c8fdec7ace1c"
   end
 
   depends_on "cmake" => :build
