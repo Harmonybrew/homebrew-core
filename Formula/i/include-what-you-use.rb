@@ -15,6 +15,10 @@ class IncludeWhatYouUse < Formula
     regex(/href=.*?include-what-you-use[._-]v?((?!3\.[345])\d+(?:\.\d+)+)[._-]src\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d327c07b842e60b9f42fb0d093e9bc1ac1fd7570c5b1ed5a479208d2c0e62701"
+  end
+
   depends_on "cmake" => :build
   depends_on "lld" => :build if OS.ohos?
   depends_on "llvm"
