@@ -1,8 +1,8 @@
 class Clusterctl < Formula
   desc "Home for the Cluster Management API work, a subproject of sig-cluster-lifecycle"
   homepage "https://cluster-api.sigs.k8s.io"
-  url "https://github.com/kubernetes-sigs/cluster-api/archive/refs/tags/v1.14.3.tar.gz"
-  sha256 "656214da5b8a773303512d49edcb4d0760672d8d71b2be3f3bc36e31b0919c49"
+  url "https://github.com/kubernetes-sigs/cluster-api/archive/refs/tags/v1.14.4.tar.gz"
+  sha256 "0d22b58ffeb5b6bddb9085a1b35c059e2109507e8cfddec7b54b1fad87f49849"
   license "Apache-2.0"
   head "https://github.com/kubernetes-sigs/cluster-api.git", branch: "main"
 
@@ -17,7 +17,7 @@ class Clusterctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "72a1f6676db83c05b24619f2ddb7eaef97e51e42de704390ac39a43580c1486e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a7d567808569691b5d4bb6eaad6d08433cc142a4af127a08e7acae9988e433f"
   end
 
   depends_on "go" => :build
