@@ -9,7 +9,7 @@ class Certbot < Formula
   head "https://github.com/certbot/certbot.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "64ae400cb06f34bf1ce07a42a7cc77dedafb95f305d8820ab6dc356080b3722a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8571a13eee1268531906c975b78bceabb8d7f65685af323bc27dbc505ba1fb6"
   end
 
   depends_on "augeas"
