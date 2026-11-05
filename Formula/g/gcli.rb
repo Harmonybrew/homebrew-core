@@ -1,13 +1,13 @@
 class Gcli < Formula
   desc "Portable Git(hub|lab|tea)/Forgejo/Bugzilla CLI tool"
   homepage "https://herrhotzenplotz.de/gcli/"
-  url "https://github.com/herrhotzenplotz/gcli/archive/refs/tags/v2.13.0.tar.gz"
-  sha256 "3dd25f636e439f7af6187248e46f2b4078dffdca4fe2d506d0edb275515d62b4"
+  url "https://github.com/herrhotzenplotz/gcli/archive/refs/tags/v2.14.0.tar.gz"
+  sha256 "ec9150b79af2a4a8333152a93085efa95bb1419a9e0c48b63f916974fc752bfd"
   license "BSD-2-Clause"
   head "https://github.com/herrhotzenplotz/gcli.git", branch: "trunk"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b0145cf72fd08719bb1e3f7eca51bab2923610dc91d0f9a472525e93f871902"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "db26d278ce0dd1901b7d91e5f718935c13d8bede191bd0d4d43e287435dff55b"
   end
 
   depends_on "pkgconf" => :build
