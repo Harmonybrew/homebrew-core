@@ -24,7 +24,8 @@ class ProtocGenGrpcWeb < Formula
 
   # Workaround to build with Protobuf 30+.
   patch do
-    file "Patches/protoc-gen-grpc-web/protobuf-30.diff"
+    url "https://raw.githubusercontent.com/Homebrew/homebrew-core/387bb81ddd33238404a43182d6daf36de73247e9/Patches/protoc-gen-grpc-web/protobuf-30.diff"
+    sha256 "9c7e0ddf5ba68c179e7b8edc2c48de5b9b9d4801a6c8fd93ee199e27291aeebd"
     type :unofficial
     resolves "https://github.com/grpc/grpc-web/issues/1522"
   end
