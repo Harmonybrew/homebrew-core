@@ -5,6 +5,10 @@ class Pdf2svg < Formula
   sha256 "fd765256f18b5890639e93cabdf631b640966ed1ea9ebd561aede9d3be2155e4"
   license "GPL-2.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f1ac6c926a60f867e225fb3e65b43e219a973f44a841ed342c90e73cc54c0b2"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "cairo"
   depends_on "glib"
