@@ -9,7 +9,7 @@ class Locust < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "23351bbdfa4d6c116523924ec72cec13bae581db99ca799881a875fb33cc1fe9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b71cd07351ca49e30d6057e1fc354dcf109b3660767118892ccffc50d934dde0"
   end
 
   depends_on "cmake" => :build # for pyzmq
