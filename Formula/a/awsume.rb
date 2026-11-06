@@ -7,6 +7,7 @@ class Awsume < Formula
   url "https://github.com/trek10inc/awsume/archive/refs/tags/4.5.5.tar.gz"
   sha256 "33946d1dbd62394024b1d11c09aeb1eb566981b99e0d8eed5255b948e74ccebc"
   license "MIT"
+  revision 1
   head "https://github.com/trek10inc/awsume.git", branch: "master"
 
   bottle do
