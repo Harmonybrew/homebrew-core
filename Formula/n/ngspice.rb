@@ -11,6 +11,10 @@ class Ngspice < Formula
     regex(%r{url=.*?/ngspice[._-]v?(\d+(?:\.\d+)*)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b3941b7c4bdc74e4199864137ada20f2da12786a96a2301f7a59e1ab8082bcb"
+  end
+
   depends_on "fftw"
   depends_on "freetype"
   depends_on "libngspice"
