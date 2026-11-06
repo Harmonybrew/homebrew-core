@@ -10,6 +10,10 @@ class WasmBindgen < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0b4f0d95ffa748d79b6103968b3daa62a63a9db00a8baa9992026255ef9e872"
+  end
+
   depends_on "rust" => :build
   depends_on "node" => :test
   depends_on "rustup" => :test
