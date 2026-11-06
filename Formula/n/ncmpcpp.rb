@@ -7,6 +7,10 @@ class Ncmpcpp < Formula
   license "GPL-2.0-or-later"
   head "https://github.com/ncmpcpp/ncmpcpp.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6b80c5de9616b77b54835c7aa00e60a33f5164a79c60f1b265a1617ff58f583"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
