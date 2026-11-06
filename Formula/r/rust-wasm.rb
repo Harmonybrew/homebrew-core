@@ -9,6 +9,10 @@ class RustWasm < Formula
     formula "rust"
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5258d1a3cee04c79c9760626529c825a803c7ac20730c263c188bb18662cca09"
+  end
+
   depends_on "wasmtime" => :test
   depends_on "lld"
   depends_on "rust"
