@@ -11,6 +11,10 @@ class Hackrf < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c15e1e2234de473dfb2b4a60eb0feb1ba7498a161e7f5828788d165676eb49a7"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "fftw"
