@@ -23,6 +23,10 @@ class Pmix < Formula
     strategy :github_releases
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "afbc5b64d060e85e5aae6ce600437dd690274f97259692fc9cf7a57e5952b392"
+  end
+
   head do
     url "https://github.com/openpmix/openpmix.git", branch: "master"
 
