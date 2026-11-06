@@ -6,6 +6,10 @@ class Gmime < Formula
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bac4418029a3f223631b986c28791924664e19913535387def36b491c2ba1ecc"
+  end
+
   head do
     url "https://github.com/jstedfast/gmime.git", branch: "master"
 
