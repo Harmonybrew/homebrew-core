@@ -11,6 +11,10 @@ class Gpgme < Formula
     regex(/href=.*?gpgme[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "129853a1f92c486d9c7f6ab7925e81b645296afd126c3719278a618a37618c47"
+  end
+
   depends_on "gnupg"
   depends_on "libassuan"
   depends_on "libgpg-error"
