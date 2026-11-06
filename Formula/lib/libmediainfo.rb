@@ -12,6 +12,10 @@ class Libmediainfo < Formula
     regex(/href=.*?libmediainfo[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "799eba719441fcad0b0eefde39f0198fa60bbb60617697a1af85b55e28f6d9f4"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
 
