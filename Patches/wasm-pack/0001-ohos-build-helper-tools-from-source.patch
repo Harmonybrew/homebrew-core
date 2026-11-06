@@ -1,0 +1,32 @@
+--- a/src/install/mod.rs
++++ b/src/install/mod.rs
+@@ -110,6 +110,16 @@
+     let mut cmd = Command::new(path);
+     cmd.arg("--version");
+     let stdout = child::run_capture_stdout(cmd, tool)?;
++    // OpenHarmony: recent cargo-generate versions print "cargo generate 0.25.1",
++    // so the version is not always the second whitespace-separated token.
++    // Pick the first token that starts with a digit on OHOS only; keep the
++    // upstream parsing for Linux and macOS.
++    #[cfg(target_env = "ohos")]
++    let version = stdout
++        .trim()
++        .split_whitespace()
++        .find(|token| token.chars().next().is_some_and(|c| c.is_ascii_digit()));
++    #[cfg(not(target_env = "ohos"))]
+     let version = stdout.trim().split_whitespace().nth(1);
+     match version {
+         Some(v) => Ok(v.to_string()),
+@@ -173,6 +183,12 @@
+ /// Get the download URL for some tool at some version, architecture and operating system
+ pub fn prebuilt_url_for(tool: &Tool, version: &str, arch: &Arch, os: &Os) -> Result<String> {
+     let target = match (os, arch, tool) {
++        // OpenHarmony uses musl and cannot execute the glibc binaries published
++        // on GitHub. Make the prebuilt lookup fail so the caller falls back to
++        // `cargo install` and builds the helper tools from source.
++        (_, _, _) if cfg!(target_env = "ohos") => {
++            bail!("no prebuilt binaries are available for OpenHarmony")
++        }
+         (Os::Linux, Arch::AArch64, Tool::WasmOpt) => "aarch64-linux",
+         (Os::Linux, Arch::AArch64, _) => "aarch64-unknown-linux-gnu",
+         (Os::Linux, Arch::X86_64, Tool::WasmOpt) => "x86_64-linux",
