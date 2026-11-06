@@ -6,10 +6,11 @@ class Borgmatic < Formula
   url "https://files.pythonhosted.org/packages/d9/6e/76e1bff53c336ad7d5698fa4abf948faf2d820e9f5c2b99917a14268a9a9/borgmatic-2.2.0.tar.gz"
   sha256 "2f3a1e8f697b267e64fac9aaec628e68f89075854807436956c64d3b8542af3b"
   license "GPL-3.0-or-later"
+  revision 1
   head "https://projects.torsion.org/borgmatic-collective/borgmatic.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0cc6c33098036b7b4ef605be789e1d32d6d87b731a02bd3e9c7c87ac818722d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a32020be236aec831f54ac4f6dee5a8f3c7940b9167259bba02b6856ebbdfe0b"
   end
 
   depends_on "certifi" => :no_linkage
