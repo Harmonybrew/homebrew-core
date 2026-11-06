@@ -13,6 +13,10 @@ class Rpm2cpio < Formula
 
   no_autobump! because: :incompatible_version_format
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf17ee6c246303c46fa136b09fa2a66c8f9ae6b44ed537f0c27f2775e3b6649a"
+  end
+
   depends_on "libarchive"
   depends_on "xz"
 
