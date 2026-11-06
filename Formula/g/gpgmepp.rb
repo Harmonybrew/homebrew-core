@@ -11,6 +11,10 @@ class Gpgmepp < Formula
     regex(/href=.*?gpgmepp[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1cd80b2411ac45c6f3d11e5ba5131debb50c16720191ebbac6b3a0887142321"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => [:build, :test]
   depends_on "gpgme"
