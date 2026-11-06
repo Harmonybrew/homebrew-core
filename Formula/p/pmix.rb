@@ -5,10 +5,12 @@ class Pmix < Formula
   compatibility_version 1
 
   stable do
-    url "https://github.com/openpmix/openpmix/releases/download/v5.0.11/pmix-5.0.11.tar.bz2"
-    sha256 "e10baa9821882140ebd134051702d65b1561fe91954d3978f7ea2c4e4cd36e7f"
+    url "https://github.com/openpmix/openpmix/releases/download/v6.1.0/pmix-6.1.0.tar.bz2"
+    sha256 "bb9021c8e100a376f5070ecca727f83a29b5f652dfe381793b88daa79a3b98a2"
 
     # Fix -flat_namespace being used on Big Sur and later.
+    # OHOS: this tap does not carry Homebrew's Patches/libtool file, so fetch
+    # the pinned upstream copy instead.
     patch do
       url "https://raw.githubusercontent.com/Homebrew/homebrew-core/1cf441a0/Patches/libtool/configure-big_sur.diff"
       sha256 "35acd6aebc19843f1a2b3a63e880baceb0f5278ab1ace661e57a502d9d78c93c"
@@ -18,12 +20,11 @@ class Pmix < Formula
 
   livecheck do
     url :stable
-    strategy :github_latest
+    strategy :github_releases
   end
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "230913f45207ce46b69f16eebfd6ba270b8d218b14cf8278d927a0d66d2ebbef"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "afbc5b64d060e85e5aae6ce600437dd690274f97259692fc9cf7a57e5952b392"
   end
 
   head do
@@ -56,7 +57,7 @@ class Pmix < Formula
     # Avoid references to the Homebrew shims directory
     # OHOS: embed the plain gcc driver instead of the Homebrew shims path.
     cc = OS.ohos? ? "gcc" : ENV.cc
-    inreplace "src/tools/pmix_info/support.c", "PMIX_CC_ABSOLUTE", "\"#{cc}\""
+    inreplace "src/runtime/pmix_info_support.c", "PMIX_CC_ABSOLUTE", "\"#{cc}\""
 
     args = %W[
       --disable-silent-rules
