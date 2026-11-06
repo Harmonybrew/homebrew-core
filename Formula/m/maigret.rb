@@ -6,10 +6,11 @@ class Maigret < Formula
   url "https://files.pythonhosted.org/packages/e6/c7/e807e9a94ac69cd9f967e4e440f8278422346b7f05cde1c81ff8919b1a83/maigret-0.6.6.tar.gz"
   sha256 "8a364955d6272ac7a7c719fba59b4218fb23839f343a776ff783ed2c432f21b8"
   license "MIT"
+  revision 1
   head "https://github.com/soxoj/maigret.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d02e66d6097983703247ecb6af344523091a3e5fd103e536adc55788b516db4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "89fa45241fb5be4024a4957613ba3a046c0589f3ed0cfa894131bbbaacafbffb"
   end
 
   depends_on "cmake" => :build # for pycares
