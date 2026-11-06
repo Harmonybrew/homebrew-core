@@ -3,6 +3,7 @@ class Pmix < Formula
   homepage "https://openpmix.org/"
   license "BSD-3-Clause-Open-MPI"
   compatibility_version 1
+  revision 1
 
   stable do
     url "https://github.com/openpmix/openpmix/releases/download/v6.1.0/pmix-6.1.0.tar.bz2"
@@ -23,9 +24,6 @@ class Pmix < Formula
     strategy :github_releases
   end
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "afbc5b64d060e85e5aae6ce600437dd690274f97259692fc9cf7a57e5952b392"
-  end
 
   head do
     url "https://github.com/openpmix/openpmix.git", branch: "master"
@@ -34,20 +32,14 @@ class Pmix < Formula
     depends_on "automake" => :build
     depends_on "libtool" => :build
 
-    # Upstream now regenerates the build system when building from git, which
-    # needs flex and python.
-    uses_from_macos "flex" => :build unless OS.ohos?
-    uses_from_macos "python" => :build unless OS.ohos?
+    uses_from_macos "flex" => :build
+    uses_from_macos "python" => :build
   end
 
   depends_on "hwloc"
   depends_on "libevent"
 
-  # OHOS builds the release tarball with its pre-generated build system and must
-  # keep the previous dependency set: upstream now needs perl, and only declares
-  # python for HEAD, so add/keep these without changing the OHOS dependency graph.
-  uses_from_macos "perl" => :build unless OS.ohos?
-  uses_from_macos "python" => :build if OS.ohos?
+  uses_from_macos "perl" => :build
 
   on_linux do
     depends_on "zlib-ng-compat"
@@ -55,9 +47,7 @@ class Pmix < Formula
 
   def install
     # Avoid references to the Homebrew shims directory
-    # OHOS: embed the plain gcc driver instead of the Homebrew shims path.
-    cc = OS.ohos? ? "gcc" : ENV.cc
-    inreplace "src/runtime/pmix_info_support.c", "PMIX_CC_ABSOLUTE", "\"#{cc}\""
+    inreplace "src/runtime/pmix_info_support.c", "PMIX_CC_ABSOLUTE", "\"#{ENV.cc}\""
 
     args = %W[
       --disable-silent-rules
