@@ -6,10 +6,11 @@ class Standardebooks < Formula
   url "https://files.pythonhosted.org/packages/42/bc/3c0e51153c754f63f4db92517fced1ea34972185c6b8432443e408d161d6/standardebooks-4.1.0.tar.gz"
   sha256 "84883e47e404e9c6fe323a3710f402c9537aa61d59850bae4f365482a5e11a7f"
   license "GPL-3.0-or-later"
+  revision 1
   head "https://github.com/standardebooks/tools.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed096f7d2b511988b8904c8733b945d8cd30b2879d27b11e7aa98dace71ebfb2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "04127ebc9e4b67629eac422466b9db53b889148a4a7f33074c36dd7ab7b5b708"
   end
 
   depends_on "rust" => :build # for selenium
