@@ -8,6 +8,10 @@ class Gupnp < Formula
   license "LGPL-2.0-or-later"
   head "https://gitlab.gnome.org/GNOME/gupnp.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "37c6c4e87f4cca2932caceabfb816c3ff7cc14d22129585271c56fd6224a47bf"
+  end
+
   depends_on "docbook-xsl" => :build
   depends_on "gobject-introspection" => :build
   depends_on "meson" => :build
