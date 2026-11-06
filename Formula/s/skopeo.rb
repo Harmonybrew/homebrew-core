@@ -5,6 +5,10 @@ class Skopeo < Formula
   sha256 "6a3f342a327ec7684198eb0e15114940b6101506db48d9a96590f5942cb3b335"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fdf1c9f930cca4e9d5f43f959f942c77b9ec213ca2676b933f77788e1d8fb23"
+  end
+
   depends_on "go" => :build
   depends_on "go-md2man" => :build
   depends_on "pkgconf" => :build
