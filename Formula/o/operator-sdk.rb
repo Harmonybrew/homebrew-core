@@ -12,6 +12,10 @@ class OperatorSdk < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "01fd1a7a002564e34445005686588390200325eda828fd67f1f4996ec38936fb"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "go"
   depends_on "gpgme"
