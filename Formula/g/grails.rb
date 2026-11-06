@@ -10,6 +10,10 @@ class Grails < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7211a07caa403faf638b4e8dd4375a6d924c5dfc6d3087c1f31e0711db324b24"
+  end
+
   depends_on "findutils" if OS.ohos? # OHOS ships toybox xargs; Gradle launchers need GNU xargs
 
   depends_on "openjdk@21"
