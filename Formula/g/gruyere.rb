@@ -6,10 +6,11 @@ class Gruyere < Formula
   url "https://files.pythonhosted.org/packages/04/8e/29dff1a81e094bdaea0e8a2a6e49111c7b74e32dbb30f259eb6643b29c23/gruyere-0.1.1.tar.gz"
   sha256 "de848e041a461629b9e76c5b6118c1ac84e0f4faa2cd14dc4b390298ea49a32e"
   license "MIT"
+  revision 1
   head "https://github.com/savannahostrowski/gruyere.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "621c6efcfaaeda94457e6b1a758f6d8d7324e85ad601f01ec6b89038c4ef9759"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d19c0434c6c2d01a0a0e5747ba71fac7b155afdd8fc985136d1cbe6901468be"
   end
 
   depends_on "python@3.15"
