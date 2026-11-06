@@ -6,6 +6,10 @@ class Opensearch < Formula
       revision: "4ee42a94e87f66fbf1e62a9871b1b87f91e02472"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e3cab8eda41fc5bf3f416a883b1ecd648e139537d873a834be8558069b11b5c8"
+  end
+
   # TODO: Use the vendored Gradle wrapper until its minor version matches Homebrew's `gradle`.
   depends_on "findutils" if OS.ohos? # OHOS ships toybox xargs; Gradle launchers need GNU xargs
   depends_on "openjdk@25"
