@@ -6,6 +6,7 @@ class TrashCli < Formula
   url "https://files.pythonhosted.org/packages/a2/53/5eabf92b6057df00f97ab8f92a8463da4a934dffed57daf0897569be78e0/trash_cli-0.26.9.29.tar.gz"
   sha256 "2ca3300fd9f3b0334cb3f576a3ec95ced8593cc729df4332608d69a28eb50fb0"
   license "GPL-2.0-or-later"
+  revision 1
   head "https://github.com/andreafrancia/trash-cli.git", branch: "master"
 
   bottle do
