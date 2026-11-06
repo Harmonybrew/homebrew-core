@@ -6,10 +6,11 @@ class Glances < Formula
   url "https://files.pythonhosted.org/packages/e7/94/bccda9f01de23a8d5595f63b7d2d686f325941b18e4baf6c6f9120762a8f/glances-4.5.8.tar.gz"
   sha256 "a1e5ed5a6488964a576d550a420c91af6f2c7c2d8df8e9fbe67c98eb38bacf3b"
   license "LGPL-3.0-or-later"
+  revision 1
   head "https://github.com/nicolargo/glances.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a62430cafae44cb1bfe9867d51f973cc4cb384db22f528656a47217867f50761"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2435b5ef561c8408f485139c12f454b7d525714df8e3f325da99ee9b5a505176"
   end
 
   depends_on "rust" => :build # for annotated-docs
