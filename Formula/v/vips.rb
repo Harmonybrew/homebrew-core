@@ -11,6 +11,10 @@ class Vips < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4df58d31e71229cb40f723f933c28241ff8b224171c4142a01a993aff4971512"
+  end
+
   depends_on "gettext" => :build
   depends_on "gobject-introspection" => :build
   depends_on "meson" => :build
