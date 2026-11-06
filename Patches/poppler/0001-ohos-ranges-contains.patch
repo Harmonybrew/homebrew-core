@@ -1,0 +1,20 @@
+--- a/poppler/GPGMECryptoSignBackend.cc
++++ b/poppler/GPGMECryptoSignBackend.cc
+@@ -440,7 +440,7 @@
+     case CryptoSign::SMimeSignatureType::ETSI_CAdES_T:
+     case CryptoSign::SMimeSignatureType::ETSI_CAdES_LT:
+     case CryptoSign::SMimeSignatureType::ETSI_CAdES_LTA:
+-        if (std::ranges::contains(supportedTypes, m_requestedType)) {
++        if (std::find(supportedTypes.begin(), supportedTypes.end(), m_requestedType) != supportedTypes.end()) {
+             return CryptoSign::SignatureType::ETSI_CAdES_detached;
+         }
+         return CryptoSign::SignatureType::unknown_signature_type;
+@@ -456,7 +456,7 @@
+     switch (protocol) {
+     case GpgME::CMS: {
+         auto supportedTypes = supportedSMimeTypes();
+-        if (!std::ranges::contains(supportedTypes, m_requestedType) && m_requestedType != CryptoSign::SMimeSignatureType::none) {
++        if (std::find(supportedTypes.begin(), supportedTypes.end(), m_requestedType) == supportedTypes.end() && m_requestedType != CryptoSign::SMimeSignatureType::none) {
+             return CryptoSign::SigningErrorMessage { .type = CryptoSign::SigningError::UnsupportedSignatureType, .message = ERROR_IN_CODE_LOCATION };
+         }
+     } break;
