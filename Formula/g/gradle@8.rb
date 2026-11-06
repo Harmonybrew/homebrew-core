@@ -4,6 +4,7 @@ class GradleAT8 < Formula
   url "https://services.gradle.org/distributions/gradle-8.14.6-all.zip"
   sha256 "24fc39aedd1b68c3de8e4d46a0277c9b42d9ccdb172231a634fad54a3693e50a"
   license "Apache-2.0"
+  revision 1
 
   livecheck do
     url "https://gradle.org/releases/"
@@ -11,27 +12,18 @@ class GradleAT8 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f0d465a8d7758b94b3eac6dc6d35fc86ecd627235778768235f1daa1ab6b692"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d735d4181084eb0f54644c88f1e25f6d421845029e3a187d540ff8039f6f8e3c"
   end
 
   keg_only :versioned_formula
 
   # https://github.com/gradle/gradle/blob/master/platforms/documentation/docs/src/docs/userguide/releases/compatibility.adoc
+  depends_on "findutils" if OS.ohos? # OHOS ships toybox xargs; Gradle launchers need GNU xargs
   depends_on "openjdk@21"
 
   def install
     rm(Dir["bin/*.bat"])
     libexec.install %w[bin docs lib src]
-
-    # OHOS toybox xargs does not strip the nested quotes in upstream's
-    # DEFAULT_JVM_OPTS, so write a single unquoted assignment instead.
-    if OS.ohos?
-      inreplace libexec/"bin/gradle" do |s|
-        s.gsub!(/^DEFAULT_JVM_OPTS=.*$/,
-                'DEFAULT_JVM_OPTS="-Xmx64m -Xms64m ' \
-                "-javaagent:$APP_HOME/lib/agents/gradle-instrumentation-agent-#{version}.jar\"")
-      end
-    end
 
     env = Language::Java.overridable_java_home_env("21")
     (bin/"gradle").write_env_script libexec/"bin/gradle", env
