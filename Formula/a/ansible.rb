@@ -6,11 +6,12 @@ class Ansible < Formula
   url "https://files.pythonhosted.org/packages/dd/bf/9e39662e848e3162641ee33332787b7c156be63d20c84869ca69e83e503a/ansible-14.5.0.tar.gz"
   sha256 "daeafe730cb2cf82ebe1a1a30960dcdfc0d624c497eb96d57d81713ec19ef19f"
   license "GPL-3.0-or-later"
+  revision 1
   compatibility_version 7
   head "https://github.com/ansible/ansible.git", branch: "devel"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8179720a077b046c379a9b9318f6ad9aadd1c30d29501486003ba49b4b32ca77"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c90f21c4b5b97427160d13e108c7f60d472c073b76aabde78a35960823baf7e1"
   end
 
   # `pkgconf` and `rust` are for bcrypt
