@@ -6,10 +6,11 @@ class NeovimRemote < Formula
   url "https://files.pythonhosted.org/packages/69/50/4fe9ef6fd794929ceae73e476ac8a4ddbf3b0913fa248d834c9bb72978b7/neovim-remote-2.5.1.tar.gz"
   sha256 "4b3cc35463544c5747c895c52a0343cfdbba15d307647d7f57f1cce0c6a27d02"
   license "MIT"
+  revision 1
   head "https://github.com/mhinz/neovim-remote.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "971e201975a2adc9a7f361a8cf946273bc97f6e05ef8dcf5a7623c7539fea930"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9845e4da47b5b49edf5665673e7d8d726848241cbbc264c8174ec44b31d222a1"
   end
 
   depends_on "neovim"
