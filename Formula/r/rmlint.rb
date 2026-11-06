@@ -5,6 +5,10 @@ class Rmlint < Formula
   sha256 "cecb379b64e2abad7350db7030b945b5b0d021e7f9a1e8f14725ebffe049d041"
   license "GPL-3.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5761f410341f96932455ee751ec42374ab32d6d5a9580885ff3a67103cad095d"
+  end
+
   depends_on "gettext" => :build
   depends_on "pkgconf" => :build
   depends_on "scons" => :build
