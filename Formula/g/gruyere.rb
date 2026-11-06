@@ -6,6 +6,7 @@ class Gruyere < Formula
   url "https://files.pythonhosted.org/packages/04/8e/29dff1a81e094bdaea0e8a2a6e49111c7b74e32dbb30f259eb6643b29c23/gruyere-0.1.1.tar.gz"
   sha256 "de848e041a461629b9e76c5b6118c1ac84e0f4faa2cd14dc4b390298ea49a32e"
   license "MIT"
+  revision 1
   head "https://github.com/savannahostrowski/gruyere.git", branch: "main"
 
   bottle do
