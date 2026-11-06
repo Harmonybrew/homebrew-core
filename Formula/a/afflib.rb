@@ -9,7 +9,7 @@ class Afflib < Formula
   ]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "40c1b40a7904b7ec1a6793982701982df495731343bd4a57e39f32626ba52052"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86f110b296ffa0fd9633808238749984d92866b9b36fce548b65c43ce9c039ec"
   end
 
   depends_on "autoconf" => :build
