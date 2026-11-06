@@ -10,6 +10,10 @@ class Grace < Formula
     regex(/href=.*?grace[._-]v?(\d+(?:\.\d+)+)\.orig\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a02f6d664f8fea2e01fd419ec53e8e0d9f167680c2be6ff017d444d57ecae88d"
+  end
+
   depends_on "fftw"
   depends_on "jpeg-turbo"
   depends_on "libice"
