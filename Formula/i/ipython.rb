@@ -10,7 +10,7 @@ class Ipython < Formula
   head "https://github.com/ipython/ipython.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1a5e691fec65b738a148edf59620fc4dab217515b8c2d7da11cbfc42175f2b7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e752968f3194ceabd85ff8ff5460ffcabbf9e5969972c8c702d3b72c18682d46"
   end
 
   depends_on "python@3.15"
