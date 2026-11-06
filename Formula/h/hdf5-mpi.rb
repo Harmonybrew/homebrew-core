@@ -11,6 +11,10 @@ class Hdf5Mpi < Formula
     formula "hdf5"
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e96469a12e6d1ca46b36ffcc249c93251c9c1e012fc44408ee96d01cb1d16f08"
+  end
+
   depends_on "cmake" => :build
   depends_on "gcc" # for gfortran
   depends_on "libaec"
