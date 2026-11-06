@@ -10,7 +10,7 @@ class Localstack < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7cccd9dde673fd590c4c01bbe4c390405726945dd9615545b4731ecdc2c56f8a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b162299533a2d074be35598efd627935a590b60a9edcd7ec9357342bf47ce90"
   end
 
   # Project got archived on 2026-03-23 per https://github.com/localstack/localstack/pull/13901
