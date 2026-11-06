@@ -6,6 +6,7 @@ class Bzt < Formula
   url "https://files.pythonhosted.org/packages/61/63/3bfa8e62bb1e3551378fbbe3a7311f7fb3be81d93fb4c3d12466793aeada/bzt-1.17.2.tar.gz"
   sha256 "6e9e76eb06b9513814307eb924dda0e4b91a92e8a84e257f650c137e7dfb676b"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/Blazemeter/taurus.git", branch: "master"
 
   bottle do
