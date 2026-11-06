@@ -10,7 +10,7 @@ class Aqtinstall < Formula
   head "https://github.com/miurahr/aqtinstall.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "895452be947010d6d762d38c23d5d415b98fb2b199b1ec2d873ee7f3bf785448"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2588bc4241010f10d8d8d390c0b7288399e7638022446b2d3dcb99225c54069"
   end
 
   depends_on "certifi" => :no_linkage
