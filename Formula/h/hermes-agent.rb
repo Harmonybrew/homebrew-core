@@ -6,6 +6,7 @@ class HermesAgent < Formula
   url "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.22.4.tar.gz"
   sha256 "808464c45097ebc4febaed2d08bb936095262c6997ba7c49ee1a0c4e7f7c593e"
   license "MIT"
+  revision 1
   version_scheme 1
   head "https://github.com/NousResearch/hermes-agent.git", branch: "main"
 
