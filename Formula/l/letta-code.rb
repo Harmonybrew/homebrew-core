@@ -5,6 +5,10 @@ class LettaCode < Formula
   sha256 "aeeff9614b5866f081c4c108e8be3e6896e4f096750db577b8636c5c44c78771"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "49d464e8fdabf6e049c1aa08d87d564fbb463e213f8caff0cdf00e3ac293fdc4"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "glib"
   depends_on "node"
