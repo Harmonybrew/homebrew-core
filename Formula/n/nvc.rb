@@ -5,6 +5,10 @@ class Nvc < Formula
   sha256 "6e3d1551a3fce8087c96daf9bb8a5514be68850f1c4a30a5e05b8ee2be03acdd"
   license "GPL-3.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "012b4aa0de5c663ea2ad805a2ef033c23e08db19640afdd911184142fcf13954"
+  end
+
   head do
     url "https://github.com/nickg/nvc.git", branch: "master"
 
