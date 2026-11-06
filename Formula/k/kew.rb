@@ -6,6 +6,10 @@ class Kew < Formula
   license "GPL-2.0-or-later"
   head "https://github.com/ravachol/kew.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "87e413e77adf5fd79fac89cfc540dc179751d1f189e341eccdb792117e508c9d"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "chafa"
   depends_on "faad2"
