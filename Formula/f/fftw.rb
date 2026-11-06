@@ -11,6 +11,10 @@ class Fftw < Formula
     regex(%r{latest official release.*? <b>v?(\d+(?:\.\d+)+)</b>}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "79fb226ee037a7d60d71fe17bbc6992da870b47397dcbb2ca2abf9cd116fdc17"
+  end
+
   depends_on "open-mpi" => :build
   depends_on "libomp" if OS.ohos?
 
