@@ -7,6 +7,10 @@ class Nbdime < Formula
   sha256 "8cd25ecfeeb5105d563237d7f64eb4748058fba9bba9ab3892a1ff61e177ce16"
   license "BSD-3-Clause"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c12abd5600f2c02fef4c8d6b53bc53b6ddf215bae39e06e1ee787ed03b688c66"
+  end
+
   depends_on "certifi"
   depends_on "jupyterlab" # only to provide jupyter-server and nbconvert
   depends_on "python@3.15"
