@@ -17,6 +17,10 @@ class Rpm < Formula
     regex(/RPM\s+v?(\d+(?:\.\d+)+)(?=<)/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d36b8be268574c66541d977810bac78de4ae89297960ca2bb2f3914471cd57b"
+  end
+
   depends_on "cmake" => :build
   depends_on "gettext" => :build
   depends_on "python@3.15" => [:build, :test]
