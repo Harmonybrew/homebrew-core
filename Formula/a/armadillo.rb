@@ -10,6 +10,10 @@ class Armadillo < Formula
     regex(%r{url=.*?/armadillo[._-]v?(\d+(?:\.\d+)+)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3adc74faf412f5a020d0a0a3085af9ad165e78c3934da2470652f6c68a94263"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "arpack"
