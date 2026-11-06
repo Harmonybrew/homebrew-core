@@ -12,6 +12,10 @@ class Xterm < Formula
     regex(/href=.*?xterm[._-]v?(\d+(?:\.\d+)*)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "132e8c58a4bec55dad61cd8648aecc0985987e7021f47ee5331d6657ce2b21ff"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "fontconfig"
   depends_on "freetype"
