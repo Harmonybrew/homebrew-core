@@ -5,6 +5,10 @@ class Pdfgrep < Formula
   sha256 "0661e531e4c0ef097959aa1c9773796585db39c72c84a02ff87d2c3637c620cb"
   license "GPL-2.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e3b82a88a43c8afbcf7033fa392c8771c8281e6b265576eeb51d2def93c3c35"
+  end
+
   head do
     url "https://gitlab.com/pdfgrep/pdfgrep.git", branch: "master"
     depends_on "asciidoc" => :build
