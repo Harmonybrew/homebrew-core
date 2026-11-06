@@ -6,9 +6,10 @@ class Locust < Formula
   url "https://files.pythonhosted.org/packages/d2/17/1099f80db4462e93c56619f3aba0c629ea01b08fd143181c2ecfa128f9bd/locust-2.47.0.tar.gz"
   sha256 "70ffe28cdb7a3224a4efb60b31d585c26343d5679fec8d5b18017ffb6893b423"
   license "MIT"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "23351bbdfa4d6c116523924ec72cec13bae581db99ca799881a875fb33cc1fe9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b71cd07351ca49e30d6057e1fc354dcf109b3660767118892ccffc50d934dde0"
   end
 
   depends_on "cmake" => :build # for pyzmq
