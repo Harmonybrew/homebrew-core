@@ -15,6 +15,10 @@ class LlamaCpp < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce595e51da85fecbc94fb549a2ef163721a931c73501be3bfcf6e3f9437967b6"
+  end
+
   depends_on "cmake" => [:build, :test]
   depends_on "node" => :build
   depends_on "ggml"
