@@ -6,6 +6,10 @@ class Libccd < Formula
   license "BSD-3-Clause"
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6cc409a2d41a92fc0585342d4777496f0d5e92fe7aa1cc430b56936707a380c"
+  end
+
   depends_on "cmake" => :build
 
   if OS.ohos?
