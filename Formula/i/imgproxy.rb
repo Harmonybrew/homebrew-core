@@ -6,6 +6,10 @@ class Imgproxy < Formula
   license "Apache-2.0"
   head "https://github.com/imgproxy/imgproxy.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6f0bf37e691afbe86489883eab972ea0beb44064324d49fd81a0e80eb881897"
+  end
+
   depends_on "go" => :build
   depends_on "pkgconf" => :build
   depends_on "glib"
