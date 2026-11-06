@@ -1,0 +1,980 @@
+OHOS/musl compatibility for elfutils 0.197.
+
+The musl-based libc on OHOS lacks fts(3), GNU obstack, gettext and a few
+glibc extensions used by elfutils.  This patch:
+
+  - adds lib/fts.c and lib/fts.h, a minimal fts(3) implementation written
+    for elfutils (BSD/NetBSD fts code is not used),
+  - adds a minimal obstack implementation written for elfutils
+    (lib/obstack.c, lib/obstack.h) and an obstack_printf() helper
+    (lib/obstack_printf.c),
+  - defines the missing glibc extensions (program_invocation_short_name,
+    ACCESSPERMS, ALLPERMS, DEFFILEMODE, FNM_EXTMATCH) in lib/system.h,
+  - adds $(LIBINTL) to the libelf/libdw/libasm shared-library link lines,
+    so NLS can stay enabled when gettext is not part of libc,
+  - lists the new sources in lib/Makefile.am and lib/Makefile.in so that
+    they are compiled into libeu.a.
+
+The new fts and obstack sources are original implementations written for
+this patch; no third-party source is copied.  They sit next to the other
+libeu sources; no upstream source file is renamed or moved.  <error.h> is
+already provided by the existing lib/error.c fallback, which uses the
+err.h interface available on OHOS.
+diff -ruN a/lib/Makefile.am b/lib/Makefile.am
+--- a/lib/Makefile.am	2026-10-20 07:57:06.000000000 +0800
++++ b/lib/Makefile.am	2026-11-06 18:54:58.065248546 +0800
+@@ -35,12 +35,13 @@
+ 
+ libeu_a_SOURCES = xasprintf.c xstrdup.c xstrndup.c xmalloc.c next_prime.c \
+ 		  crc32.c crc32_file.c eu-search.c \
+-		  color.c error.c printversion.c
++		  color.c error.c printversion.c \
++		  obstack.c obstack_printf.c fts.c
+ 
+ noinst_HEADERS = fixedsizehash.h libeu.h system.h dynamicsizehash.h list.h \
+ 		 eu-config.h color.h printversion.h bpf.h \
+ 		 dynamicsizehash_concurrent.h \
+-		 eu-search.h locks.h
++		 eu-search.h locks.h obstack.h fts.h
+ 
+ EXTRA_DIST = dynamicsizehash.c dynamicsizehash_concurrent.c
+ 
+diff -ruN a/lib/Makefile.in b/lib/Makefile.in
+--- a/lib/Makefile.in	2026-10-20 07:57:09.000000000 +0800
++++ b/lib/Makefile.in	2026-11-06 18:54:58.066248552 +0800
+@@ -121,7 +121,8 @@
+ am_libeu_a_OBJECTS = xasprintf.$(OBJEXT) xstrdup.$(OBJEXT) \
+ 	xstrndup.$(OBJEXT) xmalloc.$(OBJEXT) next_prime.$(OBJEXT) \
+ 	crc32.$(OBJEXT) crc32_file.$(OBJEXT) eu-search.$(OBJEXT) \
+-	color.$(OBJEXT) error.$(OBJEXT) printversion.$(OBJEXT)
++	color.$(OBJEXT) error.$(OBJEXT) printversion.$(OBJEXT) \
++	obstack.$(OBJEXT) obstack_printf.$(OBJEXT) fts.$(OBJEXT)
+ libeu_a_OBJECTS = $(am_libeu_a_OBJECTS)
+ AM_V_P = $(am__v_P_@AM_V@)
+ am__v_P_ = $(am__v_P_@AM_DEFAULT_V@)
+@@ -457,12 +458,13 @@
+ noinst_LIBRARIES = libeu.a
+ libeu_a_SOURCES = xasprintf.c xstrdup.c xstrndup.c xmalloc.c next_prime.c \
+ 		  crc32.c crc32_file.c eu-search.c \
+-		  color.c error.c printversion.c
++		  color.c error.c printversion.c \
++		  obstack.c obstack_printf.c fts.c
+ 
+ noinst_HEADERS = fixedsizehash.h libeu.h system.h dynamicsizehash.h list.h \
+ 		 eu-config.h color.h printversion.h bpf.h \
+ 		 dynamicsizehash_concurrent.h \
+-		 eu-search.h locks.h
++		 eu-search.h locks.h obstack.h fts.h
+ 
+ EXTRA_DIST = dynamicsizehash.c dynamicsizehash_concurrent.c
+ EXTRA_libeu_a_DEPENDENCIES = libeu.manifest
+diff -ruN a/lib/fts.c b/lib/fts.c
+--- a/lib/fts.c	1970-01-01 08:00:00.000000000 +0800
++++ b/lib/fts.c	2026-11-06 19:07:19.025961479 +0800
+@@ -0,0 +1,433 @@
++/* Minimal fts(3) implementation for elfutils on OHOS.
++
++   OHOS's musl-based libc does not provide fts(3).  This is a small,
++   independent implementation written for elfutils, not a copy of the
++   BSD/NetBSD fts(3) sources.  It only covers the interface used by
++   elfutils:
++
++     - fts_open() with the default, FTS_NOSTAT and FTS_LOGICAL modes,
++     - fts_read() returning entries in pre-order plus FTS_DP for
++       directories that have been fully visited,
++     - fts_set() with FTS_SKIP,
++     - fts_close().
++
++   FTS_NOSTAT is accepted but ignored: every entry is stat'ed so callers
++   get a definite fts_info.  elfutils handles FTS_F/FTS_D/FTS_SL in the
++   same switch arms as FTS_NSOK, so this is compatible with its callers.
++   Symbolic link loops are reported as FTS_DC and never followed.  */
++
++#include <config.h>
++
++#include <dirent.h>
++#include <errno.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/stat.h>
++#include <unistd.h>
++
++#include "fts.h"
++
++/* One open directory on the traversal stack.  */
++struct fts_dir
++{
++  DIR *dir;
++  char *path;
++  size_t pathlen;
++  dev_t dev;
++  ino_t ino;
++  int level;
++  int skip;
++  FTSENT *entry;		/* FTS_D entry handed to the caller, or NULL.  */
++  struct stat stat;
++  struct fts_dir *parent;
++};
++
++struct _fts
++{
++  char **roots;
++  size_t nroots;
++  size_t next_root;
++  int options;
++  struct fts_dir *dirs;
++  FTSENT *cur;
++};
++
++/* Allocate an entry with fts_path and fts_name copied in.  */
++static FTSENT *
++fts_alloc (const char *path, const char *name, size_t namelen, int level)
++{
++  FTSENT *ent = calloc (1, sizeof (*ent) + namelen + 1);
++  if (ent == NULL)
++    return NULL;
++
++  ent->fts_path = strdup (path);
++  if (ent->fts_path == NULL)
++    {
++      free (ent);
++      return NULL;
++    }
++
++  memcpy (ent->fts_name, name, namelen);
++  ent->fts_name[namelen] = '\0';
++  ent->fts_namelen = namelen;
++  ent->fts_pathlen = strlen (path);
++  ent->fts_accpath = ent->fts_path;
++  ent->fts_level = level;
++  return ent;
++}
++
++static void
++fts_free (FTSENT *ent)
++{
++  if (ent == NULL)
++    return;
++  free (ent->fts_path);
++  free (ent);
++}
++
++/* Return the last component of PATH.  Trailing slashes are ignored;
++   the root directory is reported as "/".  */
++static const char *
++fts_basename (const char *path, size_t *lenp)
++{
++  size_t len = strlen (path);
++  while (len > 0 && path[len - 1] == '/')
++    --len;
++
++  if (len == 0)
++    {
++      *lenp = 1;
++      return "/";
++    }
++
++  size_t start = len;
++  while (start > 0 && path[start - 1] != '/')
++    --start;
++
++  *lenp = len - start;
++  return path + start;
++}
++
++static char *
++fts_child_path (const char *dir, size_t dirlen, const char *name)
++{
++  size_t namelen = strlen (name);
++  int need_slash = dirlen == 0 || dir[dirlen - 1] != '/';
++  char *path = malloc (dirlen + need_slash + namelen + 1);
++  if (path == NULL)
++    return NULL;
++
++  memcpy (path, dir, dirlen);
++  size_t off = dirlen;
++  if (need_slash)
++    path[off++] = '/';
++  memcpy (path + off, name, namelen + 1);
++  return path;
++}
++
++/* Fill in fts_info/fts_statp for ENT, whose full path is PATH.  */
++static void
++fts_stat_entry (FTS *fts, FTSENT *ent, const char *path)
++{
++  struct stat st;
++  struct stat lst;
++  int rc;
++
++  if ((fts->options & FTS_LOGICAL) != 0)
++    rc = stat (path, &st);
++  else
++    rc = lstat (path, &st);
++
++  if (rc < 0)
++    {
++      int saved_errno = errno;
++
++      /* A dangling symlink is not an error for FTS_LOGICAL callers.  */
++      if ((fts->options & FTS_LOGICAL) != 0
++	  && lstat (path, &lst) == 0 && S_ISLNK (lst.st_mode))
++	{
++	  ent->fts_info = FTS_SLNONE;
++	  return;
++	}
++
++      ent->fts_info = FTS_NS;
++      ent->fts_errno = saved_errno;
++      return;
++    }
++
++  ent->fts_stat = st;
++  ent->fts_statp = &ent->fts_stat;
++
++  if (S_ISDIR (st.st_mode))
++    ent->fts_info = FTS_D;
++  else if (S_ISLNK (st.st_mode))
++    ent->fts_info = FTS_SL;
++  else if (S_ISREG (st.st_mode))
++    ent->fts_info = FTS_F;
++  else
++    ent->fts_info = FTS_DEFAULT;
++}
++
++/* Open PATH and push it on the traversal stack.  On failure ENT is turned
++   into FTS_DNR/FTS_DC/FTS_ERR and no frame is pushed.  */
++static void
++fts_push_dir (FTS *fts, FTSENT *ent, const char *path, int level)
++{
++  DIR *dir = opendir (path);
++  if (dir == NULL)
++    {
++      ent->fts_info = FTS_DNR;
++      ent->fts_errno = errno;
++      return;
++    }
++
++  /* Do not follow symbolic link loops.  */
++  if ((fts->options & FTS_LOGICAL) != 0)
++    for (struct fts_dir *d = fts->dirs; d != NULL; d = d->parent)
++      if (d->dev == ent->fts_stat.st_dev && d->ino == ent->fts_stat.st_ino)
++	{
++	  closedir (dir);
++	  ent->fts_info = FTS_DC;
++	  return;
++	}
++
++  struct fts_dir *frame = calloc (1, sizeof (*frame));
++  if (frame == NULL)
++    {
++      closedir (dir);
++      ent->fts_info = FTS_ERR;
++      ent->fts_errno = ENOMEM;
++      return;
++    }
++
++  frame->path = strdup (path);
++  if (frame->path == NULL)
++    {
++      closedir (dir);
++      free (frame);
++      ent->fts_info = FTS_ERR;
++      ent->fts_errno = ENOMEM;
++      return;
++    }
++
++  frame->dir = dir;
++  frame->pathlen = strlen (path);
++  frame->dev = ent->fts_stat.st_dev;
++  frame->ino = ent->fts_stat.st_ino;
++  frame->level = level;
++  frame->entry = ent;
++  frame->stat = ent->fts_stat;
++  frame->parent = fts->dirs;
++  fts->dirs = frame;
++}
++
++static void
++fts_pop_dir (FTS *fts)
++{
++  struct fts_dir *frame = fts->dirs;
++  fts->dirs = frame->parent;
++  closedir (frame->dir);
++  free (frame->path);
++  free (frame);
++}
++
++/* Build the FTS_DP/FTS_ERR entry for the directory on top of the stack.  */
++static FTSENT *
++fts_dir_entry (struct fts_dir *frame, int info, int errnum)
++{
++  size_t namelen;
++  const char *name = fts_basename (frame->path, &namelen);
++  FTSENT *ent = fts_alloc (frame->path, name, namelen, frame->level);
++  if (ent == NULL)
++    return NULL;
++
++  ent->fts_info = info;
++  ent->fts_errno = errnum;
++  if (info == FTS_DP)
++    {
++      ent->fts_stat = frame->stat;
++      ent->fts_statp = &ent->fts_stat;
++    }
++  return ent;
++}
++
++FTS *
++fts_open (char * const *path_argv, int options,
++	  int (*compar) (const FTSENT **, const FTSENT **))
++{
++  if (path_argv == NULL || path_argv[0] == NULL)
++    {
++      errno = EINVAL;
++      return NULL;
++    }
++
++  /* The callers do not use a comparison function; sorting is unsupported.  */
++  if (compar != NULL)
++    {
++      errno = EINVAL;
++      return NULL;
++    }
++
++  FTS *fts = calloc (1, sizeof (*fts));
++  if (fts == NULL)
++    return NULL;
++
++  size_t nroots = 0;
++  while (path_argv[nroots] != NULL)
++    ++nroots;
++
++  fts->roots = calloc (nroots, sizeof (*fts->roots));
++  if (fts->roots == NULL)
++    {
++      free (fts);
++      return NULL;
++    }
++
++  for (size_t i = 0; i < nroots; ++i)
++    {
++      fts->roots[i] = strdup (path_argv[i]);
++      if (fts->roots[i] == NULL)
++	{
++	  for (size_t j = 0; j < i; ++j)
++	    free (fts->roots[j]);
++	  free (fts->roots);
++	  free (fts);
++	  return NULL;
++	}
++    }
++
++  fts->nroots = nroots;
++  fts->options = options;
++  return fts;
++}
++
++FTSENT *
++fts_read (FTS *fts)
++{
++  if (fts == NULL)
++    {
++      errno = EINVAL;
++      return NULL;
++    }
++
++  /* Release the entry returned by the previous call, remembering a
++     pending FTS_SKIP first.  */
++  if (fts->cur != NULL)
++    {
++      if (fts->dirs != NULL && fts->dirs->entry == fts->cur)
++	{
++	  if (fts->cur->fts_instr == FTS_SKIP)
++	    fts->dirs->skip = 1;
++	  fts->dirs->entry = NULL;
++	}
++      fts_free (fts->cur);
++      fts->cur = NULL;
++    }
++
++  for (;;)
++    {
++      if (fts->dirs != NULL)
++	{
++	  struct fts_dir *frame = fts->dirs;
++
++	  if (frame->skip)
++	    {
++	      FTSENT *ent = fts_dir_entry (frame, FTS_DP, 0);
++	      fts_pop_dir (fts);
++	      if (ent == NULL)
++		return NULL;
++	      fts->cur = ent;
++	      return ent;
++	    }
++
++	  errno = 0;
++	  struct dirent *de = readdir (frame->dir);
++	  if (de == NULL)
++	    {
++	      int saved_errno = errno;
++	      FTSENT *ent = fts_dir_entry (frame,
++					   saved_errno == 0 ? FTS_DP : FTS_ERR,
++					   saved_errno);
++	      fts_pop_dir (fts);
++	      if (ent == NULL)
++		return NULL;
++	      fts->cur = ent;
++	      return ent;
++	    }
++
++	  if (strcmp (de->d_name, ".") == 0 || strcmp (de->d_name, "..") == 0)
++	    continue;
++
++	  char *path = fts_child_path (frame->path, frame->pathlen,
++				       de->d_name);
++	  if (path == NULL)
++	    return NULL;
++
++	  FTSENT *ent = fts_alloc (path, de->d_name, strlen (de->d_name),
++				   frame->level + 1);
++	  if (ent == NULL)
++	    {
++	      free (path);
++	      return NULL;
++	    }
++
++	  fts_stat_entry (fts, ent, path);
++	  if (ent->fts_info == FTS_D)
++	    fts_push_dir (fts, ent, path, frame->level + 1);
++	  free (path);
++
++	  fts->cur = ent;
++	  return ent;
++	}
++
++      /* No directory is open: visit the next root.  */
++      if (fts->next_root >= fts->nroots)
++	return NULL;
++
++      const char *path = fts->roots[fts->next_root++];
++      size_t namelen;
++      const char *name = fts_basename (path, &namelen);
++      FTSENT *ent = fts_alloc (path, name, namelen, 0);
++      if (ent == NULL)
++	return NULL;
++
++      fts_stat_entry (fts, ent, path);
++      if (ent->fts_info == FTS_D)
++	fts_push_dir (fts, ent, path, 0);
++
++      fts->cur = ent;
++      return ent;
++    }
++}
++
++int
++fts_set (FTS *fts, FTSENT *ent, int instr)
++{
++  if (fts == NULL || ent == NULL || instr != FTS_SKIP)
++    {
++      errno = EINVAL;
++      return -1;
++    }
++
++  ent->fts_instr = instr;
++  return 0;
++}
++
++int
++fts_close (FTS *fts)
++{
++  if (fts == NULL)
++    {
++      errno = EINVAL;
++      return -1;
++    }
++
++  fts_free (fts->cur);
++  while (fts->dirs != NULL)
++    fts_pop_dir (fts);
++  for (size_t i = 0; i < fts->nroots; ++i)
++    free (fts->roots[i]);
++  free (fts->roots);
++  free (fts);
++  return 0;
++}
+diff -ruN a/lib/fts.h b/lib/fts.h
+--- a/lib/fts.h	1970-01-01 08:00:00.000000000 +0800
++++ b/lib/fts.h	2026-11-06 19:07:19.025961479 +0800
+@@ -0,0 +1,78 @@
++/* Minimal fts(3) interface for elfutils on OHOS.
++
++   OHOS's musl-based libc does not provide fts(3).  This header describes
++   the small subset implemented in lib/fts.c; it is not a drop-in
++   replacement for the full BSD/GNU interface.  */
++
++#ifndef _ELFUTILS_FTS_H
++#define _ELFUTILS_FTS_H 1
++
++#include <sys/stat.h>
++#include <sys/types.h>
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++/* fts_open() options.  */
++#define FTS_COMFOLLOW 0x0001
++#define FTS_LOGICAL   0x0002
++#define FTS_NOCHDIR   0x0004
++#define FTS_NOSTAT    0x0008
++#define FTS_PHYSICAL  0x0010
++#define FTS_SEEDOT    0x0020
++#define FTS_XDEV      0x0040
++
++/* fts_set() instructions.  */
++#define FTS_SKIP      0x0001
++
++/* File types returned in fts_info.  */
++#define FTS_D         1
++#define FTS_DC        2
++#define FTS_DEFAULT   3
++#define FTS_DNR       4
++#define FTS_DOT       5
++#define FTS_DP        6
++#define FTS_ERR       7
++#define FTS_F         8
++#define FTS_INIT      9
++#define FTS_NS        10
++#define FTS_NSOK      11
++#define FTS_SL        12
++#define FTS_SLNONE    13
++#define FTS_W         14
++
++typedef struct _ftsent
++{
++  struct _ftsent *fts_cycle;
++  struct _ftsent *fts_parent;
++  struct _ftsent *fts_link;
++  long fts_number;
++  void *fts_pointer;
++  char *fts_accpath;
++  char *fts_path;
++  size_t fts_pathlen;
++  size_t fts_namelen;
++  int fts_errno;
++  int fts_level;
++  unsigned short fts_info;
++  unsigned short fts_instr;
++  unsigned short fts_flags;
++  struct stat fts_stat;
++  struct stat *fts_statp;
++  char fts_name[];
++} FTSENT;
++
++typedef struct _fts FTS;
++
++FTS *fts_open (char * const *path_argv, int options,
++	       int (*compar) (const FTSENT **, const FTSENT **));
++FTSENT *fts_read (FTS *fts);
++int fts_set (FTS *fts, FTSENT *ent, int instr);
++int fts_close (FTS *fts);
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif /* _ELFUTILS_FTS_H */
+diff -ruN a/lib/obstack.c b/lib/obstack.c
+--- a/lib/obstack.c	1970-01-01 08:00:00.000000000 +0800
++++ b/lib/obstack.c	2026-11-06 19:07:19.026961485 +0800
+@@ -0,0 +1,159 @@
++/* Minimal obstack implementation for elfutils on OHOS.
++
++   OHOS's musl-based libc does not provide the GNU obstack functions.
++   This is a small, independent implementation of the subset used by
++   elfutils.  It grows objects by appending bytes, finishes them, and
++   frees them (or the whole stack) on demand.  */
++
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include "obstack.h"
++
++#define OBSTACK_ALIGN (sizeof (void *) * 2)
++#define OBSTACK_DEFAULT_CHUNK 4096
++
++static size_t
++align_up (size_t value)
++{
++  return (value + OBSTACK_ALIGN - 1) & ~(OBSTACK_ALIGN - 1);
++}
++
++int
++_obstack_begin (struct obstack *h, size_t size,
++                void *(*chunkfun) (size_t), void (*freefun) (void *))
++{
++  size_t chunk_size = size ? size : OBSTACK_DEFAULT_CHUNK;
++  struct _obstack_chunk *chunk;
++
++  chunk = chunkfun (sizeof (struct _obstack_chunk) + chunk_size);
++  if (chunk == NULL)
++    abort ();
++
++  chunk->prev = NULL;
++  chunk->limit = chunk->contents + chunk_size;
++
++  h->chunk = chunk;
++  h->object_base = chunk->contents;
++  h->next_free = chunk->contents;
++  h->chunk_limit = chunk->limit;
++  h->chunk_size = chunk_size;
++  h->chunkfun = chunkfun;
++  h->freefun = freefun;
++
++  return 1;
++}
++
++void
++_obstack_newchunk (struct obstack *h, size_t length)
++{
++  size_t object_size = (size_t) (h->next_free - h->object_base);
++  size_t needed = object_size + length + OBSTACK_ALIGN;
++  size_t chunk_size = h->chunk_size ? h->chunk_size : OBSTACK_DEFAULT_CHUNK;
++  struct _obstack_chunk *chunk;
++
++  while (chunk_size < needed)
++    chunk_size *= 2;
++
++  chunk = h->chunkfun (sizeof (struct _obstack_chunk) + chunk_size);
++  if (chunk == NULL)
++    abort ();
++
++  chunk->prev = h->chunk;
++  chunk->limit = chunk->contents + chunk_size;
++
++  if (object_size != 0)
++    memcpy (chunk->contents, h->object_base, object_size);
++
++  h->chunk = chunk;
++  h->object_base = chunk->contents;
++  h->next_free = chunk->contents + object_size;
++  h->chunk_limit = chunk->limit;
++  h->chunk_size = chunk_size;
++}
++
++void
++_obstack_grow (struct obstack *h, const void *data, size_t length)
++{
++  if (length > (size_t) (h->chunk_limit - h->next_free))
++    _obstack_newchunk (h, length);
++
++  if (length != 0)
++    memcpy (h->next_free, data, length);
++  h->next_free += length;
++}
++
++void
++_obstack_1grow (struct obstack *h, int c)
++{
++  char value = (char) c;
++
++  _obstack_grow (h, &value, 1);
++}
++
++void
++_obstack_int_grow (struct obstack *h, int value)
++{
++  _obstack_grow (h, &value, sizeof (value));
++}
++
++void *
++_obstack_finish (struct obstack *h)
++{
++  void *result = h->object_base;
++  char *next = h->next_free;
++  uintptr_t aligned = align_up ((uintptr_t) next);
++
++  if (aligned <= (uintptr_t) h->chunk_limit)
++    next = (char *) aligned;
++
++  h->object_base = next;
++  h->next_free = next;
++
++  return result;
++}
++
++void
++_obstack_free (struct obstack *h, void *obj)
++{
++  if (obj == NULL)
++    {
++      struct _obstack_chunk *chunk = h->chunk;
++
++      while (chunk != NULL)
++        {
++          struct _obstack_chunk *prev = chunk->prev;
++          h->freefun (chunk);
++          chunk = prev;
++        }
++
++      h->chunk = NULL;
++      h->object_base = NULL;
++      h->next_free = NULL;
++      h->chunk_limit = NULL;
++      return;
++    }
++
++  struct _obstack_chunk *chunk = h->chunk;
++  char *target = (char *) obj;
++
++  while (chunk != NULL
++         && !(target >= chunk->contents && target < chunk->limit))
++    chunk = chunk->prev;
++
++  if (chunk == NULL)
++    abort ();
++
++  while (h->chunk != chunk)
++    {
++      struct _obstack_chunk *prev = h->chunk->prev;
++      h->freefun (h->chunk);
++      h->chunk = prev;
++    }
++
++  h->object_base = target;
++  h->next_free = target;
++  h->chunk_limit = chunk->limit;
++}
+diff -ruN a/lib/obstack.h b/lib/obstack.h
+--- a/lib/obstack.h	1970-01-01 08:00:00.000000000 +0800
++++ b/lib/obstack.h	2026-11-06 19:07:19.026961485 +0800
+@@ -0,0 +1,62 @@
++/* Minimal obstack interface for elfutils on OHOS.
++
++   OHOS's musl-based libc does not provide the GNU obstack functions.
++   This header describes the small subset used by elfutils: object stacks
++   that grow an object by appending bytes, finish it, and release it (or
++   the whole stack) later.  It is not a drop-in replacement for the full
++   GNU interface.  */
++
++#ifndef _ELFUTILS_OBSTACK_H
++#define _ELFUTILS_OBSTACK_H 1
++
++#include <stddef.h>
++#include <stdlib.h>
++#include <string.h>
++
++struct _obstack_chunk
++{
++  struct _obstack_chunk *prev;
++  char *limit;
++  char contents[1];
++};
++
++struct obstack
++{
++  struct _obstack_chunk *chunk;
++  char *object_base;
++  char *next_free;
++  char *chunk_limit;
++  size_t chunk_size;
++  void *(*chunkfun) (size_t);
++  void (*freefun) (void *);
++};
++
++extern int _obstack_begin (struct obstack *h, size_t size,
++                           void *(*chunkfun) (size_t),
++                           void (*freefun) (void *));
++extern void _obstack_newchunk (struct obstack *h, size_t length);
++extern void _obstack_free (struct obstack *h, void *obj);
++extern void _obstack_grow (struct obstack *h, const void *data, size_t length);
++extern void _obstack_1grow (struct obstack *h, int c);
++extern void _obstack_int_grow (struct obstack *h, int value);
++extern void *_obstack_finish (struct obstack *h);
++extern int obstack_printf (struct obstack *h, const char *fmt, ...)
++  __attribute__ ((__format__ (__printf__, 2, 3)));
++extern int obstack_print (struct obstack *h, const char *string);
++
++/* The caller supplies obstack_chunk_alloc and obstack_chunk_free before
++   expanding these macros, as with the GNU interface.  */
++#define obstack_init(h) \
++  _obstack_begin ((h), 0, obstack_chunk_alloc, obstack_chunk_free)
++#define obstack_begin(h, size) \
++  _obstack_begin ((h), (size), obstack_chunk_alloc, obstack_chunk_free)
++#define obstack_grow(h, data, length) \
++  _obstack_grow ((h), (data), (length))
++#define obstack_1grow(h, c) _obstack_1grow ((h), (c))
++#define obstack_int_grow(h, value) _obstack_int_grow ((h), (value))
++#define obstack_finish(h) _obstack_finish ((h))
++#define obstack_object_size(h) \
++  ((size_t) ((h)->next_free - (h)->object_base))
++#define obstack_free(h, obj) _obstack_free ((h), (obj))
++
++#endif /* _ELFUTILS_OBSTACK_H */
+diff -ruN a/lib/obstack_printf.c b/lib/obstack_printf.c
+--- a/lib/obstack_printf.c	1970-01-01 08:00:00.000000000 +0800
++++ b/lib/obstack_printf.c	2026-11-06 19:07:19.026961485 +0800
+@@ -0,0 +1,55 @@
++/* obstack_printf and obstack_print for elfutils on OHOS.
++
++   Both helpers append their result to an obstack using the minimal
++   obstack implementation in lib/obstack.c.  */
++
++#include <stdarg.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include "obstack.h"
++
++int
++obstack_printf (struct obstack *h, const char *fmt, ...)
++{
++  va_list ap;
++  va_list ap2;
++  char *buffer;
++  int length;
++
++  va_start (ap, fmt);
++  va_copy (ap2, ap);
++  length = vsnprintf (NULL, 0, fmt, ap);
++  va_end (ap);
++
++  if (length < 0)
++    {
++      va_end (ap2);
++      return length;
++    }
++
++  buffer = malloc ((size_t) length + 1);
++  if (buffer == NULL)
++    {
++      va_end (ap2);
++      return -1;
++    }
++
++  vsnprintf (buffer, (size_t) length + 1, fmt, ap2);
++  va_end (ap2);
++
++  _obstack_grow (h, buffer, (size_t) length);
++  free (buffer);
++
++  return length;
++}
++
++int
++obstack_print (struct obstack *h, const char *string)
++{
++  size_t length = strlen (string);
++
++  _obstack_grow (h, string, length);
++  return (int) length;
++}
+diff -ruN a/lib/system.h b/lib/system.h
+--- a/lib/system.h	2026-10-20 07:57:06.000000000 +0800
++++ b/lib/system.h	2026-11-06 18:54:58.067248559 +0800
+@@ -67,6 +67,27 @@
+ #error "err.h or error.h must be available"
+ #endif
+ 
++#ifdef __OHOS__
++/* musl/OHOS exposes the program name as __progname, not glibc's
++   program_invocation_short_name.  */
++extern char *__progname;
++# define program_invocation_short_name __progname
++
++/* Permission and fnmatch macros provided by glibc but not by musl.  */
++# ifndef ACCESSPERMS
++#  define ACCESSPERMS (S_IRWXU | S_IRWXG | S_IRWXO)
++# endif
++# ifndef ALLPERMS
++#  define ALLPERMS (S_ISUID | S_ISGID | S_ISVTX | S_IRWXU | S_IRWXG | S_IRWXO)
++# endif
++# ifndef DEFFILEMODE
++#  define DEFFILEMODE (S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP | S_IROTH | S_IWOTH)
++# endif
++# ifndef FNM_EXTMATCH
++#  define FNM_EXTMATCH 0
++# endif
++#endif
++
+ /* error (EXIT_FAILURE, ...) should be noreturn but on some systems it
+    isn't.  This may cause warnings about code that should not be reachable.
+    So have an explicit error_exit wrapper that is noreturn (because it
+diff -ruN a/libasm/Makefile.am b/libasm/Makefile.am
+--- a/libasm/Makefile.am	2026-10-20 07:57:06.000000000 +0800
++++ b/libasm/Makefile.am	2026-11-06 18:54:58.067248559 +0800
+@@ -55,7 +55,7 @@
+ am_libasm_pic_a_OBJECTS = $(libasm_a_SOURCES:.c=_.os)
+ 
+ libasm_so_DEPS = ../lib/libeu.a ../libebl/libebl_pic.a ../libelf/libelf.so ../libdw/libdw.so
+-libasm_so_LDLIBS = $(libasm_so_DEPS)
++libasm_so_LDLIBS = $(libasm_so_DEPS) $(LIBINTL)
+ if USE_LOCKS
+ libasm_so_LDLIBS += -lpthread
+ endif
+diff -ruN a/libasm/Makefile.in b/libasm/Makefile.in
+--- a/libasm/Makefile.in	2026-10-20 07:57:09.000000000 +0800
++++ b/libasm/Makefile.in	2026-11-06 18:54:58.067248559 +0800
+@@ -533,7 +533,7 @@
+ libasm_pic_a_SOURCES = 
+ am_libasm_pic_a_OBJECTS = $(libasm_a_SOURCES:.c=_.os)
+ libasm_so_DEPS = ../lib/libeu.a ../libebl/libebl_pic.a ../libelf/libelf.so ../libdw/libdw.so
+-libasm_so_LDLIBS = $(libasm_so_DEPS) $(am__append_2)
++libasm_so_LDLIBS = $(libasm_so_DEPS) $(LIBINTL) $(am__append_2)
+ libasm_so_LIBS = libasm_pic.a
+ noinst_HEADERS = libasmP.h symbolhash.h
+ EXTRA_DIST = libasm.map
+diff -ruN a/libdw/Makefile.am b/libdw/Makefile.am
+--- a/libdw/Makefile.am	2026-10-20 07:57:06.000000000 +0800
++++ b/libdw/Makefile.am	2026-11-06 18:54:58.067248559 +0800
+@@ -109,7 +109,7 @@
+ 		../libcpu/libcpu_pic.a libdw_pic.a ../libdwelf/libdwelf_pic.a \
+ 		../libdwfl/libdwfl_pic.a ../libdwfl_stacktrace/libdwfl_stacktrace_pic.a
+ libdw_so_DEPS = ../lib/libeu.a ../libelf/libelf.so
+-libdw_so_LDLIBS = $(libdw_so_DEPS) -ldl -lz $(argp_LDADD) $(fts_LIBS) $(obstack_LIBS) $(zip_LIBS) -pthread
++libdw_so_LDLIBS = $(libdw_so_DEPS) -ldl -lz $(argp_LDADD) $(fts_LIBS) $(obstack_LIBS) $(zip_LIBS) -pthread $(LIBINTL)
+ libdw.so: $(srcdir)/libdw.map $(libdw_so_LIBS) $(libdw_so_DEPS)
+ 	$(AM_V_CCLD)$(LINK) $(dso_LDFLAGS) -o $@ \
+ 		-Wl,--soname,$@.$(VERSION),--enable-new-dtags \
+diff -ruN a/libdw/Makefile.in b/libdw/Makefile.in
+--- a/libdw/Makefile.in	2026-10-20 07:57:09.000000000 +0800
++++ b/libdw/Makefile.in	2026-11-06 18:54:58.068248565 +0800
+@@ -899,7 +899,7 @@
+ 		../libdwfl/libdwfl_pic.a ../libdwfl_stacktrace/libdwfl_stacktrace_pic.a
+ 
+ libdw_so_DEPS = ../lib/libeu.a ../libelf/libelf.so
+-libdw_so_LDLIBS = $(libdw_so_DEPS) -ldl -lz $(argp_LDADD) $(fts_LIBS) $(obstack_LIBS) $(zip_LIBS) -pthread
++libdw_so_LDLIBS = $(libdw_so_DEPS) -ldl -lz $(argp_LDADD) $(fts_LIBS) $(obstack_LIBS) $(zip_LIBS) -pthread $(LIBINTL)
+ libdwfl_objects = $(shell cat ../libdwfl/libdwfl.manifest)
+ libdw_a_LIBADD = $(addprefix ../libdwfl/,$(libdwfl_objects)) \
+ 	$(addprefix \
+diff -ruN a/libelf/Makefile.am b/libelf/Makefile.am
+--- a/libelf/Makefile.am	2026-10-20 07:57:06.000000000 +0800
++++ b/libelf/Makefile.am	2026-11-06 18:54:58.068248565 +0800
+@@ -107,7 +107,7 @@
+ am_libelf_pic_a_OBJECTS = $(libelf_a_SOURCES:.c=_.os)
+ 
+ libelf_so_DEPS = ../lib/libeu.a
+-libelf_so_LDLIBS = $(libelf_so_DEPS) -lz $(zstd_LIBS)
++libelf_so_LDLIBS = $(libelf_so_DEPS) -lz $(zstd_LIBS) $(LIBINTL)
+ if USE_LOCKS
+ libelf_so_LDLIBS += -lpthread
+ endif
+diff -ruN a/libelf/Makefile.in b/libelf/Makefile.in
+--- a/libelf/Makefile.in	2026-10-20 07:57:09.000000000 +0800
++++ b/libelf/Makefile.in	2026-11-06 18:54:58.069248571 +0800
+@@ -860,7 +860,7 @@
+ libelf_pic_a_SOURCES = 
+ am_libelf_pic_a_OBJECTS = $(libelf_a_SOURCES:.c=_.os)
+ libelf_so_DEPS = ../lib/libeu.a
+-libelf_so_LDLIBS = $(libelf_so_DEPS) -lz $(zstd_LIBS) $(am__append_5)
++libelf_so_LDLIBS = $(libelf_so_DEPS) -lz $(zstd_LIBS) $(LIBINTL) $(am__append_5)
+ libelf_so_LIBS = libelf_pic.a
+ libeu_objects = $(shell cat ../lib/libeu.manifest)
+ libelf_a_LIBADD = $(addprefix ../lib/,$(libeu_objects))
