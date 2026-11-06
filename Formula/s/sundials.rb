@@ -5,6 +5,10 @@ class Sundials < Formula
   sha256 "13f898a27b48fe3449483f9e438a800ed545abf93bc2e2ceec2d1e00ae8db5ef"
   license "BSD-3-Clause"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "918d9d6d8ea26126a4ed96025c312ce4325e242a3e383b3f9debccbf16008474"
+  end
+
   depends_on "cmake" => :build
   depends_on "open-mpi"
   depends_on "openblas"
