@@ -5,6 +5,10 @@ class NetlifyCli < Formula
   sha256 "288bc1b0fc1667b263fe118b927fe4c907e6024ab8a4fca51c9d844e11a98599"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a713793819092f76069c33ba01025163f9585f0583e9aa30dd14ad37279b234"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "glib"
   depends_on "node"
