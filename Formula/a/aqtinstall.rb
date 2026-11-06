@@ -6,10 +6,11 @@ class Aqtinstall < Formula
   url "https://files.pythonhosted.org/packages/76/19/24a588de6c25d43169d172dab47e63a63cd0d8f90e98cf86487acbf00ac7/aqtinstall-3.3.0.tar.gz"
   sha256 "9c7d85fbe7258be2d7d23fda33f8aff2e8b7536817255eaeaaf4226da8546a31"
   license "MIT"
+  revision 1
   head "https://github.com/miurahr/aqtinstall.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "895452be947010d6d762d38c23d5d415b98fb2b199b1ec2d873ee7f3bf785448"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2588bc4241010f10d8d8d390c0b7288399e7638022446b2d3dcb99225c54069"
   end
 
   depends_on "certifi" => :no_linkage
