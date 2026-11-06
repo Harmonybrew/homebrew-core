@@ -1,4 +1,3 @@
-diff --git a/psutil/arch/posix/users.c b/psutil/arch/posix/users.c
 --- a/psutil/arch/posix/users.c
 +++ b/psutil/arch/posix/users.c
 @@ -10,7 +10,16 @@
@@ -6,8 +5,8 @@ diff --git a/psutil/arch/posix/users.c b/psutil/arch/posix/users.c
  #include <string.h>
  
 +#if defined(__OHOS__)
-+/* OpenHarmony libc only exports the legacy utmp entry points, while
-+   <utmp.h> maps struct utmp to struct utmpx. */
++/* OpenHarmony's musl libc only exports the legacy utmp entry points, while
++ * <utmp.h> maps struct utmp to struct utmpx. */
 +#include <utmp.h>
 +#define getutxent getutent
 +#define setutxent setutent
