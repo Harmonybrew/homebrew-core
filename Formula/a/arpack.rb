@@ -1,0 +1,46 @@
+class Arpack < Formula
+  desc "Routines to solve large scale eigenvalue problems"
+  homepage "https://github.com/opencollab/arpack-ng"
+  url "https://github.com/opencollab/arpack-ng/archive/refs/tags/3.9.1.tar.gz"
+  sha256 "f6641deb07fa69165b7815de9008af3ea47eb39b2bb97521fbf74c97aba6e844"
+  license "BSD-3-Clause"
+  head "https://github.com/opencollab/arpack-ng.git", branch: "master"
+
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "350d2752d392f25efb82b50937bcf8285200d881b88df40465ef85e0f257441d"
+  end
+
+  depends_on "autoconf" => :build
+  depends_on "automake" => :build
+  depends_on "libtool" => :build
+  depends_on "pkgconf" => :build
+
+  depends_on "eigen"
+  depends_on "gcc" # for gfortran
+  depends_on "open-mpi"
+  depends_on "openblas"
+
+  def install
+    args = %W[
+      --with-blas=-L#{formula_opt_lib("openblas")}\ -lopenblas
+      F77=mpif77
+      --enable-mpi
+      --enable-icb
+      --enable-eigen
+    ]
+
+    system "./bootstrap"
+    system "./configure", *args, *std_configure_args
+    system "make"
+    system "make", "install"
+    pkgshare.install "TESTS/testA.mtx", "TESTS/dnsimp.f", "TESTS/mmio.f", "TESTS/debug.h"
+  end
+
+  test do
+    system "gfortran", "-o", "test", pkgshare/"dnsimp.f", pkgshare/"mmio.f",
+                       "-L#{lib}", "-larpack",
+                       "-L#{formula_opt_lib("openblas")}", "-lopenblas"
+    cp_r pkgshare/"testA.mtx", testpath
+    assert_match "reached", shell_output("./test")
+  end
+end
