@@ -6,9 +6,10 @@ class Flexget < Formula
   url "https://files.pythonhosted.org/packages/e9/9f/f85468e9c1b05ce593a550d3db2b2333e5992f6c0d81030db03a607b32bd/flexget-3.22.10.tar.gz"
   sha256 "501ad746d0c227cf83ca66f48728f634d5629482ba60063dfea8d04ebbedbe24"
   license "MIT"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a8d8c9a2438ce314cea7f519a3f3e0a9d5bf67af9f356705fced3ea90ed970a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7531e73bb9cc54119931cc56b0dcc3d1ee8ec83799c52663bf06ce1e9ea4e733"
   end
 
   depends_on "rust" => :build
