@@ -5,6 +5,10 @@ class Igraph < Formula
   sha256 "969f2d7d22f67e788d8638c9a8c96615f50d7819c08978b3ef4a787bb6daa96c"
   license "GPL-2.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0244c56709076770fa8fa97584a941cdc67ddf5f2ebcabf686c4def3e3a32670"
+  end
+
   depends_on "cmake" => :build
   depends_on "arpack"
   depends_on "glpk"
