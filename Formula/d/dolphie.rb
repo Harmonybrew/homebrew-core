@@ -6,9 +6,10 @@ class Dolphie < Formula
   url "https://files.pythonhosted.org/packages/ef/1c/882a2ff5064617e35840b3503e2f6d24d01595442fa472b5524b4512cb1a/dolphie-6.18.0.tar.gz"
   sha256 "fce7c250ec62d5f2289c59323d8c50d4b8d4b98e3595b97696198125956edad1"
   license "GPL-3.0-or-later"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b44eaa514bb01a3328071c7d217f14269a208b6b8e48ce3b73e426d6810ec504"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0eab85938cc5295a36a090a993f7354fdcf5bf0b22a210a81b48c8f903300e65"
   end
 
   depends_on "rust" => :build # for orjson
