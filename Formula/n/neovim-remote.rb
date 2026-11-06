@@ -10,7 +10,7 @@ class NeovimRemote < Formula
   head "https://github.com/mhinz/neovim-remote.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "971e201975a2adc9a7f361a8cf946273bc97f6e05ef8dcf5a7623c7539fea930"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9845e4da47b5b49edf5665673e7d8d726848241cbbc264c8174ec44b31d222a1"
   end
 
   depends_on "neovim"
