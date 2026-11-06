@@ -1,0 +1,15 @@
+diff --git a/server/src/main/java/org/opensearch/bootstrap/Bootstrap.java b/server/src/main/java/org/opensearch/bootstrap/Bootstrap.java
+index 6fbd834dd3a..0e999850091 100644
+--- a/server/src/main/java/org/opensearch/bootstrap/Bootstrap.java
++++ b/server/src/main/java/org/opensearch/bootstrap/Bootstrap.java
+@@ -133,7 +133,9 @@ final class Bootstrap {
+         final Logger logger = LogManager.getLogger(Bootstrap.class);
+ 
+         // check if the user is running as root, and bail
+-        if (Natives.definitelyRunningAsRoot()) {
++        // OHOS: Homebrew builds and tests run as root in the target container,
++        // so allow an explicit opt-in for this otherwise unsupported setup.
++        if (Natives.definitelyRunningAsRoot() && !Boolean.getBoolean("opensearch.allow_root")) {
+             throw new RuntimeException("can not run opensearch as root");
+         }
+ 
