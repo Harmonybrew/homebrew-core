@@ -5,6 +5,10 @@ class Mpi4py < Formula
   sha256 "56860286dc45f20e8821e93cb06669e30462348bf866f685553fa4b712d58d02"
   license "BSD-3-Clause"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f128916ca28ce75b6c3370e761fcb700db8debf4b77816366bf2cc5c1f6545c"
+  end
+
   depends_on "open-mpi"
   depends_on "python@3.15"
 
