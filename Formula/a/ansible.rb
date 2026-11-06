@@ -11,7 +11,7 @@ class Ansible < Formula
   head "https://github.com/ansible/ansible.git", branch: "devel"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8179720a077b046c379a9b9318f6ad9aadd1c30d29501486003ba49b4b32ca77"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c90f21c4b5b97427160d13e108c7f60d472c073b76aabde78a35960823baf7e1"
   end
 
   # `pkgconf` and `rust` are for bcrypt
