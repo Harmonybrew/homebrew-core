@@ -1,0 +1,78 @@
+class Nvc < Formula
+  desc "VHDL compiler and simulator"
+  homepage "https://www.nickg.me.uk/nvc/"
+  url "https://github.com/nickg/nvc/releases/download/r1.23.1/nvc-1.23.1.tar.gz"
+  sha256 "6e3d1551a3fce8087c96daf9bb8a5514be68850f1c4a30a5e05b8ee2be03acdd"
+  license "GPL-3.0-or-later"
+
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "012b4aa0de5c663ea2ad805a2ef033c23e08db19640afdd911184142fcf13954"
+  end
+
+  head do
+    url "https://github.com/nickg/nvc.git", branch: "master"
+
+    depends_on "autoconf" => :build
+    depends_on "automake" => :build
+  end
+
+  depends_on "check" => :build
+  depends_on "pkgconf" => :build
+  depends_on "llvm"
+  depends_on "zstd"
+
+  uses_from_macos "flex" => :build
+  uses_from_macos "libffi"
+
+  on_linux do
+    depends_on "elfutils"
+    depends_on "zlib-ng-compat"
+  end
+
+  if OS.ohos?
+    # OHOS declares basename() incompatibly in <string.h> and <libgen.h>
+    # under C23; use aliases for the libc symbols instead.
+    patch do
+      file "Patches/nvc/0001-ohos-libgen-compat.patch"
+    end
+  end
+
+  resource "homebrew-test", :test do
+    url "https://raw.githubusercontent.com/suoto/vim-hdl-examples/fcb93c287c8e4af7cc30dc3e5758b12ee4f7ed9b/basic_library/very_common_pkg.vhd"
+    sha256 "42560455663d9c42aaa077ca635e2fdc83fda33b7d1ff813da6faa790a7af41a"
+  end
+
+  def install
+    system "./autogen.sh" if build.head?
+
+    if OS.ohos?
+      # OHOS libc exports fpurge() but does not declare it, so configure's
+      # link test enables it and the C23 build then fails.  Use __fpurge().
+      ENV["ac_cv_func_fpurge"] = "no"
+    end
+
+    # Avoid hardcoding path to the `ld` shim.
+    ENV["ac_cv_path_linker_path"] = "ld" if OS.linux?
+
+    # In-tree builds are not supported.
+    mkdir "build" do
+      system "../configure", "--with-llvm=#{formula_opt_bin("llvm")}/llvm-config",
+                             "--disable-silent-rules",
+                             *std_configure_args
+      args = ["V=1"]
+      # Use a two-level namespace for plugins while retaining runtime symbol lookup.
+      # TODO: Remove this override when https://github.com/nickg/nvc/issues/1663 is fixed upstream.
+      args << "SHLIB_LDFLAGS=-shared -undefined dynamic_lookup -Wl,-no_fixup_chains" if OS.mac?
+      system "make", *args
+      system "make", *args, "install"
+    end
+
+    (pkgshare/"examples").install "test/regress/wait1.vhd"
+  end
+
+  test do
+    testpath.install resource("homebrew-test")
+    system bin/"nvc", "-a", testpath/"very_common_pkg.vhd"
+    system bin/"nvc", "-a", pkgshare/"examples/wait1.vhd", "-e", "wait1", "-r"
+  end
+end
