@@ -1,0 +1,14 @@
+diff --git a/vendor/sheredom/subprocess.h b/vendor/sheredom/subprocess.h
+--- a/vendor/sheredom/subprocess.h
++++ b/vendor/sheredom/subprocess.h
+@@ -298,7 +298,9 @@
+    spelling: the child chdir()s before exec, and a close-on-exec pipe carries
+    exec's errno back. Define this yourself to force either implementation. */
+ #if !defined(SUBPROCESS_SPAWN_VIA_FORK)
+-#if defined(_AIX) || defined(__OpenBSD__) ||                                  \
++/* OHOS uses musl and does not provide posix_spawn_file_actions_addchdir_np,
++   so use the portable fork()+exec() path instead. */
++#if defined(_AIX) || defined(__OpenBSD__) || defined(__OHOS__) ||            \
+     (defined(__NetBSD__) && (__NetBSD_Version__ < 1000000000))
+ #define SUBPROCESS_SPAWN_VIA_FORK 1
+ #else
