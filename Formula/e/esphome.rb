@@ -13,7 +13,7 @@ class Esphome < Formula
   no_autobump! because: "macOS resources cannot be updated on linux CI"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d1475620cecb1fb2966190ca45a5b778f6ff4787305e8213a0751b13e4e908e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b340e27331f6b86dee892dcc20ee87854330da85c7eed2c7d525d19495c2265"
   end
 
   depends_on "cmake" => :build
