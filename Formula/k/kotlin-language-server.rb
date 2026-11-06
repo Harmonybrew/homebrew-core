@@ -5,6 +5,10 @@ class KotlinLanguageServer < Formula
   sha256 "4cb346f989ef114f6073cb9401968a7dd27eb5cd96993fa6856203610a13f96e"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ffc982078e9318a21feeed8482f0e7cc77cdd5b86c43b4644b7d4e99efe74f5"
+  end
+
   depends_on "gradle" => :build
   depends_on "findutils" if OS.ohos? # OHOS ships toybox xargs; Gradle launchers need GNU xargs
   depends_on "openjdk@21"
