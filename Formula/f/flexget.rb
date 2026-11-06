@@ -9,7 +9,7 @@ class Flexget < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a8d8c9a2438ce314cea7f519a3f3e0a9d5bf67af9f356705fced3ea90ed970a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7531e73bb9cc54119931cc56b0dcc3d1ee8ec83799c52663bf06ce1e9ea4e733"
   end
 
   depends_on "rust" => :build
