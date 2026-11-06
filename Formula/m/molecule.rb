@@ -6,9 +6,10 @@ class Molecule < Formula
   url "https://files.pythonhosted.org/packages/ea/86/6f3b9af840bea4296746db9ebfe6809f7848bb68e0dac7ac639879b72d6a/molecule-26.10.0.tar.gz"
   sha256 "32533aaba78c29eed80bcaab5d03ff63fe48b8f43071cf77953f391e0732d439"
   license "MIT"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4104d463198187016282366ffeeee90e29797e3beece3ed444a1092de859d23a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae30ab7b08c072eccbae8dd66686f8a4b1bd84adafe67b22dbe09147d79fff0d"
   end
 
   depends_on "ansible"
