@@ -6,6 +6,10 @@ class Timg < Formula
   license "GPL-2.0-only"
   head "https://github.com/hzeller/timg.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "33c6ec7499e09afc363848ec5cf41bc84612fd601a531549c262d3914c73ae98"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "cairo"
