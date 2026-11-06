@@ -23,6 +23,10 @@ class Libzen < Formula
     regex(/href=.*?libzen[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "027929eb0c1e594fc19ef6601abb6ffa3a0e9d1c2c665a1df9b46570fc40a091"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
 
