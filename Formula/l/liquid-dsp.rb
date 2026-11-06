@@ -5,6 +5,10 @@ class LiquidDsp < Formula
   sha256 "18fa83b73db8bb6fe6ea0376e4b5aecf8645970f4604d10d9dadbf609f3f95e2"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f19ce9d1feeb848fade5d598549b05717ef499955b62348f1b08359fb295747"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "fftw"
