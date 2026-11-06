@@ -9,6 +9,10 @@ class OsinfoDb < Formula
     url "https://gitlab.com/libosinfo/osinfo-db.git"
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "22d3260fc4fc434d98ab112a4277456b89ce745634f895f3ac297472c4c12172"
+  end
+
   depends_on "osinfo-db-tools" => [:build, :test]
 
   def install
