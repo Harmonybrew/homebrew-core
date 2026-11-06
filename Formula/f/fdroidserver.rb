@@ -9,7 +9,7 @@ class Fdroidserver < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "323d6b37fb1dcbbd7ac3f7ecd2d54f272ceaed5b1a4b4e72b1ca0bc5dce956ec"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "99731844d9c7ef39e19a8d7ea893ea29a2dc065003a270dde5f7f332d24e0f99"
   end
 
   # `pkgconf` and `rust` are for bcrypt
