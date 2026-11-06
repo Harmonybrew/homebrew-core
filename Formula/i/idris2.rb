@@ -6,6 +6,10 @@ class Idris2 < Formula
   license "BSD-3-Clause"
   head "https://github.com/idris-lang/Idris2.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eba843dc9a840d60665b3cb1e2f3e695b3ed5624340f5b9d2bd78edb5e032da7"
+  end
+
   depends_on "gmp" => :build
   depends_on "chezscheme"
 
