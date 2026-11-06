@@ -1,0 +1,16 @@
+--- a/bindings/Python/CMakeLists.txt	2026-10-31 08:19:25.133478666 +0000
++++ b/bindings/Python/CMakeLists.txt	2026-10-31 08:19:25.211479949 +0000
+@@ -64,8 +64,12 @@
+ )
+ 
+ # We need the $<0:> for the Windows python unittests to work
++# OHOS: with hidden visibility the extension gets a private copy of the RTTI
++# metadata, so dynamic_cast from core::VariableBase to core::Variable<T> fails
++# across DSOs. Keep the module's typeinfo visible for the cast to resolve
++# against libadios2_core.
+ set_target_properties(adios2_py PROPERTIES
+-  CXX_VISIBILITY_PRESET hidden
++  CXX_VISIBILITY_PRESET default
+   OUTPUT_NAME adios2_bindings${ADIOS2_LIBRARY_SUFFIX}
+   ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_PYTHON_OUTPUT_DIRECTORY}/adios2/bindings$<0:>
+   LIBRARY_OUTPUT_DIRECTORY ${CMAKE_PYTHON_OUTPUT_DIRECTORY}/adios2/bindings$<0:>
