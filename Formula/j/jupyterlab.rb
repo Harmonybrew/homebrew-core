@@ -11,6 +11,10 @@ class Jupyterlab < Formula
   ]
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "88011bad895027999fecae0e4a0fa7cb37ad429e101a49e108ab709a115dac51"
+  end
+
   depends_on "cmake" => :build # for ipykernel
   depends_on "ninja" => :build # for ipykernel
   depends_on "certifi" => :no_linkage
