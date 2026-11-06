@@ -6,6 +6,10 @@ class Autoenv < Formula
   license "MIT"
   head "https://github.com/hyperupcall/autoenv.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bba39674ed263e2040c542fcafb3debfd8352785724ddc767f82d75732a7d65f"
+  end
+
   depends_on "bash"
 
   def install
