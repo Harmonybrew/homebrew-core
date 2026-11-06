@@ -6,6 +6,10 @@ class WasmPack < Formula
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/wasm-bindgen/wasm-pack.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b47fcee352280e215f23fa08dbc0e5203aefa4a569af9dabeb22e3195f10d4fb"
+  end
+
   depends_on "cmake" => :build
   depends_on "rust" => :build
 
