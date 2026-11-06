@@ -12,6 +12,10 @@ class MediaInfo < Formula
     regex(/href=.*?mediainfo[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2a3a389b85af83bf34611689a4d0a5901789e5c4fd85566114aab4c6c2276ca"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
