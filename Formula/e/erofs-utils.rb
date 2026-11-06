@@ -11,6 +11,10 @@ class ErofsUtils < Formula
     regex(/href=.*?erofs-utils[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "03ea43da56d8e6a5dc5672f5608c2b8e591eb1735675cc4a1a608b1f1a54e6af"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
