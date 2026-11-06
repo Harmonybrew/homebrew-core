@@ -10,6 +10,10 @@ class Mat2 < Formula
   # FIXME: Fails trying to resolve pygobject as pip tries compiling it but cannot find cairo
   no_autobump! because: "`update-python-resources` cannot determine dependencies"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8091253abe764d548da7269a71b8d79d5dc7201fd30d22d4a97f3e67aa403487"
+  end
+
   depends_on "exiftool"
   depends_on "ffmpeg"
   depends_on "gdk-pixbuf"
