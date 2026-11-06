@@ -7,6 +7,10 @@ class Scalapack < Formula
   compatibility_version 1
   head "https://github.com/Reference-ScaLAPACK/scalapack.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ee791d240343e96c3345f9e3ec2b2b63bc2d2be6c21c50cef6f29b46535bc21"
+  end
+
   depends_on "cmake" => :build
   depends_on "gcc" # for gfortran
   depends_on "open-mpi"
