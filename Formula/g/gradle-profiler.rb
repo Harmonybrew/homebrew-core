@@ -6,6 +6,10 @@ class GradleProfiler < Formula
   sha256 "c573cdaffac8ecfa60cdd0624274511f46cbdde77fbba39ce35eae0fae7c9877"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0b3c2b0fc8868176b6bbc4275a69c9a96add405273116c5d9a35e23f8361a86"
+  end
+
   depends_on "findutils" if OS.ohos? # OHOS ships toybox xargs; Gradle launchers need GNU xargs
   depends_on "openjdk@21"
 
