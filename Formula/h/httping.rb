@@ -14,6 +14,10 @@ class Httping < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "69b056b51c9134ad207bbadfab6fac6f2dfa91fc84a8c17584ae5e6a8f7e9fbd"
+  end
+
   depends_on "cmake" => :build
   depends_on "gettext" => :build # for msgfmt
   depends_on "pkgconf" => :build
