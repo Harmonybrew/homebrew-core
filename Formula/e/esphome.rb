@@ -6,13 +6,14 @@ class Esphome < Formula
   url "https://files.pythonhosted.org/packages/ee/a4/4ad1af31028378bff8edfb742f85c9ddb20971113d930679bbe0837ea8ec/esphome-2026.10.0.tar.gz"
   sha256 "a583830d20cb64f059a5d06a25df3099679cbb2bbc798a969da959cf5027a1aa"
   license "MIT"
+  revision 1
   head "https://github.com/esphome/esphome.git", branch: "dev"
 
   # Issue ref: https://github.com/Homebrew/homebrew-core/issues/257992
   no_autobump! because: "macOS resources cannot be updated on linux CI"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d1475620cecb1fb2966190ca45a5b778f6ff4787305e8213a0751b13e4e908e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b340e27331f6b86dee892dcc20ee87854330da85c7eed2c7d525d19495c2265"
   end
 
   depends_on "cmake" => :build
