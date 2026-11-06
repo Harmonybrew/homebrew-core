@@ -6,6 +6,10 @@ class Rustnet < Formula
   license "Apache-2.0"
   head "https://github.com/domcyrus/rustnet.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "510b64a329ab28cac14612403de016bb354e8aa2ce7d26156b7c07234d7e9bab"
+  end
+
   depends_on "rust" => :build
 
   uses_from_macos "libpcap"
