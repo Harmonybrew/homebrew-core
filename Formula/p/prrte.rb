@@ -24,6 +24,10 @@ class Prrte < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c47e319cc9c8487e840e71b76327fe6211264a4e14057a38a03f4e42d2c2b299"
+  end
+
   head do
     url "https://github.com/openpmix/prrte.git", branch: "master"
 
