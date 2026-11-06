@@ -6,6 +6,10 @@ class Arpack < Formula
   license "BSD-3-Clause"
   head "https://github.com/opencollab/arpack-ng.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "350d2752d392f25efb82b50937bcf8285200d881b88df40465ef85e0f257441d"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
