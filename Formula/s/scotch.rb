@@ -11,6 +11,10 @@ class Scotch < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "df707740b38a745c1dcff8d3d87d93e97c7eefa24a81b582bd7b9afc9c0f2e47"
+  end
+
   depends_on "bison" => :build
   depends_on "cmake" => :build
   depends_on "open-mpi"
