@@ -11,6 +11,10 @@ class Gegl < Formula
     regex(/href=.*?gegl[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "32437c876e9460f49d63a732a35f7f7e924d319907e0981b1fda740b2d9021d5"
+  end
+
   depends_on "gettext" => :build
   depends_on "gobject-introspection" => :build
   depends_on "meson" => :build
