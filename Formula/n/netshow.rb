@@ -6,10 +6,11 @@ class Netshow < Formula
   url "https://files.pythonhosted.org/packages/7f/81/fc97b3c70ecdd747583c1016373a64bb0e8b7519ed02fd234eaaf527a756/netshow-0.3.0.tar.gz"
   sha256 "9641bf5a6512615c5faa09d4077756a0e8dfd97a7b202b960e4ac1f04f5f8c8c"
   license "MIT"
+  revision 1
   head "https://github.com/taylorwilsdon/netshow.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8829cd44d0076919e57da93224cdb3b829e1ed881cbd095c53a70224d35a621d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbd98f28694df11d4eb97a7af962e4d5e5edd1e0f12e0c72367b87ba3d3173e3"
   end
 
   depends_on "python@3.15"
