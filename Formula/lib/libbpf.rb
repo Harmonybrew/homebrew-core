@@ -5,6 +5,10 @@ class Libbpf < Formula
   sha256 "b7a1e685f90f6a63ead0dd85d053694b222975da8d09c1a966041cff6f0055ff"
   license "BSD-2-Clause"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "58cfc85aeaa8151a9df04cc8908f0bd002fc8dc7abc1c0d607a00196ac17e482"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "elfutils"
   depends_on :linux
