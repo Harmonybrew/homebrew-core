@@ -6,10 +6,11 @@ class Bzt < Formula
   url "https://files.pythonhosted.org/packages/61/63/3bfa8e62bb1e3551378fbbe3a7311f7fb3be81d93fb4c3d12466793aeada/bzt-1.17.2.tar.gz"
   sha256 "6e9e76eb06b9513814307eb924dda0e4b91a92e8a84e257f650c137e7dfb676b"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/Blazemeter/taurus.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f38f84c4c5b90b066e90d627c099c42b20680e8d9fbd6ac5d2b07d6a5374c3f2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cced7e185c10549781bed8bab16afe30a3f897ac4a97a983559c12ed5716d790"
   end
 
   depends_on "cmake" => :build
