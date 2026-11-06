@@ -10,6 +10,10 @@ class Wget2 < Formula
     regex(/href=.*?wget2[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "29e73a82ff958ce07806f66cb05aad1fb72ec98bf518165ec8035fe1fcc7da9f"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "doxygen" => :build
