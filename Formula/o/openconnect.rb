@@ -11,6 +11,10 @@ class Openconnect < Formula
     regex(/href=.*?openconnect[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4fca7e058487becdb7e08bf39be5d856b1f6398bf3149205887d93aebfe61ccc"
+  end
+
   head do
     url "git://git.infradead.org/users/dwmw2/openconnect.git", branch: "master"
 
