@@ -6,10 +6,11 @@ class Localstack < Formula
   url "https://files.pythonhosted.org/packages/a2/16/8231e7b97a3e0c5187754b65be2d7a6c550dea6d71a00318068e95953560/localstack-2026.3.0.tar.gz"
   sha256 "c06b06ed205ae6c52637b75b6f72640f2876ebbb1981fc4ae22d71ab047851b6"
   license "Apache-2.0"
+  revision 1
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7cccd9dde673fd590c4c01bbe4c390405726945dd9615545b4731ecdc2c56f8a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b162299533a2d074be35598efd627935a590b60a9edcd7ec9357342bf47ce90"
   end
 
   # Project got archived on 2026-03-23 per https://github.com/localstack/localstack/pull/13901
