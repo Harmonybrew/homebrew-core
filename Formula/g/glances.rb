@@ -10,7 +10,7 @@ class Glances < Formula
   head "https://github.com/nicolargo/glances.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a62430cafae44cb1bfe9867d51f973cc4cb384db22f528656a47217867f50761"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2435b5ef561c8408f485139c12f454b7d525714df8e3f325da99ee9b5a505176"
   end
 
   depends_on "rust" => :build # for annotated-docs
