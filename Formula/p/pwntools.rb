@@ -6,10 +6,11 @@ class Pwntools < Formula
   url "https://files.pythonhosted.org/packages/f2/5c/9ae3d94c98b0b038ffd7f09ebdac506d346fe1b964999f71c96c8a904efd/pwntools-4.15.0.tar.gz"
   sha256 "d99a917298c1ca7241b51bba9ad2212f2af441ef66488059b2426508e9a2a776"
   license "MIT"
+  revision 1
   head "https://github.com/Gallopsled/pwntools.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "42cde78a4b6f7fb07580f46b9e40549af84ab14258304244ec35c55e59fa6a78"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1497ecdd2f44c3639fc5243861a481276ffb4c9324569ff8a2d574cb4bfb3a28"
   end
 
   # `pkgconf` and `rust` are for bcrypt
