@@ -10,7 +10,7 @@ class Netshow < Formula
   head "https://github.com/taylorwilsdon/netshow.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8829cd44d0076919e57da93224cdb3b829e1ed881cbd095c53a70224d35a621d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbd98f28694df11d4eb97a7af962e4d5e5edd1e0f12e0c72367b87ba3d3173e3"
   end
 
   depends_on "python@3.15"
