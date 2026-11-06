@@ -6,6 +6,10 @@ class Chezscheme < Formula
   license "Apache-2.0"
   compatibility_version 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "84514163eaf64fd01cfa6c646236485431001b20a0d0c3bf03e51987b02903aa"
+  end
+
   depends_on "libx11" => :build
   depends_on "xterm" => :build
 
