@@ -14,6 +14,10 @@ class OpenMpi < Formula
     regex(/href=.*?openmpi[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "600ddbdc0553cf0efd7a94cf16f21728212ce01543c2f9d2a4be69c752655dee"
+  end
+
   head do
     url "https://github.com/open-mpi/ompi.git", branch: "main"
 
