@@ -7,6 +7,10 @@ class Handbrake < Formula
   revision 1
   head "https://github.com/HandBrake/HandBrake.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3bf9b1a0ed99d02c37de9f18a2f006cbe36cfc820b67ddb6dfb5388d425576d6"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "cmake" => :build
