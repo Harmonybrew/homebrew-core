@@ -9,26 +9,22 @@ class Tnftp < Formula
     "BSD-3-Clause", # src/domacro.c
     "ISC", # libnetbsd/{strlcat.c,strlcpy.c} (Linux)
   ]
+  revision 1
 
   livecheck do
     url :homepage
     regex(/href=.*?tnftp[._-]v?(\d+(?:\.\d+)*)\.t/i)
   end
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f6d8d3411ee1ed3d2358769e1ec8d159f19ae13531e48e95c2539cc5da2989f"
-  end
-
-  # OHOS: musl does not provide getpass(3), and its libc aborts when a
-  # descriptor is wrapped twice with fdopen(3); patch both for OpenHarmony.
+  # OHOS: libc aborts when a descriptor is wrapped twice with fdopen(3).
   if OS.ohos?
-    patch do
-      file "Patches/tnftp/0001-ohos-provide-getpass-fallback.patch"
-    end
     patch do
       file "Patches/tnftp/0002-ohos-avoid-double-fdopen.patch"
     end
   end
+
+  # muslext supplies getpass(3), which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
 
   uses_from_macos "bison" => :build
   uses_from_macos "libedit"
@@ -36,7 +32,15 @@ class Tnftp < Formula
 
   conflicts_with "inetutils", because: "both install `ftp' binaries"
 
+  allow_network_access! :test
+
   def install
+    if OS.ohos?
+      ENV.append "CFLAGS", "-include muslext/getpass.h"
+      ENV.append "LDFLAGS", "-Wl,--no-as-needed -lmuslext"
+      ENV.append "LIBS", "-lmuslext"
+    end
+
     # Remove bundled libedit. Still need Makefile.in to configure
     rm_r(Dir["libedit/*"] - ["libedit/Makefile.in"])
 
