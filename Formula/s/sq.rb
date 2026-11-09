@@ -5,6 +5,10 @@ class Sq < Formula
   sha256 "ab9f0595423269eacf43a531f1d101e296f100aabec95781dc8af6ab1c155739"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e66ac37286f8cb300ff61e884f18331ccf4520f92a124c30b2022fe8a86a5cf1"
+  end
+
   depends_on "go" => :build
 
   uses_from_macos "sqlite" => :test
