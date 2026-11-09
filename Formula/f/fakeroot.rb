@@ -4,6 +4,7 @@ class Fakeroot < Formula
   url "https://ftp.debian.org/debian/pool/main/f/fakeroot/fakeroot_2.1.4.orig.tar.xz"
   sha256 "0822bd5a9f0cf19d2ba0546b88b0432d4d3d9917db62c57b74044ccadba06e49"
   license "GPL-3.0-or-later"
+  revision 1
 
   livecheck do
     url "https://deb.debian.org/debian/pool/main/f/fakeroot/"
@@ -11,7 +12,7 @@ class Fakeroot < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2763db59a3f28ab5e7c63a093a5519442c310bb5eca835d36442d10afc7f1c7b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "269c598b466fe5272ce3ac5251411a91ac0b5ea70acaf494534962d0e6635562"
   end
 
   depends_on "autoconf" => :build
@@ -30,6 +31,9 @@ class Fakeroot < Formula
 
     args = ["--disable-silent-rules"]
     args << "--disable-static" if OS.mac?
+    # OHOS does not implement System V IPC (msgget/semget/etc.),
+    # causing faked to crash with SIGSYS. Use TCP IPC instead.
+    args << "--with-ipc=tcp" if OS.ohos?
 
     system "./configure", *args, *std_configure_args.reject { |s| s["--disable-debug"] }
     system "make"
