@@ -11,6 +11,10 @@ class Fakeroot < Formula
     regex(/href=.*?fakeroot[._-]v?(\d+(?:\.\d+)+)[._-]orig\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "269c598b466fe5272ce3ac5251411a91ac0b5ea70acaf494534962d0e6635562"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
