@@ -1,0 +1,15 @@
+--- a/architecture/osclib/faust/src/threads/pthreads_impl.cpp
++++ b/architecture/osclib/faust/src/threads/pthreads_impl.cpp
+@@ -73,7 +73,11 @@
+ //_____________________________________________________________________
+ void TThreads::quit ()
+ {
+-#ifndef android
++#if defined(__OHOS__)
++	// OpenHarmony's musl libc does not implement pthread_cancel(), so use the
++	// same fallback as the Android build and leave the thread to process exit.
++	(void)fThread;
++#elif !defined(android)
+ 	if (fThread) {
+ 		void *threadRet; 
+ 		pthread_cancel (fThread);
