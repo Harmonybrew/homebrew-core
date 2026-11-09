@@ -47,14 +47,14 @@ class Glibc < Formula
   mirror "https://ftp.gnu.org/gnu/glibc/glibc-2.39.tar.gz"
   sha256 "97f84f3b7588cd54093a6f6389b0c1a81e70d99708d74963a2e3eab7c7dc942d"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
-  revision 3
+  revision 4
 
   livecheck do
     skip "glibc is pinned to the version present in Homebrew CI"
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb497a7f1233cbcbb4e27aad25ed63055f007b640d4e0ef81e2665768c2c8fde"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "52690e1a0e44df4f58b08c28203f3b7e8076c0b6cb08cf7450fa5103bac08976"
   end
 
   keg_only "it can shadow system glibc if linked"
@@ -146,8 +146,9 @@ class Glibc < Formula
 
   # OHOS: the glibc-bootstrap toolchain above is dynamically linked against
   # glibc, but the OHOS userland is musl-based and has no glibc loader.
-  # This Ubuntu base userland is merged into the (throwaway) CI container
-  # root in `install` so the bootstrap toolchain can run there.
+  # This Ubuntu base userland is extracted into a build-local chroot in
+  # `install` so the bootstrap toolchain can run there without writing to the
+  # container root, which the sandbox forbids.
   if OS.ohos?
     resource "ubuntu-base" do
       url "https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.5-base-arm64.tar.gz"
@@ -287,32 +288,56 @@ class Glibc < Formula
   end
 
   def install
-    if OS.ohos? && !File.exist?("/lib/ld-linux-aarch64.so.1")
-      # OHOS: merge the Ubuntu base userland into the container root so the
-      # glibc-linked bootstrap toolchain can run. Tar exits non-zero on
-      # harmless collisions (Docker bind-mounts, real /bin and /lib dirs),
-      # so its exit status is ignored. This only ever runs in the disposable
-      # CI container; devices install the bottle and never build from source.
-      system "tar -xf #{resource("ubuntu-base").cached_download} -C / || true"
-      # Ubuntu is usr-merged while OHOS /lib is a real directory, so the glibc
-      # loader symlink cannot be created by the tarball and is made manually.
-      ln_sf "/usr/lib/ld-linux-aarch64.so.1", "/lib/ld-linux-aarch64.so.1"
-      # Ubuntu's real /usr/bin replaces the OHOS /usr/bin symlink to /bin;
-      # restore the zsh entry point that the `brew` shebang relies on.
-      ln_sf "/bin/zsh", "/usr/bin/zsh"
-    end
+    if OS.ohos?
+      # OHOS: the glibc-linked bootstrap toolchain cannot run on the musl
+      # userland. Extract an Ubuntu base userland into a build-local chroot and
+      # run the build there, so the container root is never modified.
+      chroot_dir = buildpath/"ubuntu-chroot"
+      chroot_dir.mkpath
 
-    # Automatic bootstrapping is only supported for x86_64 and aarch64.
-    if (Hardware::CPU.intel? || Hardware::CPU.arm?) && Hardware::CPU.is_64_bit?
+      resource("ubuntu-base").stage do
+        cp_r Pathname.pwd.children, chroot_dir, dereference_root: false
+      end
+
+      # The Ubuntu base tarball ships no device nodes.
+      dev_dir = chroot_dir/"dev"
+      dev_dir.mkpath
+      {
+        "null"    => [1, 3],
+        "zero"    => [1, 5],
+        "full"    => [1, 7],
+        "random"  => [1, 8],
+        "urandom" => [1, 9],
+      }.each do |name, (major, minor)|
+        system "mknod", "-m", "666", (dev_dir/name).to_s, "c", major.to_s, minor.to_s
+      end
+
+      # Keep the bootstrap toolchain at its compiled-in prefix so tools such as
+      # bison can find their data files.
+      bootstrap_dir = Pathname.new("/tmp/homebrew")
+      chroot_bootstrap_dir = chroot_dir/bootstrap_dir.relative_path_from(Pathname.new("/"))
+      chroot_bootstrap_dir.mkpath
+
+      resources.each do |r|
+        next if r.name == "ubuntu-base"
+
+        r.stage do
+          cp_r Pathname.pwd.children, chroot_bootstrap_dir
+        end
+      end
+
+      # Supply kernel headers at the same path the configure arguments expect,
+      # without exposing the host's C library headers.
+      headers = formula_opt_include("linux-headers@6.8")
+      headers_dir = chroot_dir + headers.relative_path_from(Pathname.new("/"))
+      headers_dir.mkpath
+      cp_r headers.children, headers_dir
+    elsif (Hardware::CPU.intel? || Hardware::CPU.arm?) && Hardware::CPU.is_64_bit?
       # Set up bootstrap resources in /tmp/homebrew.
       bootstrap_dir = Pathname.new("/tmp/homebrew")
       bootstrap_dir.mkpath
 
       resources.each do |r|
-        # OHOS: the Ubuntu base userland is not a bootstrap tool; it was
-        # already extracted into the container root above, not /tmp/homebrew.
-        next if OS.ohos? && r.name == "ubuntu-base"
-
         r.stage do
           cp_r Pathname.pwd.children, bootstrap_dir
         end
@@ -368,6 +393,47 @@ class Glibc < Formula
 
       cflags = "-O2 #{ENV["HOMEBREW_OPTFLAGS"]} -fstack-clash-protection"
       cflags += " -mbranch-protection=standard" if Hardware::CPU.arm64?
+
+      if OS.ohos?
+        # OHOS: move the source tree into the chroot and build it there.
+        chroot_build_dir = chroot_dir/"build"
+        chroot_build_dir.mkpath
+        buildpath.children.each do |path|
+          next if path == chroot_dir || path == Pathname.pwd
+
+          mv path, chroot_build_dir
+        end
+
+        chroot_script = <<~SH
+          set -e
+          export PATH=#{bootstrap_dir}/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+          export HOME=/root
+          export CC=#{bootstrap_dir}/bin/gcc
+          export CXX=#{bootstrap_dir}/bin/g++
+          export MAKE=#{bootstrap_dir}/bin/make
+
+          cd /build
+          mkdir build
+          cd build
+          ../configure "$@" CFLAGS="$CFLAGS"
+          #{bootstrap_dir}/bin/make -j#{ENV.make_jobs} all
+          mkdir -p /dest
+          #{bootstrap_dir}/bin/make install DESTDIR=/dest localedir="$LOCALEDIR"
+        SH
+        chroot_dir.join("build.sh").write(chroot_script)
+        system "chroot", chroot_dir.to_s, "/usr/bin/env", "-i",
+               "CFLAGS=#{cflags}", "LOCALEDIR=#{share}/locale",
+               "/bin/sh", "/build.sh", *args
+
+        chroot_dest_target = chroot_dir/"dest#{prefix}"
+        cd chroot_dest_target do
+          prefix.install Dir["*"]
+        end
+        prefix.install_symlink "lib" => "lib64"
+        # The host build below is skipped on OHOS; continue with the common
+        # ld.so.conf setup after this block.
+        next
+      end
 
       # OHOS: this block only supports `make check`, which is skipped on OHOS
       # (see below), so it is not needed there either.
@@ -460,10 +526,21 @@ class Glibc < Formula
       include /etc/ld.so.conf
     EOS
 
-    rm(etc/"ld.so.cache")
+    if OS.ohos?
+      # OHOS: a chroot build leaves ldconfig's output under DESTDIR, so the
+      # cache may not exist in the prefix yet.
+      rm(etc/"ld.so.cache") if (etc/"ld.so.cache").exist?
+    else
+      rm(etc/"ld.so.cache")
+    end
   ensure
-    # Delete bootstrap binaries after build is finished.
-    rm_r(bootstrap_dir) if bootstrap_dir
+    if OS.ohos?
+      # Delete the bootstrap binaries from the throwaway chroot.
+      rm_r(chroot_bootstrap_dir) if chroot_bootstrap_dir
+    elsif bootstrap_dir
+      # Delete bootstrap binaries after build is finished.
+      rm_r bootstrap_dir
+    end
   end
 
   post_install_steps do
