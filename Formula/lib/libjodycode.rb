@@ -1,18 +1,19 @@
 class Libjodycode < Formula
   desc "Shared code used by several utilities written by Jody Bruchon"
   homepage "https://codeberg.org/jbruchon/libjodycode"
-  url "https://ftp.debian.org/debian/pool/main/libj/libjodycode/libjodycode_4.1.2.orig.tar.gz"
-  sha256 "a7085da591e0c314eb3442e7b258a6b6944e6978ecb2764ab33f3cb840f47ff4"
+  url "https://codeberg.org/jbruchon/libjodycode/archive/v4.2.tar.gz"
+  sha256 "eeb54fc50b9ebec4e43c954704e69f56c104fede67aaee9f375fbecbb87933b0"
   license "MIT"
-  revision 1
+  compatibility_version 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff4f53aa704a78abbef678d6f195aeb6d818d2119b3fbc0a1c786bf38ecf8516"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8df38f382b3cbaa9ee201770f346c6ef0421c87ff07260c1a59bfbc721e3bf2e"
   end
 
   # These files used to be distributed as part of the jdupes formula
   link_overwrite "include/libjodycode.h", "share/man/man7/libjodycode.7", "lib/libjodycode.a"
+
+  deny_network_access!
 
   def install
     system "make"
