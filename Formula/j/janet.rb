@@ -6,6 +6,10 @@ class Janet < Formula
   license "MIT"
   head "https://github.com/janet-lang/janet.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b48532bc9fc50519d51d902096467f884294c8ff9434e0ed902d1a542d10f587"
+  end
+
   resource "jpm" do
     url "https://github.com/janet-lang/jpm/archive/refs/tags/v1.2.0.tar.gz"
     sha256 "4282b36b44a9b35367d128982f2cfaa67370e4e5a305b3999d86a64fadd308d2"
