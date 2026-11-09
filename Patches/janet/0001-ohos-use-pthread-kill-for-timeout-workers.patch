@@ -1,0 +1,57 @@
+diff -ruN a/src/core/ev.c b/src/core/ev.c
+--- a/src/core/ev.c	2026-10-30 10:25:16.044486978 +0000
++++ b/src/core/ev.c	2026-10-30 10:25:23.191604483 +0000
+@@ -608,7 +608,9 @@
+ #endif
+ }
+ 
+-#if JANET_ANDROID
++/* OpenHarmony's musl-based libc does not provide pthread_cancel, so reuse
++ * the Android SIGUSR1/pthread_exit handshake to stop timeout workers. */
++#if JANET_ANDROID || defined(JANET_OHOS)
+ static void janet_timeout_stop(int sig_num) {
+     if (sig_num == SIGUSR1) {
+         pthread_exit(NULL);
+@@ -628,7 +630,8 @@
+         CloseHandle(to.worker_event);
+     }
+ #else
+-#ifdef JANET_ANDROID
++/* OpenHarmony lacks pthread_cancel as well; cancel with pthread_kill. */
++#if defined(JANET_ANDROID) || defined(JANET_OHOS)
+     if (cancel) janet_assert(!pthread_kill(to.worker, SIGUSR1), "pthread_kill");
+ #else
+     if (cancel) janet_assert(!pthread_cancel(to.worker), "pthread_cancel");
+@@ -714,7 +717,7 @@
+ }
+ #else
+ static void *janet_timeout_body(void *ptr) {
+-#ifdef JANET_ANDROID
++#if defined(JANET_ANDROID) || defined(JANET_OHOS)
+     struct sigaction action;
+     memset(&action, 0, sizeof(action));
+     sigemptyset(&action.sa_mask);
+@@ -3344,7 +3347,7 @@
+     to.is_error = 0;
+     to.sched_id = to.fiber->sched_id;
+     if (use_interrupt) {
+-#ifdef JANET_ANDROID
++#if defined(JANET_ANDROID) || defined(JANET_OHOS)
+         janet_sandbox_assert(JANET_SANDBOX_SIGNAL);
+ #endif
+         JanetThreadedTimeout *tto = janet_malloc(sizeof(JanetThreadedTimeout));
+diff -ruN a/src/include/janet.h b/src/include/janet.h
+--- a/src/include/janet.h	2026-10-30 10:25:16.042486945 +0000
++++ b/src/include/janet.h	2026-10-30 10:25:16.046487011 +0000
+@@ -77,6 +77,11 @@
+ #define JANET_ANDROID 1
+ #endif
+ 
++/* Check for OpenHarmony */
++#ifdef __OHOS__
++#define JANET_OHOS 1
++#endif
++
+ /* Check for Cygwin */
+ #if defined(__CYGWIN__)
+ #define JANET_CYGWIN 1
