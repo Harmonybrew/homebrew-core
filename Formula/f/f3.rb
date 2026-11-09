@@ -7,6 +7,10 @@ class F3 < Formula
   revision 1
   head "https://github.com/AltraMayor/f3.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6915652fdd67558fc954b8f27a083004380dfb74bd1b82ec93b3a719cc23ff7a"
+  end
+
   on_macos do
     depends_on "argp-standalone"
   end
