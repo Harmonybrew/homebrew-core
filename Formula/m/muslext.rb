@@ -1,13 +1,9 @@
 class Muslext < Formula
   desc "Compatibility extension library for musl libc"
   homepage "https://github.com/hqzing/muslext"
-  url "https://github.com/hqzing/muslext/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "5a807c0eadab8ef66d12e00b1ce6cab3f676b2f75bd80069f2dbd4325edd0dfa"
+  url "https://github.com/hqzing/muslext/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "1a0474c631d1f7cb0b90b423bde5840083e34220479ca44ae95ac55d0267e861"
   license "0BSD"
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "91c1ff498aaef7bf14ac9d829a19845a22e8ec9e5055213d9260eb3d291e6118"
-  end
 
   depends_on :linux
 
@@ -36,5 +32,17 @@ class Muslext < Formula
     system ENV.cc, "-I#{include}", "test.c", "-L#{lib}", "-lmuslext",
            "-Wl,-rpath,#{lib}", "-o", "test"
     system "./test"
+
+    (testpath/"headers.c").write <<~C
+      #include <muslext/getpass.h>
+      #include <muslext/qsort_r.h>
+      #include <muslext/shadow.h>
+      #include <muslext/statx.h>
+      #include <muslext/utmpx.h>
+      int main(void) { return 0; }
+    C
+    system ENV.cc, "-I#{include}", "headers.c", "-L#{lib}", "-lmuslext",
+           "-Wl,-rpath,#{lib}", "-o", "headers"
+    system "./headers"
   end
 end
