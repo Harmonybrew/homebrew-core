@@ -10,7 +10,7 @@ class Zstd < Formula
     "BSD-2-Clause", # programs/zstdgrep, lib/libzstd.pc.in
     "MIT", # lib/dictBuilder/divsufsort.c
   ]
-  revision 2
+  revision 3
   compatibility_version 1
   head "https://github.com/facebook/zstd.git", branch: "dev"
 
@@ -21,13 +21,10 @@ class Zstd < Formula
     strategy :github_latest
   end
 
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "feb13eeca9cb0791b45a103bc36333016c31d5ee51834646ba615b3fe379794d"
-  end
-
   depends_on "cmake" => :build
   depends_on "lz4"
+  # muslext supplies qsort_r(3), which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
   depends_on "xz"
 
   on_linux do
@@ -37,17 +34,22 @@ class Zstd < Formula
   deny_network_access!
 
   def install
-    # OHOS libc, like the Android NDK, does not expose glibc's qsort_r(),
-    # so mirror the Android NDK guard: skip defining _GNU_SOURCE and let zstd
-    # take its own qsort_r fallback path.
     if OS.ohos?
-      inreplace "lib/common/zstd_deps.h", "!defined(__ANDROID__)", "!defined(__ANDROID__) && !defined(__OHOS__)"
-      inreplace "lib/dictBuilder/cover.c", "!defined(__ANDROID__)", "!defined(__ANDROID__) && !defined(__OHOS__)"
+      ENV.append "CFLAGS", "-include muslext/qsort_r.h"
+      ENV.append "LDFLAGS", "-Wl,--no-as-needed -lmuslext"
     end
 
     # Legacy support is the default after
     # https://github.com/facebook/zstd/commit/db104f6e839cbef94df4df8268b5fecb58471274
     # Set it to `ON` to be explicit about the configuration.
+    ohos_args = []
+    if OS.ohos?
+      ohos_args += [
+        "-DCMAKE_C_FLAGS=#{ENV["CFLAGS"]}",
+        "-DCMAKE_EXE_LINKER_FLAGS=#{ENV["LDFLAGS"]}",
+        "-DCMAKE_SHARED_LINKER_FLAGS=#{ENV["LDFLAGS"]}",
+      ]
+    end
     system "cmake", "-S", "build/cmake", "-B", "builddir",
                     "-DBUILD_SHARED_LIBS=ON", # set CMake libzstd target to shared
                     "-DZSTD_PROGRAMS_LINK_SHARED=ON", # link `zstd` to `libzstd`
@@ -58,6 +60,7 @@ class Zstd < Formula
                     "-DZSTD_LZMA_SUPPORT=ON",
                     "-DZSTD_LZ4_SUPPORT=ON",
                     "-DCMAKE_CXX_STANDARD=11",
+                    *ohos_args,
                     *std_cmake_args
     system "cmake", "--build", "builddir"
     system "cmake", "--install", "builddir"
