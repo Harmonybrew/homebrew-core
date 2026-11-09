@@ -1,25 +1,18 @@
 class Asyncapi < Formula
   desc "All in one CLI for all AsyncAPI tools"
   homepage "https://www.asyncapi.com/tools/cli"
-  url "https://registry.npmjs.org/@asyncapi/cli/-/cli-6.2.2.tgz"
-  sha256 "03ea50b112007fa0b07a97518cd99ac39bf134ce33f7dcca504aed41df4c04fb"
+  url "https://registry.npmjs.org/@asyncapi/cli/-/cli-6.3.0.tgz"
+  sha256 "62529a46a8bb232a8447f7400d8e68408e645ce9d4fbaf06e015dfa45549d521"
   license "Apache-2.0"
   version_scheme 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "81d215a5c86897bb8efccec195530b97bd3a555e23d03cffa31b0ff8186c92c9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "638a43e36865488110dd9cf21a67d4263d7c65b757e8769c85ede23f9665798d"
   end
 
   depends_on "node"
 
-  on_macos do
-    depends_on "macos-term-size"
-  end
-
   def install
-    # Set the log directory to var/log/asyncapi
-    inreplace "lib/utils/logger.js", /const logDir = .*;/, "const logDir = '#{var}/log/asyncapi';"
-
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
 
@@ -27,28 +20,11 @@ class Asyncapi < Formula
     node_modules = libexec/"lib/node_modules/@asyncapi/cli/node_modules"
     deuniversalize_machos node_modules/"fsevents/fsevents.node"
 
-    # Remove incompatible pre-built `bare-fs`/`bare-os`/`bare-path`/`bare-url` binaries
+    # Remove incompatible pre-built `bare-*` binaries
     os = OS.kernel_name.downcase
     arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch.to_s
-    node_modules.glob("{bare-fs,bare-os,bare-path,bare-url}/prebuilds/*")
+    node_modules.glob("bare-{buffer,fs,path,os,url}/prebuilds/*")
                 .each { |dir| rm_r(dir) if dir.basename.to_s != "#{os}-#{arch}" }
-
-    # Upstream removes the vendored pre-built `term-size` binaries and, on macOS,
-    # replaces them with a copy built by the `macos-term-size` formula. Keep the
-    # vendored binaries on OHOS so its build (and existing bottle) is unchanged.
-    unless OS.ohos?
-      term_size_vendor_dir = node_modules/"term-size/vendor"
-      rm_r(term_size_vendor_dir) # remove pre-built binaries
-
-      if OS.mac?
-        macos_dir = term_size_vendor_dir/"macos"
-        macos_dir.mkpath
-        # Replace the vendored pre-built term-size with one we build ourselves
-        ln_sf (formula_opt_bin("macos-term-size")/"term-size").relative_path_from(macos_dir), macos_dir
-      end
-    end
-
-    (var/"log/asyncapi").mkpath
   end
 
   test do
