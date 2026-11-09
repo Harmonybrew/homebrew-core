@@ -8,7 +8,8 @@ class F3 < Formula
   head "https://github.com/AltraMayor/f3.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6915652fdd67558fc954b8f27a083004380dfb74bd1b82ec93b3a719cc23ff7a"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "48cba3c8ad27cd233084afd1cedff60678cd405d1e79fa6554674e9c31da0af1"
   end
 
   on_macos do
