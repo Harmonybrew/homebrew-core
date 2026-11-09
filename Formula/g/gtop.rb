@@ -5,6 +5,10 @@ class Gtop < Formula
   sha256 "a8e90b828e33160c6a0ac4fb11231f292496e8049c0dac814e46fdd0c90817c1"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7035e0bd14b08364842c3a119fe46e0aada9ab56a559691f830161ce9b419639"
+  end
+
   depends_on "node"
 
   def install
