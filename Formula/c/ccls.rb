@@ -11,6 +11,10 @@ class Ccls < Formula
   license "Apache-2.0"
   head "https://github.com/MaskRay/ccls.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c1e7b176991c36d4aac180c088cae20b7c178266016aaf2791155ea65f96163"
+  end
+
   depends_on "cmake" => :build
   depends_on "lld" => :build if OS.ohos?
   depends_on "rapidjson" => :build
