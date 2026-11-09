@@ -4,26 +4,23 @@ class Pspg < Formula
   url "https://github.com/okbob/pspg/archive/refs/tags/5.9.0.tar.gz"
   sha256 "732b39f5dc7ec8327935e2fa06a62899589e0b3e16fd99dc7e5f8259104683c1"
   license "BSD-2-Clause"
+  revision 1
   head "https://github.com/okbob/pspg.git", branch: "master"
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b50cced1a395d0d159bdabce95ee6ba8c6784960256f108da2cd049205af2cae"
-  end
-
-  if OS.ohos?
-    # OpenHarmony's musl libc does not declare or provide getpass(3); supply
-    # a minimal implementation for pspg's interactive password prompt.
-    patch do
-      file "Patches/pspg/0001-ohos-getpass.patch"
-    end
-  end
 
   depends_on "pkgconf" => :build
   depends_on "libpq"
+  # muslext supplies getpass(3), which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
   depends_on "ncurses"
   depends_on "readline"
 
   def install
+    if OS.ohos?
+      ENV.append "CFLAGS", "-include muslext/getpass.h"
+      ENV.append "LDFLAGS", "-Wl,--no-as-needed -lmuslext"
+      ENV.append "LIBS", "-lmuslext"
+    end
+
     system "./configure", "--disable-debug",
                           "--prefix=#{prefix}"
     system "make", "install"
