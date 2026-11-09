@@ -27,9 +27,8 @@ class F3 < Formula
     if OS.ohos?
       # The Makefile treats Linux as glibc and skips ARGP, so force its
       # non-glibc branch and link muslext instead.
-      args << "ARGP=#{formula_opt_prefix("muslext")}"
       args << "OS=OHOS"
-      args << "LDFLAGS=-L#{formula_opt_lib("muslext")} -lmuslext"
+      args << "LDFLAGS=-lmuslext"
     end
     system "make", "all", *args
     bin.install %w[build/f3read build/f3write]
