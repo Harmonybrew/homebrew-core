@@ -9,6 +9,10 @@ class Snakemake < Formula
   revision 2
   head "https://github.com/snakemake/snakemake.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0e0f315139f3ead923ee307abd537cafc7e541dcee2843a49c8607a6c3ba2ea"
+  end
+
   depends_on "rust" => :build # for appdirs
   depends_on "cbc"
   depends_on "certifi" => :no_linkage
