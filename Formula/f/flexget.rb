@@ -6,16 +6,18 @@ class Flexget < Formula
   url "https://files.pythonhosted.org/packages/e9/9f/f85468e9c1b05ce593a550d3db2b2333e5992f6c0d81030db03a607b32bd/flexget-3.22.10.tar.gz"
   sha256 "501ad746d0c227cf83ca66f48728f634d5629482ba60063dfea8d04ebbedbe24"
   license "MIT"
-  revision 1
+  revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7531e73bb9cc54119931cc56b0dcc3d1ee8ec83799c52663bf06ce1e9ea4e733"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8324121a3ab0c133ccf10093e1c92d670f8651f435fbe76581e72de6b9a7078"
   end
 
   depends_on "rust" => :build
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "libyaml"
+  # muslext supplies the utmpx accessors, which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
   depends_on "python@3.15"
   depends_on "rpds-py" => :no_linkage
 
@@ -252,13 +254,6 @@ class Flexget < Formula
   resource "psutil" do
     url "https://files.pythonhosted.org/packages/aa/c6/d1ddf4abb55e93cebc4f2ed8b5d6dbad109ecb8d63748dd2b20ab5e57ebe/psutil-7.2.2.tar.gz"
     sha256 "0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372"
-
-    # OHOS's musl libc only exports the legacy utmp API, not the utmpx family.
-    if OS.ohos?
-      patch do
-        file "Patches/psutil/7.2.2-ohos-utmp.patch"
-      end
-    end
   end
 
   resource "pygments" do
@@ -405,7 +400,19 @@ class Flexget < Formula
     ENV["BUNDLE_WEBUI"] = "true"
     # `pendulum` builds a PyO3 extension through maturin.
     ENV.append_to_rustflags "-C link-arg=-Wl,-undefined,dynamic_lookup" if OS.mac?
-    virtualenv_install_with_resources
+    if OS.ohos?
+      without = %w[psutil]
+      venv = virtualenv_install_with_resources(without:)
+      with_env(
+        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/muslext.h",
+        "LDFLAGS"  => "#{ENV["LDFLAGS"]} -Wl,--no-as-needed -lmuslext",
+        "LDSHARED" => "#{ENV.cc} -shared",
+      ) do
+        venv.pip_install resource("psutil")
+      end
+    else
+      virtualenv_install_with_resources
+    end
   end
 
   # `brew services` is unavailable on OHOS.
