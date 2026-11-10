@@ -4,18 +4,15 @@ class Sonic < Formula
   url "https://github.com/valeriansaliou/sonic/archive/refs/tags/v1.10.2.tar.gz"
   sha256 "9cf63d9500286aeb77739e0ba441f0aeaf8fbaf8697fe93b2a7c4488285adc7f"
   license "MPL-2.0"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "592746018e15e980cdc22d712be41b43780d68eee9fd741ebc463540eedb24cb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "439d4f861a498786cce236f53eb874c901edd0415d890fea35b8c32f2fcbb18c"
   end
 
   depends_on "rust" => :build
-
-  if OS.ohos?
-    # OHOS lacks qsort_r(), so use the system zstd instead of the bundled C source.
-    depends_on "pkgconf" => :build
-    depends_on "zstd"
-  end
+  # muslext supplies qsort_r(3), which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
 
   uses_from_macos "llvm" => :build
 
@@ -28,11 +25,11 @@ class Sonic < Formula
 
   def install
     if OS.ohos?
-      # Build zstd-sys against the system zstd; its bundled cover.c relies on qsort_r().
-      ENV["ZSTD_SYS_USE_PKG_CONFIG"] = "1"
-    end
+      # The bundled zstd C sources call qsort_r(3), which needs a declaration.
+      ENV.append "CFLAGS", "-include muslext/qsort_r.h"
+      ENV.append "LDFLAGS", "-Wl,--no-as-needed -lmuslext"
+      ENV.append "RUSTFLAGS", "-C link-arg=-Wl,--no-as-needed -C link-arg=-lmuslext"
 
-    if OS.ohos?
       # The bundled jemalloc headers conflict with OHOS libc C++ exception specs.
       system "cargo", "install", *std_cargo_args(path: "server"),
              "--no-default-features", "--features", "tokenizer-chinese,stemming"
