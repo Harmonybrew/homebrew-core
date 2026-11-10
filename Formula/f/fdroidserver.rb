@@ -8,6 +8,10 @@ class Fdroidserver < Formula
   license "AGPL-3.0-or-later"
   revision 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f60a5ee6ca6f2984a9c91502fc9a29239fb056240ef1d607828e8102779a19c"
+  end
+
   # `pkgconf` and `rust` are for bcrypt
   depends_on "cmake" => :build # for contourpy
   depends_on "ninja" => :build
