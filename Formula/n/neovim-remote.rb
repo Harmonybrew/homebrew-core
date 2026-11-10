@@ -9,6 +9,10 @@ class NeovimRemote < Formula
   revision 2
   head "https://github.com/mhinz/neovim-remote.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5eac7fbd32c4eca607d9bc109c2111531814b52ff908f074e82e730193519e1c"
+  end
+
   # muslext supplies the utmpx accessors, which musl libc does not export.
   depends_on "muslext" if OS.ohos?
   depends_on "neovim"
