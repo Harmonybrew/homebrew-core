@@ -6,6 +6,7 @@ class Libressl < Formula
   mirror "https://mirrorservice.org/pub/OpenBSD/LibreSSL/libressl-4.4.0.tar.gz"
   sha256 "7d02522ad5070b9adb32eb253ecabce181184a3750cf65abac0675ee908687c1"
   license "OpenSSL"
+  revision 1
 
   livecheck do
     url :homepage
@@ -13,7 +14,7 @@ class Libressl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b46270cf59ff9cf4795b5d83250c8e231f032d40bec2b6b1d03ee24d27a33a7d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e984eb052b4fe354c9c43116ac1c65dfdbb64faf76d89d96e226260ebfa23205"
   end
 
   head do
@@ -27,6 +28,8 @@ class Libressl < Formula
   keg_only "it conflicts with OpenSSL"
 
   depends_on "ca-certificates"
+  # muslext supplies error.h/program_invocation_*, which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
 
   def install
     args = %W[
@@ -40,11 +43,18 @@ class Libressl < Formula
     system "./autogen.sh" if build.head?
 
     if OS.ohos?
-      # OHOS's libc exposes `__progname` rather than glibc's
-      # `program_invocation_short_name`, so use the pre-21 Android fallback branch.
+      # Linking muslext makes configure's reallocarray probe succeed even
+      # though OHOS headers do not declare it; keep LibreSSL's bundled shim.
+      ENV["ac_cv_func_reallocarray"] = "no"
+
+      # getprogname_linux.c uses the glibc program name variable.  A CFLAGS
+      # force-include would also be passed to the ARM assembly sources, so add
+      # the header to the one C file that needs it instead.
       inreplace "crypto/compat/getprogname_linux.c",
-                "#if defined(__ANDROID_API__) && __ANDROID_API__ < 21",
-                "#if (defined(__ANDROID_API__) && __ANDROID_API__ < 21) || defined(__OHOS__)"
+                "#include <errno.h>",
+                "#include <errno.h>\n#include <muslext/program.h>"
+      ENV.append "LDFLAGS", "-Wl,--no-as-needed -lmuslext"
+      ENV.append "LIBS", "-lmuslext"
     end
 
     system "./configure", *args
