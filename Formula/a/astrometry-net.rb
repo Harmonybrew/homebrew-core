@@ -12,6 +12,10 @@ class AstrometryNet < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5391fc4c1266bd67182a8d6caab5da161d4eaf0db9568c98eb734f7ccb0228d4"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "python-setuptools" => :build
   depends_on "swig" => :build
