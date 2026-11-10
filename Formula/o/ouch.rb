@@ -15,6 +15,10 @@ class Ouch < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4725d84157d277000877c333acdee2ce277ef54357e9bb20171fe4305923a962"
+  end
+
   depends_on "cmake" => :build
   depends_on "rust" => :build
 
