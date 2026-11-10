@@ -9,6 +9,10 @@ class Netshow < Formula
   revision 2
   head "https://github.com/taylorwilsdon/netshow.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "03f7abb4a3e9122516a0b3102b4a5f2034a91351d19f5f4972df5a026c6f8d2c"
+  end
+
   # muslext supplies the utmpx accessors, which musl libc does not export.
   depends_on "muslext" if OS.ohos?
   depends_on "python@3.15"
