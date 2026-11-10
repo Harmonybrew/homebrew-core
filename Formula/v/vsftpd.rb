@@ -12,6 +12,10 @@ class Vsftpd < Formula
     regex(/href=.*?vsftpd[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "23518ad0d583b05a08077e42906f8ae7d1bc573e582b2fd0ac8e836ecedb8944"
+  end
+
   uses_from_macos "perl" => :build
 
   on_linux do
