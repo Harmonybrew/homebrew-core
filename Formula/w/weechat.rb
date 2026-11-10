@@ -6,6 +6,10 @@ class Weechat < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/weechat/weechat.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "905c6087c771b4354023f2e4d01d1fa796da6c9c0c18266035886eeca9a82900"
+  end
+
   depends_on "asciidoctor" => :build
   depends_on "cmake" => :build
   depends_on "gettext" => :build # for xgettext
