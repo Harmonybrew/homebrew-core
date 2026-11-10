@@ -10,6 +10,10 @@ class Awsume < Formula
   revision 2
   head "https://github.com/trek10inc/awsume.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "69fbe17f49ab0b6e8f1eed20eccb8426b979a45868ae6270531400c5cb34c324"
+  end
+
   # https://github.com/trek10inc/awsume/blob/master/README.md
   deprecate! date: "2026-09-11", because: :deprecated_upstream, replacement_formula: "awscli"
   disable! date: "2027-09-11", because: :deprecated_upstream, replacement_formula: "awscli"
