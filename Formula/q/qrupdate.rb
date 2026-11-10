@@ -7,6 +7,10 @@ class Qrupdate < Formula
   sha256 "60135331193b79aba13de71dfb025bb8cd2508e64dabdea3442925a84e6c55ea"
   license "GPL-3.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "518a11823d99c8d0f446f0321d16982d919d2ca4d851118c148b7a3a09d05e77"
+  end
+
   depends_on "cmake" => :build
   depends_on "gcc" # for gfortran
   depends_on "openblas"
