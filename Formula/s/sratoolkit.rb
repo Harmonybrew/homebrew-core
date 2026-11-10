@@ -2,6 +2,7 @@ class Sratoolkit < Formula
   desc "Data tools for INSDC Sequence Read Archive"
   homepage "https://github.com/ncbi/sra-tools"
   license all_of: [:public_domain, "GPL-3.0-or-later", "MIT"]
+  revision 1
 
   stable do
     url "https://github.com/ncbi/sra-tools/archive/refs/tags/3.4.1.tar.gz"
@@ -16,8 +17,8 @@ class Sratoolkit < Formula
       end
 
       if OS.ohos?
-        # OpenHarmony's musl-based libc lacks pthread_cancel() and qsort_r();
-        # use ncbi-vdb's portable fallbacks instead of the glibc paths.
+        # OpenHarmony's musl-based libc lacks pthread_cancel(); use ncbi-vdb's
+        # portable fallback instead of the glibc path.
         patch do
           file "Patches/sratoolkit/0001-ohos-musl-libc.patch"
         end
@@ -30,10 +31,6 @@ class Sratoolkit < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f63ffde41f7ae1518a213edbda900c34e97b296f2a94a2884b86a63bf74beaa0"
-  end
-
   head do
     url "https://github.com/ncbi/sra-tools.git", branch: "master"
 
@@ -44,6 +41,8 @@ class Sratoolkit < Formula
 
   depends_on "cmake" => :build
   depends_on "hdf5"
+  # muslext supplies qsort_r(3), which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
 
   uses_from_macos "libxml2"
 
@@ -56,14 +55,35 @@ class Sratoolkit < Formula
     # herr_t h5e = H5Oget_info_by_name( self->hdf5_handle, buffer, &obj_info, H5P_DEFAULT );
     ENV.append_to_cflags "-DH5_USE_110_API"
 
+    extra_cmake_args = []
+    if OS.ohos?
+      # ncbi-vdb's bundled zstd calls qsort_r; CMake does not propagate
+      # CFLAGS from the environment to its compile commands.
+      ENV.append "CFLAGS", "-include muslext/qsort_r.h"
+      ENV.append "LDFLAGS", "-Wl,--no-as-needed -lmuslext"
+      # libc++ 23 no longer transitively declares getenv/setenv here.
+      inreplace "tools/external/driver-tool/util.posix.hpp",
+                "#include <cerrno>",
+                "#include <cerrno>\n#include <cstdlib>"
+      # libc++ 23 no longer transitively declares fill() here.
+      inreplace "tools/external/sra-search/searchblock.cpp",
+                "#include <cstring>",
+                "#include <algorithm>\n#include <cstring>"
+      extra_cmake_args = [
+        "-DCMAKE_C_FLAGS=#{ENV["CFLAGS"]}",
+        "-DCMAKE_EXE_LINKER_FLAGS=#{ENV["LDFLAGS"]}",
+      ]
+    end
+
     system "cmake", "-S", "ncbi-vdb-source", "-B", "ncbi-vdb-build", *std_cmake_args,
-                    "-DNGS_INCDIR=#{buildpath}/ngs/ngs-sdk"
+                    "-DNGS_INCDIR=#{buildpath}/ngs/ngs-sdk", *extra_cmake_args
     system "cmake", "--build", "ncbi-vdb-build"
 
     system "cmake", "-S", ".", "-B", "sra-tools-build", *std_cmake_args,
                     "-DVDB_BINDIR=#{buildpath}/ncbi-vdb-build",
                     "-DVDB_LIBDIR=#{buildpath}/ncbi-vdb-build/lib",
-                    "-DVDB_INCDIR=#{buildpath}/ncbi-vdb-source/interfaces"
+                    "-DVDB_INCDIR=#{buildpath}/ncbi-vdb-source/interfaces",
+                    *extra_cmake_args
     system "cmake", "--build", "sra-tools-build"
     system "cmake", "--install", "sra-tools-build"
 
