@@ -4,6 +4,7 @@ class UutilsCoreutils < Formula
   url "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz"
   sha256 "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122"
   license "MIT"
+  revision 1
   head "https://github.com/uutils/coreutils.git", branch: "main"
 
   livecheck do
@@ -11,12 +12,10 @@ class UutilsCoreutils < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb8f966713b20ba95947dd9c0aca5b557842068b357aaca120465966884a85c2"
-  end
-
   depends_on "rust" => :build
   depends_on "sphinx-doc" => :build
+  # muslext supplies the utmpx accessors, which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
 
   deny_network_access!
 
@@ -35,11 +34,7 @@ class UutilsCoreutils < Formula
       "LN=ln -sf",
     ]
     if OS.ohos?
-      # OpenHarmony's musl libc does not provide the utmpx iteration API
-      # (getutxent/setutxent/endutxent/utmpxname) or the legacy getutent
-      # family, so the utmp-based utilities cannot link. Skip them instead
-      # of shipping stubs that would always report no login records.
-      args << "SKIP_UTILS=pinky uptime users who"
+      ENV.append "RUSTFLAGS", "-C link-arg=-Wl,--no-as-needed -C link-arg=-lmuslext"
     end
     system "make", "install", *args
 
