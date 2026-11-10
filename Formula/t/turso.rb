@@ -12,6 +12,10 @@ class Turso < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ccffee633d0694ab104329613c0290aea515cfc50dff4dc8d150b278a8196030"
+  end
+
   depends_on "rust" => :build
   # muslext supplies qsort_r(3), which musl libc does not export.
   depends_on "muslext" if OS.ohos?
