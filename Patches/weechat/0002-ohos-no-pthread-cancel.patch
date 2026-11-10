@@ -1,0 +1,31 @@
+--- a/src/core/hook/hook-url.c
++++ b/src/core/hook/hook-url.c
+@@ -209,7 +209,14 @@
+                 HOOK_URL(hook, url),
+                 ((float)HOOK_URL(hook, timeout)) / 1000);
+         }
++#ifndef __OHOS__
++        /*
++         * OHOS libc provides no pthread cancellation API.  The transfer
++         * thread polls the stop_transfer flag, so request a cooperative
++         * stop instead of asynchronously cancelling it.
++         */
+         pthread_cancel (HOOK_URL(hook, thread_id));
++#endif
+         usleep (1000);
+         unhook (hook);
+     }
+@@ -406,7 +413,13 @@
+     }
+     if (HOOK_URL(hook, thread_running))
+     {
++#ifndef __OHOS__
++        /*
++         * OHOS libc provides no pthread cancellation API.  The thread exits
++         * after observing stop_transfer and pthread_join below waits for it.
++         */
+         pthread_cancel (HOOK_URL(hook, thread_id));
++#endif
+         HOOK_URL(hook, thread_running) = 0;
+     }
+     if (HOOK_URL(hook, thread_created))
