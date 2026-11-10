@@ -21,6 +21,10 @@ class Zstd < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "25a6d665312581e23a51724b325831ab8245beb1e35be05e56566e8c5ad80c4a"
+  end
+
   depends_on "cmake" => :build
   depends_on "lz4"
   # muslext supplies qsort_r(3), which musl libc does not export.
