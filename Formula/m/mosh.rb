@@ -4,9 +4,10 @@ class Mosh < Formula
   url "https://github.com/mobile-shell/mosh/releases/download/mosh-1.4.0/mosh-1.4.0.tar.gz"
   sha256 "872e4b134e5df29c8933dff12350785054d2fd2839b5ae6b5587b14db1465ddd"
   license "GPL-3.0-or-later"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "733b234d2827f03ab966f65b9a549585667d239a4e12daf2043df0ab21125af4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9bd34da233f3f73a59403effa852669b8a6a4bbae8b627aa8987f17307fdb384"
   end
 
   head do
@@ -17,6 +18,8 @@ class Mosh < Formula
   end
 
   depends_on "pkgconf" => :build
+  # muslext supplies the utmpx accessors, which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
   depends_on "protobuf"
 
   uses_from_macos "ncurses"
@@ -55,9 +58,10 @@ class Mosh < Formula
     end
 
     if OS.ohos?
-      # OHOS ships <utmpx.h> but does not implement getutxent(), which mosh
-      # uses only for detached-session warnings. Disable the utmp code path.
-      ENV["ac_cv_header_utmpx_h"] = "no"
+      ENV.append "CFLAGS", "-include muslext/utmpx.h"
+      ENV.append "CXXFLAGS", "-include muslext/utmpx.h"
+      ENV.append "LDFLAGS", "-Wl,--no-as-needed -lmuslext"
+      ENV.append "LIBS", "-lmuslext"
     end
 
     # `configure` does not recognise `--disable-debug` in `std_configure_args`.
