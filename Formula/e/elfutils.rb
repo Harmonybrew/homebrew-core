@@ -9,6 +9,7 @@ class Elfutils < Formula
     { any_of: ["GPL-2.0-or-later", "LGPL-3.0-or-later"] }, # libraries
     "GFDL-1.3-no-invariants-or-later", # eu-readelf.1
   ]
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -17,7 +18,7 @@ class Elfutils < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0aeb733b115dc64d80e011deb4b89af535ccaf3682bef50ca1704fc5e846f5a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8348e999316989fbf41f0856fdae5df684ababa8e96e37121066a226b30409ac"
   end
 
   depends_on "m4" => :build
@@ -29,32 +30,18 @@ class Elfutils < Formula
   depends_on "zstd"
 
   if OS.ohos?
-    # musl provides neither argp nor libintl, and argp-standalone needs the
-    # latter for its gettext calls.
-    depends_on "argp-standalone"
+    # muslext provides argp, fts and obstack; gettext provides libintl.
     depends_on "gettext"
-  end
-
-  if OS.ohos?
-    # OHOS's musl libc lacks fts(3), GNU obstack and glibc extensions such
-    # as program_invocation_short_name.  The patch adds minimal fts(3) and
-    # obstack implementations to libeu, next to its other sources; no
-    # upstream file is renamed or moved.
-    patch do
-      file "Patches/elfutils/0001-ohos-musl-compat.patch"
-    end
+    depends_on "muslext"
   end
 
   deny_network_access!
 
   def install
     if OS.ohos?
-      # The compatibility sources above provide fts and obstack from libeu,
-      # which configure's AC_SEARCH_LIBS probes cannot see before the build.
-      ENV["ac_cv_search_argp_parse"] = "-largp -lintl"
-      ENV["ac_cv_search_fts_close"] = "none required"
-      ENV["ac_cv_search__obstack_free"] = "none required"
-      ENV["ac_cv_bad_fts"] = "no"
+      ENV.append "CFLAGS", "-include ctype.h -include muslext/gnu.h -include muslext/program.h"
+      ENV.append "LDFLAGS", "-Wl,--no-as-needed -lintl -lmuslext"
+      ENV.append "LIBS", "-lintl -lmuslext"
     end
 
     args = %w[
@@ -66,14 +53,11 @@ class Elfutils < Formula
       --with-zlib
       --with-zstd
     ]
+    args << "--with-libintl-prefix=#{formula_opt_prefix("gettext")}" if OS.ohos?
     system "./configure", *args, *std_configure_args
     if OS.ohos?
-      # gettext is not part of OHOS's libc, so programs using _() need libintl
-      # at link time.  Shared libraries get it via $(LIBINTL) from the patch.
-      # It is passed at make time because configure's test programs would not
-      # find libintl at run time if every link pulled it in.
-      system "make", "LIBS=-lintl"
-      system "make", "install", "LIBS=-lintl"
+      system "make", "LIBS=-lintl -lmuslext", "LIBINTL=-lintl"
+      system "make", "install", "LIBS=-lintl -lmuslext", "LIBINTL=-lintl"
     else
       system "make"
       system "make", "install"
