@@ -12,6 +12,10 @@ class UutilsCoreutils < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3909a7240e2fda7838d9585b1eb881ac434d4969dcbb6971f4df8d386303a598"
+  end
+
   depends_on "rust" => :build
   depends_on "sphinx-doc" => :build
   # muslext supplies the utmpx accessors, which musl libc does not export.
