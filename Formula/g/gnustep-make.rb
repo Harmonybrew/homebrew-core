@@ -4,6 +4,7 @@ class GnustepMake < Formula
   url "https://github.com/gnustep/tools-make/releases/download/make-2_9_3/gnustep-make-2.9.3.tar.gz"
   sha256 "93ca320b706279ebca53760da89d4c3f2bbc547f4723967140a34346d9f04c24"
   license "GPL-3.0-or-later"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -12,10 +13,6 @@ class GnustepMake < Formula
     strategy :github_latest do |json, regex|
       json["tag_name"]&.scan(regex)&.map { |match| match[0].tr("_", ".") }
     end
-  end
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eaf344855bd826779af64bcbc71034e6bd26feb61fc2ef95202e4e4cde48188f"
   end
 
   deny_network_access!
