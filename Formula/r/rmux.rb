@@ -4,33 +4,41 @@ class Rmux < Formula
   url "https://static.crates.io/crates/rmux/rmux-0.10.0.crate"
   sha256 "116b669b1cf4f994f6296a3aa5b329e14c6af26390d12ac0741e2aa31481b630"
   license any_of: ["MIT", "Apache-2.0"]
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "864a72c722fa9072f6325669c538494fee0de2fd691484605afd454db9b1c3cc"
-  end
+  revision 1
 
   depends_on "rust" => :build
 
-  def install
-    # OHOS: fetch dependencies first, then patch the cached rmux-client crate
-    # before building. std::os::unix::thread::JoinHandleExt::as_pthread_t()
-    # returns u64 on OHOS while libc::pthread_t is *mut c_void, so pthread_kill()
-    # gets the wrong argument type.
-    if OS.ohos?
-      # Fetch all dependencies first so rmux-client sources exist in the cache
-      rm_r(Dir.glob("#{HOMEBREW_CACHE}/cargo_cache/registry/src/**/rmux-client-0.10.0"))
-      system "cargo", "fetch"
+  if OS.ohos?
+    # std::os::unix::thread::JoinHandleExt::as_pthread_t() returns u64 on OHOS
+    # while libc::pthread_t is *mut c_void, so pthread_kill() gets the wrong
+    # argument type. Patch rmux-client to cast the thread id explicitly.
+    resource "rmux-client" do
+      url "https://static.crates.io/crates/rmux-client/rmux-client-0.10.0.crate"
+      sha256 "a1b5d2ed91385f2ae22380599fc6332c5bbfb444ba88fdb379cd213017d4c03f"
 
-      # Patch rmux-client: cast as_pthread_t() explicitly to libc::pthread_t.
-      termination = Pathname.glob(
-        "#{HOMEBREW_CACHE}/cargo_cache/registry/src/**/rmux-client-0.10.0/src/attach/termination.rs",
-      ).first
-      inreplace termination,
-        "libc::pthread_kill(thread.as_pthread_t(), signal)",
-        "libc::pthread_kill(thread.as_pthread_t() as libc::pthread_t, signal)"
+      patch do
+        file "Patches/rmux/rmux-client-0.10.0-ohos-pthread-t.patch"
+      end
+    end
+  end
+
+  def fetch
+    if OS.ohos?
+      # Stage the patched rmux-client crate and mount it as a path source via
+      # [patch.crates-io], then re-resolve it here where network access is
+      # still allowed so the offline build picks it up.
+      resource("rmux-client").stage { (buildpath/"vendor/rmux-client").install Dir["*"] }
+      File.write(buildpath/"Cargo.toml", <<~EOS, mode: "a")
+        [patch.crates-io]
+        rmux-client = { path = "vendor/rmux-client" }
+      EOS
+      system "cargo", "update", "--package", "rmux-client@0.10.0", "--precise", "0.10.0"
     end
 
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
+  def install
     system "cargo", "install", *std_cargo_args
     man1.install "docs/man/rmux.1"
   end
