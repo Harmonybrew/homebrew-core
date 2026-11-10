@@ -6,13 +6,15 @@ class Gruyere < Formula
   url "https://files.pythonhosted.org/packages/04/8e/29dff1a81e094bdaea0e8a2a6e49111c7b74e32dbb30f259eb6643b29c23/gruyere-0.1.1.tar.gz"
   sha256 "de848e041a461629b9e76c5b6118c1ac84e0f4faa2cd14dc4b390298ea49a32e"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/savannahostrowski/gruyere.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d19c0434c6c2d01a0a0e5747ba71fac7b155afdd8fc985136d1cbe6901468be"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ea93a4b544d2da1bd9418b733a5081e5a6c1f58ba6bcd0b97adb92d95ae9b78"
   end
 
+  # muslext supplies the utmpx accessors, which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
   depends_on "python@3.15"
 
   resource "annotated-doc" do
@@ -33,13 +35,6 @@ class Gruyere < Formula
   resource "psutil" do
     url "https://files.pythonhosted.org/packages/aa/c6/d1ddf4abb55e93cebc4f2ed8b5d6dbad109ecb8d63748dd2b20ab5e57ebe/psutil-7.2.2.tar.gz"
     sha256 "0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372"
-
-    # OHOS's musl libc only exports the legacy utmp API, not the utmpx family.
-    if OS.ohos?
-      patch do
-        file "Patches/psutil/7.2.2-ohos-utmp.patch"
-      end
-    end
   end
 
   resource "pygments" do
@@ -68,7 +63,19 @@ class Gruyere < Formula
   end
 
   def install
-    virtualenv_install_with_resources
+    if OS.ohos?
+      without = %w[psutil]
+      venv = virtualenv_install_with_resources(without:)
+      with_env(
+        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/muslext.h",
+        "LDFLAGS"  => "#{ENV["LDFLAGS"]} -Wl,--no-as-needed -lmuslext",
+        "LDSHARED" => "#{ENV.cc} -shared",
+      ) do
+        venv.pip_install resource("psutil")
+      end
+    else
+      virtualenv_install_with_resources
+    end
 
     generate_completions_from_executable(bin/"gruyere", shell_parameter_format: :typer)
   end
