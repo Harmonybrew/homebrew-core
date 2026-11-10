@@ -7,6 +7,10 @@ class Iputils < Formula
   revision 1
   head "https://github.com/iputils/iputils.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27f58ccf9af965a3e7f39493f7106961a564960adecd7c37e82f9110f9c7e866"
+  end
+
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "libxslt"
