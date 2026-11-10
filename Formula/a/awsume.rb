@@ -7,11 +7,11 @@ class Awsume < Formula
   url "https://github.com/trek10inc/awsume/archive/refs/tags/4.5.5.tar.gz"
   sha256 "33946d1dbd62394024b1d11c09aeb1eb566981b99e0d8eed5255b948e74ccebc"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/trek10inc/awsume.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "415972f1abd22f3cabd809ead37ddf0df0ed3f800a7f10a04f3a9d0416460dde"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "69fbe17f49ab0b6e8f1eed20eccb8426b979a45868ae6270531400c5cb34c324"
   end
 
   # https://github.com/trek10inc/awsume/blob/master/README.md
@@ -19,6 +19,8 @@ class Awsume < Formula
   disable! date: "2027-09-11", because: :deprecated_upstream, replacement_formula: "awscli"
 
   depends_on "libyaml"
+  # muslext supplies the utmpx accessors, which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
   depends_on "python@3.15"
 
   uses_from_macos "sqlite"
@@ -51,13 +53,6 @@ class Awsume < Formula
   resource "psutil" do
     url "https://files.pythonhosted.org/packages/aa/c6/d1ddf4abb55e93cebc4f2ed8b5d6dbad109ecb8d63748dd2b20ab5e57ebe/psutil-7.2.2.tar.gz"
     sha256 "0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372"
-
-    # OHOS's musl libc only exports the legacy utmp API, not the utmpx family.
-    if OS.ohos?
-      patch do
-        file "Patches/psutil/7.2.2-ohos-utmp.patch"
-      end
-    end
   end
 
   resource "python-dateutil" do
@@ -86,7 +81,19 @@ class Awsume < Formula
   end
 
   def install
-    virtualenv_install_with_resources
+    if OS.ohos?
+      without = %w[psutil]
+      venv = virtualenv_install_with_resources(without:)
+      with_env(
+        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/muslext.h",
+        "LDFLAGS"  => "#{ENV["LDFLAGS"]} -Wl,--no-as-needed -lmuslext",
+        "LDSHARED" => "#{ENV.cc} -shared",
+      ) do
+        venv.pip_install resource("psutil")
+      end
+    else
+      virtualenv_install_with_resources
+    end
   end
 
   test do
