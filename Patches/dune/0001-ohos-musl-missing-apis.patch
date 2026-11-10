@@ -1,0 +1,31 @@
+--- a/vendor/spawn/src/spawn_stubs.c
++++ b/vendor/spawn/src/spawn_stubs.c
+@@ -727,7 +727,7 @@
+      https://github.com/search?q=org%3Atermux+pthread_setcancelstate+language%3ADiff&type=code&l=Diff
+   */
+ 
+-  #if !defined(__ANDROID__)
++  #if !defined(__ANDROID__) && !defined(__OHOS__)
+   pthread_setcancelstate(PTHREAD_CANCEL_DISABLE, &cancel_state);
+   #endif
+   sigfillset(&sigset);
+@@ -776,7 +776,7 @@
+ 
+   close(result_pipe[0]);
+   pthread_sigmask(SIG_SETMASK, &saved_procmask, NULL);
+-  #if !defined(__ANDROID__)
++  #if !defined(__ANDROID__) && !defined(__OHOS__)
+   pthread_setcancelstate(cancel_state, NULL);
+   #endif
+ 
+--- a/vendor/ocaml-lmdb/mdb.c
++++ b/vendor/ocaml-lmdb/mdb.c
+@@ -337,7 +337,7 @@
+ 
+ #ifndef MDB_USE_ROBUST
+ /* Android currently lacks Robust Mutex support. So does glibc < 2.4. */
+-# if defined(MDB_USE_POSIX_MUTEX) && (defined(__ANDROID__) || \
++# if defined(MDB_USE_POSIX_MUTEX) && (defined(__ANDROID__) || defined(__OHOS__) || \
+ 	(defined(__GLIBC__) && GLIBC_VER < 0x020004))
+ #  define MDB_USE_ROBUST	0
+ # else
