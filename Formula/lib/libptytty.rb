@@ -12,6 +12,10 @@ class Libptytty < Formula
     regex(/href=.*?libptytty[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0d7a75ad5345cc0f5d194d70771ab4367d3630092c60bde2146068295676f21"
+  end
+
   depends_on "cmake" => :build
   # muslext supplies the utmpx accessors, which musl libc does not export.
   depends_on "muslext" if OS.ohos?
