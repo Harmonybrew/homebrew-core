@@ -9,17 +9,16 @@ class Jupyterlab < Formula
     "BSD-3-Clause",
     "MIT", # semver.py
   ]
+  revision 1
   compatibility_version 1
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "88011bad895027999fecae0e4a0fa7cb37ad429e101a49e108ab709a115dac51"
-  end
 
   depends_on "cmake" => :build # for ipykernel
   depends_on "ninja" => :build # for ipykernel
   depends_on "certifi" => :no_linkage
   depends_on "cffi" => :no_linkage
   depends_on "libyaml"
+  # muslext supplies the utmpx accessors, which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
   depends_on "node"
   depends_on "pandoc"
   depends_on "python@3.15"
@@ -518,7 +517,17 @@ class Jupyterlab < Formula
 
     # install packages into virtualenv and link all jupyter extensions
     skipped = %w[hatch-jupyter-builder hatch-nodejs-version jupyterlab-pygments notebook]
-    venv = virtualenv_install_with_resources without: skipped
+    without = OS.ohos? ? skipped + ["psutil"] : skipped
+    venv = virtualenv_install_with_resources without: without
+    if OS.ohos?
+      with_env(
+        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/muslext.h",
+        "LDFLAGS"  => "#{ENV["LDFLAGS"]} -Wl,--no-as-needed -lmuslext",
+        "LDSHARED" => "#{ENV.cc} -shared",
+      ) do
+        venv.pip_install resource("psutil")
+      end
+    end
     bin.install_symlink (libexec/"bin").glob("jupyter*")
 
     # These resources require `jupyterlab` to build, causing a build loop
