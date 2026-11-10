@@ -9,6 +9,10 @@ class Borgmatic < Formula
   revision 2
   head "https://projects.torsion.org/borgmatic-collective/borgmatic.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "41f52a3aee4f072a74e132dd26298bd96c7c48ef23af894c363893ccbb017a09"
+  end
+
   depends_on "certifi" => :no_linkage
   # muslext supplies the utmpx accessors, which musl libc does not export.
   depends_on "muslext" if OS.ohos?
