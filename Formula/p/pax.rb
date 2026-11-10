@@ -11,6 +11,10 @@ class Pax < Formula
     regex(/href=.*?paxmirabilis[._-]v?(\d+(?:\.\d+)*)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "354fb4f451134b56ae79bd7b9ec005d8e731b999a91950ba74efd3d383a116ae"
+  end
+
   keg_only :provided_by_macos
 
   # muslext supplies fts(3), which musl libc does not export.
