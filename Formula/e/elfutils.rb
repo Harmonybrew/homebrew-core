@@ -9,7 +9,7 @@ class Elfutils < Formula
     { any_of: ["GPL-2.0-or-later", "LGPL-3.0-or-later"] }, # libraries
     "GFDL-1.3-no-invariants-or-later", # eu-readelf.1
   ]
-  revision 1
+  revision 2
   compatibility_version 1
 
   livecheck do
@@ -18,7 +18,7 @@ class Elfutils < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8348e999316989fbf41f0856fdae5df684ababa8e96e37121066a226b30409ac"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e3a069b19562b17e9f43a9979e4506ad719ed4d7234070883fc5a90548eb568c"
   end
 
   depends_on "m4" => :build
@@ -30,7 +30,9 @@ class Elfutils < Formula
   depends_on "zstd"
 
   if OS.ohos?
-    # muslext provides argp, fts and obstack; gettext provides libintl.
+    # muslext provides fts and obstack; argp comes from argp-standalone and
+    # gettext provides libintl.
+    depends_on "argp-standalone"
     depends_on "gettext"
     depends_on "muslext"
   end
@@ -40,8 +42,8 @@ class Elfutils < Formula
   def install
     if OS.ohos?
       ENV.append "CFLAGS", "-include ctype.h -include muslext/gnu.h -include muslext/program.h"
-      ENV.append "LDFLAGS", "-Wl,--no-as-needed -lintl -lmuslext"
-      ENV.append "LIBS", "-lintl -lmuslext"
+      ENV.append "LDFLAGS", "-Wl,--no-as-needed -largp -lintl -lmuslext"
+      ENV.append "LIBS", "-largp -lintl -lmuslext"
     end
 
     args = %w[
