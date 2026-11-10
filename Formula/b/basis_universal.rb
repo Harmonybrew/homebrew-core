@@ -15,6 +15,10 @@ class BasisUniversal < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc3be8d8b76bb7822d16765eb5929b7ed059abd1d570b34ae163caa8cd72cbf5"
+  end
+
   depends_on "cmake" => :build
   # muslext supplies qsort_r(3), which musl libc does not export.
   depends_on "muslext" if OS.ohos?
