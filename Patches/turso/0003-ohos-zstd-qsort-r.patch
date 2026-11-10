@@ -1,0 +1,10 @@
+--- a/zstd/lib/dictBuilder/cover.c
++++ b/zstd/lib/dictBuilder/cover.c
+@@ -30,6 +30,7 @@
+ 
+ #include <stdio.h>  /* fprintf */
+ #include <stdlib.h> /* malloc, free, qsort_r */
++#include <muslext/qsort_r.h>
+ 
+ #include <string.h> /* memset */
+ #include <time.h>   /* clock */

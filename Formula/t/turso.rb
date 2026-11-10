@@ -4,6 +4,7 @@ class Turso < Formula
   url "https://github.com/tursodatabase/turso/archive/refs/tags/v0.8.3.tar.gz"
   sha256 "18912d5142b3d4abe29aeeb771ccbbdb4c819105627833d2232d746013d9cd0a"
   license "MIT"
+  revision 1
   head "https://github.com/tursodatabase/turso.git", branch: "main"
 
   livecheck do
@@ -12,10 +13,12 @@ class Turso < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4130b51cc17a32a51c609fd63188f8b4288bfea5e99843a1530d10ad1e7c681b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ccffee633d0694ab104329613c0290aea515cfc50dff4dc8d150b278a8196030"
   end
 
   depends_on "rust" => :build
+  # muslext supplies qsort_r(3), which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
   uses_from_macos "sqlite" => :test
 
   if OS.ohos?
@@ -24,28 +27,51 @@ class Turso < Formula
     patch do
       file "Patches/turso/0001-ohos-disable-simd.patch"
     end
+
+    # nix 0.29.0 predates target_env="ohos" and selects the wrong ioctl
+    # request type, which breaks rustyline's ioctl_read_bad! macro. Mount the
+    # patched crate via [patch.crates-io] so the offline build uses it.
+    resource "nix" do
+      url "https://static.crates.io/crates/nix/nix-0.29.0.crate"
+      sha256 "71e2746dc3a24dd78b3cfcb7be93368c6de9963d30f43a6a73998a9cf4b17b46"
+    end
+    resource "zstd-sys" do
+      url "https://static.crates.io/crates/zstd-sys/zstd-sys-2.0.16+zstd.1.5.7.crate"
+      sha256 "91e19ebc2adc8f83e43039e79776e3fda8ca919132d68a1fed6a5faca2683748"
+      patch do
+        file "Patches/turso/0003-ohos-zstd-qsort-r.patch"
+      end
+    end
   end
 
   deny_network_access!
 
   def fetch
+    if OS.ohos?
+      # Stage nix as a path source in buildpath, then re-resolve it while
+      # network access is still allowed, so the offline build picks up the
+      # patched crate instead of the copy in the cargo cache.
+      resource("nix").stage { (buildpath/"vendor/nix").install Dir["*"] }
+      resource("zstd-sys").stage { (buildpath/"vendor/zstd-sys").install Dir["*"] }
+      File.write(buildpath/"Cargo.toml", <<~EOS, mode: "a")
+        [patch.crates-io]
+        nix = { path = "vendor/nix" }
+        zstd-sys = { path = "vendor/zstd-sys" }
+      EOS
+      system "patch", "-p1", "-d", "vendor/nix",
+             "-i", tap.path/"Patches/turso/0002-ohos-nix-ioctl.patch"
+      system "cargo", "update", "--package", "nix@0.29.0", "--precise", "0.29.0"
+      system "cargo", "update", "--package", "zstd-sys@2.0.16+zstd.1.5.7",
+             "--precise", "2.0.16+zstd.1.5.7"
+    end
+
     system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
     if OS.ohos?
-      # nix 0.29.0 predates target_env="ohos" and selects the wrong ioctl
-      # request type, which breaks rustyline's ioctl_read_bad! macro. Patch the
-      # source extracted by cargo fetch; the guard avoids patching it twice.
-      cargo_home = ENV["CARGO_HOME"] || (HOMEBREW_CACHE/"cargo_cache")
-      nix = Pathname.glob("#{cargo_home}/registry/src/*/nix-0.29.0").first
-      raise "nix 0.29.0 source not found in the cargo cache" if nix.nil?
-
-      ioctl = nix/"src/sys/ioctl/linux.rs"
-      unless ioctl.read.include?('target_env = "ohos"')
-        system "patch", "-p1", "-d", nix,
-               "-i", tap.path/"Patches/turso/0002-ohos-nix-ioctl.patch"
-      end
+      ENV.append "LDFLAGS", "-Wl,--no-as-needed -lmuslext"
+      ENV.append "LIBS", "-lmuslext"
     end
 
     system "cargo", "install", *std_cargo_args(path: "cli")
