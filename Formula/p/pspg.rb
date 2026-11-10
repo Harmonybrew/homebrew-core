@@ -7,6 +7,10 @@ class Pspg < Formula
   revision 1
   head "https://github.com/okbob/pspg.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1426ab396890ea58a6f3c2d3265c792bb2a53654e7cafb4ef7fa65966c2ed35b"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "libpq"
   # muslext supplies getpass(3), which musl libc does not export.
