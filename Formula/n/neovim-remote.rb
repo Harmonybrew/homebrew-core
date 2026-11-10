@@ -6,13 +6,15 @@ class NeovimRemote < Formula
   url "https://files.pythonhosted.org/packages/69/50/4fe9ef6fd794929ceae73e476ac8a4ddbf3b0913fa248d834c9bb72978b7/neovim-remote-2.5.1.tar.gz"
   sha256 "4b3cc35463544c5747c895c52a0343cfdbba15d307647d7f57f1cce0c6a27d02"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/mhinz/neovim-remote.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9845e4da47b5b49edf5665673e7d8d726848241cbbc264c8174ec44b31d222a1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5eac7fbd32c4eca607d9bc109c2111531814b52ff908f074e82e730193519e1c"
   end
 
+  # muslext supplies the utmpx accessors, which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
   depends_on "neovim"
   depends_on "python@3.15"
 
@@ -29,13 +31,6 @@ class NeovimRemote < Formula
   resource "psutil" do
     url "https://files.pythonhosted.org/packages/aa/c6/d1ddf4abb55e93cebc4f2ed8b5d6dbad109ecb8d63748dd2b20ab5e57ebe/psutil-7.2.2.tar.gz"
     sha256 "0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372"
-
-    # OHOS's musl libc only exports the legacy utmp API, not the utmpx family.
-    if OS.ohos?
-      patch do
-        file "Patches/psutil/7.2.2-ohos-utmp.patch"
-      end
-    end
   end
 
   resource "pynvim" do
@@ -49,7 +44,19 @@ class NeovimRemote < Formula
   end
 
   def install
-    virtualenv_install_with_resources
+    if OS.ohos?
+      without = %w[psutil]
+      venv = virtualenv_install_with_resources(without:)
+      with_env(
+        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/muslext.h",
+        "LDFLAGS"  => "#{ENV["LDFLAGS"]} -Wl,--no-as-needed -lmuslext",
+        "LDSHARED" => "#{ENV.cc} -shared",
+      ) do
+        venv.pip_install resource("psutil")
+      end
+    else
+      virtualenv_install_with_resources
+    end
   end
 
   test do
