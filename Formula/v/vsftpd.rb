@@ -5,14 +5,11 @@ class Vsftpd < Formula
   mirror "https://fossies.org/linux/misc/vsftpd-3.0.5.tar.gz"
   sha256 "26b602ae454b0ba6d99ef44a09b6b9e0dfa7f67228106736df1f278c70bc91d3"
   license "GPL-2.0-only"
+  revision 1
 
   livecheck do
     url :homepage
     regex(/href=.*?vsftpd[._-]v?(\d+(?:\.\d+)+)\.t/i)
-  end
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a867937d68c437813d49557c306f9337256636b68f513c4347269057f3b8d69"
   end
 
   uses_from_macos "perl" => :build
@@ -21,6 +18,9 @@ class Vsftpd < Formula
     depends_on "libcap"
     depends_on "linux-pam"
   end
+
+  # muslext supplies the utmp/utmpx accessors, which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
 
   # Patch to remove UTMPX dependency, locate macOS's PAM library, and
   # remove incompatible LDFLAGS. (reported to developer via email)
@@ -40,19 +40,24 @@ class Vsftpd < Formula
     resolves "https://github.com/djarosz/vsftpd/issues/3"
   end
 
-  # OHOS libc does not provide the utmp/wtmp APIs used by vsftpd.
-  if OS.ohos?
-    patch do
-      file "Patches/vsftpd/3.0.5-ohos.patch"
-    end
-  end
-
   def install
     inreplace "defs.h", "/etc/vsftpd.conf", "#{etc}/vsftpd.conf"
     inreplace "tunables.c", "/etc", etc
     inreplace "tunables.c", "/var", var
 
-    args = OS.linux? ? ["LIBS=-lcap -lpam"] : []
+    if OS.ohos?
+      ENV.append "CFLAGS", "-include muslext/utmpx.h"
+      ENV.append "LDFLAGS", "-Wl,--no-as-needed -lmuslext"
+      ENV.append "LIBS", "-lmuslext"
+      # The Makefile assigns CFLAGS and LDFLAGS itself, so pass them via make.
+      args = [
+        "CFLAGS=#{ENV["CFLAGS"]}",
+        "LDFLAGS=#{ENV["LDFLAGS"]}",
+        "LIBS=#{ENV["LIBS"]} -lcap -lpam",
+      ]
+    else
+      args = OS.linux? ? ["LIBS=-lcap -lpam"] : []
+    end
     system "make", *args
 
     # make install has all the paths hardcoded; this is easier:
