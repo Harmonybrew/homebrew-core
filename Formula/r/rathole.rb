@@ -6,6 +6,10 @@ class Rathole < Formula
   license "Apache-2.0"
   revision 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4fefa2ca08809ae26541d004b88f7870f1a3bae8b906c87ad54545f7cc7176b0"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
