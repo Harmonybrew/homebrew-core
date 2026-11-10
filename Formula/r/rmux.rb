@@ -6,6 +6,10 @@ class Rmux < Formula
   license any_of: ["MIT", "Apache-2.0"]
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8404bf6c656a3af6327e52b4a23e6bb2ea44bd6385877120358b1331fc21dda"
+  end
+
   depends_on "rust" => :build
 
   if OS.ohos?
