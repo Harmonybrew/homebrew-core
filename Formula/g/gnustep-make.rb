@@ -15,6 +15,10 @@ class GnustepMake < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b743a1a281cc7a11c8f3e90fdaef914f1a84c907ff63ed8935a4e79f215d1d39"
+  end
+
   deny_network_access!
 
   def install
