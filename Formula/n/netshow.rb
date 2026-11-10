@@ -6,13 +6,11 @@ class Netshow < Formula
   url "https://files.pythonhosted.org/packages/7f/81/fc97b3c70ecdd747583c1016373a64bb0e8b7519ed02fd234eaaf527a756/netshow-0.3.0.tar.gz"
   sha256 "9641bf5a6512615c5faa09d4077756a0e8dfd97a7b202b960e4ac1f04f5f8c8c"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/taylorwilsdon/netshow.git", branch: "main"
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbd98f28694df11d4eb97a7af962e4d5e5edd1e0f12e0c72367b87ba3d3173e3"
-  end
-
+  # muslext supplies the utmpx accessors, which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
   depends_on "python@3.15"
 
   resource "linkify-it-py" do
@@ -43,13 +41,6 @@ class Netshow < Formula
   resource "psutil" do
     url "https://files.pythonhosted.org/packages/aa/c6/d1ddf4abb55e93cebc4f2ed8b5d6dbad109ecb8d63748dd2b20ab5e57ebe/psutil-7.2.2.tar.gz"
     sha256 "0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372"
-
-    # OHOS's musl libc only exports the legacy utmp API, not the utmpx family.
-    if OS.ohos?
-      patch do
-        file "Patches/psutil/7.2.2-ohos-utmp.patch"
-      end
-    end
   end
 
   resource "pygments" do
@@ -73,7 +64,19 @@ class Netshow < Formula
   end
 
   def install
-    virtualenv_install_with_resources
+    if OS.ohos?
+      without = %w[psutil]
+      venv = virtualenv_install_with_resources(without:)
+      with_env(
+        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/muslext.h",
+        "LDFLAGS"  => "#{ENV["LDFLAGS"]} -Wl,--no-as-needed -lmuslext",
+        "LDSHARED" => "#{ENV.cc} -shared",
+      ) do
+        venv.pip_install resource("psutil")
+      end
+    else
+      virtualenv_install_with_resources
+    end
   end
 
   test do
