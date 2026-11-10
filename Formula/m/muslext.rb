@@ -5,6 +5,10 @@ class Muslext < Formula
   sha256 "802c8d6eecae8d5f5172d1b44086b3225e7b37feb22bc6bda98691328429cdc4"
   license "0BSD"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "52329576eba5bc0877c54f1c55440a894a24c05479275a48f7baabc522cae6c3"
+  end
+
   depends_on :linux
 
   deny_network_access!
