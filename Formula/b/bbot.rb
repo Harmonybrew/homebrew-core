@@ -9,6 +9,10 @@ class Bbot < Formula
   revision 2
   head "https://github.com/blacklanternsecurity/bbot.git", branch: "stable"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "049cbd8e8eb655b37824b7c0670f6c67cd4c818b3f64bd07d3c5d372420c2e0e"
+  end
+
   depends_on "cmake" => :build
   depends_on "ninja" => :build
   depends_on "openjdk" => :build
