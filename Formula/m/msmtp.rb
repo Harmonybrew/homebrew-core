@@ -4,6 +4,7 @@ class Msmtp < Formula
   url "https://marlam.de/msmtp/releases/msmtp-1.8.34.tar.xz"
   sha256 "84e8fe2a5a80a1ee7802013b3fbdb846a3f27a4163cf37a1c6d7c7f888873ead"
   license "GPL-3.0-or-later"
+  revision 1
 
   livecheck do
     url "https://marlam.de/msmtp/download/"
@@ -11,26 +12,28 @@ class Msmtp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7cf30db9dfe5c8170b4d848097ac462b418ab31fdeaed515f6c6b43fc77395e6"
-  end
-
-  if OS.ohos?
-    # OpenHarmony's musl libc does not provide getpass(3); supply a small
-    # POSIX implementation so the password prompt links.
-    patch do
-      file "Patches/msmtp/0001-ohos-getpass.patch"
-    end
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd1281e058ece8e1b7525142c4d422101c044498feb2a32db1d016c0e6f249b7"
   end
 
   depends_on "pkgconf" => :build
   depends_on "gnutls"
   depends_on "libidn2"
+  # muslext supplies getpass(3), which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
 
   on_macos do
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def install
+    if OS.ohos?
+      ENV.append "CFLAGS", "-include muslext/getpass.h"
+      ENV.append "LDFLAGS", "-Wl,--no-as-needed -lmuslext"
+      ENV.append "LIBS", "-lmuslext"
+    end
+
     # gnulib's base64.h uses `bool` without including
     # <stdbool.h>, assuming C23. Force the include for pre-C23 compilers.
     ENV.append_to_cflags "-include stdbool.h"
