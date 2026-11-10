@@ -6,13 +6,9 @@ class Ansible < Formula
   url "https://files.pythonhosted.org/packages/dd/bf/9e39662e848e3162641ee33332787b7c156be63d20c84869ca69e83e503a/ansible-14.5.0.tar.gz"
   sha256 "daeafe730cb2cf82ebe1a1a30960dcdfc0d624c497eb96d57d81713ec19ef19f"
   license "GPL-3.0-or-later"
-  revision 1
+  revision 2
   compatibility_version 7
   head "https://github.com/ansible/ansible.git", branch: "devel"
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c90f21c4b5b97427160d13e108c7f60d472c073b76aabde78a35960823baf7e1"
-  end
 
   # `pkgconf` and `rust` are for bcrypt
   depends_on "pkgconf" => :build
@@ -22,6 +18,8 @@ class Ansible < Formula
   depends_on "libsodium" # for pynacl
   depends_on "libssh"
   depends_on "libyaml"
+  # muslext supplies the utmpx accessors, which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
   depends_on "python@3.15"
   depends_on "tree" # for ansible-role-init
 
@@ -393,13 +391,6 @@ class Ansible < Formula
   resource "psutil" do
     url "https://files.pythonhosted.org/packages/aa/c6/d1ddf4abb55e93cebc4f2ed8b5d6dbad109ecb8d63748dd2b20ab5e57ebe/psutil-7.2.2.tar.gz"
     sha256 "0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372"
-
-    # OHOS's musl libc only exports the legacy utmp API, not the utmpx family.
-    if OS.ohos?
-      patch do
-        file "Patches/psutil/7.2.2-ohos-utmp.patch"
-      end
-    end
   end
 
   resource "ptyprocess" do
@@ -643,7 +634,19 @@ class Ansible < Formula
   end
 
   def install
-    venv = virtualenv_install_with_resources without: "ansible-core"
+    if OS.ohos?
+      without = ["ansible-core", "psutil"]
+      venv = virtualenv_install_with_resources(without:)
+      with_env(
+        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/muslext.h",
+        "LDFLAGS"  => "#{ENV["LDFLAGS"]} -Wl,--no-as-needed -lmuslext",
+        "LDSHARED" => "#{ENV.cc} -shared",
+      ) do
+        venv.pip_install resource("psutil")
+      end
+    else
+      venv = virtualenv_install_with_resources without: "ansible-core"
+    end
     resource("ansible-core").stage do
       # Allow ansible-test to run with Python 3.15
       # Upstream PR refs: https://github.com/ansible/ansible/pull/86821
