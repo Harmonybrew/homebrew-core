@@ -19,6 +19,10 @@ class Rocq < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c05258a86e5801ef9b77472565690889617b567ce143db9343f320fca692bd44"
+  end
+
   head do
     url "https://github.com/rocq-prover/rocq.git", branch: "master"
 
