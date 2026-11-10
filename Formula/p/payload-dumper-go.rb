@@ -4,20 +4,11 @@ class PayloadDumperGo < Formula
   url "https://github.com/ssut/payload-dumper-go/archive/refs/tags/2.1.0.tar.gz"
   sha256 "a08b778cab580d3e30b4867f9598ffa99b85d63cab2b4dab7a4c29694f04112c"
   license "Apache-2.0"
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0bdbd14ce298dbcb08665aebcd18acddd72d57782c2afa213c071872247be67"
-  end
-
-  if OS.ohos?
-    # OHOS's libc linker stub omits qsort_r even though musl exports it at
-    # runtime; provide a local implementation so gozstd's bundled libzstd links.
-    patch do
-      file "Patches/payload-dumper-go/0001-ohos-qsort-r.patch"
-    end
-  end
+  revision 1
 
   depends_on "go" => :build
+  # muslext supplies qsort_r(3), which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
   depends_on "xz"
 
   deny_network_access!
@@ -28,6 +19,11 @@ class PayloadDumperGo < Formula
 
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
+    if OS.ohos?
+      # gozstd ships a precompiled libzstd whose only qsort_r use is in
+      # cover.o, so the symbol only needs to be resolved at link time.
+      ENV["CGO_LDFLAGS"] = "#{ENV["CGO_LDFLAGS"]} -Wl,--no-as-needed -lmuslext"
+    end
 
     system "go", "build", *std_go_args
   end
