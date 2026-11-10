@@ -4,11 +4,10 @@ class Rathole < Formula
   url "https://github.com/rathole-org/rathole/archive/refs/tags/v0.5.0.tar.gz"
   sha256 "c8698dc507c4c2f7e0032be24cac42dd6656ac1c52269875d17957001aa2de41"
   license "Apache-2.0"
-  revision 1
+  revision 2
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3269be37eec1e1f69e08e3457a5b9830517fc9e910c08ed7e608b68b9097865b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4fefa2ca08809ae26541d004b88f7870f1a3bae8b906c87ad54545f7cc7176b0"
   end
 
   depends_on "pkgconf" => :build
@@ -26,22 +25,50 @@ class Rathole < Formula
     resolves "https://github.com/rathole-org/rathole/issues/380"
   end
 
-  def install
-    if OS.ohos?
-      # First fetch all dependencies so socket2 sources exist in the cache
-      system "cargo", "fetch"
+  if OS.ohos?
+    # rathole's dependency graph builds socket2 0.4.9 (direct dependency) and
+    # socket2 0.5.4 (through tokio). Neither version lists target_env = "ohos"
+    # in the IovLen c_int cfg arm, so IovLen is undefined on OHOS. Patch both
+    # crates the same way the musl environment is handled.
+    resource "socket2-0.4.9" do
+      url "https://static.crates.io/crates/socket2/socket2-0.4.9.crate"
+      sha256 "64a4a911eed85daf18834cfaa86a79b7d266ff93ff5ba14005426219480ed662"
 
-      # Add OHOS support to socket2 crate (dep lacks target_env = "ohos")
-      Dir[File.join(ENV["CARGO_HOME"], "registry/src/**/socket2-*/src/sys/unix.rs")].each do |f|
-        inreplace f,
-          "target_env = \"musl\",\n            " \
-          "all(target_env = \"uclibc\", target_pointer_width = \"32\")",
-          "target_env = \"musl\",\n            " \
-          "target_env = \"ohos\",\n            " \
-          "all(target_env = \"uclibc\", target_pointer_width = \"32\")"
+      patch do
+        file "Patches/rathole/socket2-0.4.9-ohos.patch"
       end
     end
 
+    resource "socket2-0.5.4" do
+      url "https://static.crates.io/crates/socket2/socket2-0.5.4.crate"
+      sha256 "4031e820eb552adee9295814c0ced9e5cf38ddf1e8b7d566d6de8e2538ea989e"
+
+      patch do
+        file "Patches/rathole/socket2-0.5.4-ohos.patch"
+      end
+    end
+  end
+
+  def fetch
+    if OS.ohos?
+      # Stage the patched socket2 crates and mount them as path sources via
+      # [patch.crates-io], then re-resolve them here where network access is
+      # still allowed so the offline build picks them up.
+      resource("socket2-0.4.9").stage { (buildpath/"vendor/socket2-0.4.9").install Dir["*"] }
+      resource("socket2-0.5.4").stage { (buildpath/"vendor/socket2-0.5.4").install Dir["*"] }
+      File.write(buildpath/"Cargo.toml", <<~EOS, mode: "a")
+        [patch.crates-io]
+        socket2-04 = { path = "vendor/socket2-0.4.9", package = "socket2" }
+        socket2-05 = { path = "vendor/socket2-0.5.4", package = "socket2" }
+      EOS
+      system "cargo", "update", "--package", "socket2@0.4.9", "--precise", "0.4.9"
+      system "cargo", "update", "--package", "socket2@0.5.4", "--precise", "0.5.4"
+    end
+
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
+  def install
     system "cargo", "install", *std_cargo_args
   end
 
