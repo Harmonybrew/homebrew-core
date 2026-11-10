@@ -16,6 +16,10 @@ class Tnftp < Formula
     regex(/href=.*?tnftp[._-]v?(\d+(?:\.\d+)*)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf40006c37840f07f45430928e8050fb6cce196f20ca1b8f130eb9ece44287b7"
+  end
+
   # OHOS: libc aborts when a descriptor is wrapped twice with fdopen(3).
   if OS.ohos?
     patch do
