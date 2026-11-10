@@ -9,6 +9,10 @@ class Thefuck < Formula
   revision 2
   head "https://github.com/nvbn/thefuck.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "77e2d3608b74fc3f66a749725891ee64052d722e75ddafd09427c9ccf7ce2e80"
+  end
+
   # muslext supplies the utmpx accessors, which musl libc does not export.
   depends_on "muslext" if OS.ohos?
   depends_on "python@3.15"
