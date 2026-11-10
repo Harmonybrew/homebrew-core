@@ -6,6 +6,10 @@ class Dune < Formula
   license "MIT"
   head "https://github.com/ocaml/dune.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b8c5d0fe5c2141aafebe1d5b2b83300828debeb131a6a0ab4bb01c72c946667"
+  end
+
   depends_on "bzip2" => :build
   depends_on "ocaml" => [:build, :test]
 
