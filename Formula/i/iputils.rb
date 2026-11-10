@@ -4,24 +4,23 @@ class Iputils < Formula
   url "https://github.com/iputils/iputils/archive/refs/tags/20250605.tar.gz"
   sha256 "19e680c9eef8c079da4da37040b5f5453763205b4edfb1e2c114de77908927e4"
   license all_of: ["GPL-2.0-or-later", "BSD-3-Clause"]
+  revision 1
   head "https://github.com/iputils/iputils.git", branch: "master"
-
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "81ce4a05ca4c28dec7c0e4c8d8a19c22c51d7df7df8339e0a40647a9043075b1"
-  end
 
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "libxslt"
   depends_on :linux
+  # muslext supplies error.h/program_invocation_*, which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
 
   def install
-    # OHOS's musl-based libc doesn't provide glibc's program_invocation_short_name,
-    # which iputils_common.c's fallback error() and clockdiff.c reference.
     if OS.ohos?
-      inreplace "iputils_common.c", "program_invocation_short_name", '"iputils"'
-      inreplace "clockdiff.c", "program_invocation_short_name", '"iputils"'
+      # clockdiff.c and the fallback error() in iputils_common.c use the
+      # glibc program name variable.
+      ENV.append "CFLAGS", "-include muslext/program.h"
+      ENV.append "LDFLAGS", "-Wl,--no-as-needed -lmuslext"
+      ENV.append "LIBS", "-lmuslext"
     end
 
     args = %w[
