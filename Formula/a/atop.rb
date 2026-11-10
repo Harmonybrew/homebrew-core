@@ -7,6 +7,10 @@ class Atop < Formula
   revision 3
   head "https://github.com/Atoptool/atop.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a6d56d79da459254afb4fb043ec1c36d84d4168c5469891bc3eec1dbed857c0"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "glib"
   depends_on :linux
