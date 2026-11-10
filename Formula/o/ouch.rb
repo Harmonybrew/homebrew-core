@@ -4,6 +4,7 @@ class Ouch < Formula
   url "https://github.com/ouch-org/ouch/archive/refs/tags/0.8.3.tar.gz"
   sha256 "f695393cbbd89cf5a2095c32235e585a85432ccfb902c78d2a2e9787abbb439c"
   license "MIT"
+  revision 1
   head "https://github.com/ouch-org/ouch.git", branch: "main"
 
   # There can be a notable gap between when a version is tagged and a
@@ -12,10 +13,6 @@ class Ouch < Formula
   livecheck do
     url :stable
     strategy :github_latest
-  end
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "609a41a50bec4125658198c938ff4458d479be2aed6474c452b9aa7a4a4d56e4"
   end
 
   depends_on "cmake" => :build
@@ -29,27 +26,39 @@ class Ouch < Formula
     depends_on "zlib-ng-compat"
   end
 
+  if OS.ohos?
+    # unrar-ng-sys hard-codes libstdc++ for Linux targets in its FFI link
+    # attribute, but OHOS only provides libc++. Patch the crate source and mount
+    # it via [patch.crates-io] so the offline build uses the patched copy.
+    resource "unrar-ng-sys" do
+      url "https://static.crates.io/crates/unrar-ng-sys/unrar-ng-sys-0.7.6.crate"
+      sha256 "afa06861a15d69012d3c1035510e9ca416031ae37b6d27bb7e3ab1a2984e1230"
+    end
+  end
+
   deny_network_access!
 
   def fetch
+    if OS.ohos?
+      # Stage unrar-ng-sys as a path source in buildpath, then re-resolve it
+      # while network access is still allowed, so the offline build picks up
+      # the patched crate instead of the copy in the cargo cache.
+      resource("unrar-ng-sys").stage { (buildpath/"vendor/unrar-ng-sys").install Dir["*"] }
+      File.write(buildpath/"Cargo.toml", <<~EOS, mode: "a")
+        [patch.crates-io]
+        unrar-ng-sys = { path = "vendor/unrar-ng-sys" }
+      EOS
+      system "patch", "-p1", "-d", "vendor/unrar-ng-sys",
+             "-i", tap.path/"Patches/ouch/0001-ohos-unrar-ng-sys-libcxx.patch"
+      system "cargo", "update", "--package", "unrar-ng-sys@0.7.6", "--precise", "0.7.6"
+    end
+
     system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
     # for completion and manpage generation
     ENV["OUCH_ARTIFACTS_FOLDER"] = buildpath
-
-    if OS.ohos?
-      # unrar-ng-sys hard-codes libstdc++ for Linux targets in its FFI link
-      # attribute, but OHOS only provides libc++. Patch the dependency source
-      # in the cargo cache (populated by our fetch step) to link libc++.
-      cargo_home = ENV["CARGO_HOME"] || (HOMEBREW_CACHE/"cargo_cache")
-      unrar_sys = Pathname.glob("#{cargo_home}/registry/src/*/unrar-ng-sys-0.7.6").first
-      unrar_lib = unrar_sys/"src/lib.rs"
-      unless unrar_lib.read.include?('target_env = "ohos"')
-        system "patch", "-p1", "-d", unrar_sys, "-i", tap.path/"Patches/ouch/0001-ohos-unrar-ng-sys-libcxx.patch"
-      end
-    end
 
     system "cargo", "install", *std_cargo_args
 
