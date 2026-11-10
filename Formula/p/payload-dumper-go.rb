@@ -6,6 +6,10 @@ class PayloadDumperGo < Formula
   license "Apache-2.0"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "edd3280f3509e31f1f457f2f0aab4840dcc469e543e73e7d48002fc3f8badf3d"
+  end
+
   depends_on "go" => :build
   # muslext supplies qsort_r(3), which musl libc does not export.
   depends_on "muslext" if OS.ohos?
