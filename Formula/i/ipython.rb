@@ -9,6 +9,10 @@ class Ipython < Formula
   revision 2
   head "https://github.com/ipython/ipython.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3dbe2de0cc99591e20af8b95384be7a7b1d21ce554868f49c4dbb5aba9f4206c"
+  end
+
   # muslext supplies the utmpx accessors, which musl libc does not export.
   depends_on "muslext" if OS.ohos?
   depends_on "python@3.15"
