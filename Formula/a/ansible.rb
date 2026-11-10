@@ -10,6 +10,10 @@ class Ansible < Formula
   compatibility_version 7
   head "https://github.com/ansible/ansible.git", branch: "devel"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "504670185fe201d6c684603f9bd1c427e7d9e71bd3cfc642e08af7486689b3e1"
+  end
+
   # `pkgconf` and `rust` are for bcrypt
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
