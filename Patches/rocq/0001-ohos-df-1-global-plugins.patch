@@ -1,0 +1,18 @@
+diff --git a/dune b/dune
+--- a/dune
++++ b/dune
+@@ -2,11 +2,12 @@
+ (env
+  ; cf explanation for warning settings in configure.ml
+  (dev     (flags :standard -w +a-4-9-27-40..42-44-45-48-58-67-68-70 -warn-error +a \ -short-paths)
++          (ocamlopt_flags :standard -ccopt -Wl,-z,global)
+           (rocq (flags :standard -w +default)))
+  (release (flags :standard)
+-          (ocamlopt_flags :standard -O3 -unbox-closures))
++          (ocamlopt_flags :standard -O3 -unbox-closures -ccopt -Wl,-z,global))
+  (ireport (flags :standard -w -9-27+60-70)
+-          (ocamlopt_flags :standard -O3 -unbox-closures -inlining-report)))
++          (ocamlopt_flags :standard -O3 -unbox-closures -inlining-report -ccopt -Wl,-z,global)))
+ 
+ ; Information about flags for release mode:
+ ;
