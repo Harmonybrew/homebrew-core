@@ -4,6 +4,7 @@ class Dropbear < Formula
   url "https://matt.ucc.asn.au/dropbear/releases/dropbear-2026.94.tar.bz2"
   sha256 "e098034a843699200c8c977a991fff73159735bf795d5f72ef672c41a6b1ae81"
   license "MIT"
+  revision 1
 
   livecheck do
     url :homepage
@@ -11,7 +12,7 @@ class Dropbear < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c18ac43a10310607e4f1b4d6ee333fef0ad33bae17c5b2f1fdd1fe8a66edd097"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "35750d97e1e8c90d506b824eed006c66a07430862878c1f2740b00eddaa1334d"
   end
 
   head do
@@ -22,6 +23,9 @@ class Dropbear < Formula
   end
 
   uses_from_macos "libxcrypt"
+
+  # muslext supplies getpass(3) and getspnam(3), which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
 
   on_linux do
     depends_on "linux-pam"
@@ -51,25 +55,17 @@ class Dropbear < Formula
     end
 
     if OS.ohos?
-      # OpenHarmony's musl libc does not provide getpass()/getspnam(), so disable
-      # interactive password authentication and shadow password lookups.
-      (buildpath/"localoptions.h").write <<~EOS
-        #define DROPBEAR_CLI_PASSWORD_AUTH 0
-      EOS
-
-      system "./configure", "--prefix=#{prefix}",
-                            "--enable-pam",
-                            "--enable-zlib",
-                            "--enable-bundled-libtom",
-                            "--sysconfdir=#{etc}/dropbear",
-                            "--disable-shadow"
-    else
-      system "./configure", "--prefix=#{prefix}",
-                            "--enable-pam",
-                            "--enable-zlib",
-                            "--enable-bundled-libtom",
-                            "--sysconfdir=#{etc}/dropbear"
+      ENV.append "CFLAGS", "-include muslext/getpass.h"
+      ENV.append "CFLAGS", "-include muslext/shadow.h"
+      ENV.append "LDFLAGS", "-Wl,--no-as-needed -lmuslext"
+      ENV.append "LIBS", "-lmuslext"
     end
+
+    system "./configure", "--prefix=#{prefix}",
+                          "--enable-pam",
+                          "--enable-zlib",
+                          "--enable-bundled-libtom",
+                          "--sysconfdir=#{etc}/dropbear"
     system "make"
     system "make", "install"
   end
