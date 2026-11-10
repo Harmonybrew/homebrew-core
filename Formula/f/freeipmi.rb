@@ -5,13 +5,12 @@ class Freeipmi < Formula
   mirror "https://ftp.gnu.org/gnu/freeipmi/freeipmi-1.6.20.tar.gz"
   sha256 "9cc644530ee629ffb94d6fd209e7cb4a8b8ae6677f89d2dc461efed9b2e709f2"
   license "GPL-3.0-or-later"
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f42316dd01248cd16b76707fc329beaff7900e289b75f53564641c67d1b7b572"
-  end
+  revision 1
 
   depends_on "texinfo" => :build
   depends_on "libgcrypt"
+  # muslext supplies getpass(3), which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
 
   on_macos do
     depends_on "argp-standalone"
@@ -26,23 +25,21 @@ class Freeipmi < Formula
 
   deny_network_access!
 
-  if OS.ohos?
-    # OHOS libc has no getpass() prototype and the SDK link stub omits the
-    # symbol, so provide a termios-based fallback for the bundled tools.
-    patch do
-      file "Patches/freeipmi/0001-ohos-getpass-fallback.patch"
-    end
-  end
-
   def install
     # Fix compile with newer Clang
     ENV.append_to_cflags "-Wno-implicit-function-declaration" if DevelopmentTools.clang_build_version >= 1403
 
     if OS.ohos?
-      # OHOS has no argp, so FreeIPMI builds its bundled glibc argp sources.
-      # Those use GNU89-style "extern inline" definitions that clash with
-      # clang's default C99 inline semantics.
+      # FreeIPMI builds its bundled glibc argp sources. Those use GNU89-style
+      # "extern inline" definitions that clash with clang's default C99 inline
+      # semantics.
       ENV.append_to_cflags "-fgnu89-inline"
+
+      # Only the narrow getpass(3) declaration is needed; do not force-include
+      # the muslext umbrella header.
+      ENV.append "CFLAGS", "-include muslext/getpass.h"
+      ENV.append "LDFLAGS", "-Wl,--no-as-needed -lmuslext"
+      ENV.append "LIBS", "-lmuslext"
     end
 
     # Hardcode CPP_FOR_BUILD to work around cpp shim issue:
