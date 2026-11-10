@@ -9,6 +9,10 @@ class Pwntools < Formula
   revision 2
   head "https://github.com/Gallopsled/pwntools.git", branch: "dev"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0f83fbb123f1247b64cad55ff8f0cdcca9cd4547503f4cdea24b6b2b6b8e90b"
+  end
+
   # `pkgconf` and `rust` are for bcrypt
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
