@@ -9,6 +9,10 @@ class Gruyere < Formula
   revision 2
   head "https://github.com/savannahostrowski/gruyere.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ea93a4b544d2da1bd9418b733a5081e5a6c1f58ba6bcd0b97adb92d95ae9b78"
+  end
+
   # muslext supplies the utmpx accessors, which musl libc does not export.
   depends_on "muslext" if OS.ohos?
   depends_on "python@3.15"
