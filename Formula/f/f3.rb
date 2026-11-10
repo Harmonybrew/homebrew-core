@@ -4,12 +4,11 @@ class F3 < Formula
   url "https://github.com/AltraMayor/f3/archive/refs/tags/v10.0.tar.gz"
   sha256 "ce54275b7793f97391583ede33c1d87590901d8da20cce604b1f07a029aefc67"
   license "GPL-3.0-only"
-  revision 1
+  revision 2
   head "https://github.com/AltraMayor/f3.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "48cba3c8ad27cd233084afd1cedff60678cd405d1e79fa6554674e9c31da0af1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aeae51b9d3c14d3bfbb550c9e00d904bdaae598a03304eb6412463e25b6ff192"
   end
 
   on_macos do
@@ -17,19 +16,19 @@ class F3 < Formula
   end
 
   if OS.ohos?
-    # muslext supplies argp; gettext provides libintl.
+    # OHOS has no argp in libc; use the standalone implementation.
+    depends_on "argp-standalone"
     depends_on "gettext"
-    depends_on "muslext"
   end
 
   def install
     args = []
-    args << "ARGP=#{formula_opt_prefix("argp-standalone")}" if OS.mac?
+    args << "ARGP=#{formula_opt_prefix("argp-standalone")}" if OS.mac? || OS.ohos?
     if OS.ohos?
       # The Makefile treats Linux as glibc and skips ARGP, so force its
-      # non-glibc branch and link muslext instead.
+      # non-glibc branch and link the standalone argp.
       args << "OS=OHOS"
-      args << "LDFLAGS=-lmuslext"
+      args << "LDFLAGS=-largp -lintl"
     end
     system "make", "all", *args
     bin.install %w[build/f3read build/f3write]
