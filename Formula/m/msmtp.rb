@@ -11,6 +11,10 @@ class Msmtp < Formula
     regex(/href=.*?msmtp[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd1281e058ece8e1b7525142c4d422101c044498feb2a32db1d016c0e6f249b7"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "gnutls"
   depends_on "libidn2"
