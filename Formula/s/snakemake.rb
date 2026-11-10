@@ -6,17 +6,19 @@ class Snakemake < Formula
   url "https://files.pythonhosted.org/packages/59/e5/61deb0378bcb5b974f3348292b9397fc2f5a28f8ccb22e1a756c8a3c78aa/snakemake-9.27.1.tar.gz"
   sha256 "f772714bb4133f836f0b5c3124ed70ef954c223aa034d6fcaf0282a4bbb98a5e"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/snakemake/snakemake.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "220e1eb218b3ef2cae87c7862d8e84d4fc75858ded8411302420dbbb1431276f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0e0f315139f3ead923ee307abd537cafc7e541dcee2843a49c8607a6c3ba2ea"
   end
 
   depends_on "rust" => :build # for appdirs
   depends_on "cbc"
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
+  # muslext supplies the utmpx accessors, which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.15"
   depends_on "rpds-py" => :no_linkage
@@ -141,13 +143,6 @@ class Snakemake < Formula
   resource "psutil" do
     url "https://files.pythonhosted.org/packages/aa/c6/d1ddf4abb55e93cebc4f2ed8b5d6dbad109ecb8d63748dd2b20ab5e57ebe/psutil-7.2.2.tar.gz"
     sha256 "0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372"
-
-    # OHOS's musl libc only exports the legacy utmp API, not the utmpx family.
-    if OS.ohos?
-      patch do
-        file "Patches/psutil/7.2.2-ohos-utmp.patch"
-      end
-    end
   end
 
   resource "pulp" do
@@ -256,7 +251,19 @@ class Snakemake < Formula
   end
 
   def install
-    venv = virtualenv_install_with_resources
+    if OS.ohos?
+      without = %w[psutil]
+      venv = virtualenv_install_with_resources(without:)
+      with_env(
+        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/muslext.h",
+        "LDFLAGS"  => "#{ENV["LDFLAGS"]} -Wl,--no-as-needed -lmuslext",
+        "LDSHARED" => "#{ENV.cc} -shared",
+      ) do
+        venv.pip_install resource("psutil")
+      end
+    else
+      venv = virtualenv_install_with_resources
+    end
     rm_r(venv.site_packages/"pulp/solverdir/cbc")
   end
 
