@@ -6,14 +6,16 @@ class Borgmatic < Formula
   url "https://files.pythonhosted.org/packages/d9/6e/76e1bff53c336ad7d5698fa4abf948faf2d820e9f5c2b99917a14268a9a9/borgmatic-2.2.0.tar.gz"
   sha256 "2f3a1e8f697b267e64fac9aaec628e68f89075854807436956c64d3b8542af3b"
   license "GPL-3.0-or-later"
-  revision 1
+  revision 2
   head "https://projects.torsion.org/borgmatic-collective/borgmatic.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a32020be236aec831f54ac4f6dee5a8f3c7940b9167259bba02b6856ebbdfe0b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "41f52a3aee4f072a74e132dd26298bd96c7c48ef23af894c363893ccbb017a09"
   end
 
   depends_on "certifi" => :no_linkage
+  # muslext supplies the utmpx accessors, which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
   depends_on "python@3.15"
   depends_on "rpds-py" => :no_linkage
 
@@ -52,13 +54,6 @@ class Borgmatic < Formula
   resource "psutil" do
     url "https://files.pythonhosted.org/packages/aa/c6/d1ddf4abb55e93cebc4f2ed8b5d6dbad109ecb8d63748dd2b20ab5e57ebe/psutil-7.2.2.tar.gz"
     sha256 "0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372"
-
-    # OHOS's musl libc only exports the legacy utmp API, not the utmpx family.
-    if OS.ohos?
-      patch do
-        file "Patches/psutil/7.2.2-ohos-utmp.patch"
-      end
-    end
   end
 
   resource "referencing" do
@@ -82,7 +77,19 @@ class Borgmatic < Formula
   end
 
   def install
-    virtualenv_install_with_resources
+    if OS.ohos?
+      without = %w[psutil]
+      venv = virtualenv_install_with_resources(without:)
+      with_env(
+        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/muslext.h",
+        "LDFLAGS"  => "#{ENV["LDFLAGS"]} -Wl,--no-as-needed -lmuslext",
+        "LDSHARED" => "#{ENV.cc} -shared",
+      ) do
+        venv.pip_install resource("psutil")
+      end
+    else
+      virtualenv_install_with_resources
+    end
   end
 
   test do
