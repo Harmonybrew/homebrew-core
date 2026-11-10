@@ -13,6 +13,10 @@ class Libressl < Formula
     regex(/latest stable release is (\d+(?:\.\d+)+)/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e984eb052b4fe354c9c43116ac1c65dfdbb64faf76d89d96e226260ebfa23205"
+  end
+
   head do
     url "https://github.com/libressl/portable.git", branch: "master"
 
