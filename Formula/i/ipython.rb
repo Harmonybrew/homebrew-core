@@ -6,13 +6,15 @@ class Ipython < Formula
   url "https://files.pythonhosted.org/packages/b9/32/99451b1283ec5d92ad77073f12e1c667dc10775384d8f15c2914207149dd/ipython-9.17.1.tar.gz"
   sha256 "8919be8c27f20a6f4423145028063f6637b42a03ce57665bb12015ee1f073529"
   license "BSD-3-Clause"
-  revision 1
+  revision 2
   head "https://github.com/ipython/ipython.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e752968f3194ceabd85ff8ff5460ffcabbf9e5969972c8c702d3b72c18682d46"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3dbe2de0cc99591e20af8b95384be7a7b1d21ce554868f49c4dbb5aba9f4206c"
   end
 
+  # muslext supplies the utmpx accessors, which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
   depends_on "python@3.15"
 
   resource "asttokens" do
@@ -58,13 +60,6 @@ class Ipython < Formula
   resource "psutil" do
     url "https://files.pythonhosted.org/packages/aa/c6/d1ddf4abb55e93cebc4f2ed8b5d6dbad109ecb8d63748dd2b20ab5e57ebe/psutil-7.2.2.tar.gz"
     sha256 "0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372"
-
-    # OHOS's musl libc only exports the legacy utmp API, not the utmpx family.
-    if OS.ohos?
-      patch do
-        file "Patches/psutil/7.2.2-ohos-utmp.patch"
-      end
-    end
   end
 
   resource "ptyprocess" do
@@ -98,7 +93,19 @@ class Ipython < Formula
   end
 
   def install
-    venv = virtualenv_install_with_resources
+    if OS.ohos?
+      without = %w[psutil]
+      venv = virtualenv_install_with_resources(without:)
+      with_env(
+        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/muslext.h",
+        "LDFLAGS"  => "#{ENV["LDFLAGS"]} -Wl,--no-as-needed -lmuslext",
+        "LDSHARED" => "#{ENV.cc} -shared",
+      ) do
+        venv.pip_install resource("psutil")
+      end
+    else
+      venv = virtualenv_install_with_resources
+    end
 
     # Build an `:all` bottle
     inreplace venv.site_packages/"IPython/core/application.py", "/usr/local", HOMEBREW_PREFIX
