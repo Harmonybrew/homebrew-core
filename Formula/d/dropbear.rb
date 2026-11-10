@@ -11,6 +11,10 @@ class Dropbear < Formula
     regex(/href=.*?dropbear[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "35750d97e1e8c90d506b824eed006c66a07430862878c1f2740b00eddaa1334d"
+  end
+
   head do
     url "https://github.com/mkj/dropbear.git", branch: "main"
 
