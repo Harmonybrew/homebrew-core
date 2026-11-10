@@ -17,6 +17,10 @@ class Elfutils < Formula
     regex(%r{href=(?:["']?v?(\d+(?:\.\d+)+)/?["' >]|.*?elfutils[._-]v?(\d+(?:\.\d+)+)\.t)}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e3a069b19562b17e9f43a9979e4506ad719ed4d7234070883fc5a90548eb568c"
+  end
+
   depends_on "m4" => :build
   depends_on "pkgconf" => :build
   depends_on "bzip2"
