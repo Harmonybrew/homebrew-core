@@ -11,6 +11,10 @@ class Tofrodos < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0ae66236daedcf362cef193b04ea170567a7d1978cf10ef335cc1ae8965f63a"
+  end
+
   # muslext supplies fts(3), which musl libc does not export.
   depends_on "muslext" if OS.ohos?
 
