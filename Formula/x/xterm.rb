@@ -5,15 +5,12 @@ class Xterm < Formula
   mirror "https://deb.debian.org/debian/pool/main/x/xterm/xterm_412.orig.tar.gz"
   sha256 "b48bc780c1cbc14f6d89269f7e593712af6095876960d650be28b55e5dad65a6"
   license all_of: ["X11", "HPND"]
+  revision 1
   compatibility_version 1
 
   livecheck do
     url "https://invisible-mirror.net/archives/xterm/"
     regex(/href=.*?xterm[._-]v?(\d+(?:\.\d+)*)\.t/i)
-  end
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "132e8c58a4bec55dad61cd8648aecc0985987e7021f47ee5331d6657ce2b21ff"
   end
 
   depends_on "pkgconf" => :build
@@ -28,6 +25,8 @@ class Xterm < Formula
   depends_on "libxmu"
   depends_on "libxpm"
   depends_on "libxt"
+  # muslext supplies the utmpx accessors, which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
 
   uses_from_macos "ncurses"
 
@@ -35,13 +34,12 @@ class Xterm < Formula
 
   def install
     if OS.ohos?
-      # OHOS exposes only the legacy SYSV utmp entry points, so xterm's
-      # configure probes fail and the utmpx-based sources do not compile.
-      # There is no utmp accounting service on OHOS, so disable utmp logging.
-      system "./configure", "--disable-silent-rules", "cf_cv_have_utmp=no", *std_configure_args
-    else
-      system "./configure", "--disable-silent-rules", *std_configure_args
+      ENV.append "CFLAGS", "-include muslext/utmpx.h"
+      ENV.append "LDFLAGS", "-Wl,--no-as-needed -lmuslext"
+      ENV.append "LIBS", "-lmuslext"
     end
+
+    system "./configure", "--disable-silent-rules", *std_configure_args
     system "make", "install"
   end
 
