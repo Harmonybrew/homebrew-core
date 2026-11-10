@@ -4,6 +4,7 @@ class Tofrodos < Formula
   url "https://github.com/ChristopherHeng/tofrodos/archive/refs/tags/3.0.0.tar.gz"
   sha256 "3c2e14a33d704b48cde344540095a09e696f6b7907169ae6f2ff78ab54ad6f8d"
   license "GPL-2.0-only"
+  revision 1
 
   livecheck do
     url :stable
@@ -11,21 +12,25 @@ class Tofrodos < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "82ea1cf8e3f73aecc9dffba9d6c5feb3458476d652b7c4e411e7a545933814f9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0ae66236daedcf362cef193b04ea170567a7d1978cf10ef335cc1ae8965f63a"
   end
 
-  if OS.ohos?
-    # OHOS is musl-based and has no <fts.h>; use a POSIX directory walker
-    # instead of adding an external fts implementation.
-    patch do
-      file "Patches/tofrodos/0001-use-posix-directory-walker.patch"
-    end
-  end
+  # muslext supplies fts(3), which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
 
   def install
+    if OS.ohos?
+      ENV.append "LDFLAGS", "-Wl,--no-as-needed -lmuslext"
+      ENV.append "LIBS", "-lmuslext"
+    end
+
     mkdir_p [bin, man1]
 
-    system "make", "-f", "makefile.gcc", "all"
+    if OS.ohos?
+      system "make", "-f", "makefile.gcc", "LDFLAGS=#{ENV["LDFLAGS"]}", "all"
+    else
+      system "make", "-f", "makefile.gcc", "all"
+    end
     system "make", "-f", "makefile.gcc", "BINDIR=#{bin}", "MANDIR=#{man1}", "install"
   end
 
