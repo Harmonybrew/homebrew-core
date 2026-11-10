@@ -6,10 +6,10 @@ class Fdroidserver < Formula
   url "https://files.pythonhosted.org/packages/f4/d8/7beac4add64c4b3d03dac01a073dc7c6beb69a7adbd4215bc8def3075d46/fdroidserver-2.4.5.tar.gz"
   sha256 "f9b52646264c732678e32e37e23a995db20cc61d45622dda5830ce23255547f4"
   license "AGPL-3.0-or-later"
-  revision 1
+  revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "99731844d9c7ef39e19a8d7ea893ea29a2dc065003a270dde5f7f332d24e0f99"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f60a5ee6ca6f2984a9c91502fc9a29239fb056240ef1d607828e8102779a19c"
   end
 
   # `pkgconf` and `rust` are for bcrypt
@@ -24,6 +24,8 @@ class Fdroidserver < Formula
   depends_on "libmagic" => :no_linkage # obviates the need for puremagic
   depends_on "libsodium" # for pynacl
   depends_on "libyaml"
+  # muslext supplies the utmpx accessors, which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
   depends_on "numpy"
   depends_on "pillow" => :no_linkage
   depends_on "python@3.15"
@@ -246,13 +248,6 @@ class Fdroidserver < Formula
   resource "psutil" do
     url "https://files.pythonhosted.org/packages/aa/c6/d1ddf4abb55e93cebc4f2ed8b5d6dbad109ecb8d63748dd2b20ab5e57ebe/psutil-7.2.2.tar.gz"
     sha256 "0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372"
-
-    # OHOS's musl libc only exports the legacy utmp API, not the utmpx family.
-    if OS.ohos?
-      patch do
-        file "Patches/psutil/7.2.2-ohos-utmp.patch"
-      end
-    end
   end
 
   resource "ptyprocess" do
@@ -376,9 +371,20 @@ class Fdroidserver < Formula
 
   def install
     without = ["greenlet"] unless OS.linux?
+    without = Array(without)
+    without << "psutil" if OS.ohos?
 
     ENV["SETUPTOOLS_SCM_PRETEND_VERSION_FOR_PYTHON_VAGRANT"] = version
-    virtualenv_install_with_resources(without:)
+    venv = virtualenv_install_with_resources(without:)
+    if OS.ohos?
+      with_env(
+        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/muslext.h",
+        "LDFLAGS"  => "#{ENV["LDFLAGS"]} -Wl,--no-as-needed -lmuslext",
+        "LDSHARED" => "#{ENV.cc} -shared",
+      ) do
+        venv.pip_install resource("psutil")
+      end
+    end
 
     bash_completion.install "completion/bash-completion" => "fdroid"
     doc.install "examples"
