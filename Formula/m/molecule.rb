@@ -6,16 +6,14 @@ class Molecule < Formula
   url "https://files.pythonhosted.org/packages/ea/86/6f3b9af840bea4296746db9ebfe6809f7848bb68e0dac7ac639879b72d6a/molecule-26.10.0.tar.gz"
   sha256 "32533aaba78c29eed80bcaab5d03ff63fe48b8f43071cf77953f391e0732d439"
   license "MIT"
-  revision 1
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae30ab7b08c072eccbae8dd66686f8a4b1bd84adafe67b22dbe09147d79fff0d"
-  end
+  revision 2
 
   depends_on "ansible"
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "libyaml"
+  # muslext supplies the utmpx accessors, which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
   depends_on "python@3.15"
   depends_on "rpds-py" => :no_linkage
 
@@ -194,13 +192,6 @@ class Molecule < Formula
   resource "psutil" do
     url "https://files.pythonhosted.org/packages/aa/c6/d1ddf4abb55e93cebc4f2ed8b5d6dbad109ecb8d63748dd2b20ab5e57ebe/psutil-7.2.2.tar.gz"
     sha256 "0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372"
-
-    # OHOS's musl libc only exports the legacy utmp API, not the utmpx family.
-    if OS.ohos?
-      patch do
-        file "Patches/psutil/7.2.2-ohos-utmp.patch"
-      end
-    end
   end
 
   resource "pyasn1" do
@@ -286,7 +277,17 @@ class Molecule < Formula
   def install
     without = ["enrich", "python-vagrant"]
     without += ["distro", "selinux"] unless OS.linux?
+    without << "psutil" if OS.ohos?
     venv = virtualenv_install_with_resources(without:)
+    if OS.ohos?
+      with_env(
+        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/muslext.h",
+        "LDFLAGS"  => "#{ENV["LDFLAGS"]} -Wl,--no-as-needed -lmuslext",
+        "LDSHARED" => "#{ENV.cc} -shared",
+      ) do
+        venv.pip_install resource("psutil")
+      end
+    end
 
     # Drop `pkg_resources`-based build dep, https://github.com/pycontribs/enrich/pull/45
     resource("enrich").stage do
