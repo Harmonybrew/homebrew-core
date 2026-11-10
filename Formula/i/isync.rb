@@ -4,9 +4,10 @@ class Isync < Formula
   url "https://downloads.sourceforge.net/project/isync/isync/1.5.1/isync-1.5.1.tar.gz"
   sha256 "28cc90288036aa5b6f5307bfc7178a397799003b96f7fd6e4bd2478265bb22fa"
   license "GPL-2.0-or-later"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "62ca6c64e537fa0a991383e27d2ae3e1f70b2a77285d16214137a498f780a7f8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f6b34a64dc6dc2effdf023205f1b832ab016c25a78af0a472256b816c4670b5"
   end
 
   head do
@@ -16,20 +17,14 @@ class Isync < Formula
   end
 
   depends_on "berkeley-db@5"
+  # muslext supplies getpass(3), which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
   depends_on "openssl@4"
 
   uses_from_macos "cyrus-sasl"
 
   on_linux do
     depends_on "zlib-ng-compat"
-  end
-
-  # OHOS: OpenHarmony's musl libc does not provide getpass(3), so add a
-  # small terminal-based implementation for the password prompt.
-  if OS.ohos?
-    patch do
-      file "Patches/isync/0001-ohos-getpass.patch"
-    end
   end
 
   # Backport fix for OpenSSL 4
@@ -44,6 +39,12 @@ class Isync < Formula
   deny_network_access!
 
   def install
+    if OS.ohos?
+      ENV.append "CFLAGS", "-include muslext/getpass.h"
+      ENV.append "LDFLAGS", "-Wl,--no-as-needed -lmuslext"
+      ENV.append "LIBS", "-lmuslext"
+    end
+
     system "./autogen.sh" if build.head?
     system "./configure", "--disable-silent-rules", *std_configure_args
     system "make", "install"
