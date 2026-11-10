@@ -6,6 +6,10 @@ class Sonic < Formula
   license "MPL-2.0"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "439d4f861a498786cce236f53eb874c901edd0415d890fea35b8c32f2fcbb18c"
+  end
+
   depends_on "rust" => :build
   # muslext supplies qsort_r(3), which musl libc does not export.
   depends_on "muslext" if OS.ohos?
