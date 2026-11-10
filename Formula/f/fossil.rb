@@ -12,6 +12,10 @@ class Fossil < Formula
     regex(/"title":\s*?"Version (\d+(?:\.\d+)+)\s*?\(/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d842059cb985efac8936905e3f46ee3902e769f058f8c12207317192b7d179ac"
+  end
+
   # muslext supplies getpass(3), which musl libc does not export.
   depends_on "muslext" if OS.ohos?
   depends_on "openssl@4"
