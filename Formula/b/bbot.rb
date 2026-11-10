@@ -6,11 +6,11 @@ class Bbot < Formula
   url "https://files.pythonhosted.org/packages/78/3c/d75416669c46b2731f7207545efd0eb54037b1ca5e1e68dd1dd9118bef73/bbot-3.0.2.tar.gz"
   sha256 "92bd672b306d500d8b24787ee3750ff0317a347b66322b21dae4323afcf11c45"
   license "AGPL-3.0-only"
-  revision 1
+  revision 2
   head "https://github.com/blacklanternsecurity/bbot.git", branch: "stable"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c94e619a62c90a29774fe971496c53a9db5cae5a1d94f03ffabf1690bc91a120"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "049cbd8e8eb655b37824b7c0670f6c67cd4c818b3f64bd07d3c5d372420c2e0e"
   end
 
   depends_on "cmake" => :build
@@ -21,6 +21,8 @@ class Bbot < Formula
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "libyaml"
+  # muslext supplies the utmpx accessors, which musl libc does not export.
+  depends_on "muslext" if OS.ohos?
   depends_on "openssl@4"
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.14"
@@ -167,13 +169,6 @@ class Bbot < Formula
   resource "psutil" do
     url "https://files.pythonhosted.org/packages/aa/c6/d1ddf4abb55e93cebc4f2ed8b5d6dbad109ecb8d63748dd2b20ab5e57ebe/psutil-7.2.2.tar.gz"
     sha256 "0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372"
-
-    # OHOS's musl libc only exports the legacy utmp API, not the utmpx family.
-    if OS.ohos?
-      patch do
-        file "Patches/psutil/7.2.2-ohos-utmp.patch"
-      end
-    end
   end
 
   resource "ptyprocess" do
@@ -349,7 +344,19 @@ class Bbot < Formula
     ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
     ENV["XXHASH_LINK_SO"] = "1"
 
-    venv = virtualenv_install_with_resources without: %w[yara-python zstandard]
+    if OS.ohos?
+      without = %w[yara-python zstandard psutil]
+      venv = virtualenv_install_with_resources(without:)
+      with_env(
+        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/muslext.h",
+        "LDFLAGS"  => "#{ENV["LDFLAGS"]} -Wl,--no-as-needed -lmuslext",
+        "LDSHARED" => "#{ENV.cc} -shared",
+      ) do
+        venv.pip_install resource("psutil")
+      end
+    else
+      venv = virtualenv_install_with_resources without: %w[yara-python zstandard]
+    end
 
     resource("yara-python").stage do
       inreplace "setup.py", "self.dynamic_linking = None", "self.dynamic_linking = True"
