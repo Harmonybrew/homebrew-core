@@ -11,6 +11,10 @@ class Jaq < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f30b76e62c1578ea44d2c45f8b6e64554551c801a369bb702bd30c1dee12bbfb"
+  end
+
   depends_on "rust" => :build
 
   if OS.ohos?
