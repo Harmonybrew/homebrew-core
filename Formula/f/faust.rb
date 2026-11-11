@@ -4,6 +4,7 @@ class Faust < Formula
   url "https://github.com/grame-cncm/faust/releases/download/2.88.0/faust-2.88.0.tar.gz"
   sha256 "e4e175cf236924b5b7d4784cbb8c50cc01e211159e169655dd9e6d8f92b871d9"
   license "GPL-2.0-or-later"
+  revision 1
 
   # Upstream creates releases that use a stable tag (e.g., `v1.2.3`) but are
   # labeled as "pre-release" on GitHub before the version is released, so it's
@@ -14,8 +15,7 @@ class Faust < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d5863c527eda2a37809681e0334470afe6423e1a70163e8ce434da492310c52"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e80f350de562e8a62af84cf45bfb506f345867d3f7763253528c2d6831a5da50"
   end
 
   depends_on "cmake" => :build
@@ -36,12 +36,12 @@ class Faust < Formula
 
   def install
     if OS.ohos?
-      # llvm provides the target libc++_shared.so; keep a private copy so the
-      # installed faust does not depend on the build-only llvm runtime.
+      # Copy the target libc++ runtime next to faust so its binaries and
+      # plug-ins find a stable libc++_shared.so without an RPATH into llvm's
+      # opt directory.
       libcxx_runtime = lib/"faust"
       libcxx_runtime.mkpath
       libcxx_shared = formula_opt_prefix("llvm")/"lib/aarch64-linux-ohos/libc++_shared.so"
-      odie "llvm is missing libc++_shared.so" unless libcxx_shared.exist?
       cp libcxx_shared, libcxx_runtime/"libc++_shared.so"
 
       ENV.append "LDFLAGS",
