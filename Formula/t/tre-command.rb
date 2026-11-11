@@ -7,6 +7,10 @@ class TreCommand < Formula
   revision 1
   head "https://github.com/dduan/tre.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "265b109389bd4dd7d52f74e2d100ed93d219908d0d438f65ab61a3d6ead1f6f3"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
