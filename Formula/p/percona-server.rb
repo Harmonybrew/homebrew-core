@@ -22,6 +22,10 @@ class PerconaServer < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "638dcf85800d0476a09a448b5a3c2015dfd4566993e7ac5e454b0965df287d00"
+  end
+
   depends_on "bison" => :build
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
