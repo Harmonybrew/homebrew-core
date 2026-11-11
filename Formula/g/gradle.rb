@@ -11,6 +11,10 @@ class Gradle < Formula
     regex(/href=.*?gradle[._-]v?(\d+(?:\.\d+)+)-all\.(?:zip|t)/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e12ee22922821d78eb51cbf0d8ac8ad5d0f89f80b8527fe3373ffa55f9d3f14c"
+  end
+
   # OHOS ships toybox xargs; Gradle launchers need GNU xargs
   depends_on "findutils" if OS.ohos?
   depends_on "gradle-completion"
