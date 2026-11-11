@@ -7,7 +7,8 @@ class Opensearch < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e3cab8eda41fc5bf3f416a883b1ecd648e139537d873a834be8558069b11b5c8"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b5d7b8fdafc9518b65bab93cb01c01a354dbd48ec94f2141638d1dce27b1d5ca"
   end
 
   # TODO: Use the vendored Gradle wrapper until its minor version matches Homebrew's `gradle`.
