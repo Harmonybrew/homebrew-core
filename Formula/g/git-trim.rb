@@ -7,6 +7,10 @@ class GitTrim < Formula
   license "MIT"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2bbc6e52d8959e96207c70d6fa5d118e74ebf7a8218ff5dae7d808d11ec5a3ca"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "libssh2"
