@@ -35,7 +35,8 @@ class Manticoresearch < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d178daf6f5b8b557f5d2e7bfeee9163f3f13516bcbda9ee0bb66adcfdf37a4fe"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d67f298d529041fce980ddd4a1f0ccb494befa7b6bd63fb5c114b0f11cceda22"
   end
 
   depends_on "cmake" => :build
@@ -130,13 +131,10 @@ class Manticoresearch < Formula
     (var/"manticore/data").mkpath
   end
 
-  # `brew services` is unavailable on OpenHarmony, so keep the upstream service block off OHOS.
-  unless OS.ohos?
-    service do
-      run [opt_bin/"searchd", "--config", etc/"manticoresearch/manticore.conf", "--nodetach"]
-      keep_alive false
-      working_dir HOMEBREW_PREFIX
-    end
+  service do
+    run [opt_bin/"searchd", "--config", etc/"manticoresearch/manticore.conf", "--nodetach"]
+    keep_alive false
+    working_dir HOMEBREW_PREFIX
   end
 
   test do
