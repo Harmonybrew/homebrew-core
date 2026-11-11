@@ -5,9 +5,10 @@ class GitTrim < Formula
       tag:      "v0.4.4",
       revision: "1f39d85ddb242e9933fba9faaecd6f423f2b6a5b"
   license "MIT"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f280c1e5be9203291ba56854c731822c35f43657e0ad06336b4ebf4f51c066f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2bbc6e52d8959e96207c70d6fa5d118e74ebf7a8218ff5dae7d808d11ec5a3ca"
   end
 
   depends_on "pkgconf" => :build
@@ -22,18 +23,12 @@ class GitTrim < Formula
   # Update to openssl-sys 0.9.114 for minimum needed to use OpenSSL 4
   patch :DATA
 
-  if OS.ohos?
-    # OpenHarmony: the OHOS Rust targets use target_env="ohos", which the libc
-    # version pinned by upstream (0.2.138) does not support. Update the
-    # lockfile to a libc release that provides the OHOS definitions.
-    patch do
-      file "Patches/git-trim/0001-ohos-libc.patch"
-    end
-  end
-
   allow_network_access! :test
 
   def fetch
+    if OS.ohos?
+      system "cargo", "update", "--package", "libc", "--precise", "0.2.191"
+    end
     system "cargo", "fetch", *std_cargo_fetch_args
   end
 
