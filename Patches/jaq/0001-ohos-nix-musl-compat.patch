@@ -1,0 +1,140 @@
+diff -ruN nix-0.27.1/src/fcntl.rs nix-0.27.1-ohos/src/fcntl.rs
+--- nix-0.27.1/src/fcntl.rs	2026-10-29 22:58:39.126139458 +0000
++++ nix-0.27.1-ohos/src/fcntl.rs	2026-10-29 22:58:39.144139753 +0000
+@@ -115,7 +115,7 @@
+         #[cfg(any(target_os = "dragonfly",
+                   target_os = "freebsd",
+                   target_os = "ios",
+-                  all(target_os = "linux", not(target_env = "musl")),
++                  all(target_os = "linux", not(target_env = "musl"), not(target_env = "ohos")),
+                   target_os = "macos",
+                   target_os = "netbsd",
+                   target_os = "openbsd",
+diff -ruN nix-0.27.1/src/sys/ioctl/linux.rs nix-0.27.1-ohos/src/sys/ioctl/linux.rs
+--- nix-0.27.1/src/sys/ioctl/linux.rs	2026-10-29 22:58:39.129139507 +0000
++++ nix-0.27.1-ohos/src/sys/ioctl/linux.rs	2026-10-29 22:58:39.146139786 +0000
+@@ -1,10 +1,10 @@
+ use cfg_if::cfg_if;
+ 
+ /// The datatype used for the ioctl number
+-#[cfg(any(target_os = "android", target_env = "musl"))]
++#[cfg(any(target_os = "android", target_env = "musl", target_env = "ohos"))]
+ #[doc(hidden)]
+ pub type ioctl_num_type = ::libc::c_int;
+-#[cfg(not(any(target_os = "android", target_env = "musl")))]
++#[cfg(not(any(target_os = "android", target_env = "musl", target_env = "ohos")))]
+ #[doc(hidden)]
+ pub type ioctl_num_type = ::libc::c_ulong;
+ /// The datatype used for the 3rd argument
+diff -ruN nix-0.27.1/src/sys/statfs.rs nix-0.27.1-ohos/src/sys/statfs.rs
+--- nix-0.27.1/src/sys/statfs.rs	2026-10-29 22:58:39.132139557 +0000
++++ nix-0.27.1-ohos/src/sys/statfs.rs	2026-10-29 22:58:39.148139819 +0000
+@@ -66,6 +66,8 @@
+ type fs_type_t = libc::c_uint;
+ #[cfg(all(target_os = "linux", target_env = "musl"))]
+ type fs_type_t = libc::c_ulong;
++#[cfg(all(target_os = "linux", target_env = "ohos"))]
++type fs_type_t = libc::c_ulong;
+ #[cfg(all(target_os = "linux", target_env = "uclibc"))]
+ type fs_type_t = libc::c_int;
+ #[cfg(all(
+@@ -73,6 +75,7 @@
+     not(any(
+         target_arch = "s390x",
+         target_env = "musl",
++        target_env = "ohos",
+         target_env = "uclibc"
+     ))
+ ))]
+@@ -84,9 +87,10 @@
+     target_os = "android",
+     all(target_os = "linux", target_arch = "s390x"),
+     all(target_os = "linux", target_env = "musl"),
++    all(target_os = "linux", target_env = "ohos"),
+     all(
+         target_os = "linux",
+-        not(any(target_arch = "s390x", target_env = "musl"))
++        not(any(target_arch = "s390x", target_env = "musl", target_env = "ohos"))
+     ),
+ ))]
+ #[derive(Eq, Copy, Clone, PartialEq, Debug)]
+@@ -292,7 +296,8 @@
+ pub const NSFS_MAGIC: FsType = FsType(libc::NSFS_MAGIC as fs_type_t);
+ #[cfg(all(
+     any(target_os = "linux", target_os = "android"),
+-    not(target_env = "musl")
++    not(target_env = "musl"),
++    not(target_env = "ohos")
+ ))]
+ #[allow(missing_docs)]
+ pub const XFS_SUPER_MAGIC: FsType = FsType(libc::XFS_SUPER_MAGIC as fs_type_t);
+@@ -342,7 +347,8 @@
+     /// Optimal transfer block size
+     #[cfg(any(
+         target_os = "android",
+-        all(target_os = "linux", target_env = "musl")
++        all(target_os = "linux", target_env = "musl"),
++        all(target_os = "linux", target_env = "ohos")
+     ))]
+     #[cfg_attr(docsrs, doc(cfg(all())))]
+     pub fn optimal_transfer_size(&self) -> libc::c_ulong {
+@@ -355,6 +361,7 @@
+         not(any(
+             target_arch = "s390x",
+             target_env = "musl",
++            target_env = "ohos",
+             target_env = "uclibc"
+         ))
+     ))]
+@@ -401,7 +408,10 @@
+ 
+     /// Size of a block
+     // f_bsize on linux: https://github.com/torvalds/linux/blob/master/fs/nfs/super.c#L471
+-    #[cfg(all(target_os = "linux", target_env = "musl"))]
++    #[cfg(any(
++        all(target_os = "linux", target_env = "musl"),
++        all(target_os = "linux", target_env = "ohos")
++    ))]
+     #[cfg_attr(docsrs, doc(cfg(all())))]
+     pub fn block_size(&self) -> libc::c_ulong {
+         self.0.f_bsize
+@@ -422,6 +432,7 @@
+         not(any(
+             target_arch = "s390x",
+             target_env = "musl",
++            target_env = "ohos",
+             target_env = "uclibc"
+         ))
+     ))]
+@@ -492,7 +503,10 @@
+     }
+ 
+     /// Maximum length of filenames
+-    #[cfg(all(target_os = "linux", target_env = "musl"))]
++    #[cfg(any(
++        all(target_os = "linux", target_env = "musl"),
++        all(target_os = "linux", target_env = "ohos")
++    ))]
+     #[cfg_attr(docsrs, doc(cfg(all())))]
+     pub fn maximum_name_length(&self) -> libc::c_ulong {
+         self.0.f_namelen
+@@ -511,6 +525,7 @@
+         not(any(
+             target_arch = "s390x",
+             target_env = "musl",
++            target_env = "ohos",
+             target_env = "uclibc"
+         ))
+     ))]
+diff -ruN nix-0.27.1/src/sys/statvfs.rs nix-0.27.1-ohos/src/sys/statvfs.rs
+--- nix-0.27.1/src/sys/statvfs.rs	2026-10-29 22:58:39.132139557 +0000
++++ nix-0.27.1-ohos/src/sys/statvfs.rs	2026-10-29 22:58:39.148139819 +0000
+@@ -57,7 +57,7 @@
+         #[cfg_attr(docsrs, doc(cfg(all())))]
+         ST_NODIRATIME;
+         /// Update access time relative to modify/change time
+-        #[cfg(any(target_os = "android", all(target_os = "linux", not(target_env = "musl"))))]
++        #[cfg(any(target_os = "android", all(target_os = "linux", not(target_env = "musl"), not(target_env = "ohos"))))]
+         #[cfg_attr(docsrs, doc(cfg(all())))]
+         ST_RELATIME;
+     }
