@@ -130,13 +130,10 @@ class Manticoresearch < Formula
     (var/"manticore/data").mkpath
   end
 
-  # `brew services` is unavailable on OpenHarmony, so keep the upstream service block off OHOS.
-  unless OS.ohos?
-    service do
-      run [opt_bin/"searchd", "--config", etc/"manticoresearch/manticore.conf", "--nodetach"]
-      keep_alive false
-      working_dir HOMEBREW_PREFIX
-    end
+  service do
+    run [opt_bin/"searchd", "--config", etc/"manticoresearch/manticore.conf", "--nodetach"]
+    keep_alive false
+    working_dir HOMEBREW_PREFIX
   end
 
   test do
