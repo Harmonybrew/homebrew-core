@@ -10,7 +10,8 @@ class TrashCli < Formula
   head "https://github.com/andreafrancia/trash-cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba99b8d201ae21b75783c381270b5846274ed90068d83b41127eb4e62ded422c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e3ddafd9324128e5258d33d3a404571a4bbac1a44e4d342662c23c3d4459478c"
   end
 
   keg_only :shadowed_by_macos
