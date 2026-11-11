@@ -40,14 +40,12 @@ class Openfortivpn < Formula
     system "make", "install"
   end
 
-  unless OS.ohos?
-    service do
-      run [opt_bin/"openfortivpn", "-c", etc/"openfortivpn/openfortivpn/config"]
-      keep_alive true
-      require_root true
-      log_path var/"log/openfortivpn.log"
-      error_log_path var/"log/openfortivpn.log"
-    end
+  service do
+    run [opt_bin/"openfortivpn", "-c", etc/"openfortivpn/openfortivpn/config"]
+    keep_alive true
+    require_root true
+    log_path var/"log/openfortivpn.log"
+    error_log_path var/"log/openfortivpn.log"
   end
 
   test do
