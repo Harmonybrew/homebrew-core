@@ -28,14 +28,11 @@ class Forgejo < Formula
                                                             "completion", "pwsh")
   end
 
-  # `brew services` is unavailable on OHOS.
-  unless OS.ohos?
-    service do
-      run [opt_bin/"forgejo", "web", "--work-path", var/"forgejo"]
-      keep_alive true
-      log_path var/"log/forgejo.log"
-      error_log_path var/"log/forgejo.log"
-    end
+  service do
+    run [opt_bin/"forgejo", "web", "--work-path", var/"forgejo"]
+    keep_alive true
+    log_path var/"log/forgejo.log"
+    error_log_path var/"log/forgejo.log"
   end
 
   test do
