@@ -10,7 +10,8 @@ class Snakemake < Formula
   head "https://github.com/snakemake/snakemake.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0e0f315139f3ead923ee307abd537cafc7e541dcee2843a49c8607a6c3ba2ea"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e4e5306e41a269d3a3d6d84d9fdc8987d6c688a6fe3e8c51090d30ed91ea1f6"
   end
 
   depends_on "rust" => :build # for appdirs
@@ -255,7 +256,7 @@ class Snakemake < Formula
       without = %w[psutil]
       venv = virtualenv_install_with_resources(without:)
       with_env(
-        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/muslext.h",
+        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/utmpx.h",
         "LDFLAGS"  => "#{ENV["LDFLAGS"]} -Wl,--no-as-needed -lmuslext",
         "LDSHARED" => "#{ENV.cc} -shared",
       ) do
