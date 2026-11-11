@@ -7,6 +7,10 @@ class Htmlq < Formula
   revision 1
   head "https://github.com/mgdm/htmlq.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbb347673bf78e3914f4ba741d389b0552c266e0afb2e6992902cd7db030a9c4"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
