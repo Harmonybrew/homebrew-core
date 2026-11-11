@@ -23,7 +23,8 @@ class PerconaServer < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "638dcf85800d0476a09a448b5a3c2015dfd4566993e7ac5e454b0965df287d00"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f31da20374c99ccdbf0860257f3363e039acfde0cfd5679c328298125584145"
   end
 
   depends_on "bison" => :build
@@ -386,12 +387,10 @@ class PerconaServer < Formula
     end
   end
 
-  unless OS.ohos?
-    service do
-      run [opt_bin/"mysqld_safe", "--datadir=#{var}/mysql"]
-      keep_alive true
-      working_dir var/"mysql"
-    end
+  service do
+    run [opt_bin/"mysqld_safe", "--datadir=#{var}/mysql"]
+    keep_alive true
+    working_dir var/"mysql"
   end
 
   test do
