@@ -13,10 +13,6 @@ class Faust < Formula
     strategy :github_latest
   end
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c2771a187f35c9acc66aa2ffe01b39e9c2e5bae110e88fb96a7f59f79253762"
-  end
-
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "libmicrohttpd"
@@ -35,20 +31,13 @@ class Faust < Formula
 
   def install
     if OS.ohos?
-      # OHOS clang links libc++ statically by default, while the shared libLLVM
-      # loads libc++_shared.so; mixing both copies makes locale facet RTTI
-      # disagree and aborts with std::bad_cast.  Build the shared runtime from
-      # the `llvm` formula archives so Faust and libLLVM use one libc++.
-      libcxx_static = formula_opt_prefix("llvm")/"lib/aarch64-linux-ohos"
+      # llvm provides the target libc++_shared.so; keep a private copy so the
+      # installed faust does not depend on the build-only llvm runtime.
       libcxx_runtime = lib/"faust"
       libcxx_runtime.mkpath
-      system formula_opt_bin("llvm")/"clang++",
-             "-shared", "-fPIC", "-fuse-ld=lld", "-nostdlib++",
-             "-Wl,--whole-archive",
-             libcxx_static/"libc++_static.a", libcxx_static/"libunwind.a",
-             "-Wl,--no-whole-archive", "-lc",
-             "-Wl,-soname,libc++_shared.so",
-             "-o", libcxx_runtime/"libc++_shared.so"
+      libcxx_shared = formula_opt_prefix("llvm")/"lib/aarch64-linux-ohos/libc++_shared.so"
+      odie "llvm is missing libc++_shared.so" unless libcxx_shared.exist?
+      cp libcxx_shared, libcxx_runtime/"libc++_shared.so"
 
       ENV.append "LDFLAGS",
                  "-nostdlib++ -L#{libcxx_runtime} -Wl,-rpath,#{libcxx_runtime} " \
