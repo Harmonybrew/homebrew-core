@@ -202,18 +202,15 @@ class PostgresqlAT18 < Formula
     end
   end
 
-  # OpenHarmony does not provide `brew services`, so the upstream service block is kept off OHOS.
-  unless OS.ohos?
-    service do
-      run [opt_bin/"postgres", "-D", f.postgresql_datadir]
-      environment_variables LC_ALL: "en_US.UTF-8"
-      # Not `true`: a stale `postmaster.pid` makes `postgres` exit 1, which would restart forever
-      keep_alive crashed: true
-      log_path f.postgresql_log_path
-      error_log_path f.postgresql_log_path
-      stop_timeout 120
-      working_dir HOMEBREW_PREFIX
-    end
+  service do
+    run [opt_bin/"postgres", "-D", f.postgresql_datadir]
+    environment_variables LC_ALL: "en_US.UTF-8"
+    # Not `true`: a stale `postmaster.pid` makes `postgres` exit 1, which would restart forever
+    keep_alive crashed: true
+    log_path f.postgresql_log_path
+    error_log_path f.postgresql_log_path
+    stop_timeout 120
+    working_dir HOMEBREW_PREFIX
   end
 
   test do
