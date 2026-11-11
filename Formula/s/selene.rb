@@ -7,6 +7,10 @@ class Selene < Formula
   revision 1
   head "https://github.com/Kampfkarren/selene.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd36a5ee2ade4645fba0860b5bd9907b9910f743ed7a9bf002b223b18e1e464a"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
