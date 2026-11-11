@@ -71,13 +71,11 @@ class Collectd < Formula
     system "make", "install"
   end
 
-  unless OS.ohos?
-    service do
-      run [opt_sbin/"collectd", "-f", "-C", etc/"collectd.conf"]
-      keep_alive true
-      error_log_path var/"log/collectd.log"
-      log_path var/"log/collectd.log"
-    end
+  service do
+    run [opt_sbin/"collectd", "-f", "-C", etc/"collectd.conf"]
+    keep_alive true
+    error_log_path var/"log/collectd.log"
+    log_path var/"log/collectd.log"
   end
 
   test do
