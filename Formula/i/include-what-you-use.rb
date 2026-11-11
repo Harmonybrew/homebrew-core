@@ -4,7 +4,7 @@ class IncludeWhatYouUse < Formula
   url "https://include-what-you-use.org/downloads/include-what-you-use-0.27.src.tar.gz"
   sha256 "f6871eeea7dc9741cd00aae546d7514abe84b91ca3d1f096f15095e6ac14875f"
   license "NCSA"
-  revision 1
+  revision 2
   head "https://github.com/include-what-you-use/include-what-you-use.git", branch: "master"
 
   # This omits the 3.3, 3.4, and 3.5 versions, which come from the older
@@ -16,9 +16,6 @@ class IncludeWhatYouUse < Formula
     regex(/href=.*?include-what-you-use[._-]v?((?!3\.[345])\d+(?:\.\d+)+)[._-]src\.t/i)
   end
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4fced4f38c4433f783c3d5727157406f88e7a21f0762e7847147845b3bf27463"
-  end
 
   depends_on "cmake" => :build
   depends_on "lld" => :build if OS.ohos?
@@ -50,7 +47,6 @@ class IncludeWhatYouUse < Formula
       libcxx_runtime = libexec
       libcxx_runtime.mkpath
       libcxx_shared = llvm.opt_prefix/"lib/aarch64-linux-ohos/libc++_shared.so"
-      odie "llvm is missing libc++_shared.so" unless libcxx_shared.exist?
       cp libcxx_shared, libcxx_runtime/"libc++_shared.so"
       ENV.append "LDFLAGS",
                  "-nostdlib++ -L#{libcxx_runtime} -Wl,-rpath,#{libcxx_runtime} " \
