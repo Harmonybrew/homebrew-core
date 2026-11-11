@@ -7,6 +7,10 @@ class Jid < Formula
   revision 2
   head "https://github.com/simeji/jid.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "740f01849423184e558128b0518913c31f6995884a02f23b260ed2d30625cfb0"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
