@@ -82,11 +82,9 @@ class Vsftpd < Formula
     EOS
   end
 
-  unless OS.ohos?
-    service do
-      run [opt_sbin/"vsftpd", etc/"vsftpd.conf"]
-      require_root true
-    end
+  service do
+    run [opt_sbin/"vsftpd", etc/"vsftpd.conf"]
+    require_root true
   end
 
   test do
