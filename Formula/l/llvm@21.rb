@@ -13,6 +13,10 @@ class LlvmAT21 < Formula
     regex(/^llvmorg[._-]v?(21(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f6b79d732b105eb99daf9ec1efbd712dd8daacd3b220a3f34ba2b5bd2bce1db"
+  end
+
   keg_only :versioned_formula
 
   conflicts_with "ohos-sdk", because: "both install `clang` binaries" if OS.ohos?
