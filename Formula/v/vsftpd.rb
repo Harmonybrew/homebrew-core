@@ -13,7 +13,8 @@ class Vsftpd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "23518ad0d583b05a08077e42906f8ae7d1bc573e582b2fd0ac8e836ecedb8944"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "daf1cfe9ceb15abb7f7ef32075b18b643e38eff4e98fc994decbb091d12917a2"
   end
 
   uses_from_macos "perl" => :build
