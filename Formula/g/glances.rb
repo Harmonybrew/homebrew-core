@@ -10,7 +10,8 @@ class Glances < Formula
   head "https://github.com/nicolargo/glances.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0e33aace9d1569d138aa27c9696c38b1b02f751c012c9c0c6725045463e6cde"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6783345c11e615d2cadb1d4bb31d597c7d39e19274dee01cdc070788076da6da"
   end
 
   depends_on "rust" => :build # for annotated-docs
@@ -240,7 +241,7 @@ class Glances < Formula
       without = %w[psutil]
       venv = virtualenv_install_with_resources(without:)
       with_env(
-        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/muslext.h",
+        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/utmpx.h",
         "LDFLAGS"  => "#{ENV["LDFLAGS"]} -Wl,--no-as-needed -lmuslext",
         "LDSHARED" => "#{ENV.cc} -shared",
       ) do
