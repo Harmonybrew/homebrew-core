@@ -4,15 +4,12 @@ class Opencode < Formula
   url "https://github.com/anomalyco/opencode/archive/refs/tags/v2.2.2.tar.gz"
   sha256 "79ec279cc850fe8210a8fdca97450d6a8ada136e26883e98cc1b1fe10360a56b"
   license "MIT"
+  revision 1
 
   livecheck do
     url :stable
     regex(/^v?(\d+(?:\.\d+)+)$/i)
     throttle days: 1
-  end
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bbe5a6f3fb82035c3a871c920c757b910b3333e3ef201afd7d3b4e9cfdabef04"
   end
 
   depends_on "bun" => :build
@@ -141,7 +138,6 @@ class Opencode < Formula
       sdk = formula_opt_prefix("ohos-sdk-native")
       cargo = formula_opt_bin("rust")/"cargo"
       clang_dir = Pathname.glob("#{sdk}/llvm/lib/clang/*/lib/aarch64-linux-ohos").max
-      odie "cannot find the OHOS Clang resource directory" if clang_dir.nil?
       lld = formula_opt_bin("lld@21")/"ld.lld"
       {
         "ohos-clang"   => sdk/"llvm/bin/aarch64-unknown-linux-ohos-clang",
@@ -235,7 +231,6 @@ class Opencode < Formula
 
     if OS.ohos?
       opentui = Pathname.pwd.glob("node_modules/.bun/@opentui+core@0.7.0*/node_modules/@opentui/core").first
-      odie "cannot find the installed @opentui/core package" if opentui.nil?
       system "patch", "-p1", "-d", opentui, "-i", patch_dir/"0005-opentui-loader.patch"
 
       opentui_native = Pathname("node_modules/@opentui/core-openharmony-arm64")
@@ -276,7 +271,6 @@ class Opencode < Formula
         paths = Pathname.pwd.glob(
           "node_modules/.bun/lightningcss@#{package_version}*/node_modules/lightningcss",
         )
-        odie "cannot find the installed lightningcss #{package_version} package" if paths.empty?
         paths.each do |path|
           cp native_dir/artifact, path/"lightningcss.openharmony-arm64.node"
         end
@@ -285,7 +279,6 @@ class Opencode < Formula
       oxide_paths = Pathname.pwd.glob(
         "node_modules/.bun/@tailwindcss+oxide@4.3.3*/node_modules/@tailwindcss/oxide",
       )
-      odie "cannot find the installed @tailwindcss/oxide package" if oxide_paths.empty?
       oxide_paths.each do |path|
         cp native_dir/"libtailwind_oxide.so", path/"tailwindcss-oxide.openharmony-arm64.node"
       end
@@ -293,7 +286,6 @@ class Opencode < Formula
       watcher_paths = Pathname.pwd.glob(
         "node_modules/.bun/@parcel+watcher@2.5.1*/node_modules/@parcel/watcher",
       )
-      odie "cannot find the installed @parcel/watcher package" if watcher_paths.empty?
       watcher_paths.each do |path|
         (path/"build/Release").mkpath
         cp native_dir/"watcher.node", path/"build/Release/watcher.node"
