@@ -4,11 +4,11 @@ class Jid < Formula
   url "https://github.com/simeji/jid/archive/refs/tags/v1.1.3.tar.gz"
   sha256 "5d1092316e13eb3029a76ffd749cf1ad8642511fe3762f00635feea32d24b7d1"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/simeji/jid.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e612d79bb30f2ab56e7ec601ffb575a74a24d74c282d6d28a51f8f49e3dd4d3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "740f01849423184e558128b0518913c31f6995884a02f23b260ed2d30625cfb0"
   end
 
   depends_on "go" => :build
@@ -26,7 +26,6 @@ class Jid < Formula
     if OS.ohos?
       gomodcache = Utils.safe_popen_read("go", "env", "GOMODCACHE").strip
       termbox_dir = Dir.glob("#{gomodcache}/github.com/nsf/termbox-go@*").first
-      odie "termbox-go not found in Go module cache" unless termbox_dir
       patch_path = File.expand_path("Patches/jid/0001-termbox-go-fsetown-fix.patch", tap.path)
       system "patch", "-p1", "-d", termbox_dir, "-i", patch_path
     end
