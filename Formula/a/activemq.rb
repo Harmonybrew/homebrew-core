@@ -41,11 +41,9 @@ class Activemq < Formula
     ln_sf wrapper/"lib/wrapper.jar", wrapper_dir/"wrapper.jar"
   end
 
-  unless OS.ohos?
-    service do
-      run [opt_bin/"activemq", "console"]
-      working_dir opt_libexec
-    end
+  service do
+    run [opt_bin/"activemq", "console"]
+    working_dir opt_libexec
   end
 
   test do
