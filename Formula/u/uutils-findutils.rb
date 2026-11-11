@@ -6,6 +6,10 @@ class UutilsFindutils < Formula
   license "MIT"
   head "https://github.com/uutils/findutils.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "24faec0916a93c1414564f5ecf91a699d474937bd49ac14776664fe430e0f785"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "oniguruma"
