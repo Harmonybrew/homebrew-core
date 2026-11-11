@@ -4,6 +4,7 @@ class Codex < Formula
   url "https://github.com/openai/codex/archive/refs/tags/rust-v0.166.0.tar.gz"
   sha256 "718c86dcd7104919f2820aa79db0fa0083b5f240aa16da704f43e4acf7b544e5"
   license "Apache-2.0"
+  revision 1
 
   livecheck do
     url :stable
@@ -11,7 +12,7 @@ class Codex < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "090988c5fd81b92415dc208cf75f936187cadee56ab9a5d850916658717e131e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b39ece9333f340bf8ef4824041cfaa820826eaa4aae26c711ae0cc77c677b57"
   end
 
   depends_on "cmake" => :build
@@ -19,6 +20,8 @@ class Codex < Formula
   depends_on "rust" => :build
   depends_on "openssl@3"
   depends_on "ripgrep"
+  # zstd-sys' bundled C sources assume glibc qsort_r; use the OHOS-aware zstd.
+  depends_on "zstd" if OS.ohos?
 
   # Keep the v8 resources here consistent with the v8 version in Cargo.toml:
   #   https://github.com/openai/codex/blob/main/codex-rs/Cargo.toml
@@ -88,6 +91,54 @@ class Codex < Formula
     patch do
       file "Patches/codex/0005-skip-close-range-on-ohos.patch"
     end
+
+    # These two crates are patched through resources instead of the shared
+    # cargo cache: they are staged under buildpath/vendor and mounted as path
+    # sources with [patch.crates-io] in fetch, so the build stays offline.
+    # nix 0.29.0 predates target_env="ohos" in its cmsg_len selection and
+    # still defines the apple-only GetCString helper unconditionally, which
+    # recent rustc rejects through nix's #![deny(unused)].
+    resource "nix" do
+      url "https://static.crates.io/crates/nix/nix-0.29.0.crate"
+      sha256 "71e2746dc3a24dd78b3cfcb7be93368c6de9963d30f43a6a73998a9cf4b17b46"
+
+      patch do
+        file "Patches/codex/0006-nix-ohos-compat.patch"
+      end
+    end
+
+    resource "rustyline" do
+      url "https://static.crates.io/crates/rustyline/rustyline-14.0.0.crate"
+      sha256 "7803e8936da37efd9b6d4478277f4b2b9bb5cdb37a113e8d63222e58da647e63"
+
+      patch do
+        file "Patches/codex/0007-rustyline-ioctl-on-ohos.patch"
+      end
+    end
+  end
+
+  def fetch
+    if OS.ohos?
+      # Mount the patched crates as path sources via [patch.crates-io], then
+      # re-resolve them here while network access is still allowed. The
+      # workspace already declares a [patch.crates-io] table, so extend it
+      # with per-crate tables rather than reopening the same table.
+      resource("nix").stage { (buildpath/"vendor/nix").install Dir["*"] }
+      resource("rustyline").stage { (buildpath/"vendor/rustyline").install Dir["*"] }
+      File.write(buildpath/"codex-rs/Cargo.toml", <<~EOS, mode: "a")
+        [patch.crates-io.nix]
+        path = "../vendor/nix"
+
+        [patch.crates-io.rustyline]
+        path = "../vendor/rustyline"
+      EOS
+      system "cargo", "update", "--manifest-path", "codex-rs/Cargo.toml",
+             "--package", "nix@0.29.0", "--precise", "0.29.0"
+      system "cargo", "update", "--manifest-path", "codex-rs/Cargo.toml",
+             "--package", "rustyline@14.0.0", "--precise", "14.0.0"
+    end
+
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", "codex-rs/Cargo.toml"
   end
 
   def install
@@ -95,43 +146,7 @@ class Codex < Formula
       ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
       ENV["OPENSSL_NO_VENDOR"] = "1"
       ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
-
-      if OS.ohos?
-        # Clean cargo cache to ensure fresh patches. rm_rf (force) so that
-        # partially-deleted dirs left by an interrupted build do not abort the
-        # install with Errno::ENOENT (e.g. a half-removed v8-150.4.0 tree).
-        cache_dir = "#{HOMEBREW_CACHE}/cargo_cache/registry/src/**"
-        rm_rf(Dir.glob("#{cache_dir}/nix-0.29.0"))
-        rm_rf(Dir.glob("#{cache_dir}/rustyline-14.0.0"))
-        rm_rf(Dir.glob("#{cache_dir}/v8-*"))
-      end
-
-      system "cargo", "fetch"
-
-      if OS.ohos?
-        # The inreplace calls below cannot be patch files under Patches/:
-        # nix/rustyline patch dependency crates in the cargo cache (only
-        # present after cargo fetch), and the recursion_limit injection
-        # covers a set of workspace crate roots that changes every release.
-        #
-        # Patch nix crate: its cfg condition excludes target_env="musl" but not "ohos",
-        # causing cmsg_len() to return usize while the struct field is socklen_t (u32).
-        nix_mod = Pathname.glob("#{HOMEBREW_CACHE}/cargo_cache/registry/src/**/nix-0.29.0/src/sys/socket/mod.rs").first
-        inreplace nix_mod,
-          "not(target_env = \"musl\")",
-          "not(any(target_env = \"musl\", target_env = \"ohos\"))"
-
-        # Patch rustyline: ioctl_read_bad! casts TIOCGWINSZ to ioctl_num_type (c_ulong)
-        # but libc::ioctl() expects i32. Replace with a direct call.
-        rustyline_mod = Pathname.glob(
-          "#{HOMEBREW_CACHE}/cargo_cache/registry/src/**/rustyline-14.0.0/src/tty/unix.rs",
-        ).first
-        inreplace rustyline_mod,
-          "nix::ioctl_read_bad!(win_size, libc::TIOCGWINSZ, libc::winsize);",
-          "unsafe fn win_size(fd: libc::c_int, data: *mut libc::winsize) -> nix::Result<libc::c_int> {
-    nix::errno::Errno::result(libc::ioctl(fd, libc::TIOCGWINSZ as i32, data))
-}"
-      end
+      ENV["ZSTD_SYS_USE_PKG_CONFIG"] = "1" if OS.ohos?
 
       # Deep async nesting + tracing::instrument (exec, cli, app-server, ...)
       # exceeds rustc's default recursion limit (128) on brew's newer rustc
@@ -142,6 +157,7 @@ class Codex < Formula
       # newly-compiled crate (exec, cli, code-mode-host, ...) fails in turn.
       Dir.glob(["*/src/lib.rs", "*/src/main.rs", "ext/*/src/lib.rs", "ext/*/src/main.rs"]).each do |crate_root|
         next if File.read(crate_root).include?("recursion_limit")
+
         inreplace crate_root, /\A/, "#![recursion_limit = \"256\"]\n"
       end
 
@@ -161,6 +177,7 @@ class Codex < Formula
         --jobs
         #{jobs}
         --locked
+        --offline
         --root=#{prefix}
       ]
 
@@ -227,11 +244,13 @@ class Codex < Formula
           end
         end
       rescue Timeout::Error, Errno::EIO, EOFError
+        # Expected once the TUI has printed its prompt and the pty is closed.
       ensure
         begin
           Process.kill "TERM", pid
           Process.wait pid
         rescue Errno::ESRCH, Errno::ECHILD
+          # The process may have already exited before the signal/wait.
         end
       end
     end

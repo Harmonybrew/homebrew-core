@@ -1,0 +1,13 @@
+--- a/src/tty/unix.rs
++++ b/src/tty/unix.rs
+@@ -39,7 +39,9 @@
+ const BRACKETED_PASTE_ON: &str = "\x1b[?2004h";
+ const BRACKETED_PASTE_OFF: &str = "\x1b[?2004l";
+ 
+-nix::ioctl_read_bad!(win_size, libc::TIOCGWINSZ, libc::winsize);
++unsafe fn win_size(fd: libc::c_int, data: *mut libc::winsize) -> nix::Result<libc::c_int> {
++    nix::errno::Errno::result(libc::ioctl(fd, libc::TIOCGWINSZ as i32, data))
++}
+ 
+ #[allow(clippy::useless_conversion)]
+ fn get_win_size(fd: RawFd) -> (usize, usize) {
