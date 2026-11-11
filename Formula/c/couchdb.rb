@@ -59,11 +59,9 @@ class Couchdb < Formula
     EOS
   end
 
-  unless OS.ohos?
-    service do
-      run opt_bin/"couchdb"
-      keep_alive true
-    end
+  service do
+    run opt_bin/"couchdb"
+    keep_alive true
   end
 
   test do
