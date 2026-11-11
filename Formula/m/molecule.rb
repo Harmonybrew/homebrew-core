@@ -9,7 +9,8 @@ class Molecule < Formula
   revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "17bde374b1265f0dea8191200200cf7b659ac664f34b1f213dea31d4dcfaa8e1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cfd217877c407785a410b516f226d54d0cdd0dc886f57615c520eef9b7094c01"
   end
 
   depends_on "ansible"
