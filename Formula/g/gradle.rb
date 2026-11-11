@@ -4,7 +4,7 @@ class Gradle < Formula
   url "https://services.gradle.org/distributions/gradle-9.8.2-all.zip"
   sha256 "a1bb7e9651ef09e4cd9a62d471564e0ee23b5757e5f21fd7358d7cfc21018fdf"
   license "Apache-2.0"
-  revision 1
+  revision 2
 
   livecheck do
     url "https://gradle.org/releases/"
@@ -12,11 +12,12 @@ class Gradle < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e658fd2004ce7334a1523d81eca46d594246afdcb4586ec59f521f9a327094d7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e12ee22922821d78eb51cbf0d8ac8ad5d0f89f80b8527fe3373ffa55f9d3f14c"
   end
 
+  # OHOS ships toybox xargs; Gradle launchers need GNU xargs
+  depends_on "findutils" if OS.ohos?
   depends_on "gradle-completion"
-  depends_on "findutils" if OS.ohos? # OHOS ships toybox xargs; Gradle launchers need GNU xargs
   depends_on "openjdk"
 
   allow_network_access! :test
@@ -26,6 +27,11 @@ class Gradle < Formula
     libexec.install %w[bin lib src] # excluding 300MB+ of docs
 
     env = Language::Java.overridable_java_home_env
+    if OS.ohos?
+      # The Gradle launcher parses JVM options with xargs; toybox keeps the
+      # quotes and java then sees "-Xmx64m" as the main class.
+      env["PATH"] = "#{formula_opt_bin("findutils")}:$PATH"
+    end
     (bin/"gradle").write_env_script libexec/"bin/gradle", env
   end
 
