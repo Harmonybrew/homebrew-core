@@ -234,12 +234,10 @@ class Mariadb < Formula
     end
   end
 
-  unless OS.ohos?
-    service do
-      run [opt_bin/"mariadbd-safe", "--datadir=#{var}/mysql"]
-      keep_alive true
-      working_dir var
-    end
+  service do
+    run [opt_bin/"mariadbd-safe", "--datadir=#{var}/mysql"]
+    keep_alive true
+    working_dir var
   end
 
   test do
