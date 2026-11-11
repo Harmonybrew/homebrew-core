@@ -71,15 +71,13 @@ class Et < Formula
     etc.install "etc/et.cfg"
   end
 
-  unless OS.ohos?
-    service do
-      run [opt_bin/"etserver", "--cfgfile", etc/"et.cfg"]
-      keep_alive false
-      working_dir HOMEBREW_PREFIX
-      error_log_path var/"log/et/etserver.err"
-      log_path var/"log/et/etserver.log"
-      require_root true
-    end
+  service do
+    run [opt_bin/"etserver", "--cfgfile", etc/"et.cfg"]
+    keep_alive false
+    working_dir HOMEBREW_PREFIX
+    error_log_path var/"log/et/etserver.err"
+    log_path var/"log/et/etserver.log"
+    require_root true
   end
 
   test do
