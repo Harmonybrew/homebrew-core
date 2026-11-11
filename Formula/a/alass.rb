@@ -4,25 +4,16 @@ class Alass < Formula
   url "https://github.com/kaegi/alass/archive/refs/tags/v2.0.0.tar.gz"
   sha256 "ce88f92c7a427b623edcabb1b64e80be70cca2777f3da4b96702820a6cdf1e26"
   license "GPL-3.0-or-later"
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4b9ac03b19d8d48d8c644f35dcc23889ce14ba049df980787731f3e317e45f7"
-  end
+  revision 1
 
   depends_on "rust" => :build
-
-  if OS.ohos?
-    # libc 0.2.62 predates OHOS support and fails to compile for
-    # target_env "ohos". Bump the pinned crate to 0.2.152, which provides
-    # the complete OHOS libc definitions.
-    patch do
-      file "Patches/alass/0001-ohos-libc.patch"
-    end
-  end
 
   deny_network_access!
 
   def fetch
+    if OS.ohos?
+      system "cargo", "update", "--package", "libc", "--precise", "0.2.152"
+    end
     system "cargo", "fetch", *std_cargo_fetch_args
   end
 
