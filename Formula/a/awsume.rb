@@ -11,7 +11,8 @@ class Awsume < Formula
   head "https://github.com/trek10inc/awsume.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "69fbe17f49ab0b6e8f1eed20eccb8426b979a45868ae6270531400c5cb34c324"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b31e3a46b8e4278497b8ec835b2068d79d3004d0544cd2e6cef9feb591577051"
   end
 
   # https://github.com/trek10inc/awsume/blob/master/README.md
@@ -85,7 +86,7 @@ class Awsume < Formula
       without = %w[psutil]
       venv = virtualenv_install_with_resources(without:)
       with_env(
-        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/muslext.h",
+        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/utmpx.h",
         "LDFLAGS"  => "#{ENV["LDFLAGS"]} -Wl,--no-as-needed -lmuslext",
         "LDSHARED" => "#{ENV.cc} -shared",
       ) do
