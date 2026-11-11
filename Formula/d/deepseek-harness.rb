@@ -17,6 +17,10 @@ class DeepseekHarness < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "20a9ddb705cfc4cb4e86ad05d9747daa40fd1bca835c5b01a4fab836c60edc09"
+  end
+
   depends_on "cmake" => :build
   depends_on "bash"
   depends_on "node"
