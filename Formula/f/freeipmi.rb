@@ -7,6 +7,10 @@ class Freeipmi < Formula
   license "GPL-3.0-or-later"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "83eb47ffcb812a13c1b171036928888db042c0d95c26da4a45a3a6bf0aba4c93"
+  end
+
   depends_on "texinfo" => :build
   depends_on "libgcrypt"
   # muslext supplies getpass(3), which musl libc does not export.
