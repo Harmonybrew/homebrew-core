@@ -7,7 +7,8 @@ class Isync < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f6b34a64dc6dc2effdf023205f1b832ab016c25a78af0a472256b816c4670b5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cfbdad87cdccd584e70b7bd2f80ed8f3c75c42c71716a646b08b613d33ed9043"
   end
 
   head do
