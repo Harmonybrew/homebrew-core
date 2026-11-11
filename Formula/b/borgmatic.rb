@@ -10,7 +10,8 @@ class Borgmatic < Formula
   head "https://projects.torsion.org/borgmatic-collective/borgmatic.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "41f52a3aee4f072a74e132dd26298bd96c7c48ef23af894c363893ccbb017a09"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e5750ab95b883c85928ae4c72fae406f89806eaad001f40770cf2c5c5804181"
   end
 
   depends_on "certifi" => :no_linkage
@@ -81,7 +82,7 @@ class Borgmatic < Formula
       without = %w[psutil]
       venv = virtualenv_install_with_resources(without:)
       with_env(
-        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/muslext.h",
+        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/utmpx.h",
         "LDFLAGS"  => "#{ENV["LDFLAGS"]} -Wl,--no-as-needed -lmuslext",
         "LDSHARED" => "#{ENV.cc} -shared",
       ) do
