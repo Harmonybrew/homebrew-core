@@ -4,25 +4,17 @@ class Selene < Formula
   url "https://github.com/Kampfkarren/selene/archive/refs/tags/0.32.0.tar.gz"
   sha256 "cd208a4b3bae38decc9c7bb797c19615caaecf67606b3e593ca60b64d3416cd5"
   license "MPL-2.0"
+  revision 1
   head "https://github.com/Kampfkarren/selene.git", branch: "main"
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "08adde09609e40076c0fb6ac2be5a00a54212abc0d4df464f330cce13194d280"
-  end
-
   depends_on "rust" => :build
-
-  if OS.ohos?
-    # selene 0.32.0 pins libc 0.2.139, which has no OHOS support and fails to
-    # compile on OHOS. libc 0.2.142 adds the target_env "ohos" definitions.
-    patch do
-      file "Patches/selene/0001-ohos-libc-0.2.142.patch"
-    end
-  end
 
   deny_network_access!
 
   def fetch
+    if OS.ohos?
+      system "cargo", "update", "--package", "libc", "--precise", "0.2.142"
+    end
     system "cargo", "fetch", *std_cargo_fetch_args
   end
 
