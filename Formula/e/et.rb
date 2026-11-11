@@ -6,7 +6,8 @@ class Et < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6dcec60723dba348dcd16a54d60178b3db50f3ea8f72c010015393b34fdab412"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d7d8b0ac808a9dc3bf71549517134ae825e9cf9f88d804de0cd366c83e77f0a"
   end
 
   depends_on "cmake" => :build
