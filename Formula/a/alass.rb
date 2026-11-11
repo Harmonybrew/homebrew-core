@@ -6,6 +6,10 @@ class Alass < Formula
   license "GPL-3.0-or-later"
   revision 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "129b5247d7495777e328a7732ada0bfebdb1d0336ba63c008d822bda52dcc2df"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
