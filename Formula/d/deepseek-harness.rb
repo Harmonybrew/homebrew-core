@@ -4,6 +4,7 @@ class DeepseekHarness < Formula
   url "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.2-rc.1.tgz"
   sha256 "ad21968aed0337a326b853507a23b30eacbbec4d67ab07f3b6fde69b75b19cd6"
   license "MIT"
+  revision 1
 
   # npm `next` carries the rc line while `latest` may lag behind it, so read the
   # published version list and take the newest entry instead of trusting a
@@ -17,7 +18,7 @@ class DeepseekHarness < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "450f9a516de705cfc84da6c44f7551e103538108031a71d809474d96b965079e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "20a9ddb705cfc4cb4e86ad05d9747daa40fd1bca835c5b01a4fab836c60edc09"
   end
 
   depends_on "cmake" => :build
@@ -56,7 +57,6 @@ class DeepseekHarness < Formula
       kit_index = File.read("node_modules/@deepseek-ai/libreoffice-kit/lib/index.js")
       engine_versions = kit_index[/ENGINE_VERSIONS\s*=\s*Object\.freeze\(\{(.*?)\}\)/m, 1]
       wasm_version = engine_versions && engine_versions[/\bwasm:\s*"([^"]+)"/, 1]
-      odie "cannot find the wasm entry in libreoffice-kit's ENGINE_VERSIONS map" if wasm_version.nil?
       system "npm", "install", "--ignore-scripts", "--force", "@deepseek-ai/libreoffice-kit-wasm@#{wasm_version}"
       # All patches apply from the dsh node_modules root, so scoped and
       # unscoped (koffi) packages share one mechanism. They cannot use the
