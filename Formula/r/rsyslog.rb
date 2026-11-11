@@ -11,7 +11,8 @@ class Rsyslog < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "217b4c146363c0a7b7029b6dcd0783a5907ee5a6c39604c44c29697034763673"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5fdb461f1e3c24becb1067984245d019580d7223f7a3d87d7011b3c4a5d24759"
   end
 
   depends_on "pkgconf" => :build
