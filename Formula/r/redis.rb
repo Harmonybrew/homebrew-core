@@ -22,7 +22,8 @@ class Redis < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "83ca9c540fc8c13d54bd98f58f5f2b4439fd3f530c514a62219c9027b0c23cea"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0dc029a499ace407012d12708da158dc7d3fdb13c46d0da97508d72966603b2"
   end
 
   # OHOS: these are only needed to build the bundled modules, which do not
@@ -111,15 +112,12 @@ class Redis < Formula
     end
   end
 
-  # OHOS: `brew services` is not available there, so the upstream service block is kept off.
-  unless OS.ohos?
-    service do
-      run [opt_bin/"redis-server", etc/"redis.conf"]
-      keep_alive true
-      error_log_path var/"log/redis.log"
-      log_path var/"log/redis.log"
-      working_dir var
-    end
+  service do
+    run [opt_bin/"redis-server", etc/"redis.conf"]
+    keep_alive true
+    error_log_path var/"log/redis.log"
+    log_path var/"log/redis.log"
+    working_dir var
   end
 
   test do
