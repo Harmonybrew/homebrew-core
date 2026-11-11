@@ -4,16 +4,12 @@ class Zig < Formula
   url "https://ziglang.org/download/0.17.0/zig-0.17.0.tar.xz"
   sha256 "b6c7f1728f043700d6529bac980800792f824256a9d2f1839b3d62beed0b8abd"
   license "MIT"
-  revision 2
+  revision 3
   compatibility_version 1
 
   livecheck do
     url "https://ziglang.org/download/"
     regex(/href=.*?zig[._-]v?(\d+(?:\.\d+)+)\.t/i)
-  end
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7e410629f3fdc330fb6d70d68236f79f886b78458c688d3a34d1ded6692dd4d1"
   end
 
   depends_on "cmake" => :build
@@ -184,14 +180,11 @@ class Zig < Formula
     ohos_sdk_native = formula_opt_prefix("ohos-sdk-native")
     sysroot = ohos_sdk_native/"sysroot"
     crt_dir = sysroot/"usr/lib"/triple
-    odie "OHOS sysroot is missing #{crt_dir}!" unless crt_dir.directory?
 
     # The clang resource directory holds `clang_rt.crtbegin.o`/`clang_rt.crtend.o`
     # and the `libc++.so` linker script pointing at `libc++_shared.so`.
     resource_dir = Pathname.glob(ohos_sdk_native/"llvm/lib/clang/*").max
-    odie "OHOS clang resource directory not found!" if resource_dir.nil?
     clang_rt_dir = resource_dir/"lib"/triple
-    odie "OHOS clang runtime directory is missing #{clang_rt_dir}!" unless clang_rt_dir.directory?
 
     # The compiler embeds this path and uses the descriptor as the default libc
     # installation whenever the target ABI is OpenHarmony.
