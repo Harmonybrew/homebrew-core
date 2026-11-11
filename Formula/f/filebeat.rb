@@ -70,11 +70,8 @@ class Filebeat < Formula
     generate_completions_from_executable(bin/"filebeat", "completion", shells: [:bash, :zsh])
   end
 
-  # `brew services` is unavailable on OHOS.
-  unless OS.ohos?
-    service do
-      run opt_bin/"filebeat"
-    end
+  service do
+    run opt_bin/"filebeat"
   end
 
   test do
