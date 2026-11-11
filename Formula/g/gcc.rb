@@ -5,6 +5,7 @@ class Gcc < Formula
   mirror "https://ftp.gnu.org/gnu/gcc/gcc-16.2.0/gcc-16.2.0.tar.xz"
   sha256 "e6738e29597f733270731aa90600f37ffdc045079dfc27ec7e8192cc81085c3e"
   license "GPL-3.0-or-later" => { with: "GCC-exception-3.1" }
+  revision 1
   compatibility_version 2
   head "https://gcc.gnu.org/git/gcc.git", branch: "master"
 
@@ -14,8 +15,7 @@ class Gcc < Formula
   end
 
   bottle do
-    rebuild 3
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f3cf8d1afb6132bbfd495eba1892fec099c9081279a7eab92f2ddaa26f94796"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0162b25bb3bfe793018d74f624df383a88c5d6cbc04a22c0a84920df5cf1cfe7"
   end
 
   # The bottles are built on systems with the CLT installed, and do not work
@@ -204,8 +204,6 @@ class Gcc < Formula
     if OS.ohos?
       ohos_sdk_native = formula_opt_prefix("ohos-sdk-native")
       sysroot         = ohos_sdk_native/"sysroot"
-      odie "OpenHarmony sysroot missing: #{sysroot}/usr/lib/#{TARGET_TRIPLE}" unless
-        (sysroot/"usr/lib"/TARGET_TRIPLE).directory?
 
       # The compiler proper (cc1, ...) links against these kegs and against the
       # SDK's libc++ (the host compiler is clang, and OHOS' own C++ runtime is
