@@ -5,6 +5,10 @@ class RpcsvcProto < Formula
   sha256 "81c3aa27edb5d8a18ef027081ebb984234d5b5860c65bd99d4ac8f03145a558b"
   license "BSD-3-Clause"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c94c558ab2a2335524ee232543d08b625ab93bf37b8679feb2cd3c13cf902e47"
+  end
+
   keg_only :shadowed_by_macos
 
   on_macos do
