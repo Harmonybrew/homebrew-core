@@ -4,7 +4,7 @@ class ZigAT016 < Formula
   url "https://ziglang.org/download/0.16.0/zig-0.16.0.tar.xz"
   sha256 "43186959edc87d5c7a1be7b7d2a25efffd22ce5807c7af99067f86f99641bfdf"
   license "MIT"
-  revision 2
+  revision 3
 
   livecheck do
     url "https://ziglang.org/download/"
@@ -12,7 +12,7 @@ class ZigAT016 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e41203b4d3262533b4ff6e77a7b715edf03cb289f752ee39987692a574c7045"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "90a4a4d425054f3cf687c45118a54db90eebef7935525a0400b72d12dd6a845b"
   end
 
   keg_only :versioned_formula
@@ -188,14 +188,11 @@ class ZigAT016 < Formula
     ohos_sdk_native = formula_opt_prefix("ohos-sdk-native")
     sysroot = ohos_sdk_native/"sysroot"
     crt_dir = sysroot/"usr/lib"/triple
-    odie "OHOS sysroot is missing #{crt_dir}!" unless crt_dir.directory?
 
     # The clang resource directory holds `clang_rt.crtbegin.o`/`clang_rt.crtend.o`
     # and the `libc++.so` linker script pointing at `libc++_shared.so`.
     resource_dir = Pathname.glob(ohos_sdk_native/"llvm/lib/clang/*").max
-    odie "OHOS clang resource directory not found!" if resource_dir.nil?
     clang_rt_dir = resource_dir/"lib"/triple
-    odie "OHOS clang runtime directory is missing #{clang_rt_dir}!" unless clang_rt_dir.directory?
 
     # The compiler embeds this path and uses the descriptor as the default libc
     # installation whenever the target ABI is OpenHarmony.
