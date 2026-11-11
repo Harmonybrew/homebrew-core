@@ -4,25 +4,21 @@ class Htmlq < Formula
   url "https://github.com/mgdm/htmlq/archive/refs/tags/v0.4.0.tar.gz"
   sha256 "c2954c0fcb3ada664b14834646aa0a2c4268683cc51fd60d47a71a9f7e77d4b9"
   license "MIT"
+  revision 1
   head "https://github.com/mgdm/htmlq.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed2e96c0c8f32fd609f70a55b84dae60544ec44f6d517d01c8edca8d483a9ee3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbb347673bf78e3914f4ba741d389b0552c266e0afb2e6992902cd7db030a9c4"
   end
 
   depends_on "rust" => :build
 
-  if OS.ohos?
-    # OHOS: the locked libc predates target_env "ohos" support.
-    # Bump only this transitive dependency.
-    patch do
-      file "Patches/htmlq/0001-ohos-update-locked-libc.patch"
-    end
-  end
-
   deny_network_access!
 
   def fetch
+    if OS.ohos?
+      system "cargo", "update", "--package", "libc", "--precise", "0.2.142"
+    end
     system "cargo", "fetch", *std_cargo_fetch_args
   end
 
