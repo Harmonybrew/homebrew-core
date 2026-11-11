@@ -9,7 +9,8 @@ class Dolphie < Formula
   revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "360360ab4d6c2711b3fb473d121604f2223817c501b9ef08e34c01ef38e20f39"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "73c6d12afc18f068d4fb1bc3b93fd5e0d72c98a4b001e04fdbc579a7ab73e75b"
   end
 
   depends_on "rust" => :build # for orjson
