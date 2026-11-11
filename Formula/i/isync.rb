@@ -50,16 +50,14 @@ class Isync < Formula
     system "make", "install"
   end
 
-  unless OS.ohos?
-    service do
-      run [opt_bin/"mbsync", "-a"]
-      run_type :interval
-      interval 300
-      keep_alive false
-      environment_variables PATH: std_service_path_env
-      log_path File::NULL
-      error_log_path File::NULL
-    end
+  service do
+    run [opt_bin/"mbsync", "-a"]
+    run_type :interval
+    interval 300
+    keep_alive false
+    environment_variables PATH: std_service_path_env
+    log_path File::NULL
+    error_log_path File::NULL
   end
 
   test do
