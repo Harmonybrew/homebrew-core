@@ -5,6 +5,7 @@ class Mysql < Formula
   mirror "https://repo.mysql.com/apt/ubuntu/pool/mysql-innovation/m/mysql-community/mysql-community_26.10.0.orig.tar.gz"
   sha256 "984507622ddfa4d84ad23fc56ec5b5f18f4fda328af5a23e5f5b1a062301ea2c"
   license "GPL-2.0-only" => { with: "Universal-FOSS-exception-1.0" }
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -14,9 +15,9 @@ class Mysql < Formula
   end
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e326c015f4031bc43bbd84e68067e9afdf192db738acee9bcd94ce77805f0dc3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce5be7a34284ac411f580bab9fc12331af549556cdef51ae51b57879ec4ce0e6"
   end
+
 
   depends_on "bison" => :build
   depends_on "cmake" => :build
@@ -167,22 +168,13 @@ class Mysql < Formula
 
     if OS.ohos?
       # OHOS dependencies such as ICU, protobuf and abseil are ELF DSOs whose
-      # DT_NEEDED entries request libc++_shared.so. Build a private runtime from
-      # the `llvm` formula used for this build so the executable and every DSO use
-      # the same libc++ version instead of also loading the host's older runtime.
-      libcxx_static = formula_opt_prefix("llvm")/"lib/aarch64-linux-ohos"
+      # DT_NEEDED entries request libc++_shared.so. Copy llvm's shared runtime
+      # next to the product so the executable and every DSO use the same
+      # libc++ version instead of loading the host's older runtime.
       libcxx_runtime = lib/"mysql"
       libcxx_runtime.mkpath
-
-      # libc++_static already contains the libc++abi objects; adding libc++abi
-      # separately here produces duplicate runtime symbols.
-      system formula_opt_bin("llvm")/"clang++",
-             "-shared", "-fPIC", "-fuse-ld=lld", "-nostdlib++",
-             "-Wl,--whole-archive",
-             libcxx_static/"libc++_static.a", libcxx_static/"libunwind.a",
-             "-Wl,--no-whole-archive", "-lc",
-             "-Wl,-soname,libc++_shared.so",
-             "-o", libcxx_runtime/"libc++_shared.so"
+      libcxx_shared = formula_opt_prefix("llvm")/"lib/aarch64-linux-ohos/libc++_shared.so"
+      cp libcxx_shared, libcxx_runtime/"libc++_shared.so"
 
       # OHOS libc exports the pthread affinity functions but omits their
       # declarations from pthread.h. Use lookup at runtime so older systems that
