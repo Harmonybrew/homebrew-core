@@ -22,7 +22,8 @@ class Collectd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d76bbd94dd6326bbaeceb82ed69d249a891a1c90495794d0b4e5ac959673633"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "401315e9277dabb522247d05b8e67f530b00c29c9aba85f81294e130fc379b4f"
   end
 
   head do
@@ -71,13 +72,11 @@ class Collectd < Formula
     system "make", "install"
   end
 
-  unless OS.ohos?
-    service do
-      run [opt_sbin/"collectd", "-f", "-C", etc/"collectd.conf"]
-      keep_alive true
-      error_log_path var/"log/collectd.log"
-      log_path var/"log/collectd.log"
-    end
+  service do
+    run [opt_sbin/"collectd", "-f", "-C", etc/"collectd.conf"]
+    keep_alive true
+    error_log_path var/"log/collectd.log"
+    log_path var/"log/collectd.log"
   end
 
   test do
