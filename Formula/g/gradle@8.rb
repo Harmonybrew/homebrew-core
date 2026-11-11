@@ -4,7 +4,7 @@ class GradleAT8 < Formula
   url "https://services.gradle.org/distributions/gradle-8.14.6-all.zip"
   sha256 "24fc39aedd1b68c3de8e4d46a0277c9b42d9ccdb172231a634fad54a3693e50a"
   license "Apache-2.0"
-  revision 1
+  revision 2
 
   livecheck do
     url "https://gradle.org/releases/"
@@ -12,7 +12,7 @@ class GradleAT8 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d735d4181084eb0f54644c88f1e25f6d421845029e3a187d540ff8039f6f8e3c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "84abf3f1b8687b62eb8f3c304e9d5446f976d92df3a3813b0108989454edb7cc"
   end
 
   keg_only :versioned_formula
@@ -26,6 +26,11 @@ class GradleAT8 < Formula
     libexec.install %w[bin docs lib src]
 
     env = Language::Java.overridable_java_home_env("21")
+    if OS.ohos?
+      # The Gradle launcher parses JVM options with xargs; toybox keeps the
+      # quotes and java then sees "-Xmx64m" as the main class.
+      env["PATH"] = "#{formula_opt_bin("findutils")}:$PATH"
+    end
     (bin/"gradle").write_env_script libexec/"bin/gradle", env
   end
 
