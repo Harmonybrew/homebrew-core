@@ -4,6 +4,7 @@ class PerconaServer < Formula
   url "https://downloads.percona.com/downloads/Percona-Server-9.7/Percona-Server-9.7.1-1/source/tarball/percona-server-9.7.1-1.tar.gz"
   sha256 "cfa835f66b415a46e64420d515096281f42a7bcf189bda0f6c434ea5a55d63ee"
   license "BSD-3-Clause"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -19,10 +20,6 @@ class PerconaServer < Formula
         version[regex, 1]&.sub(/(-\d+)\.0$/, '\1')
       end
     end
-  end
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "63da96ff6781456cbc4207a068f02e73a26fd467b5a47a6d4060836272c776f8"
   end
 
   depends_on "bison" => :build
@@ -156,22 +153,13 @@ class PerconaServer < Formula
 
     if OS.ohos?
       # OHOS dependencies such as ICU, protobuf and abseil are ELF DSOs whose
-      # DT_NEEDED entries request libc++_shared.so. Build a private runtime from
-      # the `llvm` formula used for this build so the executable and every DSO use
-      # the same libc++ version instead of also loading the host's older runtime.
-      libcxx_static = formula_opt_prefix("llvm")/"lib/aarch64-linux-ohos"
+      # DT_NEEDED entries request libc++_shared.so. Copy llvm's shared runtime
+      # next to the product so the executable and every DSO use the same
+      # libc++ version instead of loading the host's older runtime.
       libcxx_runtime = lib/"percona-server"
       libcxx_runtime.mkpath
-
-      # libc++_static already contains the libc++abi objects; adding libc++abi
-      # separately here produces duplicate runtime symbols.
-      system formula_opt_bin("llvm")/"clang++",
-             "-shared", "-fPIC", "-fuse-ld=lld", "-nostdlib++",
-             "-Wl,--whole-archive",
-             libcxx_static/"libc++_static.a", libcxx_static/"libunwind.a",
-             "-Wl,--no-whole-archive", "-lc",
-             "-Wl,-soname,libc++_shared.so",
-             "-o", libcxx_runtime/"libc++_shared.so"
+      libcxx_shared = formula_opt_prefix("llvm")/"lib/aarch64-linux-ohos/libc++_shared.so"
+      cp libcxx_shared, libcxx_runtime/"libc++_shared.so"
 
       # OHOS libc exports the pthread affinity functions but omits their
       # declarations from pthread.h. Use lookup at runtime so older systems that
