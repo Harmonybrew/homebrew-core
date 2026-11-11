@@ -9,7 +9,8 @@ class Flexget < Formula
   revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8324121a3ab0c133ccf10093e1c92d670f8651f435fbe76581e72de6b9a7078"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b73ce0c052e891a3f6932a07a68bc62e62dd8ef918eaafdef19ca2dcb581adf6"
   end
 
   depends_on "rust" => :build
@@ -415,12 +416,9 @@ class Flexget < Formula
     end
   end
 
-  # `brew services` is unavailable on OHOS.
-  unless OS.ohos?
-    service do
-      run [opt_bin/"flexget", "--cron", "daemon", "start"]
-      keep_alive true
-    end
+  service do
+    run [opt_bin/"flexget", "--cron", "daemon", "start"]
+    keep_alive true
   end
 
   test do
