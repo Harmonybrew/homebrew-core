@@ -7,7 +7,8 @@ class Forgejo < Formula
   head "https://codeberg.org/forgejo/forgejo.git", branch: "forgejo"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4b5a13fabf2e8e099f563e5f6b2dfff363e9a62b8f2f818be05e6e69d3d6be7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e18c0ac000ef212b57f07e3889f562708bb834d785b8fe474a366a24a7ee4e89"
   end
 
   depends_on "go" => :build
@@ -28,14 +29,11 @@ class Forgejo < Formula
                                                             "completion", "pwsh")
   end
 
-  # `brew services` is unavailable on OHOS.
-  unless OS.ohos?
-    service do
-      run [opt_bin/"forgejo", "web", "--work-path", var/"forgejo"]
-      keep_alive true
-      log_path var/"log/forgejo.log"
-      error_log_path var/"log/forgejo.log"
-    end
+  service do
+    run [opt_bin/"forgejo", "web", "--work-path", var/"forgejo"]
+    keep_alive true
+    log_path var/"log/forgejo.log"
+    error_log_path var/"log/forgejo.log"
   end
 
   test do
