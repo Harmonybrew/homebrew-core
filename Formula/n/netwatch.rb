@@ -5,6 +5,10 @@ class Netwatch < Formula
   sha256 "f72a0d41530f86f81a18f719b59115fd3a995e211eadda35685f68ceba469164"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e34a7acfc8ba222218c94b3e1459b00e12b4e2259045fa64a7ff0ff8f28623f6"
+  end
+
   depends_on "rust" => :build
 
   uses_from_macos "libpcap"
