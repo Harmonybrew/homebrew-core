@@ -42,13 +42,10 @@ class Tinyproxy < Formula
     (var/"run/tinyproxy").mkpath
   end
 
-  # `brew services` is unavailable on OHOS.
-  unless OS.ohos?
-    service do
-      run [opt_bin/"tinyproxy", "-d"]
-      keep_alive false
-      working_dir HOMEBREW_PREFIX
-    end
+  service do
+    run [opt_bin/"tinyproxy", "-d"]
+    keep_alive false
+    working_dir HOMEBREW_PREFIX
   end
 
   test do
