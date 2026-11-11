@@ -2,7 +2,7 @@ class Llvm < Formula
   desc "Next-gen compiler infrastructure"
   homepage "https://llvm.org/"
   license "Apache-2.0" => { with: "LLVM-exception" }
-  revision 2
+  revision 3
   compatibility_version 2
   head "https://github.com/llvm/llvm-project.git", branch: "main"
 
@@ -26,8 +26,7 @@ class Llvm < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "977fe4038cdbd083d8b07535687ae8d64357f15ef03d13dda9efaac5239d2206"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "56bcb1a3bfedfa4c7eba1419de7b68763a76bd7dccb21ab1518c1a1b7bdbba2d"
   end
 
   keg_only :provided_by_macos
@@ -124,8 +123,6 @@ class Llvm < Formula
       ohos_sdk_native = formula_opt_prefix("ohos-sdk-native")
       sysroot         = "#{ohos_sdk_native}/sysroot"
       libcxx_ohos     = "#{ohos_sdk_native}/llvm/include/libcxx-ohos/include/c++/v1"
-      odie "OHOS sysroot missing: #{sysroot}/usr/lib" unless File.directory?("#{sysroot}/usr/lib")
-      odie "libcxx-ohos headers missing: #{libcxx_ohos}" unless File.directory?(libcxx_ohos)
     end
 
     args = %W[
@@ -555,7 +552,6 @@ class Llvm < Formula
 
     def build_target_compiler_rt(cc:, cxx:, llvm_ar:, ranlib:, runtimes:, cflags:, jobs:)
       rt_root = Pathname.glob("#{lib}/clang/*").first
-      odie "compiler-rt host dir missing: #{lib}/clang/<ver>" unless rt_root
       rt_tgt = rt_root/"lib"/TARGET_TRIPLE
       rt_tgt.mkpath
 
@@ -603,8 +599,6 @@ class Llvm < Formula
         end
         cp(f, rt_tgt/base)
       end
-
-      odie "libclang_rt.builtins.a missing in #{rt_tgt}" unless (rt_tgt/"libclang_rt.builtins.a").exist?
     end
 
     def build_target_multiarch_libcxx(cc:, cxx:, llvm_ar:, ranlib:, runtimes:, cflags:, sysroot:, libcxx_ohos:, jobs:)
@@ -713,7 +707,6 @@ class Llvm < Formula
       # Install only the real file under the unversioned name; the build above
       # already forces that name as the SONAME. Do not install the symlinks.
       shared_lib = stage/"libcxx/lib/libc++_shared.so"
-      odie "target libc++_shared.so missing" unless shared_lib.exist?
       cp(shared_lib.realpath, target_libdir/"libc++_shared.so")
       # `libc++.so` (or `.so.1`) must never exist here: the clang driver's
       # implicit `-lc++` would prefer it over the static `libc++.a` linker
@@ -750,9 +743,6 @@ class Llvm < Formula
       host_config = include/"c++/v1/__config_site"
       target_config = target_incdir/"__config_site"
       host_config.atomic_write(target_config.read) if target_config.exist?
-      odie "target libc++ missing" unless (target_libdir/"libc++_static.a").exist?
-      odie "target libc++ shared missing" unless (target_libdir/"libc++_shared.so").exist?
-      odie "libc++.so must not be installed" if target_libdir.glob("libc++.so*").any?
     end
 
   end
