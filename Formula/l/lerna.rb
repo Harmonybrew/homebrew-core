@@ -4,10 +4,7 @@ class Lerna < Formula
   url "https://registry.npmjs.org/lerna/-/lerna-10.1.1.tgz"
   sha256 "ffa7bfd387c52f8e22d367dbcc91da4d873a814e02f42a01381e35279967b4ea"
   license "MIT"
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3903f5022c98f04446853cd473da5802777994a0b011fe6a239af535541b50b2"
-  end
+  revision 1
 
   depends_on "node"
 
@@ -34,7 +31,6 @@ class Lerna < Formula
       # hoist it to the top-level node_modules instead of nesting it.
       patch_dir = File.expand_path("../../Patches/lerna", __dir__)
       wasi_dir = Dir[libexec/"lib/node_modules/**/nx/dist/src/native"].map(&:to_s).first
-      odie "nx dist/src/native not found" if wasi_dir.nil?
       system "patch", "-p1", "-d", wasi_dir, "-i", "#{patch_dir}/0001-nx-wasi-preopen-accessible-root.patch"
     end
   end
