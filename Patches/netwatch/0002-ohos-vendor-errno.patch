@@ -1,0 +1,9 @@
+--- a/Cargo.toml	2026-10-24 23:52:00.000000000 +0000
++++ b/Cargo.toml	2026-10-30 05:30:52.409027002 +0000
+@@ -263,3 +263,6 @@
+ [package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+ pkg-url = "{ repo }/releases/download/v{ version }/netwatch-windows-x86_64.exe.zip"
+ bin-dir = "netwatch-windows-x86_64.exe"
++
++[patch.crates-io]
++errno = { path = "vendor/errno" }
