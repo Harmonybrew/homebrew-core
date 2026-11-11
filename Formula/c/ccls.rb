@@ -9,11 +9,8 @@ class Ccls < Formula
   url "https://github.com/MaskRay/ccls/archive/refs/tags/0.20261004.tar.gz"
   sha256 "8e022718ac8d54aef36cd728a177ad036994d7abf535941b948ae14d1a9085dd"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/MaskRay/ccls.git", branch: "master"
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c1e7b176991c36d4aac180c088cae20b7c178266016aaf2791155ea65f96163"
-  end
 
   depends_on "cmake" => :build
   depends_on "lld" => :build if OS.ohos?
@@ -31,20 +28,16 @@ class Ccls < Formula
   def install
     ENV.append "LDFLAGS", "-Wl,-rpath,#{rpath(target: llvm.opt_lib)}" if OS.linux?
     if OS.ohos?
-      # OHOS clang links the static libc++ archive by default, while llvm's
-      # shared libraries use libc++_shared.so. Build a private runtime from the
-      # llvm formula's libc++ so ccls and llvm share a single libc++.
-      libcxx_static = llvm.opt_prefix/"lib/aarch64-linux-ohos"
+      # llvm provides the target libc++_shared.so; keep a private copy so the
+      # installed ccls does not depend on the build-only llvm runtime.
       libcxx_runtime = libexec
       libcxx_runtime.mkpath
-      system llvm.opt_bin/"clang++",
-             "-shared", "-fPIC", "-fuse-ld=lld", "-nostdlib++",
-             "-Wl,--whole-archive",
-             libcxx_static/"libc++_static.a", libcxx_static/"libunwind.a",
-             "-Wl,--no-whole-archive", "-lc",
-             "-Wl,-soname,libc++_shared.so",
-             "-o", libcxx_runtime/"libc++_shared.so"
-      ENV.append "LDFLAGS", "#{libcxx_runtime}/libc++_shared.so -Wl,-rpath,#{libcxx_runtime}"
+      libcxx_shared = llvm.opt_prefix/"lib/aarch64-linux-ohos/libc++_shared.so"
+      odie "llvm is missing libc++_shared.so" unless libcxx_shared.exist?
+      cp libcxx_shared, libcxx_runtime/"libc++_shared.so"
+      ENV.append "LDFLAGS",
+                 "-nostdlib++ -L#{libcxx_runtime} -Wl,-rpath,#{libcxx_runtime} " \
+                 "-Wl,--no-as-needed -lc++_shared"
     end
     resource_dir = Utils.safe_popen_read(llvm.opt_bin/"clang", "-print-resource-dir").chomp
     resource_dir.gsub! llvm.prefix.realpath, llvm.opt_prefix
