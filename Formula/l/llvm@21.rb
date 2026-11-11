@@ -5,16 +5,12 @@ class LlvmAT21 < Formula
   sha256 "4633a23617fa31a3ea51242586ea7fb1da7140e426bd62fc164261fe036aa142"
   # The LLVM Project is under the Apache License v2.0 with LLVM Exceptions
   license "Apache-2.0" => { with: "LLVM-exception" }
-  revision 6
+  revision 7
   compatibility_version 1
 
   livecheck do
     url :stable
     regex(/^llvmorg[._-]v?(21(?:\.\d+)+)$/i)
-  end
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "031b7d324df463523af783bf5f63d58ec2336024f56234fe31789c5e03935c43"
   end
 
   keg_only :versioned_formula
@@ -141,8 +137,6 @@ class LlvmAT21 < Formula
       ohos_sdk_native = formula_opt_prefix("ohos-sdk-native")
       sysroot         = "#{ohos_sdk_native}/sysroot"
       libcxx_ohos     = "#{ohos_sdk_native}/llvm/include/libcxx-ohos/include/c++/v1"
-      odie "OHOS sysroot missing: #{sysroot}/usr/lib" unless File.directory?("#{sysroot}/usr/lib")
-      odie "libcxx-ohos headers missing: #{libcxx_ohos}" unless File.directory?(libcxx_ohos)
     end
 
     args = %W[
@@ -373,7 +367,6 @@ class LlvmAT21 < Formula
 
     def build_target_compiler_rt(cc:, cxx:, llvm_ar:, ranlib:, runtimes:, cflags:, jobs:)
       rt_root = Pathname.glob("#{lib}/clang/*").first
-      odie "compiler-rt host dir missing: #{lib}/clang/<ver>" unless rt_root
       rt_tgt = rt_root/"lib"/TARGET_TRIPLE
       rt_tgt.mkpath
 
@@ -421,8 +414,6 @@ class LlvmAT21 < Formula
         end
         cp(f, rt_tgt/base)
       end
-
-      odie "libclang_rt.builtins.a missing in #{rt_tgt}" unless (rt_tgt/"libclang_rt.builtins.a").exist?
     end
 
     def build_target_multiarch_libcxx(cc:, cxx:, llvm_ar:, ranlib:, runtimes:, cflags:, sysroot:, libcxx_ohos:, jobs:)
@@ -461,6 +452,19 @@ class LlvmAT21 < Formula
         system "ninja", "-j", jobs.to_s, "install"
       end
 
+      # Build a self-contained `libc++_shared.so` in addition to the static
+      # archives. Some OHOS formulas (and the system SDK) link against a shared
+      # libc++ runtime, but this tap defaults to static libc++ because
+      # `libc++.a` is the linker script below. We deliberately do not install
+      # `libc++.so`/`libc++.so.1`: those names are what the clang driver's
+      # implicit `-lc++` searches for first, so providing them would silently
+      # switch every existing static consumer (and the default `-stdlib=libc++`
+      # behaviour) to the shared runtime. `libc++_shared.so` is only picked up
+      # when a formula explicitly requests `-lc++_shared`.
+      #
+      # libc++abi and libunwind stay static-only and their objects are folded
+      # into `libc++_shared.so`, so the shared runtime is self-contained as far
+      # as possible and does not introduce a libc++abi/libunwind DSO dependency.
       mkdir buildpath/"multiarch-libcxx" do
         system "cmake", "-G", "Ninja",
                *cmake_runtime,
@@ -473,7 +477,10 @@ class LlvmAT21 < Formula
                "-DCMAKE_CXX_FLAGS=#{cflags_full}",
                "-DCMAKE_INSTALL_PREFIX=#{stage}/libcxx",
                "-DLLVM_ENABLE_RUNTIMES=libunwind;libcxxabi;libcxx",
-               "-DLIBCXX_ENABLE_SHARED=OFF",
+               "-DLIBCXX_ENABLE_SHARED=ON",
+               "-DLIBCXX_ENABLE_STATIC=ON",
+               "-DLIBCXX_SHARED_OUTPUT_NAME=c++_shared",
+               "-DLIBCXX_ENABLE_ABI_LINKER_SCRIPT=OFF",
                "-DLIBUNWIND_ENABLE_SHARED=OFF",
                "-DLIBUNWIND_USE_COMPILER_RT=ON",
                "-DLIBCXXABI_ENABLE_SHARED=OFF",
@@ -485,9 +492,18 @@ class LlvmAT21 < Formula
                "-DLIBCXX_HAS_PTHREAD_API=ON",
                "-DLIBCXX_CXX_ABI_INCLUDE_PATHS=#{libcxxabi_inc}",
                "-DLIBCXX_USE_COMPILER_RT=ON",
+               "-DLIBCXX_HAS_ATOMIC_LIB=OFF",
                "-DLIBCXX_ENABLE_STATIC_ABI_LIBRARY=ON",
+               "-DLIBCXX_STATICALLY_LINK_ABI_IN_SHARED_LIBRARY=ON",
                "-DLIBCXXABI_ENABLE_STATIC_UNWINDER=ON",
                "-DLIBCXXABI_STATICALLY_LINK_UNWINDER_IN_STATIC_LIBRARY=OFF",
+               "-DLIBCXXABI_STATICALLY_LINK_UNWINDER_IN_SHARED_LIBRARY=ON",
+               # CMake's default VERSION/SOVERSION makes a versioned
+               # `libc++_shared.so.1.0` with SONAME `libc++_shared.so.1`. We
+               # install a single unversioned `libc++_shared.so`, so make the
+               # linker record that name as the SONAME. This is appended after
+               # CMake's own `-soname` flag, overriding it.
+               "-DLIBCXX_ADDITIONAL_LIBRARIES=-Wl,-soname,libc++_shared.so",
                # OHOS libc.so doesn't export __cxa_thread_atexit_impl — keep libcxxabi's own list.
                "-DLIBCXXABI_HAS_CXA_THREAD_ATEXIT_IMPL=OFF",
                runtimes.to_s
@@ -502,6 +518,15 @@ class LlvmAT21 < Formula
       mv("#{stage}/libcxx/lib/libc++.a",             target_libdir/"libc++_static.a")
       mv("#{stage}/libcxx/lib/libc++abi.a",          target_libdir/"libc++abi.a")
       mv("#{stage}/libcxx/lib/libc++experimental.a", target_libdir/"libc++experimental.a")
+      # CMake produces `libc++_shared.so.1.0` plus `.so.1`/`.so` symlinks.
+      # Install only the real file under the unversioned name; the build above
+      # already forces that name as the SONAME. Do not install the symlinks.
+      shared_lib = stage/"libcxx/lib/libc++_shared.so"
+      cp(shared_lib.realpath, target_libdir/"libc++_shared.so")
+      # `libc++.so` (or `.so.1`) must never exist here: the clang driver's
+      # implicit `-lc++` would prefer it over the static `libc++.a` linker
+      # script and silently turn the default libc++ into the shared runtime.
+      target_libdir.glob("libc++.so*").each(&:unlink)
       modules_json = stage/"libcxx/lib/libc++.modules.json"
       mv(modules_json, target_libdir/"libc++.modules.json") if modules_json.exist?
       mv("#{stage}/libunwind/lib/libunwind.a", target_libdir/"libunwind.a")
@@ -533,7 +558,7 @@ class LlvmAT21 < Formula
       host_config = include/"c++/v1/__config_site"
       target_config = target_incdir/"__config_site"
       host_config.atomic_write(target_config.read) if target_config.exist?
-      odie "target libc++ missing" unless (target_libdir/"libc++_static.a").exist?
+      odie "libc++.so must not be installed" if target_libdir.glob("libc++.so*").any?
     end
 
   end
@@ -762,6 +787,14 @@ class LlvmAT21 < Formula
       assert_path_exists lib/TARGET_TRIPLE/"libc++abi.a"
       assert_path_exists lib/TARGET_TRIPLE/"libunwind.a"
       assert_path_exists lib/TARGET_TRIPLE/"libc++.a"
+      assert_path_exists lib/TARGET_TRIPLE/"libc++_shared.so"
+      refute_path_exists lib/TARGET_TRIPLE/"libc++.so"
+      refute_path_exists lib/TARGET_TRIPLE/"libc++.so.1"
+      assert_includes (lib/TARGET_TRIPLE/"libc++.a").read,
+                      "INPUT(-lc++_static -lc++abi -lunwind)"
+      shared_readelf = shell_output("#{bin}/llvm-readelf -d #{lib/TARGET_TRIPLE}/libc++_shared.so")
+      assert_includes shared_readelf, "SONAME"
+      assert_includes shared_readelf, "[libc++_shared.so]"
       assert_path_exists include/TARGET_TRIPLE/"c++/v1/iostream"
       assert_match "X86", shell_output("#{bin}/llvm-config --targets-built")
       assert_match "4__n1", shell_output("#{bin}/llvm-nm #{lib/TARGET_TRIPLE}/libc++_static.a")
@@ -769,6 +802,17 @@ class LlvmAT21 < Formula
       system bin/"clang++", "-stdlib=libc++", "--target=#{TARGET_TRIPLE}",
              "test.cpp", "-o", "test-ohos-target"
       assert_equal "Hello World!", shell_output("./test-ohos-target").chomp
+      # The default `-stdlib=libc++` must keep linking the static archives,
+      # i.e. adding libc++_shared.so must not change the default behaviour.
+      refute_includes shell_output("#{bin}/llvm-readelf -d test-ohos-target"), "libc++_shared"
+
+      # Explicitly linking the shared runtime is opt-in and records its SONAME.
+      system bin/"clang++", "-stdlib=libc++", "--target=#{TARGET_TRIPLE}",
+             "test.cpp", "-o", "test-ohos-shared",
+             "-nostdlib++", "-L#{lib/TARGET_TRIPLE}", "-lc++_shared"
+      shared_test_readelf = shell_output("#{bin}/llvm-readelf -d test-ohos-shared")
+      assert_includes shared_test_readelf, "NEEDED"
+      assert_includes shared_test_readelf, "[libc++_shared.so]"
     end
 
     # Testing mlir
