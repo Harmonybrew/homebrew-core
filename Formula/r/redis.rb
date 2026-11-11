@@ -111,15 +111,12 @@ class Redis < Formula
     end
   end
 
-  # OHOS: `brew services` is not available there, so the upstream service block is kept off.
-  unless OS.ohos?
-    service do
-      run [opt_bin/"redis-server", etc/"redis.conf"]
-      keep_alive true
-      error_log_path var/"log/redis.log"
-      log_path var/"log/redis.log"
-      working_dir var
-    end
+  service do
+    run [opt_bin/"redis-server", etc/"redis.conf"]
+    keep_alive true
+    error_log_path var/"log/redis.log"
+    log_path var/"log/redis.log"
+    working_dir var
   end
 
   test do
