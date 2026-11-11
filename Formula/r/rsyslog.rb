@@ -67,13 +67,11 @@ class Rsyslog < Formula
     (var/"run").mkpath
   end
 
-  unless OS.ohos?
-    service do
-      run [opt_sbin/"rsyslogd", "-n", "-f", etc/"rsyslog.conf", "-i", var/"run/rsyslogd.pid"]
-      keep_alive true
-      error_log_path var/"log/rsyslogd.log"
-      log_path var/"log/rsyslogd.log"
-    end
+  service do
+    run [opt_sbin/"rsyslogd", "-n", "-f", etc/"rsyslog.conf", "-i", var/"run/rsyslogd.pid"]
+    keep_alive true
+    error_log_path var/"log/rsyslogd.log"
+    log_path var/"log/rsyslogd.log"
   end
 
   test do
