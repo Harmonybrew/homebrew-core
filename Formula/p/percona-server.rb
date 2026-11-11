@@ -386,12 +386,10 @@ class PerconaServer < Formula
     end
   end
 
-  unless OS.ohos?
-    service do
-      run [opt_bin/"mysqld_safe", "--datadir=#{var}/mysql"]
-      keep_alive true
-      working_dir var/"mysql"
-    end
+  service do
+    run [opt_bin/"mysqld_safe", "--datadir=#{var}/mysql"]
+    keep_alive true
+    working_dir var/"mysql"
   end
 
   test do
