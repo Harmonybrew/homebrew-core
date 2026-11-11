@@ -86,15 +86,12 @@ class Knot < Formula
     YAML
   end
 
-  # `brew services` is unavailable on OHOS.
-  unless OS.ohos?
-    service do
-      run opt_sbin/"knotd"
-      require_root true
-      input_path File::NULL
-      log_path File::NULL
-      error_log_path var/"log/knot.log"
-    end
+  service do
+    run opt_sbin/"knotd"
+    require_root true
+    input_path File::NULL
+    log_path File::NULL
+    error_log_path var/"log/knot.log"
   end
 
   test do
