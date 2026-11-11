@@ -10,7 +10,8 @@ class Thefuck < Formula
   head "https://github.com/nvbn/thefuck.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "77e2d3608b74fc3f66a749725891ee64052d722e75ddafd09427c9ccf7ce2e80"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5c51af16a2aad29c129aca20fb5697eb8fc19ddf2ec5b15598710ad58ca7a0d"
   end
 
   # muslext supplies the utmpx accessors, which musl libc does not export.
@@ -65,7 +66,7 @@ class Thefuck < Formula
       without = %w[psutil]
       venv = virtualenv_install_with_resources(without:)
       with_env(
-        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/muslext.h",
+        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/utmpx.h",
         "LDFLAGS"  => "#{ENV["LDFLAGS"]} -Wl,--no-as-needed -lmuslext",
         "LDSHARED" => "#{ENV.cc} -shared",
       ) do
