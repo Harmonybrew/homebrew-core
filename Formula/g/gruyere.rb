@@ -10,7 +10,8 @@ class Gruyere < Formula
   head "https://github.com/savannahostrowski/gruyere.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ea93a4b544d2da1bd9418b733a5081e5a6c1f58ba6bcd0b97adb92d95ae9b78"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a2398e6d71ee5a68a402a1253a3fa527f010a135df395169b1bf37df9e91303"
   end
 
   # muslext supplies the utmpx accessors, which musl libc does not export.
