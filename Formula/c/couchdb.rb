@@ -7,7 +7,8 @@ class Couchdb < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6db4553781942ef152bad1a6f2eddb7f529552522391122e55b935925f991a6"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "56cacd1ba11e2083d59661fa016b47e2f97c06e93d27b20a178fbad5bfac587f"
   end
 
   depends_on "autoconf" => :build
