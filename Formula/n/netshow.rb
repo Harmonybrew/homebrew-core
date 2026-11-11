@@ -10,7 +10,8 @@ class Netshow < Formula
   head "https://github.com/taylorwilsdon/netshow.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "03f7abb4a3e9122516a0b3102b4a5f2034a91351d19f5f4972df5a026c6f8d2c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b77aab3fa732bbfafc1f6502862c0bdc6bde19a8478557e2dafaf1a21bb525d6"
   end
 
   # muslext supplies the utmpx accessors, which musl libc does not export.
@@ -72,7 +73,7 @@ class Netshow < Formula
       without = %w[psutil]
       venv = virtualenv_install_with_resources(without:)
       with_env(
-        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/muslext.h",
+        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/utmpx.h",
         "LDFLAGS"  => "#{ENV["LDFLAGS"]} -Wl,--no-as-needed -lmuslext",
         "LDSHARED" => "#{ENV.cc} -shared",
       ) do
