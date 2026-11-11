@@ -10,7 +10,8 @@ class Bbot < Formula
   head "https://github.com/blacklanternsecurity/bbot.git", branch: "stable"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "049cbd8e8eb655b37824b7c0670f6c67cd4c818b3f64bd07d3c5d372420c2e0e"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "743409d3bc87b08b95f0c14549e641085a54beeb91e3bca203ae8fe70a53abfe"
   end
 
   depends_on "cmake" => :build
@@ -348,7 +349,7 @@ class Bbot < Formula
       without = %w[yara-python zstandard psutil]
       venv = virtualenv_install_with_resources(without:)
       with_env(
-        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/muslext.h",
+        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/utmpx.h",
         "LDFLAGS"  => "#{ENV["LDFLAGS"]} -Wl,--no-as-needed -lmuslext",
         "LDSHARED" => "#{ENV.cc} -shared",
       ) do
