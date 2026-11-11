@@ -9,7 +9,8 @@ class Fdroidserver < Formula
   revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f60a5ee6ca6f2984a9c91502fc9a29239fb056240ef1d607828e8102779a19c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "efc6134dde5206797b689ec092864fc251e0a813215971acf983af57aa67b9fb"
   end
 
   # `pkgconf` and `rust` are for bcrypt
@@ -378,7 +379,7 @@ class Fdroidserver < Formula
     venv = virtualenv_install_with_resources(without:)
     if OS.ohos?
       with_env(
-        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/muslext.h",
+        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/utmpx.h",
         "LDFLAGS"  => "#{ENV["LDFLAGS"]} -Wl,--no-as-needed -lmuslext",
         "LDSHARED" => "#{ENV.cc} -shared",
       ) do
