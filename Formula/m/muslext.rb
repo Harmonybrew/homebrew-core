@@ -4,10 +4,9 @@ class Muslext < Formula
   url "https://github.com/hqzing/muslext/archive/refs/tags/v1.3.0.tar.gz"
   sha256 "eefaa66a88a119ce389569947e72743cedf62e45b34e13fbc9d5e2d8920501f6"
   license "0BSD"
+  revision 1
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4f4551b500fdaeeef68d6a0a821d852977ad7f1123519d1f50403603e97c0d4"
-  end
+  keg_only "its headers could shadow libc headers"
 
   depends_on :linux
 
