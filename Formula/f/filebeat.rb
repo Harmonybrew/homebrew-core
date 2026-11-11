@@ -10,7 +10,8 @@ class Filebeat < Formula
   head "https://github.com/elastic/beats.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "df094c071e00d0de080b2e8322b834456c58547cef012e6f55664f2e3d9a7419"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f26dd5f311512cb05b6742de47bf18c3b0d0de04fe9fe643832a8d1f37af0aa"
   end
 
   # OpenHarmony does not provide /etc/os-release, so go-sysinfo cannot
@@ -70,11 +71,8 @@ class Filebeat < Formula
     generate_completions_from_executable(bin/"filebeat", "completion", shells: [:bash, :zsh])
   end
 
-  # `brew services` is unavailable on OHOS.
-  unless OS.ohos?
-    service do
-      run opt_bin/"filebeat"
-    end
+  service do
+    run opt_bin/"filebeat"
   end
 
   test do
