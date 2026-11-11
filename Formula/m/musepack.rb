@@ -17,6 +17,10 @@ class Musepack < Formula
     regex(/href=.*?musepack(?:[._-]src)?[._-](r\d+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6da8f8660e3297e1585f592869b9cbefb87bc6e2cfd616bbaa08a8ba9dd59bf"
+  end
+
   depends_on "cmake" => :build
   depends_on "libcuefile"
   depends_on "libreplaygain"
