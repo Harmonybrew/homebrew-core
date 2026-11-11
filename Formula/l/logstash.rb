@@ -83,14 +83,12 @@ class Logstash < Formula
     "Configuration files are located in #{pkgetc}/"
   end
 
-  unless OS.ohos?
-    service do
-      run opt_bin/"logstash"
-      keep_alive false
-      working_dir var
-      log_path var/"log/logstash.log"
-      error_log_path var/"log/logstash.log"
-    end
+  service do
+    run opt_bin/"logstash"
+    keep_alive false
+    working_dir var
+    log_path var/"log/logstash.log"
+    error_log_path var/"log/logstash.log"
   end
 
   test do
