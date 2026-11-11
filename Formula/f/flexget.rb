@@ -415,12 +415,9 @@ class Flexget < Formula
     end
   end
 
-  # `brew services` is unavailable on OHOS.
-  unless OS.ohos?
-    service do
-      run [opt_bin/"flexget", "--cron", "daemon", "start"]
-      keep_alive true
-    end
+  service do
+    run [opt_bin/"flexget", "--cron", "daemon", "start"]
+    keep_alive true
   end
 
   test do
