@@ -14,6 +14,10 @@ class Faust < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e80f350de562e8a62af84cf45bfb506f345867d3f7763253528c2d6831a5da50"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "libmicrohttpd"
