@@ -12,6 +12,10 @@ class Ccls < Formula
   revision 2
   head "https://github.com/MaskRay/ccls.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c68d4c4dbee2414f0904089949d7dfec326abf3f24ffe1941956d1527883670"
+  end
+
 
   depends_on "cmake" => :build
   depends_on "lld" => :build if OS.ohos?
