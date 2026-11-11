@@ -29,14 +29,12 @@ class Meilisearch < Formula
     system "cargo", "install", *std_cargo_args(path: "crates/meilisearch")
   end
 
-  unless OS.ohos?
-    service do
-      run [opt_bin/"meilisearch", "--db-path", "#{var}/meilisearch/data.ms"]
-      keep_alive false
-      working_dir var
-      log_path var/"log/meilisearch.log"
-      error_log_path var/"log/meilisearch.log"
-    end
+  service do
+    run [opt_bin/"meilisearch", "--db-path", "#{var}/meilisearch/data.ms"]
+    keep_alive false
+    working_dir var
+    log_path var/"log/meilisearch.log"
+    error_log_path var/"log/meilisearch.log"
   end
 
   test do
