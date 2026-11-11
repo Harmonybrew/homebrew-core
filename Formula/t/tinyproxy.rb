@@ -6,7 +6,8 @@ class Tinyproxy < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3db597a53aaecba8dbfe12504a28e2074181f212efd4d4bab162e2ee53365da7"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "be9c91d7b66558360da8ab903e5986efe57e68caac116e308a0a00a1c99eed25"
   end
 
   depends_on "asciidoc" => :build
@@ -42,13 +43,10 @@ class Tinyproxy < Formula
     (var/"run/tinyproxy").mkpath
   end
 
-  # `brew services` is unavailable on OHOS.
-  unless OS.ohos?
-    service do
-      run [opt_bin/"tinyproxy", "-d"]
-      keep_alive false
-      working_dir HOMEBREW_PREFIX
-    end
+  service do
+    run [opt_bin/"tinyproxy", "-d"]
+    keep_alive false
+    working_dir HOMEBREW_PREFIX
   end
 
   test do
