@@ -10,7 +10,8 @@ class NeovimRemote < Formula
   head "https://github.com/mhinz/neovim-remote.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5eac7fbd32c4eca607d9bc109c2111531814b52ff908f074e82e730193519e1c"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a050438feb5b6cee6d428185bc56395107f1de22332d3929a522417e09ba02d5"
   end
 
   # muslext supplies the utmpx accessors, which musl libc does not export.
@@ -48,7 +49,7 @@ class NeovimRemote < Formula
       without = %w[psutil]
       venv = virtualenv_install_with_resources(without:)
       with_env(
-        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/muslext.h",
+        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/utmpx.h",
         "LDFLAGS"  => "#{ENV["LDFLAGS"]} -Wl,--no-as-needed -lmuslext",
         "LDSHARED" => "#{ENV.cc} -shared",
       ) do
