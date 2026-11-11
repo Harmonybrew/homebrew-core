@@ -4,6 +4,7 @@ class IncludeWhatYouUse < Formula
   url "https://include-what-you-use.org/downloads/include-what-you-use-0.27.src.tar.gz"
   sha256 "f6871eeea7dc9741cd00aae546d7514abe84b91ca3d1f096f15095e6ac14875f"
   license "NCSA"
+  revision 1
   head "https://github.com/include-what-you-use/include-what-you-use.git", branch: "master"
 
   # This omits the 3.3, 3.4, and 3.5 versions, which come from the older
@@ -13,10 +14,6 @@ class IncludeWhatYouUse < Formula
   livecheck do
     url "https://include-what-you-use.org/downloads/"
     regex(/href=.*?include-what-you-use[._-]v?((?!3\.[345])\d+(?:\.\d+)+)[._-]src\.t/i)
-  end
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d327c07b842e60b9f42fb0d093e9bc1ac1fd7570c5b1ed5a479208d2c0e62701"
   end
 
   depends_on "cmake" => :build
@@ -44,20 +41,16 @@ class IncludeWhatYouUse < Formula
 
   def install
     if OS.ohos?
-      # OHOS clang links the static libc++ archive by default, while llvm's
-      # shared libraries use libc++_shared.so. Build a private runtime from the
-      # llvm formula's libc++ so iwyu and llvm share a single libc++.
-      libcxx_static = llvm.opt_prefix/"lib/aarch64-linux-ohos"
+      # llvm provides the target libc++_shared.so; keep a private copy so the
+      # installed iwyu does not depend on the build-only llvm runtime.
       libcxx_runtime = libexec
       libcxx_runtime.mkpath
-      system llvm.opt_bin/"clang++",
-             "-shared", "-fPIC", "-fuse-ld=lld", "-nostdlib++",
-             "-Wl,--whole-archive",
-             libcxx_static/"libc++_static.a", libcxx_static/"libunwind.a",
-             "-Wl,--no-whole-archive", "-lc",
-             "-Wl,-soname,libc++_shared.so",
-             "-o", libcxx_runtime/"libc++_shared.so"
-      ENV.append "LDFLAGS", "#{libcxx_runtime}/libc++_shared.so -Wl,-rpath,#{libcxx_runtime}"
+      libcxx_shared = llvm.opt_prefix/"lib/aarch64-linux-ohos/libc++_shared.so"
+      odie "llvm is missing libc++_shared.so" unless libcxx_shared.exist?
+      cp libcxx_shared, libcxx_runtime/"libc++_shared.so"
+      ENV.append "LDFLAGS",
+                 "-nostdlib++ -L#{libcxx_runtime} -Wl,-rpath,#{libcxx_runtime} " \
+                 "-Wl,--no-as-needed -lc++_shared"
     end
 
     resource_dir = Utils.safe_popen_read(llvm.opt_bin/"clang", "-print-resource-dir").chomp
