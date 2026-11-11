@@ -9,12 +9,13 @@ class Ccls < Formula
   url "https://github.com/MaskRay/ccls/archive/refs/tags/0.20261004.tar.gz"
   sha256 "8e022718ac8d54aef36cd728a177ad036994d7abf535941b948ae14d1a9085dd"
   license "Apache-2.0"
-  revision 1
+  revision 2
   head "https://github.com/MaskRay/ccls.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c2a0cc8a4540f5ab54eebebf70f2fe708bab51fe4090aabe900237c61b66184"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c68d4c4dbee2414f0904089949d7dfec326abf3f24ffe1941956d1527883670"
   end
+
 
   depends_on "cmake" => :build
   depends_on "lld" => :build if OS.ohos?
@@ -37,7 +38,6 @@ class Ccls < Formula
       libcxx_runtime = libexec
       libcxx_runtime.mkpath
       libcxx_shared = llvm.opt_prefix/"lib/aarch64-linux-ohos/libc++_shared.so"
-      odie "llvm is missing libc++_shared.so" unless libcxx_shared.exist?
       cp libcxx_shared, libcxx_runtime/"libc++_shared.so"
       ENV.append "LDFLAGS",
                  "-nostdlib++ -L#{libcxx_runtime} -Wl,-rpath,#{libcxx_runtime} " \
