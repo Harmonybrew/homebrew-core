@@ -25,6 +25,10 @@ class Llvm < Formula
     regex(/^llvmorg[._-]v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "56bcb1a3bfedfa4c7eba1419de7b68763a76bd7dccb21ab1518c1a1b7bdbba2d"
+  end
+
   keg_only :provided_by_macos
 
   # https://llvm.org/docs/GettingStarted.html#requirement
