@@ -12,6 +12,10 @@ class Zig < Formula
     regex(/href=.*?zig[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b67457b108ce2b7320f1d9acf0a1ca7d12e89aef8e34814ad3ed03e5ee858d2"
+  end
+
   depends_on "cmake" => :build
   depends_on "file-formula" => :test if OS.ohos?
   depends_on "lld@22"
