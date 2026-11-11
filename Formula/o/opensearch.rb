@@ -88,13 +88,11 @@ class Opensearch < Formula
     EOS
   end
 
-  unless OS.ohos?
-    service do
-      run opt_bin/"opensearch"
-      working_dir var
-      log_path var/"log/opensearch.log"
-      error_log_path var/"log/opensearch.log"
-    end
+  service do
+    run opt_bin/"opensearch"
+    working_dir var
+    log_path var/"log/opensearch.log"
+    error_log_path var/"log/opensearch.log"
   end
 
   test do
