@@ -59,13 +59,11 @@ class Haproxy < Formula
     bin.install "haproxy"
   end
 
-  unless OS.ohos?
-    service do
-      run [opt_bin/"haproxy", "-f", etc/"haproxy.cfg"]
-      keep_alive true
-      log_path var/"log/haproxy.log"
-      error_log_path var/"log/haproxy.log"
-    end
+  service do
+    run [opt_bin/"haproxy", "-f", etc/"haproxy.cfg"]
+    keep_alive true
+    log_path var/"log/haproxy.log"
+    error_log_path var/"log/haproxy.log"
   end
 
   test do
