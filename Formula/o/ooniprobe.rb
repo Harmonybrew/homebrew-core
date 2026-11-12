@@ -1,8 +1,8 @@
 class Ooniprobe < Formula
   desc "Network interference detection tool"
   homepage "https://ooni.org/"
-  url "https://github.com/ooni/probe-cli/archive/refs/tags/v3.31.0.tar.gz"
-  sha256 "0c7aab87ef755c5c5454ba81df7fb800249fd3a26d1e7e77043be766e19013a0"
+  url "https://github.com/ooni/probe-cli/archive/refs/tags/v3.31.1.tar.gz"
+  sha256 "3bea44234f620073ba2510001c06e5345e5f27ecea03e6750adbac00e9d82c88"
   license "GPL-3.0-or-later"
   head "https://github.com/ooni/probe-cli.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Ooniprobe < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb5529d610f81884681e0cee80ce7047e28f3dbcb44f7327b7ae0f403f9693a9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6869e9e536d37cde09e67c52bca8c4f50d99083e853454f37cee6baee396c4a"
   end
 
   depends_on "go" => :build
