@@ -415,20 +415,6 @@ index 4b32e370dcd..9defd0112ff 100644
    develop(bool, SimulateFullAddressSpace, false,                            \
            "Simulates a very populated, fragmented address space; no "       \
            "targeted reservations will succeed.")                            \
-diff --git a/src/java.base/unix/classes/java/lang/ProcessImpl.java b/src/java.base/unix/classes/java/lang/ProcessImpl.java
-index 390a4f28477..6a4b33cdd79 100644
---- a/src/java.base/unix/classes/java/lang/ProcessImpl.java
-+++ b/src/java.base/unix/classes/java/lang/ProcessImpl.java
-@@ -93,6 +93,9 @@ private static enum LaunchMechanism {
-     private static LaunchMechanism launchMechanism() {
-         String s = System.getProperty("jdk.lang.Process.launchMechanism");
-         if (s == null) {
-+            if ("HarmonyOS".equals(System.getProperty("os.name"))) {
-+                return LaunchMechanism.VFORK;
-+            }
-             return LaunchMechanism.POSIX_SPAWN;
-         }
- 
 diff --git a/src/java.base/unix/native/libjava/java_props_md.c b/src/java.base/unix/native/libjava/java_props_md.c
 index 30d0ca67652..2c700920473 100644
 --- a/src/java.base/unix/native/libjava/java_props_md.c
