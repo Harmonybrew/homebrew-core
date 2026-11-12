@@ -1,0 +1,23 @@
+--- a/make-config.sh	2026-09-26 13:30:05.000000000 +0000
++++ b/make-config.sh	2026-10-31 09:10:53.002294954 +0000
+@@ -579,9 +579,20 @@
+     win32) ;;
+     *) printf ' :os-provides-clock-gettime' >> $ltf ;;
+ esac
++# Homebrew's OHOS userland runs on a Linux kernel, so uname reports Linux.
++# The formula exports SBCL_OS_FLAVOR=ohos to select the OHOS kernel
++# capability tweaks below even in that environment.
++if [ "${SBCL_OS_FLAVOR:-}" = "ohos" ]; then
++    sbcl_os_flavor="ohos"
++fi
+ case "$sbcl_os" in
+     linux)
+         printf ' :unix :linux :elf' >> $ltf
++        # Expose the OHOS flavour as a target feature.  This is deliberately
++        # based on the kernel capabilities rather than the uname string.
++        if [ "${sbcl_os_flavor:-}" = "ohos" ]; then
++            printf ' :ohos' >> $ltf
++        fi
+         case "$sbcl_arch" in
+           arm64 | ppc64 | x86 | x86-64)
+ 	        printf ' :gcc-tls' >> $ltf
