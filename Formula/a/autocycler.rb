@@ -7,7 +7,7 @@ class Autocycler < Formula
   head "https://github.com/rrwick/Autocycler.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "be8bbc5bea34d488c2f1a30735e042f4e9df3bc6e1e7a6a32e65368c59fe5074"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "00916640f7509b48590df043cf480c1178adbc47b1f3f459cb40963fd6640491"
   end
 
   depends_on "rust" => :build
