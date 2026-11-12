@@ -11,7 +11,7 @@ class Pv < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "79fb8041882a79edd44aa123edcf927ac17cb2147d179efd4de83ccfaaf2a999"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c1e7acc036ef3e782c47f8d8c172f21e25b0a92d481cd498907d75554ec15a1"
   end
 
   uses_from_macos "ncurses"
