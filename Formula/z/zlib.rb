@@ -1,11 +1,10 @@
 class Zlib < Formula
   desc "General-purpose lossless data-compression library"
   homepage "https://zlib.net/"
-  url "https://zlib.net/zlib-1.3.2.tar.gz"
-  mirror "https://github.com/madler/zlib/releases/download/v1.3.2/zlib-1.3.2.tar.gz"
-  sha256 "bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16"
+  url "https://zlib.net/zlib-1.4.tar.gz"
+  mirror "https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz"
+  sha256 "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584"
   license "Zlib"
-  revision 1
   head "https://github.com/madler/zlib.git", branch: "develop"
 
   livecheck do
@@ -14,8 +13,7 @@ class Zlib < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d357642c88ff04c16098b1f44c9c95d112c67bba7cc6116512b813b311ca5f68"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1eb9cfe397ecc99f59a5e815a92282a116c27897b4d2efe039a7f36068bb3b02"
   end
 
   keg_only :provided_by_macos
