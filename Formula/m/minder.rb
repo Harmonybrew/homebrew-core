@@ -7,8 +7,7 @@ class Minder < Formula
   head "https://github.com/mindersec/minder.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "64b5bab2165b992c3e168d64865b7bf0135bd2d3fd766f17539b9cd5edd186ce"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c97468957d750baf79ec339d6706d2b5404cddcef221d51cbca2b061e836ba75"
   end
 
   depends_on "go" => :build
