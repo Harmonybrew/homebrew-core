@@ -13,7 +13,7 @@ class Suricata < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f30ec70b39806233f47c692183f49dcd3aedb91c07a43b090638512d527bb59f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b475a297b80e9f8f55e997edb31b353becf893fba4577e7a6400d0ce840b2c23"
   end
 
   depends_on "pkgconf" => :build
