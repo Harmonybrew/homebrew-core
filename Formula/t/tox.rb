@@ -8,7 +8,7 @@ class Tox < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "66384f6edf84c7bfc9e9929be1506283025d5ed4c95139db61e3b121ce6c83a5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "53496972c4b0763814948c5f424e45f9a206b67b91dec758a667ca3052943282"
   end
 
   depends_on "python@3.15"
