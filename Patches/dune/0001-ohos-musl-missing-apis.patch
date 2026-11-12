@@ -1,6 +1,6 @@
---- a/vendor/spawn/src/spawn_stubs.c
-+++ b/vendor/spawn/src/spawn_stubs.c
-@@ -727,7 +727,7 @@
+--- a/otherlibs/stdune/src/spawn_stubs.c
++++ b/otherlibs/stdune/src/spawn_stubs.c
+@@ -971,7 +971,7 @@
       https://github.com/search?q=org%3Atermux+pthread_setcancelstate+language%3ADiff&type=code&l=Diff
    */
  
@@ -9,7 +9,7 @@
    pthread_setcancelstate(PTHREAD_CANCEL_DISABLE, &cancel_state);
    #endif
    sigfillset(&sigset);
-@@ -776,7 +776,7 @@
+@@ -1023,7 +1023,7 @@
  
    close(result_pipe[0]);
    pthread_sigmask(SIG_SETMASK, &saved_procmask, NULL);
