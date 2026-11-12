@@ -1,8 +1,8 @@
 class Mx < Formula
   desc "Command-line tool used for the development of Graal projects"
   homepage "https://github.com/graalvm/mx"
-  url "https://github.com/graalvm/mx/archive/refs/tags/7.88.0.tar.gz"
-  sha256 "f055eb6ecc94ed9e0c4c864733c99d3081fb732e9680b4d1454b47d8281b54da"
+  url "https://github.com/graalvm/mx/archive/refs/tags/7.88.2.tar.gz"
+  sha256 "8d04a90923087a25b48c6cd609a439d8ae580eab59812792b686d1eed56ce780"
   license "GPL-2.0-only"
 
   livecheck do
@@ -11,7 +11,7 @@ class Mx < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e79a81fd88073023fb3f129ea43bd429e77daa7b3c694d4fa19bd9489d52160"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d4e069b7d3d190a658d2c3c90ae0738d13a21a3d275ba5a76ea3ead60aaf262"
   end
 
   depends_on "openjdk" => [:build, :test]
