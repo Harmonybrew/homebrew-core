@@ -7,8 +7,7 @@ class Svu < Formula
   head "https://github.com/caarlos0/svu.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0b15dc3169cb79c1e6db08a21e1ac63ff4636cb6f9a081a3d18249db0e42720"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "136185f2d7557f96fade5b59bdab881f7010b5869afaf2c21ab2e714f4754577"
   end
 
   depends_on "go" => :build
