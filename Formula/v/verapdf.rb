@@ -1,8 +1,8 @@
 class Verapdf < Formula
   desc "Open-source industry-supported PDF/A validation"
   homepage "https://verapdf.org/home/"
-  url "https://github.com/veraPDF/veraPDF-apps/archive/refs/tags/v1.30.3.tar.gz"
-  sha256 "feb399e0140a13b743144009e6cde61625c08dd15633d259ad360788d3b5ce57"
+  url "https://github.com/veraPDF/veraPDF-apps/archive/refs/tags/v1.30.4.tar.gz"
+  sha256 "306343acfb2ec4686460f7fcf755e0c1d18883106f052dc64989317bd0480253"
   license any_of: ["GPL-3.0-or-later", "MPL-2.0"]
   head "https://github.com/veraPDF/veraPDF-apps.git", branch: "integration"
 
@@ -12,8 +12,7 @@ class Verapdf < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ac4110f41adc0cc607e51bcfbc973628a245d700a5b47d0ea145e6d5bd7b1d6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8da9051602b2300acf18bc9ec8eb9145b9df926c3a63171aeb60a7fd84c26e0c"
   end
 
   depends_on "maven" => :build
