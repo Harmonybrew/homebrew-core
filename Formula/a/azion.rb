@@ -1,13 +1,13 @@
 class Azion < Formula
   desc "CLI for the Azion service"
   homepage "https://github.com/aziontech/azion"
-  url "https://github.com/aziontech/azion/archive/refs/tags/4.24.0.tar.gz"
-  sha256 "b0b1c0c34b2285585e0e44abc2ac5e718623c3cd3fd41a4ddf25bf7e20bc8b57"
+  url "https://github.com/aziontech/azion/archive/refs/tags/4.25.0.tar.gz"
+  sha256 "cba985f168d78d82bfebbb3d399e649dffa1833b11f3b7145a41f1f716c7f2bb"
   license "MIT"
   head "https://github.com/aziontech/azion.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eed70338d9c24e1906f650012bd12ccc6396e36bd238d6ef282526169789bf7b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c92419971f027b9ff5e990d5f914ed0b643615d31e1faf487bdd765500f82b6f"
   end
 
   depends_on "go" => :build
