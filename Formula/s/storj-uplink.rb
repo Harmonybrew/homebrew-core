@@ -1,8 +1,8 @@
 class StorjUplink < Formula
   desc "Uplink CLI for the Storj network"
   homepage "https://storj.io"
-  url "https://github.com/storj/storj/archive/refs/tags/v1.165.6.tar.gz"
-  sha256 "cf4500baca96b190eb81d17a5cfa3f13a94992d70e8e93f46604cf2a23bd24ca"
+  url "https://github.com/storj/storj/archive/refs/tags/v1.166.3.tar.gz"
+  sha256 "f430a27aced2322ee5ddc74b096abae288ba30eab2fad8920ab297b848737085"
   license "AGPL-3.0-only"
 
   # Upstream creates stable releases and marks them as "pre-release" before
