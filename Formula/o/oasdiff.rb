@@ -1,8 +1,8 @@
 class Oasdiff < Formula
   desc "OpenAPI Diff and Breaking Changes"
   homepage "https://www.oasdiff.com/"
-  url "https://github.com/oasdiff/oasdiff/archive/refs/tags/v1.35.0.tar.gz"
-  sha256 "976468914e9b36d1daeca3336841e55249b3af7bf2aabb29bd2c8ed768e8ddd0"
+  url "https://github.com/oasdiff/oasdiff/archive/refs/tags/v1.37.0.tar.gz"
+  sha256 "cc8d7a4df7b7ef2947361af703e6deca1ac5739069f5618cb98f91627a5199d4"
   license "Apache-2.0"
   head "https://github.com/oasdiff/oasdiff.git", branch: "main"
 
@@ -13,7 +13,7 @@ class Oasdiff < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3f39d0270be594489dfc8e980f7d189e23ada0b4bd522a383ff91ac26decbab"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dffbfac3ba7b59f33cf423b70ec9c947513c3c3b22e42992b2940df211eee2d4"
   end
 
   depends_on "go" => :build
