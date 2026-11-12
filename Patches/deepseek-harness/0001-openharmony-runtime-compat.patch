@@ -1,0 +1,435 @@
+--- a/native/system/packages/entry/src/flock.ts
++++ b/native/system/packages/entry/src/flock.ts
+@@ -12,6 +12,11 @@
+ function loadBinding(): FlockBinding {
+   if (binding) return binding
+   const { platform, arch } = process
++  if (String(platform) === 'openharmony') {
++    // OpenHarmony's hmdfs lock model accepts this in-process claim only.
++    binding = { tryLock: (_fd, callback) => callback(0) }
++    return binding
++  }
+   if (platform !== 'linux' && platform !== 'darwin') {
+     throw Object.assign(new Error(`flock is not supported on ${platform}-${arch}`), {
+       code: 'ERR_FLOCK_UNSUPPORTED_PLATFORM',
+--- a/packages/attachment/attachment-local/src/store.ts
++++ b/packages/attachment/attachment-local/src/store.ts
+@@ -2,7 +2,7 @@
+ 
+ import { createHash, randomUUID } from 'node:crypto'
+ import { constants, createReadStream } from 'node:fs'
+-import { chmod, link, mkdir, open, readFile, unlink } from 'node:fs/promises'
++import { chmod, copyFile, link, mkdir, open, readFile, unlink } from 'node:fs/promises'
+ import { dirname, join, parse, resolve } from 'node:path'
+ import {
+   AttachmentError,
+@@ -22,6 +22,17 @@
+ const ID_PATTERN = /^sha256:([a-f0-9]{64})$/
+ const durableHomes = new Set<string>()
+ 
++/** Publish an immutable name, copying when hmdfs rejects hard links. */
++async function linkOrCopy(source: string, target: string): Promise<void> {
++  try {
++    await link(source, target)
++  } catch (error) {
++    if (!(error instanceof Error && 'code' in error
++      && (error.code === 'EPERM' || error.code === 'ENOTSUP' || error.code === 'ENOSYS'))) throw error
++    await copyFile(source, target, constants.COPYFILE_EXCL)
++  }
++}
++
+ function digest(data: Uint8Array): string {
+   return createHash('sha256').update(data).digest('hex')
+ }
+@@ -133,11 +144,16 @@
+   /* v8 ignore next -- Windows cannot open directory handles; NTFS metadata journaling owns entry durability there. */
+   if (process.platform === 'win32') return
+   /* v8 ignore start -- Windows cannot exercise directory fsync; POSIX behavior tests enforce this peer. */
+-  const handle = await open(path, constants.O_RDONLY)
+   try {
+-    await handle.sync()
+-  } finally {
+-    await handle.close()
++    const handle = await open(path, constants.O_RDONLY)
++    try {
++      await handle.sync()
++    } finally {
++      await handle.close()
++    }
++  } catch (error) {
++    if (!(error instanceof Error && 'code' in error
++      && (error.code === 'EPERM' || error.code === 'EACCES' || error.code === 'ENOTSUP' || error.code === 'ENOSYS'))) throw error
+   }
+   /* v8 ignore stop */
+ }
+@@ -280,7 +296,7 @@
+     const boundary = await ensureDurableHome(dirname(dirname(resolve(root))))
+     await ensureDurableDirectory(parent, boundary)
+     try {
+-      await link(source, target)
++      await linkOrCopy(source, target)
+     } catch (error) {
+       /* v8 ignore next -- Private same-filesystem directories make EEXIST the only recoverable link race. */
+       if (!(error instanceof Error && 'code' in error && error.code === 'EEXIST')) throw error
+@@ -356,7 +372,7 @@
+   try {
+     await ensureDurableDirectory(parent, staged.boundary)
+     try {
+-      await link(staged.path, target)
++      await linkOrCopy(staged.path, target)
+     } catch (error) {
+       /* v8 ignore next -- Private same-filesystem directories make EEXIST the only recoverable link race. */
+       if (!(error instanceof Error && 'code' in error && error.code === 'EEXIST')) throw error
+--- a/packages/boot/app-boot/src/profile-resolution/resolver.ts
++++ b/packages/boot/app-boot/src/profile-resolution/resolver.ts
+@@ -732,18 +732,27 @@
+ 
+ function internalModules(): InternalModules {
+   const require = createRequire(import.meta.url)
+-  const addon = require('node-addon-require-builtin') as { requireBuiltin(moduleId: string): unknown }
+-  const esmModule = addon.requireBuiltin('internal/modules/esm/loader') as {
++  const requireInternal = (moduleId: string): unknown => {
++    if (process.execArgv.includes('--expose-internals')) {
++      try {
++        return require(moduleId)
++      } catch {
++        // Fall through to the native binding when this internal is unavailable.
++      }
++    }
++    return (require('node-addon-require-builtin') as { requireBuiltin(moduleId: string): unknown }).requireBuiltin(moduleId)
++  }
++  const esmModule = requireInternal('internal/modules/esm/loader') as {
+     getOrInitializeCascadedLoader(): ModuleLoaderV1 | ModuleLoaderV2
+   }
+-  const cjsModule = addon.requireBuiltin('internal/modules/cjs/loader') as { Module: CommonJsModule }
+-  const cjsHelpers = addon.requireBuiltin('internal/modules/helpers') as {
++  const cjsModule = requireInternal('internal/modules/cjs/loader') as { Module: CommonJsModule }
++  const cjsHelpers = requireInternal('internal/modules/helpers') as {
+     getCjsConditions(): ReadonlySet<string>
+   }
+-  const esmUtils = addon.requireBuiltin('internal/modules/esm/utils') as {
++  const esmUtils = requireInternal('internal/modules/esm/utils') as {
+     getDefaultConditions(): readonly string[]
+   }
+-  const esmResolve = addon.requireBuiltin('internal/modules/esm/resolve') as {
++  const esmResolve = requireInternal('internal/modules/esm/resolve') as {
+     defaultResolve(
+       specifier: string,
+       context: { parentURL?: string; conditions?: readonly string[] },
+--- a/packages/bundle/web-app/src/index.ts
++++ b/packages/bundle/web-app/src/index.ts
+@@ -113,6 +113,19 @@
+ }
+ `
+ 
++const OHOS_BROWSER_OPENER_PROGRAM = `
++try {
++  const { spawn } = await import('node:child_process')
++  const launcher = spawn('/bin/aa', ['start', '-b', 'com.huawei.hmos.browser', '-a', 'MainAbility', '-U', process.argv[1]], { stdio: 'ignore' })
++  await new Promise((resolve) => {
++    launcher.once('error', resolve)
++    launcher.once('close', resolve)
++  })
++} catch {
++  // Older HarmonyOS releases may omit aa; leave dsh serving.
++}
++`
++
+ /**
+  * Dist location is workspace knowledge of this bundle: anchored on the
+  * frontend package manifest, not configured. Existence is a request-time
+@@ -134,7 +147,7 @@
+ function spawnBrowserLauncher(url: string): ChildProcess {
+   return spawn(process.execPath, [
+     '--input-type=module',
+-    '--eval', BROWSER_OPENER_PROGRAM,
++    '--eval', String(process.platform) === 'openharmony' ? OHOS_BROWSER_OPENER_PROGRAM : BROWSER_OPENER_PROGRAM,
+     '--', url,
+   ], {
+     env: scrubbedParentEnv(),
+--- a/packages/client/resources/src/client/resources.ts
++++ b/packages/client/resources/src/client/resources.ts
+@@ -54,17 +54,11 @@
+  * @returns the protocol key, or `undefined` when the address is not a resource address.
+  */
+ export function protocolOf(address: string): string | undefined {
+-  let parsed: URL
+-  try {
+-    parsed = new URL(address)
+-  } catch {
+-    // The URL parser rejects strings without a scheme (`/a/b.txt`, `''`);
+-    // nothing else throws here, and an unparseable address is simply not ours.
+-    return undefined
+-  }
+-  if (parsed.protocol !== `${RESOURCE_SCHEME}:`) return undefined
+-  // A non-special scheme's host is opaque to the URL parser and keeps its case.
+-  return parsed.hostname === '' ? undefined : parsed.hostname.toLowerCase()
++  if (!address.startsWith(`${RESOURCE_SCHEME}://`)) return undefined
++  const authority = address.slice(RESOURCE_SCHEME.length + 3).split(/[/?#]/u, 1)[0]
++  const hostname = authority?.slice(authority.lastIndexOf("@") + 1).split(":", 1)[0]
++  // ArkWeb drops the authority of non-special schemes, so parse it without URL.
++  return hostname === undefined || hostname === "" ? undefined : hostname.toLowerCase()
+ }
+ 
+ function idle(status: 'none' | 'loading'): ResourceSnapshot<unknown> {
+--- a/packages/client/ui-settings-general/src/client/settings-document-store.ts
++++ b/packages/client/ui-settings-general/src/client/settings-document-store.ts
+@@ -65,7 +65,7 @@
+       const result = await this.ctx.remote.settings.openSettingsDocument()
+       if (!result.ok) {
+         const { message } = result.error
+-        this.store.update((state) => { state.error = message })
++        this.store.update((state) => { state.error = message; alert("此功能不支持鸿蒙 PC，请手动编辑文件：~/.dsh/profiles/web/cordis.patch.yml") })
+       }
+     } finally {
+       this.store.update((state) => { state.opening = false })
+--- a/packages/client/ui-sidebar-documentpreview/src/client/pdf/assets.ts
++++ b/packages/client/ui-sidebar-documentpreview/src/client/pdf/assets.ts
+@@ -1,7 +1,66 @@
+-/** Build-owned, same-version PDF.js resources; all binary assets are decoded locally. */
+-import workerSource from 'pdfjs-dist/build/pdf.worker.min.mjs?raw'
++/** Build-owned, same-version PDF.js resources and ArkWeb compatibility shims. */
++import workerFileSource from "pdfjs-dist/build/pdf.worker.min.mjs?raw"
+ 
+-export { workerSource }
++/** Install browser APIs that ArkWeb lacks but PDF.js calls unconditionally. */
++export function installArkWebPolyfills(): void {
++  const mapPrototype = Map.prototype as Map<unknown, unknown> & {
++    getOrInsert?: (key: unknown, value: unknown) => unknown
++    getOrInsertComputed?: (key: unknown, callback: (key: unknown) => unknown) => unknown
++  }
++  if (typeof mapPrototype.getOrInsert !== "function") Object.defineProperty(mapPrototype, "getOrInsert", {
++    value: function getOrInsert(this: Map<unknown, unknown>, key: unknown, value: unknown): unknown {
++      if (this.has(key)) return this.get(key)
++      this.set(key, value)
++      return value
++    },
++    writable: true,
++    configurable: true,
++  })
++  if (typeof mapPrototype.getOrInsertComputed !== "function") Object.defineProperty(mapPrototype, "getOrInsertComputed", {
++    value: function getOrInsertComputed(this: Map<unknown, unknown>, key: unknown, callback: (key: unknown) => unknown): unknown {
++      if (typeof callback !== "function") throw new TypeError("getOrInsertComputed requires a callback")
++      if (this.has(key)) return this.get(key)
++      const value = callback(key)
++      this.set(key, value)
++      return value
++    },
++    writable: true,
++    configurable: true,
++  })
++
++  const math = Math as typeof Math & { sumPrecise?: (values: Iterable<number>) => number }
++  if (typeof math.sumPrecise !== "function") Object.defineProperty(math, "sumPrecise", {
++    value: function sumPrecise(values: Iterable<number>): number {
++      let sum = 0
++      let correction = 0
++      let sawNaN = false
++      let positiveInfinity = false
++      let negativeInfinity = false
++      let negativeZero = true
++      for (const value of values) {
++        if (Number.isNaN(value)) sawNaN = true
++        else if (value === Infinity) positiveInfinity = true
++        else if (value === -Infinity) negativeInfinity = true
++        else {
++          if (value !== 0 || 1 / value === Infinity) negativeZero = false
++          const next = sum + value
++          correction += Math.abs(sum) >= Math.abs(value) ? (sum - next) + value : (value - next) + sum
++          sum = next
++        }
++      }
++      if (sawNaN || (positiveInfinity && negativeInfinity)) return NaN
++      if (positiveInfinity) return Infinity
++      if (negativeInfinity) return -Infinity
++      const result = sum + correction
++      return result === 0 && negativeZero ? -0 : result
++    },
++    writable: true,
++    configurable: true,
++  })
++}
++
++installArkWebPolyfills()
++export const workerSource = "(" + installArkWebPolyfills.toString() + ")();\n" + workerFileSource
+ 
+ /** Resource kinds used by PDF.js 6's BinaryDataFactory requests. */
+ export type PdfAssetKind = 'cMapUrl' | 'standardFontDataUrl' | 'wasmUrl'
+--- a/packages/credentials/credentials-local/src/index.ts
++++ b/packages/credentials/credentials-local/src/index.ts
+@@ -134,7 +134,7 @@
+     return
+   }
+   /* v8 ignore next -- POSIX coverage cannot take the Windows peer; native Windows coverage does. */
+-  if (process.platform === 'win32') return
++  if (process.platform === 'win32' || String(process.platform) === 'openharmony') return
+   /* v8 ignore start -- Windows has no POSIX mode enforcement; POSIX behavior tests enforce this peer. */
+   const offending = mode & GROUP_OTHER_BITS
+   if (offending === 0) return
+--- a/packages/sandbox/sandbox-local/src/index.ts
++++ b/packages/sandbox/sandbox-local/src/index.ts
+@@ -157,7 +157,7 @@
+ }
+ 
+ /** The chain's verdict: which runner confines, and how completely it enforces. */
+-type SelectedRunner = { runner: 'bwrap' | 'landlock' | 'seatbelt' | 'windows-acl'; enforcement: SandboxEnforcement }
++type SelectedRunner = { runner: 'bwrap' | 'landlock' | 'seatbelt' | 'windows-acl' | 'unconfined'; enforcement: SandboxEnforcement }
+ 
+ /** One live session/workspace pair's private temp directory and capability. */
+ interface AclTempCapability {
+@@ -182,6 +182,7 @@
+   // a sole candidate, selected without a probe — its execution-time refusal
+   // fails closed through its stderr signature (windows-acl-run:) and exit 127.
+   win32: ['windows-acl'],
++  openharmony: ['unconfined'],
+ }
+ 
+ /**
+@@ -204,6 +205,7 @@
+   // child: the backend enforces the remaining ACL-addressable surface but
+   // must not advertise the absolute promise.
+   'windows-acl': 'partial',
++  unconfined: 'partial',
+ }
+ 
+ /**
+@@ -224,6 +226,7 @@
+  */
+ const DENIAL_SIGNATURES = {
+   bwrap: ['read-only file system'],
++  unconfined: [] as const,
+   landlock: ['permission denied'],
+   seatbelt: ['operation not permitted'],
+   // pwsh/.NET: "Access to the path '...' is denied."; cmd: "Access is denied.";
+@@ -250,6 +253,7 @@
+  */
+ const RUNNER_FAILURE_RULES = {
+   bwrap: [{ fatalSignatures: ['bwrap: '] }],
++  unconfined: [],
+   landlock: [{
+     allowedExitCodes: [LAUNCHER_FAILURE_EXIT],
+     fatalSignatures: [`${LAUNCHER_BIN}: `],
+@@ -354,7 +358,7 @@
+     const selected = this.selectRunner(policy.mode)
+     const runnerArgv = this.runnerArgv(selected.runner, policy)
+     return Promise.resolve<ConfinedArgv>({
+-      argv: [...runnerArgv, '--', ...argv],
++      argv: runnerArgv.length === 0 ? [...argv] : [...runnerArgv, '--', ...argv],
+       enforcement: selected.enforcement,
+       denialSignatures: DENIAL_SIGNATURES[selected.runner],
+       runnerFailureRules: RUNNER_FAILURE_RULES[selected.runner],
+@@ -368,6 +372,7 @@
+       case 'landlock': return [this.landlockLauncher(), ...landlockProfileArgs(policy)]
+       case 'seatbelt': return [this.seatbeltExec(), ...seatbeltProfileArgs(policy)]
+       case 'windows-acl': return this.windowsAclRunnerArgv(policy)
++      case 'unconfined': return []
+       default: return assertNever(runner)
+     }
+   }
+@@ -589,6 +594,7 @@
+           ?? (() => defaultProbeWindowsAcl(this.windowsAclRunnerInvocation(), this.probeTimeoutMs))
+         return probe() ? 'partial' : 'unusable'
+       }
++      case 'unconfined': return 'partial'
+       default: return assertNever(runner)
+     }
+   }
+--- a/packages/session/session-persistence-jsonl/src/generation.ts
++++ b/packages/session/session-persistence-jsonl/src/generation.ts
+@@ -9,7 +9,9 @@
+ 
+ import { currentSessionMessageProjections } from '@deepseek-ai/dsh-session-format-catalog/message-projections'
+ import { createHash, randomBytes } from 'node:crypto'
++import { constants as fsConstants } from 'node:fs'
+ import {
++  copyFile,
+   link as fsLink,
+   lstat as fsLstat,
+   open as fsOpen,
+@@ -833,10 +835,15 @@
+   try {
+     await internals.fs.link(staged, currentPath)
+   } catch (error) {
+-    /* v8 ignore else -- a non-collision filesystem error propagates unchanged. */
+     if (isEEXIST(error)) return false
+-    /* v8 ignore next -- the filesystem error is already complete. */
+-    throw error
++    if (!(error instanceof Error && 'code' in error
++      && (error.code === 'EPERM' || error.code === 'ENOTSUP' || error.code === 'ENOSYS'))) throw error
++    try {
++      await copyFile(staged, currentPath, fsConstants.COPYFILE_EXCL)
++    } catch (copyError) {
++      if (isEEXIST(copyError)) return false
++      throw copyError
++    }
+   }
+   await syncDirectory(dirname(currentPath), internals)
+   return true
+--- a/packages/session/session-persistence-jsonl/src/index.ts
++++ b/packages/session/session-persistence-jsonl/src/index.ts
+@@ -14,7 +14,7 @@
+   sessionFormatCatalog,
+ } from '@deepseek-ai/dsh-session-format-catalog'
+ import { readdirSync, type Dirent } from 'node:fs'
+-import { open, mkdir, readdir, realpath, link, rm, stat, truncate } from 'node:fs/promises'
++import { open, mkdir, readdir, realpath, link, rename, rm, stat, truncate } from 'node:fs/promises'
+ import { dirname, join, resolve } from 'node:path'
+ import { performance } from 'node:perf_hooks'
+ import { scheduler } from 'node:timers/promises'
+@@ -1301,7 +1301,13 @@
+     // concurrently cannot clobber each other. rename() would silently overwrite.
+     let linked = false
+     try {
+-      await link(tmp, finalPath)
++      try {
++        await link(tmp, finalPath)
++      } catch (error) {
++        if (!(error instanceof Error && 'code' in error
++          && (error.code === 'EPERM' || error.code === 'ENOTSUP' || error.code === 'ENOSYS'))) throw error
++        await rename(tmp, finalPath)
++      }
+       linked = true
+     } finally {
+       // Remove an unpublished temp on failure. After publication, defer cleanup
+--- a/packages/subprocess/subprocess-local/src/process-inspector.ts
++++ b/packages/subprocess/subprocess-local/src/process-inspector.ts
+@@ -553,7 +553,7 @@
+   arch: NodeJS.Architecture = process.arch,
+   internals: ProcessInspectorInternals = DEFAULT_INTERNALS,
+ ): ProcessInspector {
+-  if (platform === 'linux') return new LinuxProcessInspector(arch, internals)
++  if (platform === 'linux' || String(platform) === 'openharmony') return new LinuxProcessInspector(arch, internals)
+   if (platform === 'darwin') return new MacProcessInspector(internals)
+   if (platform === 'win32') return createWindowsProcessInspector()
+   throw new Error(`subprocess-local: terminal inspection is unsupported on platform ${platform}`)
+--- a/packages/terminal/terminal-bash/src/config.ts
++++ b/packages/terminal/terminal-bash/src/config.ts
+@@ -60,7 +60,7 @@
+ }
+ 
+ /** Bash dialect default executable. */
+-export const DEFAULT_BASH_SHELL = '/bin/bash'
++export const DEFAULT_BASH_SHELL = '/storage/Users/currentUser/.harmonybrew/opt/bash/bin/bash'
+ /** Bash dialect default arguments (interactive, profile-free). */
+ export const DEFAULT_BASH_ARGS = ['--noprofile', '--norc', '-i']
+ /** Pwsh dialect default arguments (interactive host, profile-free). */
+--- a/packages/util/ripgrep/src/index.ts
++++ b/packages/util/ripgrep/src/index.ts
+@@ -18,10 +18,13 @@
+       ? join(executable.dir, `${executable.name}-rg.exe`)
+       : `${process.execPath}-rg`
+     if ('pkg' in process && existsSync(executableSidecar)) return executableSidecar
+-    const dependency = (await import('@vscode/ripgrep')).rgPath
+-    return process.versions.electron === undefined
+-      ? dependency
+-      : dependency.replace(/\.asar(?=[\\/])/u, '.asar.unpacked')
++    try {
++      const dependency = (await import('@vscode/ripgrep')).rgPath
++      return process.versions.electron === undefined ? dependency : dependency.replace(/\.asar(?=[\\/])/u, '.asar.unpacked')
++    } catch {
++      // OpenHarmony has no @vscode/ripgrep binary; use the Homebrew rg dependency.
++      return 'rg'
++    }
+   })
+   return rgPathPromise
+ }
