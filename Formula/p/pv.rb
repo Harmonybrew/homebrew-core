@@ -1,8 +1,8 @@
 class Pv < Formula
   desc "Monitor data's progress through a pipe"
   homepage "https://www.ivarch.com/programs/pv.shtml"
-  url "https://www.ivarch.com/programs/sources/pv-1.12.0.tar.gz"
-  sha256 "31fdbdb449c7143cd2968567bef7599e9f031950e6158ee7bb76e40aebf6ffb8"
+  url "https://www.ivarch.com/programs/sources/pv-1.12.7.tar.gz"
+  sha256 "5326ed7ee95ef18039390c0b17891ac28985ac7c7a4235070fab767c1fe37bd8"
   license "Artistic-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class Pv < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "79fb8041882a79edd44aa123edcf927ac17cb2147d179efd4de83ccfaaf2a999"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c1e7acc036ef3e782c47f8d8c172f21e25b0a92d481cd498907d75554ec15a1"
   end
 
   uses_from_macos "ncurses"
