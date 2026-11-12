@@ -7,7 +7,7 @@ class Zizmor < Formula
   head "https://github.com/zizmorcore/zizmor.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "af97cca425afac951742ed664d6ec6241360689827a9b01acca21431e07713b2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7756a858957793ace236928940c6fe581ab01331143daf493a09a0302e28aa31"
   end
 
   # OHOS: aws-lc-sys (via reqwest's rustls backend) only builds through CMake,
