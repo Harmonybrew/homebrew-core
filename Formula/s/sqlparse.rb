@@ -8,7 +8,7 @@ class Sqlparse < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9925b14bd651c775c07e4a1f5b863ec015d041f0ef47181b72232a5ea3eba16c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "331fd32ebd12aa469e8df5e68fb3b01e34704394a5130c0ec5df1fa1146fa397"
   end
 
   depends_on "python@3.14"
