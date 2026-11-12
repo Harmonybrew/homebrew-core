@@ -13,8 +13,7 @@ class Yq < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce4cf85e116c4db55608a784300420df85530766cab4773607595cc45215872a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "44c7a1dce4f71cc0b3cac35de25da82e5154f3b9ed4e2fa47c05e66c48ab8904"
   end
 
   depends_on "go" => :build
