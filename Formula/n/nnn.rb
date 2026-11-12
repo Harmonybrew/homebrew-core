@@ -7,6 +7,10 @@ class Nnn < Formula
   revision 1
   head "https://github.com/jarun/nnn.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5628b01ad0cecf914e4282730f25efa7bb027416fd2ed8454e43ae7beebc05d"
+  end
+
   depends_on "gnu-sed"
   # muslext supplies fts(3) and pthread_setaffinity_np, which musl libc does not declare.
   depends_on "muslext" if OS.ohos?
