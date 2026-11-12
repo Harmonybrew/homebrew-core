@@ -5,6 +5,10 @@ class Fricas < Formula
   sha256 "e113c721aaba673226d0806076a12ec82c07562c2954479443047d4264172514"
   license "BSD-3-Clause"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f2ba07b907c069ea99dc3cdde1a9246df4ef6d9cd4f0b97a794a0cefc67f42d4"
+  end
+
   depends_on "gmp"
   depends_on "libice"
   depends_on "libsm"
