@@ -11,7 +11,7 @@ class Mimalloc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d6f09fb5496317e6e5e2afa37f6951189cd2b96ac523e843e531baa5adfb7c0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c2f494ebb2e7d46e50e6bced4edb901a4eee7748cd7a8474d5ce0006bd6ab08"
   end
 
   depends_on "cmake" => :build
