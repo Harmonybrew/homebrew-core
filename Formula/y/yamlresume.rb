@@ -1,12 +1,12 @@
 class Yamlresume < Formula
   desc "Resumes as code in YAML"
   homepage "https://github.com/yamlresume/yamlresume"
-  url "https://registry.npmjs.org/yamlresume/-/yamlresume-0.17.0.tgz"
-  sha256 "12cf7610e1de184f6e8e60363c1f7be8d894b5d5c9f345c01f626297ff6754c9"
+  url "https://registry.npmjs.org/yamlresume/-/yamlresume-0.18.0.tgz"
+  sha256 "8a4813499151a3c31cfd0d2332b257d5e9ffd5ab102414353ac377aa2bcb03aa"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "284f655dd920836b3a133dba07d3ae72e39618d6528e521a8e11d224362e99b2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "927d67b37c5adaf1258a8025f483a16667666a9b0ddaf7e245ae00eaa347030e"
   end
 
   depends_on "node"
