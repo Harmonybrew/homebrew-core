@@ -7,8 +7,7 @@ class RolesanywhereCredentialHelper < Formula
   head "https://github.com/aws/rolesanywhere-credential-helper.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f2b07671c02d03f345f2a2ea7310363fa69c7d70fdf13f53d6133c15d0f97fe"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "780d57b4002cdefd9f30a0bb57b23147b008242cbcbc0f9e85466a51da371ada"
   end
 
   depends_on "go" => :build
