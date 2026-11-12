@@ -1,13 +1,13 @@
 class Awk < Formula
   desc "Text processing scripting language"
   homepage "https://www.cs.princeton.edu/~bwk/btl.mirror/"
-  url "https://github.com/onetrueawk/awk/archive/refs/tags/20260426.tar.gz"
-  sha256 "7ae5b9fc6a8149bc45ea0ba3ba434a69a16d1460d19f6d01b6f04cc885b8e02b"
+  url "https://github.com/onetrueawk/awk/archive/refs/tags/20261106.tar.gz"
+  sha256 "1b354fe6fa0089a959ef912085e7a064236d15a7d3c9e6ce86456c3b87d3f464"
   license "SMLNJ"
   head "https://github.com/onetrueawk/awk.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed5120acededcd9da6790c76ff4a8bfc9799d1ff41635959e329957a4faeb2f7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "748de5bd7f0aeaffe0a03e0a7010189cd711fc5e86ac4230c327b0fc0a142922"
   end
 
   uses_from_macos "bison" => :build
