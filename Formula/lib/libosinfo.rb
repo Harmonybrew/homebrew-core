@@ -9,6 +9,10 @@ class Libosinfo < Formula
     url "https://gitlab.com/libosinfo/libosinfo.git"
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4aec4d1629b078f6dcab2bedf6eaa9181ea4eb4949fee0679d6f8de6bd5d577a"
+  end
+
   depends_on "gettext" => :build
   depends_on "gobject-introspection" => :build
   depends_on "meson" => :build
