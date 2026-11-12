@@ -1,8 +1,8 @@
 class Istioctl < Formula
   desc "Istio configuration command-line utility"
   homepage "https://istio.io/"
-  url "https://github.com/istio/istio/archive/refs/tags/1.31.3.tar.gz"
-  sha256 "aa1380bf3d59061c85c7704f1fb6c11cb922ea41131b6def42f9b6a9a7670eea"
+  url "https://github.com/istio/istio/archive/refs/tags/1.32.0.tar.gz"
+  sha256 "223c10f3460c3361214e9bc3a041b7f466bfba7847302675662f7890247afd34"
   license "Apache-2.0"
   head "https://github.com/istio/istio.git", branch: "master"
 
