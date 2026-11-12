@@ -12,7 +12,7 @@ class Istioctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "72d200b305863816ffba5eef1935ac13beec4da6e6f87cd1016397c13a218997"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "016b955278a5285632c1dc840f289aed4b346c821e2df6691ed1958818638fe6"
   end
 
   depends_on "go" => :build
