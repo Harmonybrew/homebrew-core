@@ -1,83 +1,68 @@
 class DeepseekHarness < Formula
   desc "Open-source agent harness developed by DeepSeek AI"
   homepage "https://github.com/deepseek-ai/deepseek-harness"
-  url "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.2-rc.1.tgz"
-  sha256 "ad21968aed0337a326b853507a23b30eacbbec4d67ab07f3b6fde69b75b19cd6"
+  url "https://github.com/deepseek-ai/deepseek-harness/archive/refs/tags/dsh-v0.2.2-rc.2.tar.gz"
+  sha256 "d376fe64ec4b7c9b5837fb1155ed3a48e7e0e5f5b0aae0b91d9fb836daa8c20e"
+  version "0.2.2-rc.2"
   license "MIT"
-  revision 1
 
-  # npm `next` carries the rc line while `latest` may lag behind it, so read the
-  # published version list and take the newest entry instead of trusting a
-  # dist-tag. alpha/beta builds are filtered out because this formula tracks the
-  # rc line.
-  livecheck do
-    url "https://registry.npmjs.org/@deepseek-ai/dsh"
-    strategy :json do |json|
-      json["versions"].keys.grep_v(/-(?:alpha|beta|dev)\./i)
-    end
-  end
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "20a9ddb705cfc4cb4e86ad05d9747daa40fd1bca835c5b01a4fab836c60edc09"
+  resource "lightningcss-wasm" do
+    url "https://registry.npmjs.org/lightningcss-wasm/-/lightningcss-wasm-1.33.0.tgz"
+    sha256 "266866c1b0efd7ca5307fe312411e4f1895b997086fb76f392ec5b60aadf31c8"
   end
 
   depends_on "cmake" => :build
+  depends_on "pnpm@11" => :build
   depends_on "bash"
   depends_on "node"
   depends_on "ripgrep"
 
   def install
-    require "json"
-
-    # --min-release-age=0: Homebrew std_npm_args pins min-release-age=1 (1 day);
-    # dsh sub-packages were published the same day, so the default age gate
-    # rejects them (ETARGET). Freshly-released npm packages need this.
-    system "npm", "install", *std_npm_args(ignore_scripts: true), "--min-release-age=0", "@img/sharp-wasm32"
-
     patch_dir = File.expand_path("../../Patches/deepseek-harness", __dir__)
 
-    Dir.chdir(libexec/"lib/node_modules/@deepseek-ai/dsh") do
-      # This cwd is the dsh package root, so `npm install <pkg>` re-resolves
-      # the whole project. Drop the devDependency block outright: an installed
-      # CLI never needs the source repo's dev tooling, and because npm reads
-      # devDependency manifests even under --omit=dev, a single workspace-only
-      # entry fails the whole install with E404 — as dsh 0.1.2-rc.1 once did.
-      manifest = JSON.parse(File.read("package.json"))
-      manifest.delete("devDependencies")
-      File.write("package.json", JSON.pretty_generate(manifest) + "\n")
-      system "npm", "install", "--ignore-scripts"
-      # libreoffice-kit resolves its conversion engine from optionalDependencies.
-      # The WASM engine package declares os:["linux"], so npm silently skips it
-      # on OpenHarmony and resolveEngine() then has nothing to fall back to
-      # (see patch 0013). --force overrides the platform gate. The version must
-      # match the wasm entry in libreoffice-kit's ENGINE_VERSIONS map:
-      # resolveEngine rejects engine packages whose manifest version differs
-      # from the mapped value, so read the entry from the installed kit instead
-      # of pinning it here — it drifts whenever libreoffice-kit releases.
-      kit_index = File.read("node_modules/@deepseek-ai/libreoffice-kit/lib/index.js")
-      engine_versions = kit_index[/ENGINE_VERSIONS\s*=\s*Object\.freeze\(\{(.*?)\}\)/m, 1]
-      wasm_version = engine_versions && engine_versions[/\bwasm:\s*"([^"]+)"/, 1]
-      system "npm", "install", "--ignore-scripts", "--force", "@deepseek-ai/libreoffice-kit-wasm@#{wasm_version}"
-      # All patches apply from the dsh node_modules root, so scoped and
-      # unscoped (koffi) packages share one mechanism. They cannot use the
-      # declarative `patch do; file; end` form: that runs against the
-      # freshly-unpacked source tree, before `npm install` creates these
-      # sub-package directories. They must land before `npm rebuild`:
-      # 0015's koffi fixes are compiled in, and a later npm install would
-      # re-unpack and discard them.
-      Dir[File.join(patch_dir, "*.patch")].sort.each do |patch_file|
-        system "patch", "-p1", "-d", "node_modules", "-i", patch_file
+    libexec.install Dir["*"]
+
+    Dir.chdir libexec do
+      system "patch", "-p1", "-d", ".", "-i", File.join(patch_dir, "0001-openharmony-runtime-compat.patch")
+
+      system "pnpm", "install", "--frozen-lockfile", "--ignore-scripts"
+
+      lightningcss = File.expand_path(Dir["node_modules/.pnpm/lightningcss@*/node_modules/lightningcss"].max || raise("lightningcss package not found"))
+      resource("lightningcss-wasm").stage do
+        (Pathname(lightningcss)/"wasm").install Dir["*"]
       end
-      system "npm", "rebuild", "koffi", "node-pty"
+      (Pathname(lightningcss)/"node/index.js").atomic_write <<~JS
+        module.exports = require("../wasm/wasm-node.cjs")
+      JS
+
+      libreoffice = Pathname("node_modules/.pnpm/@deepseek-ai+libreoffice-kit@0.2.3/node_modules")
+      system "patch", "-p1", "-d", libreoffice, "-i", File.join(patch_dir, "0002-system-fonts-openharmony.patch")
+
+      koffi = Pathname("node_modules/.pnpm/koffi@3.1.1/node_modules")
+      system "patch", "-p1", "-d", koffi, "-i", File.join(patch_dir, "0003-koffi-openharmony-build.patch")
+      Dir.chdir(koffi/"koffi") do
+        system "node", "./cnoke.cjs", "-P", ".", "-D", "src/koffi", "--prebuild", "--release"
+      end
+
+      node_gyp = File.expand_path(Dir["node_modules/.pnpm/node-gyp@*/node_modules/node-gyp/bin/node-gyp.js"].max || raise("node-gyp not found"))
+      node_pty = Dir["node_modules/.pnpm/node-pty@1.2.0-beta.15*/node_modules/node-pty"].max || raise("node-pty not found")
+      Dir.chdir(node_pty) { system "node", node_gyp, "rebuild" }
+
+      %w[0.25.12 0.28.1 0.28.2].each do |esbuild_version|
+        Dir.chdir("node_modules/.pnpm/esbuild@#{esbuild_version}/node_modules/esbuild") do
+          system "node", "install.js"
+        end
+      end
+
+      with_env "DSH_CLIENT_COMMIT_HASH" => "ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c" do
+        system "pnpm", "run", "build"
+      end
     end
 
     (bin/"dsh").write <<~EOS
       #!/bin/sh
       export OPENSSL_armcap=0
-      exec "#{formula_opt_bin("node")/"node"}" \\
-        --expose-internals \\
-        "#{libexec/"lib/node_modules/@deepseek-ai/dsh/lib/bin.js"}" \\
-        "$@"
+      exec "#{formula_opt_bin("node")/"node"}" --expose-internals "#{libexec/"apps/cli/lib/bin.js"}" "$@"
     EOS
     (bin/"dsh").chmod 0755
   end
