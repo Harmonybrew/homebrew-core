@@ -7,7 +7,7 @@ class SemCli < Formula
   head "https://github.com/Ataraxy-Labs/sem.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c56a962540142241e922749d2eb1ddf7813ecdffe2d1d37b850b8291c8e00786"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "53da53eaed52e6fcf0cc1ab97cb0614ec364618e0a4927c1cca207d2b982cb07"
   end
 
   depends_on "pkgconf" => :build
