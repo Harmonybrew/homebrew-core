@@ -1,8 +1,8 @@
 class Kops < Formula
   desc "Production Grade K8s Installation, Upgrades, and Management"
   homepage "https://kops.sigs.k8s.io/"
-  url "https://github.com/kubernetes/kops/archive/refs/tags/v1.36.2.tar.gz"
-  sha256 "1d6b92b045eae3bc7c9c49cd2a998bbcda239aaa3fc3cbca3bec63dfd749408e"
+  url "https://github.com/kubernetes/kops/archive/refs/tags/v1.37.0.tar.gz"
+  sha256 "3e393baa5e8461429cca56118f4dd2c371735d7750429bf7792d4e83bb8feb93"
   license "Apache-2.0"
   head "https://github.com/kubernetes/kops.git", branch: "master"
 
@@ -12,8 +12,7 @@ class Kops < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4b517277642f8e8bf3b72572d7b2a45a0c34fb90fab145440bf52449b04dd60"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5d3b56dbad5edd645d68ca1d13ac713667038267de9315cb4f68593ca2718e5"
   end
 
   depends_on "go" => :build
