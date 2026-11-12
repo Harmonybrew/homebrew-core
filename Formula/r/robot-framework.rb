@@ -9,7 +9,7 @@ class RobotFramework < Formula
   head "https://github.com/robotframework/robotframework.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "04fd9e68273d8ab51299529af1a6b907d85a9fbf38f20103660bc82a3d60b657"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "597222512543e6a64a243fe4c508609ab6cde483686f6edd597f13212b5aa067"
   end
 
   # `pkgconf` and `rust` are for bcrypt
