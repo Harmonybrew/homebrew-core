@@ -1,8 +1,8 @@
 class Composer < Formula
   desc "Dependency Manager for PHP"
   homepage "https://getcomposer.org/"
-  url "https://getcomposer.org/download/2.11.1/composer.phar"
-  sha256 "6f1b891e1d4927d62740276c540fb490e47689e19e102c49e8da849794882f8c"
+  url "https://getcomposer.org/download/2.11.2/composer.phar"
+  sha256 "dd158c0afd41d15fac89e1b4e47b5d42911fe316c3687cd5edac98319b25d028"
   license "MIT"
 
   livecheck do
@@ -11,7 +11,7 @@ class Composer < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca311c9f49834d421db75239de9ece7aa4d92b1012ffd30fb928211fa1de0434"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5b7449979f6cc2f0004268a63cd9bf7f5cb593244d4792fd2c91b58da141d28"
   end
 
   depends_on "php"
