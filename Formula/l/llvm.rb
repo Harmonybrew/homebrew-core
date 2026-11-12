@@ -2,13 +2,12 @@ class Llvm < Formula
   desc "Next-gen compiler infrastructure"
   homepage "https://llvm.org/"
   license "Apache-2.0" => { with: "LLVM-exception" }
-  revision 3
   compatibility_version 2
   head "https://github.com/llvm/llvm-project.git", branch: "main"
 
   stable do
-    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.4/llvm-project-23.1.4.src.tar.xz"
-    sha256 "819ecf7351f1a66f76b2d701d8942faaf5faeb324cb90c9d5b090de142434bb2"
+    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.5/llvm-project-23.1.5.src.tar.xz"
+    sha256 "fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e"
 
     # Upstream keeps this fix as a file in homebrew-core. Use its remote
     # source here so the downstream tap does not carry an upstream patch.
@@ -26,7 +25,7 @@ class Llvm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "56bcb1a3bfedfa4c7eba1419de7b68763a76bd7dccb21ab1518c1a1b7bdbba2d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "14a618a3768dd13dc22b85c8d21485242adf3e5ac23a69ad3e71e744ba7fddf6"
   end
 
   keg_only :provided_by_macos
