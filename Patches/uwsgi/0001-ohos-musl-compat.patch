@@ -1,0 +1,25 @@
+--- a/uwsgiconfig.py
++++ b/uwsgiconfig.py
+@@ -1123,7 +1123,9 @@
+                 report['routing'] = True
+ 
+ 
+-        if self.has_include('sys/capability.h') and uwsgi_os == 'Linux':
++        # OpenHarmony ships a sys/capability.h that only declares capget/capset
++        # and lacks the libcap cap_value_t API, so allow disabling this feature.
++        if self.has_include('sys/capability.h') and uwsgi_os == 'Linux' and not os.environ.get('UWSGI_SKIP_CAP'):
+             self.cflags.append("-DUWSGI_CAP")
+             self.libs.append('-lcap')
+             report['capabilities'] = True
+--- a/plugins/psgi/psgi.h
++++ b/plugins/psgi/psgi.h
+@@ -1,6 +1,9 @@
+ #undef __USE_GNU
+ #include <uwsgi.h>
+ 
++/* OpenHarmony musl checks _GNU_SOURCE directly, but uwsgi.h unsets it. */
++#define _GNU_SOURCE
++
+ #ifdef __APPLE__
+ #define HAS_BOOL 1
+ #endif
