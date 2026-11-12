@@ -8,8 +8,7 @@ class Automake < Formula
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6dfeed2fb63ab687f5479fe45de506101811cecc5ff53df095c7435f16be7c0e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d205aaf9e4ba3879a3d3e5228bc4ad87a31bb9bad0dec2722439ed889e2ad07"
   end
 
   depends_on "autoconf"
