@@ -1,8 +1,8 @@
 class Graphviz < Formula
   desc "Graph visualization software from AT&T and Bell Labs"
   homepage "https://graphviz.org/"
-  url "https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/16.1.0/graphviz-16.1.0.tar.xz"
-  sha256 "0f661718f3e5268dc3bad0fb53ab646605d26db70f4080799aff1dc2f61783c3"
+  url "https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/16.1.1/graphviz-16.1.1.tar.xz"
+  sha256 "52e7fb9a57b52b5c67f41dba6504ba3231e118258779421cb8f4f99104de71f6"
   license "EPL-1.0"
   version_scheme 1
   compatibility_version 2
@@ -14,6 +14,14 @@ class Graphviz < Formula
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "fce10c0e221115dcb311ce614ee9d6d8e93fdb27494517c22c8587d51de94bff"
+  end
+
+  if OS.ohos?
+    # OpenHarmony's musl libc does not provide the glibc-specific error_t type
+    # used by the bundled libltdl argz fallback.
+    patch do
+      file "Patches/graphviz/0001-ohos-define-error-t.patch"
+    end
   end
 
   head do
