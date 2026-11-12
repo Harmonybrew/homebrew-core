@@ -1,8 +1,8 @@
 class CargoAudit < Formula
   desc "Audit Cargo.lock files for crates with security vulnerabilities"
   homepage "https://rustsec.org/"
-  url "https://github.com/rustsec/rustsec/archive/refs/tags/cargo-audit/v0.22.2.tar.gz"
-  sha256 "85c368a4d166b2cc4972108d50abc5fad605013b65098929a06122439488beb5"
+  url "https://github.com/rustsec/rustsec/archive/refs/tags/cargo-audit/v0.23.0.tar.gz"
+  sha256 "9d3950c98058e14c3ee82d73632581dc12d2e0f655c270169ce95ab3bc9d0cc7"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/rustsec/rustsec.git", branch: "main"
 
@@ -12,7 +12,7 @@ class CargoAudit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b68bf9bf68dc2e8a909b5036233f02788db5b19a27d4f2ba0eb3f910035d3dc9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b67daad8e3d40a49f27ec4586b442b6c93e91419bba5260578c688f934816ef"
   end
 
   # aws-lc-sys (pulled in by rustls) only builds through CMake on OHOS.
