@@ -1,12 +1,12 @@
 class Jsrepo < Formula
   desc "Build and distribute your code"
   homepage "https://jsrepo.dev/"
-  url "https://registry.npmjs.org/jsrepo/-/jsrepo-3.8.2.tgz"
-  sha256 "f40403fc216b3ee77161e5e0487a6fb7f54c1ffc93d6e0cf22e4b206f592fc64"
+  url "https://registry.npmjs.org/jsrepo/-/jsrepo-3.8.3.tgz"
+  sha256 "32f4e6afc5bf816359cf700cd1369da2fb23ed74ea442ac4d580a1db11f3c43b"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "711d214d0c214d2329acade022202d2439253d43fda6204f2348cb60bcf2c63c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2938285d8d4e4a208cd55569916809484cb29b37d05583edb3ad10f4b5f53e95"
   end
 
   depends_on "node"
