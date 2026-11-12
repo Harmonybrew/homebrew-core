@@ -7,7 +7,7 @@ class Vectorscan < Formula
   head "https://github.com/VectorCamp/vectorscan.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cad6f0fff3ff80aefc226e37e6f05133c04e9ccacd1887f817ca238e5edbcd93"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ff3ed72eef5506ce71bd54f3ea0a3e54d01fb48ef6c4aa4e6d58180314607a0"
   end
 
   depends_on "boost" => :build
