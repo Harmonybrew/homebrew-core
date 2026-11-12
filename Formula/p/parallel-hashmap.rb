@@ -16,7 +16,7 @@ class ParallelHashmap < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "90ab36a99821b0d517dddf7bc6024fa91789f19dc2a5df9384a6d5e5308b51de"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2fcfbf2d804ddd06806bbb10da2fdb31f052e825c5f7ef072af069677e89e0f3"
   end
 
   depends_on "cmake" => :build
