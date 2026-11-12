@@ -1,14 +1,13 @@
 class Mtools < Formula
   desc "Tools for manipulating MSDOS files"
   homepage "https://www.gnu.org/software/mtools/"
-  url "https://ftpmirror.gnu.org/gnu/mtools/mtools-4.0.49.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/mtools/mtools-4.0.49.tar.gz"
-  sha256 "10cd1111da87bf2400a380c1639a6cba8bfb937a24f9c51f5f88d393ae5f6f76"
+  url "https://ftpmirror.gnu.org/gnu/mtools/mtools-4.0.50.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/mtools/mtools-4.0.50.tar.gz"
+  sha256 "7f078accae7551c6b3a316ccd8296357329f7bbbc09583dcd1a2bbaeb081a7a4"
   license "GPL-3.0-or-later"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3494a0a7ffc196a9247723d44d3f5616e6d4b9d752d700178a8b7a9861491f8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "077b573dbe769c0bab7663882f3ef82d6d7d750d71c652eaa1bd691f17659b79"
   end
 
   conflicts_with "mcat", because: "both install `mcat` binaries"
