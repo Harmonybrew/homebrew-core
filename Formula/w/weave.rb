@@ -7,7 +7,7 @@ class Weave < Formula
   head "https://github.com/Ataraxy-Labs/weave.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "70316abfc4e58050772e040ae7341523f15f9a3ee9b0bc947fc87fce56802255"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e42ab87b362a0b92484173bec91525793c7eff6c55d4ad334b0c2bb2c1350479"
   end
 
   depends_on "pkgconf" => :build
