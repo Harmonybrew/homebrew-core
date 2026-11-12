@@ -1,8 +1,8 @@
 class Tt < Formula
   desc "Command-line utility to manage Tarantool applications"
   homepage "https://github.com/tarantool/tt"
-  url "https://github.com/tarantool/tt/releases/download/v2.15.0/tt-2.15.0-complete.tar.gz"
-  sha256 "37a4568d2d723f3f840f688e8c5fe636aac0d6866b14176fd5add19f649bf764"
+  url "https://github.com/tarantool/tt/releases/download/v2.15.2/tt-2.15.2-complete.tar.gz"
+  sha256 "8db35fb323fa84f3d83914ed2461e40604171c4793b496d6dfc804618e8d0fac"
   license "BSD-2-Clause"
 
   # There can be a notable gap between when a version is tagged and a
@@ -14,7 +14,7 @@ class Tt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0600c83f239d7920678eca83df11b4a892e9651d2593aeaa42e8d5b53491f182"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "50d70d9d49fe379c49611d0defeaaeb935f3893af7f679ce12ab9ed88a7644d0"
   end
 
   depends_on "go" => :build
