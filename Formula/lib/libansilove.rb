@@ -1,8 +1,8 @@
 class Libansilove < Formula
   desc "Library for converting ANSI, ASCII, and other formats to PNG"
   homepage "https://www.ansilove.org"
-  url "https://github.com/ansilove/libansilove/releases/download/1.4.3/libansilove-1.4.3.tar.gz"
-  sha256 "f1d6f75e01aa44eaa79f8b63e9bb2c9d0f4d5d55b234e9abaf790314cccbfc18"
+  url "https://github.com/ansilove/libansilove/releases/download/1.4.5/libansilove-1.4.5.tar.gz"
+  sha256 "ac9d8233255c34da1b4fe426feb046089fa616d1245fb86341e90873d37407fd"
   license "BSD-2-Clause"
 
   bottle do
