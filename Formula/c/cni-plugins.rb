@@ -7,8 +7,7 @@ class CniPlugins < Formula
   head "https://github.com/containernetworking/plugins.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1afe9a63ce477427bcb612091170beea145a02cf89143a33ccabc49d1e1cf25e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "230e662ae4b537d73b81181f0a7ea481f70da4d83ac66eae56683c908ed4e6bf"
   end
 
   keg_only "plugin binaries are not intended to be under the $PATH"
