@@ -1,10 +1,9 @@
 class SvtAv1 < Formula
   desc "AV1 encoder"
   homepage "https://gitlab.com/AOMediaCodec/SVT-AV1"
-  url "https://gitlab.com/AOMediaCodec/SVT-AV1/-/archive/v4.2.0/SVT-AV1-v4.2.0.tar.bz2"
-  sha256 "512f2ea5649e3e76c2dddcc25c2556fb67a9582baaab207c9c96161c94659dad"
+  url "https://gitlab.com/AOMediaCodec/SVT-AV1/-/archive/v4.3.0/SVT-AV1-v4.3.0.tar.bz2"
+  sha256 "9223ce06e6172ad41357ed23b3b00f036e03794b86b0e20ea9ccb3f648b8955d"
   license "BSD-3-Clause"
-  revision 1
   compatibility_version 1
   head "https://gitlab.com/AOMediaCodec/SVT-AV1.git", branch: "master"
 
@@ -14,7 +13,7 @@ class SvtAv1 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "989e5d32c1aed24bc99ff0a0897196712ce1a6c9228a4fb2d2200b9a59ed0a31"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d20ea4617c75469becf2229ee3c584766c988fed3bd7d268b47bf410f5d31d5"
   end
 
   depends_on "cmake" => :build
