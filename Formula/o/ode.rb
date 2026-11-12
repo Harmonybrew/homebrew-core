@@ -10,6 +10,10 @@ class Ode < Formula
     url :head
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d413655118572555a5d852b950b9acc2a2fc5c7a5794ba1ad31805d6e55f0518"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
