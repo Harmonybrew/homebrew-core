@@ -1,8 +1,8 @@
 class Dbmate < Formula
   desc "Lightweight, framework-agnostic database migration tool"
   homepage "https://github.com/amacneil/dbmate"
-  url "https://github.com/amacneil/dbmate/archive/refs/tags/v2.37.0.tar.gz"
-  sha256 "31bfdb3e87dc706dcc87a7f6a6343819f288af8c5ff0152c5793551e3cad1847"
+  url "https://github.com/amacneil/dbmate/archive/refs/tags/v2.38.1.tar.gz"
+  sha256 "2b89308a7e5ceda12b5919a77639addf0fc6ffda6f649fb2bccfa9a73944fd1a"
   license "MIT"
   head "https://github.com/amacneil/dbmate.git", branch: "main"
 
