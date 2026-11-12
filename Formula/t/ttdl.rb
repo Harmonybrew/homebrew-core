@@ -6,7 +6,7 @@ class Ttdl < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "792fca3b886dc085d564af654e53245cf9cb488675edf3915af16d09f956337d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a3fbd48c3f69b2e3cf46d56028cbd30d1b76f945fba98b00a6f2aa97860766fb"
   end
 
   depends_on "rust" => :build
