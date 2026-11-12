@@ -1,13 +1,13 @@
 class JustLsp < Formula
   desc "Language server for just"
   homepage "https://github.com/terror/just-lsp"
-  url "https://github.com/terror/just-lsp/archive/refs/tags/0.11.0.tar.gz"
-  sha256 "e1a327b751209c2d40e0d4c6df68c24ea03447eaabb472833d67843a2d1d8a9c"
+  url "https://github.com/terror/just-lsp/archive/refs/tags/0.11.1.tar.gz"
+  sha256 "da7d24be42cf8cd3d736be7532c71e8229f9abe208d3e52676c960fa0fa67fd6"
   license "CC0-1.0"
   head "https://github.com/terror/just-lsp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "23118e7b40a28b4bf9b202a926980bbfed6883766b4b7986a8b5a0a976152da8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d0650d39c903cdd94c6fdb2f3e1e1e40b0f501c86bd7414bec89155ed080df6"
   end
 
   depends_on "rust" => :build
