@@ -8,7 +8,7 @@ class Schemathesis < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "be0a7d0758521bd2e6481fe29a556d3842ed2a002f61129f39e58c275d7796ce"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0119e25f6ccf9a331f1ee2c18b67d5237a27f5f3a57c15c886fd6e2d6ae6c6bf"
   end
 
   depends_on "rust" => :build # for jsonschema-rs
