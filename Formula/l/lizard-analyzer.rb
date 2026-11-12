@@ -8,7 +8,7 @@ class LizardAnalyzer < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "298643cc5815ffaa57e86259ec31450f2a6c3216b486203339b875fb28d27ce2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e11ff20b162dc98b1b4ab8e91b3e59665175c8ed3ce454a5f67ad1088f7def94"
   end
 
   depends_on "python@3.14"
