@@ -1,13 +1,12 @@
 class RushParallel < Formula
   desc "Cross-platform command-line tool for executing jobs in parallel"
   homepage "https://github.com/shenwei356/rush"
-  url "https://github.com/shenwei356/rush/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "5587a187056a3852eb910e3ce24bda7442c1997b0cf67022363b751d8cf4cdfb"
+  url "https://github.com/shenwei356/rush/archive/refs/tags/v0.11.1.tar.gz"
+  sha256 "834bb6495e645b1983c48076c42eff3b0c6f769a7bbf6084b0de2ab711e861cc"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b076f43ac4805d18eca226794588e21a0359de9124f94a26144afce9cb118e68"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1abf5c1fd8f64f66cde67d613b3ce10df3fe84f60a5597a236ef1b012ed2715"
   end
 
   depends_on "go" => :build
