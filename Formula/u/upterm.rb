@@ -7,7 +7,7 @@ class Upterm < Formula
   head "https://github.com/owenthereal/upterm.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e5750691724673eed4c29432c8db2c88a85b496729ccfbacfb0a4e6c2ddafdf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9291bbb4634760c8853debb834b18aac7b9f2ba7e5e8cab4e7a67b9662c69ba5"
   end
 
   depends_on "go" => :build
