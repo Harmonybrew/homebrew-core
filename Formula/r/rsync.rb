@@ -7,7 +7,7 @@ class Rsync < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f1f6f833f5883a7dd99a9596d62f2426a51f867c321ebc07f2d94d492cfffee"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0fe534c92c0bd82f242f71f14759b441ad85d0abe0d0537dfbe5850be65cb8f6"
   end
 
   depends_on "libidn2"
