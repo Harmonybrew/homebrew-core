@@ -10,6 +10,10 @@ class Aube < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e89e2049f2726a3c6470047f8ed1bee78b4103ef0ca42047deb19d482308f9fc"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
