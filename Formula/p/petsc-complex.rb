@@ -9,6 +9,10 @@ class PetscComplex < Formula
     formula "petsc"
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1dbf8df0505cbc1fd8ff123ccd1f605e8304f33ce3b1047390904073f090c273"
+  end
+
   depends_on "fftw"
   depends_on "gcc"
   depends_on "hdf5-mpi"
