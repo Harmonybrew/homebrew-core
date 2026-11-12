@@ -6,7 +6,7 @@ class Snowball < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c39a4655b39299deb160907740dbf9a168b0eb6d7bd1b85ffbb68ae16571ef9d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "847bd5a63fc360d9f4672fbc81cda586fad63e5f8f2253ecd776f7fa2ee08404"
   end
 
   def install
