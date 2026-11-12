@@ -1,8 +1,8 @@
 class Lesspipe < Formula
   desc "Input filter for the pager less"
   homepage "https://lesspipe.org"
-  url "https://github.com/wofr06/lesspipe/archive/refs/tags/v2.28.tar.gz"
-  sha256 "b4f65d054afdc5964bada9a91d0c65f0b9896024fdfbade4089e92e674d91142"
+  url "https://github.com/wofr06/lesspipe/archive/refs/tags/v2.30.tar.gz"
+  sha256 "c54867a84b91acce772d24728c97c142b4b9a02034e322ed2d2a5755745b621d"
   license all_of: [
     "GPL-2.0-only",
     "GPL-2.0-or-later", # sxw2txt
@@ -11,8 +11,7 @@ class Lesspipe < Formula
   ]
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "86fd34052de925179146291bd764e40a3aa79ee7d22111320b614e4d630e2891"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee0be6726ab7b65ab422305d798ce0737f936595d3179dfbfc4e97de5947af70"
   end
 
   uses_from_macos "zsh" => :build # needed to guarantee installation of zsh completions
