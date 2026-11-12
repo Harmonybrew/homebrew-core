@@ -6,12 +6,8 @@ class Flexget < Formula
   url "https://files.pythonhosted.org/packages/e9/9f/f85468e9c1b05ce593a550d3db2b2333e5992f6c0d81030db03a607b32bd/flexget-3.22.10.tar.gz"
   sha256 "501ad746d0c227cf83ca66f48728f634d5629482ba60063dfea8d04ebbedbe24"
   license "MIT"
-  revision 2
+  revision 3
 
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b73ce0c052e891a3f6932a07a68bc62e62dd8ef918eaafdef19ca2dcb581adf6"
-  end
 
   depends_on "rust" => :build
   depends_on "certifi" => :no_linkage
@@ -405,7 +401,7 @@ class Flexget < Formula
       without = %w[psutil]
       venv = virtualenv_install_with_resources(without:)
       with_env(
-        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/muslext.h",
+        "CFLAGS"   => "#{ENV["CFLAGS"]} -include muslext/utmpx.h",
         "LDFLAGS"  => "#{ENV["LDFLAGS"]} -Wl,--no-as-needed -lmuslext",
         "LDSHARED" => "#{ENV.cc} -shared",
       ) do
