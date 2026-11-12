@@ -13,8 +13,7 @@ class Zlib < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d357642c88ff04c16098b1f44c9c95d112c67bba7cc6116512b813b311ca5f68"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1eb9cfe397ecc99f59a5e815a92282a116c27897b4d2efe039a7f36068bb3b02"
   end
 
   keg_only :provided_by_macos
