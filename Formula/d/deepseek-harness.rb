@@ -6,6 +6,10 @@ class DeepseekHarness < Formula
   version "0.2.2-rc.2"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c659b1335799a37f6fa000948624ef3a683fe6c377a8e824d47f6e0ff6b44ead"
+  end
+
   resource "lightningcss-wasm" do
     url "https://registry.npmjs.org/lightningcss-wasm/-/lightningcss-wasm-1.33.0.tgz"
     sha256 "266866c1b0efd7ca5307fe312411e4f1895b997086fb76f392ec5b60aadf31c8"
