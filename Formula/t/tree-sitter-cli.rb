@@ -11,7 +11,7 @@ class TreeSitterCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "789235c4175e14ecb41ce278124b42b726b1fe6ef284dd50e8f4576bb30d95ad"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aae51782132be8e1a9fa616def2c13d4b079742c7de8ebd76de196589c880801"
   end
 
   depends_on "rust" => :build
