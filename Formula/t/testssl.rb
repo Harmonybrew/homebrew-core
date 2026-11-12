@@ -7,8 +7,7 @@ class Testssl < Formula
   head "https://github.com/testssl/testssl.sh.git", branch: "3.3dev"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ca133e78f217dea47fe022abd8f43ec7906b97a886449e02a44deb369851a70"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed1fda98f334d115487aa941deda40f15957d9565ca3208c36407d69223f97f3"
   end
 
   depends_on "openssl@4"
