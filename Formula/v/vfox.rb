@@ -12,7 +12,7 @@ class Vfox < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7cfdcf9ddc8b0d7a67e4d247556b1648ea403414c34ad50611be73635ad019d2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "30b11f58e0416eb8c71a4a711aef2840c70d55da4348ebf0f0c527f0f805acc8"
   end
 
   depends_on "go" => :build
