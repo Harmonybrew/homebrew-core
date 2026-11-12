@@ -1,14 +1,13 @@
 class Pspg < Formula
   desc "Unix pager optimized for psql"
   homepage "https://github.com/okbob/pspg"
-  url "https://github.com/okbob/pspg/archive/refs/tags/5.9.0.tar.gz"
-  sha256 "732b39f5dc7ec8327935e2fa06a62899589e0b3e16fd99dc7e5f8259104683c1"
+  url "https://github.com/okbob/pspg/archive/refs/tags/5.9.1.tar.gz"
+  sha256 "d61d82a2e8c8980d52d2715bb2cc32bfb20e8a2a15ea15bdb7105a2ff5ea1ac4"
   license "BSD-2-Clause"
-  revision 1
   head "https://github.com/okbob/pspg.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1426ab396890ea58a6f3c2d3265c792bb2a53654e7cafb4ef7fa65966c2ed35b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cea73da6c5008a5986e66b1825a3171cb4fe118764398981cefeaadb97cc2dd8"
   end
 
   depends_on "pkgconf" => :build
