@@ -7,7 +7,7 @@ class Srgn < Formula
   head "https://github.com/alexpovel/srgn.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f067522e00af5fba8d7783690859b4dd52d4cd3e67ef9ffdce53fb02432c0cc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf664f004e576eac6ceab51d6c63e1d03b8c907e0d4d65e1ec123f873f9d5e53"
   end
 
   depends_on "rust" => :build
