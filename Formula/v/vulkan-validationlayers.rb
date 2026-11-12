@@ -12,7 +12,7 @@ class VulkanValidationlayers < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "317aab5ab6cd8ed4e527420ddb31c7d19a2732e4e093a14d78d81bcf855d955f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e3625f4f69b80b72485fc0219fa07cd0cff623290564aa925c97b7644f446cf"
   end
 
   depends_on "cmake" => :build
