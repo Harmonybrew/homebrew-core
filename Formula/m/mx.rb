@@ -1,8 +1,8 @@
 class Mx < Formula
   desc "Command-line tool used for the development of Graal projects"
   homepage "https://github.com/graalvm/mx"
-  url "https://github.com/graalvm/mx/archive/refs/tags/7.88.0.tar.gz"
-  sha256 "f055eb6ecc94ed9e0c4c864733c99d3081fb732e9680b4d1454b47d8281b54da"
+  url "https://github.com/graalvm/mx/archive/refs/tags/7.88.2.tar.gz"
+  sha256 "8d04a90923087a25b48c6cd609a439d8ae580eab59812792b686d1eed56ce780"
   license "GPL-2.0-only"
 
   livecheck do
