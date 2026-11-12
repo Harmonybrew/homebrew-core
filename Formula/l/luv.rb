@@ -8,7 +8,7 @@ class Luv < Formula
   head "https://github.com/luvit/luv.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "24b73bfbb84ba68ff1eda38b07e62d2e65dc8a687f5a9c4dfb9dd34134534970"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3c00245e5ef7138bf73147634a2f07423c153a691229aa5ece6f91f4542eb9f"
   end
 
   depends_on "cmake" => :build
