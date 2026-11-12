@@ -1,14 +1,13 @@
 class AprUtil < Formula
   desc "Companion library to apr, the Apache Portable Runtime library"
   homepage "https://apr.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=apr/apr-util-1.6.5.tar.bz2"
-  mirror "https://archive.apache.org/dist/apr/apr-util-1.6.5.tar.bz2"
-  sha256 "96de1dd6f6a0476d2d2e7964926d8c1ddc3bb0e210e1b1812d3ba5a454a392e2"
+  url "https://www.apache.org/dyn/closer.lua?path=apr/apr-util-1.6.6.tar.bz2"
+  mirror "https://archive.apache.org/dist/apr/apr-util-1.6.6.tar.bz2"
+  sha256 "aa77dd25f036731b7246abbfbebe6cc813b42799b62c874bc82bd4e1f90f2918"
   license "Apache-2.0"
-  revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d535814705c361596cd89628b67447a9f8ff81cf96c3db312dc3cfbe6bb5fd6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b77cc8fe91e5206c5265e55da591ee800cb9cd415b309fd82370f42d33b9bc8"
   end
 
   keg_only :shadowed_by_macos, "Apple's CLT provides apr (but not apr-util)"
