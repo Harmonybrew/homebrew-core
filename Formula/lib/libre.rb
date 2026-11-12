@@ -6,7 +6,7 @@ class Libre < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "27f286b08d8f9c6808e7aff4de7d7650229393da65401d43471baf020b7f25ba"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2aa5a7fd08e7e2a6215ce75f40a1a51b74b0cf9f9bb260e89f868b52ca0a0a5"
   end
 
   depends_on "cmake" => :build
