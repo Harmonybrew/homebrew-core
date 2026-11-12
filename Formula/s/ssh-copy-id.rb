@@ -13,7 +13,7 @@ class SshCopyId < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "08a813a16228ab2974ce1d5b07b73047ddb8b4a1fa927860989fd00e9495f2e3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b8306185fa58008a37a54a16010387e631f65460fc1e3b1cffe04249640569b"
   end
 
   keg_only :provided_by_macos
