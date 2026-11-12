@@ -1,13 +1,13 @@
 class Autocycler < Formula
   desc "Tool for generating consensus long-read assemblies for bacterial genomes"
   homepage "https://github.com/rrwick/Autocycler"
-  url "https://github.com/rrwick/Autocycler/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "19bde509dee7f972b171b230e471f5cfec651cf6341dbb0a6f91458aee801550"
+  url "https://github.com/rrwick/Autocycler/archive/refs/tags/v0.8.1.tar.gz"
+  sha256 "086e307fa45978ceac16c4916e36455d8796a930acc4d6ec911ca3e034a81c23"
   license "GPL-3.0-or-later"
   head "https://github.com/rrwick/Autocycler.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "be8bbc5bea34d488c2f1a30735e042f4e9df3bc6e1e7a6a32e65368c59fe5074"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "00916640f7509b48590df043cf480c1178adbc47b1f3f459cb40963fd6640491"
   end
 
   depends_on "rust" => :build
