@@ -7,7 +7,7 @@ class Tock < Formula
   head "https://github.com/kriuchkov/tock.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "35137bbe66c7a5073b6650be4ddd25b60e176d920337cb86620b3aa399c119d0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f880a63eabcb5d1417c425db88e140328849034422478a1d73dadf898982c97"
   end
 
   depends_on "go" => :build
