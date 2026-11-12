@@ -7,7 +7,7 @@ class Rainfrog < Formula
   head "https://github.com/achristmascarl/rainfrog.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e70f4e13b23614f556cd59c845c8759b07ef5bf9fc3a3653640976559ba89af"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5adc622d46337ec36c43504de70659164418bf8fbd979fa70ebeef6f2885612"
   end
 
   depends_on "rust" => :build
