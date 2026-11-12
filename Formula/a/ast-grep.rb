@@ -7,7 +7,7 @@ class AstGrep < Formula
   head "https://github.com/ast-grep/ast-grep.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e3a7a7f598a89387c671aec5d35b3e4f9a45e95bc48b1ac4144c43874575c20c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1dda1ccb1185d518a020d6a7fad62a85a362b8f5d68c6adbfe123cb167e35e8"
   end
 
   depends_on "rust" => :build
