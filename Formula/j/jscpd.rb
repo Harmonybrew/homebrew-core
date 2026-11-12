@@ -1,8 +1,8 @@
 class Jscpd < Formula
   desc "Copy/paste detector for programming source code"
   homepage "https://jscpd.dev/"
-  url "https://github.com/kucherenko/jscpd/archive/refs/tags/v5.4.2.tar.gz"
-  sha256 "e51ea154058f92ced612f4f32c366ca16f6e2e87e3743137a79b169a04233bac"
+  url "https://github.com/kucherenko/jscpd/archive/refs/tags/v5.4.3.tar.gz"
+  sha256 "617d0f3c5a5ba72e734c30d602d828e0eb77d2ab2d63b4f21cfa112ce19ffae7"
   license "MIT"
 
   bottle do
@@ -10,6 +10,8 @@ class Jscpd < Formula
   end
 
   depends_on "rust" => :build
+  # muslext supplies pthread_setaffinity_np, which musl libc does not declare.
+  depends_on "muslext" if OS.ohos?
 
   deny_network_access!
 
@@ -18,6 +20,8 @@ class Jscpd < Formula
   end
 
   def install
+    # candle-core calls pthread_setaffinity_np when pinning its rayon workers.
+    ENV.append "RUSTFLAGS", "-C link-arg=-Wl,--no-as-needed -C link-arg=-lmuslext" if OS.ohos?
     system "cargo", "install", *std_cargo_args(path: "rust/crates/cpd")
   end
 
