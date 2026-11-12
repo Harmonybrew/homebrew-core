@@ -6,8 +6,7 @@ class RushParallel < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b076f43ac4805d18eca226794588e21a0359de9124f94a26144afce9cb118e68"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1abf5c1fd8f64f66cde67d613b3ce10df3fe84f60a5597a236ef1b012ed2715"
   end
 
   depends_on "go" => :build
