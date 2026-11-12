@@ -12,8 +12,7 @@ class Kops < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4b517277642f8e8bf3b72572d7b2a45a0c34fb90fab145440bf52449b04dd60"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5d3b56dbad5edd645d68ca1d13ac713667038267de9315cb4f68593ca2718e5"
   end
 
   depends_on "go" => :build
