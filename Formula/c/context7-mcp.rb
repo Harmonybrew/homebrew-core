@@ -6,7 +6,7 @@ class Context7Mcp < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "741dbb23847668fac2b4fb2c7ebddf6d4ffebde5e50ed666c4dcbf8d3a5f9983"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c6f6e7ad84a5c17d112229aa6672e4ea74be0945597f889f46604fba1703b09"
   end
 
   depends_on "node"
