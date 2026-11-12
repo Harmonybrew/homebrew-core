@@ -1,15 +1,14 @@
 class Aspell < Formula
   desc "Spell checker with better logic than ispell"
   homepage "http://aspell.net/"
-  url "https://ftpmirror.gnu.org/gnu/aspell/aspell-0.60.8.2.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/aspell/aspell-0.60.8.2.tar.gz"
-  sha256 "57fe4863eae6048f72245a8575b44b718fb85ca14b9f8c0afc41b254dfd76919"
+  url "https://ftpmirror.gnu.org/gnu/aspell/aspell-0.60.8.3.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/aspell/aspell-0.60.8.3.tar.gz"
+  sha256 "0534eae11132405120d11e46bf595bd5dd189bc124ba77a5dd6aae861b48a162"
   license "LGPL-2.1-only"
-  revision 1
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca4e82ff0ff63ce7657ab79dba67ad2bb7c9a7aa3494956e96f5ed206a2c1df4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b472ab9741e021ffd00fe77ea053a4473bdc36417484e48ab96bc1ecf5c30c4"
   end
 
   uses_from_macos "ncurses"
