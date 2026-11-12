@@ -1,8 +1,8 @@
 class Telegraf < Formula
   desc "Plugin-driven server agent for collecting & reporting metrics"
   homepage "https://www.influxdata.com/time-series-platform/telegraf/"
-  url "https://github.com/influxdata/telegraf/archive/refs/tags/v1.40.2.tar.gz"
-  sha256 "519fbd63603acdd23f924f36c49b3f31917f9d2469c17f0d8c584be3be29092b"
+  url "https://github.com/influxdata/telegraf/archive/refs/tags/v1.40.3.tar.gz"
+  sha256 "27bfeaf8c56cbcffc289065623ff7e3b0ff9e48c1d9c00e2278ed453900a0e66"
   license "MIT"
   head "https://github.com/influxdata/telegraf.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Telegraf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "75bdc6f0d6be9b3fd36a20e47b13bee9315595979b2f6d010b286a7a52d8886a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9cc615a930a881be3955e49fe0e34e1491d0af2427b7bd77cfbdeca3281b79c"
   end
 
   depends_on "go" => :build
