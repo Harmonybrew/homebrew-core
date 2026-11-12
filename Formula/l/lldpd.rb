@@ -11,7 +11,7 @@ class Lldpd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb7dba21b62856b14b557029990702bade3eb196bcfd364fd87562b7534415aa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed323555a0d71206a01b914d69f708b046e88c31335db627bb00aaed354c9603"
   end
 
   depends_on "pkgconf" => :build
