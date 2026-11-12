@@ -1,13 +1,13 @@
 class Ruff < Formula
   desc "Extremely fast Python linter, written in Rust"
   homepage "https://docs.astral.sh/ruff/"
-  url "https://github.com/astral-sh/ruff/archive/refs/tags/0.17.3.tar.gz"
-  sha256 "7281befde89b669bd92231064ceb3d3211d9094e20e6983bb3b92e641b305860"
+  url "https://github.com/astral-sh/ruff/archive/refs/tags/0.17.4.tar.gz"
+  sha256 "a466d837b406c888f4f76e4be808658f36846288aa87f81ac89afcf078ad386a"
   license "MIT"
   head "https://github.com/astral-sh/ruff.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "de4a7445b0b0989da8ec0e01c8ae174e766e4b357428f2754a7a40c726f692c5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b85bb0ffd1fa269d8b6cc315f75d2abcea59f9c609ce86142736d6bdc17b5082"
   end
 
   depends_on "rust" => :build
