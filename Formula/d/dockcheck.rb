@@ -1,8 +1,8 @@
 class Dockcheck < Formula
   desc "CLI tool to automate docker image updates"
   homepage "https://mag37.org"
-  url "https://github.com/mag37/dockcheck/archive/refs/tags/v0.8.3.tar.gz"
-  sha256 "dc2d3d23a422a7af7429b68815b22fba7d913c16229d66fc071de6cbfd1e2c9d"
+  url "https://github.com/mag37/dockcheck/archive/refs/tags/v0.8.4.tar.gz"
+  sha256 "17c7141f470786eb9a63c4b8ef58aa7efc43a76e6907df52a598ec0d04dd796a"
   license "GPL-3.0-only"
   head "https://github.com/mag37/dockcheck.git", branch: "main"
 
