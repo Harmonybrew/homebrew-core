@@ -9,8 +9,7 @@ class Libunistring < Formula
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ba387e1413d41a589844df9cdab116d18b747aa30edef1d7ab9e186a4c87829"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5cfafc3abd929b00ef969abd630fc055cc726ce73bd36e05bece786ec8bc773"
   end
 
   deny_network_access!
