@@ -1,0 +1,29 @@
+--- a/tsc/Herebyfile.mjs
++++ b/tsc/Herebyfile.mjs
+@@ -1475,7 +1475,7 @@
+ };
+ 
+ /**
+- * @typedef {"win32" | "linux" | "darwin" | "aix" | "android" | "freebsd" | "netbsd" | "openbsd" | "sunos"} OS
++ * @typedef {"win32" | "linux" | "darwin" | "aix" | "android" | "freebsd" | "netbsd" | "openbsd" | "sunos" | "openharmony"} OS
+  * @typedef {"x64" | "arm" | "arm64" | "ia32" | "ppc64" | "loong64" | "mips64el" | "riscv64" | "s390x"} Arch
+  * @typedef {"Microsoft400" | "LinuxSign" | "MacDeveloperHarden" | "8020" | "VSCodePublisher"} Cert
+  * @typedef {`${OS | "alpine"}-${Exclude<Arch, "arm"> | "armhf"}`} VSCodeTarget
+@@ -1508,6 +1508,7 @@
+     { os: "linux", arch: "x64", vsix: true, alpine: true },
+     { os: "linux", arch: "arm", vsix: true },
+     { os: "linux", arch: "arm64", vsix: true, alpine: true },
++    { os: "openharmony", arch: "arm64" },
+     { os: "darwin", arch: "x64", vsix: true, cert: "MacDeveloperHarden" },
+     { os: "darwin", arch: "arm64", vsix: true, cert: "MacDeveloperHarden" },
+     { os: "aix", arch: "ppc64" },
+@@ -1563,6 +1564,9 @@
+         case "netbsd":
+         case "openbsd":
+             return os;
++        case "openharmony":
++            // Go has no openharmony GOOS; build the Linux/arm64 ABI on OHOS.
++            return "linux";
+         default:
+             throw new Error(`Unsupported OS: ${os}`);
+     }
