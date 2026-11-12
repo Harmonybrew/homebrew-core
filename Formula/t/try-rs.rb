@@ -7,7 +7,7 @@ class TryRs < Formula
   head "https://github.com/tassiovirginio/try-rs.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d56af5e80c90f4dde6db85f879d8e33fea17fd1933d3f350a35bc6da7a80b770"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c2c1b770b4013636d71106eb6eafcee5cb2894b6334af617172b399c1c97350"
   end
 
   depends_on "rust" => :build
