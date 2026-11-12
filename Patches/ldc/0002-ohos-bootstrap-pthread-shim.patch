@@ -1,0 +1,45 @@
+diff --git a/runtime/ohos-bootstrap-pthread-shim.c b/runtime/ohos-bootstrap-pthread-shim.c
+new file mode 100644
+index 0000000..7b40339
+--- /dev/null
++++ b/runtime/ohos-bootstrap-pthread-shim.c
+@@ -0,0 +1,39 @@
++/*
++ * OHOS bootstrap shim.
++ *
++ * The prebuilt Alpine/musl LDC used to bootstrap this build ships a static
++ * libdruntime-ldc.a that references the pthread cancellation family. OHOS'
++ * musl variant does not export those symbols, so every D program linked by the
++ * bootstrap compiler (including LDC's CMake configure probes) fails with
++ * "undefined symbol: pthread_setcancelstate".
++ *
++ * This shim only serves the bootstrap compiler. The installed druntime is
++ * built from the patched source and does not reference these symbols.
++ */
++#include <pthread.h>
++
++int pthread_setcancelstate(int state, int *oldstate)
++{
++    if (oldstate)
++        *oldstate = 0;
++    (void)state;
++    return 0;
++}
++
++int pthread_setcanceltype(int type, int *oldtype)
++{
++    if (oldtype)
++        *oldtype = 0;
++    (void)type;
++    return 0;
++}
++
++void pthread_testcancel(void)
++{
++}
++
++int pthread_cancel(pthread_t thread)
++{
++    (void)thread;
++    return 0;
++}
