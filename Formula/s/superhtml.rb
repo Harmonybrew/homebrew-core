@@ -6,7 +6,7 @@ class Superhtml < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf7baf8c7d837986eb6d2859bc1202f42464e6edefbf4c4768df1be6b67860a2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2adae63b73e951118b54f94d19359a6658b3a6b2fddd5adb31910dd4ed638fc"
   end
 
   depends_on "zig" => :build
