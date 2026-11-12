@@ -7,7 +7,7 @@ class WasmPack < Formula
   head "https://github.com/wasm-bindgen/wasm-pack.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b47fcee352280e215f23fa08dbc0e5203aefa4a569af9dabeb22e3195f10d4fb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "607fe0adedd4d144fa62944063a0bdfe63d1eb3b9b032ca140f64bfa43221516"
   end
 
   depends_on "cmake" => :build
