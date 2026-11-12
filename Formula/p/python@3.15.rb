@@ -4,7 +4,7 @@ class PythonAT315 < Formula
   url "https://www.python.org/ftp/python/3.15.2/Python-3.15.2.tgz"
   sha256 "f74e1db0eabd651cd01e4e2a00201bd41866abe74869ab716f9bf33cbbaa0943"
   license "Python-2.0"
-  revision 1
+  revision 2
 
   livecheck do
     url "https://www.python.org/downloads/source/"
@@ -71,6 +71,18 @@ class PythonAT315 < Formula
   resource "pip" do
     url "https://files.pythonhosted.org/packages/fa/e8/0842d757e483e895e670f655084cfe8b8c72580c6769a76b30b2789a0608/pip-26.2.2.tar.gz"
     sha256 "3a8e5c800492787f33a4114ef54444546c340df428974ebba17e0fd47e11af2f"
+
+    if OS.ohos?
+      # OpenHarmony: vendor selfsign.py and hook pip auto-signing so that
+      # installed wheels are signed on OHOS.
+      patch do
+        file "Patches/python@3.15/0001-vendor-selfsign-py.patch"
+      end
+
+      patch do
+        file "Patches/python@3.15/0002-pip-autosign-hook.patch"
+      end
+    end
   end
 
   # Modify default sysconfig to match the brew install layout.
