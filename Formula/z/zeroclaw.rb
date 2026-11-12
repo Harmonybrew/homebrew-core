@@ -7,7 +7,7 @@ class Zeroclaw < Formula
   head "https://github.com/zeroclaw-labs/zeroclaw.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1cfe152393cc1dd5c899b3663450fc664536b385ad268fdfba229d673a232f4f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1eb8ae971526e8eadbceb6c499adb2c84d29f7bc8f88de9b4e52d751024962e"
   end
 
   depends_on "rust" => :build
