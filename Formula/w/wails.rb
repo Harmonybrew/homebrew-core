@@ -12,7 +12,7 @@ class Wails < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "89e425b8506a8a8a4fa62a5c4df85ae56ba47e3c8490bafd3548d1aae69974cd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e5eb88ceb79204861fa9aa91f794bd20d5e93b88dccd50645ef3852324b7082a"
   end
 
   depends_on "go"
