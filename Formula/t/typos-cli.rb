@@ -11,7 +11,7 @@ class TyposCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "76f0447bb9fd36b450ee9008315415d44f7d5e9a1e0af92dac0a273833af737e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "50b1db8231a775d20852d832bd633a2018519cf56ef5225525f4f89c92456679"
   end
 
   depends_on "rust" => :build
