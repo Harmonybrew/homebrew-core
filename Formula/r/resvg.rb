@@ -8,7 +8,7 @@ class Resvg < Formula
   head "https://github.com/linebender/resvg.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec725aef66c25ddb1b7f0fe2fb6706f2bf257003fd7cab43dd1d30288f418a7b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac9bfec8ae03dfb4d9e346e4bd1f33795a819e28516e6664bb69c2dc18f69c67"
   end
 
   depends_on "cargo-c" => :build
