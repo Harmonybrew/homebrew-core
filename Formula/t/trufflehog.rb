@@ -8,7 +8,7 @@ class Trufflehog < Formula
   head "https://github.com/trufflesecurity/trufflehog.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "463f85a8eba0f1b8568a7af2a732f747c4e454fc09f8ad6e05b05088d1564db0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf1b84cf641ee577f5d462dcad3ee7d52be6f7a3acf7b80639471f96c93d6a4b"
   end
 
   depends_on "go" => :build
