@@ -1,12 +1,12 @@
 class Lfk < Formula
   desc "Terminal user interface for navigating and managing Kubernetes clusters"
   homepage "https://github.com/janosmiko/lfk"
-  url "https://github.com/janosmiko/lfk/archive/refs/tags/v0.19.12.tar.gz"
-  sha256 "b671a5b374bbe01533931b4f4d6f4f5f50c53d6fc15f4c7a9e0d8b174b9983a8"
+  url "https://github.com/janosmiko/lfk/archive/refs/tags/v0.19.16.tar.gz"
+  sha256 "a80cefa3865a5490436ab736d3bae530ce676792a1517b6a202983b5e5f037f5"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d22d5b2839f5c63672a5b064161516a2c528ce839b3fe0bd52a1e9919bde31d0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba6ff8b4f8bdfdbebe1d1b0e43d7d7c96776e466c5f668b7d9369d7fe9955075"
   end
 
   depends_on "go" => :build
