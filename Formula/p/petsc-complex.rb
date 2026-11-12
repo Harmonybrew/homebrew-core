@@ -1,8 +1,8 @@
 class PetscComplex < Formula
   desc "Portable, Extensible Toolkit for Scientific Computation (complex)"
   homepage "https://petsc.org/"
-  url "https://web.cels.anl.gov/projects/petsc/download/release-snapshots/petsc-3.26.0.tar.gz"
-  sha256 "f5230023e6e22ee607802a13c82bc25f3d81e71654ad386a5b9bdff17fed93df"
+  url "https://web.cels.anl.gov/projects/petsc/download/release-snapshots/petsc-3.26.1.tar.gz"
+  sha256 "a4dc46c1b4403545ac2274741ce10801366c4a9a7b2683b678d18f6663b93496"
   license "BSD-2-Clause"
 
   livecheck do
@@ -10,7 +10,7 @@ class PetscComplex < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1dbf8df0505cbc1fd8ff123ccd1f605e8304f33ce3b1047390904073f090c273"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e1e0b0e60b0132a0d97181b9628a41cb777cc17ced60f34f06e1e7b9a42a731"
   end
 
   depends_on "fftw"
