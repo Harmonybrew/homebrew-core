@@ -6,7 +6,7 @@ class Pwned < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "491aa46f70df647c0aa0cfebcd086f12eeaa7890d7d0ca924b67ae019bb6ecc4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0ba675fdc3dbdaac07ea415cd3783f8b37e4b64258e4238457f11f891615601"
   end
 
   depends_on "node"
