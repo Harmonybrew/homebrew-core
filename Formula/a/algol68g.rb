@@ -1,9 +1,9 @@
 class Algol68g < Formula
   desc "Algol 68 compiler-interpreter"
   homepage "https://algol68genie.nl/en/algol-68-genie/"
-  url "https://algol68genie.nl/algol68g-3.13.4.tar.gz"
-  mirror "https://src.fedoraproject.org/repo/pkgs/algol68g/algol68g-3.13.4.tar.gz/sha512/3280e61a4bb594c167a94b03960eb048486a425422445187ca58e66989fa45ae6c49f8584a332091d8b28f1f5e3d02fcf94654caf1a035033ff59af2e4442f98/algol68g-3.13.4.tar.gz"
-  sha256 "2fc732e6f11e63f492371f6414ae0cb2205370eb4250fb9d42b74be51b81a031"
+  url "https://algol68genie.nl/algol68g-3.14.0.tar.gz"
+  mirror "https://src.fedoraproject.org/repo/pkgs/algol68g/algol68g-3.14.0.tar.gz/sha512/3280e61a4bb594c167a94b03960eb048486a425422445187ca58e66989fa45ae6c49f8584a332091d8b28f1f5e3d02fcf94654caf1a035033ff59af2e4442f98/algol68g-3.14.0.tar.gz"
+  sha256 "4f3117d07f4314f1551ae0c865543466bcff7309f31b6f5819a297923f765737"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -12,7 +12,7 @@ class Algol68g < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c60ca250185e0004ef866264a3d72f47bacf680a465b5aa61f79c0afbdafb3b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "595ca2008914573f9a7c2d52e06393da4689e1895fc6d10feb137620180e32a0"
   end
 
   depends_on "readline"
