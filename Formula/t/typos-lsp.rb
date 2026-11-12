@@ -1,8 +1,8 @@
 class TyposLsp < Formula
   desc "Language Server for typos-cli"
   homepage "https://github.com/tekumara/typos-lsp"
-  url "https://github.com/tekumara/typos-lsp/archive/refs/tags/v0.1.57.tar.gz"
-  sha256 "c48d852d4834091b52fcd82bca386d74657924097d11222c4fef1e7c3c569e07"
+  url "https://github.com/tekumara/typos-lsp/archive/refs/tags/v0.1.58.tar.gz"
+  sha256 "cece3ab47c2c54aebb57cebe6cc3511e7391f7482145fb34f581d81f6f8d1f2e"
   license "MIT"
 
   livecheck do
@@ -11,7 +11,7 @@ class TyposLsp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "541c596ebc00d484436b017a3075f9c31c22b306ff7cb9d777468ee4cb384341"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "417bf538065add1da282f016009ba06418b4b752f78b6cc326392890b6856c9d"
   end
 
   depends_on "rust" => :build
