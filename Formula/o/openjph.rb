@@ -8,8 +8,7 @@ class Openjph < Formula
   head "https://github.com/aous72/OpenJPH.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d2d6975cb70126a6b819555ba0743d921767a2a389980fc8e1ad448c35db230"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "794361ccac163c2f917f8945a4f0f5c70d6672655cf53fbb32c44082f78170fc"
   end
 
   depends_on "cmake" => :build
