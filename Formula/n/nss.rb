@@ -15,7 +15,7 @@ class Nss < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f91c9e1a671219df259f5666261dd166b1eee18b2323d415a8040665337319a5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "708641b4ef9570369d6efd075e254e53fb2366f7f7f5ac17695afd1dce41e3cb"
   end
 
   depends_on "nspr"
