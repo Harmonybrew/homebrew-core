@@ -1,17 +1,15 @@
 class Libunistring < Formula
   desc "C string library for manipulating Unicode strings"
   homepage "https://www.gnu.org/software/libunistring/"
-  url "https://ftpmirror.gnu.org/libunistring/libunistring-1.4.2.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/libunistring/libunistring-1.4.2.tar.gz"
-  mirror "http://ftp.gnu.org/gnu/libunistring/libunistring-1.4.2.tar.gz"
-  sha256 "e82664b170064e62331962126b259d452d53b227bb4a93ab20040d846fec01d8"
+  url "https://ftpmirror.gnu.org/libunistring/libunistring-1.5.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/libunistring/libunistring-1.5.tar.gz"
+  mirror "http://ftp.gnu.org/gnu/libunistring/libunistring-1.5.tar.gz"
+  sha256 "5b0ecd46cbf225375f20ab4056197e66a7ac590e2684c069af407ae3383c9d81"
   license any_of: ["GPL-2.0-or-later", "LGPL-3.0-or-later"]
-  revision 1
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ba387e1413d41a589844df9cdab116d18b747aa30edef1d7ab9e186a4c87829"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5cfafc3abd929b00ef969abd630fc055cc726ce73bd36e05bece786ec8bc773"
   end
 
   deny_network_access!
