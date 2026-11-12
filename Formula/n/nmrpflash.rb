@@ -6,7 +6,7 @@ class Nmrpflash < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac5e0d759b56d04360e447e8d7ed3bf0fd42c93e6eab05a4bb6ad90fa4177286"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "330a5250e1f5cfc555773cf5fe1523a39aa3affb220eabf28fed64e0b255457c"
   end
 
   depends_on "pkgconf" => :build
