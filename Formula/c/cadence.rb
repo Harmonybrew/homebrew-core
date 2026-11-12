@@ -1,8 +1,8 @@
 class Cadence < Formula
   desc "Resource-oriented smart contract programming language"
   homepage "https://cadence-lang.org/"
-  url "https://github.com/onflow/cadence/archive/refs/tags/v1.10.7.tar.gz"
-  sha256 "1e87355874f17e088bf4aea45b372d92a028e569ac48af4c09d678dae3fa067b"
+  url "https://github.com/onflow/cadence/archive/refs/tags/v1.10.8.tar.gz"
+  sha256 "d212426e8f3fd7820495fd7d0710494d44d0b7f90ffa712991afd8a16a294f9c"
   license "Apache-2.0"
   head "https://github.com/onflow/cadence.git", branch: "master"
 
@@ -15,7 +15,7 @@ class Cadence < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "483fe4f36c902bcaa637908711dc341695c77934f3b67d880f463fca16a96e8f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f9eb53dc81eb8ab28d72dd300a97fa9d5041bd903e0a1fbbf07f2392fe73359"
   end
 
   depends_on "go" => :build
