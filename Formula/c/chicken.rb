@@ -1,8 +1,8 @@
 class Chicken < Formula
   desc "Compiler for the Scheme programming language"
   homepage "https://www.call-cc.org/"
-  url "https://code.call-cc.org/releases/6.0.0/chicken-6.0.0.tar.gz"
-  sha256 "92835552b1b687ad26737e429b5aba36510bf429f8816ec0f6d336c8cb41f443"
+  url "https://code.call-cc.org/releases/6.1.0/chicken-6.1.0.tar.gz"
+  sha256 "c6aee9a5374102ba318e0cfae62ded5e1825346577137952d7fb15b3094d49d8"
   license "BSD-3-Clause"
   head "https://code.call-cc.org/git/chicken-core.git", branch: "master"
 
@@ -12,8 +12,7 @@ class Chicken < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7593bece909be5c3ce03da1f989faca189c1fdf8f5b3cf3d62975584290ebb3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e38d3f9f72b84f8dd3f142ae65089a0e4ae4504eee6254249194ad4acb65116e"
   end
 
   conflicts_with "mono", because: "both install `csc`, `csi` binaries"
