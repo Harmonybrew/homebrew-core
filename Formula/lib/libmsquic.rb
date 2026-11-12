@@ -12,7 +12,7 @@ class Libmsquic < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "485c563f341bcd2980db577c881464a066ad4e99281729e111c6e4cc0998eb77"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2dfad58e5c11f0c8807f6d38a76e129e554f9b9b2cb31961542fd030d6cd63a6"
   end
 
   depends_on "cmake" => :build
