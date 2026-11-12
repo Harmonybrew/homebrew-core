@@ -1,8 +1,8 @@
 class Cabextract < Formula
   desc "Extract files from Microsoft cabinet files"
   homepage "https://www.cabextract.org.uk/"
-  url "https://www.cabextract.org.uk/cabextract-1.11.tar.gz"
-  sha256 "b5546db1155e4c718ff3d4b278573604f30dd64c3c5bfd4657cd089b823a3ac6"
+  url "https://www.cabextract.org.uk/cabextract-1.12.tar.gz"
+  sha256 "8f39ad5f9c076b9c62c67dea4f8649e75dcc16899a2d8122ca32ba68262cb713"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -11,8 +11,7 @@ class Cabextract < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ab3f387db927113b49fe95e6e93bb804bd72dd695e3c2b73694e03dccbcf6d9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fea8e89d053977fab890e628d1922cbb2ffefe28e4b1a562bcea5240a11f3137"
   end
 
   deny_network_access!
