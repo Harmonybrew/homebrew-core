@@ -14,6 +14,10 @@ class Samba < Formula
     regex(/href=.*?samba[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fa376e9a816d525e956ef1b6f214a69595ed7d118d8beab887bc083e89eaf14"
+  end
+
   depends_on "bison" => :build
   depends_on "cmocka" => :build
   depends_on "pkgconf" => :build
