@@ -1,13 +1,13 @@
 class Sad < Formula
   desc "CLI search and replace | Space Age seD"
   homepage "https://github.com/ms-jpq/sad"
-  url "https://github.com/ms-jpq/sad/archive/refs/tags/v0.4.32.tar.gz"
-  sha256 "a67902b9edb287861668ee3e39482c17b41c60e244ece62b3f8016250286294f"
+  url "https://github.com/ms-jpq/sad/archive/refs/tags/v0.4.33.tar.gz"
+  sha256 "ec2b533aaa6c39b4f87d6154854ead4fc381fc9fc9b727b2fc82e6ec4f7c1d8b"
   license "MIT"
   head "https://github.com/ms-jpq/sad.git", branch: "senpai"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2a0e7f21680108ee101e553f0cd18986924c602f7a67a08329db763c5ce55dc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f238473b07522f2edc297756452f6ea40988e5f98568207dcdd3f97b4a768a7"
   end
 
   depends_on "rust" => :build
