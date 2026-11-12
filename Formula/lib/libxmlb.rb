@@ -3,14 +3,14 @@ class Libxmlb < Formula
 
   desc "Library for querying compressed XML metadata"
   homepage "https://github.com/hughsie/libxmlb"
-  url "https://github.com/hughsie/libxmlb/releases/download/0.3.29/libxmlb-0.3.29.tar.xz"
-  sha256 "448294be33bfae62f00fa66e506f1cae80237ce71b7ab6530aefa75005eeb08a"
+  url "https://github.com/hughsie/libxmlb/releases/download/0.3.30/libxmlb-0.3.30.tar.xz"
+  sha256 "2cb894b873aac5fc9e9b6228d4e795f7236d16e429ed2de8f95179a131be3a68"
   license "LGPL-2.1-or-later"
   compatibility_version 1
   head "https://github.com/hughsie/libxmlb.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a644feb1d2a64b32768863f996fb6aba5cd9377f0a562318a822210a473b0bea"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ead695ea05f55bcc662f99c6fb47f75bd0ce7ffdb7c3c537c094f65b53fb7d1"
   end
 
   depends_on "gobject-introspection" => :build
