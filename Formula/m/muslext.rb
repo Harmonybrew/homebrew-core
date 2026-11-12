@@ -1,10 +1,9 @@
 class Muslext < Formula
   desc "Compatibility extension library for musl libc"
   homepage "https://github.com/hqzing/muslext"
-  url "https://github.com/hqzing/muslext/archive/refs/tags/v1.3.0.tar.gz"
-  sha256 "eefaa66a88a119ce389569947e72743cedf62e45b34e13fbc9d5e2d8920501f6"
+  url "https://github.com/hqzing/muslext/archive/refs/tags/v1.4.0.tar.gz"
+  sha256 "e9bb3f6c3e1252b88fec7640d011f73356c08cfbd4c77a12525e0b791f243efb"
   license "0BSD"
-  revision 1
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "6e35da771d7465f12d688e42ceaf9d2bd251569851fa509e41f2743606651dea"
