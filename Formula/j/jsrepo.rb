@@ -6,7 +6,7 @@ class Jsrepo < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "711d214d0c214d2329acade022202d2439253d43fda6204f2348cb60bcf2c63c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2938285d8d4e4a208cd55569916809484cb29b37d05583edb3ad10f4b5f53e95"
   end
 
   depends_on "node"
