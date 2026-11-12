@@ -11,6 +11,10 @@ class Libnftnl < Formula
     regex(/href=.*?libnftnl[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f5b293b15e269d309c12ee517094ebf07c1a14bdb85a8ee8c9a7c76453c1012"
+  end
+
   depends_on "pkgconf" => [:build, :test]
   depends_on "libmnl"
   depends_on :linux
