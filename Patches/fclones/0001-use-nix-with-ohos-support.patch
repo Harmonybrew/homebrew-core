@@ -1,0 +1,12 @@
+--- a/fclones/Cargo.toml
++++ b/fclones/Cargo.toml
+@@ -74,7 +74,8 @@
+ [target.'cfg(unix)'.dependencies]
+ file-owner = "0.1"
+ libc = "0.2"
+-nix = { version = "0.27", features = [ "user", "fs", "ioctl" ] }
++# nix 0.29 adds explicit OHOS target support (older releases assume glibc on Linux).
++nix = { version = "0.29", features = [ "user", "fs", "ioctl" ] }
+ xattr = "1"
+ 
+ [target.'cfg(windows)'.dependencies]

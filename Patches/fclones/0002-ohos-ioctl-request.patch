@@ -1,0 +1,11 @@
+--- a/fclones/src/reflink.rs
++++ b/fclones/src/reflink.rs
+@@ -149,7 +149,7 @@
+     let ret = unsafe {
+         libc::ioctl(
+             dest.as_raw_fd(),
+-            request_code_write!(FICLONE_TYPE, FICLONE_NR, FICLONE_SIZE),
++            request_code_write!(FICLONE_TYPE, FICLONE_NR, FICLONE_SIZE) as libc::c_int,
+             src.as_raw_fd(),
+         )
+     };
