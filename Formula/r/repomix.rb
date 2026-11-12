@@ -6,8 +6,7 @@ class Repomix < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0e77d87081b01546dc493f5fcf5483d7e3aa867c03517ad02e2572e1becbc82"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "164e650bc609234ed704b4e188140dfbc8fd3405dc821da3ba39fe85824dcee0"
   end
 
   depends_on "node"
