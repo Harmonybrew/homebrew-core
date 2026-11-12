@@ -12,7 +12,7 @@ class Openvpn < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5b842b6e1b1504ce175a05b57d86990505993293d34ce5a2649cde41ae8694a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "96a75e809db816aab578522edb22ed3ed5d458823f36dcdf627245ed96687a2a"
   end
 
   depends_on "pkgconf" => :build
