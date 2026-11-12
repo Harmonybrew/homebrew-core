@@ -1,13 +1,13 @@
 class TodoistCli < Formula
   desc "CLI for Todoist"
   homepage "https://github.com/sachaos/todoist"
-  url "https://github.com/sachaos/todoist/archive/refs/tags/v0.24.0.tar.gz"
-  sha256 "1993d51b1d6fe85c521bc215584674631bef59fe1e9a4e29cf19d921e8df303f"
+  url "https://github.com/sachaos/todoist/archive/refs/tags/v0.25.0.tar.gz"
+  sha256 "4ff262c32714901a7f978f7d775f43874de5784bc8d28ca3eb163bddf83a815e"
   license "MIT"
   head "https://github.com/sachaos/todoist.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c31d7e698d3e8dcd49350cf474ca8582831e2a89d6869dbe1f1f59c48f8a49c6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4630a30f80dff0917dd41e9481a9a27455c17ed2cd3cc1e91e5d31a6d6142f7"
   end
 
   depends_on "go" => :build
