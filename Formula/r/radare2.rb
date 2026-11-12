@@ -1,10 +1,9 @@
 class Radare2 < Formula
   desc "Reverse engineering framework"
   homepage "https://radare.org"
-  url "https://github.com/radareorg/radare2/archive/refs/tags/6.2.4.tar.gz"
-  sha256 "24f3f7ad24f44defc8fd1460a210f08a40980e0d5555b8e8439da8a92c54dac5"
+  url "https://github.com/radareorg/radare2/archive/refs/tags/6.2.6.tar.gz"
+  sha256 "ef5ae9a0785be28ff38ea61e3b1351232c068691868bab98613c67a8b7aa4872"
   license "LGPL-3.0-only"
-  revision 1
   head "https://github.com/radareorg/radare2.git", branch: "master"
 
   livecheck do
@@ -13,7 +12,7 @@ class Radare2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "20f6ccfe2283ee10f5bfd81c6ff025826d46a508ec563a1da54a6cb7c8cf530b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "64aef57beaffcaba9515c724bac0eb98f9d172a29ad274977b13dd0a661915e9"
   end
 
   # Required for r2pm (https://github.com/radareorg/radare2-pm/issues/170)
