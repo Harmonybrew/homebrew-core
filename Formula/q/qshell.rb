@@ -1,8 +1,8 @@
 class Qshell < Formula
   desc "Shell Tools for Qiniu Cloud"
   homepage "https://github.com/qiniu/qshell"
-  url "https://github.com/qiniu/qshell/archive/refs/tags/v2.19.13.tar.gz"
-  sha256 "3b9a963441475cdf3ffebcb09db9a5f60a1fea9263f2ea680a9f1c479abf2cca"
+  url "https://github.com/qiniu/qshell/archive/refs/tags/v2.21.2.tar.gz"
+  sha256 "f3978eef5f49647c5843ae15b88c0b884fc11b4372b7e9249758c2eb215ba7c6"
   license "MIT"
   head "https://github.com/qiniu/qshell.git", branch: "master"
 
