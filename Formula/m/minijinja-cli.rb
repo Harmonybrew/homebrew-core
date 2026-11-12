@@ -1,8 +1,8 @@
 class MinijinjaCli < Formula
   desc "Render Jinja2 templates directly from the command-line to stdout"
   homepage "https://docs.rs/minijinja/latest/minijinja/"
-  url "https://github.com/mitsuhiko/minijinja/archive/refs/tags/3.0.4.tar.gz"
-  sha256 "c200618aee830aeee4581a6fd92232ccd248d7371170339553caa19733bfc1c4"
+  url "https://github.com/mitsuhiko/minijinja/archive/refs/tags/3.1.0.tar.gz"
+  sha256 "6eddec4714167d07dd29a68c7d1489777e81f6cbc7f164710607b1e9a87837bc"
   license "Apache-2.0"
   head "https://github.com/mitsuhiko/minijinja.git", branch: "main"
 
