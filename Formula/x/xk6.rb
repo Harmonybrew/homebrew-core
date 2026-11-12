@@ -12,7 +12,7 @@ class Xk6 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85bcba48f1564121409c304961713f5966d7f2f7c16a258d42d4b1311ddad035"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d30f7c013546d2bf8c5928adc2f79d79b3e1860ff09b4b87945dbd14e765d886"
   end
 
   depends_on "go"
