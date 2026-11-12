@@ -7,7 +7,7 @@ class Openvdb < Formula
   head "https://github.com/AcademySoftwareFoundation/openvdb.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3590f0830a5102c9f141adf2f6e28f45669673f400f68806f7d076c3d21ab005"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c161a48a44c2db8c03fd5584c43f10d281d4eaa57065420c38426ade40df574"
   end
 
   depends_on "cmake" => :build
