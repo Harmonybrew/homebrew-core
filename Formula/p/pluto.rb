@@ -7,7 +7,7 @@ class Pluto < Formula
   head "https://github.com/FairwindsOps/pluto.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "46113b1cae47a85fa09987b720fb8802e2be1be99865f1e0bebbde1cd1f34b5c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0defeb90a6f05e29b715af76e30da2c7f431f5fb2891bef2099affedc0cbf695"
   end
 
   depends_on "go" => :build
