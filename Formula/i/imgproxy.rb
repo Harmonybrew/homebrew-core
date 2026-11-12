@@ -1,8 +1,8 @@
 class Imgproxy < Formula
   desc "Fast and secure server for resizing and converting remote images"
   homepage "https://imgproxy.net"
-  url "https://github.com/imgproxy/imgproxy/archive/refs/tags/v4.0.20.tar.gz"
-  sha256 "74b0abd1c817c6927da372b187ea638671d2bb46d330ebe5558e8790a99212c7"
+  url "https://github.com/imgproxy/imgproxy/archive/refs/tags/v4.0.23.tar.gz"
+  sha256 "a10829246d3e67679f728c8b1cafe3e5516333ade4d733fcf2e3610d8432f3af"
   license "Apache-2.0"
   head "https://github.com/imgproxy/imgproxy.git", branch: "master"
 
@@ -30,7 +30,7 @@ class Imgproxy < Formula
     ENV["CGO_CFLAGS_ALLOW"] = "-Xpreprocessor"
 
     # Workaround to avoid patchelf corruption when cgo is required
-    if OS.linux? && Hardware::CPU.arch == :arm64
+    if OS.linux? && Hardware::CPU.arm64?
       ENV["CGO_ENABLED"] = "1"
       ENV["GO_EXTLINK_ENABLED"] = "1"
       ENV.append "GOFLAGS", "-buildmode=pie"
