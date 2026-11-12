@@ -13,7 +13,7 @@ class SvtAv1 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "989e5d32c1aed24bc99ff0a0897196712ce1a6c9228a4fb2d2200b9a59ed0a31"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d20ea4617c75469becf2229ee3c584766c988fed3bd7d268b47bf410f5d31d5"
   end
 
   depends_on "cmake" => :build
