@@ -1,8 +1,8 @@
 class Mmctl < Formula
   desc "Remote CLI tool for Mattermost server"
   homepage "https://mattermost.com"
-  url "https://github.com/mattermost/mattermost/archive/refs/tags/v12.0.1.tar.gz"
-  sha256 "a1187ff1a549fb2ff2702d07a57cdd8faf73400fb9241aa2267cc5dd83d9767f"
+  url "https://github.com/mattermost/mattermost/archive/refs/tags/v12.0.2.tar.gz"
+  sha256 "103300083e8f49e4cec48e270f1b3922d69461e8e89bd36a8ab53af3bdc59b55"
   license all_of: ["AGPL-3.0-only", "Apache-2.0"]
   head "https://github.com/mattermost/mattermost.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Mmctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "654b84225347dd15e85986fb434f367d3fafa118b91f08fce75c0e22b5fd952d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f333d8090a68dd12da4dead4bf6f635eaa76e2275f399633041f6d2ea46bde0"
   end
 
   depends_on "go" => :build
