@@ -11,7 +11,7 @@ class TyposLsp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "541c596ebc00d484436b017a3075f9c31c22b306ff7cb9d777468ee4cb384341"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "417bf538065add1da282f016009ba06418b4b752f78b6cc326392890b6856c9d"
   end
 
   depends_on "rust" => :build
