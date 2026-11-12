@@ -12,7 +12,7 @@ class Xray < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "da6491da76ab33bf25c01dbae2269c8bc0df18c047926c447dcddac5c5aa5df6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d739458856da35f7e90a354134bdfbc9a9bcf4f37eb045e4ce64b8363ea182ff"
   end
 
   depends_on "go" => :build
