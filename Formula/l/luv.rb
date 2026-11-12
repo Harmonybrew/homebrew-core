@@ -1,14 +1,14 @@
 class Luv < Formula
   desc "Bare libuv bindings for lua"
   homepage "https://github.com/luvit/luv"
-  url "https://github.com/luvit/luv/archive/refs/tags/1.53.0-0.tar.gz"
-  sha256 "bd393b5918f320c79a2c6405e3abebe01c024557c32b9fb9006bee20ce71e19e"
+  url "https://github.com/luvit/luv/archive/refs/tags/1.53.0-1.tar.gz"
+  sha256 "e7d7c872637560e9e9ac0cdcaad1b06c4058152fb0eb9d039f38612b183d01a7"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/luvit/luv.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "24b73bfbb84ba68ff1eda38b07e62d2e65dc8a687f5a9c4dfb9dd34134534970"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3c00245e5ef7138bf73147634a2f07423c153a691229aa5ece6f91f4542eb9f"
   end
 
   depends_on "cmake" => :build
