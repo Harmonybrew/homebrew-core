@@ -7,8 +7,7 @@ class Neocmakelsp < Formula
   head "https://github.com/neocmakelsp/neocmakelsp.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "59d98a9ca0a0253afe418855a3b7b29951fd9e1e305ccfe54344b684315044e8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b39548aeba6c83e8b993dd656e3a1004f148b237b5439bc9583f1e7a9dbf8d17"
   end
 
   depends_on "rust" => :build
