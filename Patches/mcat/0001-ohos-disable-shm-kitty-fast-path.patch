@@ -4,8 +4,8 @@
  [target.'cfg(unix)'.dependencies]
  libc.workspace = true
  
--[target.'cfg(target_os = "linux")'.dependencies]
-+[target.'cfg(all(target_os = "linux", not(target_env = "ohos")))'.dependencies]
+-[target.'cfg(all(unix, not(target_os = "android")))'.dependencies]
++[target.'cfg(all(unix, not(target_os = "android"), not(target_env = "ohos")))'.dependencies]
  shared_memory_fork.workspace = true
  
  [target."cfg(windows)".dependencies]
@@ -15,8 +15,8 @@
      #[error("Couldn't identify the image color type")]
      InvalidImage,
  
--    #[cfg(target_os = "linux")]
-+    #[cfg(all(target_os = "linux", not(target_env = "ohos")))]
+-    #[cfg(all(unix, not(target_os = "android")))]
++    #[cfg(all(unix, not(target_os = "android"), not(target_env = "ohos")))]
      #[error("shared memory error: {0}")]
      ShmemError(#[from] shared_memory_fork::ShmemError),
  
@@ -26,37 +26,37 @@
      },
  };
  
--#[cfg(target_os = "linux")]
-+#[cfg(all(target_os = "linux", not(target_env = "ohos")))]
+-#[cfg(all(unix, not(target_os = "android")))]
++#[cfg(all(unix, not(target_os = "android"), not(target_env = "ohos")))]
  fn transmit_shm(
      data: &[u8],
      mut out: impl Write,
-@@ -259,7 +259,7 @@
+@@ -261,7 +261,7 @@
      shm_name: &str,
      tmux: bool,
  ) -> Result<(), RasterError> {
--    #[cfg(target_os = "linux")]
-+    #[cfg(all(target_os = "linux", not(target_env = "ohos")))]
+-    #[cfg(all(unix, not(target_os = "android")))]
++    #[cfg(all(unix, not(target_os = "android"), not(target_env = "ohos")))]
      if use_shm {
          transmit_shm(data, out, first_opts, shm_name, tmux)?;
          return Ok(());
-@@ -282,7 +282,7 @@
+@@ -284,7 +284,7 @@
  /// terminals such as kitty clear the shared memory after consuming, but it won't be certain on
  /// every terminal. also saving the video for future use will include having memory spent on this
  /// and not storage.
--#[cfg(target_os = "linux")]
-+#[cfg(all(target_os = "linux", not(target_env = "ohos")))]
+-#[cfg(all(unix, not(target_os = "android")))]
++#[cfg(all(unix, not(target_os = "android"), not(target_env = "ohos")))]
  pub unsafe fn encode_frames_fast(
      frames: &mut dyn Iterator<Item = VideoFrame>,
      out: &mut impl Write,
 --- a/crates/rasteroid/src/lib.rs
 +++ b/crates/rasteroid/src/lib.rs
-@@ -102,7 +102,7 @@
-             // macos max shm obj is like 32 i think, if we'll try this on macos, the app will be
-             // killed and the shm objs leaked..
-             RasterEncoder::Kitty => {
--                #[cfg(target_os = "linux")]
-+                #[cfg(all(target_os = "linux", not(target_env = "ohos")))]
+@@ -124,7 +124,7 @@
+                 animation_ext: true,
+                 ..
+             } => {
+-                #[cfg(all(unix, not(target_os = "android")))]
++                #[cfg(all(unix, not(target_os = "android"), not(target_env = "ohos")))]
                  if crossterm::tty::IsTty::is_tty(&std::io::stdout()) {
                      return unsafe {
                          kitty_encoder::encode_frames_fast(frames, out, wininfo, offset, print_at)
