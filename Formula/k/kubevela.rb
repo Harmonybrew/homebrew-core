@@ -8,8 +8,7 @@ class Kubevela < Formula
   head "https://github.com/kubevela/kubevela.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "23bcb2530ac39735b3c9cd74058e9d9b3baa8a05e6c9dc35a1b04b6e7f549de9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2fb02ce46f078306670364f830c6b135335266f7d274f534a3963ca9b584338"
   end
 
   depends_on "go" => :build
