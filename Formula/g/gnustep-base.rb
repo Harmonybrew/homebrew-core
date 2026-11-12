@@ -16,6 +16,10 @@ class GnustepBase < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "275bae3f00269c0c387dec076c0b69677a462970f61327fa0fdac29c3183a214"
+  end
+
   depends_on "gnustep-make" => :build
   depends_on "pkgconf" => :build
   depends_on "curl" if OS.ohos?
