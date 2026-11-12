@@ -1,12 +1,12 @@
 class Libansilove < Formula
   desc "Library for converting ANSI, ASCII, and other formats to PNG"
   homepage "https://www.ansilove.org"
-  url "https://github.com/ansilove/libansilove/releases/download/1.4.3/libansilove-1.4.3.tar.gz"
-  sha256 "f1d6f75e01aa44eaa79f8b63e9bb2c9d0f4d5d55b234e9abaf790314cccbfc18"
+  url "https://github.com/ansilove/libansilove/releases/download/1.4.5/libansilove-1.4.5.tar.gz"
+  sha256 "ac9d8233255c34da1b4fe426feb046089fa616d1245fb86341e90873d37407fd"
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0b9a302115d2003cd43fe69df890d24b41de5312f22469093b6210ba9138871"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2daecfa5696b643e37ae1d56c0d0ea01cf4679a8aa98ffb8bf40320e92328998"
   end
 
   depends_on "cmake" => :build
