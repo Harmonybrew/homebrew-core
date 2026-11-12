@@ -8,7 +8,7 @@ class Llm < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7e8a6627f1356fa9b997ccc837437355a6ac1de88e9481fdc2a351369146e210"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a37e966fef3849df4520d331f7392ab830031ffece53829298cb3708bdb0216a"
   end
 
   depends_on "rust" => :build # for jiter
