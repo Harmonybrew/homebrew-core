@@ -12,7 +12,7 @@ class MinijinjaCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "19f3587669abc692bd8efee0714a4655de06ce44d63cc61f2d362714f7890702"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f255e0aff8fa4245ccaa20d7176ee673e6601f46442135ce439eb9c482a40d12"
   end
   depends_on "rust" => :build
 
