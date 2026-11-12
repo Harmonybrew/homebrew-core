@@ -1,8 +1,8 @@
 class Runme < Formula
   desc "Execute commands inside your runbooks, docs, and READMEs"
   homepage "https://runme.dev/"
-  url "https://github.com/runmedev/runme/archive/refs/tags/v3.17.6.tar.gz"
-  sha256 "91d80a79ef0523dfdd42653fc4b6d0f4c708913afc2134717a04e049291f4651"
+  url "https://github.com/runmedev/runme/archive/refs/tags/v3.17.8.tar.gz"
+  sha256 "7b85f20325e7f98037b9a8182e729e01aa2aa2023b16e8dd11c95edc47adc129"
   license "Apache-2.0"
   head "https://github.com/runmedev/runme.git", branch: "main"
 
