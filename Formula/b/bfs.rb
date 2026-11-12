@@ -6,7 +6,7 @@ class Bfs < Formula
   license "0BSD"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1fc1e40adf5c9c38df131ff47b6b11c6a5926c1adab26c8f6693129aa77080d4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1cb77eff16aae47e9fcfe285a898c2db03aeb149fbb85a82ac9d243ba46e92cd"
   end
 
   depends_on "pkgconf" => :build
