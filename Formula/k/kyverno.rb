@@ -14,7 +14,7 @@ class Kyverno < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ee079224da1d88942c321d423d98455da9dedcfaf34c7756d644c44bc8d91bb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "64942c99377b98f0fbe9ccc62283f7b190f1b7ff56eadc8be936b660c5f992f0"
   end
 
   depends_on "go" => :build
