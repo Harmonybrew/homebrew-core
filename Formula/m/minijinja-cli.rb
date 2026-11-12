@@ -1,8 +1,8 @@
 class MinijinjaCli < Formula
   desc "Render Jinja2 templates directly from the command-line to stdout"
   homepage "https://docs.rs/minijinja/latest/minijinja/"
-  url "https://github.com/mitsuhiko/minijinja/archive/refs/tags/3.0.4.tar.gz"
-  sha256 "c200618aee830aeee4581a6fd92232ccd248d7371170339553caa19733bfc1c4"
+  url "https://github.com/mitsuhiko/minijinja/archive/refs/tags/3.1.0.tar.gz"
+  sha256 "6eddec4714167d07dd29a68c7d1489777e81f6cbc7f164710607b1e9a87837bc"
   license "Apache-2.0"
   head "https://github.com/mitsuhiko/minijinja.git", branch: "main"
 
@@ -12,7 +12,7 @@ class MinijinjaCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "19f3587669abc692bd8efee0714a4655de06ce44d63cc61f2d362714f7890702"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f255e0aff8fa4245ccaa20d7176ee673e6601f46442135ce439eb9c482a40d12"
   end
   depends_on "rust" => :build
 
