@@ -1,10 +1,9 @@
 class C2patool < Formula
   desc "CLI for working with C2PA manifests and media assets"
   homepage "https://contentauthenticity.org"
-  url "https://github.com/contentauth/c2pa-rs/archive/refs/tags/c2patool-v0.27.22.tar.gz"
-  sha256 "4f1a2823572a06debb4a1e41397d74582094c44bb6a189ebfa390aadb6264527"
+  url "https://github.com/contentauth/c2pa-rs/archive/refs/tags/c2patool-v0.27.23.tar.gz"
+  sha256 "37d2ff285de248c067352a2acf847439537440035cb7817259a577ae3f2567a8"
   license any_of: ["Apache-2.0", "MIT"]
-  revision 1
   head "https://github.com/contentauth/c2pa-rs.git", branch: "main"
 
   livecheck do
@@ -13,7 +12,7 @@ class C2patool < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1dfe7ddd62830bf7fec359b9276e2f0734415284a4fe6c68fe1462448873657"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee27df98f9710026d504855a9a490f162ec3eaec891cd80ad927b345b87bfb85"
   end
 
   depends_on "pkgconf" => :build
