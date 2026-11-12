@@ -11,8 +11,7 @@ class Lesspipe < Formula
   ]
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "86fd34052de925179146291bd764e40a3aa79ee7d22111320b614e4d630e2891"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee0be6726ab7b65ab422305d798ce0737f936595d3179dfbfc4e97de5947af70"
   end
 
   uses_from_macos "zsh" => :build # needed to guarantee installation of zsh completions
