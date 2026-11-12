@@ -1,13 +1,13 @@
 class Pup < Formula
   desc "CLI companion with 200+ commands across 33+ Datadog products"
   homepage "https://www.datadoghq.com"
-  url "https://github.com/DataDog/pup/releases/download/v2.3.5/pup_2.3.5_source.tar.gz"
-  sha256 "961a3e57c3d8d6ed611143a4cb85019bdbc8aeb0086d05fea6b149940579ced4"
+  url "https://github.com/DataDog/pup/releases/download/v2.4.5/pup_2.4.5_source.tar.gz"
+  sha256 "709d589a9f9bebea8750dc44d3ebcf9704f626b9cc12a784107af9af65fe0ea2"
   license "Apache-2.0"
   head "https://github.com/DataDog/pup.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e498de7a54630248dfe72d44eb343b5d1928f6482bce1660ffc99191509dd5fb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a389d2c06da697ce1fc021bec326fbbbee882def8ce1b9c0b15a98bcdef14c00"
   end
 
   depends_on "cmake" => :build if OS.ohos?
