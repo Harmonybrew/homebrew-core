@@ -1,23 +1,23 @@
 --- a/dist/cli.js
 +++ b/dist/cli.js
-@@ -1636,7 +1636,9 @@
+@@ -2158,7 +2158,9 @@
      return;
    }
    try {
--    const output = execFileSync3("ps", ["-axo", "pid=,ppid=,pgid="], {
+-    const output = execFileSync4("ps", ["-axo", "pid=,ppid=,pgid="], {
 +    // OHOS procps does not support the BSD-style "-ax" selectors.
 +    const psArgs = process.platform === "openharmony" ? ["-eo", "pid=,ppid=,pgid="] : ["-axo", "pid=,ppid=,pgid="];
-+    const output = execFileSync3("ps", psArgs, {
++    const output = execFileSync4("ps", psArgs, {
        encoding: "utf-8",
        timeout: PID_LOOKUP_TIMEOUT_MS
      });
-@@ -2360,7 +2362,8 @@
+@@ -2962,7 +2964,8 @@
  function getProcessStartTime(pid) {
    if (isWindows || !Number.isInteger(pid) || pid <= 0) return null;
    try {
 -    if (process.platform === "linux") {
 +    // OHOS exposes the Linux-compatible /proc/<pid>/stat interface.
 +    if (process.platform === "linux" || process.platform === "openharmony") {
-       const stat = fs4.readFileSync(`/proc/${pid}/stat`, "utf-8");
+       const stat = fs5.readFileSync(`/proc/${pid}/stat`, "utf-8");
        const fields = stat.slice(stat.lastIndexOf(")") + 2).split(" ");
        return fields[19] || null;
