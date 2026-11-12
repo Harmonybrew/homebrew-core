@@ -6,7 +6,7 @@ class Autocannon < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9789ddaf8e47ab583c375ee0e48137f8a436071e4ff88a91e04fa9a9dafc1ae6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6643f646cd03466982553a3d2a5458afebd4caeb19766156340dacd7e41c994"
   end
 
   depends_on "node"
