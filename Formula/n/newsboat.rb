@@ -1,8 +1,8 @@
 class Newsboat < Formula
   desc "RSS/Atom feed reader for text terminals"
   homepage "https://newsboat.org/"
-  url "https://newsboat.org/releases/2.45/newsboat-2.45.tar.xz"
-  sha256 "defe303d2518f3c4241780a9165e8750e9984e3f10aa341b7dde107579e34b3d"
+  url "https://newsboat.org/releases/2.45.1/newsboat-2.45.1.tar.xz"
+  sha256 "bf7dd8c99f60220b659607a03d8f56ecaba4f697ac29984504108575b4a41474"
   license "MIT"
   head "https://github.com/newsboat/newsboat.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Newsboat < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "75f55b68cd34ed9be29b816e87e87734eaa8832dc29a5b4490b1234bfaeece43"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1fb81f40136af1979f3f5f916ad067bae5964a66457b370c840d4c54a80f94f4"
   end
 
   if OS.ohos?
