@@ -12,7 +12,7 @@ class Pumba < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a14c50c8e1592118a6dd3155a8f638f32512b5227914884bb4dfddc2453de25"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c91c5c4c20257b4e7ab272146bb5efcbddef6af205d8cf05fd29c5d0fa17ea28"
   end
 
   depends_on "go" => :build
