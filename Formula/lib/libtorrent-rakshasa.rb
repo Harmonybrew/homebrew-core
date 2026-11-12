@@ -11,7 +11,7 @@ class LibtorrentRakshasa < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb752a5dbaaa7e5a01cd99f2dd777a8936fd0acaf490d0ea223333cbe1f0cf7b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "43e9c5cd4b46aea77ef614e503d59118e1e94eacd6459e707300107b14f56739"
   end
 
   depends_on "autoconf" => :build
