@@ -1,8 +1,8 @@
 class Ssocr < Formula
   desc "Seven Segment Optical Character Recognition"
   homepage "https://www.unix-ag.uni-kl.de/~auerswal/ssocr/"
-  url "https://www.unix-ag.uni-kl.de/~auerswal/ssocr/ssocr-2.25.1.tar.bz2"
-  sha256 "e7588bb9ec56b568362ca0b68c216b0af37b42bb3f63602ee21628aa731b84be"
+  url "https://www.unix-ag.uni-kl.de/~auerswal/ssocr/ssocr-2.26.0.tar.bz2"
+  sha256 "d58f60ece1951755e1355cd0eeeb9545318ac9bb067de6afd62598f9f4c9f406"
   license "GPL-3.0-or-later"
   head "https://github.com/auerswal/ssocr.git", branch: "master"
 
@@ -12,8 +12,7 @@ class Ssocr < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f2a15a742562f3efcdaa4fe77e000a8064c4be6e6e191c3dc2674a20f680abc3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c39c93583f94e36cbf876a5a528441e2d4813b67bf6e880c81719938a22fcc7a"
   end
 
   depends_on "pkgconf" => :build
