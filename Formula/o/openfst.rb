@@ -1,8 +1,8 @@
 class Openfst < Formula
   desc "Library for weighted finite-state transducers"
   homepage "https://www.openfst.org/twiki/bin/view/FST/WebHome"
-  url "https://openfst.org/twiki/pub/FST/FstDownload/openfst-1.8.4.tar.gz"
-  sha256 "a8ebbb6f3d92d07e671500587472518cfc87cb79b9a654a5a8abb2d0eb298016"
+  url "https://openfst.org/twiki/pub/FST/FstDownload/openfst-1.8.5.tar.gz"
+  sha256 "895f98d04e98815b6c5c6b94427d112300f2996f14687b2a2bd536d9bd0ff7ec"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class Openfst < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ae178b645b360d7a33de233823651c734b71eed6e470bf806afa4cafd476b7b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fe84c3e341338cdeac5fbda917c8fc5d7e51826714c3c3fe79803fd2002880f"
   end
 
   def install
