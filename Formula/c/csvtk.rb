@@ -1,14 +1,13 @@
 class Csvtk < Formula
   desc "Cross-platform, efficient and practical CSV/TSV toolkit in Golang"
   homepage "https://bioinf.shenwei.me/csvtk"
-  url "https://github.com/shenwei356/csvtk/archive/refs/tags/v0.38.0.tar.gz"
-  sha256 "0b2ed4c03b6082179b6c0d117a6d8e74d9bf53f334bb15d952fa059f58206d06"
+  url "https://github.com/shenwei356/csvtk/archive/refs/tags/v0.39.0.tar.gz"
+  sha256 "4c6cdae73e9ef357f2b511a9ff0c055d7abe6140afaf67e668008558425b1723"
   license "MIT"
   head "https://github.com/shenwei356/csvtk.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bcfc8ad8a80c1e21496c20fe2228415f7258b973de48869a42b99690f7c9b9f9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c56440994e65e1bd427553c42f909b96b9e30eced21986474e4431bd474c8a0c"
   end
 
   depends_on "go" => :build
