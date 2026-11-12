@@ -1,12 +1,11 @@
 class Lz4 < Formula
   desc "Extremely Fast Compression algorithm"
   homepage "https://lz4.github.io/lz4/"
-  url "https://github.com/lz4/lz4/archive/refs/tags/v1.10.0.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/lz4-1.10.0.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/legacy/lz4-1.10.0.tar.gz"
-  sha256 "537512904744b35e232912055ccf8ec66d768639ff3abe5788d90d792ec5f48b"
+  url "https://github.com/lz4/lz4/archive/refs/tags/v1.11.1.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/lz4-1.11.1.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/legacy/lz4-1.11.1.tar.gz"
+  sha256 "683fed08a844ad012196381e40badf80c0bbe4962959761416d41c9e67d77ec7"
   license "BSD-2-Clause"
-  revision 2
   head "https://github.com/lz4/lz4.git", branch: "dev"
 
   livecheck do
@@ -15,7 +14,7 @@ class Lz4 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e840de57c1f8e8bf1faa43d8a9fdf11e7a35a63edea0d9a4bb560ac9b43d261"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5bb7a9ff040cdfbff502a97e98143f45f05d6881642710c490b22afb2c1bf6a7"
   end
 
   depends_on "cmake" => :build
