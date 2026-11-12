@@ -7,7 +7,7 @@ class IosWebkitDebugProxy < Formula
   head "https://github.com/google/ios-webkit-debug-proxy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a14da7f502fe0fcca7999a4b95abfc644149701514649a8a2e360548f7064558"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2836330b790549ca85fd206fb9704b7788f33e4473b822e2d06ad9cbfa2acb7e"
   end
 
   depends_on "autoconf" => :build
