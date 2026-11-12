@@ -9,7 +9,7 @@ class Storm < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bbf30c2ffe4f3e50bca463f06a5187b901b26f30179e8c2a9dcd4a0f1b9b532a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "53d5b4b7df698dfbe5d6235783ca9398474fb098e607f458432db13551514deb"
   end
 
   depends_on "openjdk"
