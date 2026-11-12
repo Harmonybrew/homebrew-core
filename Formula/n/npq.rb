@@ -1,8 +1,8 @@
 class Npq < Formula
   desc "Audit npm packages before you install them"
   homepage "https://github.com/lirantal/npq"
-  url "https://registry.npmjs.org/npq/-/npq-3.27.2.tgz"
-  sha256 "9a4d6922d86d8d90f1a7e318ebea8d785e801ad5c984267651712d387f59b102"
+  url "https://registry.npmjs.org/npq/-/npq-3.27.4.tgz"
+  sha256 "e191ff8ac89816ccffd688d80d37f91028821055435db704a4a9676192261b55"
   license "Apache-2.0"
 
   bottle do
