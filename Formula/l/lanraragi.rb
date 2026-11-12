@@ -1,14 +1,13 @@
 class Lanraragi < Formula
   desc "Web application for archival and reading of manga/doujinshi"
   homepage "https://lrr.tvc-16.science"
-  url "https://github.com/Difegue/LANraragi/archive/refs/tags/v.0.9.81.tar.gz"
-  sha256 "d4ded2cde7d30b5d565da8a0f85014a245cefe9a8f969a45aa0eec57854beadc"
+  url "https://github.com/Difegue/LANraragi/archive/refs/tags/v.0.9.82.tar.gz"
+  sha256 "e511e963d419469a7a296495d06c54541916efb922369b409f314600723e7bd7"
   license "MIT"
-  revision 1
   head "https://github.com/Difegue/LANraragi.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fd0d526abc9645c11133bac7ff3824315a1a812fe637480269cf086af3e4f6d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f181aa1a56c9ecd7c96eabb9a81c5a63d68910cbcfdd756e31ab04c68f4b5a3"
   end
 
   depends_on "cpanminus" => :build
