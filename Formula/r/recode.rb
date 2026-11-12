@@ -5,6 +5,10 @@ class Recode < Formula
   sha256 "1b0aebe7283b79ff46bc0a06ee21faf65b4d0b304632cbc855721c25583d8ea3"
   license "GPL-3.0-or-later"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "229aeaa2a0811db6bcfdd78b9a19f3c287874156f2615929530dc9e022d4ca42"
+  end
+
   uses_from_macos "python" => :build
 
   on_macos do
