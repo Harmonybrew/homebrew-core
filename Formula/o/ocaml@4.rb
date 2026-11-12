@@ -7,8 +7,8 @@
 class OcamlAT4 < Formula
   desc "General purpose programming language in the ML family"
   homepage "https://ocaml.org/"
-  url "https://caml.inria.fr/pub/distrib/ocaml-4.14/ocaml-4.14.4.tar.xz"
-  sha256 "531df6280ecf3d3029ed4404858d37c122470a04c9a4104e6b48ee4f762f175c"
+  url "https://caml.inria.fr/pub/distrib/ocaml-4.14/ocaml-4.14.5.tar.xz"
+  sha256 "84a2d5450872876524b411ee875d06e4c23805d2a80bf0ff02db2e90ece76d8b"
   license "LGPL-2.1-only" => { with: "OCaml-LGPL-linking-exception" }
 
   livecheck do
@@ -17,7 +17,7 @@ class OcamlAT4 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2fc131898a84555f25ccefcf0717803d2dc86e4deface78732698becd17069dc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a4a833bc5640656cd1f0202f0675585a87b1f885fbf4ab75f3cb10bfa7366f0"
   end
 
   # The ocaml compilers embed prefix information in weird ways that the default
