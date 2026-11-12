@@ -6,7 +6,7 @@ class Cot < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "327dd7f6d0b00a3155fa2198e3a0e57685f6ac932d43e06cb28644b0674cacf4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ff02f926ad599d8bdffec44a90cd6b82ab77747668029aa7a0690258abb7b69"
   end
 
   depends_on "rust" => :build
