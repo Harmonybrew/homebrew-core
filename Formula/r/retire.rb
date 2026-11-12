@@ -6,7 +6,7 @@ class Retire < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d953c3a845b00595d12d17119a32f20099dba73863436406bb955b2fbadd8d9c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "929130a9c3fb5052965256c2d37f6ec24c40830efe524a4b0990e1085017a9ac"
   end
 
   depends_on "node"
