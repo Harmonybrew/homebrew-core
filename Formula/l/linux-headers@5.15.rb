@@ -12,7 +12,7 @@ class LinuxHeadersAT515 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7349fe3c0275dd4c66d677665350da9b75fd7eef0361d078990382431d82e221"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b48dc72fbe9fd2d2d56597995fc35373de5ebf14c56089c24da67f97a30a48b1"
   end
 
   keg_only :versioned_formula
