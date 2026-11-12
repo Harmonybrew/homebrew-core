@@ -6,7 +6,7 @@ class Bashunit < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba6d4412f39f98fbdb40bf25a7039eee3e8c39fda18d2a905b6a398640090fb4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a8d3ee3b4b6069c33fefccd64071475e04c06064f7a69ee26e1ff329a433fb6b"
   end
 
   def install
