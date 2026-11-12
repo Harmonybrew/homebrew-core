@@ -7,7 +7,7 @@ class Skillshare < Formula
   head "https://github.com/runkids/skillshare.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d63c07bccf9e7389c1619720de5fefb7fc5a659fc27f8187d319ccb50a1683a6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "49b6afb482b929509c8d97ea22fe509492ba0d0c35d8a1c814374b7df4e6a5d9"
   end
 
   depends_on "go" => :build
