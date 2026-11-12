@@ -1,8 +1,8 @@
 class Massdriver < Formula
   desc "Manage applications and infrastructure on Massdriver Cloud"
   homepage "https://www.massdriver.cloud/"
-  url "https://github.com/massdriver-cloud/mass/archive/refs/tags/2.5.0.tar.gz"
-  sha256 "9933bf9cdcaee132cb67e6ba004a7db95e59cf20356002f98f8a58636ea4b7fb"
+  url "https://github.com/massdriver-cloud/mass/archive/refs/tags/2.5.1.tar.gz"
+  sha256 "0922d7d3585f856ccc80da20affaa4bc52472e1de76d2c6c9d92d8233e221766"
   license "Apache-2.0"
   head "https://github.com/massdriver-cloud/mass.git", branch: "main"
 
@@ -15,7 +15,7 @@ class Massdriver < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9eecd30bfa4284c5b44311a4537bf32ae976fae7bb41a827f39efe1fdcfc0670"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3a49e8b90664e86c67ebe9b0e42a974e34a18cff8c23296ea308407c522f431"
   end
 
   depends_on "go" => :build
