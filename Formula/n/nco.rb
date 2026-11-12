@@ -6,7 +6,7 @@ class Nco < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cd7d15012d6aa1f6461670b565686f25c27492e5f6e5a5ebd08e42d02008b0bf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "71afc9dfabfe9ee1edafae08397e82cfb6fbcf0e6d2d2078d62e528556ff386c"
   end
 
   head do
