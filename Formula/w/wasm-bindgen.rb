@@ -1,8 +1,8 @@
 class WasmBindgen < Formula
   desc "Facilitating high-level interactions between Wasm modules and JavaScript"
   homepage "https://wasm-bindgen.github.io/wasm-bindgen/"
-  url "https://github.com/wasm-bindgen/wasm-bindgen/archive/refs/tags/0.2.129.tar.gz"
-  sha256 "7f30b65dca17a5f2f2524ee21414a05ad84b37970c7140a594db4779ffc4c31b"
+  url "https://github.com/wasm-bindgen/wasm-bindgen/archive/refs/tags/0.2.130.tar.gz"
+  sha256 "d4adfbf05d68171bacfe07fef38e7de98e97aa51e06e53937e2786202d34c35b"
   license any_of: ["Apache-2.0", "MIT"]
 
   livecheck do
@@ -11,7 +11,7 @@ class WasmBindgen < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0b4f0d95ffa748d79b6103968b3daa62a63a9db00a8baa9992026255ef9e872"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb4a360fc8177c130b5df757abd515fc8cb7f131799753459784bed991eef1a5"
   end
 
   depends_on "rust" => :build
