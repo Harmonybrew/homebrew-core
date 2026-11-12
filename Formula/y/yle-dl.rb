@@ -9,7 +9,7 @@ class YleDl < Formula
   head "https://github.com/aajanki/yle-dl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "59e9d7363fbf4f4ca02b2b19238a6dc3aca3a9c74486c97caf8055de0e1c6f8d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "24a52cb3c28e4069858c2421b7b3d223272edbef0be32e804d68a7d8e52931b6"
   end
 
   depends_on "certifi"
