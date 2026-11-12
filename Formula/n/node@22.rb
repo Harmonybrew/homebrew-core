@@ -12,7 +12,7 @@ class NodeAT22 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c79a5874ba21d3b8b0e7b1c1336cb3509ca09a1ffad8c9a1c604d0cc7b0860c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b7d0da61853655ff88a62fe61eb602c0bab25341b11eec34d84f547e0c094120"
   end
 
   patch do
