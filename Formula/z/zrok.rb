@@ -8,7 +8,7 @@ class Zrok < Formula
   head "https://github.com/openziti/zrok.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "91160d51ff26b712f8c3933c14f395bb8ab92e76c37e8a256a878cf916a41dba"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d3086de35991f97c917108663d1c9854d0cb9fe2f50e0e9ad4781a5972e74e9"
   end
 
   depends_on "go" => :build
