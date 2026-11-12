@@ -1,14 +1,14 @@
 class Unrtf < Formula
   desc "RTF to other formats converter"
   homepage "https://www.gnu.org/software/unrtf/"
-  url "https://ftpmirror.gnu.org/gnu/unrtf/unrtf-0.21.12.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/unrtf/unrtf-0.21.12.tar.gz"
-  sha256 "59ad6062fb1d7ab4d89dd0316a3cee19f5e719525a5387b6da6b69b3178e2098"
+  url "https://ftpmirror.gnu.org/gnu/unrtf/unrtf-0.21.13.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/unrtf/unrtf-0.21.13.tar.gz"
+  sha256 "ff227d1a0adb84a9e1a51b5e5c3cecbda3d67c8a31dbd7e8593a040a438fb44c"
   license "GPL-3.0-or-later"
   head "https://hg.savannah.gnu.org/hgweb/unrtf/", using: :hg
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fce382c5a8d3c1bebe720bc10478527b4fbcd1e6e16d52b3fa6e6ce622b37d4e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef6b06203d67a884d3e732708da50932e10397788561bc830534c39b59d2094b"
   end
 
   depends_on "autoconf" => :build
