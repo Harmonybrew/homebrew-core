@@ -1,13 +1,13 @@
 class Permify < Formula
   desc "Open-source authorization service & policy engine based on Google Zanzibar"
   homepage "https://permify.co/"
-  url "https://github.com/Permify/permify/archive/refs/tags/v1.7.5.tar.gz"
-  sha256 "bdb558b5890ded1da3aa311b6f34da3abbafa2b1c35c2365d902383970fcbbac"
+  url "https://github.com/Permify/permify/archive/refs/tags/v1.7.6.tar.gz"
+  sha256 "9a1cc5b77e9929820b1e1ed10fa6d57e2c665bdd3fb0f755cb9a7499e147c37d"
   license "AGPL-3.0-only"
   head "https://github.com/Permify/permify.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1616df5b5dc58d619a9b098beee98f490dccaf28e25f7fde38042983cb348ad4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8bdb7d2f12ad2dd993cb34e30498d7f8046cad6370745465148c75c0354370de"
   end
 
   depends_on "go" => :build
