@@ -9,7 +9,7 @@ class Breezy < Formula
   head "https://github.com/breezy-team/breezy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "61ee1a2e4c50189151274bb0d114b14d032f7da5cd766698cbe74fd20b5e4a3c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "76ea7a010084dca4b943a96fdfb681710fa9bb5d6c4a3d31a8f2c3ff5e101235"
   end
 
   depends_on "gettext" => :build
