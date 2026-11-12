@@ -7,7 +7,7 @@ class Pyrefly < Formula
   head "https://github.com/facebook/pyrefly.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b5ef3e4979d8451a6b074e262f7f70980efa602e21194152209f26a0dd42a9a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3cde6ee1c1103079bf3a7f5eda414c849f7ace233fb3f7c98d3dfc1e8391ae5d"
   end
 
   depends_on "rust" => :build
