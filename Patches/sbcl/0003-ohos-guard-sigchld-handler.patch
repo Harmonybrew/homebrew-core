@@ -1,0 +1,18 @@
+--- a/src/code/target-signal.lisp	2026-09-26 13:30:06.000000000 +0000
++++ b/src/code/target-signal.lisp	2026-10-31 09:10:53.003294970 +0000
+@@ -182,7 +182,14 @@
+ ;;; the handler for SIGCHLD signals for RUN-PROGRAM
+ (defun sigchld-handler  (signal info context)
+   (declare (ignore signal info context))
+-  (sb-impl::get-processes-status-changes))
++  ;; On OHOS, GET-PROCESSES-STATUS-CHANGES is still undefined in the cold
++  ;; core (it is listed in undefined-fun-allowlist.lisp-expr), while this
++  ;; handler is installed during !COLD-INIT.  A spurious SIGCHLD would then
++  ;; signal an undefined function in the finalizer thread and make the
++  ;; build hang forever after warm init.  There are no child processes to
++  ;; reap at that stage, so guard the call until RUN-PROGRAM is loaded.
++  (when (fboundp 'sb-impl::get-processes-status-changes)
++    (sb-impl::get-processes-status-changes)))
+ 
+ (with-alien ((sigaddset (function int system-area-pointer int) :extern "sigaddset"))
+ (defun sb-kernel:signal-cold-init-or-reinit ()

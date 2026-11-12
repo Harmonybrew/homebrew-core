@@ -1,0 +1,18 @@
+--- a/src/runtime/run-program.c	2026-09-26 13:30:06.000000000 +0000
++++ b/src/runtime/run-program.c	2026-10-31 09:10:53.003294970 +0000
+@@ -131,7 +131,14 @@
+ {
+     int fds_closed = 0;
+     // Try using close_range syscall first.
+-#if defined(LISP_FEATURE_OS_PROVIDES_CLOSE_RANGE_WRAPPER)
++    // The OHOS seccomp policy rejects close_range(2) with SIGSYS, which kills
++    // the child between fork and exec and surfaces only as :SIGNALED.  Disable
++    // both the libc wrapper and the raw syscall paths there; the close() loop
++    // below is functionally equivalent.  The musl wrapper also ends up issuing
++    // the same syscall, so gating only the raw path is not enough.
++#if defined(LISP_FEATURE_OHOS)
++    /* No close_range on OHOS: use the close() fallback below. */
++#elif defined(LISP_FEATURE_OS_PROVIDES_CLOSE_RANGE_WRAPPER)
+     // Prefer the libc wrapper, if it exists at build time.
+     fds_closed = !close_range(first, last, 0);
+ #elif defined(LISP_FEATURE_LINUX) && defined(__NR_close_range)
