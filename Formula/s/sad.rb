@@ -7,7 +7,7 @@ class Sad < Formula
   head "https://github.com/ms-jpq/sad.git", branch: "senpai"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2a0e7f21680108ee101e553f0cd18986924c602f7a67a08329db763c5ce55dc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f238473b07522f2edc297756452f6ea40988e5f98568207dcdd3f97b4a768a7"
   end
 
   depends_on "rust" => :build
