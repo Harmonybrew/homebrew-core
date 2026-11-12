@@ -1,10 +1,9 @@
 class C3c < Formula
   desc "Compiler for the C3 language"
   homepage "https://c3-lang.org"
-  url "https://github.com/c3lang/c3c/archive/refs/tags/v0.8.5.tar.gz"
-  sha256 "9fc60b5092ec63bb77ee5cb80df49a0929e38b2d56ce76d4211ccedb391ca709"
+  url "https://github.com/c3lang/c3c/archive/refs/tags/v0.8.6.tar.gz"
+  sha256 "ce2bd6e7658b480278e3a3af7c999b7a55d8a042c26446e9ea317f9357a8416b"
   license "LGPL-3.0-only"
-  revision 1
   head "https://github.com/c3lang/c3c.git", branch: "master"
 
   # Upstream creates releases that use a stable tag (e.g., `v1.2.3`) but are
@@ -16,7 +15,7 @@ class C3c < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d8919e112512f5ecf35d26e7ba78d88b0b8aff6e5dfe5ca9d528d32a80735da"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6965a2a27a67d12a9c0656b64736ae947b61ee85fb4860ba6262e7166f8f2cf8"
   end
 
   depends_on "cmake" => :build
