@@ -1,13 +1,13 @@
 class Mbt < Formula
   desc "Multi-Target Application (MTA) build tool for Cloud Applications"
   homepage "https://sap.github.io/cloud-mta-build-tool"
-  url "https://github.com/SAP/cloud-mta-build-tool/archive/refs/tags/v1.2.50.tar.gz"
-  sha256 "e35b784f839541305ac39e8dd42aeba9df3ef33db010e9af2c0fd05cd89f74ef"
+  url "https://github.com/SAP/cloud-mta-build-tool/archive/refs/tags/v1.2.51.tar.gz"
+  sha256 "91e5857a6ed11921c34d8644c2279d21c8fc2907ee7be7853a5276be92d800e2"
   license "Apache-2.0"
   head "https://github.com/SAP/cloud-mta-build-tool.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "47daf8df759178a5b219538b7590d77c2fe1e98346ce6f57208e2d8292629715"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "32f936de09aec90319ae35968b7edd25db1f595b097acf0b429f4e8ae87c7b53"
   end
 
   depends_on "go" => :build
