@@ -1,8 +1,8 @@
 class Nak < Formula
   desc "CLI for doing all things nostr"
   homepage "https://github.com/fiatjaf/nak"
-  url "https://github.com/fiatjaf/nak/archive/refs/tags/v0.22.1.tar.gz"
-  sha256 "a4bf489317fe346c582d46fce041244fd0b7e4bed05b3bfbf9d09863e540a01a"
+  url "https://github.com/fiatjaf/nak/archive/refs/tags/v0.22.3.tar.gz"
+  sha256 "6bc8d39d4411dfc481b4c894932b76f55eeb152073adb4e55fe375c5ca049e5a"
   license "Unlicense"
   head "https://github.com/fiatjaf/nak.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Nak < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d1d1c8360cd102d5a559b733f2443a45f3a551177ffbb9c3c3496229da02835"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1dc3900fe8cdc18d017ecb3d5abeabe249a94fb0d1aae0d88819b1b0f352930f"
   end
 
   depends_on "go" => :build
