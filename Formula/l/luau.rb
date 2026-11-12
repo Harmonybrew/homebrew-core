@@ -13,7 +13,7 @@ class Luau < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ca6aead24a677906134c2ec0dde495e0248004421272183c237cf42706d2d46"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4b15d7a86fa5e4274f83e98e03bd34f0b517dad9fe14c9d449db8711eec728f"
   end
 
   depends_on "cmake" => :build
