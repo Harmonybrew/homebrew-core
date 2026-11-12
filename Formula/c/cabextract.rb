@@ -11,8 +11,7 @@ class Cabextract < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ab3f387db927113b49fe95e6e93bb804bd72dd695e3c2b73694e03dccbcf6d9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fea8e89d053977fab890e628d1922cbb2ffefe28e4b1a562bcea5240a11f3137"
   end
 
   deny_network_access!
