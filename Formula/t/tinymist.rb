@@ -15,7 +15,7 @@ class Tinymist < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8dc89a39ad0a861dc5acb294a82d40525daedc4569fe1ab9755d9f77520962df"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "61d22e4f10988fa22bec344fdb000751e03f3f6ef86d73a7e31e087a28eeb777"
   end
 
   depends_on "rust" => :build
