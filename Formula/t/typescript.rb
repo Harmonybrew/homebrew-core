@@ -12,6 +12,10 @@ class Typescript < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0aca10ebaaf6981bf4264e5ea0a0f2737674dd4cfe131a7544a4aaa23f57090a"
+  end
+
   depends_on "go" => :build
   depends_on "node" => :build
 
