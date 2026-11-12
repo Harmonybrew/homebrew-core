@@ -3,12 +3,12 @@ class Pipdeptree < Formula
 
   desc "CLI to display dependency tree of the installed Python packages"
   homepage "https://github.com/tox-dev/pipdeptree"
-  url "https://files.pythonhosted.org/packages/1a/8f/33fa66f8ccdecb8ce9ffb381267437d4951bbcaf651f46d07bcaa84bb254/pipdeptree-4.2.13.tar.gz"
-  sha256 "ee8f334ce6e51ff86c7e42192824a7047b79c2eec91ad99d377fcc98183d2254"
+  url "https://files.pythonhosted.org/packages/5e/a4/a56387874fb7d739258609fc475e6ea10dad173415f30f8edb19894318b4/pipdeptree-4.2.14.tar.gz"
+  sha256 "f1232630665aec3401328106cb8bb1f3f89cdacac94b3a7a7ba8b4ea21b3c612"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "55f50a919cfb4f1cff8cffcf559ef80842cd7e0429ecd12693f841a0e3fd31a9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7141b18583e3b3e5115a7d3fa96fd97e12f8c36a7d9219831513851c141dbdf9"
   end
 
   depends_on "meson" => :build
@@ -35,33 +35,33 @@ class Pipdeptree < Formula
   end
 
   resource "nab" do
-    url "https://files.pythonhosted.org/packages/3c/a9/e37ba832e0abdc50fdb24c467f19fa16a187dbc52902613d2664263a69ca/nab-0.0.23.tar.gz"
-    sha256 "4754ba4f17faf09930a1b1093faafd641edab00e63fedb4c75e0cf856d13326e"
+    url "https://files.pythonhosted.org/packages/dc/f8/af22df7e06fb6eec87b6a85f2419181b9c3eefb7ad828b0360163041ae28/nab-0.0.28.tar.gz"
+    sha256 "cf9a22b33d3900141659015d5e87037333769660c51323ce21510d007cef4a78"
   end
 
   resource "nab-index" do
-    url "https://files.pythonhosted.org/packages/ac/66/b0b6de69648644dbf01c030e56e52980851793b5556b0ba922d58fef6a3b/nab_index-0.0.23.tar.gz"
-    sha256 "c75bbdc3a02ceaf4e7d81f00ef88023b5cc399c8e93e778ce146ea4dfa5ef662"
+    url "https://files.pythonhosted.org/packages/29/0b/a62d16aba680a7890625d1823132af57ab0dcf1e1a62f3be301e724955e7/nab_index-0.0.28.tar.gz"
+    sha256 "f9ad8cc4aa13864d15bc802165d6c678d5a0417b9d6124e3a00d417125d876b0"
   end
 
   resource "nab-markersets" do
-    url "https://files.pythonhosted.org/packages/c4/dd/d90ecc6152dca0ea1e6a77f82f135c3642147cc321becf6aea6e526e2781/nab_markersets-0.0.23.tar.gz"
-    sha256 "9ca0b1b5c98b6cf82feecc07c06a558f9e915d17577a747ef05c001210194f60"
+    url "https://files.pythonhosted.org/packages/f9/6b/a8fac17bc9cc6a961ad76143092d1d93281e1454e599a8406f991a4a382f/nab_markersets-0.0.28.tar.gz"
+    sha256 "c15849cb723ea0962b640f49e9886c0faee1af926e9d547b7fbc62aee307877f"
   end
 
   resource "nab-project" do
-    url "https://files.pythonhosted.org/packages/aa/28/435a8d3ad9beb39d2367bcee81c61a97dd169bf00d09be58d508a25a0bf7/nab_project-0.0.23.tar.gz"
-    sha256 "a2a3b842597a21e763dc1642b8adab6d2efd5e6d1307c3c2f6cac4bf7d86d29e"
+    url "https://files.pythonhosted.org/packages/06/80/ba9269d7dfdf8f718e2c492b0a97d4c764285677ceb2d573a7b6b8ea5523/nab_project-0.0.28.tar.gz"
+    sha256 "fc40f109d2a79271555bd9172bb1c6446cbf0d581bc61a5d8cb3247f6fa8a986"
   end
 
   resource "nab-provider" do
-    url "https://files.pythonhosted.org/packages/fa/53/9e3078e0974694e00843ad0bc97dc377553b9a8da6243bf4fe485d04c3f0/nab_provider-0.0.23.tar.gz"
-    sha256 "be51639dd663708893a73692382a8d71c9b77fc5544a7ecddc9415b28d39d814"
+    url "https://files.pythonhosted.org/packages/9c/7a/79de8d2ed20b84088b00d349205205ab973635a1b648330890a06ddd863f/nab_provider-0.0.28.tar.gz"
+    sha256 "e8ea091425697fbf12b5066145e2a30d4dbce83dbe161afbdc957821612d7bf3"
   end
 
   resource "nab-resolver" do
-    url "https://files.pythonhosted.org/packages/9f/a5/442183a62cd2b7ca0aef64f774a0da7ae4334feafb234f2ced017f810361/nab_resolver-0.0.23.tar.gz"
-    sha256 "63a36fd319d2de8a244cfca0261452d1d5017ac8ef17b3392fd8daaa3f7e994a"
+    url "https://files.pythonhosted.org/packages/bf/5b/d173223576fc1b53f839b2c4afff60c2a60878c2c83083e92590349fb46f/nab_resolver-0.0.28.tar.gz"
+    sha256 "35434ee8b9661c57fb926009d4efc3606160c076524e607f7c17eb0478040fbe"
   end
 
   resource "packaging" do
@@ -82,11 +82,6 @@ class Pipdeptree < Formula
   resource "tomli" do
     url "https://files.pythonhosted.org/packages/b0/78/9ad63712633ed3ab5cc1a648d863d7e7da371e9425e209555a0fe711b695/tomli-2.5.0.tar.gz"
     sha256 "264507556cd8b8c8e7c6ee037cdf443a463f03f4c958e57195e3d369711b8ff6"
-  end
-
-  resource "tomli-w" do
-    url "https://files.pythonhosted.org/packages/19/75/241269d1da26b624c0d5e110e8149093c759b7a286138f4efd61a60e75fe/tomli_w-1.2.0.tar.gz"
-    sha256 "2dd14fac5a47c27be9cd4c976af5a12d87fb1f0b4512f81d69cce3b35ae25021"
   end
 
   resource "truststore" do
