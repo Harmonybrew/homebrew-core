@@ -8,7 +8,7 @@ class Aspell < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca4e82ff0ff63ce7657ab79dba67ad2bb7c9a7aa3494956e96f5ed206a2c1df4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b472ab9741e021ffd00fe77ea053a4473bdc36417484e48ab96bc1ecf5c30c4"
   end
 
   uses_from_macos "ncurses"
