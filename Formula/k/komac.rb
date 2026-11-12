@@ -7,7 +7,7 @@ class Komac < Formula
   head "https://github.com/russellbanks/Komac.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "80c89cddb08ee5f841b80fdf72ca8dfd0a56b869366034c04657eab9ac0e1084"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a20fac2d4c698751002bd4dd135ff918798eb695f9a327647ca6301c1c4c3b4d"
   end
 
   depends_on "pkgconf" => :build
