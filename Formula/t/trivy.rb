@@ -1,14 +1,14 @@
 class Trivy < Formula
   desc "Vulnerability scanner for container images, file systems, and Git repos"
   homepage "https://trivy.dev/"
-  url "https://github.com/aquasecurity/trivy/archive/refs/tags/v0.76.1.tar.gz"
-  sha256 "641d78078e6201afce9f18e5daf0ecabaa9dbee7a257b48828e1e3fc43670aca"
+  url "https://github.com/aquasecurity/trivy/archive/refs/tags/v0.76.2.tar.gz"
+  sha256 "ea2670e94696508b12687e1f8ac35a6fe529893e351b7e38362c4a385ff2db9a"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/aquasecurity/trivy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fc34691c2a08928ea3a1cbaa2114c5df4476baa09c2e152b9d59f62b1e8a2ab"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e70eb0dd517056fb1748f1b3ae9448089dc2049a87c2ebb7f3387adaf3d36207"
   end
 
   depends_on "go" => :build
