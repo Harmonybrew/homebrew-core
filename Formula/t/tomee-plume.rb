@@ -7,8 +7,7 @@ class TomeePlume < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec37960902a5fb5c6f2acdc8c6f13040a718c5332578ef7c5cf90e28ac6e0cee"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b16a23a3c261d701e55d0ca820658dadbf7bb0a97f4143bc0f6ed3f8adc2eac"
   end
 
   depends_on "openjdk"
