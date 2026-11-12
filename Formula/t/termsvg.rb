@@ -1,8 +1,8 @@
 class Termsvg < Formula
   desc "Record, share and export your terminal as a animated SVG image"
   homepage "https://github.com/MrMarble/termsvg"
-  url "https://github.com/MrMarble/termsvg/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "035334dce273efe3ff4fcf6eecf0b9facdcb2988403eb9e473659c0c7d0d1c52"
+  url "https://github.com/MrMarble/termsvg/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "b7b75b27507c7be0e23df074782a0901a2cb6844da14a89622c3f787397b3862"
   license "GPL-3.0-only"
   head "https://github.com/MrMarble/termsvg.git", branch: "main"
 
@@ -27,7 +27,7 @@ class Termsvg < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/termsvg --version")
 
-    output = shell_output("#{bin}/termsvg play nonexist 2>&1", 80)
+    output = shell_output("#{bin}/termsvg play nonexist 2>&1", 1)
     assert_match "no such file or directory", output
   end
 end
