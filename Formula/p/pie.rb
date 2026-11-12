@@ -1,12 +1,12 @@
 class Pie < Formula
   desc "PHP Installer for Extensions"
   homepage "https://github.com/php/pie"
-  url "https://github.com/php/pie/releases/download/1.5.3/pie.phar"
-  sha256 "34a1315073b6089d4cdf4cc5a8295ecc6d36cfde683ef785582f7da0d74f127b"
+  url "https://github.com/php/pie/releases/download/1.5.5/pie.phar"
+  sha256 "2ca0dff6868f1b53c095625674deef38ac698588e0a25e4321cd834a5b7553bc"
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f17cceedc4d02ccef46bf1d0af635753f259da769b03f4610025728d0ed5b442"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "11cd4afa8d081dab222724db2bc19d72c0a88bd9b2b38a5f28d45a2dff35dc76"
   end
 
   depends_on "pkgconf" => :test
