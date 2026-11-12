@@ -12,7 +12,7 @@ class CargoAudit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b68bf9bf68dc2e8a909b5036233f02788db5b19a27d4f2ba0eb3f910035d3dc9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b67daad8e3d40a49f27ec4586b442b6c93e91419bba5260578c688f934816ef"
   end
 
   # aws-lc-sys (pulled in by rustls) only builds through CMake on OHOS.
