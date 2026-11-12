@@ -1,8 +1,8 @@
 class LibtorrentRakshasa < Formula
   desc "BitTorrent library with a focus on high performance"
   homepage "https://github.com/rakshasa/libtorrent"
-  url "https://github.com/rakshasa/libtorrent/archive/refs/tags/v0.16.27.tar.gz"
-  sha256 "dfef062965b1675e3c21663898eefa31ef18a8bf80c0ab872735c0bf89c4035c"
+  url "https://github.com/rakshasa/libtorrent/archive/refs/tags/v0.16.28.tar.gz"
+  sha256 "2957ac68b8450fb78220b05ab17facfc1f6baa25d820182eeb4baa3db740cdc8"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,7 +11,7 @@ class LibtorrentRakshasa < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb752a5dbaaa7e5a01cd99f2dd777a8936fd0acaf490d0ea223333cbe1f0cf7b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "43e9c5cd4b46aea77ef614e503d59118e1e94eacd6459e707300107b14f56739"
   end
 
   depends_on "autoconf" => :build
