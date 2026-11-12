@@ -1,8 +1,8 @@
 class Pumba < Formula
   desc "Chaos testing tool for Docker"
   homepage "https://github.com/alexei-led/pumba"
-  url "https://github.com/alexei-led/pumba/archive/refs/tags/1.4.0.tar.gz"
-  sha256 "74f2b50eb62d83ba33ae0a8d6308c44e65a7080f1f5dea46e247f163a48ea393"
+  url "https://github.com/alexei-led/pumba/archive/refs/tags/1.6.0.tar.gz"
+  sha256 "acee6e33f0fcdf6bc24bbc3763933262def4c443804bd408ddded97a3856edf0"
   license "Apache-2.0"
   head "https://github.com/alexei-led/pumba.git", branch: "master"
 
