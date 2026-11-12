@@ -7,7 +7,7 @@ class Dalfox < Formula
   head "https://github.com/hahwul/dalfox.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "348f1334a2f8e9cc5c85a869fce8b521525b298bc64d67ba86b17e0ff5442e89"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "64e29d1f5e3252cc695538524d7be2ae8f9a2168892cfcd05ada55cd45b5137a"
   end
 
   depends_on "rust" => :build
