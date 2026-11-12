@@ -1,8 +1,8 @@
 class Assimp < Formula
   desc "Portable library for importing many well-known 3D model formats"
   homepage "https://www.assimp.org/"
-  url "https://github.com/assimp/assimp/archive/refs/tags/v6.0.5.tar.gz"
-  sha256 "edf3749559c2b7d1f758ffb66fc5bec62186221e623b7f2e8969f17ee46ecb6f"
+  url "https://github.com/assimp/assimp/archive/refs/tags/v6.0.6.tar.gz"
+  sha256 "5f7ed412b76575621df0525a762b31da5874afff352b3a890c6308db4ac7204c"
   # NOTE: BSD-2-Clause is omitted as contrib/Open3DGC/o3dgcArithmeticCodec.c is not used
   license all_of: [
     "BSD-3-Clause",
@@ -16,8 +16,7 @@ class Assimp < Formula
   head "https://github.com/assimp/assimp.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85949c174ddc987a885420c4872c095d0a88e4bb72942d8bac4492366e1f1ff2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6ef155e50a150ee9db0ce4afba85afff34bd78fd452432e89fafc72663aeae8"
   end
 
   depends_on "cmake" => :build
