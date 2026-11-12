@@ -7,7 +7,7 @@ class Awk < Formula
   head "https://github.com/onetrueawk/awk.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed5120acededcd9da6790c76ff4a8bfc9799d1ff41635959e329957a4faeb2f7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "748de5bd7f0aeaffe0a03e0a7010189cd711fc5e86ac4230c327b0fc0a142922"
   end
 
   uses_from_macos "bison" => :build
