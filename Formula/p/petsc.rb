@@ -11,6 +11,10 @@ class Petsc < Formula
     regex(/href=.*?petsc[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "de73a84c3d3349ee6db76eec347030780ca6174f69dcb0f856b1acb33987a62e"
+  end
+
   depends_on "fftw"
   depends_on "gcc"
   depends_on "hdf5-mpi"
