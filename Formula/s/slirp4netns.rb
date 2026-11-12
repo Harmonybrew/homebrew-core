@@ -6,7 +6,7 @@ class Slirp4netns < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "00739f630dcfa0744903101c6921b8fd227c780637af0f6e7f22d0b4dfe6db9a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "44588bbaa21b9da451964b0d68dbb6c855002cfe34c421eab902bc4274e3534e"
   end
 
   depends_on "autoconf" => :build
