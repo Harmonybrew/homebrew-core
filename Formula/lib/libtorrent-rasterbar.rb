@@ -12,6 +12,10 @@ class LibtorrentRasterbar < Formula
     regex(/^v?(\d+(?:[._]\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "513aaa7d7cbadc767d1734b56c0e64b7706c75a9af36898a7e66238c9d109631"
+  end
+
   depends_on "cmake" => :build
   depends_on "python-setuptools" => :build
   depends_on "boost"
