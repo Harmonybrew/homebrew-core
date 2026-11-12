@@ -6,6 +6,10 @@ class Gitu < Formula
   license "MIT"
   head "https://github.com/altsem/gitu.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f8a0d0ff6842c45587946d3608886f78757a00a814efc76ed5f3fbd95061d12"
+  end
+
   depends_on "rust" => :build
 
   on_linux do
