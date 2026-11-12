@@ -6,7 +6,7 @@ class SchemaEvolutionManager < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b32ea0c9a6e6489261b33c0979bac1a5f0bce89f4cbe4fbbaed1fb30e7cee92b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "613734be23f3fb4b70b58ed5e50b6901416320d5ff9d90be9fda91ad14faf4b4"
   end
 
   uses_from_macos "ruby"
