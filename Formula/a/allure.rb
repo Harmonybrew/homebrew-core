@@ -11,8 +11,7 @@ class Allure < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b2411614e64b3cf61d18eac53ecd29c5bf3102c7b75508438cdf2d041efc427"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e3f3d61e76708400717badb27fb3a42a7ce0979e79824bb10d097d7097fcbed"
   end
 
   depends_on "openjdk"
