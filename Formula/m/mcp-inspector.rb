@@ -1,12 +1,12 @@
 class McpInspector < Formula
   desc "Visual testing tool for MCP servers"
   homepage "https://modelcontextprotocol.io/docs/tools/inspector"
-  url "https://registry.npmjs.org/@modelcontextprotocol/inspector/-/inspector-2.12.0.tgz"
-  sha256 "696004839ca25e3baa621c7c3ad6289be06d67df0039e374d80e19e93e5f3c23"
+  url "https://registry.npmjs.org/@modelcontextprotocol/inspector/-/inspector-2.14.0.tgz"
+  sha256 "eeefd17411ab28a239717692b8101366a5fddf9d79b2a2a4d1320b5fba705fd3"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d46f662ee3f1b8f899bd73a71c145396fceab5da74a0a341b3c7becf649020bc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "33c735ae135ab57b8c53f25b1bf848350dc021ac1af242a0b91d6bb4667aca63"
   end
 
   depends_on "node"
