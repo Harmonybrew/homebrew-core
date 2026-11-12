@@ -6,7 +6,7 @@ class SpectralCli < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd98073d2d84fe4e8b7252d01b40a78a686b3daa2db56ebfcfea8531661efe22"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1715f79dddb81adefe5add3c1cb927a083844be2a8c021dc644ee9622d4f54e0"
   end
 
   depends_on "node"
