@@ -6,7 +6,7 @@ class Sshfs < Formula
   license any_of: ["LGPL-2.1-only", "GPL-2.0-only"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0095f04fab38f6cd8a197276923bc87e5ab4efaa9a43d0bfca2d546886b3a06"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eafbe3f93a6da7209eabbea86345470f398c6038a04659d2c30aa3f454dd9f7a"
   end
 
   depends_on "meson" => :build
