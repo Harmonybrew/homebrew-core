@@ -17,7 +17,7 @@ class OcamlAT4 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2fc131898a84555f25ccefcf0717803d2dc86e4deface78732698becd17069dc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a4a833bc5640656cd1f0202f0675585a87b1f885fbf4ab75f3cb10bfa7366f0"
   end
 
   # The ocaml compilers embed prefix information in weird ways that the default
