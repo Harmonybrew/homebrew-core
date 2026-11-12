@@ -1,10 +1,9 @@
 class Allure < Formula
   desc "Flexible lightweight test report tool"
   homepage "https://allurereport.org/"
-  url "https://repo.maven.apache.org/maven2/io/qameta/allure/allure-commandline/2.46.1/allure-commandline-2.46.1.zip"
-  sha256 "d25c519bbde940dc953cff8901130ce18b73013dc19a8f8b90b8b4b1c5eb252f"
+  url "https://repo.maven.apache.org/maven2/io/qameta/allure/allure-commandline/2.46.2/allure-commandline-2.46.2.zip"
+  sha256 "43da085ce226c239c886d2818e4eec7be2a9a09ac0f3f42a6b092cdb27be696e"
   license "Apache-2.0"
-  revision 1
 
   livecheck do
     url "https://search.maven.org/remotecontent?filepath=io/qameta/allure/allure-commandline/maven-metadata.xml"
@@ -12,8 +11,7 @@ class Allure < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b2411614e64b3cf61d18eac53ecd29c5bf3102c7b75508438cdf2d041efc427"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e3f3d61e76708400717badb27fb3a42a7ce0979e79824bb10d097d7097fcbed"
   end
 
   depends_on "openjdk"
