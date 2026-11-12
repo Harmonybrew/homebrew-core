@@ -13,8 +13,7 @@ class Logstash < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "affa08802259c2315e07702a878f04694cf6dc0f7409f85dd7329a1d8f9c675f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "333f94abd350ccf2fdd5c623083d6974768779d918a05ec41e5412a241e107fd"
   end
 
   depends_on "gradle@8" => :build # gradle 9 support issue, https://github.com/elastic/logstash/issues/16641
