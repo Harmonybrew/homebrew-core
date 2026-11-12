@@ -12,8 +12,7 @@ class Chicken < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7593bece909be5c3ce03da1f989faca189c1fdf8f5b3cf3d62975584290ebb3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e38d3f9f72b84f8dd3f142ae65089a0e4ae4504eee6254249194ad4acb65116e"
   end
 
   conflicts_with "mono", because: "both install `csc`, `csi` binaries"
