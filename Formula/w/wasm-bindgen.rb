@@ -11,7 +11,7 @@ class WasmBindgen < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0b4f0d95ffa748d79b6103968b3daa62a63a9db00a8baa9992026255ef9e872"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb4a360fc8177c130b5df757abd515fc8cb7f131799753459784bed991eef1a5"
   end
 
   depends_on "rust" => :build
