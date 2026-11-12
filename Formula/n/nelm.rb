@@ -1,8 +1,8 @@
 class Nelm < Formula
   desc "Kubernetes deployment tool that manages and deploys Helm Charts"
   homepage "https://github.com/werf/nelm"
-  url "https://github.com/werf/nelm/archive/refs/tags/v2.1.0.tar.gz"
-  sha256 "b5a6e71cf5e936d0abb809ccf8daa5992976787b158bd7132c80e96c5b5a32c4"
+  url "https://github.com/werf/nelm/archive/refs/tags/v2.2.0.tar.gz"
+  sha256 "1c9c845399607c0fe7bcdc6d746bc0858647adcc153312567a5feac830ce58c6"
   license "Apache-2.0"
   head "https://github.com/werf/nelm.git", branch: "main"
 
@@ -29,7 +29,7 @@ class Nelm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "418c91338db1d85a043ec26a7a9bcc3ec4ddb74eeea823b48c12c08f32474fc1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8347c0b4eb43e6f86e374e029995415bc10e41c799e17651edd9cf7defcfa416"
   end
 
   depends_on "go" => :build
