@@ -7,6 +7,10 @@ class Dfmt < Formula
   license "BSL-1.0"
   head "https://github.com/dlang-community/dfmt.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb7bafe54d440733911b2683de416bf03d7d8b7ef958ac90e3a5cd78d2e9e708"
+  end
+
   depends_on "ldc" => :build
 
   def install
