@@ -7,7 +7,7 @@ class Nuxi < Formula
   head "https://github.com/nuxt/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0e60108deeaf32571c7fe666f0f62e1fe51f6b8b23beecab046d0cbbe4c8227"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c93e1e65102602e9941a8d1548f7e3025cd513cee51c885695d6030f46fa24f"
   end
 
   depends_on "node"
