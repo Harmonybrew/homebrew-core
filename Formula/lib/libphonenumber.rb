@@ -1,8 +1,8 @@
 class Libphonenumber < Formula
   desc "C++ Phone Number library by Google"
   homepage "https://github.com/google/libphonenumber"
-  url "https://github.com/google/libphonenumber/archive/refs/tags/v9.0.42.tar.gz"
-  sha256 "08cacf996f8d4a939bff5487bce6fbddb572acee358a44cb9031aa81d25cecd5"
+  url "https://github.com/google/libphonenumber/archive/refs/tags/v9.0.43.tar.gz"
+  sha256 "bea4c2afec1fd43f4a7b3bda7b00dc99392ba1345dddd147059856889d174248"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class Libphonenumber < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa11c204fa615d30b49e920e4b92bb309e1a8a6ddca0e3ca7dd36974a733c00d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ac268fcd01e298ea0ac1db1f99dabc1724146657c8fba5b8c4bb72ad994321c"
   end
 
   depends_on "cmake" => [:build, :test]
