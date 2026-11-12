@@ -6,7 +6,7 @@ class Npq < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "35b4c4fc6a7725c4a2770bd8cab62077e1f8e8c10c7fd1fc2af37bad2e27addd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b50d358c470044eb23e0eed952546e1b2910ae258d01ad0ce2c9698560bb2cb3"
   end
 
   depends_on "node"
