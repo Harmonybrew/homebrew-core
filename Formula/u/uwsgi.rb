@@ -6,6 +6,10 @@ class Uwsgi < Formula
   license "GPL-2.0-or-later"
   head "https://github.com/unbit/uwsgi.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4643356e9c01230845c70d2eeac0c0dcadef40243c89655be04c18f6f646e81"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "jansson"
   # muslext supplies versionsort(3), which musl libc does not export.
