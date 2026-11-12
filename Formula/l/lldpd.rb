@@ -1,8 +1,8 @@
 class Lldpd < Formula
   desc "Implementation of IEEE 802.1ab (LLDP)"
   homepage "https://lldpd.github.io/"
-  url "https://media.luffy.cx/files/lldpd/lldpd-1.0.22.tar.gz"
-  sha256 "9587940ed2314a86774c5499f3dfb13a8eb86232a62d243a83a1f09886848e03"
+  url "https://media.luffy.cx/files/lldpd/lldpd-1.0.23.tar.gz"
+  sha256 "b65fc380e2063a3fb15555f413f192a63006f6fd0c81fd524e3a43851700c48b"
   license "ISC"
 
   livecheck do
@@ -11,7 +11,7 @@ class Lldpd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb7dba21b62856b14b557029990702bade3eb196bcfd364fd87562b7534415aa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed323555a0d71206a01b914d69f708b046e88c31335db627bb00aaed354c9603"
   end
 
   depends_on "pkgconf" => :build
