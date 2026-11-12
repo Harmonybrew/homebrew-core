@@ -8,7 +8,7 @@ class Rocksdb < Formula
   head "https://github.com/facebook/rocksdb.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2027c88e394c9c4a36f9efa3a4d2d020ff70c4fa7366a4c51a77973d82fb757"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d5d422a5499d9242fd466e59135c3725a189f1d4eae5b99cf5f84f7dba601ad"
   end
 
   depends_on "cmake" => :build
