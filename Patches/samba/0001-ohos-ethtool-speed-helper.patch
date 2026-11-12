@@ -1,0 +1,23 @@
+diff --git a/lib/socket/interfaces.c b/lib/socket/interfaces.c
+index 2426ce2b52a3d3fd75b89d4296a0c5c2284e86dd..63fe1c868d60b9c1011172a307478e51108a35d2 100644
+--- a/lib/socket/interfaces.c
++++ b/lib/socket/interfaces.c
+@@ -29,6 +29,18 @@
+ #ifdef HAVE_ETHTOOL
+ #include "linux/sockios.h"
+ #include "linux/ethtool.h"
++
++/*
++ * OpenHarmony's <linux/ethtool.h> is generated from the kernel UAPI header and
++ * defines struct ethtool_cmd without the ethtool_cmd_speed() helper that the
++ * kernel header provides. Mirror the UAPI computation locally.
++ */
++#ifdef __OHOS__
++static inline __u32 ethtool_cmd_speed(const struct ethtool_cmd *ep)
++{
++	return ((__u32)ep->speed_hi << 16) | ep->speed;
++}
++#endif
+ #endif
+ 
+ /****************************************************************************
