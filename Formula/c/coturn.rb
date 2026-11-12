@@ -1,10 +1,9 @@
 class Coturn < Formula
   desc "Free open source implementation of TURN and STUN Server"
   homepage "https://github.com/coturn/coturn"
-  url "https://github.com/coturn/coturn/archive/refs/tags/4.18.0.tar.gz"
-  sha256 "28d55294ac596fbd129b293a85e7bb1c5dc4bd15b7fb55c500f355149e5f4e28"
+  url "https://github.com/coturn/coturn/archive/refs/tags/4.19.0.tar.gz"
+  sha256 "988b0090f6f30782a7e19c974a9d85cbd70cc1cd4788d21c4361bc2603dbc13d"
   license "BSD-3-Clause"
-  revision 1
 
   livecheck do
     url :stable
@@ -12,7 +11,7 @@ class Coturn < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2389facfb554d020a83470203d25704b922bdae7e20042b85302e15e688a40b7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "39e552582c6114220011024dcb6b211576f06c9ef5370f15d10e8d7323819294"
   end
 
   depends_on "pkgconf" => :build
