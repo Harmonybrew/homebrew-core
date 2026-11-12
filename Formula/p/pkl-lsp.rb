@@ -11,8 +11,7 @@ class PklLsp < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0975bda1dcdbbf08d0df5637fd1b98e070e91e72822110521f168fa8c5400e82"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "03a21d8dcbc511a559dae0d872085a0cf404e6dc2de9fba066e564d9e99bc2f5"
   end
 
   depends_on "openjdk"
