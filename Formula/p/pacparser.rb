@@ -7,7 +7,7 @@ class Pacparser < Formula
   head "https://github.com/manugarg/pacparser.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1191d6aec72cdf605af734a57fd1644f63a5f3d551f4dd618b9409f7b1ae87c9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "344e185ac080e588570d5ee7babf0095a0a525770cf09bb9039770405aef758f"
   end
 
   def install
