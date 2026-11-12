@@ -1,0 +1,11 @@
+--- a/test/suites/remote_helper.bash
++++ b/test/suites/remote_helper.bash
+@@ -116,7 +116,7 @@
+     # -------------------------------------------------------------------------
+     TEST "Direct crsh: connection"
+ 
+-    local endpoint="test.sock"
++    local endpoint="/tmp/ccache-test-$$.sock"
+ 
+     if $HOST_OS_WINDOWS; then
+         endpoint="ccache-test-$$"

@@ -1,0 +1,11 @@
+--- a/test/suites/distributed_thinlto_clang.bash
++++ b/test/suites/distributed_thinlto_clang.bash
+@@ -4,7 +4,7 @@
+         echo "compiler is not Clang"
+     elif ! $COMPILER -fuse-ld=lld test.c 2>/dev/null; then
+         echo "compiler does not support lld"
+-    elif ! $COMPILER --help | grep -q -- -fthinlto-index 2>/dev/null; then
++    elif ! $COMPILER --help 2>/dev/null | grep -q -- -fthinlto-index; then
+         echo "compiler does not support thinlto-index"
+     fi
+ }
