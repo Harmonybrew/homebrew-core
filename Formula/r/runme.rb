@@ -1,13 +1,13 @@
 class Runme < Formula
   desc "Execute commands inside your runbooks, docs, and READMEs"
   homepage "https://runme.dev/"
-  url "https://github.com/runmedev/runme/archive/refs/tags/v3.17.6.tar.gz"
-  sha256 "91d80a79ef0523dfdd42653fc4b6d0f4c708913afc2134717a04e049291f4651"
+  url "https://github.com/runmedev/runme/archive/refs/tags/v3.17.8.tar.gz"
+  sha256 "7b85f20325e7f98037b9a8182e729e01aa2aa2023b16e8dd11c95edc47adc129"
   license "Apache-2.0"
   head "https://github.com/runmedev/runme.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "00329d3d8701ea0f21212bae68d3e63f78c71003bf6aac41fbd3b129be92fe49"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27689a9338a2e4312f93a9f8824525f50abb49c2cafe3c0367ba0180cebcbd6b"
   end
 
   depends_on "go" => :build
