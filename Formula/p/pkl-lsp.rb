@@ -1,10 +1,9 @@
 class PklLsp < Formula
   desc "Language server for Pkl"
   homepage "https://pkl-lang.org/lsp/current/index.html"
-  url "https://github.com/apple/pkl-lsp/releases/download/0.8.0/pkl-lsp-0.8.0.jar"
-  sha256 "06f9de45a21aa7a16bf5c052513521f98793cd9c57036b9368fcad799e96a8ff"
+  url "https://github.com/apple/pkl-lsp/releases/download/0.9.0/pkl-lsp-0.9.0.jar"
+  sha256 "41d74d907520d0a5051aea128b145e3c39695cf83a384e46d98c74eee2d39592"
   license "Apache-2.0"
-  revision 1
 
   livecheck do
     url :stable
@@ -12,8 +11,7 @@ class PklLsp < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0975bda1dcdbbf08d0df5637fd1b98e070e91e72822110521f168fa8c5400e82"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "03a21d8dcbc511a559dae0d872085a0cf404e6dc2de9fba066e564d9e99bc2f5"
   end
 
   depends_on "openjdk"
