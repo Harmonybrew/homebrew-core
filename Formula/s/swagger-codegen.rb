@@ -1,8 +1,8 @@
 class SwaggerCodegen < Formula
   desc "Generate clients, server stubs, and docs from an OpenAPI spec"
   homepage "https://swagger.io/tools/swagger-codegen/"
-  url "https://github.com/swagger-api/swagger-codegen/archive/refs/tags/v3.0.83.tar.gz"
-  sha256 "f53460288eb6703cfed52cff218e2a38c2c1c5d0d855930b588deed80a827a04"
+  url "https://github.com/swagger-api/swagger-codegen/archive/refs/tags/v3.0.85.tar.gz"
+  sha256 "f75a67248a97f95ae4ee21d44f68ce244afe93b2d2284ddd88ed1e3647a7246b"
   license "Apache-2.0"
   head "https://github.com/swagger-api/swagger-codegen.git", branch: "master"
 
