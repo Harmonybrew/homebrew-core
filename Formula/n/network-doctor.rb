@@ -1,12 +1,12 @@
 class NetworkDoctor < Formula
   desc "Network troubleshooting TUI"
   homepage "https://github.com/heymaikol/network-doctor/"
-  url "https://github.com/heymaikol/network-doctor/archive/refs/tags/v2.1.0.tar.gz"
-  sha256 "fb0add9dce23ab8e2d40585ddc73be66a92a75e5c041bb675e68d54c8d5c7148"
+  url "https://github.com/heymaikol/network-doctor/archive/refs/tags/v2.1.1.tar.gz"
+  sha256 "30998531a8932964beaa33476117d3398899075b6532110bc77f8bdf25ffb254"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "901dca92c97494dac644c7a758825590e8db06941308a28e198dd9309fa95b18"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab9be3164391bde92cdaf1a9d45d025c8468192ebf647e3c5cc0411cff776251"
   end
 
   depends_on "go" => :build
