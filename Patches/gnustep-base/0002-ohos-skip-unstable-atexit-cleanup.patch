@@ -1,0 +1,23 @@
+diff --git a/Source/NSUserDefaults.m b/Source/NSUserDefaults.m
+index 6f8a3b5..c9f0d2c 100644
+--- a/Source/NSUserDefaults.m
++++ b/Source/NSUserDefaults.m
+@@ -661,12 +661,18 @@ + (void) initialize
+ 
+ + (void) atExit
+ {
++#ifdef __OHOS__
++  /* OHOS tears down the libobjc2 weak-reference table before atexit
++   * handlers run.  Releasing weakly-observed objects here would touch
++   * that destroyed table, so leave them to process teardown. */
++#else
+   DESTROY(sharedDefaults);
+   DESTROY(bundleIdentifier);
+   DESTROY(processName);
+   DESTROY(argumentsDictionary);
+   DESTROY(classLock);
+   DESTROY(syncLock);
++#endif
+ }
+ 
+ /* Opt-out off automatic willChange/didChange notifications

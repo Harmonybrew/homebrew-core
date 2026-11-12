@@ -1,0 +1,11 @@
+--- a/Source/Makefile.postamble
++++ b/Source/Makefile.postamble
+@@ -70,7 +70,7 @@
+ 	done
+ 	$(INSTALL_DATA) $(GNUSTEP_TARGET_DIR)/GNUstepBase/GSConfig.h \
+ 	  $(GNUSTEP_HEADERS)/GNUstepBase/GSConfig.h
+-	if [ "$(DESTDIR)" = "" ]; then \
++	if [ "$(DESTDIR)" = "" ] && [ "x$(GNUSTEP_SKIP_ETC_SERVICES)" = "x" ]; then \
+ 	  services=/etc/services; \
+ 	  if [ "`$(WHOAMI)`" != root ]; then \
+ 	      echo "WARNING: Please add the following lines to $$services"; \
