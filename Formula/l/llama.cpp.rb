@@ -3,8 +3,8 @@ class LlamaCpp < Formula
   homepage "https://llama.app"
   # CMake uses Git to generate version information.
   url "https://github.com/ggml-org/llama.cpp.git",
-      tag:      "v0.8.0",
-      revision: "8642541b255bfb5dc39cd351a178be09013a55d6"
+      tag:      "v0.9.0",
+      revision: "cd959bae99ff4bed22bef2604f45241c09bbb8c8"
   license "MIT"
   version_scheme 1
   compatibility_version 1
@@ -16,7 +16,7 @@ class LlamaCpp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce595e51da85fecbc94fb549a2ef163721a931c73501be3bfcf6e3f9437967b6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c461612a9b9427e21116f14a42c5054b64b923dd8e48d9f2635fe4769e3d8d0"
   end
 
   depends_on "cmake" => [:build, :test]
