@@ -7,8 +7,7 @@ class QuickjsNg < Formula
   head "https://github.com/quickjs-ng/quickjs.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0f7e4ef8828f2db9ef8d72372b28fe2f6e81b4e77b09ef56557d972cc0fafec"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0d37082e790928d0c8f45054ec46fd8d0aaff520a4175d7daab96a2e9e96624"
   end
 
   depends_on "cmake" => :build
