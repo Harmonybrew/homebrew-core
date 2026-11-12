@@ -2,8 +2,8 @@ class Libmsquic < Formula
   desc "Cross-platform, C implementation of the IETF QUIC protocol"
   homepage "https://github.com/microsoft/msquic"
   url "https://github.com/microsoft/msquic.git",
-      tag:      "v2.6.3",
-      revision: "16ca4d8d785d34fb22285e7c652e477ac16475a5"
+      tag:      "v2.6.4",
+      revision: "4504c53564948c8075d6854a08c77e574c5cd3f9"
   license "MIT"
 
   livecheck do
