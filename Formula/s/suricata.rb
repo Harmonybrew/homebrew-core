@@ -3,8 +3,8 @@ class Suricata < Formula
 
   desc "Network IDS, IPS, and security monitoring engine"
   homepage "https://suricata.io"
-  url "https://www.openinfosecfoundation.org/download/suricata-8.0.7.tar.gz"
-  sha256 "a9d46a9c8f40e81f8a6df3ecc2c5a9a8e8da985876299108d92da547c013ba8c"
+  url "https://www.openinfosecfoundation.org/download/suricata-8.0.8.tar.gz"
+  sha256 "bb56bbaeb4da81b4c90e61148f93b789ea924412207388bc9cba0a7ac6a24a8f"
   license "GPL-2.0-only"
 
   livecheck do
@@ -13,7 +13,7 @@ class Suricata < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f30ec70b39806233f47c692183f49dcd3aedb91c07a43b090638512d527bb59f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b475a297b80e9f8f55e997edb31b353becf893fba4577e7a6400d0ce840b2c23"
   end
 
   depends_on "pkgconf" => :build
