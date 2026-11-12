@@ -8,7 +8,7 @@ class Libserdes < Formula
   head "https://github.com/confluentinc/libserdes.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8fa8b6502ff6c8a391216b4879ae2583f97b4aa7946faaad35d4da0caf45da65"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e03444d1d8a9f9025946c9a62a01c92303e356da70ee29895f9304795d2c2e49"
   end
 
   depends_on "avro-c"
