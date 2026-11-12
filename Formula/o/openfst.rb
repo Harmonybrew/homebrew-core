@@ -11,7 +11,7 @@ class Openfst < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ae178b645b360d7a33de233823651c734b71eed6e470bf806afa4cafd476b7b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fe84c3e341338cdeac5fbda917c8fc5d7e51826714c3c3fe79803fd2002880f"
   end
 
   def install
