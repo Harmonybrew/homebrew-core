@@ -1,13 +1,13 @@
 class Pacparser < Formula
   desc "Library to parse proxy auto-config (PAC) files"
   homepage "https://github.com/manugarg/pacparser"
-  url "https://github.com/manugarg/pacparser/archive/refs/tags/v1.5.3.tar.gz"
-  sha256 "1d94c3c54418cbe2312509d2007849d28767c2c8aa49d8ab3d4aadc0cdce202f"
+  url "https://github.com/manugarg/pacparser/archive/refs/tags/v1.5.4.tar.gz"
+  sha256 "15cf308ddab9e9c19c59db355189dbfa008eac636ac651b0f9ff673b2edcadc5"
   license "LGPL-3.0-or-later"
   head "https://github.com/manugarg/pacparser.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1191d6aec72cdf605af734a57fd1644f63a5f3d551f4dd618b9409f7b1ae87c9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "344e185ac080e588570d5ee7babf0095a0a525770cf09bb9039770405aef758f"
   end
 
   def install
