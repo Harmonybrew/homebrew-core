@@ -1,8 +1,8 @@
 class Dnscontrol < Formula
   desc "Synchronize your DNS to multiple providers from a simple DSL"
   homepage "https://dnscontrol.org/"
-  url "https://github.com/DNSControl/dnscontrol/archive/refs/tags/v5.7.2.tar.gz"
-  sha256 "910b66993020feb9d2a01c1abf623b3c861c0c0f16ea5b7bf83bde5ce3040d83"
+  url "https://github.com/DNSControl/dnscontrol/archive/refs/tags/v5.8.1.tar.gz"
+  sha256 "71d0a9e71487dce36ece540bba14920d9ea6fb4dea3d1873aac0eeb250e63757"
   license "MIT"
   version_scheme 1
   head "https://github.com/DNSControl/dnscontrol.git", branch: "main"
