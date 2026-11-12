@@ -6,7 +6,7 @@ class Yamlresume < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "284f655dd920836b3a133dba07d3ae72e39618d6528e521a8e11d224362e99b2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "927d67b37c5adaf1258a8025f483a16667666a9b0ddaf7e245ae00eaa347030e"
   end
 
   depends_on "node"
