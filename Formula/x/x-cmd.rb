@@ -12,7 +12,7 @@ class XCmd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a7ffbeebc213ef7725ad75d2d40b548992649aa22202c45dc70c9cf49bf22e1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6bd87c26c5572a4699d3956fef2a07531b73b0d1157dc66e306b8af98b379679"
   end
 
   # OHOS ships mksh as /bin/sh. Upstream only recognizes pdksh's KSH_VERSION
