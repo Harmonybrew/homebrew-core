@@ -1,12 +1,12 @@
 class Rura < Formula
   desc "Interactive TUI scratchpad for building shell pipelines"
   homepage "https://github.com/tlipinski/rura"
-  url "https://github.com/tlipinski/rura/archive/refs/tags/v1.13.0.tar.gz"
-  sha256 "b093146f744f3eb51a6903e37d0b7b36c147b4aa320a8887c3248bfa872f7a99"
+  url "https://github.com/tlipinski/rura/archive/refs/tags/v1.14.0.tar.gz"
+  sha256 "4ce5db5337faa6ebf50fd917b11347d3ff5367a554c1986472620fae4cc2c678"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "df1c866738c9ad5bf7bc5e82adb47d16ec4ec74d10500b632b0ed52ea91cda42"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b50834f992ac42f3874c6d89cbc8f3e3cd314201220ccbf9e0d9cee8fd4e741f"
   end
 
   depends_on "rust" => :build
