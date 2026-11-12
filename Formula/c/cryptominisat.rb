@@ -14,7 +14,7 @@ class Cryptominisat < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a00ae8c3e73f6920c0b870c228f253dda2da235837c7794666e252c81515ec61"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5653a6ef1524825e52169a6b343e376b68827078bd7cd731089c18a275a916d4"
   end
 
   depends_on "cmake" => :build
