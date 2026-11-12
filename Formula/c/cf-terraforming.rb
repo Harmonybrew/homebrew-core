@@ -7,7 +7,7 @@ class CfTerraforming < Formula
   head "https://github.com/cloudflare/cf-terraforming.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e1f9d0eae4d51c27af646fd76f1ed4129419532e0fc8752828e4a1f906a254a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ac0449bf2059511d2f0dc13d83047093baada5ec4747aa808956293dcfc8d50"
   end
 
   depends_on "go" => :build
