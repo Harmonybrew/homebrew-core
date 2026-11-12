@@ -7,7 +7,7 @@ class Libextractor < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b5c6c5b81f8c31a3f573b129a986a929a34454c7380df6c27712a78c6928820d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b95f5a4247c6233b5d5a2af0fc15121f23c4ecf9fe25721b10751b9896fe6d11"
   end
 
   depends_on "pkgconf" => :build
