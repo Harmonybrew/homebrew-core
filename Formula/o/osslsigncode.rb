@@ -1,13 +1,12 @@
 class Osslsigncode < Formula
   desc "OpenSSL based Authenticode signing for PE/MSI/Java CAB files"
   homepage "https://github.com/mtrojnar/osslsigncode"
-  url "https://github.com/mtrojnar/osslsigncode/archive/refs/tags/2.14.tar.gz"
-  sha256 "0f033fd6069387d2e489fbd2187e62f624764eb8c2758ee94e3e793e5150b5c5"
+  url "https://github.com/mtrojnar/osslsigncode/archive/refs/tags/2.15.tar.gz"
+  sha256 "799e708fca0bcbd2e10ff61e9d7b8f04e1d2a558e118717b459206ede17b0046"
   license "GPL-3.0-or-later"
-  revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "48eefc2ba75d4a71afa9db4632fe887101128a6ec71abd71a9ce5b0ff1b44a90"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa2d74fdb27514cc6afc0f2a0d17c46be85d2b54fa6db421078f7df729603b75"
   end
 
   depends_on "cmake" => :build
