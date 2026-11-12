@@ -1,12 +1,12 @@
 class Nco < Formula
   desc "Command-line operators for netCDF and HDF files"
   homepage "https://nco.sourceforge.net/"
-  url "https://github.com/nco/nco/archive/refs/tags/5.4.1.tar.gz"
-  sha256 "1908416c4c8c8754f48b797d1030ac847e07d7e49a6d5bf455bdee7808409aad"
+  url "https://github.com/nco/nco/archive/refs/tags/5.4.2.tar.gz"
+  sha256 "082a483ec08a8afe91a645cc2fcabae01c2070ae0cec9218c4ad43760dae4e5c"
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cd7d15012d6aa1f6461670b565686f25c27492e5f6e5a5ebd08e42d02008b0bf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "71afc9dfabfe9ee1edafae08397e82cfb6fbcf0e6d2d2078d62e528556ff386c"
   end
 
   head do
