@@ -1,0 +1,13 @@
+diff --git a/Source/NSTask.m b/Source/NSTask.m
+index 9e1d2e2..f8f3a1e 100644
+--- a/Source/NSTask.m
++++ b/Source/NSTask.m
+@@ -202,7 +202,7 @@ pty_slave(const char* name)
+ 
+   slave = open(name, O_RDWR);
+ #ifdef	HAVE_SYS_STROPTS_H
+-#ifdef	HAVE_PTS_STREAM_MODULES
++#if defined(HAVE_PTS_STREAM_MODULES) && HAVE_PTS_STREAM_MODULES
+   if (slave >= 0 && isastream(slave))
+     {
+       if (ioctl(slave, I_PUSH, "ptem") < 0)
