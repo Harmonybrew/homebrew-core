@@ -1,8 +1,8 @@
 class Meilisearch < Formula
   desc "Ultra relevant, instant and typo-tolerant full-text search API"
   homepage "https://docs.meilisearch.com/"
-  url "https://github.com/meilisearch/meilisearch/archive/refs/tags/v1.56.0.tar.gz"
-  sha256 "a89d9d687d5c008d220fe01a35ab5071ef90f7911403079c85f2a57526d69641"
+  url "https://github.com/meilisearch/meilisearch/archive/refs/tags/v1.56.2.tar.gz"
+  sha256 "32d48222a896dcf78c3b3c55f6182742dc50a0f8d47d102544be5ec48b8c882d"
   license "MIT"
 
   # There can be a notable gap between when a version is tagged and a
@@ -14,8 +14,7 @@ class Meilisearch < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bca99dcc8ba13d9a48cb692cab4a82e800b45f1675661b30893cc3c99f2f7ae7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c54842b9843b0c34517fd6881eda217ecd2b65a78ad7b46653acede2802a135a"
   end
 
   depends_on "rust" => :build
