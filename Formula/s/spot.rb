@@ -1,8 +1,8 @@
 class Spot < Formula
   desc "Platform for LTL and ω-automata manipulation"
   homepage "https://spot.lre.epita.fr"
-  url "https://www.lrde.epita.fr/dload/spot/spot-2.16.1.tar.gz"
-  sha256 "182f4180da851588886a2e5f1540c3e2bb5cfddd228fd20689fa7ce498f57733"
+  url "https://www.lrde.epita.fr/dload/spot/spot-2.16.2.tar.gz"
+  sha256 "52f8d06cf9bf1ae1b4309ec5d3419ef74ef5c199b71c70a2352e4c4f0a2302ac"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -11,7 +11,7 @@ class Spot < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "26c15e73040c9b92dc0ec2004f35defad45abf84c9e0e390e840428da514ee82"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "80aa817bbfee54eafe131fe6879d6c07581f6caba1f639d0d4013c84d19489e8"
   end
 
   depends_on "python@3.14" => :build
