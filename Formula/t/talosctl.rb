@@ -1,8 +1,8 @@
 class Talosctl < Formula
   desc "CLI for out-of-band management of Kubernetes nodes created by Talos"
   homepage "https://www.talos.dev/"
-  url "https://github.com/siderolabs/talos/archive/refs/tags/v1.14.5.tar.gz"
-  sha256 "cb44b8cfcb73d300f8d50d94f075d68cb072a8ebff6d4d4b6ef5c4355a57dfc0"
+  url "https://github.com/siderolabs/talos/archive/refs/tags/v1.14.6.tar.gz"
+  sha256 "7c52caa465e64e04c124be7a7580d34cd7d0ab7a4a257b6785cfc2bb1d626380"
   license "MPL-2.0"
   head "https://github.com/siderolabs/talos.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Talosctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b88284a70fdd587627210c6a95d924741f6088498fdf80b0165573aabc10ab8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f89fc54fa96ecf070bb6eb6be1fbc9df95b5bb67d10449db42853e9286647d59"
   end
 
   depends_on "go" => :build
