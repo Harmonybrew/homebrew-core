@@ -12,8 +12,7 @@ class ArduinoCli < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "483f30c740d86d604e51d9a762824b44dc181a442755d66684ba7d66202f96a6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "54a7b118836e82172e05f70443fb162258eadf66e1888c4c50402572fcd52c0b"
   end
 
   depends_on "go" => :build
