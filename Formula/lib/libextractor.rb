@@ -1,13 +1,13 @@
 class Libextractor < Formula
   desc "Library to extract meta data from files"
   homepage "https://www.gnu.org/software/libextractor/"
-  url "https://ftpmirror.gnu.org/gnu/libextractor/libextractor-1.19.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/libextractor/libextractor-1.19.tar.gz"
-  sha256 "2d5b33cbdb21c88ae9360994d4e216627413ee9cb11b31b033c2d0cf42ef2700"
+  url "https://ftpmirror.gnu.org/gnu/libextractor/libextractor-1.20.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/libextractor/libextractor-1.20.tar.gz"
+  sha256 "f4fd6c67076e04e907a3032e42bbaa7c0b35aa3a503393c5d74e303ec3eb84b4"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b5c6c5b81f8c31a3f573b129a986a929a34454c7380df6c27712a78c6928820d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b95f5a4247c6233b5d5a2af0fc15121f23c4ecf9fe25721b10751b9896fe6d11"
   end
 
   depends_on "pkgconf" => :build
