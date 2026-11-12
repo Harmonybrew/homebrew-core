@@ -1,13 +1,13 @@
 class Weave < Formula
   desc "Entity-level semantic merge driver for Git using tree-sitter"
   homepage "https://ataraxy-labs.github.io/weave/"
-  url "https://github.com/Ataraxy-Labs/weave/archive/refs/tags/v0.6.2.tar.gz"
-  sha256 "e1370c274d4981dda7f4f1dacb834ff4bf5ee1f8b0a820259fc4b3e9348974e0"
+  url "https://github.com/Ataraxy-Labs/weave/archive/refs/tags/v0.7.1.tar.gz"
+  sha256 "2c3c913b1b2ae8c2c90ec152211a5818828714f142436c32df6b21391ad9cc35"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/Ataraxy-Labs/weave.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "70316abfc4e58050772e040ae7341523f15f9a3ee9b0bc947fc87fce56802255"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e42ab87b362a0b92484173bec91525793c7eff6c55d4ad334b0c2bb2c1350479"
   end
 
   depends_on "pkgconf" => :build
