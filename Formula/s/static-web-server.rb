@@ -7,7 +7,7 @@ class StaticWebServer < Formula
   head "https://github.com/static-web-server/static-web-server.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf29622e50c1067a5ac6dc844897594bde107181957c1ccf0c9e0d949f280154"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1e9a42630b0ea3bdd7e20f56fbb790cdc22743aaaa995ea2cfc2f0d988618a9"
   end
 
   depends_on "rust" => :build
