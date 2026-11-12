@@ -1,10 +1,10 @@
 class Kokkos < Formula
   desc "C++ Performance Portability Ecosystem for parallel execution and abstraction"
   homepage "https://kokkos.org"
-  url "https://github.com/kokkos/kokkos/releases/download/5.2.2/kokkos-5.2.2.tar.gz"
-  sha256 "d6557aaef39302282a15f9c770433d1fcdf4e961dfd6d9ed726b9d0d0f546b9f"
+  url "https://github.com/kokkos/kokkos/releases/download/5.3.0/kokkos-5.3.0.tar.gz"
+  sha256 "f1875cacec93d4d4cbd6f391a38994abb67ccffea5ecee2b4be7a8191941ef88"
   license "Apache-2.0"
-  compatibility_version 1
+  compatibility_version 2
   head "https://github.com/kokkos/kokkos.git", branch: "develop"
 
   livecheck do
@@ -12,12 +12,8 @@ class Kokkos < Formula
     strategy :github_latest
   end
 
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf14122021cacbcd63717a6eb7183cd1b6864340396efb46501795710a334177"
-  end
-
   depends_on "cmake" => :build
+  depends_on "mdspan" => :no_linkage unless OS.ohos?
 
   on_macos do
     depends_on "libomp"
@@ -31,9 +27,20 @@ class Kokkos < Formula
       -DKokkos_ENABLE_TESTS=OFF
       -DKokkos_ENABLE_EXAMPLES=OFF
       -DKokkos_ENABLE_BENCHMARKS=OFF
+      -DKokkos_ENABLE_MDSPAN_EXTERNAL=#{OS.ohos? ? "OFF" : "ON"}
       -DBUILD_SHARED_LIBS=ON
       -DCMAKE_INSTALL_RPATH=#{rpath}
     ]
+
+    if OS.ohos?
+      # There is no mdspan formula for OpenHarmony yet, so use the copy bundled
+      # in the Kokkos tarball. FetchContent is limited to that local directory
+      # and cannot download anything.
+      args += %w[
+        -DHOMEBREW_ALLOW_FETCHCONTENT=ON
+        -DFETCHCONTENT_FULLY_DISCONNECTED=ON
+      ]
+    end
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
