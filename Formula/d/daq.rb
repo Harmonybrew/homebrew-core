@@ -8,7 +8,7 @@ class Daq < Formula
   head "https://github.com/snort3/libdaq.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9002951ec8336b16f7319af18707ce35adcd76e1e1ac7f6e61c176e62dfc3cd8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "713426f3a6e0f0ead8d7b3ae7a4c263e682d2b890106a5243d6910796cfa3b9d"
   end
 
   depends_on "autoconf" => :build
