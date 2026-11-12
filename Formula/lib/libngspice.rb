@@ -11,7 +11,7 @@ class Libngspice < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "33707a984c44cd6ac33078a5215a2421eaaece753d59b60d1ff6375b20923755"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "10effe04a3d578ef0b8857ddc5e3600832fc91e478aa67b8463335a7d3591843"
   end
 
   uses_from_macos "bison" => :build
