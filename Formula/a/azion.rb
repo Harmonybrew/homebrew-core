@@ -7,7 +7,7 @@ class Azion < Formula
   head "https://github.com/aziontech/azion.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eed70338d9c24e1906f650012bd12ccc6396e36bd238d6ef282526169789bf7b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c92419971f027b9ff5e990d5f914ed0b643615d31e1faf487bdd765500f82b6f"
   end
 
   depends_on "go" => :build
