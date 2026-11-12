@@ -5,6 +5,10 @@ class Fclones < Formula
   sha256 "9d8bb36076190f799f01470f80e64c6a1f15f0d938793f8f607a2544cdd6115a"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26838ee3c142397c2d6346d44644dd5c9992a83722ba67a28e07a324f93b5252"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
