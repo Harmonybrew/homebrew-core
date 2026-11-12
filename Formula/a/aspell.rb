@@ -1,11 +1,10 @@
 class Aspell < Formula
   desc "Spell checker with better logic than ispell"
   homepage "http://aspell.net/"
-  url "https://ftpmirror.gnu.org/gnu/aspell/aspell-0.60.8.2.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/aspell/aspell-0.60.8.2.tar.gz"
-  sha256 "57fe4863eae6048f72245a8575b44b718fb85ca14b9f8c0afc41b254dfd76919"
+  url "https://ftpmirror.gnu.org/gnu/aspell/aspell-0.60.8.3.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/aspell/aspell-0.60.8.3.tar.gz"
+  sha256 "0534eae11132405120d11e46bf595bd5dd189bc124ba77a5dd6aae861b48a162"
   license "LGPL-2.1-only"
-  revision 1
   compatibility_version 1
 
   bottle do
