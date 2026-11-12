@@ -1,13 +1,13 @@
 class SemCli < Formula
   desc "Semantic version control CLI with entity-level diffs and blame"
   homepage "https://ataraxy-labs.github.io/sem/"
-  url "https://github.com/Ataraxy-Labs/sem/archive/refs/tags/v0.28.2.tar.gz"
-  sha256 "90b22e7428e8873a3a715e02d1b3b4d53df8dadd6475b28c5b6e499d0dd84e0d"
+  url "https://github.com/Ataraxy-Labs/sem/archive/refs/tags/v0.30.1.tar.gz"
+  sha256 "6222e5f74b6694c16154f2585b8bd9964010befabf1ee916d55af8a459b31dfe"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/Ataraxy-Labs/sem.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c56a962540142241e922749d2eb1ddf7813ecdffe2d1d37b850b8291c8e00786"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "53da53eaed52e6fcf0cc1ab97cb0614ec364618e0a4927c1cca207d2b982cb07"
   end
 
   depends_on "pkgconf" => :build
