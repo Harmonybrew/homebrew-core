@@ -11,7 +11,7 @@ class OpenapiGenerator < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa5d9b51cce5ada301871daeea79d422335ea8dacfd2e40cfa6e7d9b54b070bf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d07122425cd2d2f4bee639e9723ebdd4ee3579fe10dd0f91a8dd0b4c854be959"
   end
 
   head do
