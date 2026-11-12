@@ -11,6 +11,10 @@ class Ldc < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "723f38306d64b16f46eff2500a20fc8b22ec72693d1b00c07d5cebbec0a18d8f"
+  end
+
   depends_on "cmake" => :build
   depends_on "muslext" => :build if OS.ohos?
   depends_on "ohos-sdk-native" => :build if OS.ohos?
