@@ -9,7 +9,7 @@ class AivenClient < Formula
   head "https://github.com/aiven/aiven-client.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fcda0bb65465c8f42b2f49057c933ad20a5805325be6395961ce9f846d4e160"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "61b500c0e888a9742113a13492c01651270e88eaddc2b639eb0d38116542a5f1"
   end
 
   depends_on "certifi"
