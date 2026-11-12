@@ -1,8 +1,8 @@
 class Lesspipe < Formula
   desc "Input filter for the pager less"
   homepage "https://lesspipe.org"
-  url "https://github.com/wofr06/lesspipe/archive/refs/tags/v2.28.tar.gz"
-  sha256 "b4f65d054afdc5964bada9a91d0c65f0b9896024fdfbade4089e92e674d91142"
+  url "https://github.com/wofr06/lesspipe/archive/refs/tags/v2.30.tar.gz"
+  sha256 "c54867a84b91acce772d24728c97c142b4b9a02034e322ed2d2a5755745b621d"
   license all_of: [
     "GPL-2.0-only",
     "GPL-2.0-or-later", # sxw2txt
