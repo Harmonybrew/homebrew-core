@@ -12,7 +12,7 @@ class NewrelicCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e4f2200a48df2482bb5153e0e345bf3499c728dc48a5db2d2de0ac9dd6886cb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f2e8fc45dbcb92f9381533e0b0ac9d616c0d5bf959dc9cac4c0acf5ca368f94b"
   end
 
   depends_on "go" => :build
