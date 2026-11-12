@@ -1,8 +1,8 @@
 class CodebookLsp < Formula
   desc "Code-aware spell checker language server"
   homepage "https://github.com/blopker/codebook"
-  url "https://github.com/blopker/codebook/archive/refs/tags/v0.3.42.tar.gz"
-  sha256 "1d625f648ea417a9e336a7f6e269065f30c6fca95615e0fd35877cfd3e12058b"
+  url "https://github.com/blopker/codebook/archive/refs/tags/v0.4.0.tar.gz"
+  sha256 "09cd3feebf7ec75175d630740ce011a49ea8566cdec4930e4fb8964c5ea6afc2"
   license "MIT"
   head "https://github.com/blopker/codebook.git", branch: "main"
 
@@ -12,7 +12,7 @@ class CodebookLsp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bfcd24a3703d1c41fedd0de4378dc8a55dae0e4065237a02577865506f9ca526"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ff5140533b7d555f36629748e14999d5f8c5ec2eebcf3d8447fa7e45904a04a"
   end
 
   depends_on "cmake" => :build if OS.ohos?
