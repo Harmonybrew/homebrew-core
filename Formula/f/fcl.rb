@@ -39,6 +39,10 @@ class Fcl < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9156dd90331ec31d3def10c3620609a6c53fccc0b68f3eef6ef3bc993d1d015"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "eigen"
