@@ -1,0 +1,15 @@
+--- a/configure
++++ b/configure
+@@ -5034,7 +5034,11 @@
+        sbcl_memory_size=`echo "(princ (sb-ext:dynamic-space-size))" | $fricas_lisp $fricas_quiet_flags`
+        case $(uname -m) in
+          *64*)
+-           test $sbcl_memory_size -gt 4294967296 || fricas_quiet_flags="--dynamic-space-size 4096 $fricas_quiet_flags"
++           # OHOS /bin/sh test mishandles values above 32 bits, so the
++           # upstream comparison always succeeds and no heap flag is added.
++           # Force the larger heap needed by the algebra build.  This patch
++           # is only applied on OHOS.
++           fricas_quiet_flags="--dynamic-space-size 4096 $fricas_quiet_flags"
+            ;;
+          *)
+            test $sbcl_memory_size -gt 1610612736 || fricas_quiet_flags="--dynamic-space-size 1536 $fricas_quiet_flags"
