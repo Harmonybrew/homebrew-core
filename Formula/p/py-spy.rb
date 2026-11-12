@@ -1,13 +1,13 @@
 class PySpy < Formula
   desc "Sampling profiler for Python programs"
   homepage "https://github.com/benfred/py-spy"
-  url "https://github.com/benfred/py-spy/archive/refs/tags/v0.4.2.tar.gz"
-  sha256 "ecf8d945f63b172126abcd68e21f3e5f250498cb774d88247d80a6f2cacdb998"
+  url "https://github.com/benfred/py-spy/archive/refs/tags/v0.4.3.tar.gz"
+  sha256 "dc73c284a54ace20e62cf3f032c98bbdda5e36ae57795d3b0e538cd3ba2eecef"
   license "MIT"
   head "https://github.com/benfred/py-spy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b881d6ff1a0b1224646c334991a14d165ff01ff445fdf0c04173b2779b634b93"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "893846896a06fe32a753b383c0e937efbb89661cb703d23530af199081526f5d"
   end
 
   depends_on "rust" => :build
