@@ -6,7 +6,7 @@ class Muslext < Formula
   license "0BSD"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e35da771d7465f12d688e42ceaf9d2bd251569851fa509e41f2743606651dea"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8af9fd81576454ae32112930259d0008b748d3de53c70c61633721a1ec15518"
   end
 
   keg_only "its headers could shadow libc headers"
