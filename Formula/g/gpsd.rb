@@ -12,6 +12,10 @@ class Gpsd < Formula
     regex(/href=.*?gpsd[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "627d4ae871c07c087ec1d38d1d69a46c03c8d606b1f94c8665ed9ce7ae3ced02"
+  end
+
   depends_on "asciidoctor" => :build
   depends_on "scons" => :build
 
