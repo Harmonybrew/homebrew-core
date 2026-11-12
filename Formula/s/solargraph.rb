@@ -3,12 +3,12 @@ class Solargraph < Formula
   homepage "https://solargraph.org"
   # Must be git, because solargraph.gemspec uses git ls-files
   url "https://github.com/castwide/solargraph.git",
-      tag:      "v0.62.0",
-      revision: "97335d89f9f28013671780de8aaa21e4ab443ef4"
+      tag:      "v0.62.1",
+      revision: "42ac0f358878b90f482abacc0ecbe9ee8a390063"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6826a9d97be1e4854175abaf9800456a1119c4a77141ecaa841e7529f067dff"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd8e5fb0d5836713b8d66fceda5a261df2aede1d5b05954287ce773c34bebc70"
   end
 
   depends_on "ruby"
