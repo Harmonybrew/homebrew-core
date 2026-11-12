@@ -4,7 +4,7 @@ class PythonAT314 < Formula
   url "https://www.python.org/ftp/python/3.14.10/Python-3.14.10.tgz"
   sha256 "9e4996c19ae5a3df31f10c37723661f71d3455d73bd005f79df7098e5cc13192"
   license "Python-2.0"
-  revision 1
+  revision 2
   compatibility_version 1
 
   livecheck do
@@ -13,7 +13,7 @@ class PythonAT314 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8db79ec48519251d51c100e24041f9326b51b11d77dbdf618903e88c75d45ed2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "54baaeb3244391118887a459f26f07118bd9294503c35cb57e8d791da466f1b8"
   end
 
   # https://devguide.python.org/versions/#versions
@@ -65,6 +65,18 @@ class PythonAT314 < Formula
   resource "pip" do
     url "https://files.pythonhosted.org/packages/fa/e8/0842d757e483e895e670f655084cfe8b8c72580c6769a76b30b2789a0608/pip-26.2.2.tar.gz"
     sha256 "3a8e5c800492787f33a4114ef54444546c340df428974ebba17e0fd47e11af2f"
+
+    if OS.ohos?
+      # OpenHarmony: vendor selfsign.py and hook pip auto-signing so that
+      # installed wheels are signed on OHOS.
+      patch do
+        file "Patches/python@3.14/0001-vendor-selfsign-py.patch"
+      end
+
+      patch do
+        file "Patches/python@3.14/0002-pip-autosign-hook.patch"
+      end
+    end
   end
 
   resource "wheel" do
