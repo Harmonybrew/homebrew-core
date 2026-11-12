@@ -14,7 +14,7 @@ class Parallel < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85be801ec0b16de4b34d5188eba969877507c4da19e796302eb2c635e58d7a77"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9776beef6f4135de7cecee6d53d339b1aa37aa0d951c268db7ab9ff801737933"
   end
 
   conflicts_with "moreutils", because: "both install a `parallel` executable"
