@@ -8,8 +8,7 @@ class Aztfexport < Formula
   head "https://github.com/Azure/aztfexport.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc2471a7e6fa514e2d7e61b84686b913d73fe37116e35086fc9caa5be1b3d2a7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "be7c21d4e4fc097b6ba9785c5a0c10dc8315dc3b95db975a9fd8465dc5ca3ac3"
   end
 
   depends_on "go" => :build
