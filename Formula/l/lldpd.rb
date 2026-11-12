@@ -1,8 +1,8 @@
 class Lldpd < Formula
   desc "Implementation of IEEE 802.1ab (LLDP)"
   homepage "https://lldpd.github.io/"
-  url "https://media.luffy.cx/files/lldpd/lldpd-1.0.22.tar.gz"
-  sha256 "9587940ed2314a86774c5499f3dfb13a8eb86232a62d243a83a1f09886848e03"
+  url "https://media.luffy.cx/files/lldpd/lldpd-1.0.23.tar.gz"
+  sha256 "b65fc380e2063a3fb15555f413f192a63006f6fd0c81fd524e3a43851700c48b"
   license "ISC"
 
   livecheck do
