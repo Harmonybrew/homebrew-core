@@ -1,14 +1,14 @@
 class CBlosc2 < Formula
   desc "Fast, compressed, persistent binary data store library for C"
   homepage "https://www.blosc.org"
-  url "https://github.com/Blosc/c-blosc2/archive/refs/tags/v3.5.0.tar.gz"
-  sha256 "25b9a789c48db610a5e033cfeeded55be21ddc988d33657d1057f0014149228e"
+  url "https://github.com/Blosc/c-blosc2/archive/refs/tags/v3.6.1.tar.gz"
+  sha256 "753a911cd0694fb075e6be830918af5f3fb0a90d47e61d0e1f03a051c5f113e5"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/Blosc/c-blosc2.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "16c78b436c589a01304a5b1c8e75684cd3bc9f0a236926f90ab887ae0b69989c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5bd3bf9fbe3145569e67a7093c6e1e6f89c853d543a2c2ee65208bc5bca6c0d"
   end
 
   depends_on "cmake" => :build
