@@ -7,8 +7,7 @@ class Kubecm < Formula
   head "https://github.com/sunny0826/kubecm.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba71e24ba0454c64c1281118178b2594f391c2173a9efd8a0bd7d5d5ea9f01da"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b154bf05429f77605f1be3653b6794837c535022ae37be5f71dd0935c18b6240"
   end
 
   depends_on "go" => :build
