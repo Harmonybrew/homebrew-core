@@ -1,8 +1,8 @@
 class Pyenv < Formula
   desc "Python version management"
   homepage "https://github.com/pyenv/pyenv"
-  url "https://github.com/pyenv/pyenv/archive/refs/tags/v2.8.14.tar.gz"
-  sha256 "0db903040bd06f4adc333bff60aefbdfc4af522f8e2b13f9cce3fbf721b3e468"
+  url "https://github.com/pyenv/pyenv/archive/refs/tags/v2.8.15.tar.gz"
+  sha256 "85546cbdaa5f4431d98b6412e359ab2abb28f7d94df56bba35240b59c3b111f3"
   license "MIT"
   version_scheme 1
   compatibility_version 1
@@ -14,7 +14,7 @@ class Pyenv < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "55ea31f99d572f3d2ddcc9b4c06b973f5831b3d731955e77785d90e54e902035"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b66b3b322f3c7fbb70b89b78738925171959e835a1af18682e50f3b46c69779f"
   end
 
   depends_on "autoconf"
