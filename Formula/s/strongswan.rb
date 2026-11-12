@@ -10,6 +10,10 @@ class Strongswan < Formula
     regex(/href=.*?strongswan[._-]v?(\d+(?:\.\d+)+[a-z]?)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a9fa9a33a9f1f79a7953a0bab97e9971f667deecd17568b1a9f3b3ad275d575"
+  end
+
   head do
     url "https://github.com/strongswan/strongswan.git", branch: "master"
 
