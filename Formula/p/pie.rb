@@ -6,7 +6,7 @@ class Pie < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f17cceedc4d02ccef46bf1d0af635753f259da769b03f4610025728d0ed5b442"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "11cd4afa8d081dab222724db2bc19d72c0a88bd9b2b38a5f28d45a2dff35dc76"
   end
 
   depends_on "pkgconf" => :test
