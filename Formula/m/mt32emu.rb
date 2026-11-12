@@ -1,8 +1,8 @@
 class Mt32emu < Formula
   desc "Multi-platform software synthesiser"
   homepage "https://github.com/munt/munt"
-  url "https://github.com/munt/munt/archive/refs/tags/libmt32emu_2_8_3.tar.gz"
-  sha256 "81f8c462f46bc8901618762ae34cf9de93894ff81f41db73c79472fa3baef875"
+  url "https://github.com/munt/munt/archive/refs/tags/libmt32emu_2_8_6.tar.gz"
+  sha256 "9d351ccc4671027bdaf62ddc08aafdec8971ecb61835d9324bce949916cb0775"
   license "LGPL-2.1-or-later"
   head "https://github.com/munt/munt.git", branch: "master"
 
@@ -15,8 +15,7 @@ class Mt32emu < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "55ff71db141859e803553daf761b06bfed53edebeaf41bdce1270710c6a2e25a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c82fcd8cdfddf0da86bddc0ee16c0ae859fbc38812ec48748cceecd90a1ddcec"
   end
 
   depends_on "cmake" => :build
