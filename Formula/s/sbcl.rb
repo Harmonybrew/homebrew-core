@@ -11,6 +11,10 @@ class Sbcl < Formula
     url "https://sourceforge.net/projects/sbcl/rss?path=/sbcl"
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba05ecefa9d98f29f1ba05deb4104afca75f6b7d6a3c9363841fd868f7c2fe13"
+  end
+
   depends_on "ecl" => :build
   depends_on "zstd"
 
