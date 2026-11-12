@@ -10,6 +10,10 @@ class Nextflow < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bbf3abc55d74c8bf2e154e82910e7eb9dee65596e762638d97db14966889324a"
+  end
+
   depends_on "gradle" => :build
   # TODO: Switch back to `openjdk` once Nextflow supports JDK 27: 26.04.6 documents
   # "Java 17 (or later, up to 26)" and fails with "Unsupported class file major version 71".
