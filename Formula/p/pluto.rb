@@ -1,13 +1,13 @@
 class Pluto < Formula
   desc "CLI tool to help discover deprecated apiVersions in Kubernetes"
   homepage "https://fairwinds.com"
-  url "https://github.com/FairwindsOps/pluto/archive/refs/tags/v5.24.4.tar.gz"
-  sha256 "ed5b315ab5ac90ef4a57c665107ce47e7807b7eedd0a73be18459b34111286b0"
+  url "https://github.com/FairwindsOps/pluto/archive/refs/tags/v5.24.5.tar.gz"
+  sha256 "2ef9554f2156ce6d2eb8334f41e8c4046f59520d8813a730633a25818fece6ce"
   license "Apache-2.0"
   head "https://github.com/FairwindsOps/pluto.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "46113b1cae47a85fa09987b720fb8802e2be1be99865f1e0bebbde1cd1f34b5c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0defeb90a6f05e29b715af76e30da2c7f431f5fb2891bef2099affedc0cbf695"
   end
 
   depends_on "go" => :build
