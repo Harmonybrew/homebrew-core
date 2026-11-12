@@ -7,7 +7,7 @@ class Descope < Formula
   head "https://github.com/descope/descopecli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e3bb09a27ba0a65b0005bb4824534808453cd09e03e40c0501fd1dc343ebe02"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cb2274478d034d67d5fad8adf7a9e268e49144108f61b33d4b994e467eb3e012"
   end
 
   depends_on "go" => :build
