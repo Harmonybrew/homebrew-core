@@ -12,7 +12,7 @@ class Stackql < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a972cc6ade9b7b5af069135c903f26ffcd9724179181475810d44b255842309b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2bd98e9b34b95e3596559d51974d1d5ec4e893d36a339803604fc3125bc432ea"
   end
 
   depends_on "go" => :build
