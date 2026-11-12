@@ -15,8 +15,7 @@ class Kubergrunt < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "26fccd484f20abcf1eb39fa2d0737618461db1e088a94ce1c156c4758b30f362"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ee7653d84a66a3fc208eefae1a009d5265458c0e2592e6e6060f42de621528c"
   end
 
   depends_on "go" => :build
