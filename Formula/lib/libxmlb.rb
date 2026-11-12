@@ -10,7 +10,7 @@ class Libxmlb < Formula
   head "https://github.com/hughsie/libxmlb.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a644feb1d2a64b32768863f996fb6aba5cd9377f0a562318a822210a473b0bea"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ead695ea05f55bcc662f99c6fb47f75bd0ce7ffdb7c3c537c094f65b53fb7d1"
   end
 
   depends_on "gobject-introspection" => :build
