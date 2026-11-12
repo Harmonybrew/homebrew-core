@@ -1,13 +1,13 @@
 class Spicedb < Formula
   desc "Open Source, Google Zanzibar-inspired database"
   homepage "https://authzed.com/docs/spicedb/getting-started/discovering-spicedb"
-  url "https://github.com/authzed/spicedb/archive/refs/tags/v1.57.0.tar.gz"
-  sha256 "d9ef895cd0544ac43af5773d68d08c8e7c6bc02ac4fd21357e037715824759df"
+  url "https://github.com/authzed/spicedb/archive/refs/tags/v1.57.1.tar.gz"
+  sha256 "cee0740dfccb9b7e52ba45e51a0db31a1efcb400f8c6517023ce881da804ca3d"
   license "Apache-2.0"
   head "https://github.com/authzed/spicedb.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee63f267ae1642a81ab09c31e69d8b0a04b326229399a7debeb588bfbbb4e964"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "de357427f7f43781c7b85d9a116f948691ec228f1cf9684deee1dd2c1aca580e"
   end
 
   depends_on "go" => :build
