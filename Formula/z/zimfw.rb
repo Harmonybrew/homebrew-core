@@ -1,12 +1,12 @@
 class Zimfw < Formula
   desc "Zsh plugin manager"
   homepage "https://zimfw.sh"
-  url "https://github.com/zimfw/zimfw/releases/download/v1.20.1/zimfw.zsh.gz"
-  sha256 "f8398d723475ae408221d9f04854c5153710d3f29f8fe30edeed733a5f4ca703"
+  url "https://github.com/zimfw/zimfw/releases/download/v1.21.0/zimfw.zsh.gz"
+  sha256 "7efe046c039b8732f8d8163517cffc4459892870c8e148d4fb3f33c5f1a583eb"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d4e4a3bcddd880a0d16e579355cafc26077487a36871e7152f881ea7ca00d1a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb48f65fb1aea159a1540df735b62fe053debe4bea43e6c008e29b5f7c6fc464"
   end
 
   uses_from_macos "zsh" => :test
