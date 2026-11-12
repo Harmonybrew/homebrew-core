@@ -1,0 +1,62 @@
+--- a/runtime/druntime/src/core/thread/osthread.d
++++ b/runtime/druntime/src/core/thread/osthread.d
+@@ -2718,17 +2718,21 @@
+         }
+         else
+         {
+-            import core.sys.posix.signal : SIGRTMAX, SIGRTMIN;
++            // OHOS cannot deliver SIGRTMIN (signal 35) to a handler: sigaction()
++            // succeeds and pthread_kill() returns 0, but the handler never runs.
++            // druntime's GC uses these signals for stop-the-world suspension, so
++            // use SIGUSR1/SIGUSR2, mirroring the existing OpenBSD path above.
++            import core.sys.posix.signal : SIGRTMAX, SIGUSR1, SIGUSR2;
+         }
+ 
+         if ( suspendSignalNumber == 0 )
+         {
+-            suspendSignalNumber = SIGRTMIN;
++            suspendSignalNumber = SIGUSR1;
+         }
+ 
+         if ( resumeSignalNumber == 0 )
+         {
+-            resumeSignalNumber = SIGRTMIN + 1;
++            resumeSignalNumber = SIGUSR2;
+             assert(resumeSignalNumber <= SIGRTMAX);
+         }
+         int         status;
+@@ -2915,26 +2919,18 @@
+ 
+     extern (C) int thread_cancelDisable() nothrow
+     {
+-        static if (__traits(compiles, core.sys.posix.pthread.PTHREAD_CANCEL_DISABLE))
+-        {
+-            import core.sys.posix.pthread : pthread_setcancelstate, PTHREAD_CANCEL_DISABLE;
+-            int oldstate;
+-            pthread_setcancelstate(PTHREAD_CANCEL_DISABLE, &oldstate);
+-            return oldstate;
+-        }
+-        else
+-        {
+-            return 0;   // No thread cancellation on platform
+-        }
++        // OHOS' musl variant does not export the pthread cancellation family
++        // (pthread_setcancelstate/setcanceltype/testcancel/cancel). D's
++        // PTHREAD_CANCEL_DISABLE is only a declaration, so __traits(compiles)
++        // is always true and the POSIX branch above fails to link. Use the
++        // upstream else-branch semantics: no thread cancellation on platform.
++        return 0;
+     }
+ 
+     extern (C) void thread_cancelRestore(int oldstate) nothrow
+     {
+-        static if (__traits(compiles, core.sys.posix.pthread.PTHREAD_CANCEL_DISABLE))
+-        {
+-            import core.sys.posix.pthread : pthread_setcancelstate;
+-            pthread_setcancelstate(oldstate, null);
+-        }
++        // Same as thread_cancelDisable(): cancellation is unsupported on OHOS,
++        // so restoring the previous state is a no-op.
+     }
+ 
+     private
