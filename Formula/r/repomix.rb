@@ -1,13 +1,12 @@
 class Repomix < Formula
   desc "Pack repository contents into a single AI-friendly file"
   homepage "https://repomix.com"
-  url "https://registry.npmjs.org/repomix/-/repomix-1.18.1.tgz"
-  sha256 "d4d278310b33f245d4abbc7f757cc3815ff362f6d69225692f837c7dcee83c8f"
+  url "https://registry.npmjs.org/repomix/-/repomix-1.19.0.tgz"
+  sha256 "e5504ac6a3e1729b27b78efa8e7f15c468bda64c5aad533566666e3d95ccc064"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0e77d87081b01546dc493f5fcf5483d7e3aa867c03517ad02e2572e1becbc82"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "164e650bc609234ed704b4e188140dfbc8fd3405dc821da3ba39fe85824dcee0"
   end
 
   depends_on "node"
