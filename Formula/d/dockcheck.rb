@@ -7,8 +7,7 @@ class Dockcheck < Formula
   head "https://github.com/mag37/dockcheck.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a163cac092efe61ccd3291c40b37fe96dffaebeb254c1a229a274a4be309073"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "802958e593478e6c2ceefd2494ade8245a730e5a86a0a00bb92f1b9ff45e6617"
   end
 
   depends_on "regclient"
