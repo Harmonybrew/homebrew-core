@@ -12,7 +12,7 @@ class Eccodes < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "122d9c7a85e0945d3eddf5b9c65ed821d3dbc12f5cba023dc6f30030f952569b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "30590e16bb8d045cf25a75a63f0f12469c3459b1027186e8c3024df83bb06fd5"
   end
 
   depends_on "cmake" => :build
