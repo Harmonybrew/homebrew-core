@@ -10,6 +10,10 @@ class Iqtree3 < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "41c65c4f882f6257059dc3b846da3286bfb77b21edb312be9163871ecc636e23"
+  end
+
   depends_on "boost" => :build
   depends_on "cmake" => :build
   depends_on "eigen" => :build
