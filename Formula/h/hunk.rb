@@ -12,7 +12,7 @@ class Hunk < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b88ee428073d4b3f409d86679a337a9279465e1ce6f27678abb310ed34e5228a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ba7ae8864ddce07ebb8185173df5dccb45c6511f6da6041b23ce647b82e121a"
   end
 
   depends_on "bun" => :build
