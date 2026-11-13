@@ -11,7 +11,7 @@ class Faiss < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb406fa1ca5f1b5042b3ab269ae083be3c58c55ec1574c63915d4e2c3722168a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b730ccb57702741ed10fc38af3fb748f8c5a4e0bd0adda93bd0945764afdc0a4"
   end
 
   depends_on "cmake" => :build
