@@ -9,7 +9,7 @@ class Dotdrop < Formula
   head "https://github.com/deadc0de6/dotdrop.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "924f5e5c8f311d453e179a02b02bab4a58f7bce06b3dd289fedeb4ce88e92c80"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe11b09c5e09aaa85341b94988c39b03c2404d47521741c879e851bbf43cc011"
   end
 
   depends_on "certifi" => :no_linkage
