@@ -6,18 +6,15 @@ class DjlServing < Formula
   license "Apache-2.0"
   revision 1
 
-  # `djl-serving` versions aren't considered released until a corresponding
-  # release is created in the main `deepjavalibrary/djl` repository.
+  # DJL Serving releases independently of the main DJL project.
   livecheck do
-    url "https://docs.djl.ai/versions.json"
+    url :homepage
     regex(/^v?(\d+(?:\.\d+)+)$/i)
-    strategy :json do |json, regex|
-      json.map { |item| item["version"]&.[](regex, 1) }
-    end
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd577512efb720663fd7beab2510177426f5ce0d179d5fcb6b4a215870441a96"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2614cad7b0fd18877ed7f658924f17334fd3f93fcd4262f04e9faa4c147359ce"
   end
 
   depends_on "openjdk"
