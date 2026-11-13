@@ -11,7 +11,7 @@ class Graphqlite < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c466752e94af5fa356c8fef52f6501f46a9e6ab16b6a1de683e68f5fa9cf2cd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c52d257a7e835799f83ae70a3b69281fea8536ce9ed64e4b94ef501b78f71ed1"
   end
 
   depends_on "bison" => :build # macOS bison is too old
