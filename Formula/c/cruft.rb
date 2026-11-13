@@ -8,6 +8,10 @@ class Cruft < Formula
   license "MIT"
   head "https://github.com/cruft/cruft.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "162a597acc666599cb6ee3437d399fb5dbb860bcf6c0cbc5ad289988fcd0bd01"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
   depends_on "python@3.15"
