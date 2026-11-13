@@ -1,13 +1,13 @@
 class GoFeatureFlagRelayProxy < Formula
   desc "Stand alone server to run GO Feature Flag"
   homepage "https://gofeatureflag.org"
-  url "https://github.com/thomaspoignant/go-feature-flag/archive/refs/tags/v1.58.0.tar.gz"
-  sha256 "d9f85fa7974205467ec7def1ee4896614dc8ac7ceb3773f5ead75481218a3785"
+  url "https://github.com/thomaspoignant/go-feature-flag/archive/refs/tags/v1.58.1.tar.gz"
+  sha256 "11a570a1d34d91ddd8e07fdd0444c5a39af7b8a9550a0adfac5f2848dcd54f71"
   license "MIT"
   head "https://github.com/thomaspoignant/go-feature-flag.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3569dab1283b6bd1ee8997591d4ddca6739ac8a9d3684c39bc7e9d15a422f91"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdf3f8e30fc0e5d460d2d38a098a3e6df04f384c6ea4e7c6cd29aacca48ba234"
   end
 
   depends_on "go" => :build
