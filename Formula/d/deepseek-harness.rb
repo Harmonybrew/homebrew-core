@@ -3,11 +3,11 @@ class DeepseekHarness < Formula
   homepage "https://github.com/deepseek-ai/deepseek-harness"
   url "https://github.com/deepseek-ai/deepseek-harness/archive/refs/tags/dsh-v0.2.2-rc.2.tar.gz"
   sha256 "d376fe64ec4b7c9b5837fb1155ed3a48e7e0e5f5b0aae0b91d9fb836daa8c20e"
-  version "0.2.2-rc.2"
   license "MIT"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c659b1335799a37f6fa000948624ef3a683fe6c377a8e824d47f6e0ff6b44ead"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2478f70e2cf68f5baf9093dbeaedb47285e528ff449bab53254fd10dd7541943"
   end
 
   resource "lightningcss-wasm" do
@@ -16,57 +16,131 @@ class DeepseekHarness < Formula
   end
 
   depends_on "cmake" => :build
+  depends_on "git" => :build
   depends_on "pnpm@11" => :build
   depends_on "bash"
   depends_on "node"
   depends_on "ripgrep"
 
   def install
+    require "json"
+
     patch_dir = File.expand_path("../../Patches/deepseek-harness", __dir__)
+    source_patch = File.join(patch_dir, "0001-openharmony-runtime-compat.patch")
+    runtime = buildpath/"runtime"
+    runtime.mkpath
 
-    libexec.install Dir["*"]
+    system "patch", "-p1", "-d", ".", "-i", source_patch
+    system "pnpm", "install", "--frozen-lockfile", "--ignore-scripts"
 
-    Dir.chdir libexec do
-      system "patch", "-p1", "-d", ".", "-i", File.join(patch_dir, "0001-openharmony-runtime-compat.patch")
+    lightningcss = File.expand_path(Dir["node_modules/.pnpm/lightningcss@*/node_modules/lightningcss"].max || raise("lightningcss package not found"))
+    resource("lightningcss-wasm").stage do
+      (Pathname(lightningcss)/"wasm").install Dir["*"]
+    end
+    (Pathname(lightningcss)/"node/index.js").atomic_write <<~JS
+      module.exports = require("../wasm/wasm-node.cjs")
+    JS
 
-      system "pnpm", "install", "--frozen-lockfile", "--ignore-scripts"
+    esbuild_packages = Dir["node_modules/.pnpm/esbuild@*/node_modules/esbuild"].select do |esbuild|
+      File.read(Pathname(esbuild)/"install.js").include?("openharmony")
+    end
+    raise "no OpenHarmony-compatible esbuild package found" if esbuild_packages.empty?
+    esbuild_packages.each do |esbuild|
+      Dir.chdir(esbuild) { system "node", "install.js" }
+    end
 
-      lightningcss = File.expand_path(Dir["node_modules/.pnpm/lightningcss@*/node_modules/lightningcss"].max || raise("lightningcss package not found"))
-      resource("lightningcss-wasm").stage do
-        (Pathname(lightningcss)/"wasm").install Dir["*"]
-      end
-      (Pathname(lightningcss)/"node/index.js").atomic_write <<~JS
-        module.exports = require("../wasm/wasm-node.cjs")
-      JS
+    # The source archive has no Git metadata; resolve the release tag it represents.
+    tag_ref = "refs/tags/dsh-v#{version}"
+    refs = Utils.safe_popen_read("git", "ls-remote", "#{homepage}.git", tag_ref, "#{tag_ref}^{}")
+    refs = refs.lines.filter_map do |line|
+      commit, ref = line.split
+      [ref, commit] if commit && ref
+    end.to_h
+    client_commit = refs["#{tag_ref}^{}"] || refs[tag_ref]
+    raise "cannot resolve #{tag_ref} in #{homepage}" unless client_commit&.match?(/\A[0-9a-f]{40}\z/)
 
-      libreoffice = Pathname("node_modules/.pnpm/@deepseek-ai+libreoffice-kit@0.2.3/node_modules")
-      system "patch", "-p1", "-d", libreoffice, "-i", File.join(patch_dir, "0002-system-fonts-openharmony.patch")
+    with_env "DSH_CLIENT_COMMIT_HASH" => client_commit do
+      system "pnpm", "run", "build:official"
+      system "pnpm", "run", "release:pack", "--family", "vendor", "--out", "dist/npm/vendor", "--concurrency", "8"
+      system "pnpm", "run", "release:pack", "--family", "dsh", "--out", "dist/npm/dsh", "--concurrency", "8"
+    end
+    native_packages = buildpath/"dist/npm/native"
+    native_packages.mkpath
+    system "pnpm", "--dir", "native/system/packages/entry", "pack", "--pack-destination", native_packages
 
-      koffi = Pathname("node_modules/.pnpm/koffi@3.1.1/node_modules")
+    selected = Dir["dist/npm/vendor/*.tgz"].map { |path| Pathname(path) }
+    selected += Dir[native_packages/"*.tgz"].map { |path| Pathname(path) }
+    local_dsh_packages = %w[
+      @deepseek-ai/dsh
+      @deepseek-ai/dsh-app-boot
+      @deepseek-ai/dsh-attachment-local
+      @deepseek-ai/dsh-web-app
+      @deepseek-ai/dsh-client-resources
+      @deepseek-ai/dsh-client-ui-settings-general
+      @deepseek-ai/dsh-client-ui-sidebar-documentpreview
+      @deepseek-ai/dsh-credentials-local
+      @deepseek-ai/dsh-sandbox-local
+      @deepseek-ai/dsh-session-persistence-jsonl
+      @deepseek-ai/dsh-subprocess-local
+      @deepseek-ai/dsh-terminal-bash
+      @deepseek-ai/dsh-util-ripgrep
+    ]
+    selected += local_dsh_packages.map do |package_name|
+      filename = "#{package_name.delete_prefix("@").tr("/", "-")}-#{version}.tgz"
+      tarball = Pathname("dist/npm/dsh")/filename
+      raise "#{package_name}: expected tarball #{filename}" unless tarball.file?
+
+      tarball
+    end
+
+    sharp_manifest_path = Dir["node_modules/.pnpm/sharp@*/node_modules/sharp/package.json"].max
+    raise "sharp package not found" unless sharp_manifest_path
+    sharp_manifest = JSON.parse(File.read(sharp_manifest_path))
+
+    libreoffice_wasm_path = Dir["node_modules/.pnpm/@deepseek-ai+libreoffice-kit-wasm@*/node_modules/@deepseek-ai/libreoffice-kit-wasm/package.json"].max
+    raise "libreoffice-kit-wasm package not found" unless libreoffice_wasm_path
+    libreoffice_wasm_version = JSON.parse(File.read(libreoffice_wasm_path)).fetch("version")
+    manifests = selected.to_h do |tarball|
+      manifest = JSON.parse(Utils.safe_popen_read("tar", "-xOf", tarball, "package/package.json"))
+      [manifest.fetch("name"), manifest.merge("tarball" => File.expand_path(tarball))]
+    end
+    build_dependencies = manifests.transform_values { |manifest| "file:#{manifest.fetch("tarball")}" }
+    installed_dependencies = manifests.transform_values { |manifest| manifest.fetch("version") }
+    build_dependencies["@img/sharp-wasm32"] = sharp_manifest.fetch("version")
+    build_dependencies["@deepseek-ai/libreoffice-kit-wasm"] = libreoffice_wasm_version
+    installed_dependencies.merge!(build_dependencies.slice("@img/sharp-wasm32", "@deepseek-ai/libreoffice-kit-wasm"))
+    runtime_manifest = {
+      name: "dsh-runtime",
+      version: "0.0.0",
+      private: true,
+    }
+    File.write(runtime/"package.json", JSON.pretty_generate(runtime_manifest.merge(dependencies: build_dependencies)) + "\n")
+
+    Dir.chdir(runtime) do
+      system "npm", "install", "--ignore-scripts", "--omit=optional", "--package-lock=false",
+             "--no-audit", "--no-fund", "--cache=#{buildpath/".npm-cache"}"
+
+      File.write("package.json", JSON.pretty_generate(runtime_manifest.merge(dependencies: installed_dependencies)) + "\n")
+      system "patch", "-p1", "-d", "node_modules", "-i", File.join(patch_dir, "0002-system-fonts-openharmony.patch")
+      node_pty = JSON.parse(File.read("node_modules/node-pty/package.json"))
+      node_pty_patch = buildpath/"patches"/"node-pty@#{node_pty.fetch("version")}.patch"
+      raise "node-pty patch not found for #{node_pty.fetch("version")}" unless node_pty_patch.file?
+
+      system "patch", "-p1", "-d", "node_modules/node-pty", "-i", node_pty_patch
+      system "npm", "rebuild", "node-pty", "--no-audit", "--no-fund"
+
+      koffi = Pathname("node_modules")
       system "patch", "-p1", "-d", koffi, "-i", File.join(patch_dir, "0003-koffi-openharmony-build.patch")
       Dir.chdir(koffi/"koffi") do
         system "node", "./cnoke.cjs", "-P", ".", "-D", "src/koffi", "--prebuild", "--release"
       end
-
-      node_gyp = File.expand_path(Dir["node_modules/.pnpm/node-gyp@*/node_modules/node-gyp/bin/node-gyp.js"].max || raise("node-gyp not found"))
-      node_pty = Dir["node_modules/.pnpm/node-pty@1.2.0-beta.15*/node_modules/node-pty"].max || raise("node-pty not found")
-      Dir.chdir(node_pty) { system "node", node_gyp, "rebuild" }
-
-      %w[0.25.12 0.28.1 0.28.2].each do |esbuild_version|
-        Dir.chdir("node_modules/.pnpm/esbuild@#{esbuild_version}/node_modules/esbuild") do
-          system "node", "install.js"
-        end
-      end
-
-      with_env "DSH_CLIENT_COMMIT_HASH" => "ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c" do
-        system "pnpm", "run", "build"
-      end
     end
 
+    libexec.install runtime/"package.json", runtime/"node_modules"
     (bin/"dsh").write <<~EOS
       #!/bin/sh
       export OPENSSL_armcap=0
-      exec "#{formula_opt_bin("node")/"node"}" --expose-internals "#{libexec/"apps/cli/lib/bin.js"}" "$@"
+      exec "#{formula_opt_bin("node")/"node"}" --expose-internals "#{libexec/"node_modules"/"@deepseek-ai"/"dsh"/"lib"/"bin.js"}" "$@"
     EOS
     (bin/"dsh").chmod 0755
   end
