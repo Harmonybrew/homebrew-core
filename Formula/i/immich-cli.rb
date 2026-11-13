@@ -1,12 +1,12 @@
 class ImmichCli < Formula
   desc "Command-line interface for self-hosted photo manager Immich"
   homepage "https://immich.app/docs/features/command-line-interface"
-  url "https://registry.npmjs.org/@immich/cli/-/cli-3.3.5.tgz"
-  sha256 "107b96404ce519a95e7326505afac98ecdd08bcfd7131e4dc7855d0f6b40c6f5"
+  url "https://registry.npmjs.org/@immich/cli/-/cli-3.4.0.tgz"
+  sha256 "b5893edd53c316aab07c236f0ee116c92c530b14c1a0457db303a377b913728e"
   license "AGPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e20f392abb4e06251de2f3b724b9393e0fa331e6ccb19a1cfc92b10a506a1b1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "94738bdd77608277817eba7d620d40d188457d3dc3f55168aa152654fcd84d37"
   end
 
   depends_on "node"
