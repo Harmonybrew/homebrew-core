@@ -1,12 +1,12 @@
 class DesktopFileUtils < Formula
   desc "Command-line utilities for working with desktop entries"
   homepage "https://wiki.freedesktop.org/www/Software/desktop-file-utils/"
-  url "https://www.freedesktop.org/software/desktop-file-utils/releases/desktop-file-utils-0.28.tar.xz"
-  sha256 "4401d4e231d842c2de8242395a74a395ca468cd96f5f610d822df33594898a70"
+  url "https://www.freedesktop.org/software/desktop-file-utils/releases/desktop-file-utils-0.29.tar.xz"
+  sha256 "661f225be4c667abc4962f075717db4252b63c84480f6d37b26050d029da8fa0"
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5298ae719394562dee91bf4a875cc1a978cc4ac2062b10512e4c2c0ec0b1793"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "21f8d586b1c727be2bf5e7f81d7a0c9382abcb68165d6469f5fcc21f2319e9b3"
   end
 
   depends_on "meson" => :build
