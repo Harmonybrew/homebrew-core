@@ -1,13 +1,13 @@
 class GitPkgs < Formula
   desc "Track package dependencies across git history"
   homepage "https://git-pkgs.dev"
-  url "https://github.com/git-pkgs/git-pkgs/archive/refs/tags/v0.21.0.tar.gz"
-  sha256 "d48505757969fb808e21de80f3dc8d8247e3cfd3f8f89c30bf43fe7a91d5f598"
+  url "https://github.com/git-pkgs/git-pkgs/archive/refs/tags/v0.22.0.tar.gz"
+  sha256 "baed53b93bd3bfe4bf97cfcde5ecce4bec841825eea8e4030b51ef543c2a09ef"
   license "MIT"
   head "https://github.com/git-pkgs/git-pkgs.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e41d8986e3f1464ca918c54753d206e933702fa714e143dd7bdd20ca9155787"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "460802a5c69eac61837ed61c63c41546173e3f3f8b39925aa824f0714038fdf5"
   end
 
   depends_on "go" => :build
