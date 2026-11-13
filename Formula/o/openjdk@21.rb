@@ -4,6 +4,7 @@ class OpenjdkAT21 < Formula
   url "https://github.com/openjdk/jdk21u/archive/refs/tags/jdk-21.0.13.0.3-ga.tar.gz"
   sha256 "09f7bd8b26af3b838144e02de7c291770714def3c6ab42d609ce543c66d84893"
   license "GPL-2.0-only" => { with: "Classpath-exception-2.0" }
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -12,7 +13,7 @@ class OpenjdkAT21 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8656fbf32132f02411b271e150ad3d5fddf7ee7e720738500d8cbd2e77d86810"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c07be920d437900ac2765a0a0c580bf935ca9cd3595c049a72d6bacf04907359"
   end
 
   keg_only :versioned_formula

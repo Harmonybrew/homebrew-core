@@ -410,20 +410,6 @@ index bcd6d0291..f921c050b 100644
    product(bool, UseThreadsLockThrottleLock, true, DIAGNOSTIC,               \
            "Use an extra lock during Thread start and exit to alleviate"     \
            "contention on Threads_lock.")                                    \
-diff --git a/src/java.base/unix/classes/java/lang/ProcessImpl.java b/src/java.base/unix/classes/java/lang/ProcessImpl.java
-index 3b302b23c..81c940e7c 100644
---- a/src/java.base/unix/classes/java/lang/ProcessImpl.java
-+++ b/src/java.base/unix/classes/java/lang/ProcessImpl.java
-@@ -97,6 +97,9 @@ final class ProcessImpl extends Process {
-     private static LaunchMechanism launchMechanism() {
-         String s = GetPropertyAction.privilegedGetProperty("jdk.lang.Process.launchMechanism");
-         if (s == null) {
-+            if ("HarmonyOS".equals(GetPropertyAction.privilegedGetProperty("os.name"))) {
-+                return LaunchMechanism.VFORK;
-+            }
-             return LaunchMechanism.POSIX_SPAWN;
-         }
- 
 diff --git a/src/java.base/unix/native/libjava/java_props_md.c b/src/java.base/unix/native/libjava/java_props_md.c
 index fd70cf618..98468d078 100644
 --- a/src/java.base/unix/native/libjava/java_props_md.c
