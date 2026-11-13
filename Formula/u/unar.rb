@@ -7,6 +7,10 @@ class Unar < Formula
   compatibility_version 1
   head "https://github.com/MacPaw/XADMaster.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3eb01797bd26d507b281136a8992f7b21a5487c68d41fa2b5cd01cb1eff7f601"
+  end
+
   uses_from_macos "llvm" => :build
   uses_from_macos "bzip2"
 
