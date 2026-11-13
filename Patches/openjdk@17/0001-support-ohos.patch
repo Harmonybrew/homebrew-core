@@ -402,15 +402,6 @@ diff --git a/src/java.base/unix/classes/java/lang/ProcessImpl.java b/src/java.ba
 index 2bf36f8f1..96dc9d1dc 100644
 --- a/src/java.base/unix/classes/java/lang/ProcessImpl.java
 +++ b/src/java.base/unix/classes/java/lang/ProcessImpl.java
-@@ -85,7 +85,7 @@ final class ProcessImpl extends Process {
- 
-     private static enum Platform {
- 
--        LINUX(LaunchMechanism.POSIX_SPAWN, LaunchMechanism.VFORK, LaunchMechanism.FORK),
-+        LINUX(LaunchMechanism.VFORK, LaunchMechanism.FORK, LaunchMechanism.POSIX_SPAWN),
- 
-         BSD(LaunchMechanism.POSIX_SPAWN, LaunchMechanism.FORK),
- 
 @@ -132,6 +132,7 @@ final class ProcessImpl extends Process {
          static Platform get() {
              String osName = GetPropertyAction.privilegedGetProperty("os.name");

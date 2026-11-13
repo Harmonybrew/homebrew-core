@@ -4,6 +4,7 @@ class OpenjdkAT17 < Formula
   url "https://github.com/openjdk/jdk17u/archive/refs/tags/jdk-17.0.21.0.3-ga.tar.gz"
   sha256 "9a56ccc3dce235a5b0e85fe9929eab71fda90f8586de21e334e20065db241236"
   license "GPL-2.0-only" => { with: "Classpath-exception-2.0" }
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -12,7 +13,7 @@ class OpenjdkAT17 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1149f61309f3b4fc08ae973704ce4dc3838a7c3bc88cbcc491c31849a7a5e5ab"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6caa064dc812512e0d5f9f346b0b9e87caa19166bfce65ed2a022f02ca0ee54b"
   end
 
   keg_only :versioned_formula
