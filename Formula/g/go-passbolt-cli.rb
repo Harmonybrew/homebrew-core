@@ -1,14 +1,13 @@
 class GoPassboltCli < Formula
   desc "CLI for passbolt"
   homepage "https://www.passbolt.com/"
-  url "https://github.com/passbolt/go-passbolt-cli/archive/refs/tags/v0.5.2.tar.gz"
-  sha256 "a1956f16f207ee63fa6f6373ec93c9e3e4f9fc406af6424ac3ddd6962de11d14"
+  url "https://github.com/passbolt/go-passbolt-cli/archive/refs/tags/v0.5.3.tar.gz"
+  sha256 "e9150c09cd05d78b666cfdbe8475dd0124bbd8a4719561411a9ec82ea1980893"
   license "MIT"
   head "https://github.com/passbolt/go-passbolt-cli.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc172c30cc7a891e3ecf4bb8269fe1b60ec6f4ba6c5e059edd5020dacc49d465"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e0208a32119b3418be187b40b20febd6f3219918fe80967a00428ba914041f3"
   end
 
   depends_on "go" => :build
