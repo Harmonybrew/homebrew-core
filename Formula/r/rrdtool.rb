@@ -6,6 +6,10 @@ class Rrdtool < Formula
   license "GPL-2.0-or-later" => { with: "RRDtool-FLOSS-exception-2.0" }
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c45b3dfdb0e29348d1e033686d613bcd11d366400a4f5cb936a4affca3e1f96"
+  end
+
   head do
     url "https://github.com/oetiker/rrdtool-1.x.git", branch: "master"
 
