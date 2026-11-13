@@ -1,13 +1,12 @@
 class Hstr < Formula
   desc "Bash and zsh history suggest box"
   homepage "https://github.com/dvorka-oss/hstr"
-  url "https://github.com/dvorka/hstr/archive/refs/tags/v3.2.tar.gz"
-  sha256 "bceab1cb3c3b636d9ff4dfbaf8b035530e76a36d948767ed1735c4e79d7473eb"
+  url "https://github.com/dvorka/hstr/archive/refs/tags/v3.3.tar.gz"
+  sha256 "3ed81ff74995c5984ce0dcaec7f27afe6256632a96ada809a6c41f9b46abcdf6"
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ffcaba066130f25a38c0b9b71a20d7057e73b52686ecf974e65ab7fed6a36a9b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d90019b5e50be06ca08588ff0a076c329b62af022eddab800f70e772c49489d5"
   end
 
   # OHOS builds from the GitHub source archive, which does not ship a generated
