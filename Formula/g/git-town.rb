@@ -7,7 +7,7 @@ class GitTown < Formula
   head "https://github.com/git-town/git-town.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c1772c03069864179be19afe169adb125afb7bb4cbfb597c5195c187b444ef1d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ceffe14ec45c98171006e0cae0ad7f234dd79e2ecac59b7e315d4c4e52c6042"
   end
 
   depends_on "go" => :build
