@@ -1,8 +1,8 @@
 class Eccodes < Formula
   desc "Decode and encode messages in the GRIB 1/2 and BUFR 3/4 formats"
   homepage "https://confluence.ecmwf.int/display/ECC"
-  url "https://confluence.ecmwf.int/download/attachments/45757960/eccodes-2.50.0-Source.tar.gz"
-  sha256 "221880302583c378adefd8849ee870b15499fdb810a361a25aa4f7457631a537"
+  url "https://confluence.ecmwf.int/download/attachments/45757960/eccodes-2.50.1-Source.tar.gz"
+  sha256 "cba10e2221d5faea9da0d674c5bcc98493badce42fbf336cd7d9bb3424a6ce29"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -12,7 +12,7 @@ class Eccodes < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "122d9c7a85e0945d3eddf5b9c65ed821d3dbc12f5cba023dc6f30030f952569b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "30590e16bb8d045cf25a75a63f0f12469c3459b1027186e8c3024df83bb06fd5"
   end
 
   depends_on "cmake" => :build
