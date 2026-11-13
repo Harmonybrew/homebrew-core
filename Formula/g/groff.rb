@@ -8,7 +8,7 @@ class Groff < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5a4ff7693afd8bff74156d539ec56f2bcdd2d184649c46f48ca74416818713e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "769fcae162b6ce0f7f84c7ab70885f73c2c9f384c34afc224e28e2ba0f8d739e"
   end
 
   depends_on "pkgconf" => :build
