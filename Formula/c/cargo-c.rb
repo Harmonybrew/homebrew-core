@@ -1,11 +1,11 @@
 class CargoC < Formula
   desc "Helper program to build and install c-like libraries"
   homepage "https://github.com/lu-zero/cargo-c"
-  url "https://static.crates.io/crates/cargo-c/cargo-c-0.10.25+cargo-0.99.0.crate"
-  version "0.10.25"
-  sha256 "6b2ddde58a8a773ccce4b6384acacd3ce01373f52717dd2424633ed46755c627"
+  url "https://static.crates.io/crates/cargo-c/cargo-c-0.10.26+cargo-0.100.0.crate"
+  version "0.10.26"
+  sha256 "5ff6e05531e58286d3c02ec0adb7f254e5d532a8d4b667f30b9942d802e1db25"
   license "MIT"
-  revision 2
+  compatibility_version 1
 
   livecheck do
     url :homepage
@@ -13,7 +13,7 @@ class CargoC < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7684326c6f7f2e70dfabcab9468da7409adfa2ba115ef6d2cc4e6a732b0fe9d5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a175a05e9e2061406f1f5018a658dbd0afd9d1548f7d0ef5c994fd70df0ecdce"
   end
 
   depends_on "pkgconf" => :build
