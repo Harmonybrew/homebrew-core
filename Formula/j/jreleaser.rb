@@ -5,8 +5,14 @@ class Jreleaser < Formula
   sha256 "3e9b9131ad4e8445b007c234d219ea09482f59aaeb891b12bfec4e16c7cdfa44"
   license "Apache-2.0"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(\.\d+)+)$/i)
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d5b8484a0deb7db100376c7dcda7c89528dcdcd203cd136605856b20a4f96f1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c769c1c7fd92ae324ddf172048c1eeee2ef203054bb23f86843ca4660abf447"
   end
 
   depends_on "openjdk"
