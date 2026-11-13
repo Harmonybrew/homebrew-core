@@ -1,8 +1,8 @@
 class Gperftools < Formula
   desc "Multi-threaded malloc() and performance analysis tools"
   homepage "https://github.com/gperftools/gperftools"
-  url "https://github.com/gperftools/gperftools/releases/download/gperftools-2.19.2/gperftools-2.19.2.tar.gz"
-  sha256 "48a127fa4cf2cf9f2764dddd9340f158245f53b9fe6ab4fbf007ecaf304d8e1a"
+  url "https://github.com/gperftools/gperftools/releases/download/gperftools-2.19.3/gperftools-2.19.3.tar.gz"
+  sha256 "7c8112efa6f7afb51d3ef0f4d5f307f16e8acd670bc63a88abf8260775d3eead"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -13,7 +13,7 @@ class Gperftools < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b1a99cd28329e098862264091d5c485de491687a0e445d0f60f4095da273e9c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "812037b71cbd6a2253483940ba6c0e7641fd31baffe6e0dc07db0c17db061b6d"
   end
 
   head do
