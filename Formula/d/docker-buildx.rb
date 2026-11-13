@@ -7,7 +7,7 @@ class DockerBuildx < Formula
   head "https://github.com/docker/buildx.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1cc2bc6c15bb85ba78ac992c9a3a426d504c84af0d3e7c746aee0566e08c9c5e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6665688c47dc8ab03c91970054ae321c483ee5037a1a4d56589af6d173e31f91"
   end
 
   depends_on "go" => :build
