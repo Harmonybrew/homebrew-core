@@ -1,13 +1,13 @@
 class GiteaMcpServer < Formula
   desc "Interactive with Gitea instances with MCP"
   homepage "https://gitea.com/gitea/gitea-mcp"
-  url "https://gitea.com/gitea/gitea-mcp/archive/v1.12.0.tar.gz"
-  sha256 "4474a6879175e0d39bae98cb0b3feb4b0cac6e86724b30bf977b0a14d7e70dbf"
+  url "https://gitea.com/gitea/gitea-mcp/archive/v1.13.0.tar.gz"
+  sha256 "7f4a2ba841673ae31c8e48003f1ef2d0a5034f8e5fb734e3e57d9dedc3bdda8c"
   license "MIT"
   head "https://gitea.com/gitea/gitea-mcp.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b8d4029ea6de478906962e3eddc31e51653b32566abc24ddc922f2cd13fbf9c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7342a3f21447a174120cb7ee50ad03ce55706ba9d7040c1de4234cc9cc98315c"
   end
 
   depends_on "go" => :build
