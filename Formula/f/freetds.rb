@@ -12,7 +12,7 @@ class Freetds < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cea881d86654a949cd1e76f9e710fd27118c2ff98d764fbd698f4dff937ddd8c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "570963cbbcea7358508bf2c4f08ee8c4918b159a5d4be90e05794949934d664c"
   end
 
   head do
