@@ -12,8 +12,7 @@ class GitXargs < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "165f5438036d2d93e7bb142026200fe49c44febb4bb32220707b60472888ade0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f7899f981889e54b054a369d05b64fc944b0573319363e240d1f654416a3301"
   end
 
   depends_on "go" => :build
