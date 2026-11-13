@@ -1,13 +1,13 @@
 class Goose < Formula
   desc "Go Language's command-line interface for database migrations"
   homepage "https://pressly.github.io/goose/"
-  url "https://github.com/pressly/goose/archive/refs/tags/v3.29.0.tar.gz"
-  sha256 "267124956365ab3ed32ec9e36f4f341050916ed69fd2c4fbfc42355bb7fbf66f"
+  url "https://github.com/pressly/goose/archive/refs/tags/v3.30.0.tar.gz"
+  sha256 "60bcb9527ca286903c8f8e4cd19ce15597a7bb080e795166ea356a3e3d04a920"
   license "MIT"
   head "https://github.com/pressly/goose.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf7085a19ea7aed842a7128857c36aaba4025da924630a007eb850522fa3b5f1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f4c84c2efedcadb83ad9f6ff78c45ecc3e4d6e9a3a1ee5a2743ca58dd04015c"
   end
 
   depends_on "go" => :build
