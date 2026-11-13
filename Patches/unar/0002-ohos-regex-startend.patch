@@ -1,0 +1,14 @@
+--- a/XADRegex.m
++++ b/XADRegex.m
+@@ -20,6 +20,11 @@
+  */
+ #import "XADRegex.h"
+ 
++#if defined(__OHOS__) && !defined(REG_STARTEND)
++/* OHOS musl regexec supports REG_STARTEND but does not expose the flag. */
++#define REG_STARTEND (1<<2)
++#endif
++
+ static BOOL IsRegexSpecialCharacter(unichar c)
+ {
+ 	return c=='^'||c=='.'||c=='['||c=='$'||c=='('||c==')'||
