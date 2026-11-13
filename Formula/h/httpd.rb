@@ -8,7 +8,7 @@ class Httpd < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd0ba00141109eb116bee5c9aeb8de45a3a7240b604be81a507d2369dd07384e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "991a55a21907ecd087494591404fbcf2b0271486f572ef368e195fadb06be26e"
   end
 
   depends_on "apr"
