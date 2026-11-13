@@ -44,6 +44,10 @@ class Pgloader < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b2471971ddcf96fdb93f2115666de2fc87489a302d5341e89728c96b77c8046"
+  end
+
   head do
     url "https://github.com/dimitri/pgloader.git", branch: "main"
 
