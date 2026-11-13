@@ -1,12 +1,12 @@
 class FreshEditor < Formula
   desc "Text editor for your terminal: easy, powerful and fast"
   homepage "https://sinelaw.github.io/fresh/"
-  url "https://github.com/sinelaw/fresh/archive/refs/tags/v0.5.7.tar.gz"
-  sha256 "3ab409970e18e692ed7a046bc0c27f4a68119858928e4b4b499e992dc7a0a118"
+  url "https://github.com/sinelaw/fresh/archive/refs/tags/v0.5.8.tar.gz"
+  sha256 "b048bfa38b9b50a262f19ac49d254a1479926ddb74d496367649892ac8720495"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f394bb6c2ad4bd1396bfc6c7c38fa2d404c655d1f6b8acd53e0590baa0605a6e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f2e2a3771261f51524e65cc9562ffbe06f20be715a1ce50f612e70c5250da36d"
   end
 
   # OHOS builds get libclang from the OHOS SDK instead of the macOS-provided LLVM.
