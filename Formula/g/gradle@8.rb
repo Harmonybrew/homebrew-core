@@ -11,7 +11,7 @@ class GradleAT8 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "84abf3f1b8687b62eb8f3c304e9d5446f976d92df3a3813b0108989454edb7cc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bbc5fd5b148bdbd3d68c3ec9be77ee9211ddca6f356b2ddaebc57bf2326c6287"
   end
 
   keg_only :versioned_formula
