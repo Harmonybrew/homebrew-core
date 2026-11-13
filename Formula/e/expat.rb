@@ -1,10 +1,9 @@
 class Expat < Formula
   desc "XML 1.0 parser"
   homepage "https://libexpat.github.io/"
-  url "https://github.com/libexpat/libexpat/releases/download/R_2_8_4/expat-2.8.4.tar.lz"
-  sha256 "bd88c9cee01f45c2a813014acd759c5e211c1017d2650cb6c1220f90a3123d08"
+  url "https://github.com/libexpat/libexpat/releases/download/R_2_10_0/expat-2.10.0.tar.xz"
+  sha256 "c624ba2998fc65df1163a49641ff3f9ab73138b11641d92c86bee0fb01b1bc7f"
   license "MIT"
-  revision 1
   compatibility_version 1
 
   livecheck do
