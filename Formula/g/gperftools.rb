@@ -13,7 +13,7 @@ class Gperftools < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b1a99cd28329e098862264091d5c485de491687a0e445d0f60f4095da273e9c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "812037b71cbd6a2253483940ba6c0e7641fd31baffe6e0dc07db0c17db061b6d"
   end
 
   head do
