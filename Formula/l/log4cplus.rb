@@ -1,22 +1,26 @@
 class Log4cplus < Formula
   desc "Logging Framework for C++"
-  homepage "https://sourceforge.net/p/log4cplus/wiki/Home/"
-  url "https://downloads.sourceforge.net/project/log4cplus/log4cplus-stable/2.1.2/log4cplus-2.1.2.tar.xz"
-  sha256 "fbdabb4ef734fe1cc62169b23f0b480cc39127ac7b09b810a9c1229490d67e9e"
+  homepage "https://github.com/log4cplus/log4cplus/wiki"
+  url "https://github.com/log4cplus/log4cplus/releases/download/REL_2_2_1/log4cplus-2.2.1.tar.xz"
+  sha256 "4b2801aedcdb32476a6f139a93ca01c9dac5158682516ca5a02df68c600292c6"
   license all_of: ["Apache-2.0", "BSD-2-Clause"]
   compatibility_version 1
 
   livecheck do
     url :stable
-    regex(/url=.*?log4cplus-stable.*?log4cplus[._-]v?(\d+(?:\.\d+)+)\.t/i)
+    regex(/^REL[._-]v?(\d+(?:[._]\d+)+)$/i)
+    strategy :git do |tags, regex|
+      tags.filter_map { |tag| tag[regex, 1]&.tr("_", ".") }
+    end
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "27a3534529bcaf90d0ab251c8934ddca8dc30178f6e4f9b650fefaab80876cdf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f574ce9e42864b03f55f93425874dcf3cab256bdc784f229e3e0f0079b1c754b"
   end
 
   depends_on "pkgconf" => [:build, :test]
+
+  deny_network_access!
 
   def install
     ENV.cxx11
