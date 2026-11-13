@@ -7,7 +7,7 @@ class Expert < Formula
   head "https://github.com/expert-lsp/expert.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "574d453f3c8b899d6530c6ba5ab575e7126a22c4968894c7621f37a651e21bb1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb609cc8e75b4e87d559c36f3f7158bf4fc0433a0ba777a05e65abedf46a656f"
   end
 
   depends_on "elixir" => :build
