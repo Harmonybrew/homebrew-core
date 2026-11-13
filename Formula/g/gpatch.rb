@@ -7,8 +7,7 @@ class Gpatch < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85e3d427df3b49f16967aa6c5d662da25bf89d1261b175e577637f11a799f013"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "40eb9012d7d01b7e09d2e2f54be9e6563ba68ad18588e1cd320ec452dce2c518"
   end
 
   deny_network_access!
