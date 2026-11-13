@@ -14,7 +14,7 @@ class Kubescape < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1f90eae8a93cfb4dcc965da687093f422e6bf7e540301837af5a051784a58db"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3fe1906ae08cfc5e5ce7bcdfec73ed08f896938dd77418815ef9c8cb21bf2060"
   end
 
   depends_on "go" => :build
