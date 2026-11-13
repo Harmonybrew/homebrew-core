@@ -1,14 +1,13 @@
 class Dockerfmt < Formula
   desc "Dockerfile format and parser. a modern dockfmt"
   homepage "https://github.com/reteps/dockerfmt"
-  url "https://github.com/reteps/dockerfmt/archive/refs/tags/v0.5.4.tar.gz"
-  sha256 "feceb63f17513d8310efbe81c660bf48f6a3bd8040ab00a45dc4c9fbf591033f"
+  url "https://github.com/reteps/dockerfmt/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "9e631544b9cdc1fda8c0380749ecb37a45574762b0e2ccbb17d7d93d66f46cd0"
   license "MIT"
   head "https://github.com/reteps/dockerfmt.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "62b2227d9f797845c3ea6ed9305b92d5e0a93d469182f30c694f6e04091e7c5f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff4842b218a9f3348af457519ebad66b2240175a6a996a813652da2cc4153b6e"
   end
 
   depends_on "go" => :build
