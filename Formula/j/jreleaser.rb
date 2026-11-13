@@ -11,7 +11,8 @@ class Jreleaser < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d5b8484a0deb7db100376c7dcda7c89528dcdcd203cd136605856b20a4f96f1"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c769c1c7fd92ae324ddf172048c1eeee2ef203054bb23f86843ca4660abf447"
   end
 
   depends_on "openjdk"
