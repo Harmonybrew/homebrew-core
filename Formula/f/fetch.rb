@@ -7,8 +7,7 @@ class Fetch < Formula
   head "https://github.com/gruntwork-io/fetch.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2816b6afef956d8d78445fa70cbbe5dfd120c940684f65bf82c057d90dbb300a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f18d3b3d8502a7efbe3a4fe4b12ccb2ba2c815ba8a12950bf9e239921c0a92d"
   end
 
   depends_on "go" => :build
