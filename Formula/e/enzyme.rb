@@ -7,7 +7,7 @@ class Enzyme < Formula
   head "https://github.com/EnzymeAD/Enzyme.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "31c12623000181831f25e7a998a840d41c0bd1fd0dd466275cfb693fbccd77ed"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "42738758d5fb8f770c0e96f4850d5e0ba568bbbdcb32aa25d393116e461fba05"
   end
 
   depends_on "cmake" => :build
