@@ -7,8 +7,7 @@ class Dockerfmt < Formula
   head "https://github.com/reteps/dockerfmt.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "62b2227d9f797845c3ea6ed9305b92d5e0a93d469182f30c694f6e04091e7c5f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff4842b218a9f3348af457519ebad66b2240175a6a996a813652da2cc4153b6e"
   end
 
   depends_on "go" => :build
