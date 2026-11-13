@@ -7,7 +7,7 @@ class Desed < Formula
   head "https://github.com/SoptikHa2/desed.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f2977d1adacf9e17e078244b8d7612cb0326edda97582b1f04313fec49733a1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "218cb70eaf593cb029f866c2a8a33f54276d572c5dc13e60220fa3932282319b"
   end
 
   depends_on "rust" => :build
