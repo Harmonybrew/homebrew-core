@@ -13,7 +13,7 @@ class OpenjdkAT17 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1149f61309f3b4fc08ae973704ce4dc3838a7c3bc88cbcc491c31849a7a5e5ab"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6caa064dc812512e0d5f9f346b0b9e87caa19166bfce65ed2a022f02ca0ee54b"
   end
 
   keg_only :versioned_formula
