@@ -1,8 +1,8 @@
 class GnuGetopt < Formula
   desc "Command-line option parsing utility"
   homepage "https://github.com/util-linux/util-linux"
-  url "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.42/util-linux-2.42.tar.xz"
-  sha256 "3452b260bbaa775d6e749ac3bb22111785003fc1f444970025c8da26dfa758e9"
+  url "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.42/util-linux-2.42.4.tar.gz"
+  sha256 "af3241e7776964dcb6bb9a811ca7b0d93000b563e2ae2a8df8f80a7cd6e04d56"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
@@ -63,7 +63,11 @@ class GnuGetopt < Formula
     # OHOS libc lacks getusershell/setusershell/endusershell; declare them extern so
     # lib/shells.c compiles.
     if OS.ohos?
-      inreplace "lib/shells.c", '#include <unistd.h>', "#include <unistd.h>\nextern char *getusershell(void);\nextern void setusershell(void);\nextern void endusershell(void);"
+      inreplace "lib/shells.c", "#include <unistd.h>",
+                "#include <unistd.h>\n" \
+                "extern char *getusershell(void);\n" \
+                "extern void setusershell(void);\n" \
+                "extern void endusershell(void);"
     end
 
     system "./configure", "--disable-silent-rules",
