@@ -1,15 +1,14 @@
 class Httpd < Formula
   desc "Apache HTTP server"
   homepage "https://httpd.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=httpd/httpd-2.4.69.tar.bz2"
-  mirror "https://downloads.apache.org/httpd/httpd-2.4.69.tar.bz2"
-  sha256 "c5e6ebc66e349b87d7fc6916ae7cc2a808ed348003de134cf9e9d89d3e2cc73d"
+  url "https://www.apache.org/dyn/closer.lua?path=httpd/httpd-2.4.71.tar.bz2"
+  mirror "https://downloads.apache.org/httpd/httpd-2.4.71.tar.bz2"
+  sha256 "2bc5da5a33c247341de082717d4ebcb5cb49e8b73a05b7fddf7d5d6dc2f8de62"
   license "Apache-2.0"
-  revision 1
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd0ba00141109eb116bee5c9aeb8de45a3a7240b604be81a507d2369dd07384e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "991a55a21907ecd087494591404fbcf2b0271486f572ef368e195fadb06be26e"
   end
 
   depends_on "apr"
