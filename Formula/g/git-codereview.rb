@@ -7,8 +7,7 @@ class GitCodereview < Formula
   head "https://github.com/golang/review.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e98af73847b9bd3b6214cbb8f9f7268cdc5a43415201bc649efda50bcbc199df"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6e5c864d413ba03249ede79ab0f948928f2cb1931402d58b1b65872b304fabd"
   end
 
   depends_on "go" => :build
