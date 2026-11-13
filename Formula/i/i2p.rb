@@ -1,8 +1,8 @@
 class I2p < Formula
   desc "Anonymous overlay network - a network within a network"
   homepage "https://geti2p.net"
-  url "https://github.com/i2p/i2p.i2p/archive/refs/tags/i2p-2.14.0.tar.gz"
-  sha256 "603babd72d90f5ee5cd2c68349df29ec16a8d378c2a6cfced40150ca79002cbb"
+  url "https://github.com/i2p/i2p.i2p/archive/refs/tags/i2p-2.14.1.tar.gz"
+  sha256 "3db7a3fea2103fd79caf074d7608dfe83c5a026dff746282892805ad51ab7eaf"
   license :cannot_represent
 
   livecheck do
@@ -11,7 +11,7 @@ class I2p < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d36b73ec7d14c98dddd570ce0211d26a94b242319ba8165e0705b325543f3af3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6105f8a6d543718188f8e63bff17c11551ddd480d2308b4ac2920520d42641d6"
   end
 
   depends_on "ant" => :build
