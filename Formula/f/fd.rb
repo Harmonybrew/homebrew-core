@@ -7,7 +7,7 @@ class Fd < Formula
   head "https://github.com/sharkdp/fd.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c12dac7ddbcd2653e58da60599b7c7bd6121e4661226e93d95ef69b2c0fe0a6f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "10bbfabe70dcb4b7b0f8ef11a5bf7c8d15199dcb87a9980f4e7fd2b1c1b03ec0"
   end
 
   depends_on "rust" => :build
