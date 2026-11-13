@@ -4,6 +4,7 @@ class Openjdk < Formula
   url "https://github.com/openjdk/jdk27u/archive/refs/tags/jdk-27.0.1.0.3-ga.tar.gz"
   sha256 "d4f0d695767eee4842b1e6a22daf5af6a87bcaeea68f0597538a97bd8fb340a6"
   license "GPL-2.0-only" => { with: "Classpath-exception-2.0" }
+  revision 1
   compatibility_version 2
 
   livecheck do
@@ -12,7 +13,7 @@ class Openjdk < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8c7eed3507517970f0a9627d333f11744e204525fb2d208a43b57697cb75235"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b5ce3cd9cd1c1e5d4e8eafe3287824722340cf7f45da4b5403e3c34ef966ba6"
   end
 
   keg_only :shadowed_by_macos

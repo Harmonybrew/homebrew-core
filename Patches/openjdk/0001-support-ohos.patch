@@ -433,20 +433,6 @@ index 47becd7b4c7..4c9398a1dc9 100644
  #include "utilities/compilerWarnings.hpp"
  #include "utilities/macros.hpp"
  
-diff --git a/src/java.base/unix/classes/java/lang/ProcessImpl.java b/src/java.base/unix/classes/java/lang/ProcessImpl.java
-index 390a4f28477..6a4b33cdd79 100644
---- a/src/java.base/unix/classes/java/lang/ProcessImpl.java
-+++ b/src/java.base/unix/classes/java/lang/ProcessImpl.java
-@@ -93,6 +93,9 @@ private static enum LaunchMechanism {
-     private static LaunchMechanism launchMechanism() {
-         String s = System.getProperty("jdk.lang.Process.launchMechanism");
-         if (s == null) {
-+            if ("HarmonyOS".equals(System.getProperty("os.name"))) {
-+                return LaunchMechanism.FORK;
-+            }
-             return LaunchMechanism.POSIX_SPAWN;
-         }
- 
 diff --git a/src/java.base/unix/native/libjava/java_props_md.c b/src/java.base/unix/native/libjava/java_props_md.c
 index 1cbc3665ebc..060f91df04c 100644
 --- a/src/java.base/unix/native/libjava/java_props_md.c
