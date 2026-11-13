@@ -1,10 +1,9 @@
 class Gradle < Formula
   desc "Open-source build automation tool based on the Groovy and Kotlin DSL"
   homepage "https://www.gradle.org/"
-  url "https://services.gradle.org/distributions/gradle-9.8.2-all.zip"
-  sha256 "a1bb7e9651ef09e4cd9a62d471564e0ee23b5757e5f21fd7358d7cfc21018fdf"
+  url "https://services.gradle.org/distributions/gradle-9.9.1-all.zip"
+  sha256 "f20c816177c0ff192881874852260771b462903aef3e794b0dac4759d1fda284"
   license "Apache-2.0"
-  revision 2
 
   livecheck do
     url "https://gradle.org/releases/"
@@ -12,7 +11,7 @@ class Gradle < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e12ee22922821d78eb51cbf0d8ac8ad5d0f89f80b8527fe3373ffa55f9d3f14c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d21bfede2826ed11028f40aa7d35438cf570a16ac5e54e4a628b34d6a8ef99cb"
   end
 
   # OHOS ships toybox xargs; Gradle launchers need GNU xargs
