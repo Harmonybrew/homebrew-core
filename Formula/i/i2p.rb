@@ -11,7 +11,7 @@ class I2p < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d36b73ec7d14c98dddd570ce0211d26a94b242319ba8165e0705b325543f3af3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6105f8a6d543718188f8e63bff17c11551ddd480d2308b4ac2920520d42641d6"
   end
 
   depends_on "ant" => :build
