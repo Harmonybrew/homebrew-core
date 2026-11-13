@@ -16,7 +16,7 @@ class Emscripten < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9599ea5072ec9403c0531b7dc4b9918c65c9e101170ab1a5c7b4c9ca10af167"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ffaa68f86551479c52866c426f0e3ab8789feb990d232d7ad126a20bfbfdf2a"
   end
 
   depends_on "cmake" => :build
