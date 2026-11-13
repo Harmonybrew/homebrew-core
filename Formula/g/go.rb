@@ -22,7 +22,7 @@ class Go < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d021f416a16b54644d07af2904f6aab309813f75a39a5aa7fcbadfab771dbcf5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0f4b39b96efee1c20bbd887ab5b6b032abd0c0e5b5992da7fa7e7460672cc84"
   end
 
   on_macos do
