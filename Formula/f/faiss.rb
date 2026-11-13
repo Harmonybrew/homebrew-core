@@ -1,8 +1,8 @@
 class Faiss < Formula
   desc "Efficient similarity search and clustering of dense vectors"
   homepage "https://faiss.ai"
-  url "https://github.com/facebookresearch/faiss/archive/refs/tags/v1.15.1.tar.gz"
-  sha256 "7b583010cc3c0a778b909a1beecbc5a4bd42f415d82af734b2c05d5eaaca0ffa"
+  url "https://github.com/facebookresearch/faiss/archive/refs/tags/v1.16.0.tar.gz"
+  sha256 "4bef4f97e7e0a88c150f6c85897bdda411dd875522e7bf601ad27dfe6f55179d"
   license "MIT"
 
   livecheck do
@@ -11,7 +11,7 @@ class Faiss < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb406fa1ca5f1b5042b3ab269ae083be3c58c55ec1574c63915d4e2c3722168a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b730ccb57702741ed10fc38af3fb748f8c5a4e0bd0adda93bd0945764afdc0a4"
   end
 
   depends_on "cmake" => :build
