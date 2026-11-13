@@ -6,7 +6,7 @@ class EslintD < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a335a723f00d26d70652fa78347fe8e9a5aa197b6ec2a22162eb2ebe1e6931b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6269f2cefc79dc8bfe64649fda1b72b3212bf294dc56fb6a051d6f3fc0d80d0"
   end
 
   depends_on "node"
