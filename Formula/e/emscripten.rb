@@ -1,8 +1,8 @@
 class Emscripten < Formula
   desc "LLVM bytecode to JavaScript compiler"
   homepage "https://emscripten.org/"
-  url "https://github.com/emscripten-core/emscripten/archive/refs/tags/6.0.13.tar.gz"
-  sha256 "a0258c1deb71d20532d1c38af4bc43082d27c8f8f91e18d50e9106f4249952ba"
+  url "https://github.com/emscripten-core/emscripten/archive/refs/tags/7.0.0.tar.gz"
+  sha256 "5a4f436f6e28e669495173674a7bf0fc5e61c58b08fd3373e4e6242e01629cf4"
   license all_of: [
     "Apache-2.0", # binaryen
     "Apache-2.0" => { with: "LLVM-exception" }, # llvm
@@ -16,7 +16,7 @@ class Emscripten < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9599ea5072ec9403c0531b7dc4b9918c65c9e101170ab1a5c7b4c9ca10af167"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ffaa68f86551479c52866c426f0e3ab8789feb990d232d7ad126a20bfbfdf2a"
   end
 
   depends_on "cmake" => :build
@@ -53,9 +53,9 @@ class Emscripten < Formula
   # https://chromium.googlesource.com/emscripten-releases/+/<commit>/DEPS
   # Then use the listed binaryen_revision for the revision below.
   resource "binaryen" do
-    url "https://github.com/WebAssembly/binaryen/archive/a631c1445ced72a905b3303b26f148fc706647dd.tar.gz"
-    version "a631c1445ced72a905b3303b26f148fc706647dd"
-    sha256 "f18112c782f2ab4a596afcaf2208a22732a07983bb59d19d391bbb463149c1ca"
+    url "https://github.com/WebAssembly/binaryen/archive/a9141c8ccdd082009c61970e715c02a8652a3f6f.tar.gz"
+    version "a9141c8ccdd082009c61970e715c02a8652a3f6f"
+    sha256 "16bd0846bb00e82ef5afada2f38c6c03c7527d747b6e142e1451827850232ef4"
 
     livecheck do
       url "https://raw.githubusercontent.com/emscripten-core/emsdk/refs/tags/#{LATEST_VERSION}/emscripten-releases-tags.json"
@@ -79,9 +79,9 @@ class Emscripten < Formula
   # See binaryen resource above for instructions on how to update this.
   # Then use the listed llvm_project_revision for the tarball below.
   resource "llvm" do
-    url "https://github.com/llvm/llvm-project/archive/5f47feeedda059f88c30ca6f11109faa5ce5428c.tar.gz"
-    version "5f47feeedda059f88c30ca6f11109faa5ce5428c"
-    sha256 "744178fda5dcae4154db63c4f90e81bf5613504e340b4f8dc81ee64e40c12d7a"
+    url "https://github.com/llvm/llvm-project/archive/84ba7b37f02df5a5567e31a1bcfa0f607e578f12.tar.gz"
+    version "84ba7b37f02df5a5567e31a1bcfa0f607e578f12"
+    sha256 "06e15ba80099e543fdf07db3f96667320e623c33af19654fd30f409d50536a99"
 
     livecheck do
       url "https://raw.githubusercontent.com/emscripten-core/emsdk/refs/tags/#{LATEST_VERSION}/emscripten-releases-tags.json"
