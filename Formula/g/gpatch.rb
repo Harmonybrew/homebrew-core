@@ -1,15 +1,13 @@
 class Gpatch < Formula
   desc "Apply a diff file to an original"
   homepage "https://savannah.gnu.org/projects/patch/"
-  url "https://ftpmirror.gnu.org/patch/patch-2.8.tar.xz"
-  mirror "https://ftp.gnu.org/gnu/patch/patch-2.8.tar.xz"
-  sha256 "f87cee69eec2b4fcbf60a396b030ad6aa3415f192aa5f7ee84cad5e11f7f5ae3"
+  url "https://ftpmirror.gnu.org/patch/patch-2.8.1.tar.xz"
+  mirror "https://ftp.gnu.org/gnu/patch/patch-2.8.1.tar.xz"
+  sha256 "3240c7959c5347c8ed347e3c4201c0337bf4240d5cf09d68889e58eeaba30e17"
   license "GPL-3.0-or-later"
-  revision 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85e3d427df3b49f16967aa6c5d662da25bf89d1261b175e577637f11a799f013"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "40eb9012d7d01b7e09d2e2f54be9e6563ba68ad18588e1cd320ec452dce2c518"
   end
 
   deny_network_access!
