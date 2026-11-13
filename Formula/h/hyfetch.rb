@@ -9,7 +9,7 @@ class Hyfetch < Formula
   head "https://github.com/hykilpikonna/hyfetch.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8eb3bdc67dfb55a5b6823b94321ab05c8f05e2fcb952ea2d5bd6e16738d46540"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "73e72224a661cc4290020967c8afcb0b3669989ce3f2ac9b82d9c2c9520d3a17"
   end
 
   depends_on "rust" => :build
