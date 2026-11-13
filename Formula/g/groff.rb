@@ -1,14 +1,14 @@
 class Groff < Formula
   desc "GNU troff text-formatting system"
   homepage "https://www.gnu.org/software/groff/"
-  url "https://ftpmirror.gnu.org/groff/groff-1.24.2.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/groff/groff-1.24.2.tar.gz"
-  sha256 "f9c1efd5bebbe37fc6e1063db7473ce8df1e3e0be4ff0f43ce04fce57e9c5dd9"
+  url "https://ftpmirror.gnu.org/groff/groff-1.25.0.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/groff/groff-1.25.0.tar.gz"
+  sha256 "24d103a07eb79e418963bce206c8771b649871f83bda2fd4c2e65529c1c56921"
   license "GPL-3.0-or-later"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5a4ff7693afd8bff74156d539ec56f2bcdd2d184649c46f48ca74416818713e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "769fcae162b6ce0f7f84c7ab70885f73c2c9f384c34afc224e28e2ba0f8d739e"
   end
 
   depends_on "pkgconf" => :build
