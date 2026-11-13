@@ -1,13 +1,13 @@
 class Ipatool < Formula
   desc "CLI tool for searching and downloading app packages from the iOS App Store"
   homepage "https://github.com/majd/ipatool"
-  url "https://github.com/majd/ipatool/archive/refs/tags/v2.7.0.tar.gz"
-  sha256 "8f88d20bf971d6edbb8780cff8f76c1c565e9f352f21f6da0c6ac48003b3189d"
+  url "https://github.com/majd/ipatool/archive/refs/tags/v2.8.1.tar.gz"
+  sha256 "88704a28231ac0019016c1900edebc9dea0cf14de4e5bc90aa96fd594925bdc0"
   license "MIT"
   head "https://github.com/majd/ipatool.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e03f904e65362713306600c32168dfb5e20a0335d0e6e528bd6a0d6460fd0f4a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b09bebecbfe6fd8df0875ac854d1e9cd78a9a9186796a824c3cf022fde48e4d0"
   end
 
   depends_on "go" => :build
