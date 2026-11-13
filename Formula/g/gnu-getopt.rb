@@ -1,8 +1,8 @@
 class GnuGetopt < Formula
   desc "Command-line option parsing utility"
   homepage "https://github.com/util-linux/util-linux"
-  url "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.42/util-linux-2.42.tar.xz"
-  sha256 "3452b260bbaa775d6e749ac3bb22111785003fc1f444970025c8da26dfa758e9"
+  url "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.42/util-linux-2.42.4.tar.gz"
+  sha256 "af3241e7776964dcb6bb9a811ca7b0d93000b563e2ae2a8df8f80a7cd6e04d56"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
@@ -39,8 +39,7 @@ class GnuGetopt < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a7ce1efb01e54c4639309fedff172c6838c37113a4f9f721947def49608171fc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "46f57fd5000831036c0793c5968defde5b034534fc29f4b36c839abf28307cba"
   end
 
   keg_only :shadowed_by_macos, "macOS provides BSD getopt"
@@ -63,7 +62,11 @@ class GnuGetopt < Formula
     # OHOS libc lacks getusershell/setusershell/endusershell; declare them extern so
     # lib/shells.c compiles.
     if OS.ohos?
-      inreplace "lib/shells.c", '#include <unistd.h>', "#include <unistd.h>\nextern char *getusershell(void);\nextern void setusershell(void);\nextern void endusershell(void);"
+      inreplace "lib/shells.c", "#include <unistd.h>",
+                "#include <unistd.h>\n" \
+                "extern char *getusershell(void);\n" \
+                "extern void setusershell(void);\n" \
+                "extern void endusershell(void);"
     end
 
     system "./configure", "--disable-silent-rules",
