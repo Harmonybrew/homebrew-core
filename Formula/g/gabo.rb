@@ -1,13 +1,13 @@
 class Gabo < Formula
   desc "Generates GitHub Actions boilerplate"
   homepage "https://ashishb.net/tech/common-pitfalls-of-github-actions/"
-  url "https://github.com/ashishb/gabo/archive/refs/tags/v1.26.0.tar.gz"
-  sha256 "90fc9f21a9d2193e4a20c9c867dd508af41483e65cc3a1bbca3a81c8b4ead076"
+  url "https://github.com/ashishb/gabo/archive/refs/tags/v1.27.0.tar.gz"
+  sha256 "97fc319a570b9ad3d20f644a14a481a69cf639d6429ca59849b650c489fb1724"
   license "Apache-2.0"
   head "https://github.com/ashishb/gabo.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8215cf551b5a1f61bd6b274f022ace9e356e75565b96b316a86ad4c02cf276e6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "96d55a6a128bf317f119967bcb8dc70a2ba34640fbd812531b18c36fddb3aa2e"
   end
 
   depends_on "go" => :build
