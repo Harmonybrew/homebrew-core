@@ -1,12 +1,12 @@
 class EslintD < Formula
   desc "Speed up eslint to accelerate your development workflow"
   homepage "https://github.com/mantoni/eslint_d.js"
-  url "https://registry.npmjs.org/eslint_d/-/eslint_d-15.0.3.tgz"
-  sha256 "2d635c2a6037f2840cfb07804b729555222bfaa642dfbd1d3823447ece593e85"
+  url "https://registry.npmjs.org/eslint_d/-/eslint_d-15.1.0.tgz"
+  sha256 "f5ade803542ae99899eaf49c68a2678266f32b44cb4a6a828d0029fefadc1ca7"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a335a723f00d26d70652fa78347fe8e9a5aa197b6ec2a22162eb2ebe1e6931b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6269f2cefc79dc8bfe64649fda1b72b3212bf294dc56fb6a051d6f3fc0d80d0"
   end
 
   depends_on "node"
