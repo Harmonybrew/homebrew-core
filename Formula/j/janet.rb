@@ -1,13 +1,13 @@
 class Janet < Formula
   desc "Dynamic language and bytecode vm"
   homepage "https://janet-lang.org"
-  url "https://github.com/janet-lang/janet/archive/refs/tags/v1.42.1.tar.gz"
-  sha256 "2391f8c6565742dad1c5e8872ad1d570b64a239d5d1ef11a188fc6b400457a04"
+  url "https://github.com/janet-lang/janet/archive/refs/tags/v1.43.0.tar.gz"
+  sha256 "9e01a7df04ef9b36c103238ac687e57ceeb5645fb7cc8782325a2844f6bb6a79"
   license "MIT"
   head "https://github.com/janet-lang/janet.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b48532bc9fc50519d51d902096467f884294c8ff9434e0ed902d1a542d10f587"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe48a9ff7f3bb93682e875ee8dff3a132ee934e5e41b247591532060213b3578"
   end
 
   resource "jpm" do
