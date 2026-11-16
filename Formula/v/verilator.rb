@@ -7,7 +7,7 @@ class Verilator < Formula
   head "https://github.com/verilator/verilator.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "72fa5b6cfc41b3fb3654323eef74283af496ad8a1102bd358b7f9f25b866faec"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3fe7a8ef11e91f7517f62a789d610a4de8bbce9ae131cc3787f61b671ae10bb9"
   end
 
   depends_on "autoconf" => :build
