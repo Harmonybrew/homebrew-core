@@ -8,6 +8,10 @@ class Streamlink < Formula
   license "BSD-2-Clause"
   head "https://github.com/streamlink/streamlink.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6554a614020c93cc8eaa06121bbeacfdf159a3cca0f43d9f1ed3a459f54a6f29"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "certifi" => :no_linkage
   depends_on "libxml2" # https://github.com/Homebrew/homebrew-core/issues/98468
