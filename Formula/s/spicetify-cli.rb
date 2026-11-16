@@ -6,6 +6,10 @@ class SpicetifyCli < Formula
   license "LGPL-2.1-only"
   head "https://github.com/spicetify/cli.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1bd81157d3d24a556101922c15e6d0c22e0f05a696170659c613f3e56db5915"
+  end
+
   depends_on "go" => :build
   depends_on "node" => :build
   depends_on "pnpm" => :build
