@@ -12,7 +12,7 @@ class Mavsdk < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1574fe8d25fb80628245ef217fc0d44c25519574a8dae8a37eeca775bef46cb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "24ba80c5074a543e454ba1a7c1dbbf1e8ebd1bc50d8babdf4dc0dec9b2b48c2f"
   end
 
   depends_on "asio" => :build
