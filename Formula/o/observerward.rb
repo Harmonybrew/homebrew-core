@@ -7,7 +7,7 @@ class Observerward < Formula
   head "https://github.com/emo-crab/observer_ward.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ed03f8d792232f615e1a6ef5ae83770234a4ce140d51775127594ae45fa0f0d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8127e35b63d37d5ffa9f3f4e29da0098fd9bbbf6d80dadd8bbc3f0b37a844ec2"
   end
 
   depends_on "pkgconf" => :build
