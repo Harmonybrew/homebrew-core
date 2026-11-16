@@ -1,14 +1,14 @@
 class Usage < Formula
   desc "Tool for working with usage-spec CLIs"
   homepage "https://usage.jdx.dev/"
-  url "https://github.com/jdx/usage/archive/refs/tags/v7.1.4.tar.gz"
-  sha256 "9b5199b3f4631a06cb893c9b0dd50b8d15265512e935499faf4a182c0d528a64"
+  url "https://github.com/jdx/usage/archive/refs/tags/v7.3.0.tar.gz"
+  sha256 "a299ec569b7f2dd7d3c2116f308a4bfbb6147b07ad0c05a88a46a408a16d7890"
   license "MIT"
   compatibility_version 1
   head "https://github.com/jdx/usage.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "af14cae9100f0f40ee9ecd5bf73a7c42b9eae559abc02992a078be9d56461de6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1fedf530caeae337dc7eb20c275dad89e2a1e62b2905fb7c9c56f42aa1c2f894"
   end
 
   depends_on "rust" => :build
@@ -27,6 +27,6 @@ class Usage < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/usage --version").chomp
-    assert_equal "--foo", shell_output("#{bin}/usage complete-word --spec 'flag \"--foo\"' -").chomp
+    assert_equal "--foo", shell_output("#{bin}/usage complete-word --spec 'flag \"--foo\"' -- --f").chomp
   end
 end
