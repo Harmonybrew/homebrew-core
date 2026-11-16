@@ -14,6 +14,10 @@ class Zbar < Formula
     regex(/href=.*?zbar[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa87e716d3dd6851a84d5d72d62904f1bf1536e10d7ff4c82ed00299ffe02931"
+  end
+
   depends_on "gettext" => :build
   depends_on "meson" => :build
   depends_on "ninja" => :build
