@@ -1,16 +1,23 @@
 class Mq < Formula
   desc "Jq-like command-line tool for markdown processing"
   homepage "https://mqlang.org/"
-  url "https://github.com/harehare/mq/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "f389f117526965917bc7f313de8da825a993b8b7ff321068b5270baa7e20f760"
+  url "https://github.com/harehare/mq/archive/refs/tags/v0.10.1.tar.gz"
+  sha256 "dec41709b9cf8db0995ff8157501264f0545597da80a7dae214970669c7e1f18"
   license "MIT"
   head "https://github.com/harehare/mq.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce5e2b6db259f0d708bdd00cc2da0f56a38613e7d1393c36f391836338da1e16"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7baece47704f1d996315c1250a4f7d219bbc1857f9cd91f0ad0d76a05a10197"
   end
 
   depends_on "rust" => :build
+
+  # Sync stale workspace crate versions in `Cargo.lock` so `cargo fetch --locked` can run.
+  patch do
+    url "https://github.com/harehare/mq/commit/598e258355adc47ff0550d9a29bc23ef47b44633.patch?full_index=1"
+    sha256 "62cce5ecdd76438abcca477a16eda4222d2befc77d434f101cd131571b143f84"
+    type :backport
+  end
 
   deny_network_access!
 
