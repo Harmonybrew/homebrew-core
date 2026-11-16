@@ -9,7 +9,7 @@ class Scrapy < Formula
   head "https://github.com/scrapy/scrapy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "70c5bcc71568e70ae6bbb265ba837c692c95c918f7520dcaff9aaf732e15830e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b7d0178c06807c8ca7f89e2881fba9d1e24b4574c936d156335cda5e167a9e44"
   end
 
   depends_on "cmake" => :build # for pycares
