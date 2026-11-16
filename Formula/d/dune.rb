@@ -8,7 +8,7 @@ class Dune < Formula
   head "https://github.com/ocaml/dune.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b8c5d0fe5c2141aafebe1d5b2b83300828debeb131a6a0ab4bb01c72c946667"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7777a6195ba6d1f7ce2241fe7e8675a24538b3c3e3aa0a686d2a0f87ac2d4596"
   end
 
   depends_on "bzip2" => :build
