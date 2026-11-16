@@ -13,7 +13,7 @@ class Sentencepiece < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e85e877be7ca6061ee05deda5c8132af57cfa968725545a8f9ac94098de66e92"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0260e5f409e669005fad7c77a1e2a21a1085facad00e39551eff38a99f135f75"
   end
 
   depends_on "cmake" => :build
