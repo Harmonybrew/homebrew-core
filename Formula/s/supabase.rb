@@ -11,6 +11,10 @@ class Supabase < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e05d274f61d88c380674904a49868d82c9b4f1cb78763e16cd7d8b6602c9efae"
+  end
+
   depends_on "bun" => :build
   depends_on "go" => :build
   depends_on "node" => :build
