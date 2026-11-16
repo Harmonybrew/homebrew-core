@@ -3,27 +3,25 @@ class McpProxy < Formula
 
   desc "Bridge between Streamable HTTP and stdio MCP transports"
   homepage "https://github.com/sparfenyuk/mcp-proxy"
-  url "https://files.pythonhosted.org/packages/7d/19/0612c8ddd6d3274da0a73fa45d067d4dbaeebb0239a01c1c0055b8b2e5d2/mcp_proxy-0.13.0.tar.gz"
-  sha256 "16ab358a4da5aeb4377772e982d6258f5e9bcc9ad8efea990e74f6a76e443853"
+  url "https://files.pythonhosted.org/packages/de/e7/688b3a38d9d23799f2aa7d938f2c2f967861d265a4875893f149dfc9505b/mcp_proxy-0.15.0.tar.gz"
+  sha256 "f1f51cf1166af1a0928098b3b9fff77b165104d271c6e9e0c2d4a00852e73baa"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "40c2b558e8d8d31f4ad034d9480725f0a0e4f3d502aa9af0a0b0dc08c7c664d5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4157ef2dccaeb608168f412e921a2630fff199c3e5fea8abf69b0e11adfc9d7d"
   end
 
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "pydantic" => :no_linkage
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "rpds-py" => :no_linkage
 
-  # TODO: Remove the MCP 1.x pin when upstream supports MCP 2.x: https://github.com/sparfenyuk/mcp-proxy/issues/235
-  pypi_packages extra_packages:   "mcp<2",
-                exclude_packages: %w[certifi cryptography pydantic rpds-py]
+  pypi_packages exclude_packages: %w[certifi cryptography pydantic rpds-py]
 
   resource "anyio" do
-    url "https://files.pythonhosted.org/packages/a9/d2/f4d173e22df740bc37b1db102b386ba719b66e95b0f0d751f556b387e6d2/anyio-4.15.1.tar.gz"
-    sha256 "9f28306018cbd6d329e64a36d58256edff76dd996fe423bc957326e578b82a94"
+    url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
+    sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
   end
 
   resource "attrs" do
@@ -32,8 +30,8 @@ class McpProxy < Formula
   end
 
   resource "click" do
-    url "https://files.pythonhosted.org/packages/c7/0e/7fa0ef50764b67090eca4114772a2abf8b6148198475e54c660b97caeee6/click-8.5.0.tar.gz"
-    sha256 "ba0d2089de75ea0310e2dde03160e6ca10009947fb95a182f9b54021bb272e34"
+    url "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz"
+    sha256 "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4"
   end
 
   resource "h11" do
@@ -97,8 +95,8 @@ class McpProxy < Formula
   end
 
   resource "python-multipart" do
-    url "https://files.pythonhosted.org/packages/5b/42/55c32bb9b12693c092ad250a0e82edb5b31ddeda6eb772de5f308b3804ad/python_multipart-0.0.32.tar.gz"
-    sha256 "be54b7f3fa167bb83e4fcd936b887b708f4e57fe75911c02aebf53efaf8d938e"
+    url "https://files.pythonhosted.org/packages/9f/b7/15b905f6142a9a8a68f66900788da1a32e4d4254452783b37ad1eccb0506/python_multipart-0.0.33.tar.gz"
+    sha256 "b8112424a6abd162ec08d390565dd113ad699f2fe6fef3c987b8bbcbfe9e390d"
   end
 
   resource "referencing" do
@@ -107,8 +105,8 @@ class McpProxy < Formula
   end
 
   resource "sse-starlette" do
-    url "https://files.pythonhosted.org/packages/71/7f/3b8ec4f27833f7b8c270a3ef960b6d435e1065439847bc0fcd1e58ae898b/sse_starlette-3.6.0.tar.gz"
-    sha256 "623151d6c20dc0eebf1b3379c27faae91fff883bac7ab6665f16f46440a88b3a"
+    url "https://files.pythonhosted.org/packages/41/43/a232e3cd804293bd4f6d01e8895bc0f6f83ea148d712baf9d783c7d93d23/sse_starlette-3.7.0.tar.gz"
+    sha256 "326416da2ab52e9a41b3f409d3ff897eda45aa68c9f3b7b17d0913aab8d219c3"
   end
 
   resource "starlette" do
@@ -128,7 +126,56 @@ class McpProxy < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/mcp-proxy --version")
 
-    output = shell_output("#{bin}/mcp-proxy http://localhost:8080/sse 2>&1", 1)
-    assert_match "All connection attempts failed", output
+    port = free_port
+    (testpath/"server.py").write <<~PYTHON
+      from mcp.server.fastmcp import FastMCP
+
+      server = FastMCP("Homebrew", host="127.0.0.1", port=#{port})
+
+      @server.tool()
+      def add(a: int, b: int) -> int:
+          return a + b
+
+      server.run(transport="sse")
+    PYTHON
+
+    (testpath/"client.py").write <<~PYTHON
+      import asyncio
+      import socket
+      import time
+      from mcp import ClientSession, StdioServerParameters
+      from mcp.client.stdio import stdio_client
+
+      for attempt in range(100):
+          try:
+              with socket.create_connection(("127.0.0.1", #{port}), timeout=1):
+                  break
+          except OSError:
+              time.sleep(0.1)
+      else:
+          raise RuntimeError("MCP server did not start")
+
+      async def main():
+          params = StdioServerParameters(
+              command="#{bin}/mcp-proxy",
+              args=["http://127.0.0.1:#{port}/sse"],
+          )
+          async with stdio_client(params) as (reader, writer):
+              async with ClientSession(reader, writer) as session:
+                  await session.initialize()
+                  result = await session.call_tool("add", {"a": 2, "b": 3})
+                  assert not result.isError
+                  assert result.content[0].text == "5"
+
+      asyncio.run(asyncio.wait_for(main(), timeout=15))
+    PYTHON
+
+    pid = spawn libexec/"bin/python", testpath/"server.py"
+    begin
+      system libexec/"bin/python", testpath/"client.py"
+    ensure
+      Process.kill "TERM", pid
+      Process.wait pid
+    end
   end
 end
