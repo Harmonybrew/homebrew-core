@@ -7,8 +7,7 @@ class Termsvg < Formula
   head "https://github.com/MrMarble/termsvg.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b40ac6090e82ab9913da960d7f4dc5522799f46b9ac703bffd1e4884a9af8d3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd16b8f80d2202621ab0eb6f2ba916fe69d55fa7af8427988cf09a0b2c2ef340"
   end
 
   depends_on "go" => :build
