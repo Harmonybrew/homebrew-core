@@ -13,7 +13,7 @@ class Hadoop < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "7ed2ca815df59d77574e8d86b9e66a5283c565e39b75e71b1c242e94c881565f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "402149b6c71a60c37880b0b6f1a277526ad0c04f0c4549761ac911743c4cb8b6"
   end
 
   # WARNING: Check https://hadoop.apache.org/docs/current/ before updating JDK version
