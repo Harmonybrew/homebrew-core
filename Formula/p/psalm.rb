@@ -1,8 +1,8 @@
 class Psalm < Formula
   desc "PHP Static Analysis Tool"
   homepage "https://psalm.dev"
-  url "https://github.com/vimeo/psalm/releases/download/6.20.3/psalm.phar"
-  sha256 "bda19a8cbe8914a7eab079c4a33d25e69ca20856e5e0c4ae5c9dcab1d8ecc828"
+  url "https://github.com/vimeo/psalm/releases/download/7.3.1/psalm.phar"
+  sha256 "b854f07b92291a263366cdc4c6e13ea64fc74619a539e77b72c98b51e3ab4db3"
   license "MIT"
 
   livecheck do
@@ -11,7 +11,7 @@ class Psalm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "01715acbcd9b74e5cf9146d898e06c8001d678395c55070fe68ba6af854251a9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd866b356dd9e95a0d4f6dedd0a05ef102da936055e9eba4773f005b96fdf91a"
   end
 
   depends_on "composer" => :test
@@ -36,6 +36,8 @@ class Psalm < Formula
   end
 
   test do
+    require "rexml/document"
+
     (testpath/"composer.json").write <<~JSON
       {
         "name": "homebrew/psalm-test",
@@ -71,9 +73,6 @@ class Psalm < Formula
           $this->email = $email;
         }
 
-        /**
-        * @psalm-suppress PossiblyUnusedMethod
-        */
         public static function fromString(string $email): self
         {
           return new self($email);
@@ -98,10 +97,19 @@ class Psalm < Formula
       }
     PHP
 
+    (testpath/"src/main.php").write <<~PHP
+      <?php
+      require __DIR__ . '/../vendor/autoload.php';
+
+      echo (string) \\Homebrew\\PsalmTest\\Email::fromString('brew@example.com');
+    PHP
+
     system "composer", "install"
 
-    assert_match "Config file created successfully. Please re-run psalm.",
-                 shell_output("#{bin}/psalm --init")
+    system bin/"psalm", "--init"
+    config = REXML::Document.new((testpath/"psalm.xml").read)
+    assert_equal "src", config.root.elements["projectFiles/directory"].attributes["name"]
     system bin/"psalm", "--no-progress"
+    assert_equal "brew@example.com", shell_output("php src/main.php")
   end
 end
