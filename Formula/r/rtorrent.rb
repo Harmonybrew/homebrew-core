@@ -6,7 +6,7 @@ class Rtorrent < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3be1be989f35aad05c4232411416fae493c57030957fc5d105dd3544d1c5c4e6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ffc1ec7cdc5b9988fa9f9487c8dbdd2a771d4bac18b7003e5e63925fee6c895c"
   end
 
   # The libc++ shipped with the OpenHarmony SDK lacks the C++20
