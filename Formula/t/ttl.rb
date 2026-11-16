@@ -7,6 +7,10 @@ class Ttl < Formula
 
   head "https://github.com/lance0/ttl.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a1620a6854cefae0d5b957ab05dd097d0f3eb6803685d6c7c125529f69c72e1"
+  end
+
   depends_on "cmake" => :build if OS.ohos?
   depends_on "rust" => :build
 
