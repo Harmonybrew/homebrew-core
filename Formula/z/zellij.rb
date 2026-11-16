@@ -7,8 +7,7 @@ class Zellij < Formula
   head "https://github.com/zellij-org/zellij.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "27a5a2c62e46419f8baf6e7c834a25b984b24aa10048eac385b875b596bcbb17"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "43fc7b90ac93f4663f472d4a6b1db87ac485b16f5ba05be8518db9fd3fc573b1"
   end
 
   depends_on "rust" => :build
