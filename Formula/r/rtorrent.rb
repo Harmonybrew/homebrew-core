@@ -1,12 +1,12 @@
 class Rtorrent < Formula
   desc "Ncurses BitTorrent client based on libtorrent-rakshasa"
   homepage "https://github.com/rakshasa/rtorrent"
-  url "https://github.com/rakshasa/rtorrent/releases/download/v0.16.27/rtorrent-0.16.27.tar.gz"
-  sha256 "645e5ea863fee2c3a0f745be6235a37e80cf7db6a07bc82ca31d49bf65f2a52a"
+  url "https://github.com/rakshasa/rtorrent/releases/download/v0.16.28/rtorrent-0.16.28.tar.gz"
+  sha256 "5b668c625c45fb452018c27480e1a01ccbc33d850cb109209966651dabec207a"
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3be1be989f35aad05c4232411416fae493c57030957fc5d105dd3544d1c5c4e6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ffc1ec7cdc5b9988fa9f9487c8dbdd2a771d4bac18b7003e5e63925fee6c895c"
   end
 
   # The libc++ shipped with the OpenHarmony SDK lacks the C++20
@@ -32,6 +32,8 @@ class Rtorrent < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  allow_network_access! :test
 
   def install
     system "autoreconf", "--force", "--install", "--verbose"
