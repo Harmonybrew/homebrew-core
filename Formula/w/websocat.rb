@@ -11,7 +11,7 @@ class Websocat < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "50c4a7722963036ad11b66be8d0651323f8ee5e281b5c5b6dec8be35fb2407b8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "61be91ec5a7dfafd8c0394be436f5eec63558cdf2fc2d3e7982c66b5305e1a7f"
   end
 
   depends_on "pkgconf" => :build
