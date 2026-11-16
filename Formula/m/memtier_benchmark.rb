@@ -1,8 +1,8 @@
 class MemtierBenchmark < Formula
   desc "Redis and Memcache traffic generation and benchmarking tool"
   homepage "https://github.com/redis/memtier_benchmark"
-  url "https://github.com/redis/memtier_benchmark/archive/refs/tags/2.5.2.tar.gz"
-  sha256 "a3667000d14d3226dff234d4d215d304d3ccd42e960e14dd7225efe1dcb6bbd0"
+  url "https://github.com/redis/memtier_benchmark/archive/refs/tags/2.6.1.tar.gz"
+  sha256 "355ba99f511a45dc12edbffa963ed186b6a20554ace98dfcd72814565cf6eea7"
   # https://github.com/redis/memtier_benchmark/blob/master/debian/copyright
   license all_of: [
     "GPL-2.0-or-later" => { with: "cryptsetup-OpenSSL-exception" },
@@ -10,7 +10,7 @@ class MemtierBenchmark < Formula
   ]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2de558b80ed49ed407874175609a213e5fd108e949c072ba9aaff84ce14166b2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "82b301b22ba89231ead390847644854523748fa40f8d7022522f8bf0fbb908dc"
   end
 
   depends_on "autoconf" => :build
@@ -24,6 +24,8 @@ class MemtierBenchmark < Formula
     depends_on "zlib-ng-compat"
   end
 
+  allow_network_access! :test
+
   def install
     system "autoreconf", "--force", "--install", "--verbose"
     system "./configure", "--disable-silent-rules", *std_configure_args
@@ -33,6 +35,6 @@ class MemtierBenchmark < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/memtier_benchmark --version")
-    assert_match "ALL STATS", shell_output("#{bin}/memtier_benchmark -c 1 -t 1")
+    assert_match "ALL STATS", shell_output("#{bin}/memtier_benchmark -c 1 -t 1", 1)
   end
 end
