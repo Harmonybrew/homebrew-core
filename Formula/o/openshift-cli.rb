@@ -1,9 +1,9 @@
 class OpenshiftCli < Formula
   desc "OpenShift command-line interface tools"
   homepage "https://www.openshift.com/"
-  url "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.22.18/openshift-client-src.tar.gz"
+  url "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/5.0.1/openshift-client-src.tar.gz"
   # This project employs synchronized versioning so the sha256 may not change on version bumps
-  sha256 "7c28591a2ea76c4564fcca1d90be073feff1bd3084ec5093d94cd79a2bea85e2"
+  sha256 "58e63e4aaf8059b7c9edb28570eba1f105ce3c15897d3a4bb4bb7d7c1a3a730e"
   license "Apache-2.0"
   head "https://github.com/openshift/oc.git", shallow: false, branch: "main"
 
@@ -13,7 +13,7 @@ class OpenshiftCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6356196ab2394274585e44e2069ba21b1e4e45e95dc7c554f24ecfda170f1293"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d11805acd86268cafed3c0db6ceebf818751bf3e7ffbbd6d28987fd0fda20eb2"
   end
 
   depends_on "go" => :build
@@ -51,7 +51,10 @@ class OpenshiftCli < Formula
     assert_match version_json["clientVersion"]["gitVersion"], "v#{version}"
 
     # Get remote release details
-    release_raw = shell_output("#{bin}/oc adm release info #{version} --output=json")
+    # TODO: Restore the semantic version lookup once `oc` resolves versions beyond 4.x from the update graph
+    # release_raw = shell_output("#{bin}/oc adm release info #{version} --output=json")
+    release_image = "quay.io/openshift-release-dev/ocp-release:#{version}-x86_64"
+    release_raw = shell_output("#{bin}/oc adm release info #{release_image} --output=json")
     release_json = JSON.parse(release_raw)
 
     # Verify the formula matches the release data for the version
