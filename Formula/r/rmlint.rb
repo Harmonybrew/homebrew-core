@@ -6,7 +6,7 @@ class Rmlint < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5761f410341f96932455ee751ec42374ab32d6d5a9580885ff3a67103cad095d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7dd49b39619bd7cf5d0e2e3bdb6dac7ba006065a6dc20ae764f7d51bdb0de7fa"
   end
 
   depends_on "gettext" => :build
