@@ -10,8 +10,8 @@
  const YOGA_CXX_SOURCES = [_][]const u8{
      "yoga/YGConfig.cpp",
      "yoga/YGEnums.cpp",
-@@ -410,12 +413,21 @@
-     optimize: std.builtin.OptimizeMode,
+@@ -496,12 +499,21 @@
+     optimize: std.lang.Optimize,
      target: std.Build.ResolvedTarget,
  ) void {
 +    if (ohos_sysroot) |sysroot| {
@@ -32,7 +32,7 @@
      module.addImport("miniaudio", miniaudio_translate.createModule());
  
      const yoga_dep = b.dependency("yoga", .{});
-@@ -425,7 +437,17 @@
+@@ -511,7 +523,17 @@
          .optimize = optimize,
      });
      yoga_translate.addIncludePath(yoga_dep.path(""));
@@ -50,16 +50,29 @@
      addContextABIHeader(b, module, optimize, target);
  }
  
-@@ -532,6 +554,8 @@
-     const test_optimize = b.option(std.builtin.OptimizeMode, "test-optimize", "Optimize mode for native tests") orelse .Debug;
+@@ -592,9 +614,10 @@
+     var is_supported = false;
+ 
+     for (SUPPORTED_ZIG_VERSIONS) |supported| {
++        // The OpenHarmony build uses the Zig formula on the 0.17 release line;
++        // accept any patch release rather than requiring the exact 0.17.0.
+         if (current_version.major == supported.major and
+-            current_version.minor == supported.minor and
+-            current_version.patch == supported.patch)
++            current_version.minor == supported.minor)
+         {
+             is_supported = true;
+             break;
+@@ -628,6 +651,8 @@
+     const test_optimize = b.option(std.lang.Optimize, "test-optimize", "Optimize mode for native tests") orelse .debug;
      const debug_use_llvm = b.option(bool, "debug-llvm", "Use LLVM backend for debug/test artifacts");
      const target_option = b.option([]const u8, "library-target", "Build static/shared libraries for a specific target (e.g., 'x86_64-linux-gnu.2.17').");
 +    ohos_sysroot = b.option([]const u8, "ohos-sysroot", "OpenHarmony sysroot used for native C/C++ dependencies");
 +    ohos_gcc_dir = b.option([]const u8, "ohos-gcc-dir", "OpenHarmony Clang resource directory");
      const build_all = b.option(bool, "all", "Build for all supported targets") orelse false;
      const gpa_safe_stats = b.option(bool, "gpa-safe-stats", "Enable GPA safety checks for trustworthy allocator stats") orelse false;
-     const macos_sdk_path = resolveMacOSSDKPath(b);
-@@ -869,6 +893,18 @@
+     require_video = b.option(bool, "require-video", "Fail when a target's FFmpeg prefix is missing instead of building without video") orelse false;
+@@ -990,6 +1015,19 @@
          .root_module = module,
          .linkage = .dynamic,
      });
@@ -70,14 +83,15 @@
 +                "crt_dir={s}/usr/lib/aarch64-linux-ohos\n" ++
 +                "msvc_lib_dir=\n" ++
 +                "kernel32_lib_dir=\n" ++
-+                "gcc_dir={s}\n",
++                "cc_dir={s}\n" ++
++                "darwin_sdk_dir=\n",
 +            .{ sysroot, sysroot, sysroot, ohos_gcc_dir orelse "" },
 +        ));
 +        shared.setLibCFile(libc_config);
 +    }
-     if (target.result.os.tag == .linux and optimize != .Debug) shared.build_id = .sha1;
-     const static = b.addLibrary(.{
-         // COFF uses .lib for both archives and DLL import libraries.
+     if (target.result.os.tag == .linux and optimize != .debug) shared.build_id = .sha1;
+     // Zig's default DLL entry skips the MinGW CRT startup, so CRT state such as
+     // the DLL atexit table would stay uninitialized. MinGW's strtod registers
 --- /dev/null
 +++ b/packages/native/src/ohos-libc-shim.c
 @@ -0,0 +1,9 @@

@@ -1,6 +1,6 @@
---- a/chunk-bun-qkpm62w1.js
-+++ b/chunk-bun-qkpm62w1.js
-@@ -5520,6 +5520,7 @@
+--- a/chunk-bun-wdetc10w.js
++++ b/chunk-bun-wdetc10w.js
+@@ -5682,6 +5682,7 @@
  var NATIVE_FILE_NAMES = {
    darwin: "libopentui.dylib",
    linux: "libopentui.so",
@@ -8,8 +8,8 @@
    win32: "opentui.dll"
  };
  function getNativeAssetDescriptor(target) {
-@@ -5581,6 +5582,12 @@
-       return (await import("@opentui/core-darwin-arm64")).default;
+@@ -5757,6 +5758,12 @@
+       return (await import("@opentui/core-linux-arm64")).default;
      }
    }
 +  if (process.platform === "openharmony") {
@@ -18,12 +18,12 @@
 +    }
 +    throw new Error(`OpenTUI is not supported on OpenHarmony ${process.arch}`);
 +  }
-   if (process.platform === "linux") {
+   if (process.platform === "win32") {
      if (process.arch === "x64") {
-       if (process.env.OPENTUI_LIBC === "musl") {
---- a/chunk-node-mzgnr3sw.js
-+++ b/chunk-node-mzgnr3sw.js
-@@ -5530,6 +5530,7 @@
+       return (await import("@opentui/core-win32-x64")).default;
+--- a/chunk-node-m8mjyx7h.js
++++ b/chunk-node-m8mjyx7h.js
+@@ -5692,6 +5692,7 @@
  var NATIVE_FILE_NAMES = {
    darwin: "libopentui.dylib",
    linux: "libopentui.so",

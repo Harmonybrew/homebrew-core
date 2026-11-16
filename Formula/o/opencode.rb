@@ -1,10 +1,9 @@
 class Opencode < Formula
   desc "AI coding agent, built for the terminal"
   homepage "https://opencode.ai"
-  url "https://github.com/anomalyco/opencode/archive/refs/tags/v2.2.2.tar.gz"
-  sha256 "79ec279cc850fe8210a8fdca97450d6a8ada136e26883e98cc1b1fe10360a56b"
+  url "https://github.com/anomalyco/opencode/archive/refs/tags/v2.2.7.tar.gz"
+  sha256 "493e29d872f1cd9604ef3de609f0278e093c0f8066719e4166efc6544d16f34d"
   license "MIT"
-  revision 1
 
   livecheck do
     url :stable
@@ -13,11 +12,10 @@ class Opencode < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "44c4b16939499c1538819648f30804f2f1794f2b65aee19cb508cf3ad9621c84"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "35b38ffd827e9cf0c7a8593b828b6e254863b6342fbf47006e56fc8c56696bf0"
   end
 
   depends_on "bun" => :build
-  depends_on "python@3.15" => :build
   depends_on "rust" => :build
   depends_on "zig@0.16" => :build
   depends_on "ripgrep"
@@ -31,18 +29,8 @@ class Opencode < Formula
     depends_on "node" => :build
     depends_on "ohos-sdk-native" => :build
     depends_on "python@3.14" => :build
-  end
-
-  resource "opencode-pty" do
-    url "https://github.com/anomalyco/opencode-pty/archive/refs/tags/v0.3.1.tar.gz"
-    sha256 "101efcfde719cd9ead649d1fc1e1c31a31e89c854bf63b9cd2e977a7661f18a0"
-
-    livecheck do
-      url "https://raw.githubusercontent.com/anomalyco/opencode/refs/tags/v#{LATEST_VERSION}/packages/cli/package.json"
-      strategy :json do |json|
-        json.dig("dependencies", "@opencode-ai/pty")
-      end
-    end
+    # OpenTUI 0.8 requires the Zig 0.17 release line; Ghostty still builds with 0.16.
+    depends_on "zig" => :build
   end
 
   # opencode-pty's build.rs requires a git checkout of the revision in its `ghostty-revision` file
@@ -52,34 +40,19 @@ class Opencode < Formula
     version "ab0b9da9e88fcb4b0533a1854e84628f663930af"
 
     livecheck do
-      url "https://raw.githubusercontent.com/anomalyco/opencode/refs/tags/v#{LATEST_VERSION}/packages/cli/package.json"
+      url "https://raw.githubusercontent.com/anomalyco/opencode/refs/tags/v#{LATEST_VERSION}/packages/process-daemon/ghostty-revision"
       regex(/^(\h{40})$/i)
-      strategy :json do |json, regex|
-        pty_version = json.dig("dependencies", "@opencode-ai/pty")
-        next if pty_version.blank?
-
-        revision_url = "https://raw.githubusercontent.com/anomalyco/opencode-pty/refs/tags/v#{pty_version}/ghostty-revision"
-        ghostty_revision = Homebrew::Livecheck::Strategy.page_content(revision_url)[:content]
-        next if ghostty_revision.blank?
-
-        ghostty_revision[regex, 1]
-      end
     end
   end
 
-  # Ghostty's `translate_c` dependency pins this archive in its build.zig.zon.
-  # Zig fails to fetch it on macOS CI with `HttpHeadersOversize`.
-  resource "aro" do
-    url "https://github.com/vancluever/arocc/archive/ecbc5c799574e0da2758a961b12efa586007f03c.tar.gz"
-    sha256 "aa54487bd727e8fa36744ff0a824dedb2f4ca45f4c2d4d9d2437cf5fd3d0ad1a"
-  end
+  allow_network_access! :test
 
   if OS.ohos?
     # Sources for the npm packages which opencode needs at build time. Their
     # OHOS bindings are built below rather than substituted from a third party.
     resource "opentui" do
-      url "https://github.com/anomalyco/opentui/archive/85339b24a1056b09bc729f488c99d6cfbe3a6125.tar.gz"
-      sha256 "4dce46f0111245f17e8ccc28475d7998e3701b9e09b4c9f351ee92bb9505a46d"
+      url "https://github.com/anomalyco/opentui/archive/9a09079c0c7a.tar.gz"
+      sha256 "215969a66f7ca090405ef47d6ea350c2c11987084c688111d7a78fa9132b22fd"
     end
 
     resource "parcel-watcher" do
@@ -125,15 +98,57 @@ class Opencode < Formula
     patch do
       file "Patches/opencode/0004-allow-local-pty-binary.patch"
     end
+
+    # nix 0.31 no longer makes PollFd Copy; process-daemon 0.5.0 reuses it.
+    patch do
+      file "Patches/opencode/0007-nix-0.31-pollfd.patch"
+    end
+  end
+
+  def fetch
+    (buildpath/"ghostty").install resource("ghostty")
+
+    if OS.ohos?
+      inreplace "ghostty/pkg/simdutf/build.zig",
+                "target.result.abi == .androideabi)",
+                "target.result.abi == .androideabi or target.result.abi == .ohos)"
+      (buildpath/"portable-pty").install resource("portable-pty")
+      inreplace "portable-pty/Cargo.toml", 'version = "0.28"', 'version = "0.31"'
+      inreplace "packages/process-daemon/Cargo.toml" do |s|
+        s.gsub! 'nix = { version = "0.28"', 'nix = { version = "0.31"'
+        s.gsub! 'portable-pty = "0.9.0"', %Q(portable-pty = { path = "#{buildpath}/portable-pty" })
+      end
+    end
+
+    cd "ghostty" do
+      system "zig", "build", "--fetch=all"
+    end
+
+    if OS.ohos?
+      system "cargo", "fetch", "--manifest-path", "packages/process-daemon/Cargo.toml"
+
+      (buildpath/"parcel-watcher").install resource("parcel-watcher")
+      cd "parcel-watcher" do
+        ENV["npm_config_python"] = formula_opt_bin("python@3.14")/"python3.14"
+        system "npm", "install", *std_npm_args(prefix: false, ignore_scripts: true)
+      end
+
+      %w[lightningcss lightningcss-1.32 tailwindcss].each do |name|
+        resource(name).stage do
+          system "cargo", "fetch"
+        end
+      end
+    else
+      system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", "packages/process-daemon/Cargo.toml"
+    end
+
+    system "bun", "install", "--frozen-lockfile"
   end
 
   def install
+    ENV["CARGO_NET_OFFLINE"] = "true" if OS.ohos?
     # Build the persistent PTY helper from source instead of embedding the prebuilt npm binary
-    (buildpath/"ghostty").install resource("ghostty")
     ENV["GHOSTTY_SOURCE_DIR"] = buildpath/"ghostty"
-    cd "ghostty" do
-      system "zig", "fetch", resource("aro").cached_download unless OS.ohos?
-    end
 
     if OS.ohos?
       native_dir = buildpath/"native-addons"
@@ -143,6 +158,7 @@ class Opencode < Formula
       cargo = formula_opt_bin("rust")/"cargo"
       clang_dir = Pathname.glob("#{sdk}/llvm/lib/clang/*/lib/aarch64-linux-ohos").max
       lld = formula_opt_bin("lld@21")/"ld.lld"
+      zig17 = formula_opt_bin("zig")/"zig"
       {
         "ohos-clang"   => sdk/"llvm/bin/aarch64-unknown-linux-ohos-clang",
         "ohos-clang++" => sdk/"llvm/bin/aarch64-unknown-linux-ohos-clang++",
@@ -171,16 +187,15 @@ class Opencode < Formula
         system "patch", "-p1", "-d", ".", "-i", patch_dir/"0006-opentui-native-build.patch"
         system "sh", "packages/native/scripts/prepare-zig-deps.sh"
         cd "packages/native" do
-          system "zig", "build", "-Doptimize=ReleaseFast", "-Dlibrary-target=aarch64-linux-ohos",
+          system zig17, "build", "-Doptimize=ReleaseFast", "-Dlibrary-target=aarch64-linux-ohos",
                  "-Dohos-sysroot=#{sdk/"sysroot"}", "-Dohos-gcc-dir=#{clang_dir}"
         end
         cp "packages/native/lib/aarch64-linux-ohos/libopentui.so", native_dir/"libopentui.so"
       end
 
-      resource("parcel-watcher").stage do
+      cd "parcel-watcher" do
         python = formula_opt_bin("python@3.14")/"python3.14"
         ENV["npm_config_python"] = python
-        system "npm", "install", *std_npm_args(prefix: false, ignore_scripts: true)
         node = formula_opt_prefix("node")
         node_gyp = node/"libexec/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js"
         system node/"bin/node", node_gyp, "rebuild", "--nodedir=#{node}", "--python=#{python}", "--", "-DOS=linux"
@@ -203,24 +218,10 @@ class Opencode < Formula
       end
     end
 
-    if OS.ohos?
-      inreplace "ghostty/pkg/simdutf/build.zig",
-                "target.result.abi == .androideabi)",
-                "target.result.abi == .androideabi or target.result.abi == .ohos)"
-      (buildpath/"portable-pty").install resource("portable-pty")
-      inreplace "portable-pty/Cargo.toml", 'version = "0.28"', 'version = "0.31"'
-    end
+    # Ghostty's build scripts use the Zig 0.16 release line.
+    ENV.prepend_path "PATH", formula_opt_bin("zig@0.16") if OS.ohos?
 
-    resource("opencode-pty").stage do
-      if OS.ohos?
-        inreplace "Cargo.toml" do |s|
-          s.gsub! 'nix = { version = "0.28"', 'nix = { version = "0.31"'
-          s.gsub! 'portable-pty = "0.9.0"', %Q(portable-pty = { path = "#{buildpath}/portable-pty" })
-        end
-        system "cargo", "fetch"
-      end
-      system "cargo", "install", *std_cargo_args(root: buildpath/"opencode-pty")
-    end
+    system "cargo", "install", *std_cargo_args(path: "packages/process-daemon", root: buildpath/"opencode-pty")
     ENV["OPENCODE_PTY_BIN"] = buildpath/"opencode-pty/bin/opencode-pty"
 
     ENV["OPENCODE_VERSION"] = version.to_s
@@ -231,10 +232,8 @@ class Opencode < Formula
     # https://github.com/NixOS/nixpkgs/issues/563241
     inreplace "packages/cli/script/build.ts", "splitting: true,", "splitting: false,"
 
-    system "bun", "install", "--frozen-lockfile"
-
     if OS.ohos?
-      opentui = Pathname.pwd.glob("node_modules/.bun/@opentui+core@0.7.0*/node_modules/@opentui/core").first
+      opentui = Pathname.pwd.glob("node_modules/.bun/@opentui+core@0.8.1*/node_modules/@opentui/core").first
       system "patch", "-p1", "-d", opentui, "-i", patch_dir/"0005-opentui-loader.patch"
 
       opentui_native = Pathname("node_modules/@opentui/core-openharmony-arm64")
@@ -243,7 +242,7 @@ class Opencode < Formula
       (opentui_native/"package.json").write <<~JSON
         {
           "name": "@opentui/core-openharmony-arm64",
-          "version": "0.7.0",
+          "version": "0.8.1",
           "type": "module",
           "main": "index.js",
           "exports": {
