@@ -5,6 +5,10 @@ class Glaze < Formula
   sha256 "55f8a675397c505f9bee6c160e1c26b0085868f185d04d7a7727531fdbff4bd4"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "36b3c0ac0b53add07aba87e932b48f5cff7c85b7859388c1415c47bf8f15a687"
+  end
+
   depends_on "cmake" => [:build, :test]
 
   deny_network_access!
