@@ -6,6 +6,10 @@ class Hub < Formula
   license "MIT"
   head "https://github.com/mislav/hub.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "40e43dc1bbb82a4a2a5f1307c9a6602164201ac5919c64cf9ccd999174d8583d"
+  end
+
   depends_on "go" => :build
 
   uses_from_macos "ruby" => :build
