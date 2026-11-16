@@ -6,7 +6,7 @@ class Skopeo < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fdf1c9f930cca4e9d5f43f959f942c77b9ec213ca2676b933f77788e1d8fb23"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "266838705f295d8653c7d0dd34c7b0d07d4a4b698bce7f29774cba6849ecc794"
   end
 
   depends_on "go" => :build
