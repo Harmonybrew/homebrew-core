@@ -1,13 +1,14 @@
 class Dune < Formula
   desc "Composable build system for OCaml"
   homepage "https://dune.build/"
-  url "https://github.com/ocaml/dune/releases/download/3.24.2/dune-3.24.2.tbz"
-  sha256 "472798691b0216daf538709f0f4703b3617ef24ad0866c9096068baaba4d762a"
+  url "https://github.com/ocaml/dune/releases/download/3.25.0/dune-3.25.0.tbz"
+  sha256 "1d706779fa8405769a1ae667e4baaf4220ed87ec9d8be9d4fea0cf75bd79013b"
   license "MIT"
+  compatibility_version 1
   head "https://github.com/ocaml/dune.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b8c5d0fe5c2141aafebe1d5b2b83300828debeb131a6a0ab4bb01c72c946667"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7777a6195ba6d1f7ce2241fe7e8675a24538b3c3e3aa0a686d2a0f87ac2d4596"
   end
 
   depends_on "bzip2" => :build
