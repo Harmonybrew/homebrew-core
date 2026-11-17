@@ -7,7 +7,7 @@ class Kagent < Formula
   head "https://github.com/kagent-dev/kagent.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7c27b865863d5678421f4f1b4173011a570fd42b48faa8c226ebb5648c16169"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7f54d226a00dab931b8a3b676622629eaaf0d02a2cd1b9aaa39b2d39e785671"
   end
 
   depends_on "go" => :build
