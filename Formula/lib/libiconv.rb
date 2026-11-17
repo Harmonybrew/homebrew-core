@@ -1,16 +1,14 @@
 class Libiconv < Formula
   desc "Conversion library"
   homepage "https://www.gnu.org/software/libiconv/"
-  url "https://ftpmirror.gnu.org/libiconv/libiconv-1.19.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/libiconv/libiconv-1.19.tar.gz"
-  sha256 "88dd96a8c0464eca144fc791ae60cd31cd8ee78321e67397e25fc095c4a19aa6"
+  url "https://ftpmirror.gnu.org/libiconv/libiconv-1.19.1.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/libiconv/libiconv-1.19.1.tar.gz"
+  sha256 "9a06844846d664d7122161700c10a64480d7c7bcead3091925a785b38c91edab"
   license all_of: ["GPL-3.0-or-later", "LGPL-2.0-or-later"]
-  revision 1
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "da61598c13938a5e41dfd0d876ed1be679f4953fc105726c4fe55675b39e8e9f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3d98ba3145e25e35b4e45d154d15cc4093df30a14f753f888d0b40cf0fe7970"
   end
 
   keg_only :provided_by_macos
@@ -32,18 +30,20 @@ class Libiconv < Formula
 
   patch :DATA unless OS.ohos?
 
+  deny_network_access!
+
   def install
     ENV.deparallelize
 
     # Reported at https://savannah.gnu.org/bugs/index.php?66170
-    ENV.append_to_cflags "-Wno-incompatible-function-pointer-types" if DevelopmentTools.clang_build_version >= 1500
+    ENV.append_to_cflags "-Wno-incompatible-function-pointer-types" if DevelopmentTools.clang_build_version >= 1500 || OS.ohos?
 
     args = %W[
       --enable-extra-encodings
       --enable-static
       --docdir=#{doc}
     ]
-    system "./configure", *args, *std_configure_args
+    system "./configure", *args, *std_configure_args unless OS.ohos?
 
     make_args = %W[
       CFLAGS=#{ENV.cflags}
@@ -51,7 +51,12 @@ class Libiconv < Formula
       ACLOCAL=aclocal
       AUTOMAKE=automake
     ]
-    system "make", "-f", "Makefile.devel", *make_args
+    # Makefile.devel regenerates configure and srclib/Makefile.in. Run it before
+    # configure so the generated Makefiles include all substitutions emitted by
+    # the installed automake.
+    system "make", "-f", "Makefile.devel", *make_args 
+    system "./configure", *args, *std_configure_args if OS.ohos?
+
     system "make", "install"
   end
 
