@@ -1,0 +1,24 @@
+--- a/libltdl/libltdl/lt__argz_.h
++++ b/libltdl/libltdl/lt__argz_.h
+@@ -33,9 +33,18 @@
+ #define LT__ARGZ_H 1
+ 
+ #include <stdlib.h>
+-#define __need_error_t
+-#include <errno.h>
+-#include <sys/types.h>
++#if defined __OHOS__
++#  include <errno.h>
++#  include <sys/types.h>
++/* musl libc does not provide glibc's error_t type. */
++#  if !defined __error_t_defined && !defined error_t
++typedef int error_t;
++#  endif
++#else
++#  define __need_error_t
++#  include <errno.h>
++#  include <sys/types.h>
++#endif
+ 
+ #if defined LTDL
+ #  include "lt__glibc.h"
