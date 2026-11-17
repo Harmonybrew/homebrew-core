@@ -1,0 +1,41 @@
+--- a/Lib/multiprocessing/util.py
++++ b/Lib/multiprocessing/util.py
+@@ -189,6 +189,24 @@
+         current_process._config['tempdir'] = None
+ 
+ 
++def _has_usable_unix_socket_dir(path):
++    if not os.path.isdir(path):
++        return False
++    import socket
++    name = os.path.join(path, f".pymp-probe-{os.getpid()}-{os.urandom(4).hex()}")
++    try:
++        with socket.socket(socket.AF_UNIX) as sock:
++            sock.bind(name)
++        return True
++    except OSError:
++        return False
++    finally:
++        try:
++            os.unlink(name)
++        except OSError:
++            pass
++
++
+ def _get_base_temp_dir(tempfile):
+     """Get a temporary directory where socket files will be created.
+ 
+@@ -196,6 +214,13 @@
+     """
+     if os.name == 'nt':
+         return None
++    # OpenHarmony: hmdfs-backed TMPDIR cannot hold Unix domain socket files.
++    # Use the app sandbox directories on hmfs instead.
++    for path in ("/data/storage/el2/base/cache",
++                 "/data/storage/el2/base/files"):
++        if _has_usable_unix_socket_dir(path):
++            return path
++    raise OSError("no usable app sandbox directory for multiprocessing sockets")
+     # Most of the time, the default temporary directory is /tmp. As such,
+     # the path length of listener sockets files does not exceed SUN_PATH_MAX.
+     #
