@@ -1,55 +1,21 @@
---- a/lib/chunkio/src/cio_utils.c	2026-10-29 20:51:16.699801880 +0000
-+++ b/lib/chunkio/src/cio_utils.c	2026-10-29 20:51:16.760802880 +0000
-@@ -25,7 +25,9 @@
- #include <sys/stat.h>
+--- a/lib/chunkio/src/cio_utils.c
++++ b/lib/chunkio/src/cio_utils.c
+@@ -26,7 +26,8 @@
  #include <fcntl.h>
  #include <errno.h>
--#ifndef _MSC_VER
-+#if defined(__OHOS__)
-+#include <ftw.h>
-+#elif !defined(_MSC_VER)
+ #include <chunkio/cio_info.h>
+-#if defined(CIO_HAVE_BACKEND_FILESYSTEM) && defined(__EMSCRIPTEN__)
++#if defined(CIO_HAVE_BACKEND_FILESYSTEM) && \
++    (defined(__EMSCRIPTEN__) || defined(__OHOS__))
+ #include <ftw.h>
+ #elif defined(CIO_HAVE_BACKEND_FILESYSTEM) && !defined(_WIN32)
  #include <fts.h>
- #endif
- 
-@@ -34,7 +36,40 @@
- #include <chunkio/chunkio.h>
- #include <chunkio/cio_log.h>
- 
--#ifndef _MSC_VER
-+#if defined(__OHOS__)
-+/*
-+ * OpenHarmony's musl-based libc does not provide <fts.h>.  Use the POSIX
-+ * nftw() interface instead; FTW_DEPTH gives the post-order traversal that
-+ * recursive deletion needs.
-+ */
-+static int cio_utils_remove_entry(const char *path,
-+                                  const struct stat *sb,
-+                                  int type,
-+                                  struct FTW *ftw)
-+{
-+    (void) sb;
-+    (void) type;
-+    (void) ftw;
-+
-+    if (remove(path) < 0) {
-+        fprintf(stderr, "%s: Failed to remove: %s\n", path, strerror(errno));
-+        return -1;
-+    }
-+
-+    return 0;
-+}
-+
-+int cio_utils_recursive_delete(const char *dir)
-+{
-+    struct stat st;
-+
-+    if (stat(dir, &st) == -1) {
-+        return -1;
-+    }
-+
-+    return nftw(dir, cio_utils_remove_entry, 16, FTW_PHYS | FTW_DEPTH);
-+}
-+#elif !defined(_MSC_VER)
- /*
-  * Taken from StackOverflow:
-  *
+@@ -43,7 +44,7 @@
+     errno = ENOSYS;
+     return CIO_ERROR;
+ }
+-#elif defined(__EMSCRIPTEN__)
++#elif defined(__EMSCRIPTEN__) || defined(__OHOS__)
+ static int cio_utils_remove_entry(const char *path, const struct stat *st,
+                                   int type, struct FTW *walk)
+ {

@@ -1,8 +1,8 @@
 class FluentBit < Formula
   desc "Fast and Lightweight Logs and Metrics processor"
   homepage "https://fluentbit.io"
-  url "https://github.com/fluent/fluent-bit/archive/refs/tags/v5.1.5.tar.gz"
-  sha256 "de18660c0d8b077289d29cec6da6d8956b212b4ce75a58e2debe9be78286c621"
+  url "https://github.com/fluent/fluent-bit/archive/refs/tags/v5.2.0.tar.gz"
+  sha256 "7f1b92ed09e43c33d8c572bc1643ad0e797f129286468faf85ac56beed6cccad"
   license "Apache-2.0"
   head "https://github.com/fluent/fluent-bit.git", branch: "master"
 
@@ -12,7 +12,7 @@ class FluentBit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "799ecd16e68664d774c553ff1502a0f5d254fb8404849b4291f89fbfc1f06a66"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8783541f2c7a21540c967b6a95b3f0c3b366b2c80edea7b4b6ba1a5574780492"
   end
 
   depends_on "bison" => :build
