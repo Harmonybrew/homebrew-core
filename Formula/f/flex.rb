@@ -1,23 +1,13 @@
 class Flex < Formula
   desc "Fast Lexical Analyzer, generates Scanners (tokenizers)"
   homepage "https://github.com/westes/flex"
+  url "https://github.com/westes/flex/releases/download/v2.6.9/flex-2.6.9.tar.gz"
+  sha256 "08bcef9017db7522465360626341a2eecf1268b930e9be41d9f1e0e254b55beb"
   license "BSD-2-Clause"
-  revision 3
-
-  stable do
-    url "https://github.com/westes/flex/releases/download/v2.6.4/flex-2.6.4.tar.gz"
-    sha256 "e87aae032bf07c26f85ac0ed3250998c37621d95f8bd748b31f15b33c45ee995"
-
-    # Fix -flat_namespace being used on Big Sur and later.
-    patch do
-      url "https://raw.githubusercontent.com/Homebrew/homebrew-core/1cf441a0/Patches/libtool/configure-big_sur.diff"
-      sha256 "35acd6aebc19843f1a2b3a63e880baceb0f5278ab1ace661e57a502d9d78c93c"
-    end
-  end
+  compatibility_version 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "78df1c5477d2e213f39bbe8895deeba7dbe5cd773205b2c22b8c95e82485aa38"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "879b01863b7cb18018bb1f9ae20cb86953c7cf98261f7258e3a3687e3df67a41"
   end
 
   head do
@@ -46,6 +36,8 @@ class Flex < Formula
   on_macos do
     depends_on "gettext"
   end
+
+  deny_network_access!
 
   def install
     if build.head?
