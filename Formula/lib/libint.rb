@@ -8,7 +8,7 @@ class Libint < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ebd0be2912d3fb02732d5e2c2bc3b6002083fe7ae4f8f0a875a12d9dddca2715"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "096b65efe54f41a444b3f4503a2d840950a609c720b4c420537480d5361c68be"
   end
 
   depends_on "cmake" => :build
