@@ -6,6 +6,10 @@ class Autobrr < Formula
   license "GPL-2.0-or-later"
   head "https://github.com/autobrr/autobrr.git", branch: "develop"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd33c29855c5956463444ea29a9519f45519f0f3e991fa28faf870fa7270580c"
+  end
+
   depends_on "go" => :build
   depends_on "node" => :build
   depends_on "pnpm" => :build
