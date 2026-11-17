@@ -8,6 +8,10 @@ class Beets < Formula
   license "MIT"
   head "https://github.com/beetbox/beets.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ff0865b77a3465974abc5573656aa91ebfb25cfc6c9c7d8b5e52ed3f3bb141b"
+  end
+
   depends_on "cython" => :build
   depends_on "python-setuptools" => :build
   depends_on "rust" => :build # for jellyfish
