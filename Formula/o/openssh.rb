@@ -14,7 +14,7 @@ class Openssh < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0120843d1fcbf53162a8a09583314e77b291b127750aa43116fa4a52479c9141"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3749cb39d897ba5dfe4393d3d766d33a0150d5a4cdc9048c8a85d290d10fb566"
   end
 
   # Please don't resubmit the keychain patch option. It will never be accepted.
