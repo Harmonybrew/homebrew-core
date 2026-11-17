@@ -6,6 +6,10 @@ class Btop < Formula
   license "Apache-2.0"
   head "https://github.com/aristocratos/btop.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "591099cc348c8ec7e51047f7606d5eb00505a08dcc2fa8097bff66e65b617ca3"
+  end
+
   depends_on "lowdown" => :build
 
   if OS.ohos?
