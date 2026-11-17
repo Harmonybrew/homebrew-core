@@ -4,7 +4,7 @@ class Ghc < Formula
   url "https://downloads.haskell.org/~ghc/9.14.1/ghc-9.14.1-src.tar.xz"
   sha256 "2a83779c9af86554a3289f2787a38d6aa83d00d136aa9f920361dd693c101e77"
   license "BSD-3-Clause"
-  revision 2
+  revision 3
   head "https://gitlab.haskell.org/ghc/ghc.git", branch: "master"
 
   livecheck do
@@ -16,12 +16,13 @@ class Ghc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef8cea25f6cf190e82dec981d6e27a95f8fecc177bd5b5450b053e597a43e029"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "604c072f36b5986751c0683ea735c2ddb31dd6901ff557762932968f21f92e41"
   end
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
-  depends_on "python@3.14" => :build
+  depends_on "ohos-sdk-native" => :build if OS.ohos?
+  depends_on "python@3.15" => :build
   depends_on "sphinx-doc" => :build
   depends_on "xz" => :build
   depends_on "gmp"
@@ -57,20 +58,33 @@ class Ghc < Formula
     end
     on_linux do
       on_arm do
-        if OS.ohos?
-          # OpenHarmony is musl-based, so upstream's glibc (deb10) bootstrap
-          # binary cannot run here; use the OHOS build instead.
-          url "https://github.com/Harmonybrew/ohos-ghc/releases/download/9.12.2/ghc-9.12.2-ohos-arm64.tar.gz"
-          sha256 "5e85fee0e4e918438271c499734ba4c6d8396d0ebd357d3ed126f2c7437470e0"
-        else
-          url "https://downloads.haskell.org/~ghc/9.12.2/ghc-9.12.2-aarch64-deb10-linux.tar.xz"
-          sha256 "6048eae62ede069459398fa6f2e92ab9719e1b83e93a9014e6a410c54ed2755f"
-        end
+        url "https://downloads.haskell.org/~ghc/9.12.2/ghc-9.12.2-aarch64-deb10-linux.tar.xz"
+        sha256 "6048eae62ede069459398fa6f2e92ab9719e1b83e93a9014e6a410c54ed2755f"
       end
       on_intel do
         url "https://downloads.haskell.org/~ghc/9.12.2/ghc-9.12.2-x86_64-ubuntu20_04-linux.tar.xz"
         sha256 "0cffff0a74131465bb5d1447400ea46080a10e3cd46d6c9559aa6f2a6a7537ac"
       end
+    end
+  end
+
+  if OS.ohos?
+    # OHOS is musl-based, so the upstream glibc bootstrap cannot run on the
+    # host. Build the OHOS-targeting bootstrap compiler in a build-local
+    # Ubuntu chroot instead of downloading a GHC compiled by another project.
+    resource "ohos-bootstrap-source" do
+      url "https://downloads.haskell.org/~ghc/9.12.2/ghc-9.12.2-src.tar.xz"
+      sha256 "0e49cd5dde43f348c5716e5de9a5d7a0f8d68d945dc41cf75dfdefe65084f933"
+    end
+
+    resource "ohos-bootstrap-ghc" do
+      url "https://downloads.haskell.org/~ghc/9.10.1/ghc-9.10.1-aarch64-deb10-linux.tar.xz"
+      sha256 "e6df50e62b696e3a8b759670fc79207ccc26e88a79a047561ca1ccb8846157dd"
+    end
+
+    resource "ubuntu-base" do
+      url "https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.5-base-arm64.tar.gz"
+      sha256 "a91d5a93010193712d346d761372b7c9db6dfcf093893161c64ca107f05914f2"
     end
   end
 
@@ -107,52 +121,36 @@ class Ghc < Formula
     # The OHOS port needs config.guess/config.sub to recognise the `ohos`
     # libc/kernel triple; this patch is Harmonybrew-only.
     patch do
-      file "Patches/ghc/0001-support-ohos.patch"
+      file "Patches/ghc/ghc-9.14.1-ohos.patch"
     end
   end
 
   def install
-    if OS.ohos?
-      # OpenHarmony (OHOS) SDK bundles the LLVM toolchain.
-      # To ensure end-users can seamlessly compile Haskell programs on OHOS,
-      # hardcode C/C++ compilers and linkers to native LLVM commands (clang/lld).
-      # This prevents GHC from searching for non-existent system-wide `cc` or `ld`.
-      ENV["CC"] = ENV["ac_cv_path_CC"] = "clang"
-      ENV["CXX"] = ENV["ac_cv_path_CXX"] = "clang++"
-      ENV["LD"] = ENV["MergeObjsCmd"] = "ld.lld"
-      ENV["AR"] = "llvm-ar"
-      ENV["RANLIB"] = "llvm-ranlib"
-      ENV["PYTHON"] = python3
-    else
-      # ENV.cc and ENV.cxx return specific compiler versions on Ubuntu, e.g.
-      # gcc-11 and g++-11 on Ubuntu 22.04. Using such values effectively causes
-      # the bottle (binary package) to only run on systems where gcc-11 and g++-11
-      # binaries are available. This breaks on many systems including Arch Linux,
-      # Fedora and Ubuntu 24.04, as they provide g** but not g**-11 specifically.
-      #
-      # The workaround here is to hard-code both CC and CXX on Linux.
-      ENV["CC"] = ENV["ac_cv_path_CC"] = OS.linux? ? "cc" : ENV.cc
-      ENV["CXX"] = ENV["ac_cv_path_CXX"] = OS.linux? ? "c++" : ENV.cxx
-      ENV["LD"] = ENV["MergeObjsCmd"] = "ld"
-      ENV["PYTHON"] = python3
-    end
+    # ENV.cc and ENV.cxx return specific compiler versions on Ubuntu, e.g.
+    # gcc-11 and g++-11 on Ubuntu 22.04. Using such values effectively causes
+    # the bottle (binary package) to only run on systems where gcc-11 and g++-11
+    # binaries are available. This breaks on many systems including Arch Linux,
+    # Fedora and Ubuntu 24.04, as they provide g** but not g**-11 specifically.
+    #
+    # The workaround here is to hard-code both CC and CXX on Linux.
+    ENV["CC"] = ENV["ac_cv_path_CC"] = OS.linux? ? "cc" : ENV.cc
+    ENV["CXX"] = ENV["ac_cv_path_CXX"] = OS.linux? ? "c++" : ENV.cxx
+    ENV["LD"] = ENV["MergeObjsCmd"] = "ld"
+    ENV["PYTHON"] = python3
 
-    binary = buildpath/"binary"
+    binary = OS.ohos? ? install_ohos_bootstrap : buildpath/"binary"
     args = %W[
       --with-gmp-includes=#{formula_opt_include("gmp")}
       --with-gmp-libraries=#{formula_opt_lib("gmp")}
     ]
-    resource("binary").stage do
-      if OS.ohos?
-        # The OHOS GHC bindist is a ready-to-use tree; install it as-is.
-        binary.install Dir["*"]
-      else
+    unless OS.ohos?
+      resource("binary").stage do
         system "./configure", "--prefix=#{binary}", *args
         ENV.deparallelize { system "make", "install" }
       end
+      ENV.prepend_path "PATH", binary/"bin"
     end
 
-    ENV.prepend_path "PATH", binary/"bin"
     resource("cabal-install").stage { (binary/"bin").install "cabal" }
     system "cabal", "v2-update"
     if build.head?
@@ -165,9 +163,12 @@ class Ghc < Formula
       args << "--with-ffi-libraries=#{MacOS.sdk_path}/usr/lib"
       args << "--with-ffi-includes=#{MacOS.sdk_path}/usr/include/ffi"
     elsif OS.ohos?
-      # OpenHarmony links GHC against the Homebrew-provided libffi.
-      args << "--with-ffi-libraries=#{Formula["libffi"].opt_lib}"
-      args << "--with-ffi-includes=#{Formula["libffi"].opt_include}"
+      # OpenHarmony links GHC against the Homebrew-provided libffi and
+      # ncurses. The latter is required by the in-tree terminfo package.
+      args << "--with-ffi-libraries=#{formula_opt_lib("libffi")}"
+      args << "--with-ffi-includes=#{formula_opt_include("libffi")}"
+      args << "--with-curses-libraries=#{formula_opt_lib("ncurses")}"
+      args << "--with-curses-includes=#{formula_opt_include("ncurses")}"
     end
 
     if OS.ohos?
@@ -186,6 +187,8 @@ class Ghc < Formula
       --docs=no-sphinx-html
       --docs=no-sphinx-pdfs
     ]
+    # Libraries dynamically loaded by the GHC runtime need RTS symbols in the global namespace.
+    hadrian_args << "*.rts.ghc.link.opts += -optl-Wl,-z,global" if OS.ohos?
     # Build PIC so static libraries can be used to build PIE in dependents. This is the default on ARM:
     # https://gitlab.haskell.org/ghc/ghc/-/blob/ghc-9.14.1-release/compiler/GHC/Driver/DynFlags.hs#L1275-1300
     hadrian_args << "*.*.ghc.*.opts += -fPIC -fexternal-dynamic-refs" if OS.linux? && !Hardware::CPU.arm?
@@ -199,79 +202,284 @@ class Ghc < Formula
     (ghc_libdir/"lib/package.conf.d/package.cache.lock").unlink
 
     if OS.ohos?
-      # OpenHarmony musl uses namespace isolation: when GHC's dynamic linker
-      # dlopen()s a Haskell-compiled .so at compile time (e.g. for Template
-      # Haskell or cross-module optimization), the newly loaded library cannot
-      # find RTS symbols (like stg_gc_unbx_r1) from the already-loaded
-      # libHSrts.so because musl does NOT share symbols across library
-      # boundaries by default.
-      #
-      # The fix is to set DF_1_GLOBAL in DT_FLAGS_1 on every libHSrts*.so,
-      # which tells the musl dynamic linker to place their symbols in the
-      # global symbol namespace, making them visible to subsequently
-      # dlopen()'d libraries. Without this, building any non-trivial Haskell
-      # package (e.g. directory-ospath-streaming via cabal-install) fails with
-      # "Error relocating ... stg_gc_unbx_r1: symbol not found".
-      rts_script = buildpath/"elf_patch_rts_global.py"
-      rts_script.write <<~PYTHON
-        import struct, sys
+      # Ensure programs produced by the installed compiler can find the
+      # shared libraries used by the target RTS and core packages.
+      runtime_rpaths = %w[gmp libffi ncurses].map do |dependency|
+        "-Wl,-rpath,#{formula_opt_lib(dependency)}"
+      end.join(" ")
+      inreplace ghc_libdir/"lib/settings",
+                "-Wl,--no-as-needed",
+                "#{runtime_rpaths} -Wl,--no-as-needed"
+    end
+  end
 
-        def patch_elf(so_path):
-            with open(so_path, "r+b") as f:
-                data = bytearray(f.read())
+  def install_ohos_bootstrap
+    chroot_dir = buildpath/"ohos-bootstrap-chroot"
+    chroot_dir.mkpath
 
-                # 64-bit ELF only
-                if data[4] != 2:
-                    return False
+    resource("ubuntu-base").stage do
+      cp_r Pathname.pwd.children, chroot_dir, dereference_root: false
+    end
 
-                shoff = struct.unpack_from("<Q", data, 0x28)[0]
-                shentsize = struct.unpack_from("<H", data, 0x3A)[0]
-                shnum = struct.unpack_from("<H", data, 0x3C)[0]
-                shstrndx = struct.unpack_from("<H", data, 0x3E)[0]
+    # Ubuntu base does not ship device nodes. They are needed by apt and the
+    # bootstrap GHC, and this mirrors the build-local chroot setup used by glibc.
+    dev_dir = chroot_dir/"dev"
+    dev_dir.mkpath
+    {
+      "null"    => [1, 3],
+      "zero"    => [1, 5],
+      "full"    => [1, 7],
+      "random"  => [1, 8],
+      "urandom" => [1, 9],
+    }.each do |name, (major, minor)|
+      system "mknod", "-m", "666", (dev_dir/name).to_s, "c", major.to_s, minor.to_s
+    end
 
-                shstrtab_off = shoff + shstrndx * shentsize
-                shstrtab_sh_offset = struct.unpack_from("<Q", data, shstrtab_off + 0x18)[0]
+    resolv_conf = chroot_dir/"etc/resolv.conf"
+    rm resolv_conf if resolv_conf.exist? || resolv_conf.symlink?
+    resolv_conf.write(File.exist?("/etc/resolv.conf") ? File.read("/etc/resolv.conf") : "nameserver 8.8.8.8\n")
+    chmod 01777, chroot_dir/"tmp"
 
-                for i in range(shnum):
-                    sh_off = shoff + i * shentsize
-                    sh_name = struct.unpack_from("<I", data, sh_off)[0]
-                    name = data[shstrtab_sh_offset + sh_name:].split(b"\\0")[0].decode()
+    source_dir = buildpath/"ohos-bootstrap-source"
+    resource("ohos-bootstrap-source").stage do
+      source_dir.install Dir["*"]
+    end
+    system "patch", "--batch", "-d", source_dir, "-p1", "-i",
+           tap.path/"Patches/ghc/ghc-9.12.2-bootstrap.patch"
 
-                    if name == ".dynamic":
-                        dyn_offset = struct.unpack_from("<Q", data, sh_off + 0x18)[0]
-                        dyn_size = struct.unpack_from("<Q", data, sh_off + 0x20)[0]
-                        n_entries = dyn_size // 16
+    chroot_build = chroot_dir/"build"
+    chroot_build.mkpath
+    cp_r source_dir.children, chroot_build
 
-                        patched = False
-                        for j in range(n_entries):
-                            entry_off = dyn_offset + j * 16
-                            d_tag = struct.unpack_from("<q", data, entry_off)[0]
-                            if d_tag == 0x6ffffffb:  # DT_FLAGS_1
-                                d_val = struct.unpack_from("<Q", data, entry_off + 8)[0]
-                                d_val |= 0x2  # DF_1_GLOBAL
-                                struct.pack_into("<Q", data, entry_off + 8, d_val)
-                                patched = True
-                                break
-                        if patched:
-                            f.seek(0)
-                            f.truncate()
-                            f.write(data)
-                            return True
-                        break
-                return False
+    resource("ohos-bootstrap-ghc").stage do
+      (chroot_dir/"bootstrap-ghc").install Dir["*"]
+    end
+    ghc = chroot_dir/"bootstrap-ghc/bin/ghc-9.10.1"
+    mv ghc, Pathname.new("#{ghc}.real")
+    ghc.write <<~SH
+      #!/bin/bash
+      exec /bootstrap-ghc/bin/ghc-9.10.1.real -B/bootstrap-ghc/lib "$@"
+    SH
+    chmod 0755, ghc
 
-        if __name__ == "__main__":
-            so_path = sys.argv[1]
-            ok = patch_elf(so_path)
-            sys.exit(0 if ok else 1)
-      PYTHON
+    ghc_pkg = chroot_dir/"bootstrap-ghc/bin/ghc-pkg-9.10.1"
+    mv ghc_pkg, Pathname.new("#{ghc_pkg}.real")
+    ghc_pkg.write <<~SH
+      #!/bin/bash
+      exec /bootstrap-ghc/bin/ghc-pkg-9.10.1.real \
+        --global-package-db=/bootstrap-ghc/lib/package.conf.d \
+        --no-user-package-db "$@"
+    SH
+    chmod 0755, ghc_pkg
 
-      rts_glob = "#{ghc_libdir}/lib/*/libHSrts*.so"
-      Pathname.glob(rts_glob).each do |so|
-        ohai "Adding DF_1_GLOBAL to #{so.basename}"
-        system "python3", rts_script.to_s, so.to_s
+    hsc2hs = chroot_dir/"bootstrap-ghc/bin/hsc2hs-ghc-9.10.1"
+    mv hsc2hs, Pathname.new("#{hsc2hs}.real")
+    hsc2hs.write <<~SH
+      #!/bin/bash
+      exec /bootstrap-ghc/bin/hsc2hs-ghc-9.10.1.real \
+        --template=/bootstrap-ghc/lib/template-hsc.h "$@"
+    SH
+    chmod 0755, hsc2hs
+
+    ohos_sdk = formula_opt_prefix("ohos-sdk-native")
+    chroot_sdk = chroot_dir/"ohos-sdk"
+    chroot_sdk.mkpath
+    %w[llvm sysroot build build-tools].each do |component|
+      cp_r ohos_sdk/component, chroot_sdk if (ohos_sdk/component).exist?
+    end
+
+    # The SDK compiler is a musl executable. Keep it runnable alongside the
+    # glibc Ubuntu userland. The SDK's lld needs its bundled libraries, which
+    # cannot be resolved through $ORIGIN in a chroot without /proc.
+    chroot_lib = chroot_dir/"lib"
+    chroot_lib.mkpath
+    cp Pathname.new("/lib/ld-musl-aarch64.so.1"), chroot_lib/"ld-musl-aarch64.so.1"
+    ln_s "ld-musl-aarch64.so.1", chroot_lib/"libc.so"
+    sdk_llvm_bin = chroot_sdk/"llvm/bin"
+    rm sdk_llvm_bin/"ld.lld"
+    (sdk_llvm_bin/"ld.lld").write <<~SH
+      #!/bin/bash
+      export LD_LIBRARY_PATH=/ohos-sdk/llvm/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+      exec -a "$0" /ohos-sdk/llvm/bin/lld --code-sign "$@"
+    SH
+    chmod 0755, sdk_llvm_bin/"ld.lld"
+
+    deps_dir = chroot_dir/"deps"
+    (deps_dir/"gmp").mkpath
+    (deps_dir/"libffi").mkpath
+    cp_r formula_opt_prefix("gmp").children, deps_dir/"gmp"
+    cp_r formula_opt_prefix("libffi").children, deps_dir/"libffi"
+
+    build_script = chroot_dir/"build-ohos-bootstrap.sh"
+    build_script.write <<~SH
+      set -eu
+      export HOME=/root
+      export LANG=C.UTF-8
+      export LC_ALL=C.UTF-8
+      export DEBIAN_FRONTEND=noninteractive
+      export PATH=/bootstrap-ghc/bin:/ohos-sdk/llvm/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+      # The chroot has no /proc, so glibc cannot expand the bootstrap GHC's
+      # $ORIGIN-relative RUNPATH. Point it at its bundled package libraries.
+      export LD_LIBRARY_PATH=/bootstrap-ghc/lib/aarch64-linux-ghc-9.10.1
+
+      apt-get update
+      apt-get install -y --no-install-recommends \
+        autoconf \
+        automake \
+        binutils-gold \
+        build-essential \
+        ca-certificates \
+        curl \
+        libffi-dev \
+        libgmp-dev \
+        libtinfo6 \
+        libtool \
+        python3 \
+        tar \
+        xz-utils
+
+      sdk_bin=/ohos-sdk/llvm/bin
+      export CC="$sdk_bin/aarch64-unknown-linux-ohos-clang"
+      export CXX="$sdk_bin/aarch64-unknown-linux-ohos-clang++"
+      export CPP="$CC -E"
+      export LD="$sdk_bin/ld.lld"
+      export AR="$sdk_bin/llvm-ar"
+      export AS="$sdk_bin/llvm-as"
+      export NM="$sdk_bin/llvm-nm"
+      export RANLIB="$sdk_bin/llvm-ranlib"
+      export STRIP="$sdk_bin/llvm-strip"
+      export OBJCOPY="$sdk_bin/llvm-objcopy"
+      export OBJDUMP="$sdk_bin/llvm-objdump"
+
+      cd /build
+      if grep -q '^FP_CC_SUPPORTS_TARGET' configure.ac; then
+        echo "OHOS bootstrap configure.ac was not patched" >&2
+        exit 1
+      fi
+      python3 boot.source
+      if grep -q 'supports --target' configure; then
+        echo "OHOS bootstrap configure still probes --target" >&2
+        exit 1
+      fi
+      chmod 0755 configure
+
+      CrossCompiling=YES \
+      GHC=/bootstrap-ghc/bin/ghc \
+      ./configure \
+        --target=aarch64-unknown-linux-ohos \
+        --disable-numa \
+        --with-gmp-includes=/deps/gmp/include \
+        --with-gmp-libraries=/deps/gmp/lib \
+        --with-system-libffi \
+        --with-ffi-includes=/deps/libffi/include \
+        --with-ffi-libraries=/deps/libffi/lib
+
+      python3 hadrian/bootstrap/bootstrap.py \
+        -w /bootstrap-ghc/bin/ghc \
+        -d hadrian/bootstrap/plan-bootstrap-9_10_1.json
+
+      hadrian_bin=_build/bin/hadrian
+      if [ ! -x "$hadrian_bin" ]; then
+        hadrian_bin="$(find _build -type f -name hadrian -perm -111 | head -n 1)"
+      fi
+      test -x "$hadrian_bin"
+
+      # The first pass builds Stage0 with the bootstrap compiler. It stops
+      # when Stage1 switches to the in-tree compiler, because the chroot has no
+      # /proc/self/exe for the compiler to discover its top directory. Resume
+      # the same target with an explicit top directory.
+      set +e
+      "$hadrian_bin" \
+        -j#{ENV.make_jobs} \
+        --flavour=quick \
+        stage3:exe:ghc-bin \
+        stage3:exe:ghc-pkg \
+        stage3:exe:hsc2hs \
+        stage3:exe:hp2ps \
+        stage3:exe:unlit
+      first_status=$?
+      set -e
+      stage0_ghc=_build/stage0/bin/aarch64-unknown-linux-ohos-ghc
+      if [ ! -x "$stage0_ghc" ]; then
+        if [ -f _build/stage0/libraries/time/build/config.log ]; then
+          tail -80 _build/stage0/libraries/time/build/config.log
+        fi
+        exit "$first_status"
+      fi
+
+      export _GHC_TOP_DIR=/build/_build/stage0/lib
+      "$hadrian_bin" \
+        -j#{ENV.make_jobs} \
+        --flavour=quick \
+        stage3:exe:ghc-bin \
+        stage3:exe:ghc-pkg \
+        stage3:exe:hsc2hs \
+        stage3:exe:hp2ps \
+        stage3:exe:unlit
+    SH
+    chmod 0755, build_script
+
+    system "chroot", chroot_dir.to_s, "/usr/bin/env", "-i",
+           "HOME=/root", "LANG=C.UTF-8", "/bin/sh", "/build-ohos-bootstrap.sh"
+
+    stage2_dir = chroot_build/"_build/stage2"
+    odie "The OHOS bootstrap build did not produce stage2" unless (stage2_dir/"bin").directory?
+
+    seed_dir = buildpath/"ohos-bootstrap"
+    (seed_dir/"bin").mkpath
+    (seed_dir/"lib").mkpath
+    (seed_dir/"share").mkpath
+    cp_r (stage2_dir/"bin").children, seed_dir/"bin"
+    cp_r (stage2_dir/"lib").children, seed_dir/"lib"
+    cp_r (stage2_dir/"share").children, seed_dir/"share" if (stage2_dir/"share").directory?
+    (seed_dir/"version").write "9.12.2\n"
+
+    triple = "aarch64-unknown-linux-ohos"
+    Dir.glob("#{seed_dir}/bin/*").each do |file|
+      next unless file.end_with?(".hi", ".o")
+
+      rm file
+    end
+    Dir.glob("#{seed_dir}/bin/#{triple}-*").each do |file|
+      basename = File.basename(file)
+      executable = basename.delete_prefix("#{triple}-")
+      ln_s basename, seed_dir/"bin/#{executable}"
+    end
+
+    settings = seed_dir/"lib/settings"
+    package_confs = Pathname.glob(seed_dir/"lib/package.conf.d/*.conf")
+
+    # Rewrite chroot-only paths after copying the seed out of the chroot.
+    # GHC records the target C-- preprocessor in `settings`, so failing to
+    # relocate `/ohos-sdk` makes the final build's configure step fail.
+    replacements = {
+      (chroot_build/"_build/stage2").to_s => seed_dir.to_s,
+      "/build/_build/stage2"              => seed_dir.to_s,
+      (deps_dir/"gmp").to_s               => formula_opt_prefix("gmp").to_s,
+      "/deps/gmp"                         => formula_opt_prefix("gmp").to_s,
+      (deps_dir/"libffi").to_s            => formula_opt_prefix("libffi").to_s,
+      "/deps/libffi"                      => formula_opt_prefix("libffi").to_s,
+      chroot_sdk.to_s                     => ohos_sdk.to_s,
+      "/ohos-sdk"                         => ohos_sdk.to_s,
+    }
+    replacement_pattern = Regexp.union(replacements.keys.sort_by { |path| -path.length })
+    ([settings] + package_confs).each do |file|
+      inreplace(file) do |s|
+        s.inreplace_string = s.inreplace_string.gsub(replacement_pattern, replacements)
       end
     end
+    rm seed_dir/"lib/package.conf.d/package.cache" if (seed_dir/"lib/package.conf.d/package.cache").exist?
+    rm seed_dir/"lib/package.conf.d/package.cache.lock" if (seed_dir/"lib/package.conf.d/package.cache.lock").exist?
+    ENV.prepend_path "LD_LIBRARY_PATH", formula_opt_lib("gmp")
+    ENV.prepend_path "LD_LIBRARY_PATH", formula_opt_lib("libffi")
+    system seed_dir/"bin/#{triple}-ghc-pkg",
+           "--package-db=#{seed_dir}/lib/package.conf.d", "recache"
+    seed_version = Utils.safe_popen_read(seed_dir/"bin/ghc", "--numeric-version").strip
+    odie "Unexpected OHOS bootstrap GHC version: #{seed_version}" if seed_version != "9.12.2"
+
+    ENV.prepend_path "PATH", seed_dir/"bin"
+    seed_dir
   end
 
   post_install_steps do
