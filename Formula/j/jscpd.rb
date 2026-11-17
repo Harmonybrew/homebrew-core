@@ -6,7 +6,7 @@ class Jscpd < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c764b7155bc0eae0173f64663efb4056118e26304a83144490d835cbb5481295"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26b72b81797aad27ffc42bb6a7918661c197d151f7caddbe0e375f8312c75776"
   end
 
   depends_on "rust" => :build
