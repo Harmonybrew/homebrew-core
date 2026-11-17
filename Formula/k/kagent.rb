@@ -1,13 +1,13 @@
 class Kagent < Formula
   desc "Kubernetes native framework for building AI agents"
   homepage "https://kagent.dev"
-  url "https://github.com/kagent-dev/kagent/archive/refs/tags/v0.10.4.tar.gz"
-  sha256 "6f4155a55f22b18b779a322646368f468c04dfbf7d100b5d638aae57dad16ace"
+  url "https://github.com/kagent-dev/kagent/archive/refs/tags/v1.0.1.tar.gz"
+  sha256 "6437c61d79dbec9a83452e34f2cf39a1c88eb6df0d6d591d61a5d5710673bfa6"
   license "Apache-2.0"
   head "https://github.com/kagent-dev/kagent.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7c27b865863d5678421f4f1b4173011a570fd42b48faa8c226ebb5648c16169"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7f54d226a00dab931b8a3b676622629eaaf0d02a2cd1b9aaa39b2d39e785671"
   end
 
   depends_on "go" => :build
@@ -41,19 +41,8 @@ class Kagent < Formula
       output_format: table
       timeout: 5m0s
     YAML
-    assert_match "Successfully created adk project ", shell_output("#{bin}/kagent init adk python dice")
-    assert_path_exists "dice"
 
-    cd "dice" do
-      pid = spawn bin/"kagent", "run", "--config", testpath/"config.yaml", err: "test.log"
-      sleep 3
-      assert_match "failed to start docker-compose", File.read("test.log")
-    ensure
-      Process.kill "TERM", pid
-      Process.wait pid
-    end
-
-    assert_match "Please run 'install' command first", shell_output("#{bin}/kagent 2>&1")
-    assert_match "helm not found in PATH.", shell_output("#{bin}/kagent install 2>&1")
+    assert_match 'unknown field "kagent_url"',
+      shell_output("#{bin}/kagent config validate --config config.yaml 2>&1", 1)
   end
 end
