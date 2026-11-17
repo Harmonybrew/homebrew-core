@@ -5,6 +5,10 @@ class Nghttp2 < Formula
   sha256 "0cdd35ecec77919b4b7b245f87fe8d2216e3d62da854eb0838c594ff058042fc"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "04a3c969ba435d2fc56a93904bedec36d4d85ecd6664a850d410a7e5fbaa681b"
+  end
+
   head do
     url "https://github.com/nghttp2/nghttp2.git", branch: "master"
 
