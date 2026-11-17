@@ -1,8 +1,8 @@
 class Hledger < Formula
   desc "Easy plain text accounting with command-line, terminal and web UIs"
   homepage "https://hledger.org/"
-  url "https://github.com/simonmichael/hledger/archive/refs/tags/1.99.5.tar.gz"
-  sha256 "f30ce299f709039ec68c3b0b43b4db70b4e6f872207dae42fcd8ffccf96884d3"
+  url "https://github.com/simonmichael/hledger/archive/refs/tags/1.99.6.tar.gz"
+  sha256 "46373012d670b6b236090347a0197cb74e1b89e0e1a857394baaad7cc6e66de0"
   license "GPL-3.0-or-later"
   head "https://github.com/simonmichael/hledger.git", branch: "main"
 
@@ -15,7 +15,7 @@ class Hledger < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "50bbf1f08a5cbdce021958bb192a4f60f3a007dbbbbd0529d4141a11ab51625f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ab7d74ad20056d70ce77a035a9a4dfe9c2677c8c384ded587bc6c535c2e8194"
   end
 
   depends_on "ghc" => :build
@@ -38,7 +38,7 @@ class Hledger < Formula
   end
 
   test do
-    system bin/"hledger", "test"
+    system bin/"hledger", "--test"
     system bin/"hledger-ui", "--version"
     system bin/"hledger-web", "--test"
   end
