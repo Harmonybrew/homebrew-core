@@ -13,6 +13,10 @@ class MonoLibgdiplus < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "04819ebb214ab214f652cae4770fcda5f265b179a29825683237a0354238e94d"
+  end
+
   depends_on "pkgconf" => :build
 
   depends_on "cairo"
