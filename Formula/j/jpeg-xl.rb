@@ -12,7 +12,7 @@ class JpegXl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "512130929683c83e7f86e285b957a2eb450adce6e015e5c3a96474383f35df9b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b58205929c4aa37a16e34b63e83a37b15905d9adce2d7fabd2bc13ef97e47ec"
   end
 
   depends_on "asciidoc" => :build
