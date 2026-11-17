@@ -1,13 +1,13 @@
 class Imgproxy < Formula
   desc "Fast and secure server for resizing and converting remote images"
   homepage "https://imgproxy.net"
-  url "https://github.com/imgproxy/imgproxy/archive/refs/tags/v4.0.20.tar.gz"
-  sha256 "74b0abd1c817c6927da372b187ea638671d2bb46d330ebe5558e8790a99212c7"
+  url "https://github.com/imgproxy/imgproxy/archive/refs/tags/v4.0.23.tar.gz"
+  sha256 "a10829246d3e67679f728c8b1cafe3e5516333ade4d733fcf2e3610d8432f3af"
   license "Apache-2.0"
   head "https://github.com/imgproxy/imgproxy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6f0bf37e691afbe86489883eab972ea0beb44064324d49fd81a0e80eb881897"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dda76e58c41c4b560d6407abc7fc6eb518692a201f339527693121515445f9f2"
   end
 
   depends_on "go" => :build
@@ -30,7 +30,7 @@ class Imgproxy < Formula
     ENV["CGO_CFLAGS_ALLOW"] = "-Xpreprocessor"
 
     # Workaround to avoid patchelf corruption when cgo is required
-    if OS.linux? && Hardware::CPU.arch == :arm64
+    if OS.linux? && Hardware::CPU.arm64?
       ENV["CGO_ENABLED"] = "1"
       ENV["GO_EXTLINK_ENABLED"] = "1"
       ENV.append "GOFLAGS", "-buildmode=pie"
