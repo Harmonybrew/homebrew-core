@@ -1,0 +1,11 @@
+--- a/Makefile
++++ b/Makefile
+@@ -52,7 +52,7 @@
+            ${CC} ${CFLAGS} ${LDFLAGS} -D_FILE_OFFSET_BITS=64 -o $@ ifpromisc.c; \
+            strip $@; \
+         else \
+-           ${CC} -o ${CFLAGS} ${LDFLAGS} -o $@ ifpromisc.c; \
++           ${CC} ${CFLAGS} ${LDFLAGS} -o $@ ifpromisc.c; \
+            strip $@; \
+         fi
+ 
