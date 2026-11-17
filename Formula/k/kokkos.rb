@@ -12,6 +12,10 @@ class Kokkos < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1136482c258c4f934fc4042d89278b0bea2bbf84d6b914eb3d54e49ae70b4539"
+  end
+
   depends_on "cmake" => :build
   depends_on "mdspan" => :no_linkage unless OS.ohos?
 
