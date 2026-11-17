@@ -8,6 +8,10 @@ class Bazarr < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/morpheus65535/bazarr.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f2c28d1cb67d27a04a0563d264d4c939ea0d9241bc2936bf13b151afb13068f"
+  end
+
   depends_on "node" => :build
   depends_on "ffmpeg"
   depends_on "numpy"
