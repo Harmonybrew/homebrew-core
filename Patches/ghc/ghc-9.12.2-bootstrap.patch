@@ -1,0 +1,190 @@
+diff -ruN a/config.guess b/config.guess
+--- a/config.guess	2025-03-13 03:25:18.000000000 +0800
++++ b/config.guess	2026-06-03 09:26:39.747287258 +0800
+@@ -157,6 +157,8 @@
+ 	cat <<-EOF > "$dummy.c"
+ 	#if defined(__ANDROID__)
+ 	LIBC=android
++	#elif defined(__OHOS__)
++	LIBC=ohos
+ 	#else
+ 	#include <features.h>
+ 	#if defined(__UCLIBC__)
+diff -ruN a/config.sub b/config.sub
+--- a/config.sub	2025-03-13 03:25:18.000000000 +0800
++++ b/config.sub	2026-06-03 09:26:39.747287258 +0800
+@@ -1768,7 +1768,7 @@
+ 	     | onefs* | tirtos* | phoenix* | fuchsia* | redox* | bme* \
+ 	     | midnightbsd* | amdhsa* | unleashed* | emscripten* | wasi* \
+ 	     | nsk* | powerunix* | genode* | zvmoe* | qnx* | emx* | zephyr* \
+-	     | fiwix* | mlibc* | cos* | mbr* | ironclad* )
++	     | fiwix* | mlibc* | cos* | mbr* | ironclad* | ohos* )
+ 		;;
+ 	# This one is extra strict with allowed versions
+ 	sco3.2v2 | sco3.2v[4-9]* | sco5v6*)
+@@ -1829,7 +1829,7 @@
+ case $kernel-$os-$obj in
+ 	linux-gnu*- | linux-android*- | linux-dietlibc*- | linux-llvm*- \
+ 		    | linux-mlibc*- | linux-musl*- | linux-newlib*- \
+-		    | linux-relibc*- | linux-uclibc*- )
++		    | linux-relibc*- | linux-uclibc*- | linux-ohos*- )
+ 		;;
+ 	uclinux-uclibc*- )
+ 		;;
+diff -ruN a/hadrian/src/Rules/Program.hs b/hadrian/src/Rules/Program.hs
+--- a/hadrian/src/Rules/Program.hs	2025-03-13 03:25:18.000000000 +0800
++++ b/hadrian/src/Rules/Program.hs	2026-06-03 09:26:39.748287262 +0800
+@@ -101,8 +101,11 @@
+ 
+   cross <- flag CrossCompiling
+   -- For cross compiler, copy @stage0/bin/<pgm>@ to @stage1/bin/@.
++  -- For stage2+, actually build with the cross-compiler to produce
++  -- native target binaries (the cross-compiler = Stage1 runs on the
++  -- build machine, so Stage2+ builds use it to produce target arch code).
+   case (cross, stage) of
+-    (True, s) | s > stage0InTree -> do
++    (True, Stage1) -> do
+         srcDir <- buildRoot <&> (-/- (stageString stage0InTree -/- "bin"))
+         copyFile (srcDir -/- takeFileName bin) bin
+     _ -> buildBinary rs bin ctx
+diff -ruN a/libraries/unix/config.guess b/libraries/unix/config.guess
+--- a/libraries/unix/config.guess	2025-03-13 03:25:48.000000000 +0800
++++ b/libraries/unix/config.guess	2026-06-03 09:26:39.748287262 +0800
+@@ -155,6 +155,9 @@
+ 
+ 	set_cc_for_build
+ 	cat <<-EOF > "$dummy.c"
++	#if defined(__OHOS__)
++	LIBC=ohos
++	#else
+ 	#include <features.h>
+ 	#if defined(__UCLIBC__)
+ 	LIBC=uclibc
+diff -ruN a/libraries/unix/config.sub b/libraries/unix/config.sub
+--- a/libraries/unix/config.sub	2025-03-13 03:26:15.000000000 +0800
++++ b/libraries/unix/config.sub	2026-06-03 09:26:39.748287262 +0800
+@@ -1768,7 +1768,7 @@
+ 	     | onefs* | tirtos* | phoenix* | fuchsia* | redox* | bme* \
+ 	     | midnightbsd* | amdhsa* | unleashed* | emscripten* | wasi* \
+ 	     | nsk* | powerunix* | genode* | zvmoe* | qnx* | emx* | zephyr* \
+-	     | fiwix* | mlibc* | cos* | mbr* | ironclad* )
++	     | fiwix* | mlibc* | cos* | mbr* | ironclad* | ohos* )
+ 		;;
+ 	# This one is extra strict with allowed versions
+ 	sco3.2v2 | sco3.2v[4-9]* | sco5v6*)
+@@ -1829,7 +1829,7 @@
+ case $kernel-$os-$obj in
+ 	linux-gnu*- | linux-android*- | linux-dietlibc*- | linux-llvm*- \
+ 		    | linux-mlibc*- | linux-musl*- | linux-newlib*- \
+-		    | linux-relibc*- | linux-uclibc*- )
++		    | linux-relibc*- | linux-uclibc*- | linux-ohos*- )
+ 		;;
+ 	uclinux-uclibc*- )
+ 		;;
+diff -ruN a/m4/ghc_convert_os.m4 b/m4/ghc_convert_os.m4
+--- a/m4/ghc_convert_os.m4	2025-03-13 03:25:18.000000000 +0800
++++ b/m4/ghc_convert_os.m4	2026-06-03 09:26:39.749287266 +0800
+@@ -10,6 +10,9 @@
+       ios|watchos|tvos)
+         $3="ios"
+         ;;
++      ohos|linux-ohos*)
++        $3="linux"
++        ;;
+       linux-android*)
+         $3="linux-android"
+         ;;
+diff -ruN a/m4/ghc_llvm_target.m4 b/m4/ghc_llvm_target.m4
+--- a/m4/ghc_llvm_target.m4	2025-03-13 03:25:18.000000000 +0800
++++ b/m4/ghc_llvm_target.m4	2026-06-03 09:26:39.749287266 +0800
+@@ -36,7 +36,7 @@
+       # for the LLVM Target. Otherwise these would be
+       # turned into just `-linux` and fail to be found
+       # in the `llvm-targets` file.
+-      *-android*|*-gnueabi*|*-musleabi*)
++      *-android*|*-gnueabi*|*-musleabi*|*-ohos*)
+         GHC_CONVERT_VENDOR([$3],[llvm_target_vendor])
+         llvm_target_os="$4"
+         ;;
+diff -ruN a/utils/ghc-toolchain/src/GHC/Toolchain/ParseTriple.hs b/utils/ghc-toolchain/src/GHC/Toolchain/ParseTriple.hs
+--- a/utils/ghc-toolchain/src/GHC/Toolchain/ParseTriple.hs	2025-03-13 03:25:20.000000000 +0800
++++ b/utils/ghc-toolchain/src/GHC/Toolchain/ParseTriple.hs	2026-06-03 09:26:39.749287266 +0800
+@@ -62,6 +62,8 @@
+     case os of
+       "linux" -> pure OSLinux
+       "linux-android" -> pure OSLinux
++      "ohos" -> pure OSLinux
++      "linux-ohos" -> pure OSLinux
+       "darwin" -> pure OSDarwin
+       "ios" -> pure OSDarwin
+       "watchos" -> pure OSDarwin
+diff -ruN a/configure.ac b/configure.ac
+--- a/configure.ac	2025-03-13 03:25:12.000000000 +0800
++++ b/configure.ac	2026-06-03 09:26:39.749287266 +0800
+@@ -659,13 +659,11 @@
+ 
+ dnl ** See whether cc supports --target=<triple> and set
+ dnl CONF_CC_OPTS_STAGE[012] accordingly.
+-FP_CC_SUPPORTS_TARGET([$CC_STAGE0], [CONF_CC_OPTS_STAGE0], [CONF_CXX_OPTS_STAGE0])
+-FP_CC_SUPPORTS_TARGET([$CC], [CONF_CC_OPTS_STAGE1], [CONF_CXX_OPTS_STAGE1])
+-FP_CC_SUPPORTS_TARGET([$CC], [CONF_CC_OPTS_STAGE2], [CONF_CXX_OPTS_STAGE2])
++dnl The OHOS SDK compiler wrappers already pass the target triple. Detecting
++dnl --target here would also add it to the host Stage0 gcc command.
++dnl FP_CC_SUPPORTS_TARGET is intentionally skipped.
+ 
+-FP_PROG_CC_LINKER_TARGET([$CC_STAGE0], [CONF_CC_OPTS_STAGE0], [CONF_GCC_LINKER_OPTS_STAGE0])
+-FP_PROG_CC_LINKER_TARGET([$CC], [CONF_CC_OPTS_STAGE1], [CONF_GCC_LINKER_OPTS_STAGE1])
+-FP_PROG_CC_LINKER_TARGET([$CC], [CONF_CC_OPTS_STAGE2], [CONF_GCC_LINKER_OPTS_STAGE2])
++dnl FP_PROG_CC_LINKER_TARGET is skipped for the same reason.
+ 
+ dnl ** See whether cc used as a linker supports -no-pie
+ FP_GCC_SUPPORTS_NO_PIE
+diff -ruN a/hadrian/src/Hadrian/Utilities.hs b/hadrian/src/Hadrian/Utilities.hs
+--- a/hadrian/src/Hadrian/Utilities.hs
++++ b/hadrian/src/Hadrian/Utilities.hs
+@@ -18,7 +18,7 @@
+     -- * File system operations
+     copyFile, copyFileUntracked, createFileLink, fixFile,
+     makeExecutable, moveFile, removeFile, createDirectory, copyDirectory,
+-    moveDirectory, removeDirectory, removeFile_, writeFileChangedBS,
++    moveDirectory, removeDirectory, removeFile_, writeFileAtomic, writeFileChangedBS,
+     findExecutable,
+ 
+     -- * Diagnostic info
+@@ -356,6 +356,15 @@
+         return new
+     liftIO $ writeFile file contents
+ 
++-- | An atomic version of Shake's 'writeFile''.
++writeFileAtomic :: FilePath -> String -> Action ()
++writeFileAtomic file contents = do
++    let dir = takeDirectory file
++    liftIO $ IO.createDirectoryIfMissing True dir
++    withTempFileWithin dir $ \temp -> do
++        writeFile' temp contents
++        liftIO $ IO.renameFile temp file
++
+ -- | Make a given file executable by running the @chmod +x@ command.
+ makeExecutable :: FilePath -> Action ()
+ makeExecutable file = do
+diff -ruN a/hadrian/src/Rules/Library.hs b/hadrian/src/Rules/Library.hs
+--- a/hadrian/src/Rules/Library.hs
++++ b/hadrian/src/Rules/Library.hs
+@@ -152,7 +152,7 @@
+   -- Write the current time into the file so the file always changes if
+   -- we restamp it because a dependency changes.
+   time <- liftIO $ getCurrentTime
+-  liftIO $ writeFile fp (show time)
++  writeFileAtomic fp (show time)
+   ways <- interpretInContext ctx getLibraryWays
+   let hasVanilla = elem vanilla ways
+       hasDynamic = elem dynamic ways
+@@ -160,7 +160,7 @@
+   when ((hasVanilla && hasDynamic) &&
+         support && way == vanilla) $ do
+     stamp <- (pkgStampFile (ctx { way = dynamic }))
+-    liftIO $ writeFile stamp (show time)
++    writeFileAtomic stamp (show time)
+ 
+ 
+ 
