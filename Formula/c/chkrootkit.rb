@@ -12,7 +12,7 @@ class Chkrootkit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ec34edbc93cb8bcc635148ea84e281fc8079159526e13bcb619fe808473b931"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0548535b9d3897dd83b57fa8674605482ac7f11a23b519e5e7a8e59dc9408c36"
   end
 
   if OS.ohos?
