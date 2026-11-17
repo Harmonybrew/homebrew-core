@@ -9,7 +9,7 @@ class PortableLibiconv < PortableFormula
   license all_of: ["GPL-3.0-or-later", "LGPL-2.0-or-later"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ca0ef5ba87de70cca0d983d795d288e9a9e62f06d699fae6116b04366fa4c0a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "61dddc66949662a86ebca87f9276aa5c8f63b486497b591566295473afc72ad7"
   end
 
   depends_on "autoconf" => :build
