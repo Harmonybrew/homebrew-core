@@ -6,7 +6,7 @@ class Portless < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "03513fed27254f44361668332482b8a2e70b75fdf4fe8c088d3ed10c90cedf03"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba303a6f03931d40f97e09914767e8a44c94ae36de22e5c11c9898aebd7dd3ec"
   end
 
   if OS.ohos?
