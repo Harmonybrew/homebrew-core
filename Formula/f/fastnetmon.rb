@@ -5,6 +5,10 @@ class Fastnetmon < Formula
   sha256 "5ecc10791af04fc1fd720a9a113060668426aa798d5b6c3921364213a31a5e9b"
   license "GPL-2.0-only"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c273e4e8f44b258e3d9c5bcb0f3d1736528c0e8bc4cdb9e6a9c30526fc12cde"
+  end
+
   depends_on "cmake" => :build
   depends_on "abseil"
   depends_on "boost"
