@@ -9,7 +9,7 @@ class Ydiff < Formula
   revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b8beab9e9d724aecad140fca68723424af22da938db01587990d7d49ff224eb0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a553a9d7a12b76d45f1c82a46d532d470047e924b98acb8c1b4e1265122611d"
   end
 
   depends_on "python@3.14"
