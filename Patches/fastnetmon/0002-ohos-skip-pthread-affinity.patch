@@ -1,0 +1,20 @@
+--- a/src/afpacket_plugin/afpacket_collector.cpp	2026-10-31 10:41:53.270205079 +0000
++++ b/src/afpacket_plugin/afpacket_collector.cpp	2026-10-31 10:41:53.261204930 +0000
+@@ -549,6 +549,9 @@
+ 
+             boost::thread::attributes thread_attrs;
+ 
++            // OpenHarmony's musl libc does not provide pthread_attr_setaffinity_np(),
++            // so the optional strict CPU affinity hint is skipped there.
++#ifndef __OHOS__
+             if (fastnetmon_global_configuration.afpacket_execute_strict_cpu_affinity) {
+                 cpu_set_t current_cpu_set;
+ 
+@@ -564,6 +567,7 @@
+                     logger << log4cpp::Priority::ERROR << "Can't set CPU affinity for thread";
+                 }
+             }
++#endif
+ 
+             bool fanout = true;
+ 
