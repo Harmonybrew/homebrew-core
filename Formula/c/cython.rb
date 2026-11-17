@@ -6,13 +6,10 @@ class Cython < Formula
   url "https://files.pythonhosted.org/packages/99/ca/18e324972e5cac914816fdd7bb03e19a455b90039c277a538f7781b50c85/cython-3.3.1.tar.gz"
   sha256 "e0e45989e821bef6aa9ae15c7d583ab5e055f7406c4b3624e49e06d24e90375a"
   license "Apache-2.0"
+  compatibility_version 1
   head "https://github.com/cython/cython.git", branch: "master"
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e55aacc693a6291f425b68bc06ac29d00e657aca930a21dd369895fdb7bffc9"
-  end
-
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   # https://github.com/cython/cython/issues/5976
   pypi_packages extra_packages: "setuptools"
