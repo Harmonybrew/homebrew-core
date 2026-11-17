@@ -6,6 +6,10 @@ class Hive < Formula
   sha256 "525c2d8b8ba28b808df361a8277d2af655a257d063ea2c9799790009b843a245"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd450090fe3f31e64d2d001b99ca49a4aa43d3e088b4275dcb32a14dd53785db"
+  end
+
   depends_on "hadoop"
   depends_on "openjdk@21"
 
