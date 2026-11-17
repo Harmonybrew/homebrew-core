@@ -12,6 +12,10 @@ class Aalib < Formula
     regex(%r{url=.*?/aalib[._-]v?(\d+(?:\.\d+)+.*?)\.t}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e1a2154124f6d47bcd375d978d64e6529af32c6aeaba673f71a90ab0d73c9aa"
+  end
+
   # Fix malloc/stdlib issue on macOS
   # Fix underquoted definition of AM_PATH_AALIB in aalib.m4
   # Fix implicit function declarations
