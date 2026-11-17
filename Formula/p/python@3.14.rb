@@ -4,7 +4,7 @@ class PythonAT314 < Formula
   url "https://www.python.org/ftp/python/3.14.10/Python-3.14.10.tgz"
   sha256 "9e4996c19ae5a3df31f10c37723661f71d3455d73bd005f79df7098e5cc13192"
   license "Python-2.0"
-  revision 2
+  revision 3
   compatibility_version 1
 
   livecheck do
@@ -13,7 +13,7 @@ class PythonAT314 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "54baaeb3244391118887a459f26f07118bd9294503c35cb57e8d791da466f1b8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5929e1732f4321512e7b9e6c7d2dd42bb867b8f82760997c2e73cb292679242"
   end
 
   # https://devguide.python.org/versions/#versions
@@ -82,6 +82,13 @@ class PythonAT314 < Formula
   resource "wheel" do
     url "https://files.pythonhosted.org/packages/d0/20/50ed6bdf27dec98b568a8ae25dc599f35baa3d9709f9e83fd1edb56b9a90/wheel-0.48.0.tar.gz"
     sha256 "94800765601e9171bf5d58d066e640662842bcedcbab982b2c90787a2c987322"
+  end
+
+  if OS.ohos?
+    # OpenHarmony: hmdfs-backed TMPDIR cannot hold Unix domain socket files.
+    patch do
+      file "Patches/python@3.14/0003-ohos-multiprocessing-uds-dir.patch"
+    end
   end
 
   # Backports needed for OpenSSL 4 support
