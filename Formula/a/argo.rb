@@ -7,6 +7,10 @@ class Argo < Formula
   license "Apache-2.0"
   head "https://github.com/argoproj/argo-workflows.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f90535bf13e94df0d8bf4214b0da5375a602f1547371c5c8311299aeeb512ca"
+  end
+
   depends_on "go" => :build
   depends_on "node" => :build
   depends_on "yarn" => :build
