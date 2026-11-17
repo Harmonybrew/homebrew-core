@@ -9,6 +9,11 @@ class Cython < Formula
   compatibility_version 1
   head "https://github.com/cython/cython.git", branch: "master"
 
+  bottle do
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "195b743b5ca04d0fd0d62ab2bb55781cfc0c3db421a553ea9298809c69d3e11c"
+  end
+
   depends_on "python@3.15"
 
   # https://github.com/cython/cython/issues/5976
