@@ -13,7 +13,7 @@ class Graphviz < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fce10c0e221115dcb311ce614ee9d6d8e93fdb27494517c22c8587d51de94bff"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b76f4be65e2b958876328adc6ac89c06eaa440112ec39a93dd4307088f8d87c5"
   end
 
   if OS.ohos?
