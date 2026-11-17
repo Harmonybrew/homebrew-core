@@ -1,10 +1,10 @@
 class Openssh < Formula
   desc "OpenBSD freely-licensed SSH connectivity tools"
   homepage "https://www.openssh.com/"
-  url "https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.6p1.tar.gz"
-  mirror "https://cloudflare.cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.6p1.tar.gz"
-  version "10.6p1"
-  sha256 "a9dc9565dffe8640f64d863cd29a32bc4a3dbdec0566a7fc44c5d6ee767d5f39"
+  url "https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.6p2.tar.gz"
+  mirror "https://cloudflare.cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.6p2.tar.gz"
+  version "10.6p2"
+  sha256 "9ae44872090cf2f06b3cf9ff147e7f16f309671340763ed2f99248398ae29d5b"
   license "SSH-OpenSSH"
   compatibility_version 1
 
@@ -14,7 +14,7 @@ class Openssh < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0120843d1fcbf53162a8a09583314e77b291b127750aa43116fa4a52479c9141"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3749cb39d897ba5dfe4393d3d766d33a0150d5a4cdc9048c8a85d290d10fb566"
   end
 
   # Please don't resubmit the keychain patch option. It will never be accepted.
@@ -138,10 +138,6 @@ class Openssh < Formula
       etc.install "ssh_config" => "ssh/ssh_config"
       (etc/"ssh").install "moduli" unless (etc/"ssh/moduli").exist?
 
-      # Generate host keys and make them group-readable for sandbox use.
-      system bin/"ssh-keygen", "-A"
-      Dir[etc/"ssh/ssh_host_*_key"].each { |file| File.chmod 0644, file }
-
       sshd_config = etc/"ssh/sshd_config"
       if sshd_config.exist?
         inreplace sshd_config, prefix, opt_prefix if File.read(sshd_config).include?(prefix.to_s)
@@ -157,7 +153,7 @@ class Openssh < Formula
       end
     else
       ENV.deparallelize
-      system "make", "install"
+      system "make", "install-nokeys"
 
       buildpath.install resource("com.openssh.sshd.sb")
       (etc/"ssh").install "com.openssh.sshd.sb" => "org.openssh.sshd.sb"
@@ -167,6 +163,62 @@ class Openssh < Formula
     end
 
     bin.install_symlink bin/"ssh" => "slogin"
+  end
+
+  post_install_steps do
+    unless_path_exists "lib/openssh/host-keys-migrated-v1", base: :var do
+      mkdir_p "lib/openssh/host-keys-backup", base: :var
+      set_permissions "lib/openssh/host-keys-backup", "0700", base: :var, recursive: false
+      if_path_exists "ssh/ssh_host_dsa_key", base: :etc do
+        move "ssh/ssh_host_dsa_key", "lib/openssh/host-keys-backup",
+             source_base: :etc, target_base: :var, overwrite: false
+      end
+      if_path_exists "ssh/ssh_host_dsa_key.pub", base: :etc do
+        move "ssh/ssh_host_dsa_key.pub", "lib/openssh/host-keys-backup",
+             source_base: :etc, target_base: :var, overwrite: false
+      end
+      if_path_exists "ssh/ssh_host_ecdsa_key", base: :etc do
+        move "ssh/ssh_host_ecdsa_key", "lib/openssh/host-keys-backup",
+             source_base: :etc, target_base: :var, overwrite: false
+      end
+      if_path_exists "ssh/ssh_host_ecdsa_key.pub", base: :etc do
+        move "ssh/ssh_host_ecdsa_key.pub", "lib/openssh/host-keys-backup",
+             source_base: :etc, target_base: :var, overwrite: false
+      end
+      if_path_exists "ssh/ssh_host_ed25519_key", base: :etc do
+        move "ssh/ssh_host_ed25519_key", "lib/openssh/host-keys-backup",
+             source_base: :etc, target_base: :var, overwrite: false
+      end
+      if_path_exists "ssh/ssh_host_ed25519_key.pub", base: :etc do
+        move "ssh/ssh_host_ed25519_key.pub", "lib/openssh/host-keys-backup",
+             source_base: :etc, target_base: :var, overwrite: false
+      end
+      if_path_exists "ssh/ssh_host_mldsa44_ed25519_key", base: :etc do
+        move "ssh/ssh_host_mldsa44_ed25519_key", "lib/openssh/host-keys-backup",
+             source_base: :etc, target_base: :var, overwrite: false
+      end
+      if_path_exists "ssh/ssh_host_mldsa44_ed25519_key.pub", base: :etc do
+        move "ssh/ssh_host_mldsa44_ed25519_key.pub", "lib/openssh/host-keys-backup",
+             source_base: :etc, target_base: :var, overwrite: false
+      end
+      if_path_exists "ssh/ssh_host_rsa_key", base: :etc do
+        move "ssh/ssh_host_rsa_key", "lib/openssh/host-keys-backup",
+             source_base: :etc, target_base: :var, overwrite: false
+      end
+      if_path_exists "ssh/ssh_host_rsa_key.pub", base: :etc do
+        move "ssh/ssh_host_rsa_key.pub", "lib/openssh/host-keys-backup",
+             source_base: :etc, target_base: :var, overwrite: false
+      end
+      touch "lib/openssh/host-keys-migrated-v1", base: :var
+    end
+
+    # create unique host keys
+    run "ssh-keygen", args: ["-A"], base: :bin
+
+    if OS.ohos?
+      # OHOS sandbox needs group-readable host keys.
+      set_permissions "ssh/ssh_host_*_key", "0644", base: :etc, recursive: false
+    end
   end
 
   if OS.ohos?
@@ -190,6 +242,10 @@ class Openssh < Formula
 
           4. To stop sshd:
              pkill sshd
+
+          Existing host keys are backed up to:
+            #{var}/lib/openssh/host-keys-backup
+          and replaced with freshly generated keys on the first install.
 
           Important notes for server mode:
           * Password authentication is not supported by sshd on OHOS.
