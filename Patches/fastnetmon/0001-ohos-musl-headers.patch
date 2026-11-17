@@ -1,0 +1,25 @@
+--- a/src/fast_endianless.hpp	2026-10-31 10:41:53.267205029 +0000
++++ b/src/fast_endianless.hpp	2026-10-31 10:41:53.256204848 +0000
+@@ -8,6 +8,12 @@
+ #include <arpa/inet.h>
+ #endif 
+ 
++#if defined(__OHOS__)
++// OHOS's <arpa/inet.h> does not pull in <endian.h>, which declares
++// be64toh/htobe64.
++#include <endian.h>
++#endif
++
+ // 64 bit endian-less transformation functions are platform specific
+ #ifdef __APPLE__
+ 
+--- a/src/fastnetmon_simple_packet.hpp	2026-10-31 10:41:53.267205029 +0000
++++ b/src/fastnetmon_simple_packet.hpp	2026-10-31 10:41:53.259204897 +0000
+@@ -8,6 +8,7 @@
+ #else
+ #include <netinet/in.h> // in6_addr
+ #include <sys/socket.h>
++#include <sys/time.h>   // struct timeval
+ #endif
+ 
+ #include <boost/beast/core/static_string.hpp>
