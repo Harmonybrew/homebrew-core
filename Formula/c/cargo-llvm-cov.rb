@@ -7,6 +7,10 @@ class CargoLlvmCov < Formula
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/taiki-e/cargo-llvm-cov.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8388842813bdae6d40f42039e920111d55c2f287b111f021566ecbfc24617abd"
+  end
+
   depends_on "rust" => :build
   depends_on "rustup" => :test
   depends_on "llvm" => :no_linkage if OS.ohos?
