@@ -8,6 +8,10 @@ class Sqlmap < Formula
   license "GPL-2.0-or-later"
   head "https://github.com/sqlmapproject/sqlmap.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d3f2d088112be0f3d50116641ce140e98c316e53e51e66cbfc1f40f2261afbd"
+  end
+
   uses_from_macos "sqlite" => :test
   uses_from_macos "python"
 
