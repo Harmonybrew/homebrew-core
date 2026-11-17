@@ -6,6 +6,10 @@ class Hbase < Formula
   sha256 "09ec88a00f238f0ec608fa58b737ceefad60bb7339bd557ea32ea4a7a0a79655"
   license "Apache-2.0"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a8acdc21f9117d929a0ce0d8aad559ea7323027b5cc39147e516f838b8037e85"
+  end
+
   depends_on "ant" => :build
   depends_on "openjdk@17"
 
