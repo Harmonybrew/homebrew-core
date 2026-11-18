@@ -4,7 +4,7 @@ class PythonAT313 < Formula
   url "https://www.python.org/ftp/python/3.13.18/Python-3.13.18.tgz"
   sha256 "99dbc847fb6a3fb26358370fb4c591215864116ebb584f2b89ab0b74c51dfa2a"
   license "Python-2.0"
-  revision 1
+  revision 2
   compatibility_version 1
 
   livecheck do
@@ -13,7 +13,7 @@ class PythonAT313 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a8e3a86deacd39b5c97abab1a7f00fae108672deadb17b66d99bfb41d21d1963"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "db3f2ba6f432e79629e9512616ca0a8aca7f15847996e778c81afb59eeec15d0"
   end
 
   # https://devguide.python.org/versions/#versions
@@ -80,6 +80,13 @@ class PythonAT313 < Formula
   resource "wheel" do
     url "https://files.pythonhosted.org/packages/d0/20/50ed6bdf27dec98b568a8ae25dc599f35baa3d9709f9e83fd1edb56b9a90/wheel-0.48.0.tar.gz"
     sha256 "94800765601e9171bf5d58d066e640662842bcedcbab982b2c90787a2c987322"
+  end
+
+  if OS.ohos?
+    # OpenHarmony: hmdfs-backed TMPDIR cannot hold Unix domain socket files.
+    patch do
+      file "Patches/python@3.13/0003-ohos-multiprocessing-uds-dir.patch"
+    end
   end
 
   # Modify default sysconfig to match the brew install layout.
