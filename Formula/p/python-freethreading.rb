@@ -4,7 +4,7 @@ class PythonFreethreading < Formula
   url "https://www.python.org/ftp/python/3.15.2/Python-3.15.2.tgz"
   sha256 "f74e1db0eabd651cd01e4e2a00201bd41866abe74869ab716f9bf33cbbaa0943"
   license "Python-2.0"
-  revision 1
+  revision 2
 
   livecheck do
     formula "python"
@@ -65,6 +65,13 @@ class PythonFreethreading < Formula
       patch do
         file "Patches/python-freethreading/0002-pip-autosign-hook.patch"
       end
+    end
+  end
+
+  if OS.ohos?
+    # OpenHarmony: hmdfs-backed TMPDIR cannot hold Unix domain socket files.
+    patch do
+      file "Patches/python-freethreading/0003-ohos-multiprocessing-uds-dir.patch"
     end
   end
 

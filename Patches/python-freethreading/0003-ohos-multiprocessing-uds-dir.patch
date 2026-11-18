@@ -1,0 +1,12 @@
+--- a/Lib/multiprocessing/util.py
++++ b/Lib/multiprocessing/util.py
+@@ -196,6 +196,9 @@ def _get_base_temp_dir(tempfile):
+     """
+     if os.name == 'nt':
+         return None
++    # OpenHarmony: hmdfs-backed TMPDIR cannot hold Unix domain socket files.
++    # Use the app sandbox directory on hmfs instead.
++    return "/data/storage/el2/base/cache"
+     # Most of the time, the default temporary directory is /tmp. As such,
+     # the path length of listener sockets files does not exceed SUN_PATH_MAX.
+     #
