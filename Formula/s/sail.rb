@@ -9,7 +9,7 @@ class Sail < Formula
   revision 5
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "00c5db6c75455a257824d9b59b17bdfcea0eb13561a80aa827e28a3c18fb6ffa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "36ddd04f19f0c88607541cf0a4f553e811cdbc477760900bce664c49eb992949"
   end
 
   # `pkgconf` and `rust` are for bcrypt
