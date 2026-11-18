@@ -4,7 +4,7 @@ class PythonAT315 < Formula
   url "https://www.python.org/ftp/python/3.15.2/Python-3.15.2.tgz"
   sha256 "f74e1db0eabd651cd01e4e2a00201bd41866abe74869ab716f9bf33cbbaa0943"
   license "Python-2.0"
-  revision 3
+  revision 4
 
   livecheck do
     url "https://www.python.org/downloads/source/"
@@ -12,7 +12,7 @@ class PythonAT315 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd1fd0d551ffcb9612eb8d59c566f468048c7e1856081c4e38b66633da5a7f26"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f56241d019103c1331fcac9a74a72b96c363ccc9818eb01d38048037f4fec4b5"
   end
 
   # https://devguide.python.org/versions/#versions
