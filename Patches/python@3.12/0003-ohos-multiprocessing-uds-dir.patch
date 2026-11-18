@@ -1,0 +1,12 @@
+--- a/Lib/multiprocessing/util.py
++++ b/Lib/multiprocessing/util.py
+@@ -146,7 +146,8 @@
+     tempdir = process.current_process()._config.get('tempdir')
+     if tempdir is None:
+         import shutil, tempfile
+-        tempdir = tempfile.mkdtemp(prefix='pymp-')
++        # OpenHarmony: hmdfs-backed TMPDIR cannot hold Unix domain socket files.
++        tempdir = tempfile.mkdtemp(prefix='pymp-', dir="/data/storage/el2/base/cache")
+         info('created temp directory %s', tempdir)
+         # keep a strong reference to shutil.rmtree(), since the finalizer
+         # can be called late during Python shutdown
