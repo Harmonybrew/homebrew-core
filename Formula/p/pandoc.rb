@@ -1,14 +1,14 @@
 class Pandoc < Formula
   desc "Swiss-army knife of markup format conversion"
   homepage "https://pandoc.org/"
-  url "https://github.com/jgm/pandoc/archive/refs/tags/3.13.tar.gz"
-  sha256 "fbf6044766b0c9be5ccbf18ffe657124449e8563a177d85662ecb6f031f9c308"
+  url "https://github.com/jgm/pandoc/archive/refs/tags/3.14.tar.gz"
+  sha256 "e4c4292642531b94793c2f5dea38f3b8d5424b2d048818a4d047f8b8320b999a"
   license "GPL-2.0-or-later"
-  compatibility_version 8
+  compatibility_version 10
   head "https://github.com/jgm/pandoc.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf03b132f4499cc364782d8011c01ddb3689deef3fa6d5f6a3ae17b5a0f1e186"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c77e09476549d9b1c0d346322b39826c2e81b58af233214248dc4af6f89438b"
   end
 
   depends_on "cabal-install" => :build
@@ -24,7 +24,7 @@ class Pandoc < Formula
 
   if OS.ohos?
     # OpenHarmony: clang 15 does not accept the ARMv8 crypto target attributes
-    # crypton relies on, so make it use the global -march flags instead.
+    # crypton relies on, so build without them and use the baseline code paths.
     patch do
       file "Patches/pandoc/0001-crypton-armv8-target-flag.patch"
     end
@@ -34,7 +34,7 @@ class Pandoc < Formula
 
   def install
     # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    args = ["--allow-newer=base,containers,template-haskell"]
+    args = ["--allow-newer=base,containers,template-haskell", "--constraint=pandoc +http"]
 
     system "cabal", "v2-update"
     system "cabal", "v2-install", *args, *std_cabal_v2_args, "pandoc-cli"
