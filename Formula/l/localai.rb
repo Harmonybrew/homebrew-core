@@ -1,0 +1,47 @@
+class Localai < Formula
+  desc "OpenAI alternative"
+  homepage "https://localai.io"
+  url "https://github.com/mudler/LocalAI/releases/download/v4.12.1/LocalAI-v4.12.1-source.tar.gz"
+  sha256 "7e47078e3e92439e7539d331150c0941a1350228c874de6ec641aee21685bd8c"
+  license "MIT"
+  head "https://github.com/mudler/LocalAI.git", branch: "master"
+
+  depends_on "go" => :build
+  depends_on "node" => :build
+  depends_on "protobuf" => :build
+  depends_on "protoc-gen-go" => :build
+  depends_on "protoc-gen-go-grpc" => :build
+
+  if OS.ohos?
+    # OHOS: use the WASM build of lightningcss for the React UI.
+    patch do
+      file "Patches/localai/0001-ohos-lightningcss-wasm.patch"
+    end
+  end
+
+  def install
+    ENV["SDKROOT"] = MacOS.sdk_path if OS.mac?
+
+    # `npm install` resolves the WASM lightningcss override below; the
+    # upstream lockfile still pins the native package.
+    rm "core/http/react-ui/package-lock.json" if OS.ohos?
+
+    system "make", "build", "VERSION=#{version}"
+    bin.install "local-ai"
+  end
+
+  test do
+    addr = "127.0.0.1:#{free_port}"
+
+    pid = spawn bin/"local-ai", "run", "--address", addr
+    sleep 5
+
+    begin
+      response = shell_output("curl -s -i #{addr}/readyz")
+      assert_match "HTTP/1.1 200 OK", response
+    ensure
+      Process.kill("TERM", pid)
+      Process.wait(pid)
+    end
+  end
+end
