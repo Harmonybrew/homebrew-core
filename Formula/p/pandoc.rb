@@ -7,6 +7,10 @@ class Pandoc < Formula
   compatibility_version 10
   head "https://github.com/jgm/pandoc.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c77e09476549d9b1c0d346322b39826c2e81b58af233214248dc4af6f89438b"
+  end
+
   depends_on "cabal-install" => :build
   depends_on "ghc" => :build
   depends_on "gmp"
