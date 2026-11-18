@@ -1,0 +1,14 @@
+--- a/twoping/cli.py
++++ b/twoping/cli.py
+@@ -244,6 +244,11 @@
+             # Error handled, simulated packet loss, etc
+             return
+         data, peer_address = recvfrom
++        # On musl libc, recvfrom() on connected socketpair(AF_UNIX, SOCK_DGRAM)
++        # returns an autobind abstract address, unlike glibc which returns empty.
++        # Normalize to None for loopback sockets to match the send-side peer_address.
++        if sock_class.is_loopback:
++            peer_address = None
+         if peer_address:
+             print_address = peer_address[0]
+         else:

@@ -6,14 +6,21 @@ class Twoping < Formula
   url "https://www.finnie.org/software/2ping/2ping-4.6.1.tar.gz"
   sha256 "c8352b6653c3194af1f869107655df3f98ab18b560e8bce86eabac08d73c72eb"
   license "MPL-2.0"
-  revision 2
+  revision 3
   head "https://github.com/rfinnie/2ping.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f8dfd17a801679396f8a4cc89b5039dfbf617d17d8b1adb1d43bdd39682270d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "87e9cbd040ec68d7b7a05cf0094be5064cbc83fa7721992837b7e015356e601a"
   end
 
   depends_on "python@3.15"
+
+  # Normalize loopback socketpair recvfrom() peer address for musl libc
+  if OS.ohos?
+    patch do
+      file "Patches/twoping/0001-normalize-loopback-peer-address.patch"
+    end
+  end
 
   def install
     virtualenv_install_with_resources
