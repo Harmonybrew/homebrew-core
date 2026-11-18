@@ -6,7 +6,7 @@ class Sail < Formula
   url "https://files.pythonhosted.org/packages/1c/64/2af3a1a9dfa005dc91a22535a29071e9255efeacf7e61dbefee920d01571/sailed_io-0.10.9.tar.gz"
   sha256 "cae38b97fada34a7681872661342c82b317d877eab882830c59610734eb53bdf"
   license "GPL-3.0-only"
-  revision 4
+  revision 5
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "00c5db6c75455a257824d9b59b17bdfcea0eb13561a80aa827e28a3c18fb6ffa"
@@ -134,6 +134,11 @@ class Sail < Formula
     url "https://files.pythonhosted.org/packages/3e/d2/a254a26d8ceaea87e0eee2e89fcfe53ddc1858418647493bb2937549ab6f/wrapt-2.5.0.tar.gz"
     sha256 "c48cdb6c904dca76d9915a579e4a5fab6b0c25f650c1019ce78a78effaf7a345"
   end
+
+  # OpenHarmony: avoid directory scans in find_root() by checking .sail with lstat
+  patch do
+    file "Patches/sail/0001-find-root-stat.patch"
+  end if OS.ohos?
 
   def install
     virtualenv_install_with_resources
