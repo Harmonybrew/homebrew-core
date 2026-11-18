@@ -4,7 +4,7 @@ class PythonAT314 < Formula
   url "https://www.python.org/ftp/python/3.14.10/Python-3.14.10.tgz"
   sha256 "9e4996c19ae5a3df31f10c37723661f71d3455d73bd005f79df7098e5cc13192"
   license "Python-2.0"
-  revision 3
+  revision 4
   compatibility_version 1
 
   livecheck do
