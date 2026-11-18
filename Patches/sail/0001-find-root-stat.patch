@@ -1,0 +1,18 @@
+diff -ruN a/sail/util.py b/sail/util.py
+--- a/sail/util.py	2026-11-18 15:30:47.928725469 +0800
++++ b/sail/util.py	2026-11-18 15:30:58.204726407 +0800
+@@ -119,9 +119,12 @@
+ 	p = p.resolve()
+
+ 	while p.parent and str(p) != '/':
+-		for x in p.iterdir():
+-			if x.stem == '.sail':
+-				return str(p)
++		try:
++			os.lstat(p / '.sail')
++		except FileNotFoundError:
++			pass
++		else:
++			return str(p)
+
+ 		p = p.parent
