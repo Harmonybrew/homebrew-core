@@ -16,7 +16,8 @@ class Ghc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "604c072f36b5986751c0683ea735c2ddb31dd6901ff557762932968f21f92e41"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4384edc1fd1995e0e2e844e8b0fd5829a2b3b03ca1d5154141cbdec092a67777"
   end
 
   depends_on "autoconf" => :build
@@ -300,7 +301,7 @@ class Ghc < Formula
     (sdk_llvm_bin/"ld.lld").write <<~SH
       #!/bin/bash
       export LD_LIBRARY_PATH=/ohos-sdk/llvm/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
-      exec -a "$0" /ohos-sdk/llvm/bin/lld --code-sign "$@"
+      exec -a "$0" /ohos-sdk/llvm/bin/lld "$@"
     SH
     chmod 0755, sdk_llvm_bin/"ld.lld"
 
