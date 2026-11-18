@@ -1,0 +1,12 @@
+diff --git a/libs/flux/build.go b/libs/flux/build.go
+--- a/libs/flux/build.go
++++ b/libs/flux/build.go
+@@ -59,7 +59,7 @@
+ 	case t.OS == "linux" && t.Arch == "arm" && t.Arm == "7" && t.Static:
+ 		return "armv7-unknown-linux-musleabihf"
+ 	case t.OS == "linux" && t.Arch == "arm64" && !t.Static:
+-		return "aarch64-unknown-linux-gnu"
++		return "aarch64-unknown-linux-ohos"
+ 	case t.OS == "linux" && t.Arch == "arm64" && t.Static:
+ 		return "aarch64-unknown-linux-musl"
+ 	case t.OS == "linux" && t.Arch == "s390x":
