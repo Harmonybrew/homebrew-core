@@ -300,7 +300,7 @@ class Ghc < Formula
     (sdk_llvm_bin/"ld.lld").write <<~SH
       #!/bin/bash
       export LD_LIBRARY_PATH=/ohos-sdk/llvm/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
-      exec -a "$0" /ohos-sdk/llvm/bin/lld --code-sign "$@"
+      exec -a "$0" /ohos-sdk/llvm/bin/lld "$@"
     SH
     chmod 0755, sdk_llvm_bin/"ld.lld"
 
