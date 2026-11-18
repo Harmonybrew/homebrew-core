@@ -6,6 +6,10 @@ class Localai < Formula
   license "MIT"
   head "https://github.com/mudler/LocalAI.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9837da6b886a07a0ebcb73ad072a69c5c80460c3d626c5d367c8501314d9d696"
+  end
+
   depends_on "go" => :build
   depends_on "node" => :build
   depends_on "protobuf" => :build
