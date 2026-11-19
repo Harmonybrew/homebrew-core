@@ -14,7 +14,7 @@ class Mosquitto < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bab7051cbb57cfdae8946e1a9ac571a505de4eab2c60640f1450dd19b140dc8d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a9477b9cd09be778887b6afdd6a9dd68f5d9fdfe7501aa85b49a26487ebfb2f"
   end
 
   depends_on "cmake" => :build
