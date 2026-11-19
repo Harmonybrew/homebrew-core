@@ -11,8 +11,7 @@ class Pgrok < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "edf8eda7e6b066b36bb665503c54f4f7909ce5960543074a9a4b449172d03198"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b72551125ceb2cabc4bea38627472b1abaf9de403865d867e56ff70a4f54238d"
   end
 
   depends_on "go" => :build
