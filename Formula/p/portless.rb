@@ -1,8 +1,8 @@
 class Portless < Formula
   desc "Replace port numbers with stable, named local URLs for humans and agents"
   homepage "https://portless.sh"
-  url "https://registry.npmjs.org/portless/-/portless-0.17.0.tgz"
-  sha256 "35f968ca38d4f61ef2c3905d5f40446ee1316c403af7797f88ac0d25c1bdb84b"
+  url "https://registry.npmjs.org/portless/-/portless-0.18.1.tgz"
+  sha256 "f362d68270a847e8193be946c26c44eff0f2649e33c2cfe60af135f711e04ca9"
   license "Apache-2.0"
 
   bottle do
@@ -19,6 +19,8 @@ class Portless < Formula
 
   depends_on "node"
 
+  deny_network_access!
+
   def install
     if OS.ohos?
       # The published package only lists darwin/linux/win32 in its "os" field,
@@ -32,42 +34,11 @@ class Portless < Formula
   end
 
   test do
-    proxy_port = free_port
-    server = testpath/"server.js"
-    expected_url = "http://myapp.localhost:#{proxy_port}"
-    expected_body = "Brewed fresh"
-
-    server.write <<~JS
-      const http = require("http");
-      const body = "#{expected_body}";
-
-      http.createServer((_req, res) => {
-        res.writeHead(200, { "Content-Type": "text/plain" });
-        res.end(body);
-      }).listen(Number(process.env.PORT), process.env.HOST);
-    JS
-
-    ENV["HOME"] = testpath
-    ENV["PORTLESS_PORT"] = proxy_port.to_s
     ENV["PORTLESS_STATE_DIR"] = (testpath/".portless").to_s
+    ENV["PORTLESS_PORT"] = "1355"
     ENV["PORTLESS_HTTPS"] = "0"
 
-    pid = spawn bin/"portless", "myapp", formula_opt_bin("node")/"node", server
-
-    if OS.ohos?
-      # The proxy starts listening before the route is registered, and curl
-      # does not retry the brief 404, so wait for registration to complete.
-      sleep 2
-    end
-
-    begin
-      output = shell_output("curl --silent --fail --retry-connrefused --retry 5 #{expected_url}")
-      assert_equal expected_body, output
-
-      assert_match "Proxy stopped.", shell_output("#{bin}/portless proxy stop")
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
-    end
+    assert_match "myapp.localhost -> 127.0.0.1:4795", shell_output("#{bin}/portless alias myapp 4795")
+    assert_equal "http://myapp.localhost:1355", shell_output("#{bin}/portless get myapp").chomp
   end
 end
