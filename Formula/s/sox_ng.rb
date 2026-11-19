@@ -12,7 +12,7 @@ class SoxNg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "26325546ed088011607235fb10f777bb2a51f6db4d2cd3f192712a43800576ac"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0037d6853f49952ce553ba5f22ceecabe13bd228460f1c98c4e65f2e90389cfb"
   end
 
   depends_on "pkgconf" => :build
