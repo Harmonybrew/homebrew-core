@@ -8,8 +8,7 @@ class KeepSorted < Formula
   head "https://github.com/google/keep-sorted.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ef8d275a922fd52531e1639c2e844eefbdef6fac67b9d8cde9ae55b29995872"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd7c2b103c8bd11c7fef62934cf7856e7e3be3743d8a7e6556281539ebd29c78"
   end
 
   depends_on "go" => :build
