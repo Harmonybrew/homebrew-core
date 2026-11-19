@@ -6,7 +6,7 @@ class EasCli < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7aa4fd96c83eadfa6af27a4afb8ba1268d41eaa8d816f68624667aba02fba99b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a3179854de7bba1c3c109e5528a132dd22f6f2a61d3342b4fb943c5cc5b2b180"
   end
 
   depends_on "node"
