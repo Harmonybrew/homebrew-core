@@ -7,7 +7,7 @@ class Asyncapi < Formula
   version_scheme 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "638a43e36865488110dd9cf21a67d4263d7c65b757e8769c85ede23f9665798d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "baa8ad236dc47fe9e82aadef3dbcc0477d971436494079dc1041cf21b1e557e6"
   end
 
   depends_on "node"
