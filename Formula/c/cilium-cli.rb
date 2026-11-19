@@ -15,7 +15,7 @@ class CiliumCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "81bd490f8f47b06feb17f0575f71418fc618c5cb9a52a4f20cac1ba6c7cdc424"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ceea2e0e8145f4f06852fdd9c866715fc8eac49653eafe13c24ba540ed1b63d9"
   end
 
   depends_on "go" => :build
