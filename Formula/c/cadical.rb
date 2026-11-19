@@ -1,8 +1,8 @@
 class Cadical < Formula
   desc "Clean and efficient state-of-the-art SAT solver"
   homepage "https://fmv.jku.at/cadical/"
-  url "https://github.com/arminbiere/cadical/archive/refs/tags/rel-3.0.1.tar.gz"
-  sha256 "0a8ea563b5a25f5aa064634814edab45cc0e45111ea0f5d412a565f806fd7e11"
+  url "https://github.com/arminbiere/cadical/archive/refs/tags/rel-3.1.0.tar.gz"
+  sha256 "187fb83106e8d7964f1d409ebf056f3853105c2a8ec32427472eff734c9ccb01"
   license "MIT"
 
   livecheck do
@@ -11,7 +11,7 @@ class Cadical < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc9f77aac90ebeb3050ef1420c24b04fdcfcde6d0d29fd1fbd7abc1a22a00523"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "af2527430ac8ff103d7ea3328381ab64b8bcde7517202439a44d14c4d0677df0"
   end
 
   def install
