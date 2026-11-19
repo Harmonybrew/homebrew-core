@@ -1,13 +1,13 @@
 class Threatcl < Formula
   desc "Documenting your Threat Models with HCL"
   homepage "https://github.com/threatcl/threatcl"
-  url "https://github.com/threatcl/threatcl/archive/refs/tags/v0.6.12.tar.gz"
-  sha256 "9e0e3360a63689cf495bc560376b4e3dd5709a86ba574762bafd5be74fb70aaf"
+  url "https://github.com/threatcl/threatcl/archive/refs/tags/v0.6.14.tar.gz"
+  sha256 "41c5ce800380c877c7cc960d08c2d2d83d248a3a1ad9816b06c7685951aefb4e"
   license "MIT"
   head "https://github.com/threatcl/threatcl.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4fffed923ac2316358bdfbd9c2469bed791ad2126980accc04e53ac8ed037d85"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "09e069a44d14c4cf8714236a64f96f1ca92feff2bb6d11468bbd09e92bc5bdae"
   end
 
   depends_on "go" => :build
