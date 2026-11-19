@@ -1,8 +1,8 @@
 class Opencode < Formula
   desc "AI coding agent, built for the terminal"
   homepage "https://opencode.ai"
-  url "https://github.com/anomalyco/opencode/archive/refs/tags/v2.2.7.tar.gz"
-  sha256 "493e29d872f1cd9604ef3de609f0278e093c0f8066719e4166efc6544d16f34d"
+  url "https://github.com/anomalyco/opencode/archive/refs/tags/v2.3.2.tar.gz"
+  sha256 "de809cbf853ad98374961c525bd124e3e86bd285264b69fae53943a6e2dcdd5d"
   license "MIT"
 
   livecheck do
@@ -51,8 +51,8 @@ class Opencode < Formula
     # Sources for the npm packages which opencode needs at build time. Their
     # OHOS bindings are built below rather than substituted from a third party.
     resource "opentui" do
-      url "https://github.com/anomalyco/opentui/archive/9a09079c0c7a.tar.gz"
-      sha256 "215969a66f7ca090405ef47d6ea350c2c11987084c688111d7a78fa9132b22fd"
+      url "https://github.com/anomalyco/opentui/archive/d4a2af24ba50636da5f222367f91746a1bf89644.tar.gz"
+      sha256 "58226a31d3ef1efaf2ad1319bc6843a64a6d7d7ce1c91c734aa448084dbc8917"
     end
 
     resource "parcel-watcher" do
@@ -233,7 +233,7 @@ class Opencode < Formula
     inreplace "packages/cli/script/build.ts", "splitting: true,", "splitting: false,"
 
     if OS.ohos?
-      opentui = Pathname.pwd.glob("node_modules/.bun/@opentui+core@0.8.1*/node_modules/@opentui/core").first
+      opentui = Pathname.pwd.glob("node_modules/.bun/@opentui+core@0.8.4*/node_modules/@opentui/core").first
       system "patch", "-p1", "-d", opentui, "-i", patch_dir/"0005-opentui-loader.patch"
 
       opentui_native = Pathname("node_modules/@opentui/core-openharmony-arm64")
@@ -242,7 +242,7 @@ class Opencode < Formula
       (opentui_native/"package.json").write <<~JSON
         {
           "name": "@opentui/core-openharmony-arm64",
-          "version": "0.8.1",
+          "version": "0.8.4",
           "type": "module",
           "main": "index.js",
           "exports": {
