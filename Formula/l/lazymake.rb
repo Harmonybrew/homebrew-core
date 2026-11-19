@@ -6,8 +6,7 @@ class Lazymake < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ac2963241d1fac698d4075282f275d97262efd738befa3caf3ed962fb8fb755"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "280a4efda9b91441997abca6394f27bcdae1116afce3760f44cda2ae3b8d1584"
   end
 
   depends_on "go" => :build
