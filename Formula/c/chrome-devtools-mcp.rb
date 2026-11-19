@@ -6,7 +6,7 @@ class ChromeDevtoolsMcp < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4262348eea9d5915585e4a50a5c9a98d7161c687cb4bca04458c9d6dfa6f746d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a0cda00cf5de0055642735dc2655851a3582b7be95d331bbbf4fc0cd7ce5a33"
   end
 
   depends_on "node"
