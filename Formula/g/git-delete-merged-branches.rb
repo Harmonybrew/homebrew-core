@@ -8,7 +8,7 @@ class GitDeleteMergedBranches < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f02d5bab4bffa140a5693771692c9cb83a1d8ff6b98a363a77e87e4800e1391b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3d3d3f7a7355bbcb213c54072a42f8f0855f59c26813f2f502206dbb5b696d9"
   end
 
   depends_on "python@3.15"
