@@ -1,12 +1,12 @@
 class CloudformationGuard < Formula
   desc "Checks CloudFormation templates for compliance using a declarative syntax"
   homepage "https://github.com/aws-cloudformation/cloudformation-guard"
-  url "https://github.com/aws-cloudformation/cloudformation-guard/archive/refs/tags/3.2.1.tar.gz"
-  sha256 "9d5a2e73b70f854be721db20cc3910852fd95b41910a620ab770382543e04d68"
+  url "https://github.com/aws-cloudformation/cloudformation-guard/archive/refs/tags/3.3.0.tar.gz"
+  sha256 "9e4ba38bdf59205e450998b55fb2e08dcbada0fe254384d9915fb6dc302cf448"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f791cb110f9a22c3d16a5b39e3260507c8ca7723a36dfac717aa4fa86a861b98"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1acac261a9e9a684718ad5251878ccb6e6222a50e4f16e132bc6f8120258aa90"
   end
 
   depends_on "rust" => :build
