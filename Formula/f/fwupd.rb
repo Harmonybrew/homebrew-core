@@ -3,13 +3,13 @@ class Fwupd < Formula
 
   desc "Firmware update daemon"
   homepage "https://github.com/fwupd/fwupd"
-  url "https://github.com/fwupd/fwupd/releases/download/2.1.9/fwupd-2.1.9.tar.xz"
-  sha256 "d45f3cbac06f1f6da300fb7c148237ff15c12df9981824e925bc2f3722bff233"
+  url "https://github.com/fwupd/fwupd/releases/download/2.1.10/fwupd-2.1.10.tar.xz"
+  sha256 "cb23ab505cabaf616dacfc199f710f883329e8782ca3aa67548bdb7181d62fab"
   license "LGPL-2.1-or-later"
   head "https://github.com/fwupd/fwupd.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6da64ee6d882e882c298dceb7e12c5ba8894878b13e05165b824dabef4527fef"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "892fbe22151a2a162a69abb578c3640d437fcce895b0d0a34094093f23c35f90"
   end
 
   depends_on "gettext" => :build # for msgfmt
