@@ -6,8 +6,7 @@ class Mongoose < Formula
   license "GPL-2.0-only"
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f5fd8a47c1c6fde5dca66470cb33122ba64fa78081d3ab84cbd0d4e0c098ee9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "13a19746c700ba450d66f24308e44820761a69492e45dec4d26f3e539f82d8f4"
   end
 
   allow_network_access! :test
