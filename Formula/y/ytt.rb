@@ -1,13 +1,13 @@
 class Ytt < Formula
   desc "YAML templating tool that works on YAML structure instead of text"
   homepage "https://carvel.dev/ytt/"
-  url "https://github.com/carvel-dev/ytt/archive/refs/tags/v0.55.4.tar.gz"
-  sha256 "4a970198c479330c49019be4ccb56513a58623e1e10300d1d188f30e14935a61"
+  url "https://github.com/carvel-dev/ytt/archive/refs/tags/v0.56.0.tar.gz"
+  sha256 "1501389183ba44046e55ae76b4d6b4bff9a162f0c74ddbafbfce7723930217af"
   license "Apache-2.0"
   head "https://github.com/carvel-dev/ytt.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "276416fd34a2f07a06d4a310f760c5c6c6cb4544c24cfebac90e9e17095de5b1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2be57b120b5f51948aebcfc2ec8959de8ed8cfc5d5b0dd985eb3440052321b7"
   end
 
   depends_on "go" => :build
