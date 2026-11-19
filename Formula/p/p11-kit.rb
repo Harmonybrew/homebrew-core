@@ -8,8 +8,7 @@ class P11Kit < Formula
   head "https://github.com/p11-glue/p11-kit.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4369062f4131c50d87c01c389593f196559099d27d7ca37414ecd7fb88eacfd9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "77fbc628bd30a83d7ed5dad3f24bd2eea0b2c5415d75673d7bc8fd9a1a1b79e2"
   end
 
   depends_on "meson" => :build
