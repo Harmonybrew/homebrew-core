@@ -12,7 +12,7 @@ class Pari < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b07d815bf65743fb81954b0e7164596a9a74f96cfeff0a06139b4293639f2835"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec4a07b84b27ff23ddc5aae9b72d3778abbfe69abacef5dc8ce495d0dac7a96f"
   end
 
   if OS.ohos?
