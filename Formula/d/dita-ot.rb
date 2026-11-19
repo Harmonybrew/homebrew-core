@@ -11,8 +11,7 @@ class DitaOt < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a968aad8c1d2f871abb5e2c729133b5220db6d1e1afc16ea31dfb090a793906"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3dc27177153f326a45e1708cf729864d68da5b1e18c3d07c7b9a5a636190ee88"
   end
 
   depends_on "openjdk"
