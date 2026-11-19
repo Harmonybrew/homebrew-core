@@ -6,7 +6,7 @@ class Ec < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "054e6b04f6cc448751e2f5220127e2d836f7bb8097c942443b4d64bfaa28fd32"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "62d65b514a264bbc3e4f3a5d35c757b51df274300c4edbbdf9ad0461fdfa2429"
   end
 
   depends_on "go" => :build
