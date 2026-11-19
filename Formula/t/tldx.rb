@@ -6,8 +6,7 @@ class Tldx < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c51760f9677420857bb1cf0d29e46ff51c45dea8a7b85f1a4b448b3aea4e069"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c55e2e95d9bb064676d69fc653ff8605482586ea53421dc5a9fa98db1c763fe4"
   end
 
   depends_on "go" => :build
