@@ -7,7 +7,7 @@ class KubernetesMcpServer < Formula
   head "https://github.com/containers/kubernetes-mcp-server.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdd92b2d249282292cd61722702f949fe4edb484f57d358dfb1eb0a32494bdef"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1fe561041e2a42f6496412ced19aede55e6bf3281a80170fb5b752a5dda9e0d"
   end
 
   depends_on "go" => :build
