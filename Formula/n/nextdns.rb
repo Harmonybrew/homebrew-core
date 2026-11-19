@@ -12,7 +12,7 @@ class Nextdns < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c1539f06386106b6fd7182215d4a160adb592f3ab38fbb8a829b8e6fc8f4e542"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ebd43bc34362c6cbf0ce5dd89d0fbcb232412c2f0fa281e5f36b07eb0d6fe1fd"
   end
 
   depends_on "go" => :build
