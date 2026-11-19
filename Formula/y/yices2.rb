@@ -12,8 +12,7 @@ class Yices2 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "12ab53c81fbc1daa5daf35e82a65f39cbb34ec41a3ac497eeae3ed281f496fdf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dff38e91807eac6097e64fd1d34b0ab121fdfa1e60fda5f588ecaa710cfcd2b7"
   end
 
   depends_on "autoconf" => :build
