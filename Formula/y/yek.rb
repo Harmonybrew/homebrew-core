@@ -12,7 +12,7 @@ class Yek < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c843779b43535e89d7f8fdfed0fedb876041b5423f3a74814dae35297db117d4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "167248b9c109f2acbe68970fb3a73b2dbfdf037efd0752fbbeba37e0e8692fd6"
   end
 
   depends_on "pkgconf" => :build
