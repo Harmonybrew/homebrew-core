@@ -1,8 +1,8 @@
 class LibpqAT17 < Formula
   desc "Postgres C API library"
   homepage "https://www.postgresql.org/docs/17/libpq.html"
-  url "https://ftp.postgresql.org/pub/source/v17.11/postgresql-17.11.tar.bz2"
-  sha256 "dd27f2b3c59e73ed14aa3324901242bf69a032a6347805f274e6260322d42979"
+  url "https://ftp.postgresql.org/pub/source/v17.12/postgresql-17.12.tar.bz2"
+  sha256 "9cf136a703d8ee2f83465c43be4e9e8e7930c82b0bfba13be7e2537be769ac55"
   license "PostgreSQL"
 
   livecheck do
@@ -11,7 +11,7 @@ class LibpqAT17 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e6b534db43563aac9a06d848a4fd940cf1d05b36390c370120dd05abcabe8d6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc24d34387f06724760914f997a65a120bd62b9d7c3677e3659d8caf93cbc8dc"
   end
 
   keg_only :versioned_formula
