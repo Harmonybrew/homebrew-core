@@ -12,7 +12,7 @@ class Scotch < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "df707740b38a745c1dcff8d3d87d93e97c7eefa24a81b582bd7b9afc9c0f2e47"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "062a09830b52915ccd565eb76fa6c777d5ffac7951731a9abf75286f6be86561"
   end
 
   depends_on "bison" => :build
