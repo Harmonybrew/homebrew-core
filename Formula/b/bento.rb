@@ -1,12 +1,12 @@
 class Bento < Formula
   desc "Fancy stream processing made operationally mundane"
   homepage "https://warpstreamlabs.github.io/bento/"
-  url "https://github.com/warpstreamlabs/bento/archive/refs/tags/v1.22.0.tar.gz"
-  sha256 "37323b09e4f5f2c4213badacdee264488bfe6c934761f62249ac16e689440336"
+  url "https://github.com/warpstreamlabs/bento/archive/refs/tags/v1.23.0.tar.gz"
+  sha256 "af70b13c9a5d961b76fe6ad8ee85a05bbff6d9f8153cdaa1656d8455c33b2a8e"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ba9a1354c1e36ddb4d724267e08463b103cd8b4f66eea8538529874bddfb0f9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9575ec46a7c24eb5473958d3f1bc0460a7c0724588fda47a3a76b3f971b1f178"
   end
 
   depends_on "go" => :build
