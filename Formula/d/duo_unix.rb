@@ -1,13 +1,12 @@
 class DuoUnix < Formula
   desc "Two-factor authentication for SSH"
   homepage "https://www.duosecurity.com/docs/duounix"
-  url "https://github.com/duosecurity/duo_unix/archive/refs/tags/duo_unix-2.3.0.tar.gz"
-  sha256 "f8c53a1beb54f40765c1f5708a6cf6fd4abd94c645d5fdc52e222223d2040092"
+  url "https://github.com/duosecurity/duo_unix/archive/refs/tags/duo_unix-2.4.0.tar.gz"
+  sha256 "cfeb6c372cc35c99e373d0e099c809a30dbf4e3a67c1cf9ad929e745d744a381"
   license "GPL-2.0-or-later"
-  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0b4e258d57f37a9d1537c9842db97a5dd2f43210c4cd9b78c011246fc8560cb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee6587a1303444bbd1a5d901a6553c7e834d54aba50d1d2aaf33727634dad83d"
   end
 
   depends_on "autoconf" => :build
