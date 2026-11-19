@@ -1,14 +1,13 @@
 class Mmdbinspect < Formula
   desc "Look up records for one or more IPs/networks in one or more .mmdb databases"
   homepage "https://github.com/maxmind/mmdbinspect"
-  url "https://github.com/maxmind/mmdbinspect/archive/refs/tags/v2.0.0.tar.gz"
-  sha256 "589cf517b61b3837ae59a5b4875db30974dfcaee6c533ee91768286967ade8e8"
+  url "https://github.com/maxmind/mmdbinspect/archive/refs/tags/v2.1.0.tar.gz"
+  sha256 "ac165806226de6d6c221b1bc8b29fda1fd6d45574acea8178c338d9716d1b604"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/maxmind/mmdbinspect.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0350c8887016cc9cb43144700c78247180249eff62a19edb583b3f93257a08fd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ed73b9f514779f5f2a90201b7c8ee86df32d396b89a830b3c83c7c4394c86a5"
   end
 
   depends_on "go" => :build
