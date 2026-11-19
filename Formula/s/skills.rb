@@ -6,7 +6,7 @@ class Skills < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "95985450e9a816f7edd602cf8cd1ae405bae1c0aed85603a72b41f7c50a328a0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa0335361dccb80320ecb70cc818ca8d0dd169a791825273276c93a135ec60b4"
   end
 
   depends_on "node"
