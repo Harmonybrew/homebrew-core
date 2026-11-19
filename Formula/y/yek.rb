@@ -1,10 +1,9 @@
 class Yek < Formula
   desc "Fast Rust based tool to serialize text-based files for LLM consumption"
   homepage "https://github.com/mohsen1/yek"
-  url "https://github.com/mohsen1/yek/archive/refs/tags/v0.25.5.tar.gz"
-  sha256 "e74cdfc577bdfb6577324afc086546ff306c7c43053f526e7ae30031c4433ab4"
+  url "https://github.com/mohsen1/yek/archive/refs/tags/v0.26.0.tar.gz"
+  sha256 "1010f804ac6e535e0b626d6e4d947dde707d0d972398ab200e966c7f922378f4"
   license "MIT"
-  revision 1
   head "https://github.com/mohsen1/yek.git", branch: "main"
 
   livecheck do
