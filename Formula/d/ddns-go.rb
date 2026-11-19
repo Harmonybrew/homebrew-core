@@ -1,13 +1,13 @@
 class DdnsGo < Formula
   desc "Simple and easy-to-use DDNS"
   homepage "https://github.com/jeessy2/ddns-go"
-  url "https://github.com/jeessy2/ddns-go/archive/refs/tags/v6.17.8.tar.gz"
-  sha256 "39b3d8755bd809c0731e81d5a3b5a025704205de68d95e5a9dd1ea192482cbf7"
+  url "https://github.com/jeessy2/ddns-go/archive/refs/tags/v6.17.9.tar.gz"
+  sha256 "86899490c9563a9609aa297080d45ce1d2fba871c23e746b26290086ac53cf50"
   license "MIT"
   head "https://github.com/jeessy2/ddns-go.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e95919dc0df195c13bf27a3460ed90295bd0a87128badfc9e2c206ee078e706"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eaf275a97e80b36db556702a58d2057b13c2c66fdc9a5e25ae8b0e80635bc2c4"
   end
 
   depends_on "go" => :build
