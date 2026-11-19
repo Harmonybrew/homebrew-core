@@ -3,12 +3,12 @@ class Schemathesis < Formula
 
   desc "Testing tool for web applications with specs"
   homepage "https://schemathesis.readthedocs.io/"
-  url "https://files.pythonhosted.org/packages/3c/77/2d8490407aa8cc367068674df9fe4414764378f6b3fd5eae614fd47865da/schemathesis-4.33.2.tar.gz"
-  sha256 "c3386b8494c7e4dc6fcaa6f84d22860689b3f2d63fa64148db892750457cd94f"
+  url "https://files.pythonhosted.org/packages/8e/73/7a691f6088a8bf9e1f67010b9cca84e03376d42b356f8c37e2287bff4910/schemathesis-4.33.4.tar.gz"
+  sha256 "6b9b2f17d12e6474d5a53d8a61d0d8e10620c259249cb30a2d7cf2cd6688b56d"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0119e25f6ccf9a331f1ee2c18b67d5237a27f5f3a57c15c886fd6e2d6ae6c6bf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d03e17ab0fcffc46bc0efecae50003e7798299095707bdcd521e005c0ee89192"
   end
 
   depends_on "rust" => :build # for jsonschema-rs
@@ -42,8 +42,8 @@ class Schemathesis < Formula
   end
 
   resource "harfile" do
-    url "https://files.pythonhosted.org/packages/42/03/d0c14a45c41820731e537ae92586d1aebe1a333a3347cef4f69a467c2d90/harfile-0.6.0.tar.gz"
-    sha256 "3e5751d52c59bda35789748256cbac097b664e65315d15ded67b006c173e34b3"
+    url "https://files.pythonhosted.org/packages/29/d3/fedaa647efc81b75681dcfeb3d50619b46e6dfa2c2fa6f39d6e4f3ff4ef5/harfile-0.7.0.tar.gz"
+    sha256 "133e7fd1b8e5222d5052779307e8527906363e368971e134ae77f4f7d07d8b23"
   end
 
   resource "hypothesis" do
@@ -67,8 +67,8 @@ class Schemathesis < Formula
   end
 
   resource "jsonschema-rs" do
-    url "https://files.pythonhosted.org/packages/30/2f/ad39e5efef29bb236c50e8d3b537588296e2181e5e1837c982336292ff4e/jsonschema_rs-0.61.1.tar.gz"
-    sha256 "bb2ba8ff6e282205a81775dce969856b05e3445f7568f9f335e30420f351d6e5"
+    url "https://files.pythonhosted.org/packages/30/d3/fedab55fadf17359ed45d7c347e13839b79aa5c85c083c417b6a0e8b12a9/jsonschema_rs-0.61.2.tar.gz"
+    sha256 "8ea236493450c013f095d5d4d9d3b8e56fa0153fb305107f9a7134ea16bcf56b"
   end
 
   resource "markdown-it-py" do
