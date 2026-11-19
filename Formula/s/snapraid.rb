@@ -1,12 +1,12 @@
 class Snapraid < Formula
   desc "Backup program for disk arrays"
   homepage "https://www.snapraid.it/"
-  url "https://github.com/amadvance/snapraid/releases/download/v15.1/snapraid-15.1.tar.gz"
-  sha256 "fb2d6a9cf9c8ea30c6962f4a48764dc9012fe61d6e23f40a8d959dadea02278b"
+  url "https://github.com/amadvance/snapraid/releases/download/v15.2/snapraid-15.2.tar.gz"
+  sha256 "0740169f66c506c29846a5aef57d2b11ffe5c354c5bb0ba260f2b5f328f985c5"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3678d273d9bcc50b8c0825e4fce5a77a0338df5119286637979118bff05ec51b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "11ce4e7aebdba999991c4c8f638b390d6baaa86417a925106a9d90ae8a046520"
   end
 
   head do
