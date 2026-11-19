@@ -7,7 +7,7 @@ class Minify < Formula
   head "https://github.com/tdewolff/minify.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f2206f490d6aea8ee1ca9d881e7a4a5dfa0465d4ad7a1661e818cf5d7e8fefa7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4521dcaa6bf76e0d246a0978988c675d1ff15e8766503d491b92ee6af346056"
   end
 
   depends_on "go" => :build
