@@ -1,8 +1,8 @@
 class Porter < Formula
   desc "App artifacts, tools, configs, and logic packaged as distributable installer"
   homepage "https://porter.sh"
-  url "https://github.com/getporter/porter/archive/refs/tags/v1.6.1.tar.gz"
-  sha256 "02f3d2385930940127817b65d2327b99ce0f4737c87fc08108ad1a91209169bb"
+  url "https://github.com/getporter/porter/archive/refs/tags/v1.7.0.tar.gz"
+  sha256 "46856bc287389d8a1bd988e0c3ea2e3f3017ffc7261c8fe7e4c56b33e4008640"
   license "Apache-2.0"
   head "https://github.com/getporter/porter.git", branch: "main"
 
@@ -12,8 +12,7 @@ class Porter < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c89be778afa696b047110b7ce25b31f28bef787b5ff98351c64f1257dd3b18b7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c78512a179894dab954ac4a2ea08f4d4c908fdf29657ea5961cb13d04bb4845"
   end
 
   depends_on "go" => :build
