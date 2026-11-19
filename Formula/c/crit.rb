@@ -7,7 +7,7 @@ class Crit < Formula
   head "https://github.com/tomasz-tomczyk/crit.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea22200fb3e63de4be258f881023d513915138815339258e1a1d0a093e698ae0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6cd45eb6096ef6f23c7bce5ddf7020deb803ee6bb75f3b96212db5b14ae30ffe"
   end
 
   depends_on "go" => :build
