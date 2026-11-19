@@ -7,8 +7,7 @@ class EnpassCli < Formula
   head "https://github.com/hazcod/enpass-cli.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "372602c0f3dbdb1b5ac5dd697df9909279507c9755f997e463b1d9f60de51899"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8137ea678e484c70e5e234990d88686b5cd48a1e5018f6040abe89e7403dd2ca"
   end
 
   depends_on "go" => :build
