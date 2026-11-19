@@ -7,7 +7,7 @@ class N < Formula
   head "https://github.com/tj/n.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b08d77775f5a5aff9e81b4117098b0afc654a0ee114cdc467e173ec5a7eedba"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "73017c8a185a31e7eba7e0f4e8527ef7180320581d19b85eccace0c502c0428f"
   end
 
   def install
