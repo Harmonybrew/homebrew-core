@@ -1,13 +1,13 @@
 class GitTown < Formula
   desc "High-level command-line interface for Git"
   homepage "https://www.git-town.com/"
-  url "https://github.com/git-town/git-town/archive/refs/tags/v24.1.1.tar.gz"
-  sha256 "454665cd678b40e4b7ae89697e6351d900db3454e2de3651f44085a92e9806ad"
+  url "https://github.com/git-town/git-town/archive/refs/tags/v24.2.0.tar.gz"
+  sha256 "592e067a54712b36c5eac50af2cf8aa6d4030359f5fad3b16fe5779e0eed1aeb"
   license "MIT"
   head "https://github.com/git-town/git-town.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ceffe14ec45c98171006e0cae0ad7f234dd79e2ecac59b7e315d4c4e52c6042"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "782702cab5d847325c53dffaa47122edb28c85211354480ee51cccb7c6868852"
   end
 
   depends_on "go" => :build
