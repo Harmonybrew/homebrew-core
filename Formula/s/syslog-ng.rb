@@ -14,7 +14,7 @@ class SyslogNg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b77d45c9569330829431476cce79c96a3d57a071ed9e158673e4d24dd9adf40d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "61a478073c3bfe0e8ad2b4e81d57cf6740989cb7fcc4f675a3f37d0db7d86b9b"
   end
 
   depends_on "pkgconf" => :build
