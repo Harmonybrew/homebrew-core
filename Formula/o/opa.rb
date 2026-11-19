@@ -1,13 +1,13 @@
 class Opa < Formula
   desc "Open source, general-purpose policy engine"
   homepage "https://www.openpolicyagent.org"
-  url "https://github.com/open-policy-agent/opa/archive/refs/tags/v1.22.3.tar.gz"
-  sha256 "6d0a02977bf857129067c8c1b695ced744600ed133758bddbfafb045222384da"
+  url "https://github.com/open-policy-agent/opa/archive/refs/tags/v1.22.4.tar.gz"
+  sha256 "4eddbf690f65d6ca440fa8c1f2ce2a3439070cdf5d42c7aa8669a9e1552fbd59"
   license "Apache-2.0"
   head "https://github.com/open-policy-agent/opa.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "48efb59450b75756a802652b700c1ac0758d81a5db559bf1b812906371fe164e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ba42c00b75271ce6c659388314cd554c47ce744a304612570693bcdc9cd4b38"
   end
 
   depends_on "go" => :build
