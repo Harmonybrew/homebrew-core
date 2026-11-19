@@ -14,7 +14,7 @@ class PortableRuby < PortableFormula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "549fc3538628fa88af4cc9dfba3c713ad25da25fec3898841a46a9b614302126"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "12a607e6f6964febef9ffa2f03bf4f15eb20de714506ac008c3cd4e0c2c408ed"
   end
 
   # OHOS: the tap patch below rewrites configure.ac, so the build must
