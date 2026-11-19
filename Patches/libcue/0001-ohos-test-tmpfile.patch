@@ -1,0 +1,31 @@
+--- a/t/regressions.c
++++ b/t/regressions.c
+@@ -109,10 +109,27 @@
+ static char *test_nothing_written_to_stdout(void)
+ {
+ #ifndef _WIN32
+-	FILE *tmp = tmpfile();
++	FILE *tmp;
++
++#ifdef __OHOS__
++	/* OHOS musl hardcodes /data/local/tmp in tmpfile(), but that directory
++	   does not exist in the Homebrew build environment. Use an unlinked
++	   mkstemp file under /tmp instead. */
++	char tmpl[] = "/tmp/libcue-test-XXXXXX";
++	int fd = mkstemp(tmpl);
++
++	if (fd < 0)
++		return "mkstemp failed";
++	unlink(tmpl);
++	tmp = fdopen(fd, "w+");
++#else
++	tmp = tmpfile();
++#endif
+ 	int saved;
+ 	long size;
+ 
++	if (tmp == NULL)
++		return "tmpfile failed";
+ 	fflush(stdout);
+ 	saved = dup(fileno(stdout));
+ 	dup2(fileno(tmp), fileno(stdout));
