@@ -12,8 +12,7 @@ class MbedtlsAT3 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d76827698fbb34a20eff63f71a2d8ed87c50a19c403e0955a44d576fbd32e815"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "34ef354fd4909ec41eee8ff3724b67ac60d7374ab809b9065bdbc3c61c15f9e0"
   end
 
   keg_only :versioned_formula
