@@ -6,7 +6,7 @@ class Pgbackrest < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "50dc20a2f9953a7f72a0bf5158bc4276fddb938cabd48f56363d1cc2c34e6ca0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b9dd4164961b4a546152b023d132cf9035010737bcb2c7c2712e19e6b8ae62e3"
   end
 
   depends_on "cmake" => :build
