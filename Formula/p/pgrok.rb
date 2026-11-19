@@ -1,8 +1,8 @@
 class Pgrok < Formula
   desc "Poor man's ngrok, multi-tenant HTTP/TCP reverse tunnel solution"
   homepage "https://github.com/pgrok/pgrok"
-  url "https://github.com/pgrok/pgrok/archive/refs/tags/v1.7.0.tar.gz"
-  sha256 "9d5173d71e223fe77cfbbc9e22dd49a81e2d6452c1d1697b448de81053906213"
+  url "https://github.com/pgrok/pgrok/archive/refs/tags/v1.8.0.tar.gz"
+  sha256 "16756e5b7c7e1a02e8deed679dd3c01807aa323457a2d72e943829c2cfe799c7"
   license "MIT"
 
   livecheck do
@@ -11,8 +11,7 @@ class Pgrok < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "edf8eda7e6b066b36bb665503c54f4f7909ce5960543074a9a4b449172d03198"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b72551125ceb2cabc4bea38627472b1abaf9de403865d867e56ff70a4f54238d"
   end
 
   depends_on "go" => :build
