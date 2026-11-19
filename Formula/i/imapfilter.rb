@@ -1,12 +1,12 @@
 class Imapfilter < Formula
   desc "IMAP message processor/filter"
   homepage "https://github.com/lefcha/imapfilter/"
-  url "https://github.com/lefcha/imapfilter/archive/refs/tags/v2.8.6.tar.gz"
-  sha256 "380bc0848002aadb074ade86f2fe3f5b62612a378173f2b10043527d31f13aeb"
+  url "https://github.com/lefcha/imapfilter/archive/refs/tags/v2.8.7.tar.gz"
+  sha256 "fad8eb3779f2b40ba10b1ebaeee57044cac14139a6a59b37d27aeb598f19799d"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b17746a05ffa323d0cdc01b55f0dca85e207cace3f27c2521f5b7b8a27aead7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c32e944ed598fbefbae572b00655c981014d2e695092b4f97d0f4c68028ea84b"
   end
 
   depends_on "lua"
