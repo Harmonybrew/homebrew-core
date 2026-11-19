@@ -8,7 +8,7 @@ class Cogapp < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "47a0d96cbcb889932b30b16418c95987dafdd772d8f4cd7f9bf52092b9b3025f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f38c7ba08876ec719b0e28992a0ea761bc2238d20ad3b1675868834f3cac672"
   end
 
   depends_on "python@3.14"
