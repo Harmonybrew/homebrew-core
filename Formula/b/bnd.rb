@@ -1,10 +1,9 @@
 class Bnd < Formula
   desc "Swiss Army Knife for OSGi bundles"
   homepage "https://bnd.bndtools.org/"
-  url "https://search.maven.org/remotecontent?filepath=biz/aQute/bnd/biz.aQute.bnd/7.4.0/biz.aQute.bnd-7.4.0.jar"
-  sha256 "43c28b57fb2ee536fb4dfcf4af518243b4e2f940afc23f3c7e1d97401ed10826"
+  url "https://search.maven.org/remotecontent?filepath=biz/aQute/bnd/biz.aQute.bnd/7.5.0/biz.aQute.bnd-7.5.0.jar"
+  sha256 "1e2c22d8e031b9f304e2fad91caebe92784caaf51c05143120cc07ac444c7f59"
   license any_of: ["Apache-2.0", "EPL-2.0"]
-  revision 1
 
   livecheck do
     url "https://search.maven.org/remotecontent?filepath=biz/aQute/bnd/biz.aQute.bnd/maven-metadata.xml"
@@ -12,7 +11,7 @@ class Bnd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b190c6bc90df736fa9f9de454c3971cd25cbfdedeef711ba0b8e8b96d4db993d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c961ef2df72fb4b5ea3f846a40ff1af59dbadc0e65e34bf318c008850678a693"
   end
 
   depends_on "openjdk"
