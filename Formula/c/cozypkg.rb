@@ -12,7 +12,7 @@ class Cozypkg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5551456731f57c32a9505a8491e2c2afbd856f2ef7b356c8f7ff7e7544c5b4a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed024bb1c52972ffb14bc80c3f22af6aee5c7a21ca2a85ac4ea5e37cb3e099de"
   end
 
   depends_on "go" => :build
