@@ -2,8 +2,8 @@ class Kubekey < Formula
   desc "Installer for Kubernetes and / or KubeSphere, and related cloud-native add-ons"
   homepage "https://kubesphere.io"
   url "https://github.com/kubesphere/kubekey.git",
-      tag:      "v4.0.9",
-      revision: "0cb245f681f91f1305fd1880f292076e21343dab"
+      tag:      "v4.0.10",
+      revision: "58fdd469a88f4d5f4e734e62121b80cbd403d768"
   license "Apache-2.0"
   head "https://github.com/kubesphere/kubekey.git", branch: "main"
 
@@ -16,7 +16,7 @@ class Kubekey < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "95381d228138fde71c722a0286681b6ebad56418d183a072f2a191f2c2384c5c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "44bfa34b68f4c723a8750ad0cd8ff76037873fa8d47411c0713f2a67490c5fbc"
   end
 
   depends_on "go" => :build
