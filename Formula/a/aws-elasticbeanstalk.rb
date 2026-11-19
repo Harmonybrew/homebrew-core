@@ -3,8 +3,8 @@ class AwsElasticbeanstalk < Formula
 
   desc "Client for Amazon Elastic Beanstalk web service"
   homepage "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3.html"
-  url "https://files.pythonhosted.org/packages/6c/11/8d9177a1450f804c92903bf924feecfe14a59a5b06134ea9070d528a479b/awsebcli-3.27.6.tar.gz"
-  sha256 "2090a005e90dda43411c0e13165f2d098da5e37902978dbb25d24e14f4eb021e"
+  url "https://files.pythonhosted.org/packages/77/cf/337076f03bc577e41fb55729b7d849132c168411313e542d31cbb53f5a76/awsebcli-3.27.7.tar.gz"
+  sha256 "2e4d2b21a30b81526bab21f1ccfb80ac75a128b9cefa79b24c8544cac9f655ce"
   license "Apache-2.0"
 
   bottle do
@@ -35,8 +35,8 @@ class AwsElasticbeanstalk < Formula
   end
 
   resource "botocore" do
-    url "https://files.pythonhosted.org/packages/4d/92/480a2c685a9b02a947541a217ae615d5e78f287d833cc1b9f23dfc39e313/botocore-1.44.0.tar.gz"
-    sha256 "224efbd3ee978856da460585533ebf1b97831960e575857ca2424f33e554917b"
+    url "https://files.pythonhosted.org/packages/09/f4/ca9bcb9774e8d0a903b95743abb252c78d05d80faa97eb6ee7f9c7167e0b/botocore-1.44.5.tar.gz"
+    sha256 "a988f39e3a4484def0b8010f41128f71157da0515a4804fccce4739aa8f216da"
   end
 
   resource "cement" do
