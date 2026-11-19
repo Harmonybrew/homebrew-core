@@ -7,7 +7,7 @@ class Libfontenc < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b3991640e81a249585a716da8f71885ab888db0e8b50664d3543b08fe6158bf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8c7eed786108b74f9ec85672c222bc8e7e294a85af1bd451fd81cf547ec8a79"
   end
 
   depends_on "font-util" => :build
