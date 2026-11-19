@@ -7,7 +7,7 @@ class CcSwitchCli < Formula
   head "https://github.com/SaladDay/cc-switch-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6415344c1a1360b23daccb64329977d63e94b7dfe2aeef28a209476f996dee6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "444f261d31911b14ab20cfc433777bc030631668dff6ee9ae11df11bd1b0b794"
   end
 
   depends_on "pkgconf" => :build if OS.ohos?
