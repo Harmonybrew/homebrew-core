@@ -1,13 +1,13 @@
 class StaticWebServer < Formula
   desc "High-performance and asynchronous web server for static files-serving"
   homepage "https://static-web-server.net"
-  url "https://github.com/static-web-server/static-web-server/archive/refs/tags/v2.44.2.tar.gz"
-  sha256 "b6d9f670960c4127ff83c3b5cdd0bb64dd086b5b7753054c2bb650e564c95de7"
+  url "https://github.com/static-web-server/static-web-server/archive/refs/tags/v2.44.3.tar.gz"
+  sha256 "15b5dafb56e8d5ae01c6bd679d47e037637dad3cd70f0470c0d42282f782c79d"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/static-web-server/static-web-server.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1e9a42630b0ea3bdd7e20f56fbb790cdc22743aaaa995ea2cfc2f0d988618a9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "175ff5d59f23c62396eac0e6ff327538c01d3e4ec8670c40011580fcce43c02d"
   end
 
   depends_on "rust" => :build
