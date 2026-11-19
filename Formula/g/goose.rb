@@ -7,7 +7,7 @@ class Goose < Formula
   head "https://github.com/pressly/goose.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f4c84c2efedcadb83ad9f6ff78c45ecc3e4d6e9a3a1ee5a2743ca58dd04015c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f572c55ee0d5f43be30d3556938f793f442fd7cb8a6b7a35c4dbc4b6deb64e8"
   end
 
   depends_on "go" => :build
