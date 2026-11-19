@@ -1,8 +1,8 @@
 class Ccusage < Formula
   desc "CLI tool for analyzing Claude Code usage from local JSONL files"
   homepage "https://github.com/ccusage/ccusage"
-  url "https://github.com/ccusage/ccusage/archive/refs/tags/v20.0.50.tar.gz"
-  sha256 "07aa5fe8b7f53386b108fe7bba25f4610f52e391d6388ecafec3fcd43aa6c72c"
+  url "https://github.com/ccusage/ccusage/archive/refs/tags/v20.0.51.tar.gz"
+  sha256 "71ce87c83264c64a13232a4f049a18d4902422e629ac7146cf0111b74260b713"
   license "MIT"
 
   bottle do
@@ -12,9 +12,9 @@ class Ccusage < Formula
   depends_on "rust" => :build
 
   resource "litellm-pricing-json" do
-    url "https://raw.githubusercontent.com/BerriAI/litellm/a3c52e69d30c3b067a11cc892a9d4e84f0bcef0a/model_prices_and_context_window.json"
-    version "a3c52e69d30c3b067a11cc892a9d4e84f0bcef0a"
-    sha256 "fe15e4fa177e498377b3aefa326a02cd0a13ddca512fc7294acbbf3917f8cb40"
+    url "https://raw.githubusercontent.com/BerriAI/litellm/8bec66f56596fbfc260d7a0029d7c159e06259ac/model_prices_and_context_window.json"
+    version "8bec66f56596fbfc260d7a0029d7c159e06259ac"
+    sha256 "f66b01471916ec37beb106bffb4e6be32f2c5915f5d661304336248d58cdeea1"
 
     # Fetch the latest available resource
     livecheck do
@@ -40,6 +40,25 @@ class Ccusage < Formula
   end
 
   test do
-    assert_match "No usage data found.", shell_output("#{bin}/ccusage 2>&1")
+    ENV["CLAUDE_CONFIG_DIR"] = testpath
+    project = testpath/"projects/homebrew"
+    project.mkpath
+    [["first", 100, 25], ["second", 200, 50]].each do |session, input_tokens, output_tokens|
+      (project/"#{session}.jsonl").write JSON.generate(
+        timestamp: "2026-05-22T02:34:40.000Z",
+        message:   {
+          id:    session,
+          model: "claude-sonnet-4-20250514",
+          usage: { input_tokens:, output_tokens: },
+        },
+      )
+    end
+
+    output = shell_output("#{bin}/ccusage claude daily --offline --json --no-cost --timezone UTC " \
+                          "--since 2026-05-22 --until 2026-05-22")
+    totals = JSON.parse(output).fetch("totals")
+    assert_equal 300, totals.fetch("inputTokens")
+    assert_equal 75, totals.fetch("outputTokens")
+    assert_equal 375, totals.fetch("totalTokens")
   end
 end
