@@ -7,7 +7,7 @@ class Mdcat < Formula
   head "https://github.com/BIRSAx2/mdcat.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c9c8ffbd5c9bda4f8b6e12fdd8b2607ee68a7e6b22c26b5cb82fd5b81e1b3859"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "74a4f57a1f572380b4cac2af94ebaca9342182f278ea4cbe8009d9e88df4cd2b"
   end
 
   depends_on "asciidoctor" => :build
