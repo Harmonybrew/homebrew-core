@@ -7,7 +7,7 @@ class Tinyice < Formula
   head "https://github.com/DatanoiseTV/tinyice.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a88c0863e2c3e3aa798478e712e0ae9e4d82cd3b02ff50f56acb2ed9170e7e17"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b80dd78cbfae6121e5ebbc53853726dd6ee752c01c8ec527442c7fdaf6d4644e"
   end
 
   depends_on "go" => :build
