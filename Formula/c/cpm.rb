@@ -1,13 +1,13 @@
 class Cpm < Formula
   desc "Fast CPAN module installer"
   homepage "https://metacpan.org/pod/CPM"
-  url "https://cpan.metacpan.org/authors/id/S/SK/SKAJI/App-cpm-v1.1.6.tar.gz"
-  sha256 "c78f0ce4bb7770fff95334956bfd63a9cab537d4cca4bdb1d1844990ad601fa8"
+  url "https://cpan.metacpan.org/authors/id/S/SK/SKAJI/App-cpm-v1.1.7.tar.gz"
+  sha256 "34e4809ad6726a1aa32ce66ec5209d6d7319c4ea46ac24e4b3a5d221478c30cd"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
   head "https://github.com/skaji/cpm.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "166e1cea8d081f3a289d1fa1dfc459a3bc05f3d7c2ceaa6d42863dad3d2cf533"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e26c9d40c34b9fa4e46e2d488ba2eafc04b879139c0fa8cf46c0f16bc27bbcc6"
   end
 
   depends_on "perl"
