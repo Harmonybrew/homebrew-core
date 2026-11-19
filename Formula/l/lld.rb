@@ -1,8 +1,8 @@
 class Lld < Formula
   desc "LLVM Project Linker"
   homepage "https://lld.llvm.org/"
-  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.5/llvm-project-23.1.5.src.tar.xz"
-  sha256 "fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e"
+  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/llvm-project-23.1.6.src.tar.xz"
+  sha256 "d3b86ab29cfb4445a6652e5c2642ccc75e04e38084dde3701d323320f35a31da"
   license "Apache-2.0" => { with: "LLVM-exception" }
   compatibility_version 2
   head "https://github.com/llvm/llvm-project.git", branch: "main"
@@ -12,7 +12,7 @@ class Lld < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "db8c9a88b027643d91a8cc8130175c4e3942b7aee13fba544b19c53fa6d859df"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b9cb7b3b23949b9cf4f771e9993e833c3f3632415ae04168153120b9b0f6c2c"
   end
 
   conflicts_with "ohos-sdk", because: "both install `lld` binaries" if OS.ohos?
