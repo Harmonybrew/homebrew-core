@@ -1,23 +1,23 @@
 --- a/Cargo.toml
 +++ b/Cargo.toml
-@@ -177,7 +177,9 @@
- # GitHub renders with. `default-features` would add its CLI and syntect.
- comrak = { version = "0.55.0", default-features = false }
- 
+@@ -172,7 +172,9 @@
+ # The CLI's global allocators. Optional and enabled by `native`, so a library
+ # consumer built with `default-features = false` does not link an allocator it
+ # never installs (and cannot conflict with its own `links = "jemalloc"`).
 -[target.'cfg(all(not(target_env = "msvc"), not(target_arch = "wasm32")))'.dependencies]
 +# OHOS uses Rust's system allocator because jemalloc's bundled config.sub
 +# does not recognise the aarch64-unknown-linux-ohos target.
 +[target.'cfg(all(not(target_env = "msvc"), not(target_arch = "wasm32"), not(target_env = "ohos")))'.dependencies]
- tikv-jemallocator = "0.6"
+ tikv-jemallocator = { version = "0.7", optional = true }
  
  [target.'cfg(all(target_env = "msvc", not(target_arch = "wasm32")))'.dependencies]
 --- a/src/main.rs
 +++ b/src/main.rs
 @@ -1,5 +1,6 @@
  // Use jemalloc for better memory allocation performance on Unix-like systems
--#[cfg(all(not(target_env = "msvc"), not(target_arch = "wasm32")))]
+-#[cfg(all(feature = "native", not(target_env = "msvc"), not(target_arch = "wasm32")))]
 +// OHOS falls back to Rust's system allocator; see Cargo.toml.
-+#[cfg(all(not(target_env = "msvc"), not(target_arch = "wasm32"), not(target_env = "ohos")))]
++#[cfg(all(feature = "native", not(target_env = "msvc"), not(target_arch = "wasm32"), not(target_env = "ohos")))]
  #[global_allocator]
  static GLOBAL: tikv_jemallocator::Jemalloc = tikv_jemallocator::Jemalloc;
  
