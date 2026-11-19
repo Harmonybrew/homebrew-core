@@ -1,13 +1,12 @@
 class Kalign < Formula
   desc "Fast multiple sequence alignment program for biological sequences"
   homepage "https://github.com/TimoLassmann/kalign"
-  url "https://github.com/TimoLassmann/kalign/archive/refs/tags/v3.6.0.tar.gz"
-  sha256 "4af0af2764509c3e83d501c6d8260b8c69bd8fd02456ed41c18583a23f4781d7"
+  url "https://github.com/TimoLassmann/kalign/archive/refs/tags/v4.0.0.tar.gz"
+  sha256 "3292ac61a6d2af195e5100650b26cf87dcab75d14167ce39d5b4d5b78ebe5b77"
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7cf07a2ab7a52a8db52d5fd322a2072e8f2d3c66fcb5e8595d3f13f8722c4b48"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ed9969a9c4263241aed45353037147f34d37c658ea7916069118fad6f0e071a"
   end
 
   depends_on "cmake" => :build
