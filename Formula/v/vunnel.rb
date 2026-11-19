@@ -9,7 +9,7 @@ class Vunnel < Formula
   head "https://github.com/anchore/vunnel.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1fbfff6ac6f88de31b5fb3879d050eb7e86fd49aca131d5c4b26b6f5e0a4577f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0b62fb45dcc44d413afe0175ddb646754a9b19894143b776d42d3d7a20fe35c"
   end
 
   depends_on "rust" => :build
