@@ -2,8 +2,8 @@ class Grpc < Formula
   desc "Next generation open source RPC library and framework"
   homepage "https://grpc.io/"
   url "https://github.com/grpc/grpc.git",
-      tag:      "v1.85.2",
-      revision: "5a9ca1fb6bf364dfb1f9396cc020219ca7d117b2"
+      tag:      "v1.85.3",
+      revision: "34b810a1d47a49904b3fdcdc7d1c16d5f34d0c9f"
   license "Apache-2.0"
   compatibility_version 7
   head "https://github.com/grpc/grpc.git", branch: "master"
@@ -20,7 +20,7 @@ class Grpc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1309b525fb8dac6fdbd5b9cc489775e90241683c459ecccae21f5a7ceb1c77b1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa2e4cae33edde3a1191654975ca816ec03c7c2a3661526e9826b7f86863d3ac"
   end
 
   depends_on "cmake" => :build
