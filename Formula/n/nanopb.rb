@@ -15,7 +15,7 @@ class Nanopb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a36f28f7abd49e248350abe836f0ef49ff63c75bb30c0f7f22bcec3a6a6de315"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4943ea9acee353f078c8684607d08197a4c78142eeb7ff604dda82c3b36d43cb"
   end
 
   depends_on "cmake" => :build
