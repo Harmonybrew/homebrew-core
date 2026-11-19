@@ -1,10 +1,10 @@
 class Pkgconf < Formula
   desc "Package compiler and linker metadata toolkit"
   homepage "https://github.com/pkgconf/pkgconf"
-  url "https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.10.tar.xz"
-  mirror "https://github.com/pkgconf/pkgconf/releases/download/pkgconf-3.0.10/pkgconf-3.0.10.tar.xz"
-  mirror "http://fresh-center.net/linux/misc/pkgconf-3.0.10.tar.xz"
-  sha256 "9371b2f6372da574d4c6dc96fe9b1463037bcf6afcb6671c1555afde7b17e2de"
+  url "https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.11.tar.xz"
+  mirror "https://github.com/pkgconf/pkgconf/releases/download/pkgconf-3.0.11/pkgconf-3.0.11.tar.xz"
+  mirror "http://fresh-center.net/linux/misc/pkgconf-3.0.11.tar.xz"
+  sha256 "d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4"
   license "ISC"
   compatibility_version 2
 
@@ -14,7 +14,7 @@ class Pkgconf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "53770a7abd99c5f71f92876e149d54d5edfd004d9bb25bc9e79bf454e9bbdaf3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "48fe1abba5b7273e289eb26f0c036a0fbe2d99a0d8b8441becd7f13505dd7862"
   end
 
   head do
