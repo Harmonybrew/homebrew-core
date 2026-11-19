@@ -1,13 +1,13 @@
 class TronbytServer < Formula
   desc "Manage your apps on your Tronbyt (flashed Tidbyt) completely locally"
   homepage "https://github.com/tronbyt/server"
-  url "https://github.com/tronbyt/server/archive/refs/tags/v2.6.0.tar.gz"
-  sha256 "581e71512995d6bbfcf4d9a661cff4d1fcb1e29d67523049214343bac6b1668c"
+  url "https://github.com/tronbyt/server/archive/refs/tags/v2.6.1.tar.gz"
+  sha256 "84b130ae9071dad2a17d6eddaae9dfa1c4f1e284d302926d00312425bc7d176d"
   license "Apache-2.0"
   head "https://github.com/tronbyt/server.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ccd07ae265d049bff3a2ff2557ab05be63957110aebf9ee0bbe4ca0357a79a4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "34af2c47ae9222abd35d272a4ed3bc41556151f953640efaf9d6fc4b87bec313"
   end
 
   depends_on "go" => :build
