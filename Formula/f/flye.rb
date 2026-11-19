@@ -15,8 +15,7 @@ class Flye < Formula
   head "https://github.com/mikolmogorov/Flye.git", branch: "flye"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd4423a26bf726683cfa27507edc88d153303b5f0ebab25bcdd42f5f32db865a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e65b0d0081155d772f09ebf5d4ddfdc1cf89f885d4280719611f75cc3d5716a"
   end
 
   depends_on "python@3.14"
