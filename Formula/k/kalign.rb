@@ -1,8 +1,8 @@
 class Kalign < Formula
   desc "Fast multiple sequence alignment program for biological sequences"
   homepage "https://github.com/TimoLassmann/kalign"
-  url "https://github.com/TimoLassmann/kalign/archive/refs/tags/v3.6.0.tar.gz"
-  sha256 "4af0af2764509c3e83d501c6d8260b8c69bd8fd02456ed41c18583a23f4781d7"
+  url "https://github.com/TimoLassmann/kalign/archive/refs/tags/v4.0.0.tar.gz"
+  sha256 "3292ac61a6d2af195e5100650b26cf87dcab75d14167ce39d5b4d5b78ebe5b77"
   license "Apache-2.0"
 
   bottle do
