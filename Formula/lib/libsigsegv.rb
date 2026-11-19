@@ -7,7 +7,7 @@ class Libsigsegv < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "21555d140783f9b330ea885df32a190c4a44be180ebd93601a030778811bb98d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed01aabeb1f8df6375a163b615a227226ba2d3759f7f395fc22e50fb90668282"
   end
 
   head do
