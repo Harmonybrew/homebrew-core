@@ -1,8 +1,8 @@
 class AwsLc < Formula
   desc "General-purpose cryptographic library"
   homepage "https://github.com/aws/aws-lc"
-  url "https://github.com/aws/aws-lc/archive/refs/tags/v5.14.0.tar.gz"
-  sha256 "8895a9d2434e875e009e652a1015f9c2c275261634c7132253ca5aa60d266888"
+  url "https://github.com/aws/aws-lc/archive/refs/tags/v5.15.0.tar.gz"
+  sha256 "66e7132566cf2356b16ae79a9b57ea7a75ad6d65a41408753b08569c7db02921"
   license all_of: ["Apache-2.0", "ISC", "OpenSSL", "MIT", "BSD-3-Clause"]
 
   livecheck do
@@ -11,7 +11,7 @@ class AwsLc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6131c615b3eb9232a4d93abc966d076d1fc80e89a1f5d13dde5992cc80028326"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "39175b84d66a704d01daaac57ffabdabcdd784d84dd0563c2b20336096fec394"
   end
 
   keg_only "it conflicts with OpenSSL"
