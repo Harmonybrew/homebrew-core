@@ -1,8 +1,8 @@
 class ProtonPassCli < Formula
   desc "Command-line interface for Proton Pass"
   homepage "https://protonpass.github.io/pass-cli/"
-  url "https://github.com/protonpass/pass-cli/archive/refs/tags/2.7.0.tar.gz"
-  sha256 "623e6fa0c3d83daa8778e7d6693406f6d5aee82e4b460ddccddb5218322598a4"
+  url "https://github.com/protonpass/pass-cli/archive/refs/tags/2.7.1.tar.gz"
+  sha256 "a413bbac7d7b77e8cc465fad26aa8aed3407e48e9b8e96a903100fffc6434d94"
   license "GPL-3.0-or-later"
 
   bottle do
@@ -20,6 +20,8 @@ class ProtonPassCli < Formula
   allow_network_access! :test
 
   def fetch
+    # Regenerate `Cargo.lock` after removing `pass-uniffi-bindgen` member
+    system "cargo", "generate-lockfile"
     system "cargo", "fetch", *std_cargo_fetch_args
   end
 
@@ -47,100 +49,6 @@ class ProtonPassCli < Formula
 end
 
 __END__
-diff --git a/Cargo.lock b/Cargo.lock
---- a/Cargo.lock
-+++ b/Cargo.lock
-@@ -1124,16 +1124,6 @@
- ]
- 
- [[package]]
--name = "console_error_panic_hook"
--version = "0.1.7"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a06aeb73f470f66dcdbf7223caeebb85984942f22f1adb2a088cf9668146bbbc"
--dependencies = [
-- "cfg-if",
-- "wasm-bindgen",
--]
--
--[[package]]
- name = "const-oid"
- version = "0.9.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
-@@ -4302,47 +4292,6 @@
- ]
- 
- [[package]]
--name = "pass-mobile-sdk"
--version = "2.7.0"
--dependencies = [
-- "anyhow",
-- "async-trait",
-- "pass",
-- "serde",
-- "serde_json",
-- "tracing",
-- "tracing-subscriber",
-- "uniffi",
--]
--
--[[package]]
--name = "pass-uniffi-bindgen"
--version = "2.7.0"
--dependencies = [
-- "uniffi",
--]
--
--[[package]]
--name = "pass-web-sdk"
--version = "2.7.0"
--dependencies = [
-- "anyhow",
-- "async-trait",
-- "console_error_panic_hook",
-- "js-sys",
-- "pass",
-- "send_wrapper",
-- "serde",
-- "serde-wasm-bindgen",
-- "time",
-- "tracing",
-- "tracing-subscriber",
-- "tsify",
-- "wasm-bindgen",
-- "wasm-bindgen-futures",
--]
--
--[[package]]
- name = "passkey"
- version = "0.5.0"
- source = "git+https://github.com/1Password/passkey-rs.git?rev=8a0635474a40d7e54d4ecbeab0979591ea60e17e#8a0635474a40d7e54d4ecbeab0979591ea60e17e"
-@@ -5977,15 +5926,6 @@
- ]
- 
- [[package]]
--name = "send_wrapper"
--version = "0.6.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "cd0b0ec5f1c1ca621c432a25813d8d60c88abe6d3e08a3eb9cf37d97a0fe3d73"
--dependencies = [
-- "futures-core",
--]
--
--[[package]]
- name = "serde"
- version = "1.0.229"
- source = "registry+https://github.com/rust-lang/crates.io-index"
-@@ -7241,9 +7181,7 @@
- checksum = "76407f5f396a2c949a069eff4a9fca9ce462410eb872bffef4c2b7b89804a77a"
- dependencies = [
-  "anyhow",
-- "camino",
-  "cargo_metadata",
-- "clap",
-  "uniffi_bindgen",
-  "uniffi_core",
-  "uniffi_macros",
 diff --git a/Cargo.toml b/Cargo.toml
 index 8be08b9..380a618 100644
 --- a/Cargo.toml
