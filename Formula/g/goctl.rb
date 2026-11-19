@@ -1,8 +1,8 @@
 class Goctl < Formula
   desc "Generates server-side and client-side code for web and RPC services"
   homepage "https://go-zero.dev"
-  url "https://github.com/zeromicro/go-zero/archive/refs/tags/tools/goctl/v1.10.2.tar.gz"
-  sha256 "ef0247f24122dc9531f72a992b9bd4f92469b16690d131336abb9d4ccd2a832c"
+  url "https://github.com/zeromicro/go-zero/archive/refs/tags/tools/goctl/v1.11.0.tar.gz"
+  sha256 "feb2fc99a1a3d7c79fffb6277ae3f0db9c4f3a4d64b60b1175ced46dee85d215"
   license "MIT"
   head "https://github.com/zeromicro/go-zero.git", branch: "master"
 
@@ -12,8 +12,7 @@ class Goctl < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8788230e301f7aa919dfb22182a7c468724d6a57ccb249e16244a0463cea366"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "80fcaa6e6557a1cf3b4e2f82d6a7306388c0f739b98ff4b0b7c23d6f795eff13"
   end
 
   depends_on "go" => :build
