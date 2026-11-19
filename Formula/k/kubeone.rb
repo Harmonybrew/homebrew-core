@@ -1,13 +1,13 @@
 class Kubeone < Formula
   desc "Automate cluster operations on all your environments"
   homepage "https://kubeone.io"
-  url "https://github.com/kubermatic/kubeone/archive/refs/tags/v1.14.4.tar.gz"
-  sha256 "420b7d729702617e2c6070aafd280843af3d58f3be025fe743f49b16454f582b"
+  url "https://github.com/kubermatic/kubeone/archive/refs/tags/v1.15.0.tar.gz"
+  sha256 "f7614214f85da4c652e1aa6882ae9e1edae8d6d558e7eb93306dc37c2c5515c2"
   license "Apache-2.0"
   head "https://github.com/kubermatic/kubeone.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "07b0e50ea1100b4836ac870db7ce371aa7cfe9b0d712674dbb3f2ea33c6670c8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "59c21a761f68dd02eaeca96d77d64e12fbefe55d6b6f924d8e2c6b11fd1341a0"
   end
 
   depends_on "go" => :build
