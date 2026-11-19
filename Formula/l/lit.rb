@@ -6,7 +6,7 @@ class Lit < Formula
   license "Apache-2.0" => { with: "LLVM-exception" }
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "71b13656405c1828cf37a9b491ba63c7d3386190595e52c2744c8312a2fc2eed"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6c1a0c60352d5898fcbf7aae206e5051104c2a6218e0489bb0180886c4766f7"
   end
 
   depends_on "llvm" => :test
