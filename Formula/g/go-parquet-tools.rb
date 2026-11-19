@@ -7,7 +7,7 @@ class GoParquetTools < Formula
   head "https://github.com/hangxie/parquet-tools.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "86e63db5b949eaa75e051aaaef6f195ae1723027395ea79e7e2830ec160ab749"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a2c61e897f37ba22b06b45a01b4b6fa5fd27ed85824e563386257a9245012c7"
   end
 
   depends_on "go" => :build
