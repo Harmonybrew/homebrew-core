@@ -10,7 +10,7 @@ class Numpy < Formula
   head "https://github.com/numpy/numpy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f7c25cb8483f769b0d03f36ad8c9014d2994708ed6757c83f3ec684ad7bd6b49"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "90f9162c092359deacec5911b86c3ca46814917cf805283dd65aebfd6db800b8"
   end
 
   depends_on "gcc" => :build # for gfortran
