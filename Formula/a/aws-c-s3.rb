@@ -6,6 +6,11 @@ class AwsCS3 < Formula
   license "Apache-2.0"
   compatibility_version 6
 
+  bottle do
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad0109289698f62761a2ad70169b935921e42aaf10450428e5055547b9cb5d88"
+  end
+
   depends_on "cmake" => :build
   depends_on "aws-c-auth"
   depends_on "aws-c-cal"
