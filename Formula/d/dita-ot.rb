@@ -1,10 +1,9 @@
 class DitaOt < Formula
   desc "DITA Open Toolkit is an implementation of the OASIS DITA specification"
   homepage "https://www.dita-ot.org/"
-  url "https://github.com/dita-ot/dita-ot/releases/download/4.4.1/dita-ot-4.4.1.zip"
-  sha256 "154414c1debb548e923bf77e9a09019e249a8887680ff4bfbd8e137de9e8e250"
+  url "https://github.com/dita-ot/dita-ot/releases/download/4.4.2/dita-ot-4.4.2.zip"
+  sha256 "9b2b2a1d883cf25eb690eb7fa2386d37c04ce4fd55f606dd853660c45d18c3a3"
   license "Apache-2.0"
-  revision 1
 
   livecheck do
     url :stable
@@ -12,8 +11,7 @@ class DitaOt < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a968aad8c1d2f871abb5e2c729133b5220db6d1e1afc16ea31dfb090a793906"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3dc27177153f326a45e1708cf729864d68da5b1e18c3d07c7b9a5a636190ee88"
   end
 
   depends_on "openjdk"
