@@ -6,7 +6,7 @@ class Appwrite < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f9a957d4cf083565be26767ed695a37ab7d506b42a329486c0a2bae34fb16d89"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d2b2d109a8b7c422243307d332b714da9caf016af13dd208efd3d73228fc23fb"
   end
 
   depends_on "go" => :build
