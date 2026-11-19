@@ -2,13 +2,13 @@ class Helm < Formula
   desc "Kubernetes package manager"
   homepage "https://helm.sh/"
   url "https://github.com/helm/helm.git",
-      tag:      "v4.3.1",
-      revision: "c0d08d0d6d9424d4a14febb5e8a3e51b0dd00dff"
+      tag:      "v4.3.2",
+      revision: "8346aaa55e7161f7c547212d0a87f01367976727"
   license "Apache-2.0"
   head "https://github.com/helm/helm.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "30756602d14ec8b55c77861e34b6179fe9de12717d714ac303364ac5b0b73c2d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2c631ed2a71fe087ac3d48f9c6b973a54ca1138cde108374574586c804c1620"
   end
 
   depends_on "go" => :build
