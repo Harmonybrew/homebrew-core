@@ -6,7 +6,7 @@ class CloudformationGuard < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f791cb110f9a22c3d16a5b39e3260507c8ca7723a36dfac717aa4fa86a861b98"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1acac261a9e9a684718ad5251878ccb6e6222a50e4f16e132bc6f8120258aa90"
   end
 
   depends_on "rust" => :build
