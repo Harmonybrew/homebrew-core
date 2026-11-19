@@ -1,6 +1,7 @@
+diff --git a/src/Makefile b/src/Makefile
 --- a/src/Makefile
 +++ b/src/Makefile
-@@ -129,6 +129,16 @@
+@@ -129,6 +129,16 @@ ifeq ($(shell $(CC) -dM -E - < /dev/null | grep -c "__ANDROID__"),1)
  IS_ANDROID := true
  endif
  
@@ -17,21 +18,21 @@
  ifeq ($(shell $(CC) -v 2>&1 | grep -c "clang version"), 1)
  COMPILER := clang
  else
-@@ -159,9 +169,11 @@
+@@ -162,8 +172,10 @@ LIB_LDFLAGS += -shared
  LDFLAGS += $(FAKETIME_LINK_FLAGS)
  ifneq ($(PLATFORM),SunOS)
  ifndef IS_ANDROID
 +ifndef IS_OHOS
- LDFLAGS += -Wl,--version-script=libfaketime.map
- endif
+ LIB_LDFLAGS += -Wl,--version-script=libfaketime.map
  endif
 +endif
  
- ifdef IS_ANDROID
- LDADD += -ldl -lm
+ # The _TIME_BITS=64 helper deliberately omits the 32-bit glibc time64 entry
+ # points listed in libfaketime.map. Its dedicated map retains the versions for
+diff --git a/src/libfaketime.c b/src/libfaketime.c
 --- a/src/libfaketime.c
 +++ b/src/libfaketime.c
-@@ -3005,7 +3005,7 @@
+@@ -3149,7 +3149,7 @@ int timer_gettime_common(timer_t_or_int timerid, struct itimerspec *curr_value,
    return result;
  }
  
@@ -40,7 +41,7 @@
  int timer_settime(timer_t timerid, int flags,
        const struct itimerspec *new_value,
        struct itimerspec *old_value)
-@@ -3020,7 +3020,7 @@
+@@ -3164,7 +3164,7 @@ int timer_settime(timer_t timerid, int flags,
      timer_t_or_int temp;
      temp.timer_t_member = timerid;
      return (timer_settime_common(temp, flags, new_value, old_value,
@@ -49,12 +50,12 @@
    }
  }
  
-@@ -5226,7 +5226,7 @@
-   return pthread_cond_timedwait_common(cond, mutex, abstime, FT_COMPAT_GLIBC_2_3_2);
+@@ -5421,7 +5421,7 @@ int pthread_cond_timedwait_common(pthread_cond_t *cond, pthread_mutex_t *mutex,
+   return result;
  }
  
--#ifdef __ANDROID__
-+#if defined(__ANDROID__) || defined(__OHOS__)
- int pthread_cond_timedwait(pthread_cond_t *cond, pthread_mutex_t *mutex, const struct timespec *abstime)
- {
-   return pthread_cond_timedwait_common(cond, mutex, abstime, FT_COMPAT_GLIBC_2_3_2);
+-#ifndef __ANDROID__
++#if !defined __ANDROID__ && !defined FT_PTHREAD_NONVER
+ SYMVER(pthread_cond_timedwait_225, pthread_cond_timedwait@GLIBC_2.2.5)
+ #endif
+ int pthread_cond_timedwait_225(pthread_cond_t *cond, pthread_mutex_t *mutex, const struct timespec *abstime)
