@@ -7,8 +7,7 @@ class GitSizer < Formula
   head "https://github.com/github/git-sizer.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "422817c07067fca25d06d4552d20becb189d821f1d4660545bb1bbf70cd9138b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "19ff92132778b88cf9972276649db50a382bc12735784322120c8aac7878b28c"
   end
 
   depends_on "go" => :build
