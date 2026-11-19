@@ -1,8 +1,8 @@
 class Grype < Formula
   desc "Vulnerability scanner for container images and filesystems"
   homepage "https://github.com/anchore/grype"
-  url "https://github.com/anchore/grype/archive/refs/tags/v0.121.3.tar.gz"
-  sha256 "ced703b9f94606d33f346369ec3d2f84aaa420147232b633d8d847987f9c64bd"
+  url "https://github.com/anchore/grype/archive/refs/tags/v0.122.1.tar.gz"
+  sha256 "d801d084d24d19cd916a3cb4aaa1e12b26833f50698cd968c9ff815a0e7839b4"
   license "Apache-2.0"
   head "https://github.com/anchore/grype.git", branch: "main"
 
