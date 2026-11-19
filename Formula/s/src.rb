@@ -14,7 +14,7 @@ class Src < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dac6589c5cebc52282432056a7f0ec67ff4ff8d2f309ee88ca0319883ec277d5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7525af7d1d369d15fcf0450ca7c40fe4dee8b826b3286d9f16c2b53441dd1db3"
   end
 
   depends_on "asciidoctor" => :build
