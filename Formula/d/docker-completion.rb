@@ -12,7 +12,7 @@ class DockerCompletion < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3be80666348253f4dafcd0c2e6e058a031d90cc2cf07908c3ce89b77fce3c961"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe123252e173646910ce5fac2259888345be109d8cf7a569795d7e0cb076f381"
   end
 
   deprecate! date: "2026-05-31", because: :deprecated_upstream, replacement_formula: "docker"
