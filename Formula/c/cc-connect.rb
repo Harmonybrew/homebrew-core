@@ -6,8 +6,7 @@ class CcConnect < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b124993b1529814f3fe5c4de1b9533b34613c5107a1fab35b7180fff366e208d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "926393e945fee90d993eec352c565be119edf507b489816eaa069354d0dae71a"
   end
 
   depends_on "go" => :build
