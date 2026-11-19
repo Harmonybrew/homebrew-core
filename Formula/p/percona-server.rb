@@ -22,8 +22,7 @@ class PerconaServer < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f31da20374c99ccdbf0860257f3363e039acfde0cfd5679c328298125584145"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a02033cded5a24b8134e86c9d0797610bdaa9b22adfc650db27f0cbb10a6e014"
   end
 
   depends_on "bison" => :build
