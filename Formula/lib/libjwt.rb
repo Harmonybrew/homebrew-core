@@ -12,7 +12,7 @@ class Libjwt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "227d31b87ce75169fa809db1eb1b1fea87b77ee53fac40466220ee6ba64655ab"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "be14d0aa10964b47bf5608c9cef2b7c488ae8e69f6d3de2925262226ffdfd5ae"
   end
 
   depends_on "cmake" => :build
