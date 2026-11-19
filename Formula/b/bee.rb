@@ -6,7 +6,7 @@ class Bee < Formula
   license "MPL-1.1"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c605fdfa43085d98acbcd157337c8b1cbd7fabb73feecf2942651f7ebaa6dfc5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c942e109cfc0686fe83238f7d65c64c7edb397851cab797b4a7c72500539117e"
   end
 
   depends_on "openjdk"
