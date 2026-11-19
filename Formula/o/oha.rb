@@ -7,7 +7,7 @@ class Oha < Formula
   head "https://github.com/hatoo/oha.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "48817427ccb79f9ce6cd06ef955ade7f6c03a0ac437688d07e8f7cbb0fc8dbce"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "80bfad3b8ee083a05bea68dbb55d4d989242f7af45f0ba7b1a3161e9c1a4beed"
   end
 
   depends_on "pkgconf" => :build
