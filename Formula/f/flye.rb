@@ -3,8 +3,8 @@ class Flye < Formula
 
   desc "De novo assembler for single molecule sequencing reads using repeat graphs"
   homepage "https://github.com/mikolmogorov/Flye"
-  url "https://github.com/mikolmogorov/Flye/archive/refs/tags/2.9.6.tar.gz"
-  sha256 "f05a3889b1c7aafed4cc0ed1adc1f19c22618c1c7b97ab5f80d388c8192bd32a"
+  url "https://github.com/mikolmogorov/Flye/archive/refs/tags/2.9.7.tar.gz"
+  sha256 "041635b3b7e7afc69fd50ab9cbf040db4749b04ae626ba65c8b08f550642351f"
   license all_of: [
     "BSD-3-Clause",
     "Apache-2.0", # lib/libcuckoo
@@ -15,8 +15,7 @@ class Flye < Formula
   head "https://github.com/mikolmogorov/Flye.git", branch: "flye"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd4423a26bf726683cfa27507edc88d153303b5f0ebab25bcdd42f5f32db865a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e65b0d0081155d772f09ebf5d4ddfdc1cf89f885d4280719611f75cc3d5716a"
   end
 
   depends_on "python@3.14"
