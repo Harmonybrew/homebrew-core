@@ -1,14 +1,14 @@
 class Ccache < Formula
   desc "Object-file caching compiler wrapper"
   homepage "https://ccache.dev/"
-  url "https://github.com/ccache/ccache/releases/download/v4.14.2/ccache-4.14.2.tar.xz"
-  sha256 "0feb2707d9cb48885abb950e5d629e85f57fa79a2439cbbdfa681d6c3dc5f0dc"
+  url "https://github.com/ccache/ccache/releases/download/v4.14.3/ccache-4.14.3.tar.xz"
+  sha256 "e1999132cf7dbce48de7d946b767f3e26ea09adcb5daa4a7103a8fa09ee0637d"
   license "GPL-3.0-or-later"
   compatibility_version 1
   head "https://github.com/ccache/ccache.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5cc6f2a0ee364980d56a4d16c8d4d926a37f0d3687b18cbdc3cb1bb142e4c893"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f92e1a397cd0fb02284a3a782f28b5364370da499cc0b7b6a4a8ee16ab85619"
   end
 
   depends_on "asciidoctor" => :build
@@ -31,10 +31,25 @@ class Ccache < Formula
   end
 
   on_linux do
+    depends_on "elfutils" => :build
     depends_on "zlib-ng-compat"
   end
 
   deny_network_access!
+
+  if OS.ohos?
+    # Keep the remote-helper test socket under /tmp: Homebrew's build directory
+    # is deeper than the 108-byte sockaddr_un limit.
+    patch do
+      file "Patches/ccache/0001-remote-helper-short-socket-path.patch"
+    end
+
+    # SDK clang 15 writes an EPIPE diagnostic to stderr when `grep -q` closes
+    # the `--help` pipe early, which the test harness treats as a failure.
+    patch do
+      file "Patches/ccache/0002-thinlto-probe-suppress-epipe-stderr.patch"
+    end
+  end
 
   def install
     # The OHOS libc++ hides the C++20 ranges algorithms behind
@@ -64,8 +79,8 @@ class Ccache < Formula
       DevelopmentTools.locate(DevelopmentTools.default_compiler)
     end
     if OS.ohos?
-      # eu-elfcmp (elfutils), `objdump -W` and a localhost HTTP server are unavailable on OHOS.
-      skipped = %w[base depend direct hardlink no_compression debug_prefix_map debug_compilation_dir remote_http]
+      # `objdump -W` and a localhost HTTP server are unavailable on OHOS.
+      skipped = %w[base direct hardlink no_compression debug_prefix_map debug_compilation_dir remote_http]
       with_env(CC: test_cc) do
         system "ctest", "-j#{ENV.make_jobs}", "--test-dir", "build", "--rerun-failed", "--output-on-failure",
                "-E", skipped.map { |test| "^test\\.#{test}$" }.join("|")
