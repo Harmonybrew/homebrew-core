@@ -7,8 +7,7 @@ class Libcbor < Formula
   compatibility_version 2
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ba18cad3667106575538aed406218cc35a446dc78d893c003da2475253964d7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aeea5718c40212c53fafed419e2b744f4920443aa1f18a238ae7699a384b4db1"
   end
 
   depends_on "cmake" => :build
