@@ -11,7 +11,7 @@ class Cadical < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc9f77aac90ebeb3050ef1420c24b04fdcfcde6d0d29fd1fbd7abc1a22a00523"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "af2527430ac8ff103d7ea3328381ab64b8bcde7517202439a44d14c4d0677df0"
   end
 
   def install
