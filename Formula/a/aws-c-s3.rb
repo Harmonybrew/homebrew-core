@@ -7,7 +7,8 @@ class AwsCS3 < Formula
   compatibility_version 6
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "27d432ffb191506747b63b0bd0fcdf6ebb19fa850b8add49c60fa7df85903aa5"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad0109289698f62761a2ad70169b935921e42aaf10450428e5055547b9cb5d88"
   end
 
   depends_on "cmake" => :build
