@@ -1,12 +1,12 @@
 class H3 < Formula
   desc "Hexagonal hierarchical geospatial indexing system"
   homepage "https://uber.github.io/h3/"
-  url "https://github.com/uber/h3/archive/refs/tags/v4.5.0.tar.gz"
-  sha256 "0da8a392a6ff77e76b60e6a331a49497d0935b6b7b6899da7a3e2786139b0441"
+  url "https://github.com/uber/h3/archive/refs/tags/v4.6.0.tar.gz"
+  sha256 "071be536307b9d6c84e3c024ed9aa4b35f8af5a1eff7f1238c04831fa4a77e68"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "01ec8903095ce40671b782d555efd0cbb4a42c9db3aca848440f461ca873e717"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "297ccd04f89fc69815b7295a2f9acf6a74bf5b96ce316fe9c99ff5e06b360816"
   end
 
   depends_on "cmake" => :build
