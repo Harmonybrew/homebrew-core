@@ -11,7 +11,7 @@ class Mockserver < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a00db1b484dbbf03d708352e425e21b263d7b09179e90acb9bbad588e99ae1af"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf22095e9e40a698d0a859c4987254f0322ce9dc0f06c8be78b66782f4aa85e6"
   end
 
   depends_on "openjdk"
