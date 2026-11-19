@@ -6,7 +6,7 @@ class McpInspector < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "33c735ae135ab57b8c53f25b1bf848350dc021ac1af242a0b91d6bb4667aca63"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "081315afbdbe2ab459e9f94f742e1a25011650dd99c49d241da5cffe5589f6c0"
   end
 
   depends_on "node"
