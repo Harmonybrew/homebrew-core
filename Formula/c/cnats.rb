@@ -6,7 +6,7 @@ class Cnats < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "94280a7649b82f00a0b1144819a1921bb52ca0c0b520fabf5182a3615d13c88a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a99b488470708a045ea8f8a09036ea118042f8c21f51baa31b194e10e1019ae0"
   end
 
   depends_on "cmake" => :build
