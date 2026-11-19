@@ -15,8 +15,7 @@ class WasmMicroRuntime < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e2614874f4db16e79fe49743eda07b846fb495572252f6fb5652faa53743046"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8428abfaee2da8543e1eed7d543fbc29ef918cff51ff1c36b7fcfbb211ce7eb5"
   end
 
   depends_on "cmake" => :build
