@@ -11,7 +11,7 @@ class LibpqAT16 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d840e46222e1df78a0b725bc9e15b00fc89014c88680443b5e20c5b64873bfad"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3232e3f6926de36550bdd3b15163aad14aa4278fc8c32051495305fb46756bff"
   end
 
   keg_only :versioned_formula
