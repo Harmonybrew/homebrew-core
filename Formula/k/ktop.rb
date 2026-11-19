@@ -1,8 +1,8 @@
 class Ktop < Formula
   desc "Top-like tool for your Kubernetes clusters"
   homepage "https://ktop.app/"
-  url "https://github.com/vladimirvivien/ktop/archive/refs/tags/v0.6.1.tar.gz"
-  sha256 "320763bac3edc8922c3f78c0469c37c438650f83299564da12d22d6d7515a3ea"
+  url "https://github.com/vladimirvivien/ktop/archive/refs/tags/v0.7.2.tar.gz"
+  sha256 "336873872c1eba9ce1a1c76a093cc552001f6c36e0bc63d4f823b08faa8a4d39"
   license "Apache-2.0"
   head "https://github.com/vladimirvivien/ktop.git", branch: "main"
 
@@ -27,7 +27,7 @@ class Ktop < Formula
   end
 
   test do
-    output = shell_output("#{bin}/ktop --all-namespaces 2>&1", 1)
+    output = shell_output("#{bin}/ktop --all-namespaces 2>&1", 3)
     assert_match "connection refused", output
   end
 end
