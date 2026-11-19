@@ -4,8 +4,8 @@ class Nanopb < Formula
 
   desc "C library for encoding and decoding Protocol Buffer messages"
   homepage "https://jpa.kapsi.fi/nanopb/docs/index.html"
-  url "https://jpa.kapsi.fi/nanopb/download/nanopb-0.4.9.2.tar.gz"
-  sha256 "98b8cadce538f37230ca0d5d8796894e3067d58dd2fb2618e6712c7362bdd8bb"
+  url "https://jpa.kapsi.fi/nanopb/download/nanopb-0.4.9.3.tar.gz"
+  sha256 "3dcfe9e47b7ae5f5e567ca8df7a5d1c8e43996898ad20c7ef9f61c4054b2d250"
   license "Zlib"
   head "https://github.com/nanopb/nanopb.git", branch: "master"
 
@@ -15,7 +15,7 @@ class Nanopb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a36f28f7abd49e248350abe836f0ef49ff63c75bb30c0f7f22bcec3a6a6de315"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4943ea9acee353f078c8684607d08197a4c78142eeb7ff604dda82c3b36d43cb"
   end
 
   depends_on "cmake" => :build
