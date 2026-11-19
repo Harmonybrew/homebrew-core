@@ -1,8 +1,8 @@
 class GithubMcpServer < Formula
   desc "GitHub Model Context Protocol server for AI tools"
   homepage "https://github.com/github/github-mcp-server"
-  url "https://github.com/github/github-mcp-server/archive/refs/tags/v2.1.0.tar.gz"
-  sha256 "fb85acd573def7a0a5d35739a52da51f1d42fe281e3a044b58776c33d8e0705e"
+  url "https://github.com/github/github-mcp-server/archive/refs/tags/v2.2.0.tar.gz"
+  sha256 "550715e8a04a2b0db1c49a851d388c705ba30293955007bd92fbe8d058f4f4e4"
   license "MIT"
   head "https://github.com/github/github-mcp-server.git", branch: "main"
 
@@ -12,7 +12,7 @@ class GithubMcpServer < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d42a326a18620358385c8936a983686ea23658985cbca1ff4da5993d84be37a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b194345e661846d41bc6adef08d8c4180dfd8590d4589c2ff0be064117a05e64"
   end
 
   depends_on "go" => :build
