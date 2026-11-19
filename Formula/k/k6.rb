@@ -1,8 +1,8 @@
 class K6 < Formula
   desc "Modern load testing tool, using Go and JavaScript"
   homepage "https://k6.io"
-  url "https://github.com/grafana/k6/archive/refs/tags/v2.3.0.tar.gz"
-  sha256 "35d0e4ce17ac3b7557f220a63bd9486f24dd63e032fbe1aed8a79326191a2097"
+  url "https://github.com/grafana/k6/archive/refs/tags/v2.4.0.tar.gz"
+  sha256 "0eb3c64b3debee94d46a19ae895c10de6385b5f4b2a2c24956d49aabc1808bd1"
   license "AGPL-3.0-or-later"
   head "https://github.com/grafana/k6.git", branch: "master"
 
@@ -12,8 +12,7 @@ class K6 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1997aab6029342eb0c4920a04a22361e20a053c4c8e8abb926a48e24a4884433"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "35c1fa0dd1f086f95231768c12a6b4a1b2e68bb0f5cbb0794435ebdc4b57e983"
   end
 
   depends_on "go" => :build
