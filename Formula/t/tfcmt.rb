@@ -1,8 +1,8 @@
 class Tfcmt < Formula
   desc "Notify the execution result of terraform command"
   homepage "https://suzuki-shunsuke.github.io/tfcmt/"
-  url "https://github.com/suzuki-shunsuke/tfcmt/archive/refs/tags/v4.14.20-1.tar.gz"
-  sha256 "360efddca0cf222a76fab2e9687e92f80d53dde8d0a1b227f5a0eed9ed0dfeb0"
+  url "https://github.com/suzuki-shunsuke/tfcmt/archive/refs/tags/v4.14.21.tar.gz"
+  sha256 "38302ccc161530ec206f0b257ad009d9a1ce61e83a47fe9981758c300c3d7a38"
   license "MIT"
   head "https://github.com/suzuki-shunsuke/tfcmt.git", branch: "main"
 
