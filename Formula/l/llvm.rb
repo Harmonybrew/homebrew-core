@@ -6,8 +6,8 @@ class Llvm < Formula
   head "https://github.com/llvm/llvm-project.git", branch: "main"
 
   stable do
-    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.5/llvm-project-23.1.5.src.tar.xz"
-    sha256 "fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e"
+    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/llvm-project-23.1.6.src.tar.xz"
+    sha256 "d3b86ab29cfb4445a6652e5c2642ccc75e04e38084dde3701d323320f35a31da"
 
     # Upstream keeps this fix as a file in homebrew-core. Use its remote
     # source here so the downstream tap does not carry an upstream patch.
@@ -25,7 +25,7 @@ class Llvm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "14a618a3768dd13dc22b85c8d21485242adf3e5ac23a69ad3e71e744ba7fddf6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4c2f7a173b8f689347f02b89ae28cb6ee636819a92cd8055cdd033234098f24"
   end
 
   keg_only :provided_by_macos
