@@ -7,7 +7,7 @@ class LeafMarkdownViewer < Formula
   head "https://github.com/RivoLink/leaf.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0b0dc0e45f1cdd238051a49ff5dceb11370b7a922eeb4636ffed952860fc42e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9aa83050350b6a6ce766fd357691e1fb16b532fafdd83fd3eefe1224fb0519bc"
   end
 
   depends_on "rust" => :build
