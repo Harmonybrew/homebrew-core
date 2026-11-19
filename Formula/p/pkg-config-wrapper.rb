@@ -1,8 +1,8 @@
 class PkgConfigWrapper < Formula
   desc "Easier way to include C code in your Go program"
   homepage "https://github.com/influxdata/pkg-config"
-  url "https://github.com/influxdata/pkg-config/archive/refs/tags/v0.3.1.tar.gz"
-  sha256 "11776c4f44b4d338619723cba1a6ef716573e80a358b0943ff2e2a86129ca8d5"
+  url "https://github.com/influxdata/pkg-config/archive/refs/tags/v0.3.2.tar.gz"
+  sha256 "c23dc2db950ed7938d6f528ca265a9c09ebbdad74e59b90cb66ecb93fc299ab2"
   license "MIT"
   head "https://github.com/influxdata/pkg-config.git", branch: "master"
 
@@ -12,7 +12,7 @@ class PkgConfigWrapper < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "00882ac346b7a945a4382fbd8bbd5003a79c9d7fa42d7c8a23c7cb3f4e04d5da"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c467857dd4d8338df30c11608c88b90da72e9125f5b83620497ed360f2d137a8"
   end
 
   depends_on "go" => :build
