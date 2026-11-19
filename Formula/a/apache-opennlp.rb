@@ -7,8 +7,7 @@ class ApacheOpennlp < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "386a37b72e20c95fb9f8d54febeea00a21d11b53499cf8df1dfeb07772e089e9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f73ea1e9fcd79f76cc12df44c3c64225ce4bd1d9526a80b12e7896c037bbfce"
   end
 
   depends_on "openjdk"
