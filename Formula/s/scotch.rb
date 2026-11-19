@@ -1,8 +1,8 @@
 class Scotch < Formula
   desc "Package for graph partitioning, graph clustering, and sparse matrix ordering"
   homepage "https://gitlab.inria.fr/scotch/scotch"
-  url "https://gitlab.inria.fr/scotch/scotch/-/archive/v7.0.17/scotch-v7.0.17.tar.bz2"
-  sha256 "edab61bc71cdccddc78bb1f49af814d0a778c1dd185960a098ffc7b305240dde"
+  url "https://gitlab.inria.fr/scotch/scotch/-/archive/v7.0.18/scotch-v7.0.18.tar.bz2"
+  sha256 "c16f2f22961d89c5980eded6d14b23de48a10c6ba2d5c543cbf8590ffab01a95"
   license "CECILL-C"
   head "https://gitlab.inria.fr/scotch/scotch.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Scotch < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "df707740b38a745c1dcff8d3d87d93e97c7eefa24a81b582bd7b9afc9c0f2e47"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "062a09830b52915ccd565eb76fa6c777d5ffac7951731a9abf75286f6be86561"
   end
 
   depends_on "bison" => :build
