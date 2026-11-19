@@ -6,7 +6,7 @@ class Lla < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e4358b273b3b573602896d565bb34eab12eee822af0da007b699cf3cde342db"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b705103e8288b23ed4b67b89cf06b6d757f533f458824dedbcccff273860abee"
   end
 
   depends_on "protobuf" => :build
