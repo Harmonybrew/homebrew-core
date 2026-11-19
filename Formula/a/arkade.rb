@@ -12,7 +12,7 @@ class Arkade < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed60c9a905b5b0fc76d2dcbfd772f8b48eef5df78771da5afd28a6f1e624a45a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6b5191b274a4f17a89a1f7dd8dd3d0a389b23c83a83911c95e571c10e9260d7"
   end
 
   depends_on "go" => :build
