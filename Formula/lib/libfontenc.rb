@@ -1,13 +1,13 @@
 class Libfontenc < Formula
   desc "X.Org: Font encoding library"
   homepage "https://www.x.org/"
-  url "https://xorg.freedesktop.org/archive/individual/lib/libfontenc-1.1.9.tar.xz"
-  sha256 "9d8392705cb10803d5fe1d27d236cbab3f664e26841ce01916bbbe430cf273e2"
+  url "https://xorg.freedesktop.org/archive/individual/lib/libfontenc-1.1.10.tar.xz"
+  sha256 "daa186a49e3cc2b6fc585ca09971351e6f010f618abc6a164eda82e42e4aa4d6"
   license "MIT"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b3991640e81a249585a716da8f71885ab888db0e8b50664d3543b08fe6158bf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8c7eed786108b74f9ec85672c222bc8e7e294a85af1bd451fd81cf547ec8a79"
   end
 
   depends_on "font-util" => :build
