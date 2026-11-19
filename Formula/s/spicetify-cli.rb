@@ -7,7 +7,7 @@ class SpicetifyCli < Formula
   head "https://github.com/spicetify/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1bd81157d3d24a556101922c15e6d0c22e0f05a696170659c613f3e56db5915"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6998287dd95884f583206d4d60ce9ca007ba27a7b5b1013b53e44119210feea2"
   end
 
   depends_on "go" => :build
