@@ -11,8 +11,7 @@ class PostgresqlAT18 < Formula
   end
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a0f0a33e5975c21334f3b6fbb0443521b51c4742a3b382b8b9f8a2a01a9bf63"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "31567e2568345e052e7f2c961895997be6b5eee944a72e9b70aa50c24178ad0f"
   end
 
   keg_only :versioned_formula
