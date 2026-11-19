@@ -15,8 +15,7 @@ class Libnghttp2 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "76d4788ff44bd6395f4777215f97e2b4e9bdead373d6af110ba6d9abe68d1aef"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f53e96cf9034726a2223656cf3a31e75e687b82a1b7e64e6404aa03ad8dcbb2"
   end
 
   head do
