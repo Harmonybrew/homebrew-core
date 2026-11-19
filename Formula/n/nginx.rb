@@ -15,7 +15,7 @@ class Nginx < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "66659147b3b6b7a0462c3624c843c9b1514f94ef24aa780e440a128209a506f2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "75ebd9e4d811daae053decd71c281824a9b73e59e2c6d1755bfc8fe5787cea70"
   end
 
   depends_on "openssl@4"
