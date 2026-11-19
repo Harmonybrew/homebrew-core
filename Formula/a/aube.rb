@@ -1,8 +1,8 @@
 class Aube < Formula
   desc "Fast Node.js package manager"
   homepage "https://aube.en.dev"
-  url "https://github.com/jdx/aube/archive/refs/tags/v2.10.0.tar.gz"
-  sha256 "79b96e141c55cc859e3bd0210da14493f2a112188fcf5d17d0b83c8c869c816c"
+  url "https://github.com/jdx/aube/archive/refs/tags/v2.10.1.tar.gz"
+  sha256 "72c07145c40fe69f40d7758644b50788a09426ae524c43a5aef3b16ead3b4bc8"
   license "MIT"
 
   livecheck do
@@ -24,16 +24,7 @@ class Aube < Formula
 
   if OS.ohos?
     patch do
-      file "Patches/aube/0002-ohos-cargo-patch-decmpfs.patch"
-    end
-  end
-
-  resource "decmpfs" do
-    url "https://static.crates.io/crates/decmpfs/decmpfs-0.1.5.crate"
-    sha256 "c578d5a4766403b66897832d7cea401ab57d45e5b7a1e4f515d9c6ce0b74409e"
-
-    patch do
-      file "Patches/aube/0001-ohos-decmpfs-target-env.patch"
+      file "Patches/aube/0001-ohos-compression-ficlone-ioctl.patch"
     end
   end
 
@@ -41,12 +32,6 @@ class Aube < Formula
   allow_network_access! :test
 
   def fetch
-    if OS.ohos?
-      resource("decmpfs").stage do
-        (buildpath/"decmpfs").install Dir["*"]
-      end
-      system "cargo", "update", "--package", "decmpfs"
-    end
     system "cargo", "fetch", *std_cargo_fetch_args
   end
 
