@@ -1,8 +1,8 @@
 class Oras < Formula
   desc "OCI Registry As Storage"
   homepage "https://oras.land"
-  url "https://github.com/oras-project/oras/archive/refs/tags/v1.3.6.tar.gz"
-  sha256 "9a67269f475019a07384bd73004ca308c221674aea0d0dc48e059c61b09bcd54"
+  url "https://github.com/oras-project/oras/archive/refs/tags/v1.4.0.tar.gz"
+  sha256 "453bda1279b166eb6c2bd84b5995b952403c388ad8eb2f77a9f269011f69788b"
   license "Apache-2.0"
   head "https://github.com/oras-project/oras.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Oras < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "15514816b7736e6481497f756d3e48bb48f094af1eaba0ccf19d8736e3c3abd9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ffbe1ffb5312b6a115110019518295b284535eafdc415418696099812c2166e"
   end
 
   depends_on "go" => :build
