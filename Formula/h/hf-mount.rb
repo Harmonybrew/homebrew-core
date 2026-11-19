@@ -1,13 +1,13 @@
 class HfMount < Formula
   desc "Mount Hugging Face Buckets and repos as local filesystems"
   homepage "https://github.com/huggingface/hf-mount"
-  url "https://github.com/huggingface/hf-mount/archive/refs/tags/v0.13.4.tar.gz"
-  sha256 "ebf4f474f8a0082b5ac6c2223e00ba4c5664b81a64f3d8e20bcca0455db98e2d"
+  url "https://github.com/huggingface/hf-mount/archive/refs/tags/v0.14.0.tar.gz"
+  sha256 "65ff2e3d4b42d88e01a1189c5074296fb9322a4c1059b9b51ef5919b1df74d45"
   license "Apache-2.0"
   head "https://github.com/huggingface/hf-mount.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9b7f694a068139ee9a8c7b77735aff35bae9d18359d2308e2761468eec9dcae"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a237c8d0a234d667cbdf51823e781534e9e5ccee49851e82437b5895f83ba12"
   end
 
   depends_on "cmake" => :build if OS.ohos?
