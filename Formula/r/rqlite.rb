@@ -1,13 +1,13 @@
 class Rqlite < Formula
   desc "Lightweight, distributed relational database built on SQLite"
   homepage "https://www.rqlite.io/"
-  url "https://github.com/rqlite/rqlite/archive/refs/tags/v10.7.1.tar.gz"
-  sha256 "36e21568c1b2f34b7749a2fbb862e63f0fb9f084116d77316f2dbba72c3e227b"
+  url "https://github.com/rqlite/rqlite/archive/refs/tags/v10.7.3.tar.gz"
+  sha256 "e81eac0888d03223e653d799cb57eef902135ffbc8d3fc1519f795b63dea8133"
   license "MIT"
   head "https://github.com/rqlite/rqlite.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "522dbcc606081f1c0eaf7e504ca55b07172e1313c0da1c2af376396c01871132"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cd59907bb7da991cad28f9164cce2eaf37adf93d7f6713a455ae338012647e56"
   end
 
   depends_on "go" => :build
