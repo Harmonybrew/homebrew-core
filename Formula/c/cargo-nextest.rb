@@ -1,8 +1,8 @@
 class CargoNextest < Formula
   desc "Next-generation test runner for Rust"
   homepage "https://nexte.st"
-  url "https://github.com/nextest-rs/nextest/archive/refs/tags/cargo-nextest-0.9.151.tar.gz"
-  sha256 "613c8855e6a5b9f9d12920bf74a0c191af3f8b5f86ff4cf27446f0f7adfc44ec"
+  url "https://github.com/nextest-rs/nextest/archive/refs/tags/cargo-nextest-0.9.152.tar.gz"
+  sha256 "b93dfdf2c5d187f0154e71ee86bcfc40e8ea39abfe7bf20f95f1fa05c12afb2f"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class CargoNextest < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cae6e80e70d1f328533592d2f85629cc9f254ac3cfdac667e21847f3e9fd407c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8928246a5c3f12fa3d26150151058d5434e39a317caf8c73149fd057cd2dc74f"
   end
 
   depends_on "rust" => :build
