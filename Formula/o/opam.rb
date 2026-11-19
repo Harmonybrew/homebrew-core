@@ -21,6 +21,10 @@ class Opam < Formula
     end
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5708aa1059d44d446c800de8dbdbc519250e2287b9a29a45b3716392831e1d69"
+  end
+
   depends_on "ocaml" => [:build, :test]
   depends_on "rsync" # macOS's openrsync won't work (see https://github.com/ocaml/opam/issues/6628)
 
