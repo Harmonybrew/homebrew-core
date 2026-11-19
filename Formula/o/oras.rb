@@ -12,7 +12,7 @@ class Oras < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "15514816b7736e6481497f756d3e48bb48f094af1eaba0ccf19d8736e3c3abd9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ffbe1ffb5312b6a115110019518295b284535eafdc415418696099812c2166e"
   end
 
   depends_on "go" => :build
