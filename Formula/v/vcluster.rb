@@ -2,8 +2,8 @@ class Vcluster < Formula
   desc "Creates fully functional virtual k8s cluster inside host k8s cluster's namespace"
   homepage "https://www.vcluster.com"
   url "https://github.com/loft-sh/vcluster.git",
-      tag:      "v0.37.6",
-      revision: "78c62d82c4ae790cec9439d86dc7a5b7e09771a3"
+      tag:      "v0.38.0",
+      revision: "85fed7e0d0c49d3cebda636e9be84b49985cd6a7"
   license "Apache-2.0"
   head "https://github.com/loft-sh/vcluster.git", branch: "main"
 
@@ -16,7 +16,7 @@ class Vcluster < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b91b301f11f54147f353971187f05e92e809c63529aa73fbdf993dd16104e43e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7aa9b6d3c52d9bacf88b0cbb81a6f8a9977bc9415f62fb23a6ba494fa7bf6511"
   end
 
   depends_on "go" => :build
