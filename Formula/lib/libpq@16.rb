@@ -1,10 +1,9 @@
 class LibpqAT16 < Formula
   desc "Postgres C API library"
   homepage "https://www.postgresql.org/docs/16/libpq.html"
-  url "https://ftp.postgresql.org/pub/source/v16.15/postgresql-16.15.tar.bz2"
-  sha256 "c1575341fa7bd40f5274ea465b34390f4dc64cdd0770af327005caaeb9f6b7ed"
+  url "https://ftp.postgresql.org/pub/source/v16.16/postgresql-16.16.tar.bz2"
+  sha256 "9d5cd8633043b75740d5d59749c6b7365e6aeb53c47098b1a5e80bb18f87881a"
   license "PostgreSQL"
-  revision 1
 
   livecheck do
     url "https://ftp.postgresql.org/pub/source/"
@@ -12,7 +11,7 @@ class LibpqAT16 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d840e46222e1df78a0b725bc9e15b00fc89014c88680443b5e20c5b64873bfad"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3232e3f6926de36550bdd3b15163aad14aa4278fc8c32051495305fb46756bff"
   end
 
   keg_only :versioned_formula
