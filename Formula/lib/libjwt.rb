@@ -1,8 +1,8 @@
 class Libjwt < Formula
   desc "JSON Web Token C library"
   homepage "https://libjwt.io/"
-  url "https://github.com/benmcollins/libjwt/archive/refs/tags/v3.6.1.tar.gz"
-  sha256 "b483a5f77e548964553f54a0ec5f0c810cc6c0629c5ac5a03610bcced150e7be"
+  url "https://github.com/benmcollins/libjwt/archive/refs/tags/v3.6.4.tar.gz"
+  sha256 "08df4acca3d2ca76d4c557a896179a9d44cd4b5fe7003c336e4a56f68c43f685"
   license "MPL-2.0"
   head "https://github.com/benmcollins/libjwt.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Libjwt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "227d31b87ce75169fa809db1eb1b1fea87b77ee53fac40466220ee6ba64655ab"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "be14d0aa10964b47bf5608c9cef2b7c488ae8e69f6d3de2925262226ffdfd5ae"
   end
 
   depends_on "cmake" => :build
