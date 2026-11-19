@@ -3,12 +3,12 @@ class B2Tools < Formula
 
   desc "B2 Cloud Storage Command-Line Tools"
   homepage "https://github.com/Backblaze/B2_Command_Line_Tool"
-  url "https://files.pythonhosted.org/packages/9e/89/6dfc6338307c1ef0f2e0a1bd505b2065a0637e84bf3b5475b142179442c9/b2-5.0.2.tar.gz"
-  sha256 "c2f6950a9840143f744b25712deefc1ceeba5fec97e28921355d5007961e3787"
+  url "https://files.pythonhosted.org/packages/6d/51/24ac5f9aa1a07ee431208e4622afe9ee4f74819445b285386248f1207db5/b2-5.0.3.tar.gz"
+  sha256 "ffd86e0f6127592b078db94e0044c9ec13dfb85b46a379316dd9d617b1545494"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f42c9d37791c4ee3303e3c11f26d074998f4a4c1c85a9b93a772660c7b34fbba"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a7ce4f4440fc4a206964469cfa960af7f133d6822149d0fb49d37c41034549d"
   end
 
   depends_on "certifi"
@@ -34,8 +34,8 @@ class B2Tools < Formula
   end
 
   resource "b2sdk" do
-    url "https://files.pythonhosted.org/packages/33/b6/1a79829948f3fa23b61216cf6330dbc8d1bb0999ae95a7e9c031d08b35ea/b2sdk-2.13.2.tar.gz"
-    sha256 "ff71d70f24694158c0d6eb1b904bf2cff74e61d46e4b34e3d32186189045866a"
+    url "https://files.pythonhosted.org/packages/d4/fc/2a7b07726d88b488e41de6b8a7b983976aeb78d8913a018a2c6928b92082/b2sdk-2.13.5.tar.gz"
+    sha256 "584a5746be087476fd6106cc7635c2da032d484b73634f7e6afc5758f25c2b5b"
   end
 
   resource "charset-normalizer" do
@@ -59,13 +59,13 @@ class B2Tools < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/40/28/1c058a9143d2304b3078f8dadcbb9dc27f7d3581b5d05157c84869c4cc0d/platformdirs-4.14.0.tar.gz"
-    sha256 "83f009c1e8c5fc36869b5171755b291887bd2cade7965233cdfabd23d754720b"
+    url "https://files.pythonhosted.org/packages/a6/2c/ec57eede0db493e61443c76ac7b4d24e94a24050afb3d598bf3678487f75/platformdirs-4.14.7.tar.gz"
+    sha256 "5472257c1cf97a14658af52997011c7e59e4aebf3a24950b973c11b579e1b074"
   end
 
   resource "python-dateutil" do
-    url "https://files.pythonhosted.org/packages/0e/df/f15f80383f152452d8985b36d95cb8751f901a3e0ff4cd27f7e118f168e2/python_dateutil-3.0.0.tar.gz"
-    sha256 "7ebcb3c29a92f3ceafe79a7a48a5c45677e9e004bbeec5742ac0bbb00560b7a2"
+    url "https://files.pythonhosted.org/packages/18/39/b3927f3616f6223832f9b760e4208e8a7c7e1dea2b4d9ad7d32a5d214c3a/python_dateutil-4.0.0.tar.gz"
+    sha256 "d7295ff14fdc0f92f662100bfb6c551d160ca090f2939f1ec5b9794265c03f06"
   end
 
   resource "requests" do
@@ -76,11 +76,6 @@ class B2Tools < Formula
   resource "rst2ansi" do
     url "https://files.pythonhosted.org/packages/3c/19/b29bc04524e7d1dbde13272fbb67e45a8eb24bb6d112cf10c46162b350d7/rst2ansi-0.1.5.tar.gz"
     sha256 "1b17fb9a628d40f57933ad1a3aa952346444be069469508e73e95060da33fe6f"
-  end
-
-  resource "six" do
-    url "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz"
-    sha256 "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81"
   end
 
   resource "tabulate" do
