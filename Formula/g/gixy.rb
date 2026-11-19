@@ -8,7 +8,7 @@ class Gixy < Formula
   license "MPL-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e0e7ae9314e376199eb245757b1d250e1e0bacfdef4bcb24fdbc1b07215037c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2838673b0d352524378f279b33fd0790d02b2a1947d687306662967d17d95278"
   end
 
   depends_on "python@3.15"
