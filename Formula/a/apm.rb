@@ -9,7 +9,7 @@ class Apm < Formula
   head "https://github.com/microsoft/apm.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb3dd02d0364547ce571588d97591e80abe9a9decddf798454708cceeab4387a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9491d94b24b74e0b188da10c0259eff22dee02d78c89e5be30aa9b58abf41cfd"
   end
 
   depends_on "rust" => :build # for jiter
