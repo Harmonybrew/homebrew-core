@@ -3,13 +3,13 @@ class Mediamtx < Formula
   homepage "https://mediamtx.org"
   # need to use the tag to generate the version info
   url "https://github.com/bluenviron/mediamtx.git",
-      tag:      "v1.21.3",
-      revision: "9540cb6c1d9f1e9351fcc4ded3afc249ffff22bc"
+      tag:      "v1.21.4",
+      revision: "e65f9411a56b19076a0dfde1fb4a59414bdf642c"
   license "MIT"
   head "https://github.com/bluenviron/mediamtx.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca5fe5b89c2b0e9544f39a2350799b4e6ce1fe517c7767b8ef29d70092332c4c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "296708127f3bacd17d08300339672e36b5d21b5cd3b8226c34bc5102eab9ef0d"
   end
 
   depends_on "go" => :build
