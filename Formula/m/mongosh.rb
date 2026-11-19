@@ -1,13 +1,13 @@
 class Mongosh < Formula
   desc "MongoDB Shell to connect, configure, query, and work with your MongoDB database"
   homepage "https://www.mongodb.com/try/download/shell"
-  url "https://registry.npmjs.org/@mongosh/cli-repl/-/cli-repl-2.14.1.tgz"
-  sha256 "0e9925bfe8a146704c1dc169223f4f69b3ea5e17c59e7cd1fefc58eb2e3e2158"
+  url "https://registry.npmjs.org/@mongosh/cli-repl/-/cli-repl-2.14.2.tgz"
+  sha256 "1efaa21ac89c487353da83e3b5a59c2986adaf7da0d984d4a8d9859c70d9daae"
   license "Apache-2.0"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "54338263548e54161a8466077e93ce9ce2bae14a1ff250ebaa8a20ce991b83f7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "145fb58a29d1e65235b802abe6f1f78835bb7588a394bf7ed88a9ac0c82ee2f6"
   end
 
   depends_on "node"
