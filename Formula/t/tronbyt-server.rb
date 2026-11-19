@@ -7,7 +7,7 @@ class TronbytServer < Formula
   head "https://github.com/tronbyt/server.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ccd07ae265d049bff3a2ff2557ab05be63957110aebf9ee0bbe4ca0357a79a4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "34af2c47ae9222abd35d272a4ed3bc41556151f953640efaf9d6fc4b87bec313"
   end
 
   depends_on "go" => :build
