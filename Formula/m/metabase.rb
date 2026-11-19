@@ -1,8 +1,8 @@
 class Metabase < Formula
   desc "Business intelligence report server"
   homepage "https://www.metabase.com/"
-  url "https://downloads.metabase.com/v0.65.3/metabase.jar"
-  sha256 "5230dea520f341bf60250f59e882e2cf69c958f7bed42eec05cb4b7c61cf6bf5"
+  url "https://downloads.metabase.com/v0.65.6/metabase.jar"
+  sha256 "3f2ae1dcf20bf6a0ee8947e243a8fb45de7a2b9477d210ede40e97aa4bdcb6ab"
   license "AGPL-3.0-only"
 
   # The first-party download page only provides an unversioned link to the
@@ -14,7 +14,7 @@ class Metabase < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8e887a79a48465becbeef172706cc35d1ba0cbac5f3b3be32d2200f10ef92ef"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c90ec16fa1924942e87045dfe226e9499b12401dc626050f000c0b461a11c0d8"
   end
 
   depends_on "openjdk"
