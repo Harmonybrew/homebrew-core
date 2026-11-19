@@ -1,17 +1,19 @@
 diff --git a/src/checksums.c b/src/checksums.c
-index 03e0b0a..e0e2f1a 100644
+index d33c5f1..8d5f6d9 100644
 --- a/src/checksums.c
 +++ b/src/checksums.c
-@@ -172,7 +172,12 @@ uint32_t udpchecksum(const void *l3pdu, const void *l4pdu, int udplen, int v6) {
+@@ -175,11 +175,12 @@ uint32_t udpchecksum(const void *l3pdu, const void *l4pdu, int udplen, int v6) {
      int i;
  
      const struct udphdr *udp_hdr = (const struct udphdr *)l4pdu;
-+#if defined(__OHOS__)
-+    /* OHOS netinet/udp.h only exposes the uh_sum member. */
-+    if (!udp_hdr->uh_sum) {
-+#else
+-#ifdef __QNX__
++#if defined(__QNX__) || defined(__OHOS__)
++    /* QNX and OHOS netinet/udp.h only expose the uh_sum member. */
+     if (!udp_hdr->uh_sum) {
+ #else
      if (!udp_hdr->check) {
-+#endif
- 	if (v6)
- 	    // v6 requires checksums
- 	    return -1;
+-#endif /* __QNX__ */
++#endif /* __QNX__ || __OHOS__ */
+         if (v6)
+             // v6 requires checksums
+             return -1;
