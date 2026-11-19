@@ -7,7 +7,7 @@ class Qshell < Formula
   head "https://github.com/qiniu/qshell.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "77fcf61bbe51d3fce296844ae09604dd2aa266abdd72670939e2e04ffa879ce0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a1045d1bb3a39349b6c4dbcb5466dec4f8d6bcee8d826055931354559c723f4"
   end
 
   depends_on "go" => :build
