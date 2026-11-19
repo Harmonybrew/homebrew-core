@@ -2,8 +2,8 @@ class Vim < Formula
   desc "Vi 'workalike' with many additional features"
   homepage "https://www.vim.org/"
   # vim should only be updated every 50 releases on multiples of 50
-  url "https://github.com/vim/vim/archive/refs/tags/v9.2.1300.tar.gz"
-  sha256 "8494427f66fae88d4b7c6dec845e40eeadfb11de6adad9bbe14085e38059427e"
+  url "https://github.com/vim/vim/archive/refs/tags/v9.2.1350.tar.gz"
+  sha256 "de9f6ed3fa045272de82132b96352c9ccf739105a71936c0400d77a9e7a8cc08"
   license "Vim"
   compatibility_version 1
   head "https://github.com/vim/vim.git", branch: "master"
