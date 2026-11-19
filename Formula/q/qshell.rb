@@ -1,13 +1,13 @@
 class Qshell < Formula
   desc "Shell Tools for Qiniu Cloud"
   homepage "https://github.com/qiniu/qshell"
-  url "https://github.com/qiniu/qshell/archive/refs/tags/v2.21.2.tar.gz"
-  sha256 "f3978eef5f49647c5843ae15b88c0b884fc11b4372b7e9249758c2eb215ba7c6"
+  url "https://github.com/qiniu/qshell/archive/refs/tags/v2.22.1.tar.gz"
+  sha256 "3349a7b359da0b5e92705f126783b9a88e8a58fa8d47106aeae60e9ed6b5ad62"
   license "MIT"
   head "https://github.com/qiniu/qshell.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "77fcf61bbe51d3fce296844ae09604dd2aa266abdd72670939e2e04ffa879ce0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a1045d1bb3a39349b6c4dbcb5466dec4f8d6bcee8d826055931354559c723f4"
   end
 
   depends_on "go" => :build
