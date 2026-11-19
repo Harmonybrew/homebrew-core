@@ -6,7 +6,7 @@ class DbmlCli < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "73594b463e947a6cdd1a42cfcdc06bf6b03d1496ac3fda44487f86b1790f75cd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b69207c3ab81fd68f20738f95906d1e3a7b4cea185e9f6a3d8a438a646b4aee5"
   end
 
   depends_on "node"
