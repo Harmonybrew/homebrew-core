@@ -3,8 +3,8 @@ class Circleci < Formula
   homepage "https://cli.circleci.com"
   # Updates should be pushed no more frequently than once per week.
   url "https://github.com/CircleCI-Public/circleci-cli.git",
-      tag:      "v1.15.0",
-      revision: "75e476473fad4133cfea6e53988ad2ccb9cd37c0"
+      tag:      "v1.17.0",
+      revision: "34224ea06362074bac977ffc4d777fda5e4f1025"
   license "MIT"
   head "https://github.com/CircleCI-Public/circleci-cli.git", branch: "main"
 
@@ -14,7 +14,7 @@ class Circleci < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a7e578f4be9ecc3e09bf5631c52eddd473fa171320bc8051f1fa3ecb6402a49"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e264451d8f907641411bcfb624d1c2fbe12a1cb54486e846b19c3a29cfd73bdb"
   end
 
   depends_on "go" => :build
