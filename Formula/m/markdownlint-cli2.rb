@@ -6,7 +6,7 @@ class MarkdownlintCli2 < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "87f8c20aa6a2f2d50df51c75299b827eecf739aef8cc41752c05ee256e41df93"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "80271ffffcb9698ed859ba447f121bbee0dac38b573e524cf5756644efd87f22"
   end
 
   depends_on "node"
