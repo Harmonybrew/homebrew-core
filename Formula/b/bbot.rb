@@ -9,8 +9,7 @@ class Bbot < Formula
   head "https://github.com/blacklanternsecurity/bbot.git", branch: "stable"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "743409d3bc87b08b95f0c14549e641085a54beeb91e3bca203ae8fe70a53abfe"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "67c741edb494182db8b4862826d187e9f544217ae817b17c2a2c7639822fbaac"
   end
 
   depends_on "cmake" => :build
