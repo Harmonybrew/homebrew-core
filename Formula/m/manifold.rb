@@ -6,8 +6,7 @@ class Manifold < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2d201624831d6ca9b0b9aff7ccf910be75f54cb46bf82a6ec077c09daff6529"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d5a7a8525257881cae8c74dcbf4b57228547a4e179e6e2137e37c4228e2b902"
   end
 
   depends_on "cmake" => :build
