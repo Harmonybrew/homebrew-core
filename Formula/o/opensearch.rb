@@ -2,13 +2,12 @@ class Opensearch < Formula
   desc "Open source distributed and RESTful search engine"
   homepage "https://github.com/opensearch-project/OpenSearch"
   url "https://github.com/opensearch-project/OpenSearch.git",
-      tag:      "3.9.0",
-      revision: "4ee42a94e87f66fbf1e62a9871b1b87f91e02472"
+      tag:      "3.10.0",
+      revision: "b9f09249b4a9922f0d0bc5bb8f62f90cf95e5eea"
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b5d7b8fdafc9518b65bab93cb01c01a354dbd48ec94f2141638d1dce27b1d5ca"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d056dd7ce14e268e49940ee110b1d12007e2c1baae8797a1eb4a3b1c6deb8d8e"
   end
 
   # TODO: Use the vendored Gradle wrapper until its minor version matches Homebrew's `gradle`.
