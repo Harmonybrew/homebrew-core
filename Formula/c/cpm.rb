@@ -7,7 +7,7 @@ class Cpm < Formula
   head "https://github.com/skaji/cpm.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "166e1cea8d081f3a289d1fa1dfc459a3bc05f3d7c2ceaa6d42863dad3d2cf533"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e26c9d40c34b9fa4e46e2d488ba2eafc04b879139c0fa8cf46c0f16bc27bbcc6"
   end
 
   depends_on "perl"
