@@ -1,0 +1,20 @@
+diff --git a/cpp/src/mavsdk/plugins/modes/modes_impl.cpp b/cpp/src/mavsdk/plugins/modes/modes_impl.cpp
+--- a/cpp/src/mavsdk/plugins/modes/modes_impl.cpp
++++ b/cpp/src/mavsdk/plugins/modes/modes_impl.cpp
+@@ -343,11 +343,14 @@
+ 
+     _entries.clear();
+     for (const auto& [index, entry] : _received_modes) {
++        // OHOS clang 15 predates P1091R3, so a structured binding cannot be
++        // captured by a lambda; alias it through an ordinary reference first.
++        const auto& received_entry = entry;
+         // Skip exact duplicates, they would only show up as "name (1)".
+         const bool duplicate =
+             std::any_of(_entries.begin(), _entries.end(), [&](const ModeEntry& existing) {
+-                return existing.mode.custom_mode == entry.mode.custom_mode &&
+-                       existing.mode.name == entry.mode.name;
++                return existing.mode.custom_mode == received_entry.mode.custom_mode &&
++                       existing.mode.name == received_entry.mode.name;
+             });
+         if (!duplicate) {
+             _entries.push_back(entry);

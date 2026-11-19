@@ -2,8 +2,8 @@ class Mavsdk < Formula
   desc "API and library for MAVLink compatible systems written in C++17"
   homepage "https://mavsdk.mavlink.io/main/en/index.html"
   url "https://github.com/mavlink/MAVSDK.git",
-      tag:      "v4.1.0",
-      revision: "52ea50b52d518b7ff5d550f572c0657b9225c475"
+      tag:      "v4.2.1",
+      revision: "417d1ccd328cd21af27c424fa6d72611e9889ccf"
   license "BSD-3-Clause"
 
   livecheck do
@@ -46,6 +46,12 @@ class Mavsdk < Formula
     # libstdc++fs or libatomic; make the source skip both link flags.
     patch do
       file "Patches/mavsdk/0001-ohos-use-libcxx-no-libatomic.patch"
+    end
+
+    # The OHOS SDK ships Clang 15, which predates P1091R3 and cannot capture
+    # structured bindings in lambdas used by the new modes plugin.
+    patch do
+      file "Patches/mavsdk/0002-ohos-clang15-capture-structured-binding.patch"
     end
   end
 
