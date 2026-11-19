@@ -12,7 +12,7 @@ class Libksba < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "30b666a293f4cc0ab4094f5245ff1d80873b90061245792126089a6c00174bed"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec09845db81490e94fd55f272423abf9d9e1e61b28e72276630fdeb6bf3968f7"
   end
 
   depends_on "libgpg-error"
