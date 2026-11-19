@@ -1,8 +1,8 @@
 class Dagger < Formula
   desc "Portable devkit for CI/CD pipelines"
   homepage "https://dagger.io"
-  url "https://github.com/dagger/dagger/archive/refs/tags/v0.21.11.tar.gz"
-  sha256 "90cdd1012c73317ed41da4feae5abf3f08634c2816f30f0e54a2d7cb9e20df63"
+  url "https://github.com/dagger/dagger/archive/refs/tags/v0.21.12.tar.gz"
+  sha256 "4aaca8b6f4f31388b035ca9d2543a4fbc12d79fd7a8723efa3b533f1522d7530"
   license "Apache-2.0"
   head "https://github.com/dagger/dagger.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Dagger < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "45cbb27b3fefb2f9e3584067dc1e849d92b3600a7c7448bb5e4d0dac8aa52d86"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "60deef04a0c4d1951dd73d317c7ae9e30f45cd883800fc48ae15e5a2ae174b07"
   end
 
   # TODO: switch back to `go` when x/net is bumped past v0.54.0 (broken with Go 1.27)
