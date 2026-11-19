@@ -1,13 +1,12 @@
 class TerraformDocs < Formula
   desc "Tool to generate documentation from Terraform modules"
   homepage "https://terraform-docs.io/"
-  url "https://github.com/terraform-docs/terraform-docs/archive/refs/tags/v0.24.0.tar.gz"
-  sha256 "e3c971a1f2a02732d964e19e65c901b4e02cca62c4b748c05d22e9690d055540"
+  url "https://github.com/terraform-docs/terraform-docs/archive/refs/tags/v0.25.1.tar.gz"
+  sha256 "eef26f765a2193b7f8e4010082a53e0f3ea46ed61b1b61abeb607d75e09caecc"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "244b85814aa88abf9f2d28b8610a10a5c9262a5fb0edb6d14417ef0d17369fdc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4b0803731ae30b30fd8e54542ab64b78c4e5e1f254027742c8a4a1e6c7e5315"
   end
 
   depends_on "go" => :build
