@@ -12,7 +12,7 @@ class Azcopy < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3df834de68e970cbd54330fdbdbb314233a934a12abc2888e916b941862a99d1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a73fdd44a455d3002411d6cbfc0802c1e80a7eac3a6e49c9089562af339477a3"
   end
 
   depends_on "go" => :build
