@@ -1,8 +1,8 @@
 class Nextdns < Formula
   desc "CLI for NextDNS's DNS-over-HTTPS (DoH)"
   homepage "https://nextdns.io"
-  url "https://github.com/nextdns/nextdns/archive/refs/tags/v1.49.0.tar.gz"
-  sha256 "71acde630e1941f5e520ce71d6eab0fc2d655e5d1769b22930a73ff354d78069"
+  url "https://github.com/nextdns/nextdns/archive/refs/tags/v1.50.2.tar.gz"
+  sha256 "46ab8b64c36bb1db8fe6cd3b6ded9fbbd2af7c3ab4960c01e566ff2969fe97ee"
   license "MIT"
   head "https://github.com/nextdns/nextdns.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Nextdns < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c1539f06386106b6fd7182215d4a160adb592f3ab38fbb8a829b8e6fc8f4e542"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ebd43bc34362c6cbf0ce5dd89d0fbcb232412c2f0fa281e5f36b07eb0d6fe1fd"
   end
 
   depends_on "go" => :build
