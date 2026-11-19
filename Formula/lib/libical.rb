@@ -1,8 +1,8 @@
 class Libical < Formula
   desc "Implementation of iCalendar protocols and data formats"
   homepage "https://libical.github.io/libical/"
-  url "https://github.com/libical/libical/releases/download/v4.0.7/libical-4.0.7.tar.gz"
-  sha256 "47c05bc96e41416578cf1803bb2ba3f8d292cb17d5ac2fca539dee922bae8a94"
+  url "https://github.com/libical/libical/releases/download/v4.0.8/libical-4.0.8.tar.gz"
+  sha256 "cd486bb3ece8256c34f1a236e174992c66ecb46b592a65f3f55d24d49eb66a5d"
   license any_of: ["LGPL-2.1-or-later", "MPL-2.0"]
   compatibility_version 1
 
@@ -12,7 +12,7 @@ class Libical < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "294ed59eaeef4687c4f84ebc1afbdbe8904de4e8265d25297380341b3f55c1da"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e255ba6d2734bf6da981f5ad08968fae018abd090649b3e4e26be12d73659b1c"
   end
 
   depends_on "cmake" => :build
