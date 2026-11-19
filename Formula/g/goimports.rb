@@ -1,8 +1,8 @@
 class Goimports < Formula
   desc "Go formatter that additionally inserts import statements"
   homepage "https://pkg.go.dev/golang.org/x/tools/cmd/goimports"
-  url "https://github.com/golang/tools/archive/refs/tags/v0.52.0.tar.gz"
-  sha256 "52846a0ad92cde47a8ed152c5f1908f81daa93114c8fa5c10a8f19352af1a1d9"
+  url "https://github.com/golang/tools/archive/refs/tags/v0.53.0.tar.gz"
+  sha256 "c74b3b140f7fe5d5482e5fea18fb543bf34a13c9370ade58e402e5e87e0e4cbf"
   license "BSD-3-Clause"
   head "https://github.com/golang/tools.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Goimports < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "93c83ca426ca9e243362e4b9ccbcb3d4cff96ee571ab506358069a6adade30e1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1eebf23bdcb63e5cd75032feea410b732461d4a2f31d936bc6ad868bfc904b0"
   end
 
   depends_on "go"
