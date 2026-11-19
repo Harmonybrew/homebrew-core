@@ -12,7 +12,7 @@ class KosliCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "15522daf2d8f61e3b0944e6e6222dfc8afeb15506e434fe5ef39a52e010c5959"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "25b34a6b6f724b82fd8be57d1859ab39a89bd6297cb4ab70a573aaf38f54f966"
   end
 
   depends_on "go" => :build
