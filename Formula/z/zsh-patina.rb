@@ -1,13 +1,13 @@
 class ZshPatina < Formula
   desc "Blazingly fast Zsh syntax highlighter"
   homepage "https://github.com/michel-kraemer/zsh-patina"
-  url "https://github.com/michel-kraemer/zsh-patina/archive/refs/tags/1.11.0.tar.gz"
-  sha256 "08577fdb5bc2dcc4ee5ebec6c0511afb6ff0f5f9b3a18bdfa94ae2d35765e56d"
+  url "https://github.com/michel-kraemer/zsh-patina/archive/refs/tags/1.12.0.tar.gz"
+  sha256 "fb9e04ac4d10c0a5e136bf51d84a756367615a1864de16d272379dc07901fff6"
   license "MIT"
   head "https://github.com/michel-kraemer/zsh-patina.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1d658e19d62193bf0260626fbc5338ae34972d199ee2b60f83ae1b046c3b877"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c492eb1160b7f181371ddf46730199e20865d2751b2c883c8cb8723825c183ec"
   end
 
   depends_on "rust" => :build
