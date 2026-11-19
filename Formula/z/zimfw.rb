@@ -6,7 +6,7 @@ class Zimfw < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb48f65fb1aea159a1540df735b62fe053debe4bea43e6c008e29b5f7c6fc464"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a43d6b633dd3ca8ae9787eec6a4d9e708951a4022cf4a280c164ba37fee952c1"
   end
 
   uses_from_macos "zsh" => :test
