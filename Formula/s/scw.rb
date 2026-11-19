@@ -1,8 +1,8 @@
 class Scw < Formula
   desc "Command-line Interface for Scaleway"
   homepage "https://www.scaleway.com/en/cli/"
-  url "https://github.com/scaleway/scaleway-cli/archive/refs/tags/v2.65.2.tar.gz"
-  sha256 "df7d2497515396a2f5822475b0b08b91d74298455fd948c176c76dd16e68db8d"
+  url "https://github.com/scaleway/scaleway-cli/archive/refs/tags/v2.66.2.tar.gz"
+  sha256 "e75a410a2edff855acbb309009fb6d571c92fa738f736586d392da2fdf9d3b0b"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class Scw < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "90876db47878a078eb955ccfe12d0a7b555aec256f2bf93d62ed95d9f84fb884"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "df8a8c7f5d8d01c942b2a014a536af5b342863480d69c440e4b0ebd6b45510cd"
   end
 
   depends_on "go" => :build
