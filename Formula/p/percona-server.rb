@@ -1,10 +1,9 @@
 class PerconaServer < Formula
   desc "Drop-in MySQL replacement"
   homepage "https://www.percona.com"
-  url "https://downloads.percona.com/downloads/Percona-Server-9.7/Percona-Server-9.7.1-1/source/tarball/percona-server-9.7.1-1.tar.gz"
-  sha256 "cfa835f66b415a46e64420d515096281f42a7bcf189bda0f6c434ea5a55d63ee"
+  url "https://downloads.percona.com/downloads/Percona-Server-9.7/Percona-Server-9.7.2-3/source/tarball/percona-server-9.7.2-3.tar.gz"
+  sha256 "df8dee9cdcfbb57c65aae864e6878aec43bf841c28b5c1fba60a12237351a053"
   license "BSD-3-Clause"
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -23,8 +22,7 @@ class PerconaServer < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f31da20374c99ccdbf0860257f3363e039acfde0cfd5679c328298125584145"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a02033cded5a24b8134e86c9d0797610bdaa9b22adfc650db27f0cbb10a6e014"
   end
 
   depends_on "bison" => :build
@@ -59,13 +57,6 @@ class PerconaServer < Formula
   fails_with :gcc do
     version "9"
     cause "Requires GCC 10 or newer"
-  end
-
-  # Backport commit from MySQL to fix build on newer Clang
-  patch do
-    url "https://github.com/mysql/mysql-server/commit/b006e3af4b6b1b6f7fdf7b91a00c6293c4f292b1.patch?full_index=1"
-    sha256 "e99e7e63d8581cbfb513a2dd43f36f8da0e3c1bf26e512156847c1036280adf3"
-    type :backport
   end
 
   # Apply Debian's MySQL 9.7 patch to fix build with OpenSSL 4
