@@ -1,10 +1,9 @@
 class PostgresqlAT18 < Formula
   desc "Object-relational database system"
   homepage "https://www.postgresql.org/"
-  url "https://ftp.postgresql.org/pub/source/v18.6/postgresql-18.6.tar.bz2"
-  sha256 "555610c24d53e4316da5b7d3fc25c279d96856d5e0e23ee308c328c5fa881d9f"
+  url "https://ftp.postgresql.org/pub/source/v18.7/postgresql-18.7.tar.bz2"
+  sha256 "441dfae4280cae3e0425e5f876f80559fb0731c140f1aae22b3e5a54d0411bfd"
   license "PostgreSQL"
-  revision 1
 
   livecheck do
     url "https://ftp.postgresql.org/pub/source/"
@@ -12,8 +11,7 @@ class PostgresqlAT18 < Formula
   end
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a0f0a33e5975c21334f3b6fbb0443521b51c4742a3b382b8b9f8a2a01a9bf63"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "31567e2568345e052e7f2c961895997be6b5eee944a72e9b70aa50c24178ad0f"
   end
 
   keg_only :versioned_formula
