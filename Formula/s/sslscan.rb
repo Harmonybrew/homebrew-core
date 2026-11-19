@@ -7,7 +7,7 @@ class Sslscan < Formula
   head "https://github.com/rbsec/sslscan.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "639c16cde83465352ee92a5b8e439f8098b2cf52443686c94d30867a6f2b9550"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "365b229274b1a0d71abd1a3f41c8a03aecf09a1282f1e883b46e57b5ceb3634c"
   end
 
   depends_on "openssl@3" # TODO: OpenSSL 4 issue - https://github.com/rbsec/sslscan/issues/361
