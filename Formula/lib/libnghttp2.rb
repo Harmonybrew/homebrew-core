@@ -1,14 +1,13 @@
 class Libnghttp2 < Formula
   desc "HTTP/2 C Library"
   homepage "https://nghttp2.org/"
-  url "https://github.com/nghttp2/nghttp2/releases/download/v1.69.0/nghttp2-1.69.0.tar.gz"
-  mirror "http://fresh-center.net/linux/www/nghttp2-1.69.0.tar.gz"
-  mirror "http://fresh-center.net/linux/www/legacy/nghttp2-1.69.0.tar.gz"
+  url "https://github.com/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.gz"
+  mirror "http://fresh-center.net/linux/www/nghttp2-1.71.0.tar.gz"
+  mirror "http://fresh-center.net/linux/www/legacy/nghttp2-1.71.0.tar.gz"
   # this legacy mirror is for user to install from the source when https not working for them
   # see discussions in here, https://github.com/Homebrew/homebrew-core/pull/133078#discussion_r1221941917
-  sha256 "c866b7477cbb7512ab6863a685027adbb1bb8da8fc3bab7429ed43d3281d5aa9"
+  sha256 "0cdd35ecec77919b4b7b245f87fe8d2216e3d62da854eb0838c594ff058042fc"
   license "MIT"
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -16,8 +15,7 @@ class Libnghttp2 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "76d4788ff44bd6395f4777215f97e2b4e9bdead373d6af110ba6d9abe68d1aef"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f53e96cf9034726a2223656cf3a31e75e687b82a1b7e64e6404aa03ad8dcbb2"
   end
 
   head do
