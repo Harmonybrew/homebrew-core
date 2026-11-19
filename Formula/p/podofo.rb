@@ -1,8 +1,8 @@
 class Podofo < Formula
   desc "Library to work with the PDF file format"
   homepage "https://github.com/podofo/podofo"
-  url "https://github.com/podofo/podofo/archive/refs/tags/1.1.2.tar.gz"
-  sha256 "d6ffe6fc173ac6d6e5b00f5cb9db01990cab1bdf7cc03bdeffce3013bc9ec63a"
+  url "https://github.com/podofo/podofo/archive/refs/tags/1.1.3.tar.gz"
+  sha256 "9fe13b87148cd9691dc7f5b40dca9ce789576c131fe65e90a09e163a4fb25c31"
   license all_of: [
     { any_of: ["LGPL-2.0-or-later", "MPL-2.0"] },
     "GPL-2.0-or-later", # tools/
@@ -15,7 +15,6 @@ class Podofo < Formula
       "MPL-2.0",
     ],
   ]
-  revision 1
   head "https://github.com/podofo/podofo.git", branch: "master"
 
   livecheck do
@@ -67,6 +66,9 @@ class Podofo < Formula
       -DCMAKE_BUILD_WITH_INSTALL_NAME_DIR=ON
       -DPODOFO_BUILD_UNSUPPORTED_TOOLS=TRUE
     ]
+    # PoDoFo enables ThinLTO for shared builds by default; the SDK's clang 15
+    # crashes while linking the shared library with it.
+    args << "-DPODOFO_WITH_LTO=OFF" if OS.ohos?
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
