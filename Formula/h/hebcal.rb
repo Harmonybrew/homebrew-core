@@ -7,7 +7,7 @@ class Hebcal < Formula
   head "https://github.com/hebcal/hebcal.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4f6db5fbc14df885a9bba4e848d63bbb2087991d7976e71cd2cee2816be581a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c631cc941c1ab1499781821c72078cbdd4d133cc3361c098dddff41d682c63a6"
   end
 
   depends_on "go" => :build
