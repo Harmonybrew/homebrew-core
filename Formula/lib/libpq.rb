@@ -1,10 +1,9 @@
 class Libpq < Formula
   desc "Postgres C API library"
   homepage "https://www.postgresql.org/docs/current/libpq.html"
-  url "https://ftp.postgresql.org/pub/source/v18.6/postgresql-18.6.tar.bz2"
-  sha256 "555610c24d53e4316da5b7d3fc25c279d96856d5e0e23ee308c328c5fa881d9f"
+  url "https://ftp.postgresql.org/pub/source/v18.7/postgresql-18.7.tar.bz2"
+  sha256 "441dfae4280cae3e0425e5f876f80559fb0731c140f1aae22b3e5a54d0411bfd"
   license "PostgreSQL"
-  revision 3
   compatibility_version 1
 
   livecheck do
@@ -13,7 +12,7 @@ class Libpq < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec58329c5b0da2c4d901146b92db332a4665db9ff28b7255ab59082bd4db72dc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ee086f7c2ef317ca00b48cf004370cb49cf8c05bf65872091c1ea1cc7c7e934"
   end
 
   keg_only "it conflicts with PostgreSQL"
