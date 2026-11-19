@@ -1,12 +1,12 @@
 class Lit < Formula
   desc "Portable tool for LLVM- and Clang-style test suites"
   homepage "https://llvm.org"
-  url "https://files.pythonhosted.org/packages/9f/7c/b268058aacea46e3479ea53b5ce84acbbf6491d993a86e51bfe4186cb5e4/lit-23.1.5.tar.gz"
-  sha256 "532fac852fb0ed7359fee63978ea9212c2bb15541f0966625a7d3c9be5a9df89"
+  url "https://files.pythonhosted.org/packages/e5/9d/79451b39397225c719a3e1c904dcf6652d2752fbb605bb8a25e41f5cd3da/lit-23.1.6.tar.gz"
+  sha256 "b206d857e34a63360ee4cda416802be12478dda01c83d28d183b83703b31894f"
   license "Apache-2.0" => { with: "LLVM-exception" }
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "71b13656405c1828cf37a9b491ba63c7d3386190595e52c2744c8312a2fc2eed"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6c1a0c60352d5898fcbf7aae206e5051104c2a6218e0489bb0180886c4766f7"
   end
 
   depends_on "llvm" => :test
