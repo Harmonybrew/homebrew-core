@@ -1,17 +1,13 @@
 class Rakudo < Formula
   desc "Mature, production-ready implementation of the Raku language"
   homepage "https://rakudo.org"
-  url "https://github.com/rakudo/rakudo/releases/download/2026.09/rakudo-2026.09.tar.gz"
-  sha256 "7216aeea9e9780917deb49ec66cd64bc18ad67ce1d8657d8f61cf37d275a468e"
+  url "https://github.com/rakudo/rakudo/releases/download/2026.11/rakudo-2026.11.tar.gz"
+  sha256 "02f71c340e943163de524ed4ea3c872143ca03a907a11326d54f2d150789ab43"
   license "Artistic-2.0"
 
   livecheck do
     url :stable
     regex(/^v?(\d+(?:\.\d+)+)$/i)
-  end
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "063b708affe56a366c3b24f9bbbb402c11c9f97d0555a5aa32c47aa2fd2298fa"
   end
 
   depends_on "moarvm"
