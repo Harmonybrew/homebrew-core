@@ -14,7 +14,7 @@ class Vsce < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f5028a63d0109117779544bedb84ec3c637addbbcddf0b75dad8ae8a25601a3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b159da840d91707e9ad20b08f6e38b0c0592c8e419ee7767b606ed0951cf9ed"
   end
 
   depends_on "pkgconf" => :build
