@@ -1,12 +1,12 @@
 class AwsCdk < Formula
   desc "AWS Cloud Development Kit - framework for defining AWS infra as code"
   homepage "https://github.com/aws/aws-cdk"
-  url "https://registry.npmjs.org/aws-cdk/-/aws-cdk-2.1148.0.tgz"
-  sha256 "0ba4ec9690eca3bf77be1eed0b9c84a2f194b494ae8e18f9541fd24a9cbdae30"
+  url "https://registry.npmjs.org/aws-cdk/-/aws-cdk-2.1148.1.tgz"
+  sha256 "01b5e99ce9b096cec11f19369c4b3ba0aeea0d9000c7824014deffafe92a4c86"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b8d8e26e00cb161f955b29fb5af0add03205950ae0483e25a6aace608dd45ed"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "322b7073c5039b1bc25a639e98bda59720444c9e660f907ce298dd50d8a79b84"
   end
 
   depends_on "node"
