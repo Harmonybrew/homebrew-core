@@ -1,13 +1,12 @@
 class Lazymake < Formula
   desc "Modern TUI for Makefiles"
   homepage "https://lazymake.vercel.app/"
-  url "https://github.com/rshelekhov/lazymake/archive/refs/tags/v0.4.1.tar.gz"
-  sha256 "49dc29635990385fef22717d23c986a62803dc2afeeb428e0a1910711b169c37"
+  url "https://github.com/rshelekhov/lazymake/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "b141ede0499a7ec41c21782d41ebc08a87a95074e9c8c8efc7007d2ebf5e8f9e"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ac2963241d1fac698d4075282f275d97262efd738befa3caf3ed962fb8fb755"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "280a4efda9b91441997abca6394f27bcdae1116afce3760f44cda2ae3b8d1584"
   end
 
   depends_on "go" => :build
