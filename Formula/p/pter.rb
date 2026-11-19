@@ -8,7 +8,7 @@ class Pter < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b310bd2389223f6772c7cf751edf66a0f551ddc4783a5b047c5d559f3bf47efd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "403deeeb8a181d444a3a44da5aaa25fd0f708782ed2c922c95987df7ffd8a51f"
   end
 
   depends_on "python@3.14"
