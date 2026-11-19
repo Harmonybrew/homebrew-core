@@ -1,13 +1,12 @@
 class Libxfont2 < Formula
   desc "X11 font rasterisation library"
   homepage "https://www.x.org/"
-  url "https://xorg.freedesktop.org/archive/individual/lib/libXfont2-2.0.9.tar.gz"
-  sha256 "8564b4df365bc5a6cb0c15900dc688f6e8f47b00a8571c6708c916dfb85066ba"
+  url "https://xorg.freedesktop.org/archive/individual/lib/libXfont2-2.0.10.tar.gz"
+  sha256 "f43ccbc4c65f24ee1d5130cf96e0f2146f34c41461d461625804df995809f5e5"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6cbaedd6ac30407c6191ed74bb622b266b9b7102b214a8583ec63bc8f42ab6e7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3319894f67ee7facf302e5685ef20d6f3a212198921d1f19861c58fa35e8eb51"
   end
 
   depends_on "pkgconf" => :build
