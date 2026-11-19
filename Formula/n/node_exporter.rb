@@ -1,8 +1,8 @@
 class NodeExporter < Formula
   desc "Prometheus exporter for machine metrics"
   homepage "https://prometheus.io/"
-  url "https://github.com/prometheus/node_exporter/archive/refs/tags/v1.12.1.tar.gz"
-  sha256 "a90f1df0fde58d216d4a7d342e64831d2e3257db8084deadbe69754d34b15142"
+  url "https://github.com/prometheus/node_exporter/archive/refs/tags/v1.13.0.tar.gz"
+  sha256 "fd62e16b49c55300314f3b74bd736d9d151a62a1ab075258786c7aeeee94e48e"
   license "Apache-2.0"
   head "https://github.com/prometheus/node_exporter.git", branch: "master"
 
@@ -12,8 +12,7 @@ class NodeExporter < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4937c3602ef4a18a08f2e0387b403902cfa62064fc30e2cbf4cce60db3fe1297"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "68bafabad4554bb563fc0baf93dd38476de6e06bd2ea0b27ac56d69267db1be7"
   end
 
   depends_on "go" => :build
