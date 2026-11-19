@@ -7,7 +7,7 @@ class Libirecovery < Formula
   head "https://github.com/libimobiledevice/libirecovery.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aec4c723992e18b8c6cc75ed55339e8807ab3666009f3db543093f4fd27b5bfb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6bbca5120a3ed52b5a2b0e939487e8d1be724e9d2a197a137bf61bd426f1941"
   end
 
   depends_on "autoconf" => :build
