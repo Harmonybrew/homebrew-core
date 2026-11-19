@@ -12,8 +12,7 @@ class Tenv < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f519b00885d099c5c87db413ab0083f933a8ce64f678ffdeb35afbbb9d545936"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9793e792bdb63934a3c8ec60214746d59c78fa2daee64597c817db813e76a306"
   end
 
   depends_on "go" => :build
