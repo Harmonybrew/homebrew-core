@@ -1,13 +1,13 @@
 class Hoverfly < Formula
   desc "API simulations for development and testing"
   homepage "https://hoverfly.io/"
-  url "https://github.com/SpectoLabs/hoverfly/archive/refs/tags/v1.12.17.tar.gz"
-  sha256 "2f912ee7cb5b071a28eb7642b2bd70111f255355782b8750906cbd569984221d"
+  url "https://github.com/SpectoLabs/hoverfly/archive/refs/tags/v1.12.18.tar.gz"
+  sha256 "fe4ed6149c992557c2934532efc1aa80781048c733f33ffe0d1a627ed9973116"
   license "Apache-2.0"
   head "https://github.com/SpectoLabs/hoverfly.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "56f7141ba12132e4ca5ab0cfd8e79ba058e130967013cc1788ab7aa4126d2a57"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1994c81e9de1cd21ae012376418d7a8f2d8a694ccb418916e452d9bae36f7bfa"
   end
 
   depends_on "go" => :build
