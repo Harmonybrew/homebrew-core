@@ -7,7 +7,7 @@ class CargoShear < Formula
   head "https://github.com/Boshen/cargo-shear.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c13dac711fde74c8e2cf6ebecee0bc9ba741b8dc8664f60d081bae9dc8126e7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "57c56ae1fae47e005b81ad7876df8169addd55de14fa9b0d6b15a4e4139c52fe"
   end
 
   depends_on "rust" => :build
