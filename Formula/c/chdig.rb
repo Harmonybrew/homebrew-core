@@ -1,13 +1,13 @@
 class Chdig < Formula
   desc "Dig into ClickHouse with TUI interface"
   homepage "https://github.com/azat/chdig"
-  url "https://github.com/azat/chdig/archive/refs/tags/v26.10.1.tar.gz"
-  sha256 "a6c63271cec839d862cab09ef46feb062e6a41b18b826984c92a53b537db1236"
+  url "https://github.com/azat/chdig/archive/refs/tags/v26.11.1.tar.gz"
+  sha256 "c385cc9f1aba57e49aea577ff0b68bb279cd5d3366d90074e4fa4a67aaa2b499"
   license "MIT"
   head "https://github.com/azat/chdig.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd0f8044dfa61f46c1540f85b2b5ab31f101496e0edc9915e4bbfa2a97dd314d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c6b181ebdb226e4ea8e5f7b37290efc5b8337025f59d2ad2e0f13acf9eee731"
   end
 
   depends_on "rust" => :build
