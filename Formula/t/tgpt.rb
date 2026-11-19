@@ -1,13 +1,13 @@
 class Tgpt < Formula
   desc "AI Chatbots in terminal without needing API keys"
   homepage "https://github.com/aandrew-me/tgpt"
-  url "https://github.com/aandrew-me/tgpt/archive/refs/tags/v2.15.0.tar.gz"
-  sha256 "208f8d96ef1b1af85c765d3dde45842fd7df18936fb4e121d52538d0da1be032"
+  url "https://github.com/aandrew-me/tgpt/archive/refs/tags/v2.16.0.tar.gz"
+  sha256 "1c679a67b6cef8f05f0fb432ae9e005a9dd4550905d299b96fad807c3436e17b"
   license "GPL-3.0-only"
   head "https://github.com/aandrew-me/tgpt.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5fe314ea1c43fbad07d5cd48f72bf47cec5255d75a056263927dafafa1533b2a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a426f84387ffcf0492b6f4b2be0d5c826fe3d6907449af1d17a93d9ec5661d32"
   end
 
   depends_on "go" => :build
