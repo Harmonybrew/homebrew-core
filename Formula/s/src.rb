@@ -1,10 +1,9 @@
 class Src < Formula
   desc "Simple revision control: RCS reloaded with a modern UI"
   homepage "http://www.catb.org/~esr/src/"
-  url "https://gitlab.com/esr/src/-/archive/1.45/src-1.45.tar.bz2"
-  sha256 "05cc35c83dc84fbf72b83d2b4bfd7ed8c7eef0f9059e69a0de99247e3f451528"
+  url "https://gitlab.com/esr/src/-/archive/1.46/src-1.46.tar.bz2"
+  sha256 "272f145f13d659283ec66ae832798c8ae1ec1ee384638091b76a5231e1a0b439"
   license "BSD-2-Clause"
-  revision 1
   head "https://gitlab.com/esr/src.git", branch: "master"
 
   # The homepage links to the `stable` tarball but it can take longer than the
@@ -15,7 +14,7 @@ class Src < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dac6589c5cebc52282432056a7f0ec67ff4ff8d2f309ee88ca0319883ec277d5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7525af7d1d369d15fcf0450ca7c40fe4dee8b826b3286d9f16c2b53441dd1db3"
   end
 
   depends_on "asciidoctor" => :build
