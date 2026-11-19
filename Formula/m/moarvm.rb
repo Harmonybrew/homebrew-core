@@ -11,7 +11,7 @@ class Moarvm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d80f099d17f3e0687cc920f05cb878b1b2c2cd872588450505538e9d2386d77"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bddc1b51e521fad8899233cd83c869a07a0db732343510a51638285fcedaecd2"
   end
 
   depends_on "pkgconf" => :build
