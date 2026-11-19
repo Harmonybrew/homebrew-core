@@ -12,7 +12,7 @@ class PkgConfigWrapper < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "00882ac346b7a945a4382fbd8bbd5003a79c9d7fa42d7c8a23c7cb3f4e04d5da"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c467857dd4d8338df30c11608c88b90da72e9125f5b83620497ed360f2d137a8"
   end
 
   depends_on "go" => :build
