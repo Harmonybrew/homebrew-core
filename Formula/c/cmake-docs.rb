@@ -13,7 +13,7 @@ class CmakeDocs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5cdfabe49ea2a3fbff47aca1cf23beef2e3b8efd31c426831c988b8e28e06dcf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "37d5413393f89a7282282c262502b4e611257931007b6322c050315281d00d3a"
   end
 
   depends_on "cmake" => :build
