@@ -1,12 +1,12 @@
 class Jjui < Formula
   desc "TUI for interacting with the Jujutsu version control system"
   homepage "https://idursun.github.io/jjui/"
-  url "https://github.com/idursun/jjui/archive/refs/tags/v0.10.12.tar.gz"
-  sha256 "736692b7ee62ba7a4f368868f690bdccca62bcfaf7f6b79acd9e364b75055dc2"
+  url "https://github.com/idursun/jjui/archive/refs/tags/v0.10.13.tar.gz"
+  sha256 "f1f68ab9431b1ddb2bd24db68735397167d590d6fcc66035056918b97b283089"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e92257b40df1cbe78bfd9f32758c31afb2f754b9e9ad38112b5fe98afab4d204"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1220e583d44d91d331a8ac5ccac42ff9a6cec88c7c23db23aa18b52086e3240d"
   end
 
   depends_on "go" => :build
