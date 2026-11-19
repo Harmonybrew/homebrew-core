@@ -12,7 +12,7 @@ class ManDb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b9bece1d19ceb10e7b20ac63ca50c9e4b0dd6617a16461237da53596bff8009"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2445f14058f8f622efc83f4f4f5614f6ae23eaf93fcbcdc5ea3168fed77d5be9"
   end
 
   depends_on "pkgconf" => :build
