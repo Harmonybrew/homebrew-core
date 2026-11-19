@@ -7,7 +7,7 @@ class Act < Formula
   head "https://github.com/nektos/act.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "526b30ee26995caa35e1ede5fb23ea5e1c2cd543ec594ce349f19839a985dd87"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "58290b2ab4753fec07202b60d672c1d79a00294426da610c2134419396bc97ca"
   end
 
   depends_on "go" => :build
