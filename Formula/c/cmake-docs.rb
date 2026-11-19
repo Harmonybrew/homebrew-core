@@ -1,10 +1,10 @@
 class CmakeDocs < Formula
   desc "Documentation for CMake"
   homepage "https://www.cmake.org/"
-  url "https://github.com/Kitware/CMake/releases/download/v4.4.5/cmake-4.4.5.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/cmake-4.4.5.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/legacy/cmake-4.4.5.tar.gz"
-  sha256 "a0c54c88abb8078dd8eccadb717fc6bb194bf18e7d44c86309910288886e04e2"
+  url "https://github.com/Kitware/CMake/releases/download/v4.5.0/cmake-4.5.0.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/cmake-4.5.0.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/legacy/cmake-4.5.0.tar.gz"
+  sha256 "424352d6133e8455e020da787008e8dc67abb18820af3532572ab35657e49213"
   license "BSD-3-Clause"
   head "https://gitlab.kitware.com/cmake/cmake.git", branch: "master"
 
@@ -13,7 +13,7 @@ class CmakeDocs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5cdfabe49ea2a3fbff47aca1cf23beef2e3b8efd31c426831c988b8e28e06dcf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "37d5413393f89a7282282c262502b4e611257931007b6322c050315281d00d3a"
   end
 
   depends_on "cmake" => :build
