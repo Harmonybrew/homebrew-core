@@ -1,8 +1,8 @@
 class Faketty < Formula
   desc "Wrapper to exec a command in a pty, even if redirecting the output"
   homepage "https://github.com/dtolnay/faketty"
-  url "https://github.com/dtolnay/faketty/archive/refs/tags/1.0.20.tar.gz"
-  sha256 "40a4d1cfa3f265f94895cb1430e9100df43ba0b04c551349cac2973e033a7775"
+  url "https://github.com/dtolnay/faketty/archive/refs/tags/1.0.21.tar.gz"
+  sha256 "88b7020ecb8b1409ae7a807dd51f83750069ce14651e563cc53569a301493b8e"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/dtolnay/faketty.git", branch: "master"
 
