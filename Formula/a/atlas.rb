@@ -3,14 +3,13 @@ class Atlas < Formula
   homepage "https://atlasgo.io/"
   # Upstream may not mark patch releases as latest on GitHub; it is fine to ship them.
   # See https://github.com/ariga/atlas/issues/1090#issuecomment-1225258408
-  url "https://github.com/ariga/atlas/archive/refs/tags/v1.3.0.tar.gz"
-  sha256 "4d83772262864d35f8490d919eb405aa47c44d5b703496494b3141c691ed8987"
+  url "https://github.com/ariga/atlas/archive/refs/tags/v1.4.0.tar.gz"
+  sha256 "572e85b029682e628475b4b8dfc330e10644810a4d7cba3daaa0cd7d7bdc8f34"
   license "Apache-2.0"
   head "https://github.com/ariga/atlas.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed7f961ac9db96bf9f809336ff91ffa2c7674680adc85b0214f380d8f18924a6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1710e4957bf071d441d3a57206e24a1bc8b8e9e9c418c175092168859952e154"
   end
 
   depends_on "go" => :build
