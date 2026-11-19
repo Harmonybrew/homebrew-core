@@ -7,7 +7,7 @@ class Asc < Formula
   head "https://github.com/rorkai/App-Store-Connect-CLI.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "790d3bd59f690abb4a01c54632c0a18443166bb72cdfc1c42c6471b10a4175da"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4eae8544cf4b3153ed8977ed1917bc24976bd9c154abdc2e437bc73b67148af9"
   end
 
   depends_on "go" => :build
