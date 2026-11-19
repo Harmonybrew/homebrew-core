@@ -7,7 +7,7 @@ class Imlib2 < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e1663f0bb7e16c76a02353568aecaedee8884313f1784c158d67ab0a0c4645d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a3135fe94f881d0926fa380e7caa5b7ddb34ee1433ae627e4300da5ba55d59e"
   end
 
   depends_on "pkgconf" => :build
