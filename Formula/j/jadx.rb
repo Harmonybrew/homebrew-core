@@ -1,16 +1,14 @@
 class Jadx < Formula
   desc "Dex to Java decompiler"
   homepage "https://github.com/skylot/jadx"
-  url "https://github.com/skylot/jadx/archive/refs/tags/v1.5.6.tar.gz"
-  sha256 "11bb5ebd8c3169ff3f87e6f928d60cff1545f0c55ba1f814ce67e43ba3f2a9e7"
+  url "https://github.com/skylot/jadx/archive/refs/tags/v1.5.7.tar.gz"
+  sha256 "c2ed4c394d65364447f2c8aa915de42ab9a45e638ec112918efb4c100751e194"
   license "Apache-2.0"
-  revision 2
   compatibility_version 1
   head "https://github.com/skylot/jadx.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "899fd38ca531b117f1c01663a8aa58f9effd31190352552a8d0d0b2980d001e1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1cb0fb75c10d2d9979dbd40483a02158dbb535fc2e5c00ac4e72723a211a28e"
   end
 
   depends_on "gradle" => :build
