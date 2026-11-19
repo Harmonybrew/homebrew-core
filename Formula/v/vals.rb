@@ -7,7 +7,7 @@ class Vals < Formula
   head "https://github.com/helmfile/vals.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5286fe979fc87c84d6ffbfc250c765ef2ed5437110191953df4830aac987d1fc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "effe7b8c1d83373a0b8b156f4adc34ddf210df7640765b9eb5a8f8212c068a42"
   end
 
   depends_on "go" => :build
