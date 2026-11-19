@@ -9,8 +9,7 @@ class Gawk < Formula
   head "https://git.savannah.gnu.org/git/gawk.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c5001e859144f4c8fd43575c2f3eef02c197a61ac9030b0917d7972c266f437"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7219f9196b59c1930211e609fc5cf27126b9340938408a0a51c2c6bca6f66bd1"
   end
 
   depends_on "gmp"
