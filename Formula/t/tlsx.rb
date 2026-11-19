@@ -12,8 +12,7 @@ class Tlsx < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0b17a3e7a775d1fa22ce573142929fb936b2658555af4fac15cd22f47143592"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a452e156b058615f4c564f20d337d0d209eb3c9a755f1c6c583a7b7f5e57ca21"
   end
 
   depends_on "go" => :build
