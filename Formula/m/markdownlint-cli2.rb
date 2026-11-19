@@ -1,12 +1,12 @@
 class MarkdownlintCli2 < Formula
   desc "Fast, flexible, config-based cli for linting Markdown/CommonMark files"
   homepage "https://github.com/DavidAnson/markdownlint-cli2"
-  url "https://registry.npmjs.org/markdownlint-cli2/-/markdownlint-cli2-0.24.0.tgz"
-  sha256 "66ab8e028fd8e6eb64a4f277660142e1c4ea8c61501974d91a060f2586a0c548"
+  url "https://registry.npmjs.org/markdownlint-cli2/-/markdownlint-cli2-0.24.1.tgz"
+  sha256 "dea9b1cc84c9247f82bdf73e6090c7166fc6cf8e72fd89a2f8d149f5b80e7436"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "87f8c20aa6a2f2d50df51c75299b827eecf739aef8cc41752c05ee256e41df93"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "80271ffffcb9698ed859ba447f121bbee0dac38b573e524cf5756644efd87f22"
   end
 
   depends_on "node"
