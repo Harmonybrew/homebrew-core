@@ -7,7 +7,7 @@ class Pueue < Formula
   head "https://github.com/Nukesor/pueue.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "55122e560f6e8f2e2c64893373c5cc2ebba57c24f21eb4be48ff9a3fa0bb790a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7943f1f69c2cde1c39fd31aa1e22a2a48117ec9a15b1f14f580f37b673c94e3"
   end
 
   depends_on "rust" => :build
