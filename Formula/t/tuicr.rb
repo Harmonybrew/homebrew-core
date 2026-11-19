@@ -7,7 +7,7 @@ class Tuicr < Formula
   head "https://github.com/agavra/tuicr.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb4db71c0436f4f275da3d5125d511626644d5123e29529a8439e6c9e7dc40c6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e1b14de381786b0a2548e9a008293389277ae2eb0f62324bced749014cef900"
   end
 
   depends_on "pkgconf" => :build
