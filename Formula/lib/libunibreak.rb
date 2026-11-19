@@ -15,8 +15,7 @@ class Libunibreak < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d7c90067f7d1ddbbc6a23888fbc9c2b17f20586f0e2654d1518f82f687a8f4f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d34899e09c80b9b3a818ca7e03ed3c1d0b408d0d2a54559369c6753ca76451e5"
   end
 
   def install
