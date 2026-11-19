@@ -1,13 +1,13 @@
 class Prettier < Formula
   desc "Code formatter for JavaScript, CSS, JSON, GraphQL, Markdown, YAML"
   homepage "https://prettier.io/"
-  url "https://registry.npmjs.org/prettier/-/prettier-3.9.10.tgz"
-  sha256 "9dc72045591793dff972432fb78722f7ab91aaa90a7fa8c1261ede55969246b7"
+  url "https://registry.npmjs.org/prettier/-/prettier-3.10.1.tgz"
+  sha256 "8625d008f4f0d7d513509ecc269b4b2a551a6f1ea3a57ac880e13e84a434213c"
   license "MIT"
   head "https://github.com/prettier/prettier.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8950c3e740ec51a6d5229b208e331739f42420e1be6f95d9a7fa74f7020f6ab9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86c525f5021ca37df1b42487712b611b1bc50397d160d21b623f9d15ec35c24d"
   end
 
   depends_on "node"
