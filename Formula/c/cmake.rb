@@ -1,10 +1,10 @@
 class Cmake < Formula
   desc "Cross-platform make"
   homepage "https://www.cmake.org/"
-  url "https://github.com/Kitware/CMake/releases/download/v4.4.5/cmake-4.4.5.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/cmake-4.4.5.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/legacy/cmake-4.4.5.tar.gz"
-  sha256 "a0c54c88abb8078dd8eccadb717fc6bb194bf18e7d44c86309910288886e04e2"
+  url "https://github.com/Kitware/CMake/releases/download/v4.5.0/cmake-4.5.0.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/cmake-4.5.0.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/legacy/cmake-4.5.0.tar.gz"
+  sha256 "424352d6133e8455e020da787008e8dc67abb18820af3532572ab35657e49213"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://gitlab.kitware.com/cmake/cmake.git", branch: "master"
@@ -18,7 +18,7 @@ class Cmake < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "719a5f4316e8a701c9cb3dc13efe6f1e23512e76246782b47e7f0c9ce42d26f7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f76c7132c83b5fff106344123667fbeffe160c4578fe032271ff5e384bccbd92"
   end
 
   uses_from_macos "ncurses"
