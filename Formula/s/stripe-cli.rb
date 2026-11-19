@@ -1,12 +1,12 @@
 class StripeCli < Formula
   desc "Command-line tool for Stripe"
   homepage "https://docs.stripe.com/stripe-cli"
-  url "https://github.com/stripe/stripe-cli/archive/refs/tags/v1.55.11.tar.gz"
-  sha256 "8c24a8d5e9033a1d063b035988ccb11ba5c0e1163ee5a4ad6207861b65da959d"
+  url "https://github.com/stripe/stripe-cli/archive/refs/tags/v1.55.13.tar.gz"
+  sha256 "d1d6a221560ccbb86307e038ba77ae00be36da2287c3e3de31e643de194c5fb8"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2996b2aa7e78956a4bb6b7132a39e2290b4c815fbfdfb281b00c6411677d3fb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8fbcc6e973a04bf9694299c5858fe5d3d84aee8ecd8cdf43b86d4630c3cc8555"
   end
 
   depends_on "go" => :build
