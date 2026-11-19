@@ -1,13 +1,13 @@
 class Expert < Formula
   desc "Official Elixir Language Server Protocol implementation"
   homepage "https://expert-lsp.org"
-  url "https://github.com/expert-lsp/expert/archive/refs/tags/v0.2.3.tar.gz"
-  sha256 "7841bcb8ffdddf055c45e790bb3e2bf8abe775b41d8b38e203a7c147fd8af14e"
+  url "https://github.com/expert-lsp/expert/archive/refs/tags/v0.2.4.tar.gz"
+  sha256 "9f9a393007b1f8804492c7ecdc2a3cf9b1fe34d4c9f2a1df86ab147146ed2672"
   license "Apache-2.0"
   head "https://github.com/expert-lsp/expert.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb609cc8e75b4e87d559c36f3f7158bf4fc0433a0ba777a05e65abedf46a656f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c949e8b572eb00604d459926ac5f70f3629584a8c94401110cab564575862d44"
   end
 
   depends_on "elixir" => :build
