@@ -7,7 +7,7 @@ class Faketty < Formula
   head "https://github.com/dtolnay/faketty.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "21fda9af69b212bee13d01bc940181f07a94daab4828e715495f607148d8ba08"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "63dfb83da4eeb406c9e0fa7fad4c43af3dab5b7959692ced83def3b68d7b52d0"
   end
 
   depends_on "rust" => :build
