@@ -8,7 +8,7 @@ class Utf8cpp < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "39046fdae5e047a85b06fb731c738889cc0658f4d2d7050ff5de9a226fc6b26f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f240f35cca2b6bb5388a027736108886e219f4fa864629a89434480ad97c3a3"
   end
 
   depends_on "cmake" => [:build, :test]
