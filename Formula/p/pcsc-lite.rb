@@ -16,7 +16,7 @@ class PcscLite < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b350be8189ebfe20981c2b3fe748d4118c93569b4f933359ce1ca1bba28c0f3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "101e98644e1a5128e14477f39540969cf4bd89aaae17e500a64d2e0d16b3fbf7"
   end
 
   if OS.ohos?
