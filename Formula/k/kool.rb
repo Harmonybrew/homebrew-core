@@ -7,7 +7,7 @@ class Kool < Formula
   head "https://github.com/kool-dev/kool.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fad937023737cbfceeb85e80baa80a633afbf5d44814df5e8c19f3e6b67dce26"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc036568790d919a5f75f14809ebfaa0a114648d41bdb189a92a67894d6facb9"
   end
 
   depends_on "go" => :build
