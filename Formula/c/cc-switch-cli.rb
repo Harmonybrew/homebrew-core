@@ -1,14 +1,13 @@
 class CcSwitchCli < Formula
   desc "All-in-one assistant tool for Claude Code, Codex, Gemini, OpenCode and OpenClaw"
   homepage "https://github.com/SaladDay/cc-switch-cli"
-  url "https://github.com/SaladDay/cc-switch-cli/archive/refs/tags/v5.11.3.tar.gz"
-  sha256 "e54d386336e91200161b701d31c6877a20cb0c5a3bcfd6da8b8036523c805c76"
+  url "https://github.com/SaladDay/cc-switch-cli/archive/refs/tags/v5.11.4.tar.gz"
+  sha256 "927e28a95d1d9e63849b0591d29171f095dd812abf64241e91e0fc1db440d24b"
   license "MIT"
-  revision 1
   head "https://github.com/SaladDay/cc-switch-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6415344c1a1360b23daccb64329977d63e94b7dfe2aeef28a209476f996dee6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "444f261d31911b14ab20cfc433777bc030631668dff6ee9ae11df11bd1b0b794"
   end
 
   depends_on "pkgconf" => :build if OS.ohos?
