@@ -1,17 +1,15 @@
 class Gawk < Formula
   desc "GNU awk utility"
   homepage "https://www.gnu.org/software/gawk/"
-  url "https://ftpmirror.gnu.org/gawk/gawk-5.4.1.tar.xz"
-  mirror "https://ftp.gnu.org/gnu/gawk/gawk-5.4.1.tar.xz"
-  sha256 "07f6f7342b7febe4313fc2c2542ad93d64fe20ad8717200109f105a826f5fd37"
+  url "https://ftpmirror.gnu.org/gawk/gawk-5.4.2.tar.xz"
+  mirror "https://ftp.gnu.org/gnu/gawk/gawk-5.4.2.tar.xz"
+  sha256 "b95e4909533b5f988c6b5e5539b3b3ddf76e7d7df02ca2e5b5b7d6f62db78e6a"
   license "GPL-3.0-or-later"
-  revision 1
   compatibility_version 1
   head "https://git.savannah.gnu.org/git/gawk.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c5001e859144f4c8fd43575c2f3eef02c197a61ac9030b0917d7972c266f437"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7219f9196b59c1930211e609fc5cf27126b9340938408a0a51c2c6bca6f66bd1"
   end
 
   depends_on "gmp"
