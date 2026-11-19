@@ -6,7 +6,7 @@ class Docmd < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "969fbe27c89e14bb3b77cc12d535f8263bf22e99168b8088c7571d9044d55430"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2cc20e3ca4ac77d9aa08ff81d9b70e4e8f181b5f1be3de91dcb66da6fe70926"
   end
 
   depends_on "esbuild" # for prebuilt binaries
