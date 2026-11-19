@@ -12,7 +12,7 @@ class Lld < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "db8c9a88b027643d91a8cc8130175c4e3942b7aee13fba544b19c53fa6d859df"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b9cb7b3b23949b9cf4f771e9993e833c3f3632415ae04168153120b9b0f6c2c"
   end
 
   conflicts_with "ohos-sdk", because: "both install `lld` binaries" if OS.ohos?
