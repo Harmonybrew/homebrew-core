@@ -6,8 +6,7 @@ class Kalign < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7cf07a2ab7a52a8db52d5fd322a2072e8f2d3c66fcb5e8595d3f13f8722c4b48"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ed9969a9c4263241aed45353037147f34d37c658ea7916069118fad6f0e071a"
   end
 
   depends_on "cmake" => :build
