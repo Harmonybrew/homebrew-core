@@ -12,7 +12,7 @@ class Libnpupnp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "684774984db64ad440f4c4761783bb54383682cf3f4e8bc1db987716709cc739"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "843001daf875c9684c6d1bd56a6fe01507922ffb2f2e3f50834bc2bd24c71be3"
   end
 
   depends_on "meson" => :build
