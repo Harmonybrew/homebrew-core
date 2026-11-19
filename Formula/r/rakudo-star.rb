@@ -11,7 +11,7 @@ class RakudoStar < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f7697adec03cd6e8b877be6a80e7ead0c57a36c78f6f3180cfaceb29a2d504e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f79a93d9758d878513916aa2481fd47254b1c68e50660388d65a1b45fbd0a7d9"
   end
 
   depends_on "pkgconf" => :build
