@@ -7,8 +7,7 @@ class Frizbee < Formula
   head "https://github.com/stacklok/frizbee.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ee92bffbce7f16969063c5509af8c7a3bfbad5fd297409231f99aaf748a8678"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "02d1c5afe02f49047dee31f659b84c5a2ab51e4c9a02afdfbeb9bae9620b457c"
   end
 
   depends_on "go" => :build
