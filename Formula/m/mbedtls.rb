@@ -13,8 +13,7 @@ class Mbedtls < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a9de14c6ff4055b4ee3de4b2a47182bfeb853ede70753d01c4ae11447649845"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c2df09963f211b729d0b514aa236564d6fa0a394db9143b7aacb52cc0628687"
   end
 
   depends_on "cmake" => :build
