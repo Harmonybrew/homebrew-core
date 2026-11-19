@@ -12,7 +12,7 @@ class Nmstatectl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "70aedb41060fc5b5b39c14e41d078058d5b2840f5ace452e030350b5efacec34"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a626514ef812dbabfe11af1f395e36c0f55f848859719f2dd536aa55f0e714dc"
   end
 
   depends_on "rust" => :build
