@@ -1,8 +1,8 @@
 class RekorCli < Formula
   desc "CLI for interacting with Rekor"
   homepage "https://docs.sigstore.dev/logging/overview/"
-  url "https://github.com/sigstore/rekor/archive/refs/tags/v1.6.1.tar.gz"
-  sha256 "deb15da4a3e05d090656c35a520fe5dfb63976c13bdffa4263f48ce98cac84d6"
+  url "https://github.com/sigstore/rekor/archive/refs/tags/v1.6.2.tar.gz"
+  sha256 "18321f5ae1c394ca6e888fffad7d67d31170bcbada77b819898312ccbda64fd5"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class RekorCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3de7631f45c03646f7a56d95fcfc6e74aca6868874be55a28811fef1816b0b2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bbc250a892f559e2722e5c0c64383df2fb1304282736c96cbb8f36082c4348bb"
   end
 
   depends_on "go" => :build
