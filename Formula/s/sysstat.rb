@@ -1,14 +1,13 @@
 class Sysstat < Formula
   desc "Performance monitoring tools for Linux"
   homepage "https://sysstat.github.io/"
-  url "https://github.com/sysstat/sysstat/archive/refs/tags/v12.8.0.tar.gz"
-  sha256 "8aa2054c56c941ab30e1b14ad2e0076a7e6d6bf01f50e22d954885b8a7f9a679"
+  url "https://github.com/sysstat/sysstat/archive/refs/tags/v12.8.1.tar.gz"
+  sha256 "d118a925f53633dbb7cbbefa1ea6a0cdcb1d961ee45617fa2179aa4119c33a40"
   license "GPL-2.0-or-later"
-  revision 1
   head "https://github.com/sysstat/sysstat.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "55a4f6a659280dbb13c33d32b486869a1280f17f9c9ffe48dc49ff26d503917c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c085b310b59af27a813fe8b0578be9e09cbd05a806f4c16a0a21cc1319e76d9"
   end
 
   depends_on :linux
