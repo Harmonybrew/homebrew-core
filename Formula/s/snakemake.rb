@@ -9,8 +9,7 @@ class Snakemake < Formula
   head "https://github.com/snakemake/snakemake.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e4e5306e41a269d3a3d6d84d9fdc8987d6c688a6fe3e8c51090d30ed91ea1f6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c73a221819c65f5195fdb65b07e3aefc3e5ac9d626d8303237d5c4d1892aea00"
   end
 
   depends_on "rust" => :build # for appdirs
