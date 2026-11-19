@@ -7,7 +7,7 @@ class Sysstat < Formula
   head "https://github.com/sysstat/sysstat.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "55a4f6a659280dbb13c33d32b486869a1280f17f9c9ffe48dc49ff26d503917c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c085b310b59af27a813fe8b0578be9e09cbd05a806f4c16a0a21cc1319e76d9"
   end
 
   depends_on :linux
