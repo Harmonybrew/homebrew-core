@@ -7,7 +7,7 @@ class Treemd < Formula
   head "https://github.com/epistates/treemd.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "db32f1b40098528fa6b6d27d101121df90714f9cdc0660c9ee302c50eb760249"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7de4beff160a5460def398c77319d3740f3a561629bba29a0d0b528e7d701a6a"
   end
 
   depends_on "rust" => :build
