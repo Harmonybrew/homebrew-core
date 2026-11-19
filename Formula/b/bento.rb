@@ -6,7 +6,7 @@ class Bento < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ba9a1354c1e36ddb4d724267e08463b103cd8b4f66eea8538529874bddfb0f9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9575ec46a7c24eb5473958d3f1bc0460a7c0724588fda47a3a76b3f971b1f178"
   end
 
   depends_on "go" => :build
