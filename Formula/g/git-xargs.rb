@@ -1,8 +1,8 @@
 class GitXargs < Formula
   desc "CLI for making updates across multiple Github repositories with a single command"
   homepage "https://github.com/gruntwork-io/git-xargs"
-  url "https://github.com/gruntwork-io/git-xargs/archive/refs/tags/v0.1.17.tar.gz"
-  sha256 "817ac170a5edd7ac392aeeb5aff3cb491699d78d702f4960fa2aa67eb87fc6b4"
+  url "https://github.com/gruntwork-io/git-xargs/archive/refs/tags/v0.1.19.tar.gz"
+  sha256 "23cedaeb706b0dc96a132b134e3038d79c88518aa590f152f531a7c38d37bba6"
   license "Apache-2.0"
   head "https://github.com/gruntwork-io/git-xargs.git", branch: "master"
 
@@ -12,7 +12,7 @@ class GitXargs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f7899f981889e54b054a369d05b64fc944b0573319363e240d1f654416a3301"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "57c21b7cf56b68e7809d805d104d3cb02170bdbca923aa7217bf3661f0102d22"
   end
 
   depends_on "go" => :build
