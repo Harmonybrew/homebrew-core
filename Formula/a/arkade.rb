@@ -1,8 +1,8 @@
 class Arkade < Formula
   desc "Open Source Kubernetes Marketplace"
   homepage "https://blog.alexellis.io/kubernetes-marketplace-two-year-update/"
-  url "https://github.com/alexellis/arkade/archive/refs/tags/0.12.0.tar.gz"
-  sha256 "f3c902c7880a7063bcce063b8435462c70d541043abd0fcc917a5713c015a564"
+  url "https://github.com/alexellis/arkade/archive/refs/tags/0.12.1.tar.gz"
+  sha256 "bc05e6afe19aa7d2cc15ede42624d0379a5a98aaa30d63e4f98f7ad1457b6738"
   license "MIT"
   head "https://github.com/alexellis/arkade.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Arkade < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed60c9a905b5b0fc76d2dcbfd772f8b48eef5df78771da5afd28a6f1e624a45a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6b5191b274a4f17a89a1f7dd8dd3d0a389b23c83a83911c95e571c10e9260d7"
   end
 
   depends_on "go" => :build
