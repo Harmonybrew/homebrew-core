@@ -1,8 +1,8 @@
 class Libunibreak < Formula
   desc "Implementation of the Unicode line- and word-breaking algorithms"
   homepage "https://github.com/adah1972/libunibreak"
-  url "https://github.com/adah1972/libunibreak/releases/download/libunibreak_8_0/libunibreak-8.0.tar.gz"
-  sha256 "9c4fad6e517338a098373acc9f35579ae2c325e6446666fb9ac2666ba15ceba4"
+  url "https://github.com/adah1972/libunibreak/releases/download/libunibreak_8_0_1/libunibreak-8.0.1.tar.gz"
+  sha256 "ac0dcc96c395bc86ff7f86f6b91d8b45bc8c39db775f3f1e73f947a11520737b"
   license "Zlib"
   compatibility_version 3
 
@@ -15,8 +15,7 @@ class Libunibreak < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d7c90067f7d1ddbbc6a23888fbc9c2b17f20586f0e2654d1518f82f687a8f4f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d34899e09c80b9b3a818ca7e03ed3c1d0b408d0d2a54559369c6753ca76451e5"
   end
 
   def install
