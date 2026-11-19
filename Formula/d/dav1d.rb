@@ -7,7 +7,7 @@ class Dav1d < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a61ac866a695242e37587dab935bb7ae020485e5dfbb744caadf04d6a2ce8af"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e618c919f14c79711c3c4de5266a971e77f83145836c9c43d808a80e0057856"
   end
 
   depends_on "meson" => :build
