@@ -1,9 +1,9 @@
 class ManDb < Formula
   desc "Unix documentation system"
   homepage "https://man-db.gitlab.io/man-db/"
-  url "https://download.savannah.gnu.org/releases/man-db/man-db-2.13.1.tar.xz"
-  mirror "https://download-mirror.savannah.gnu.org/releases/man-db/man-db-2.13.1.tar.xz"
-  sha256 "8afebb6f7eb6bb8542929458841f5c7e6f240e30c86358c1fbcefbea076c87d9"
+  url "https://download.savannah.gnu.org/releases/man-db/man-db-2.13.3.tar.xz"
+  mirror "https://download-mirror.savannah.gnu.org/releases/man-db/man-db-2.13.3.tar.xz"
+  sha256 "7c10ac705433c740af91264fc29eee471090ead63a408541ab9736284a8c9deb"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -12,7 +12,7 @@ class ManDb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b9bece1d19ceb10e7b20ac63ca50c9e4b0dd6617a16461237da53596bff8009"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2445f14058f8f622efc83f4f4f5614f6ae23eaf93fcbcdc5ea3168fed77d5be9"
   end
 
   depends_on "pkgconf" => :build
