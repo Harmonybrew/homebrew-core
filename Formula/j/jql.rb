@@ -7,7 +7,7 @@ class Jql < Formula
   head "https://github.com/yamafaktory/jql.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd5f83a929f9aaf305a280daf36bd747717ffe869ea3cfc5ca25088cda9d19fb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3942f9ac3452a62df6afa5fac195bb99d62fef6e50c101ac8f01e1042261d4b0"
   end
 
   depends_on "rust" => :build
