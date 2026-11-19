@@ -12,7 +12,7 @@ class Loki < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c9807166ed3f00d6d15f96768919577ac9420838079350b86b3f0d87af4d40c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4e2340ab4889fe8bac91dbe97004220450ffaf8b078c6035d2825e2c02adbbc"
   end
 
   depends_on "go" => :build
