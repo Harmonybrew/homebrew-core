@@ -7,7 +7,7 @@ class Snowflake < Formula
   head "https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae02251894fc98a8138aa458b0c4956c7726b9a903e6d857d5ac7fd771a3e9db"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "44547c2ae161f38e8d282d2551425a33f110556a335360bc5f3d6f48c0a9d043"
   end
 
   depends_on "go" => :build
