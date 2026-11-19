@@ -8,7 +8,7 @@ class CfnLint < Formula
   license "MIT-0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "98d29b2439b5fd62c88ccb18ab5ca0ebb06ff7e37629420faa9905dd73a6d01b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd4076331470c6661529a860039043c5b3ad0ec55aa9a9542d244aef82225c07"
   end
 
   depends_on "libyaml"
