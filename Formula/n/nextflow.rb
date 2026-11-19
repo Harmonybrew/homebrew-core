@@ -11,7 +11,7 @@ class Nextflow < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bbf3abc55d74c8bf2e154e82910e7eb9dee65596e762638d97db14966889324a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "90e2aa307f290e03721db6d8bc2c4dd746f2d73b35b9066b5fd8a6a8eaceaf81"
   end
 
   depends_on "gradle" => :build
