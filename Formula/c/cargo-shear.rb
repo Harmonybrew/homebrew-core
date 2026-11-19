@@ -1,13 +1,13 @@
 class CargoShear < Formula
   desc "Detect and remove unused dependencies from `Cargo.toml` in Rust projects"
   homepage "https://github.com/Boshen/cargo-shear"
-  url "https://github.com/Boshen/cargo-shear/archive/refs/tags/v1.14.0.tar.gz"
-  sha256 "c4da6c4d6752741c0dff2b4404d10d4cef728125a332dd416c3147f57e8fee13"
+  url "https://github.com/Boshen/cargo-shear/archive/refs/tags/v1.14.1.tar.gz"
+  sha256 "8cedddd7f8ebfea46fa7369a89f6be2905c4bbb9c9430a1057df9d048e9548be"
   license "MIT"
   head "https://github.com/Boshen/cargo-shear.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c13dac711fde74c8e2cf6ebecee0bc9ba741b8dc8664f60d081bae9dc8126e7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "57c56ae1fae47e005b81ad7876df8169addd55de14fa9b0d6b15a4e4139c52fe"
   end
 
   depends_on "rust" => :build
