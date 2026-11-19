@@ -7,7 +7,7 @@ class Tgpt < Formula
   head "https://github.com/aandrew-me/tgpt.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5fe314ea1c43fbad07d5cd48f72bf47cec5255d75a056263927dafafa1533b2a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a426f84387ffcf0492b6f4b2be0d5c826fe3d6907449af1d17a93d9ec5661d32"
   end
 
   depends_on "go" => :build
