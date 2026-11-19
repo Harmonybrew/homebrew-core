@@ -7,7 +7,7 @@ class Hysteria < Formula
   head "https://github.com/apernet/hysteria.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a165957cf5af8d67ffb2bd407d2752edce3c5179e44bf193f6fc0beda0ff52f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b2bb56961fa42299f2f7f6d58ae7c15b91fb5fa8f9b49ab919272e8b7614707"
   end
 
   depends_on "go" => :build
