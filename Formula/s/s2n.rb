@@ -12,7 +12,7 @@ class S2n < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f6abca88e7917f3ed347a60fcde175cb733a62ed6e2921bf36e3895fc44895c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "69cdb0377ff77b295c20b7cc32745f210952a6aee3fc5da985ca61afe92e58c5"
   end
 
   depends_on "cmake" => :build
