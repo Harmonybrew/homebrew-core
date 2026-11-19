@@ -2,14 +2,13 @@ class KeepSorted < Formula
   desc "Language-agnostic formatter that sorts selected lines"
   homepage "https://github.com/google/keep-sorted"
   url "https://github.com/google/keep-sorted.git",
-      tag:      "v0.10.0",
-      revision: "b225c42a9a8f480d760cf967d1e3a839060b242c"
+      tag:      "v0.11.0",
+      revision: "167f8ca836e2a3639087849ce0a2f702f8835f88"
   license "Apache-2.0"
   head "https://github.com/google/keep-sorted.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ef8d275a922fd52531e1639c2e844eefbdef6fac67b9d8cde9ae55b29995872"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd7c2b103c8bd11c7fef62934cf7856e7e3be3743d8a7e6556281539ebd29c78"
   end
 
   depends_on "go" => :build
