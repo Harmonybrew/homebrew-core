@@ -12,7 +12,7 @@ class Yutu < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf30b23267fc73763d53a43a20bb34126345b08bae4b14397de46d4d776e24f3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "431abb0f9fbf8fa96394c92f239ab3d85ea3680a95764514f63ecfff42f94220"
   end
 
   depends_on "go" => :build
