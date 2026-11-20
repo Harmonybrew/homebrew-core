@@ -13,7 +13,7 @@ class CaCertificates < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d90be328d1dc7ee3cc7d93ecbe3867f0d8319c716c7bf7e8859aa7176627e08"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9141697c0a8d12711a0e76a10c18817c0e69ec6fb7085873c862a69e0a9dbc0a"
   end
 
   deny_network_access!
