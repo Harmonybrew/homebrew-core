@@ -1,8 +1,8 @@
 class Nqp < Formula
   desc "Lightweight Raku-like environment for virtual machines"
   homepage "https://github.com/Raku/nqp"
-  url "https://github.com/Raku/nqp/releases/download/2026.09/nqp-2026.09.tar.gz"
-  sha256 "25aea7f4a510efca52f55bd9703aa29ed20dec6003d01268fd1cdf477f9aead9"
+  url "https://github.com/Raku/nqp/releases/download/2026.11/nqp-2026.11.tar.gz"
+  sha256 "a40d60b0062925e6e09d4fed219dafb2b9d23df22052a445a61790aa0bdbaad5"
   license "Artistic-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class Nqp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3da38767b6f9cb91c3d4b10ca2f8a5f777899dfa2dc3c029461e680312ea70d0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b723b3e6be45b890986dd7f060434dc6bb1a48f36b3019a2d3d4595d09312fad"
   end
 
   depends_on "moarvm"
