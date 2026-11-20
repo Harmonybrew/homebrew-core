@@ -4,6 +4,7 @@ class CaCertificates < Formula
   url "https://curl.se/ca/cacert-2026-11-05.pem"
   sha256 "427c064216761a1e72a8b30f0d954d08cb6e4435a82091fb865afd20c8497285"
   license "MPL-2.0"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -153,6 +154,30 @@ class CaCertificates < Formula
       inreplace post_install, "#!/bin/bash", "#!/usr/bin/zsh"
       # zsh has no shopt; NULL_GLOB is its equivalent of bash's nullglob.
       inreplace post_install, "shopt -s nullglob", "setopt NULL_GLOB"
+      # toybox provides no awk, so split the PEM bundle with the shell instead.
+      inreplace post_install, /^split_certificates\(\) \{\n.*?^\}\n/m, <<~'SHELL'
+        split_certificates() {
+          local input_file="$1"
+          local output_dir="$2"
+          local line
+          local certificate_file=""
+          local certificate_count=0
+          mkdir -p "$output_dir"
+          while IFS= read -r line || [[ -n "$line" ]]; do
+            if [[ "$line" == *"-----BEGIN CERTIFICATE-----"* ]]; then
+              certificate_count=$((certificate_count + 1))
+              certificate_file="$output_dir/$certificate_count.pem"
+              : >"$certificate_file"
+            fi
+            if [[ -n "$certificate_file" ]]; then
+              printf '%s\n' "$line" >>"$certificate_file"
+            fi
+            if [[ "$line" == *"-----END CERTIFICATE-----"* ]]; then
+              certificate_file=""
+            fi
+          done <"$input_file"
+        }
+      SHELL
     end
   end
 
