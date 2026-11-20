@@ -13,7 +13,7 @@ class Sf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "159593dc3e0ea3a64ff61eea127ca2ec88b02bc2126fab89dca62ac7827b8910"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f615fb15021d98cdc3a8c82fb7bfe260c8bc3ed884acbe7b29c00468cab4dcdf"
   end
 
   depends_on "node"
