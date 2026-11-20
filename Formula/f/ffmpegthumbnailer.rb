@@ -7,7 +7,7 @@ class Ffmpegthumbnailer < Formula
   head "https://github.com/dirkvdb/ffmpegthumbnailer.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "27476d8532db840b6768be67508f683e799731b97d6f95c5f2a3990b3888a5cc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "64538ffcf9007de80c222a5997976ba5f13e858537c752fff69edd85607c6b5b"
   end
 
   depends_on "cmake" => :build
