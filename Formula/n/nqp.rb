@@ -11,7 +11,7 @@ class Nqp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3da38767b6f9cb91c3d4b10ca2f8a5f777899dfa2dc3c029461e680312ea70d0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b723b3e6be45b890986dd7f060434dc6bb1a48f36b3019a2d3d4595d09312fad"
   end
 
   depends_on "moarvm"
