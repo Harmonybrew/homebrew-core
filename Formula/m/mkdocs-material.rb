@@ -8,7 +8,7 @@ class MkdocsMaterial < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3326ebfb1f892a15edecc5dbe9ca5d67a0f2b0786a12b1b789cfbc379c0f3cc0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ddc7f9d48e4391871320d004ed581be3688f2cf88ed22d187d2b7a1e26690c0"
   end
 
   depends_on "certifi" => :no_linkage
