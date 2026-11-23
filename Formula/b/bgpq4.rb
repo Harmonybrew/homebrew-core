@@ -12,7 +12,7 @@ class Bgpq4 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "09c008166836e0bc56a0abf0693e3530dd313baef5842721ecc168dda3351e76"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f42c250f3eb7333b9148eac239e84e561ae8d048f6e38674d71ef97a1e5067ab"
   end
 
   depends_on "autoconf" => :build
