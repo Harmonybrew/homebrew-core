@@ -1,12 +1,12 @@
 class VimClassic < Formula
   desc "Vim 8 long term support version with no LLM-generated code"
   homepage "https://vim-classic.org/"
-  url "https://git.sr.ht/~sircmpwn/vim-classic/archive/v8.3.0.tar.gz"
-  sha256 "6e1c97c8269e9354bbc474f0efa7e1e0b23fcdb6075067474d731a9bfac6e8ef"
+  url "https://git.sr.ht/~sircmpwn/vim-classic/archive/v8.3.1.tar.gz"
+  sha256 "1d9baef8dab6751145b7c4460e85c0af1f4c432bf8ff03d8db13b977fca31e8c"
   license "Vim"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e71b6de1e47b36a0423951f7bd26f874b9291f5d6e49e99098ed70a5a34708de"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "918080032e8053c4031c2ced0372826b2f1327c316626b79b66596d653078889"
   end
 
   # Homebrew Ruby installs (4.x) currently cause a linker error with vim-classic,
