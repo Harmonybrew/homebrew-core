@@ -12,8 +12,7 @@ class DjlServing < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2614cad7b0fd18877ed7f658924f17334fd3f93fcd4262f04e9faa4c147359ce"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e639aa95d1774ca027a1a17d37502269aa05d9332522e2cf1dcf5a0041ddb64"
   end
 
   depends_on "openjdk"
