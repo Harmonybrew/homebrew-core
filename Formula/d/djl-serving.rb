@@ -1,10 +1,9 @@
 class DjlServing < Formula
   desc "This module contains an universal model serving implementation"
   homepage "https://github.com/deepjavalibrary/djl-serving"
-  url "https://publish.djl.ai/djl-serving/serving-0.36.0.tar"
-  sha256 "f91e90522f38a8c86172c34620d88202e7222233804a240f05d10c51b72085c0"
+  url "https://publish.djl.ai/djl-serving/serving-0.40.0.tar"
+  sha256 "30463317ae3a012572101a1feb1b7ab4af341434e43a99a092552673936eaa52"
   license "Apache-2.0"
-  revision 1
 
   # DJL Serving releases independently of the main DJL project.
   livecheck do
@@ -13,8 +12,7 @@ class DjlServing < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2614cad7b0fd18877ed7f658924f17334fd3f93fcd4262f04e9faa4c147359ce"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e639aa95d1774ca027a1a17d37502269aa05d9332522e2cf1dcf5a0041ddb64"
   end
 
   depends_on "openjdk"
