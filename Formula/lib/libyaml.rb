@@ -12,7 +12,7 @@ class Libyaml < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6a1de182134dccf206f5f1a12263745753741a128ad80a0de0dfbdd00d48eb1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b40db789c2a9930549830935a0953e5dae6630139077b3f71747d5ab75b08f1d"
   end
 
   depends_on "autoconf" => :build
