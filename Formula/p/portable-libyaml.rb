@@ -12,8 +12,7 @@ class PortableLibyaml < PortableFormula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "184da0941bc998a4087a6ca792348bb43be2e544119194f1dfc3c9b7ee94bffe"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cb7ea21d3e819774595fa92c9f8dddf70a497ff81f13eae22ab291020de63cbc"
   end
 
   def install
