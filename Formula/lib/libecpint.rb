@@ -7,8 +7,7 @@ class Libecpint < Formula
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "24c729478f84a0c7decdb617c6f71a4e54dfe6c35a9c0b229ba85e345bed04f9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b4ff3bf6bf5284f27268cf59b47ee42e29e8afe5d65ed23a7ecf74bb41c1bde"
   end
 
   depends_on "cmake" => :build
