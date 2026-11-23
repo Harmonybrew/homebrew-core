@@ -2,8 +2,8 @@ class Ollama < Formula
   desc "Create, run, and share large language models (LLMs)"
   homepage "https://ollama.com/"
   url "https://github.com/ollama/ollama.git",
-      tag:      "v0.40.16",
-      revision: "d63b702609c4300a2ca07be2bdb0adb9834725e5"
+      tag:      "v0.40.17",
+      revision: "23b94a2daf2cd1fbf6b4dcfbfd3efbaca424b7bf"
   license "MIT"
   compatibility_version 1
   head "https://github.com/ollama/ollama.git", branch: "main"
@@ -17,7 +17,7 @@ class Ollama < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "45505ffcf59443b77e9216b3cfe33060cf5497266a4e2af6a7d47bd7a21c8f63"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e9a6dbf468ceb46861ceb8a6565d89b2223612784bf182c02fa2e0a614e4272e"
   end
 
   depends_on "ccache" => :build
@@ -28,12 +28,12 @@ class Ollama < Formula
     on_arm do
       depends_on "mlx-c" => :no_linkage
 
-      # Build with the mlx-c 0.7.0 bindings for tagged MLX 0.32.3. Upstream targets a later MLX commit:
-      # https://github.com/ollama/ollama/commit/0bb09259203ff8f6d361faae1d40c4f83d2a99f7
-      # `mlx_gather_qmm` has no `global_scale` in mlx-c 0.7.0, so always use the wrapper fallback:
-      # https://github.com/ollama/ollama/blob/v0.34.1/mlx/compat/0001-mlx-c-qmm-global-scale.patch
-      # `mlx_fast_gated_delta_update` is not in mlx-c 0.7.0, so always use Ollama's own kernel:
-      # https://github.com/ollama/ollama/blob/v0.34.4/mlx/compat/mlx-c/0002-fast-gated-delta-update.patch
+      # Build with the mlx-c 0.8.0 bindings for tagged MLX 0.32.4. Upstream targets a later MLX commit:
+      # https://github.com/ollama/ollama/commit/66ab8482e08035a3238dff04a5739c4371c61bfe
+      # `mlx_fast_scaled_dot_product_attention` has no `window_size` in mlx-c 0.8.0, so apply the window as a mask:
+      # https://github.com/ollama/ollama/blob/v0.40.12/mlx/compat/mlx-c/0001-mlx-c-sdpa-window-size.patch
+      # mlx-c 0.8.0 also lacks `mlx_cuda_get_arch_list`, only needed for CUDA builds:
+      # https://github.com/ollama/ollama/blob/v0.40.15/mlx/compat/mlx-c/0002-cuda-get-arch-list.patch
       patch :DATA
     end
   end
@@ -41,8 +41,8 @@ class Ollama < Formula
   # Pinned dependency required by llama-server
   resource "llama.cpp" do
     url "https://github.com/ggml-org/llama.cpp.git",
-        tag:      "b12177",
-        revision: "6c01da6278ab6c69ed67d9124806b50d2b299ba7"
+        tag:      "b12257",
+        revision: "17701e48d7fa3b7dac949cb9e5e6d241a382333c"
 
     livecheck do
       url "https://raw.githubusercontent.com/ollama/ollama/refs/tags/v#{LATEST_VERSION}/LLAMA_CPP_VERSION"
@@ -79,7 +79,11 @@ class Ollama < Formula
     llama_source_dir = buildpath/"llama.cpp"
     llama_source_dir.install resource("llama.cpp")
 
-    preset = (OS.mac? && Hardware::CPU.arm?) ? "darwin" : "cpu"
+    preset = if OS.mac? && Hardware::CPU.arm?
+      "darwin"
+    else
+      "cpu"
+    end
 
     args = %W[
       --preset #{preset}
@@ -206,90 +210,71 @@ class Ollama < Formula
 end
 
 __END__
-diff --git a/mlx/fast.go b/mlx/fast.go
-index 7d5506b3..e9301514 100644
---- a/mlx/fast.go
-+++ b/mlx/fast.go
-@@ -30,38 +30,6 @@ type LayerNorm struct {
- 	Bias   *Array `weight:"bias"`
+diff --git a/mlx/cuda.go b/mlx/cuda.go
+--- a/mlx/cuda.go
++++ b/mlx/cuda.go
+@@ -117,21 +117,7 @@
  }
  
--// fastGatedDeltaUpdate applies MLX's gated-delta recurrence and returns its
--// per-token outputs and final float32 state. state and mask may be nil.
--func fastGatedDeltaUpdate(q, k, v, gates, beta, state, mask *Array) (y, nextState *Array) {
--	outVec := mlxCheck(C.mlx_vector_array_new())
--	defer freeVectorArray(outVec)
--
--	var stateCtx, maskCtx C.mlx_array
--	if state != nil {
--		stateCtx = state.ctx
--	}
--	if mask != nil {
--		maskCtx = mask.ctx
+ func cudaCompilationTargets() ([]string, error) {
+-	targets := mlxCheck(C.mlx_vector_string_new())
+-	defer freeVectorString(targets)
+-	if err := mlxError(C.mlx_cuda_get_arch_list(&targets)); err != nil {
+-		return nil, err
 -	}
 -
--	mlxCheck(C.mlx_fast_gated_delta_update(
--		&outVec,
--		q.ctx,
--		k.ctx,
--		v.ctx,
--		gates.ctx,
--		beta.ctx,
--		stateCtx,
--		maskCtx,
--		DefaultStream().ctx))
--
--	y = New("FAST_GATED_DELTA_Y")
--	nextState = New("FAST_GATED_DELTA_STATE")
--	mlxCheck(C.mlx_vector_array_get(&y.ctx, outVec, C.size_t(0)))
--	mlxCheck(C.mlx_vector_array_get(&nextState.ctx, outVec, C.size_t(1)))
--	return y, nextState
--}
--
- func (r *LayerNorm) Forward(x *Array, eps float32) *Array {
- 	out := New("FAST_LAYERNORM")
- 	mlxCheck(C.mlx_fast_layer_norm(&out.ctx, x.ctx, r.Weight.ctx, r.Bias.ctx, C.float(eps), DefaultStream().ctx))
-diff --git a/mlx/gated_delta.go b/mlx/gated_delta.go
-index 77a7ea94..8e6324eb 100644
---- a/mlx/gated_delta.go
-+++ b/mlx/gated_delta.go
-@@ -299,10 +299,6 @@ func gatedDeltaRecurrenceGraph(q, k, v, g, beta, state *Array) (y, nextState *Ar
- // directly.
- func gatedDeltaRecurrence(q, k, v, g, beta, state *Array) (y, nextState *Array) {
- 	if dims, ok := resolveGatedDeltaRecurrenceDims(q, k, v, g, beta, state); ok {
--		// MLX's fast update casts the decay gate to the query dtype.
--		if supportsFastGatedDeltaUpdate(dims) && g.DType() == q.DType() {
--			return fastGatedDeltaUpdate(q, k, v, g, beta, state, nil)
+-	result := make([]string, int(mlxCheck(C.mlx_vector_string_size(targets))))
+-	for i := range result {
+-		var value *C.char
+-		if err := mlxError(C.mlx_vector_string_get(&value, targets, C.size_t(i))); err != nil {
+-			return nil, err
 -		}
- 		outs := gatedDeltaRecurrenceKernel.run(gpuLaunch{
- 			dtypes: []gpuDTypeArg{{"InT", q.DType()}, {"StT", state.DType()}},
- 			ints:   []gpuIntArg{{"Dk", dims.Dk}, {"Dv", dims.Dv}, {"Hk", dims.Hk}, {"Hv", dims.Hv}},
-diff --git a/mlx/ops_extra.go b/mlx/ops_extra.go
-index 9aff3248..caa3084c 100644
---- a/mlx/ops_extra.go
-+++ b/mlx/ops_extra.go
-@@ -133,7 +133,7 @@ func GatherQMM(x, w, scales *Array, biases, lhsIndices, rhsIndices *Array, trans
- 	optGroupSize := C.mlx_optional_int{value: C.int(groupSize), has_value: true}
- 	optBits := C.mlx_optional_int{value: C.int(bits), has_value: true}
- 
--	var b, lhs, rhs, gs C.mlx_array
-+	var b, lhs, rhs C.mlx_array
- 	if biases != nil {
- 		b = biases.ctx
- 	}
-@@ -145,13 +145,10 @@ func GatherQMM(x, w, scales *Array, biases, lhsIndices, rhsIndices *Array, trans
- 	}
- 	// The wrapper fallback needs rhs indices to map output rows to experts;
- 	// without them the native path reports the unsupported combination.
--	applyWrapperScale := globalScale != nil && !MetalIsAvailable() && rhsIndices != nil
--	if globalScale != nil && !applyWrapperScale {
--		gs = globalScale.ctx
+-		result[i] = C.GoString(value)
 -	}
-+	applyWrapperScale := globalScale != nil
+-	return result, nil
++	return nil, fmt.Errorf("mlx_cuda_get_arch_list is not available in this mlx-c")
+ }
  
- 	out := New("GATHER_QMM")
--	mlxCheck(C.mlx_gather_qmm(&out.ctx, x.ctx, w.ctx, scales.ctx, b, lhs, rhs, C.bool(transpose), optGroupSize, optBits, cMode, gs, C.bool(sortedIndices), DefaultStream().ctx))
-+	mlxCheck(C.mlx_gather_qmm(&out.ctx, x.ctx, w.ctx, scales.ctx, b, lhs, rhs, C.bool(transpose), optGroupSize, optBits, cMode, C.bool(sortedIndices), DefaultStream().ctx))
- 	if applyWrapperScale {
- 		out = mulGatherQMMGlobalScale(out, globalScale, rhsIndices)
+ func deviceInfoString(info C.mlx_device_info, key string) (string, error) {
+diff --git a/mlx/fast.go b/mlx/fast.go
+index f9927ca..20012fa 100644
+--- a/mlx/fast.go
++++ b/mlx/fast.go
+@@ -21,6 +21,13 @@ func FastScaledDotProductAttention(q, k, v *Array, scale float32, windowSize int
+ // windowSize restricts each query to the most recent windowSize keys
+ // (sliding window attention); pass FastSDPANoWindow for full context.
+ func FastScaledDotProductAttentionWithSinks(q, k, v *Array, scale float32, windowSize int, mode string, mask, sinks *Array) *Array {
++	if windowSize > 0 {
++		if mode != "causal" {
++			panic("mlx: sliding-window SDPA requires causal mode")
++		}
++		mode, mask = "array", causalWindowMask(q, k, windowSize)
++	}
++
+ 	cMode := C.CString(mode)
+ 	defer C.free(unsafe.Pointer(cMode))
+ 
+@@ -40,10 +47,22 @@ func FastScaledDotProductAttentionWithSinks(q, k, v *Array, scale float32, windo
  	}
+ 
+ 	out := New("FAST_SDPA")
+-	mlxCheck(C.mlx_fast_scaled_dot_product_attention(&out.ctx, q.ctx, k.ctx, v.ctx, C.float(scale), C.int(windowSize), cMode, maskCtx, sinksCtx, C.bool(false), DefaultStream().ctx))
++	mlxCheck(C.mlx_fast_scaled_dot_product_attention(&out.ctx, q.ctx, k.ctx, v.ctx, C.float(scale), cMode, maskCtx, sinksCtx, C.bool(false), DefaultStream().ctx))
+ 	return out
+ }
+ 
++// causalWindowMask mirrors MLX's causal sliding-window SDPA: with queries
++// aligned to the end of the keys, key j is visible to query i when
++// 0 <= i-j < window.
++func causalWindowMask(q, k *Array, window int) *Array {
++	qL, kL := q.Dim(2), k.Dim(2)
++	dist := Sub(
++		Arange(float64(kL-qL), float64(kL), 1, DTypeInt32).ExpandDims(1),
++		Arange(0, float64(kL), 1, DTypeInt32).ExpandDims(0),
++	)
++	return Where(dist.Less(FromValue(0)), FromValue(false), dist.Less(FromValue(window)))
++}
++
+ type LayerNorm struct {
+ 	Weight *Array `weight:"weight"`
+ 	Bias   *Array `weight:"bias"`
