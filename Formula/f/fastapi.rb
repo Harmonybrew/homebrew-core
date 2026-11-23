@@ -8,7 +8,7 @@ class Fastapi < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0b43bdb698f1e5c4219b7fbad15a3f25376dd3434194beaeaa95f9fdbafa981"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1e4223d0f25122ebe0692f84c75262c5d8ac462d22e1e5e924e92235f293133"
   end
 
   depends_on "rust" => :build # for annotated-doc
