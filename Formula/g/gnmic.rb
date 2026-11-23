@@ -7,7 +7,7 @@ class Gnmic < Formula
   head "https://github.com/openconfig/gnmic.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1fbf24f3f396b840e914beadebbe6f906c50761c7c7eb757736ec51c75239fb1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec58244440e5ab3b93af054a85ac90c5a6ad6c2347f89cdd7b724ffe8b93e70a"
   end
 
   depends_on "go" => :build
