@@ -11,8 +11,7 @@ class Sqlcmd < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fad0b433c99f834cfe03598ebc409ddacbf96a36dbadb6e9721e098b9c35a76e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fc3912cfb78fff7ec4f49ea6dc1eda26bb8af1f4039341a84371de7565ac4b2a"
   end
 
   depends_on "go" => :build
