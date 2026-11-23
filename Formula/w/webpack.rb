@@ -3,8 +3,8 @@ require "json"
 class Webpack < Formula
   desc "Bundler for JavaScript and friends"
   homepage "https://webpack.js.org/"
-  url "https://registry.npmjs.org/webpack/-/webpack-5.112.2.tgz"
-  sha256 "fb618a5eba0f16fa43ed720cc4634df4e88c65d594c0e0ad2c5c0c9be4057dfe"
+  url "https://registry.npmjs.org/webpack/-/webpack-5.113.0.tgz"
+  sha256 "095755cb8e271b3f38615ae794264f314b1e4dd3158c5677e8700aee9ea20bb7"
   license "MIT"
   head "https://github.com/webpack/webpack.git", branch: "main"
 
