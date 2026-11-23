@@ -10,6 +10,10 @@ class Rakudo < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0536533eeefe1f619fedda18187180b02ed0723fe7e14ce434559849e436367"
+  end
+
   depends_on "moarvm"
   depends_on "nqp"
 
