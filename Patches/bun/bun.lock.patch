@@ -1,7 +1,16 @@
 diff --git a/bun.lock b/bun.lock
-index ba113860047..33cbc29fef3 100644
+index ba113860..4c2e541f 100644
 --- a/bun.lock
 +++ b/bun.lock
+@@ -9,7 +9,7 @@
+         "@lezer/cpp": "1.1.6",
+         "@types/react": "18.3.31",
+         "@types/react-dom": "18.3.7",
+-        "esbuild": "0.21.5",
++        "esbuild": "0.28.2",
+         "prettier": "3.9.9",
+         "react": "18.3.1",
+         "react-dom": "18.3.1",
 @@ -31,51 +31,57 @@
      "bun-types": "workspace:packages/bun-types",
    },

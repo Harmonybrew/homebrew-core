@@ -1,10 +1,8 @@
 class Bun < Formula
   desc "Incredibly fast JavaScript runtime, bundler, test runner, and package manager"
   homepage "https://bun.com/"
-  # Need git checkout to build. Alternatively could set GIT_SHA if we extract the commit.
-  url "https://github.com/oven-sh/bun.git",
-      tag:      "bun-v1.4.4",
-      revision: "38afee6c84fcf48c0edb2466aa4b27d287a59c30"
+  url "https://github.com/oven-sh/bun/archive/refs/tags/bun-v1.4.5.tar.gz"
+  sha256 "118dc25c12ec4ef3d95b597866a477079e170a071c79ccebca90954e05b0215e"
   license all_of: [
     "MIT",
     "LGPL-2.0-or-later", # JavaScriptCore
@@ -15,11 +13,13 @@ class Bun < Formula
     "BSD-2-Clause",      # libarchive, libbase64, libspng
     "BSD-3-Clause",      # lol-html, libwebp, zstd
     "IJG",               # libjpeg-turbo
+    "ISC",               # glob-parent, eslint-plugin-promise, @handlebars/parser
     "LGPL-2.1-or-later", # tinycc
     "Unicode-3.0",       # ICU
     "Zlib",              # zlib-ng
     "Apache-2.0" => { with: "LLVM-exception" }, # __cxa_thread_atexit
   ]
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -36,7 +36,7 @@ class Bun < Formula
   depends_on "git" => :build if OS.ohos?
   # for the WebKit build
   depends_on "gperf" => :build if OS.ohos?
-  depends_on "llvm" => :build # bun 1.4.4 requires LLVM 23.1.x (#34299)
+  depends_on "llvm" => :build # bun 1.4.5 requires LLVM 23.1.x (#34299)
   depends_on "ninja" => :build
   depends_on "patchelf" => :build if OS.ohos?
   depends_on "rust" => :build
@@ -64,26 +64,33 @@ class Bun < Formula
   # Bootstrap with the same Bun version as upstream CI,
   # https://github.com/oven-sh/bun/blob/bun-v#{version}/scripts/build/ci-images/spec.ts
   resource "bootstrap" do
+    checksums = {
+      "linux-x64"      => "bf8ccbfb2b0b80159e0f9a6d15c55317add8077534dbc6130a3edb52fccb395c",
+      "linux-aarch64"  => "baa6bb36f51d6e58561e02bbea825038a9df454f673d6d776e8bbf86f8c7850e",
+      "darwin-x64"     => "50a3491f73abc2fe81673171a85762d3bc2cc1680ccecadd983de99adf77977e",
+      "darwin-aarch64" => "c240d7f0ccb90c263a849fcdb09b7ee62630d921348ed6aafda86b9d577bc510",
+    }
+
+    version "1.4.4"
+
     on_macos do
       on_arm do
-        url "https://github.com/oven-sh/bun/releases/download/bun-v1.4.2/bun-darwin-aarch64.zip"
-        version "1.4.2"
-        sha256 "90987a3a16d7db556d886ac3d551e7b6d3edf0a1cf43acaed622e8676be1d12f"
+        url "https://github.com/oven-sh/bun/releases/download/bun-v#{version}/bun-darwin-aarch64.zip"
+        sha256 checksums["darwin-aarch64"]
       end
       on_intel do
-        url "https://github.com/oven-sh/bun/releases/download/bun-v1.4.2/bun-darwin-x64-baseline.zip"
-        sha256 "bad5bbd6cf14d0980d115f5954c9ff904df619d5e994d2da1ffccd3f316300b0"
+        url "https://github.com/oven-sh/bun/releases/download/bun-v#{version}/bun-darwin-x64.zip"
+        sha256 checksums["darwin-x64"]
       end
     end
     on_linux do
       on_arm do
-        url "https://github.com/oven-sh/bun/releases/download/bun-v1.4.2/bun-linux-aarch64.zip"
-        version "1.4.2"
-        sha256 "54328bbc2d9c8e0c9f892c544d66c57a83b84139e34909e5ee81758f1ac8fda7"
+        url "https://github.com/oven-sh/bun/releases/download/bun-v#{version}/bun-linux-aarch64.zip"
+        sha256 checksums["linux-aarch64"]
       end
       on_intel do
-        url "https://github.com/oven-sh/bun/releases/download/bun-v1.4.2/bun-linux-x64-baseline.zip"
-        sha256 "c678040f14fe0440eb839d37cbd0ce4c051a32da72806ac97de6a6aab6bf728f"
+        url "https://github.com/oven-sh/bun/releases/download/bun-v#{version}/bun-linux-x64.zip"
+        sha256 checksums["linux-x64"]
       end
     end
   end
@@ -95,8 +102,8 @@ class Bun < Formula
     # so those headers would pollute builds that must use the OHOS SDK.
     resource "bootstrap-glibc" do
       on_arm do
-        url "https://harmonybrew.atomgit.com/bottles/glibc-2.39_3.arm64_ohos.bottle.tar.gz"
-        sha256 "bb497a7f1233cbcbb4e27aad25ed63055f007b640d4e0ef81e2665768c2c8fde"
+        url "https://harmonybrew.atomgit.com/bottles/glibc-2.39_4.arm64_ohos.bottle.tar.gz"
+        sha256 "52690e1a0e44df4f58b08c28203f3b7e8076c0b6cb08cf7450fa5103bac08976"
       end
     end
   end
@@ -107,6 +114,12 @@ class Bun < Formula
     patch do
       file Pathname(path).relative_path_from(patch_root).to_s
     end
+  end
+
+  # Allow building with Rust 1.100.0 until release with https://github.com/oven-sh/bun/pull/49051
+  patch do
+    url "https://raw.githubusercontent.com/Homebrew/homebrew-core/26a5d91146e5125dc742d224c15a72bc8cc03b38/Patches/bun/rust-1.100.0.diff"
+    sha256 "2221d8bbffa47b1002e8fc8da7d5b35c57945805953d0c699d136591d9d1a08c"
   end
 
   # Build patches for clang 23 and the macOS 27 SDK,
@@ -166,6 +179,7 @@ class Bun < Formula
                 '"-l:libicui18n.a", "-l:libicuuc.a", "-l:libicudata.a"'
     end
 
+    ENV["GIT_SHA"] = Utils::Git.get_tar_commit_id(cached_download)
     ENV["RUSTC_BOOTSTRAP"] = "1" # workaround to build with stable rust
     # Nested dep builds run `cmake --build` without `--parallel`, four at a time
     # (the `dep` ninja pool), so each one spawns its own core-count worth of
@@ -208,7 +222,10 @@ class Bun < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/bun --version")
-    refute_match "canary", shell_output("#{bin}/bun --revision")
+
+    bun_revision = shell_output("#{bin}/bun --revision")
+    refute_match "canary", bun_revision
+    refute_match "unknown", bun_revision
 
     system bin/"bun", "init", "--yes"
     assert_equal "Hello via Bun!", shell_output("#{bin}/bun run index.ts").chomp
@@ -264,12 +281,12 @@ diff --git a/src/collections/lib.rs b/src/collections/lib.rs
 index 57539df..46e4209 100644
 --- a/src/collections/lib.rs
 +++ b/src/collections/lib.rs
-@@ -6,9 +6,10 @@
+@@ -5,9 +5,10 @@
+     adt_const_params,
      unsized_const_params,
      const_cmp,
-     const_trait_impl,
--    allocator_api
-+    allocator_api,
+-    const_trait_impl
++    const_trait_impl,
 +    core_intrinsics
  )]
 -#![allow(incomplete_features)]

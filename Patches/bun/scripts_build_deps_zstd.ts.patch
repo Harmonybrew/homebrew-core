@@ -1,11 +1,11 @@
 diff --git a/scripts/build/deps/zstd.ts b/scripts/build/deps/zstd.ts
-index 803636dea2d..013d3e4b2c1 100644
+index a7e6df64..6dec0038 100644
 --- a/scripts/build/deps/zstd.ts
 +++ b/scripts/build/deps/zstd.ts
-@@ -49,6 +49,11 @@ export const zstd: Dependency = {
-     // ZSTD_freeCCtx frees a context's dictionaries before joining the worker
-     // threads, so a job that's still running can read freed memory.
+@@ -51,6 +51,11 @@ export const zstd: Dependency = {
      "patches/zstd/free-workers-before-dictionaries.patch",
+     // Sets the bytes after the decoded literals to zero.
+     "patches/zstd/literals-buffer-tail.patch",
 +    // OHOS musl has no qsort_r at all (verified: absent from its stdlib.h
 +    // even under _GNU_SOURCE), but the vendored dictBuilder uses it
 +    // unconditionally. The patch body is preprocessor-gated on __OHOS__, so
