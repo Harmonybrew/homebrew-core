@@ -1,8 +1,8 @@
 class Octomap < Formula
   desc "Efficient probabilistic 3D mapping framework based on octrees"
   homepage "https://octomap.github.io/"
-  url "https://github.com/OctoMap/octomap/archive/refs/tags/v1.10.1.tar.gz"
-  sha256 "b6b6c10c99ab15701dd105840e7d4cf18e226eb68714dd4bdfe049dede5cd489"
+  url "https://github.com/OctoMap/octomap/archive/refs/tags/v2.0.0.tar.gz"
+  sha256 "a47231ec8b7cca3147e611caf31a100dfc24a2257dcc58cff1a047519586befa"
   license "BSD-3-Clause"
 
   bottle do
