@@ -1,12 +1,12 @@
 class PiCodingAgent < Formula
   desc "AI agent toolkit"
   homepage "https://pi.dev/"
-  url "https://registry.npmjs.org/@earendil-works/pi-coding-agent/-/pi-coding-agent-1.5.2.tgz"
-  sha256 "691bde186273b457d9d1c41d0fd47b57853b5e85ded1add1a1f6b78e66c261f4"
+  url "https://registry.npmjs.org/@earendil-works/pi-coding-agent/-/pi-coding-agent-1.6.0.tgz"
+  sha256 "85d5de404e019e850c90ee9ac6dc6c16240da122fdce0314895608164030336b"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "70de4368902d53086b553a64bf7c1fa9d534321f80638dbcde1fadb93edaeb69"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "187f54442a2a7b6b36f2f4ba686db004e879f65980799ecc1f2870197b44e568"
   end
 
   depends_on "node"
