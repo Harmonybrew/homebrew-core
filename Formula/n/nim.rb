@@ -12,6 +12,10 @@ class Nim < Formula
     regex(/href=.*?nim[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d227dac5d1ed796ebe2d41c5b90dd96f7bf0792cfd1e2dd89f976c447f3299f0"
+  end
+
   depends_on "help2man" => :build
 
   on_linux do
