@@ -9,7 +9,7 @@ class Jupytext < Formula
   head "https://github.com/mwouts/jupytext.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2c54ace9fa5fda23ce22ad613ef191e630b01676b4a43a99959217c0fde229b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab3cb8c8cf413e3a75f83cd8cae1111ba68aa7e1c863d9e908d8a3c5ad82b3d2"
   end
 
   depends_on "libyaml"
