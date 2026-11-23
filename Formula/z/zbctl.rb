@@ -1,14 +1,13 @@
 class Zbctl < Formula
   desc "Zeebe CLI client"
   homepage "https://docs.camunda.io/docs/apis-tools/community-clients/cli-client/"
-  url "https://github.com/camunda-community-hub/zeebe-client-go/archive/refs/tags/v8.6.0.tar.gz"
-  sha256 "849c3f951b923dfa2bd34443d47bc06b705cb8faa10d2be5e0d411c238dc1f72"
+  url "https://github.com/camunda-community-hub/zeebe-client-go/archive/refs/tags/v8.7.1.tar.gz"
+  sha256 "42fc26f985d91c9004ab6cf5a92940789ab0dd9516e7949a4097f1479194e73b"
   license "Apache-2.0"
   head "https://github.com/camunda-community-hub/zeebe-client-go.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b8070fec4a0806aefc4b77009d20b0f3a3f545f9511dbbdfae22389e5d128e1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ced2f93542d8451bed2640d0282b5ab6e4dac0aa81366dcd5e2489f5735f02bd"
   end
 
   depends_on "go" => :build
