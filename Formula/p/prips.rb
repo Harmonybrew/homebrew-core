@@ -11,7 +11,7 @@ class Prips < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a844c16d901a466fcd6701f8261dd3a7061f5a97b208b625723b7ad9e88dd45"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "79b4caaeef59aa83b9a4564a5f02d664db1e401c4ebfa5a144077cd453593fd9"
   end
 
   depends_on "rust" => :build
