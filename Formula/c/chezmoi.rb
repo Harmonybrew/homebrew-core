@@ -14,7 +14,7 @@ class Chezmoi < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8806f5acfa62bcda8cd1d3bef30e08629bf6e8f70ec93e6058d7cab4f25b80c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "51561e1c1618934702efcba39e52a21dbf924715899b3625e2e37df78a328964"
   end
 
   depends_on "go" => :build
