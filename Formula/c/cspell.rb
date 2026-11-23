@@ -6,7 +6,7 @@ class Cspell < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e4cb4e7cbb37ed48a46501c4c2a926df4a3d3b55fc9de16036179979ad31b45"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8757e9a0a15e0fd36198b259f3e57044c2a11d8f73474cac62f35af9637c315d"
   end
 
   depends_on "node"
