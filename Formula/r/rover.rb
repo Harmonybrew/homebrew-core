@@ -1,8 +1,8 @@
 class Rover < Formula
   desc "CLI for managing and maintaining data graphs with Apollo Studio"
   homepage "https://www.apollographql.com/docs/rover/"
-  url "https://github.com/apollographql/rover/archive/refs/tags/v1.0.1.tar.gz"
-  sha256 "224cdfdd705856d703187a9ee09911cb499177394ec5f3b993d7abc127754e1e"
+  url "https://github.com/apollographql/rover/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "e95d6a8923f1fe3aff402156c12d037db46c2f99aa9c95099ec23c0c7ebeca1b"
   license "MIT"
   head "https://github.com/apollographql/rover.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Rover < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4ccec0b7bbd44cd4a0e415fc8d812ed9767bdf411115957898049f5e138fbb3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "267f462101f4ea799a47d187f3ed191e3ad42ee54e8877a75b8beac5612cb708"
   end
 
   depends_on "cmake" => :build if OS.ohos?
