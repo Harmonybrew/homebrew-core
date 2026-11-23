@@ -1,8 +1,8 @@
 class Bgpq4 < Formula
   desc "BGP filtering automation for Cisco, Juniper, BIRD and OpenBGPD routers"
   homepage "https://github.com/bgp/bgpq4"
-  url "https://github.com/bgp/bgpq4/archive/refs/tags/1.16.tar.gz"
-  sha256 "c228e44bb62141851e7213563b5800b9b7b56d183f71563d5f0fe1ecdf57709e"
+  url "https://github.com/bgp/bgpq4/archive/refs/tags/1.17.tar.gz"
+  sha256 "f420e82da10b991399203e01ea2ea3369408ac367425bf48a2e0af145b96bbf4"
   license "BSD-2-Clause"
   head "https://github.com/bgp/bgpq4.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Bgpq4 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "09c008166836e0bc56a0abf0693e3530dd313baef5842721ecc168dda3351e76"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f42c250f3eb7333b9148eac239e84e561ae8d048f6e38674d71ef97a1e5067ab"
   end
 
   depends_on "autoconf" => :build
