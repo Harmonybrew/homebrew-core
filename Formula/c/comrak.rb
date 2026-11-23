@@ -7,7 +7,7 @@ class Comrak < Formula
   head "https://github.com/kivikakk/comrak.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa2f0f078d90729a4875376c070749c5e5f84277e4620e5b8e6d80fd5acbd5db"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c31e98c7de97b273b9ecb6c6456b5960d9aa0799cf90e4f0fa27164587ea723a"
   end
 
   depends_on "rust" => :build
