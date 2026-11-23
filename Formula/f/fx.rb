@@ -1,13 +1,13 @@
 class Fx < Formula
   desc "Terminal JSON viewer"
   homepage "https://fx.wtf"
-  url "https://github.com/antonmedv/fx/archive/refs/tags/40.0.1.tar.gz"
-  sha256 "311ca3f2ac2fe951c1f662b52e9fbf5ceeed74a2b7c52e8aa98c30001c2ffbb2"
+  url "https://github.com/antonmedv/fx/archive/refs/tags/40.0.2.tar.gz"
+  sha256 "1bfb6664c0adba8ff12618e7dd9334921f3c9e5e41c7724027c0949fce826347"
   license "MIT"
   head "https://github.com/antonmedv/fx.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "18e89ec6dac1390a173427ed19fc760ab4f8de76096e6a328424a34f0a451ec3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a30f2618cfa1ce28fc71e2ee7c2dc0c8630400c01644651af72b0be41bcfbd6"
   end
 
   depends_on "go" => :build
