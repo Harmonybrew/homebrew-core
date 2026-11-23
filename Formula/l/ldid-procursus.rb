@@ -2,23 +2,14 @@ class LdidProcursus < Formula
   desc "Put real or fake signatures in a Mach-O binary"
   homepage "https://github.com/ProcursusTeam/ldid"
   license "AGPL-3.0-or-later"
-  revision 3
+  compatibility_version 1
   head "https://github.com/ProcursusTeam/ldid.git", branch: "master"
 
   stable do
-    version "2.1.5-procursus7"
+    version "2.1.5-procursus8"
     url "https://github.com/ProcursusTeam/ldid.git",
-        tag:      "v2.1.5-procursus7",
-        revision: "aaf8f23d7975ecdb8e77e3a8f22253e0a2352cef"
-
-    patch do
-      # Fix memory issues with various entitlements, remove in next release
-      # See ProcursusTeam/ldid#34 and ProcursusTeam/ldid#14 for more info
-      url "https://github.com/ProcursusTeam/ldid/commit/f38a095aa0cc721c40050cb074116c153608a11b.patch?full_index=1"
-      sha256 "848caded901d4686444aec79cdae550832cfd3633b2090ad92cd3dd8aa6e98cf"
-      type :backport
-      resolves "https://github.com/ProcursusTeam/ldid/pull/34"
-    end
+        tag:      "v2.1.5-procursus8",
+        revision: "18255c55405ab1702d8677bf42018eadc76e0b87"
   end
 
   livecheck do
@@ -27,7 +18,7 @@ class LdidProcursus < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c6825c117386263eb283a797d07a7b5941a12860c79bea7ca5368ff2fa7d867"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7633e695ceb935edf67085e8150682ae8f22134b1b696a7154651017f4546062"
   end
 
   depends_on "pkgconf" => :build
@@ -56,8 +47,9 @@ class LdidProcursus < Formula
       </dict>
       </plist>
     XML
-    cp test_fixtures("mach/a.out"), testpath
-    system bin/"ldid", "-Stest.xml", "a.out"
-    assert_match (testpath/"test.xml").read, shell_output("#{bin}/ldid -arch x86_64 -e a.out")
+    cp test_fixtures("mach/fat.dylib"), testpath
+    system bin/"ldid", "-Stest.xml", "fat.dylib"
+    assert_match (testpath/"test.xml").read, shell_output("#{bin}/ldid -arch x86_64 -e fat.dylib")
+    assert_match version.to_s, shell_output("#{bin}/ldid 2>&1")
   end
 end
