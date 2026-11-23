@@ -6,7 +6,7 @@ class Ccusage < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8226514c92fee3fb7aa83502facbc9f595b68ce5613b7bffa46e9d92b589132c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "09405c72a1f87a03949bf1802d728a9f4c7349cac622dfe8ac0b8b04df002137"
   end
 
   depends_on "rust" => :build
