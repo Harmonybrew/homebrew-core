@@ -12,7 +12,7 @@ class CodebookLsp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ff5140533b7d555f36629748e14999d5f8c5ec2eebcf3d8447fa7e45904a04a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0d0a857ce9ceb28735fb59d7615bbdebbc2ac91106de3c5b8a63ce9950ad503"
   end
 
   depends_on "cmake" => :build if OS.ohos?
