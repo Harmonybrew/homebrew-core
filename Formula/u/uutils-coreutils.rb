@@ -1,10 +1,9 @@
 class UutilsCoreutils < Formula
   desc "Cross-platform Rust rewrite of the GNU coreutils"
   homepage "https://uutils.github.io/coreutils/"
-  url "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz"
-  sha256 "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122"
+  url "https://github.com/uutils/coreutils/archive/refs/tags/0.13.0.tar.gz"
+  sha256 "5830c023555ea8e98505e8cfb09524d3097f427c5e58ef197a943e6cb73af9b0"
   license "MIT"
-  revision 1
   head "https://github.com/uutils/coreutils.git", branch: "main"
 
   livecheck do
@@ -13,7 +12,7 @@ class UutilsCoreutils < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3909a7240e2fda7838d9585b1eb881ac434d4969dcbb6971f4df8d386303a598"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d03d53ec0502eca1f0fcf76a1f8b66d46bd40e5ca344f3b31aee08323b8959ed"
   end
 
   depends_on "rust" => :build
