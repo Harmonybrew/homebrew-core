@@ -7,7 +7,7 @@ class AtSpi2Core < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e230c86ac2852dfecbf23d359481f4034292530504e358d6739967570102b551"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad5509249e91e1a19871a6ca603315d65505248f5648266def6a02898e1255bc"
   end
 
   depends_on "gettext" => :build
