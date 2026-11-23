@@ -1,8 +1,8 @@
 class Iperf < Formula
   desc "Tool to measure maximum TCP and UDP bandwidth"
   homepage "https://sourceforge.net/projects/iperf2/"
-  url "https://downloads.sourceforge.net/project/iperf2/iperf-2.2.1.tar.gz"
-  sha256 "754ab0a7e28033dbea81308ef424bc7df4d6e2fe31b60cc536b61b51fefbd8fb"
+  url "https://downloads.sourceforge.net/project/iperf2/iperf-2.2.2.tar.gz"
+  sha256 "4008e1dc7cdeb68605747e11e954a5b25f4646ab6d71207d979acec5de7d385a"
   license "BSD-3-Clause"
 
   livecheck do
@@ -11,7 +11,7 @@ class Iperf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c9ebfba913d6697a60fa06d53a1a68acf2e83205812d56fe77bc4d47dd582d21"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4db9e44a6329d9996ba98223cfcc705dafc38a574d8ea89ff5b559da05e43afb"
   end
 
   if OS.ohos?
