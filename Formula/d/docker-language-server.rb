@@ -7,8 +7,7 @@ class DockerLanguageServer < Formula
   head "https://github.com/docker/docker-language-server.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6f1d5b6f15e779ffd61bf86315ca6b0c269241a5ccb1bebfaa32aaf10344373"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f6c76abad6f356be643fe92cd2adb225148e9233d7228fde7d18031f9a08fc8"
   end
 
   depends_on "go" => :build
