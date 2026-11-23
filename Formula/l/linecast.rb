@@ -8,7 +8,7 @@ class Linecast < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2011a366e43410a48547d49a6f479da98c2d6e93eb9a38a6cdb399e45abd752"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "569dccad146cf53910d256cc68d18f52c1923e5a9e0ba0a6d812ff09f20d88dc"
   end
 
   depends_on "python@3.15"
