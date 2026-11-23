@@ -6,8 +6,7 @@ class Azurite < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "de346de7a46502ddd2d7eaa3213cdf4a9f6f1ff881ec22bbbfd2685a5b8ec3f1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae18d0100b9363c3e6987fbe4ec3302869c73f9364a0a325ebf83290561b3e55"
   end
 
   depends_on "node"
