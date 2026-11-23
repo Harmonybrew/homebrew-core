@@ -9,7 +9,7 @@ class Bzt < Formula
   head "https://github.com/Blazemeter/taurus.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "240b0295b2062263ea1785e26e06c254840590b3b85e2f86d98dc8b235a7b0b4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4504bbfcb83a6fafe5f9ff5d87c9c5a8c0b451b388dbb93b0431e4e6c42ea7d4"
   end
 
   depends_on "cmake" => :build
