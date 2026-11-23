@@ -12,8 +12,7 @@ class Beast < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "be2314244835f5ca8e6293cb4d70d9216422d06d87ef957a873264bc177c0235"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "92e8382055557d5d81af8f01f6b88963b54243784539d399e0a3d4b9dc4141dd"
   end
 
   depends_on "ant" => :build
