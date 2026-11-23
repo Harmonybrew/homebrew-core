@@ -6,8 +6,7 @@ class Octomap < Formula
   license "BSD-3-Clause"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "32c7af9e5f023260ebb2b2a373779eb53974044dc77bfce03d123b942075c024"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c5fccd7b10c396af75e22773a9629eda5b3c68a8b388568d589d3b87ff4d6cf"
   end
 
   depends_on "cmake" => :build
