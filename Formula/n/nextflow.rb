@@ -1,8 +1,8 @@
 class Nextflow < Formula
   desc "Reproducible scientific workflows"
   homepage "https://nextflow.io"
-  url "https://github.com/nextflow-io/nextflow/archive/refs/tags/v26.10.6.tar.gz"
-  sha256 "71f65630dd3d6f205724956ec8d86cfc34fa42ee6b82ffe56980b2488631cb17"
+  url "https://github.com/nextflow-io/nextflow/archive/refs/tags/v26.10.7.tar.gz"
+  sha256 "2c81e696ed514642d6064ca38e1bb357829844e65db615faab1b07fda710f72b"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class Nextflow < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "90e2aa307f290e03721db6d8bc2c4dd746f2d73b35b9066b5fd8a6a8eaceaf81"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d5a72273b47815f4cf22854fbcd2dd6092eaf617a742996efaed1fc0ec76484"
   end
 
   depends_on "gradle" => :build
