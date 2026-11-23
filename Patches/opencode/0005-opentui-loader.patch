@@ -1,6 +1,6 @@
---- a/chunk-bun-wdetc10w.js
-+++ b/chunk-bun-wdetc10w.js
-@@ -5682,6 +5682,7 @@
+--- a/chunk-bun-dsfc571f.js
++++ b/chunk-bun-dsfc571f.js
+@@ -5712,6 +5712,7 @@
  var NATIVE_FILE_NAMES = {
    darwin: "libopentui.dylib",
    linux: "libopentui.so",
@@ -8,7 +8,7 @@
    win32: "opentui.dll"
  };
  function getNativeAssetDescriptor(target) {
-@@ -5757,6 +5758,12 @@
+@@ -5790,6 +5791,12 @@
        return (await import("@opentui/core-linux-arm64")).default;
      }
    }
@@ -21,9 +21,9 @@
    if (process.platform === "win32") {
      if (process.arch === "x64") {
        return (await import("@opentui/core-win32-x64")).default;
---- a/chunk-node-m8mjyx7h.js
-+++ b/chunk-node-m8mjyx7h.js
-@@ -5692,6 +5692,7 @@
+--- a/chunk-node-5nvhjp1a.js
++++ b/chunk-node-5nvhjp1a.js
+@@ -5722,6 +5722,7 @@
  var NATIVE_FILE_NAMES = {
    darwin: "libopentui.dylib",
    linux: "libopentui.so",
