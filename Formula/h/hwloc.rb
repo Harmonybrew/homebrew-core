@@ -12,7 +12,7 @@ class Hwloc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "07b3051d2175c87b72074135a2e979af11287416d3d14b4645afcd851bacb4aa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f3a9a12b389b2c840dd2e40e462550a1db608e285e2ceb439652df6c47eb91a"
   end
 
   head do
