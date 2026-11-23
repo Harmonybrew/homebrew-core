@@ -8,7 +8,7 @@ class Helmfile < Formula
   head "https://github.com/helmfile/helmfile.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b8b72ccb27962c449206a635e16804d3c03adcc7004178a9be79543b00700db"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b20d37bf1d9edad81b35c7717c15562690e8bcaae85074de74afa6c5c911cef"
   end
 
   depends_on "go" => :build
