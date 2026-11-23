@@ -9,7 +9,7 @@ class Fastmcp < Formula
   head "https://github.com/jlowin/fastmcp.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0deab5552325e5239352ee827f9e005fffafd6aa32305e36e6eb0694a5021aa4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc3fba3e2b3dfc590d5c6ff1463780f2118898f6caab4225c474256ff8f0896c"
   end
 
   depends_on "rust" => :build # for py_key_value_aio
