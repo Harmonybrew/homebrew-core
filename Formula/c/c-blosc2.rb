@@ -1,14 +1,14 @@
 class CBlosc2 < Formula
   desc "Fast, compressed, persistent binary data store library for C"
   homepage "https://www.blosc.org"
-  url "https://github.com/Blosc/c-blosc2/archive/refs/tags/v3.6.1.tar.gz"
-  sha256 "753a911cd0694fb075e6be830918af5f3fb0a90d47e61d0e1f03a051c5f113e5"
+  url "https://github.com/Blosc/c-blosc2/archive/refs/tags/v3.7.0.tar.gz"
+  sha256 "c68b290ac98361941da88d6581ac276689a06e08b6da5e90bc8403a9b088b092"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/Blosc/c-blosc2.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5bd3bf9fbe3145569e67a7093c6e1e6f89c853d543a2c2ee65208bc5bca6c0d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "570647e080cd4d8d1346bc07655b2fca7784e5df6255117cfd4654da4e3b288b"
   end
 
   depends_on "cmake" => :build
@@ -37,10 +37,8 @@ class CBlosc2 < Formula
       -DBUILD_FUZZERS=OFF
       -DBUILD_BENCHMARKS=OFF
       -DBUILD_EXAMPLES=OFF
-      -DBUILD_PLUGINS=OFF
-      -DPREFER_EXTERNAL_LZ4=ON
-      -DPREFER_EXTERNAL_ZLIB=ON
-      -DPREFER_EXTERNAL_ZSTD=ON
+      -DBLOSC_DEPENDENCY_MODE=EXTERNAL
+      -DBLOSC_ENABLE_ZFP=OFF
     ]
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
