@@ -7,7 +7,7 @@ class Powerlevel10k < Formula
   head "https://github.com/romkatv/powerlevel10k.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e67723efd9978a87b95f67c5128de53317a0f8616f13c84c8d2f22724a69f4b6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "582d6bedea7fcfd39e92e6b30b11474a8bb27adaa0a6ec2df3d0d5433a1e3ae7"
   end
 
   uses_from_macos "zsh" => :test
