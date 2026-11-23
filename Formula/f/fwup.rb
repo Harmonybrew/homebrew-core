@@ -6,7 +6,7 @@ class Fwup < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "46518e0ba2c51cc53c2a835ded4dad7c916411e86ed13c4d93126f72694710a7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "341cc0518dd1062ca079bf79ee36c477e30a044003cfa8ca6e5e8d38b4e5c7b8"
   end
 
   depends_on "pkgconf" => :build
