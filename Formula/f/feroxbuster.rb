@@ -6,7 +6,7 @@ class Feroxbuster < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "50e867e2d332fa4fa3128b7dcb162b0ce6b9dc93388081ed27c3005aebf3b62f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e7e7b377a6538b00b392ce61a195c437f2553ff8905b484059581bde52d44e72"
   end
 
   # HarmonyOS: the aws-lc-sys build path requires cmake, which the OHOS build
