@@ -12,7 +12,7 @@ class Nspr < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1fe3eecba1ee4b95559e79309fc768db2761d2fd7ce00cdb66863ea16fed107"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "886c93becce47a82264f2dc71337e0956125b7e9e7ac8c7ada4a8d52de44b693"
   end
 
   deny_network_access!
