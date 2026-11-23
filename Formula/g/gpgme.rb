@@ -1,8 +1,8 @@
 class Gpgme < Formula
   desc "Library access to GnuPG"
   homepage "https://www.gnupg.org/related_software/gpgme/"
-  url "https://www.gnupg.org/ftp/gcrypt/gpgme/gpgme-2.2.0.tar.bz2"
-  sha256 "7160e80e84dafd00d956c84891c533bb7ab16a6a54fbe1574b2f3acf0496977b"
+  url "https://www.gnupg.org/ftp/gcrypt/gpgme/gpgme-2.3.1.tar.bz2"
+  sha256 "2bf94e0e677e5a8fc31f79dd323f91c5416b36fb851058bc1e8bce39f2642434"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
@@ -12,7 +12,7 @@ class Gpgme < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "129853a1f92c486d9c7f6ab7925e81b645296afd126c3719278a618a37618c47"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c397d1c3d7713300a1a9503b8e87d1bdb6bccfa1f93130b4bac89b7a5b0d31fe"
   end
 
   depends_on "gnupg"
