@@ -1,12 +1,12 @@
 class AddonsLinter < Formula
   desc "Firefox Add-ons linter, written in JavaScript"
   homepage "https://github.com/mozilla/addons-linter"
-  url "https://registry.npmjs.org/addons-linter/-/addons-linter-10.15.0.tgz"
-  sha256 "c8268f1c30f511337f50dc1c6d21919b2097c9174084fd2eb0ad3098e5dee6a9"
+  url "https://registry.npmjs.org/addons-linter/-/addons-linter-10.16.0.tgz"
+  sha256 "e16ef6d4ff9fdcdfd79ced0c755ce9b039b18d7d8bdb8602546d861ddb3c1863"
   license "MPL-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "99a604ce9133c16f4720fe80c3716fba8ba901fc47cb228aec690aaf8ff4d87c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c362bdd59e3b04e471bbb668bf3a86ccc4eb1945c2ada7c18286e2548c97890"
   end
 
   depends_on "node"
