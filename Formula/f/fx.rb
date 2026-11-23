@@ -7,7 +7,7 @@ class Fx < Formula
   head "https://github.com/antonmedv/fx.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "18e89ec6dac1390a173427ed19fc760ab4f8de76096e6a328424a34f0a451ec3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a30f2618cfa1ce28fc71e2ee7c2dc0c8630400c01644651af72b0be41bcfbd6"
   end
 
   depends_on "go" => :build
