@@ -8,6 +8,10 @@ class MailDeduplicate < Formula
   license "GPL-2.0-or-later"
   head "https://github.com/kdeldycke/mail-deduplicate.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "365db44e06ee8f0c41d41c6635a251d65149c365fc5f96546a7a17db2df2cd26"
+  end
+
   depends_on "rust" => :build # for click_extra > uv_build
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
