@@ -11,7 +11,7 @@ class Iperf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c9ebfba913d6697a60fa06d53a1a68acf2e83205812d56fe77bc4d47dd582d21"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4db9e44a6329d9996ba98223cfcc705dafc38a574d8ea89ff5b559da05e43afb"
   end
 
   if OS.ohos?
