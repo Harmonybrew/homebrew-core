@@ -9,7 +9,7 @@ class Poetry < Formula
   head "https://github.com/python-poetry/poetry.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "46871925ba223a96d0adba08eefa0cba7f10bdb33a4d16594a340126b1564fc1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4256e8e87bcbcd7ce1596b88b36f87eacf4dc45f3cab2126140bc694009eab1b"
   end
 
   depends_on "cmake" => :build # for rapidfuzz
