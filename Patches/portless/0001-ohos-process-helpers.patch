@@ -1,6 +1,6 @@
 --- a/dist/cli.js
 +++ b/dist/cli.js
-@@ -2158,7 +2158,9 @@
+@@ -2373,7 +2373,9 @@
      return;
    }
    try {
@@ -11,13 +11,22 @@
        encoding: "utf-8",
        timeout: PID_LOOKUP_TIMEOUT_MS
      });
-@@ -2962,7 +2964,8 @@
+@@ -3237,7 +3239,8 @@
  function getProcessStartTime(pid) {
    if (isWindows || !Number.isInteger(pid) || pid <= 0) return null;
    try {
 -    if (process.platform === "linux") {
 +    // OHOS exposes the Linux-compatible /proc/<pid>/stat interface.
 +    if (process.platform === "linux" || process.platform === "openharmony") {
-       const stat = fs5.readFileSync(`/proc/${pid}/stat`, "utf-8");
+       const stat = fs6.readFileSync(`/proc/${pid}/stat`, "utf-8");
        const fields = stat.slice(stat.lastIndexOf(")") + 2).split(" ");
        return fields[19] || null;
+@@ -7477,7 +7480,7 @@
+ }
+ function readProcessState(pid) {
+   try {
+-    if (process.platform === "linux") {
++    if (process.platform === "linux" || process.platform === "openharmony") {
+       const stat = fs11.readFileSync(`/proc/${pid}/stat`, "utf-8");
+       return stat.slice(stat.lastIndexOf(")") + 2).split(" ")[0] || null;
+     }
