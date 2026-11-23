@@ -1,11 +1,10 @@
 class Beast < Formula
   desc "Bayesian Evolutionary Analysis Sampling Trees"
   homepage "https://beast.community/"
-  url "https://github.com/beast-dev/beast-mcmc/archive/refs/tags/v10.5.0.tar.gz"
-  sha256 "6287ebbe85e65e44f421b7e9ec3fd17d9a736ff909dfa3b4ab6b1b1fd361b52b"
+  url "https://github.com/beast-dev/beast-mcmc/archive/refs/tags/v10.6.0.tar.gz"
+  sha256 "1b012f15d90438a532950e5156ba495f763157478edd46853b763ac53a0831af"
   license "LGPL-2.1-or-later"
-  revision 1
-  head "https://github.com/beast-dev/beast-mcmc.git", branch: "master"
+  head "https://github.com/beast-dev/beast-mcmc.git", branch: "main"
 
   livecheck do
     url :stable
@@ -13,8 +12,7 @@ class Beast < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "be2314244835f5ca8e6293cb4d70d9216422d06d87ef957a873264bc177c0235"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "92e8382055557d5d81af8f01f6b88963b54243784539d399e0a3d4b9dc4141dd"
   end
 
   depends_on "ant" => :build
@@ -25,7 +23,8 @@ class Beast < Formula
 
   def install
     ENV["JAVA_HOME"] = Language::Java.java_home("25")
-    system "ant", "linux"
+    system "ant"
+    system "ant", "package-linux", "-f", "build_release.xml"
     libexec.install Dir["release/Linux/BEAST_X_v*/*"]
     pkgshare.install_symlink libexec/"examples"
     bin.install Dir[libexec/"bin/*"]
@@ -43,18 +42,16 @@ class Beast < Formula
     inreplace "testUCRelaxedClockLogNormal.xml", 'chainLength="10000000"',
                                                  'chainLength="100000"'
 
-    # OpenCL is not supported on virtualized arm64 macOS and causes all beast commands to fail
-    if OS.mac? && Hardware::CPU.arm? && Hardware::CPU.virtualized?
-      output = shell_output("#{bin}/beast testUCRelaxedClockLogNormal.xml 2>&1", 255)
-      assert_match "OpenCL error: CL_INVALID_VALUE", output
-      return
-    end
-
     system bin/"beast", "testUCRelaxedClockLogNormal.xml"
 
-    %w[ops log trees].each do |ext|
-      output = "testUCRelaxedClockLogNormal." + ext
-      assert_path_exists testpath/output, "Failed to create #{output}"
+    samples = (testpath/"testUCRelaxedClockLogNormal.log").read.lines.reject { |line| line.start_with?("#") }
+    columns = samples.shift.split
+    result = columns.zip(samples.last.split).to_h
+    assert_equal "100000", result.fetch("state")
+    %w[posterior prior likelihood].each do |statistic|
+      assert Float(result.fetch(statistic)).finite?, "Non-finite #{statistic}"
     end
+    assert_in_delta Float(result.fetch("prior")) + Float(result.fetch("likelihood")),
+                    Float(result.fetch("posterior")), 1e-5
   end
 end
