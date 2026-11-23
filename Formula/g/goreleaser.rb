@@ -2,8 +2,8 @@ class Goreleaser < Formula
   desc "Deliver Go binaries as fast and easily as possible"
   homepage "https://goreleaser.com/"
   url "https://github.com/goreleaser/goreleaser.git",
-      tag:      "v2.20.2",
-      revision: "1bf59683fabedd7b446d089ec31b1e343b472ce6"
+      tag:      "v2.20.3",
+      revision: "a6edafaafe0fd15a4725e917beac26305ba67738"
   license "MIT"
   head "https://github.com/goreleaser/goreleaser.git", branch: "main"
 
@@ -13,7 +13,7 @@ class Goreleaser < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2eee7861b2479b7d28bb254c037c78cfa47a716171d9968ba3fbec72c09f34c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7bbaf0da8c605f83e3b62aa03409487e5789aa5bda069d09d80a4ffd1bf81a1b"
   end
 
   depends_on "go" => :build
