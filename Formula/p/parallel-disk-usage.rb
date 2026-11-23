@@ -7,7 +7,7 @@ class ParallelDiskUsage < Formula
   head "https://github.com/KSXGitHub/parallel-disk-usage.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fbc246290f8e69b0c037a8c03dbfa80354465920ab029c52e83e9f35a9bfa7a6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2475da1ff0bcee9ee2efbfb7084e8e86e3b69f293ff45b171196605300129485"
   end
 
   depends_on "rust" => :build
