@@ -9,7 +9,7 @@ class Gdown < Formula
   head "https://github.com/wkentaro/gdown.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c8f6803f898e95e340973b3d80d74a6af59bbe18cc5a00abd6e44347c685a41"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "39a56085ca9274300165ae2431d842b8eae2ef0f38cd7bfe37d1495d5a141fc3"
   end
 
   depends_on "certifi"
