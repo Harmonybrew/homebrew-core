@@ -13,7 +13,7 @@ class Maven < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "da3f71ac59b9c326287c2ee5bf7416e86d4b80fc5c868f701650b4829c005cd5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "55ece2ba2251cf544ff8514d4da346fd98eaf63a2d2e21f6aa89ff5d0d5e4504"
   end
 
   depends_on "openjdk"
