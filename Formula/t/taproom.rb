@@ -5,19 +5,12 @@ class Taproom < Formula
   head "https://github.com/hzqtc/taproom.git", branch: "main"
 
   stable do
-    url "https://github.com/hzqtc/taproom/archive/refs/tags/v0.6.2.tar.gz"
-    sha256 "85ee7660bb76ed9277573d2c856bcfebd3181b919edf3862e7f9e15d32097088"
-
-    # Fix version number
-    patch do
-      url "https://github.com/hzqtc/taproom/commit/a26afac788a5122356bf9c07c3c3d04fabae76d3.patch?full_index=1"
-      sha256 "c9c5684f557ba7b3a5db9aee5b7c4a53bc41ac98f713aecd96afebd19ce1066f"
-      type :backport
-    end
+    url "https://github.com/hzqtc/taproom/archive/refs/tags/v0.7.1.tar.gz"
+    sha256 "66c8c6ab96f08382b95c3f8bebae15915c0bc1678bcecb4811cdab6f21063e31"
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa6b39d57cf398991b9de7688b56f119f30fb621b4d9805f8701e630c00137c2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "171849a8b37837a08dc9ec097245a3554c8bcd5a04784e95c05c547dfe5d957e"
   end
 
   depends_on "go" => :build
@@ -45,7 +38,7 @@ class Taproom < Formula
     PTY.spawn(bin/"taproom", "--hide-columns", "Size") do |r, w, pid|
       r.winsize = [80, 130]
       begin
-        refute_nil r.expect("Loading all Formulae", 30), "taproom did not render its loading screen"
+        refute_nil r.expect("Loading all Packages", 30), "taproom did not render its loading screen"
         w.write "q"
         r.read
       rescue Errno::EIO
