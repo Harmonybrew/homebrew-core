@@ -1,13 +1,13 @@
 class Gnmic < Formula
   desc "GNMI CLI client and collector"
   homepage "https://gnmic.openconfig.net"
-  url "https://github.com/openconfig/gnmic/archive/refs/tags/v0.49.1.tar.gz"
-  sha256 "4f3ad40acb2fc4643eecbd4f0feb3b979f9b1139ff492aeb90dc02c309012c5c"
+  url "https://github.com/openconfig/gnmic/archive/refs/tags/v0.50.0.tar.gz"
+  sha256 "32e56b115cd67df4e6111b2bcc3e197a00dadd09c5f635c264f507a7a88da5c1"
   license "Apache-2.0"
   head "https://github.com/openconfig/gnmic.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1fbf24f3f396b840e914beadebbe6f906c50761c7c7eb757736ec51c75239fb1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec58244440e5ab3b93af054a85ac90c5a6ad6c2347f89cdd7b724ffe8b93e70a"
   end
 
   depends_on "go" => :build
