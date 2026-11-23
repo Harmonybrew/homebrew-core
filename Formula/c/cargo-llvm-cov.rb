@@ -2,13 +2,13 @@ class CargoLlvmCov < Formula
   desc "Cargo subcommand to easily use LLVM source-based code coverage"
   homepage "https://github.com/taiki-e/cargo-llvm-cov"
   # cannot use github tarball due to https://github.com/taiki-e/cargo-llvm-cov/pull/152#issuecomment-1107055622
-  url "https://static.crates.io/crates/cargo-llvm-cov/cargo-llvm-cov-0.9.1.crate"
-  sha256 "5e00647cc92940c4dd82249c480fe08fd3809767e89f056bcec46d8a7962ea5b"
+  url "https://static.crates.io/crates/cargo-llvm-cov/cargo-llvm-cov-0.9.2.crate"
+  sha256 "079b7461474a8fc030a9f7c8b00bdc7fa3e70bd69e408dbab156fdd7899b871e"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/taiki-e/cargo-llvm-cov.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8388842813bdae6d40f42039e920111d55c2f287b111f021566ecbfc24617abd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a3de92cf5eb0b133af092bc99b822bee03ffdb63b1b2887978f07c86ce4c087"
   end
 
   depends_on "rust" => :build
