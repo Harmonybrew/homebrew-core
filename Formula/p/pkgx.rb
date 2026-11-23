@@ -1,13 +1,13 @@
 class Pkgx < Formula
   desc "Standalone binary that can run anything"
   homepage "https://pkgx.sh"
-  url "https://github.com/pkgxdev/pkgx/archive/refs/tags/v2.11.tar.gz"
-  sha256 "28f205234b62602e8a6f468335a2468765f019118ed34b1dbff0531d28ad9c43"
+  url "https://github.com/pkgxdev/pkgx/archive/refs/tags/v2.11.1.tar.gz"
+  sha256 "553019a0f9e67111568a6a193bcd63281e6252982d9a1d3835f1f0bc65313a0b"
   license "Apache-2.0"
   head "https://github.com/pkgxdev/pkgx.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba863a4eaa62430bcb9fb1a11e6846d8bda08769aa7a681876c7f3b16dabaecd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3a8cb846f89747e9e5c7500eb4d6a9f806f0d9784931a8ddd5eea0c54be5fdb"
   end
 
   depends_on "cmake" => :build if OS.ohos?
