@@ -1,12 +1,12 @@
 class Rbspy < Formula
   desc "Sampling profiler for Ruby"
   homepage "https://rbspy.github.io/"
-  url "https://github.com/rbspy/rbspy/archive/refs/tags/v0.55.0.tar.gz"
-  sha256 "438fd9752531cc9404b6329c106627e937a8d67eec156d1f3b25fa5e30d727f7"
+  url "https://github.com/rbspy/rbspy/archive/refs/tags/v0.56.0.tar.gz"
+  sha256 "0108a8539103fe9ba86bb4500a7ec6d67770681eb02a1c84196e4fa7664a5ae4"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "30010901ccc8d26b9e42f4c9f8f1f46b0fc4b0d155a91c1cefb60501b2863c8e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8daad738a3ec0c5da9a180e70ca88c84c2cf36fb5c9bf4eceab1a91bd59dc3f1"
   end
 
   depends_on "rust" => :build
