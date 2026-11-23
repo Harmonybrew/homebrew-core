@@ -1,14 +1,13 @@
 class Kubecolor < Formula
   desc "Colorize your kubectl output"
   homepage "https://kubecolor.github.io/"
-  url "https://github.com/kubecolor/kubecolor/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "e7d840da6b5d5a384ff56d44222ab02e11cb676827d35b39e139d585557660cf"
+  url "https://github.com/kubecolor/kubecolor/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "2b2b9d845f5eadd025c16718c6f0e62557cc345fef1c036292c62f9473964301"
   license "MIT"
   head "https://github.com/kubecolor/kubecolor.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "db0e378db0433afdafae82765a739c2951916dc8698bf94d08ce62e5eabed4b8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0aa025a6177cdbe433cabbdaf8f932d8e220706bf6eb22d789af2ad04bc8cd1c"
   end
 
   depends_on "go" => :build
