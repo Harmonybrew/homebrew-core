@@ -1,12 +1,12 @@
 class Bpmnlint < Formula
   desc "Validate BPMN diagrams based on configurable lint rules"
   homepage "https://github.com/bpmn-io/bpmnlint"
-  url "https://registry.npmjs.org/bpmnlint/-/bpmnlint-12.1.1.tgz"
-  sha256 "cd73aede9eff6aa71048f224809d88286f7182206897e87df116b058216819b0"
+  url "https://registry.npmjs.org/bpmnlint/-/bpmnlint-12.2.0.tgz"
+  sha256 "9cc3e333813f29a1ef1bf603dd59f6c6a6b57f6efe682efee8a7f763a34572e4"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e0d01eca83017d0b906ef55e80368e484e20273f7ad3cc83a1e7c3a5afb912e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c0ce180fc66e20c573f2532d3b6b7e0a71402f04614289cc79a3f7e3b654e0e"
   end
 
   depends_on "node"
