@@ -7,7 +7,7 @@ class Mob < Formula
   head "https://github.com/remotemobprogramming/mob.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef54f4ddb305d5dba3b2010bd1a331058765c720973f83d6b89e8d45647bc1e2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9eb731eacedd82b3cc2c645baa97a92dbe4fe55837060210945eeff3d5f6420b"
   end
 
   depends_on "go" => :build
