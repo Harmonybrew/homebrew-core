@@ -1,12 +1,12 @@
 class Cspell < Formula
   desc "Spell checker for code"
   homepage "https://cspell.org"
-  url "https://registry.npmjs.org/cspell/-/cspell-10.5.1.tgz"
-  sha256 "8fd6f9f3f04af02fc94339e3846dc4ef2833aebacf115f47816b46c2a4c75e16"
+  url "https://registry.npmjs.org/cspell/-/cspell-10.5.2.tgz"
+  sha256 "ff12c624f1b2b1ad2780e81279d333ac07ab8f4b3c24b44f1fd095020cdcae01"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e4cb4e7cbb37ed48a46501c4c2a926df4a3d3b55fc9de16036179979ad31b45"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8757e9a0a15e0fd36198b259f3e57044c2a11d8f73474cac62f35af9637c315d"
   end
 
   depends_on "node"
