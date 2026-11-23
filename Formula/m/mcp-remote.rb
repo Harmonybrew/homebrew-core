@@ -6,7 +6,7 @@ class McpRemote < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e77100338167c63e33c88260eb169183b10ff72fefc632aab3a748b081360472"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a8e29664e087c8fc7a76a5979834eac76e96baa99231afd410318750ccceda8"
   end
 
   depends_on "node"
