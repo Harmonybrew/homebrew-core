@@ -1,13 +1,12 @@
 class Azurite < Formula
   desc "Lightweight server clone of Azure Storage that simulates it locally"
   homepage "https://github.com/Azure/Azurite"
-  url "https://registry.npmjs.org/azurite/-/azurite-3.37.0.tgz"
-  sha256 "991f93cbfd9006d61f8708a7ff78f4f76ce90ff8ee1dfb76ba47de2323170065"
+  url "https://registry.npmjs.org/azurite/-/azurite-3.38.0.tgz"
+  sha256 "2b5549bd7a53fa8550b6e9000a7cd60f9b7172efb490fce516560e446eabc181"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "de346de7a46502ddd2d7eaa3213cdf4a9f6f1ff881ec22bbbfd2685a5b8ec3f1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae18d0100b9363c3e6987fbe4ec3302869c73f9364a0a325ebf83290561b3e55"
   end
 
   depends_on "node"
