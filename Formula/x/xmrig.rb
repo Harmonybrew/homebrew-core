@@ -12,8 +12,7 @@ class Xmrig < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "26b511ac6a4ea481295390c84a048d78ebe5fe6d1da23960ad0162d149f3f5ff"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c70f9de74aab932eff24f682c8243a0e7870f218e02459553c973805269ff53a"
   end
 
   depends_on "cmake" => :build
