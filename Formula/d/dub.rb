@@ -18,7 +18,7 @@ class Dub < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b24e414fb9f0764cedb48a9366d18e434fbf405c6136867ee322bc8be45f10c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb87aadb1d0312dd7ee628bb8aa4fe5eb111e5bfec1df925db985e063e59eefb"
   end
 
   depends_on "ldc" => [:build, :test]
