@@ -6,6 +6,7 @@ class MariadbConnectorC < Formula
   mirror "https://fossies.org/linux/misc/mariadb-connector-c-3.4.11-src.tar.gz/"
   sha256 "521c0712e9291fa96558df9e2ff431376a3a79329f13751896b694cae12765b4"
   license "LGPL-2.1-or-later"
+  revision 1
   compatibility_version 1
   head "https://github.com/mariadb-corporation/mariadb-connector-c.git", branch: "3.4"
 
@@ -25,7 +26,7 @@ class MariadbConnectorC < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6f4e581716029d07ce8411420e05334edf7e99b3f0f96e5447001ec527d6b8ab"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a75ee50d86b7a16cb6ab3d3a6af7e246bbce1043d593c84f5e40b2d8d68fba6"
   end
 
   keg_only "it conflicts with mariadb"
