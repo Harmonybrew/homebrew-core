@@ -13,8 +13,7 @@ class Ripgrep < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a95fbd20c5d9dbf31e7f5ff064a431581e07dd36aa85633311f6416646045158"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e952ac5185b4fffb4a5ba7ff70f34d4cfb196310f1742d89a17d117df6573a40"
   end
 
   depends_on "asciidoctor" => :build
