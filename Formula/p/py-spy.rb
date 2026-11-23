@@ -7,7 +7,7 @@ class PySpy < Formula
   head "https://github.com/benfred/py-spy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "893846896a06fe32a753b383c0e937efbb89661cb703d23530af199081526f5d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b194048e2018bf79f839c111a8132929255dc184b67393df2d2dd88b28edc369"
   end
 
   depends_on "rust" => :build
