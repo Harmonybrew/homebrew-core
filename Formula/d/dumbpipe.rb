@@ -1,12 +1,12 @@
 class Dumbpipe < Formula
   desc "Unix pipes between devices"
   homepage "https://dumbpipe.dev"
-  url "https://github.com/n0-computer/dumbpipe/archive/refs/tags/v0.40.1.tar.gz"
-  sha256 "17bc0190772ff20a01e90d9cda6bf9a7695cfd50c0e1c3c6e146bdc8844ab62e"
+  url "https://github.com/n0-computer/dumbpipe/archive/refs/tags/v0.40.2.tar.gz"
+  sha256 "a70093278dc8742946c55a58825203ffea0f380969cc2ab50563bef378f75f13"
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ee99b64c1a74e41660479a36809264032bd7a0f58733d131e83f2d061ea95b8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d02c535c43bae3c5dae969800e7b58db349093985505145a33820dc2662485c8"
   end
 
   depends_on "rust" => :build
