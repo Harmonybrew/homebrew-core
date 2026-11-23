@@ -1,8 +1,8 @@
 class Luau < Formula
   desc "Fast, safe, gradually typed embeddable scripting language derived from Lua"
   homepage "https://luau.org"
-  url "https://github.com/luau-lang/luau/archive/refs/tags/0.747.tar.gz"
-  sha256 "2c72471f91c42af7f2c07cc4cc602b27c215346d491d7ab3d80da63050ad43f2"
+  url "https://github.com/luau-lang/luau/archive/refs/tags/0.748.tar.gz"
+  sha256 "810b13d1480a7a2efa66fe356d7e551d2ba3548823a69a4df5a6597f2beb35e5"
   license "MIT"
   version_scheme 1
   head "https://github.com/luau-lang/luau.git", branch: "master"
@@ -13,7 +13,7 @@ class Luau < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0db39efad354b4d7ef945a6ce9b08b184280dde4b17210529858e86e264d69ae"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e05d125e1adc36e5f84408e8d462fbfca289d9e0b462ef79cbbc3a8058a75b2d"
   end
 
   depends_on "cmake" => :build
