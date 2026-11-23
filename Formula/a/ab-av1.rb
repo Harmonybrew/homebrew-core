@@ -1,13 +1,13 @@
 class AbAv1 < Formula
   desc "AV1 re-encoding using ffmpeg, svt-av1 & vmaf"
   homepage "https://github.com/alexheretic/ab-av1"
-  url "https://github.com/alexheretic/ab-av1/archive/refs/tags/v0.11.7.tar.gz"
-  sha256 "7c464cec24a40889ebb73ae22c86ff169678cd13f6e3e89293725043daf5b2d2"
+  url "https://github.com/alexheretic/ab-av1/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "2117ebd7091f6d22423bbfbf24bfffa53178babc24ae984174ae20014bd8bf7e"
   license "MIT"
   head "https://github.com/alexheretic/ab-av1.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "71f37530b6c22a72f4d84a57add1eba1919bc92bf98e2ec33472de5cf1c23361"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe2ba6f722bd5e799b59d267ecfd510a45f6c1cbaaabdf7cab83ce83d560a88e"
   end
 
   depends_on "rust" => :build
