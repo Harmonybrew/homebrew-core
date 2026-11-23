@@ -1,8 +1,8 @@
 class Xmrig < Formula
   desc "Monero (XMR) CPU miner"
   homepage "https://xmrig.com/"
-  url "https://github.com/xmrig/xmrig/archive/refs/tags/v6.26.0.tar.gz"
-  sha256 "5005144e78571f26586410c2b2ede2b0c72afe22f97f1708ea24cfb253c3939b"
+  url "https://github.com/xmrig/xmrig/archive/refs/tags/v6.27.0.tar.gz"
+  sha256 "4cf0895edae1e32042c8c0103c4a9d1fa3b3a0bf8a81ce7733ad6539514b48f0"
   license "GPL-3.0-or-later"
   head "https://github.com/xmrig/xmrig.git", branch: "dev"
 
@@ -12,8 +12,7 @@ class Xmrig < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "26b511ac6a4ea481295390c84a048d78ebe5fe6d1da23960ad0162d149f3f5ff"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c70f9de74aab932eff24f682c8243a0e7870f218e02459553c973805269ff53a"
   end
 
   depends_on "cmake" => :build
