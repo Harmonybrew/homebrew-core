@@ -7,7 +7,7 @@ class CargoDeny < Formula
   head "https://github.com/EmbarkStudios/cargo-deny.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "88c567418c7a02a8da5a1ead006ef46970f98fb0b6592a4e133c012f14c4cc49"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e3385ca8cec8a2417e8906710dddd02d452f448080e842ad6dd98c7d6ac803d"
   end
 
   depends_on "pkgconf" => :build
