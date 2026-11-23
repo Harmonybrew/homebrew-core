@@ -1,8 +1,8 @@
 class Libmodplug < Formula
   desc "Library from the Modplug-XMMS project"
   homepage "https://modplug-xmms.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/modplug-xmms/libmodplug/0.8.9.0/libmodplug-0.8.9.0.tar.gz"
-  sha256 "457ca5a6c179656d66c01505c0d95fafaead4329b9dbaa0f997d00a3508ad9de"
+  url "https://downloads.sourceforge.net/project/modplug-xmms/libmodplug/0.8.9.2/libmodplug-0.8.9.2.tar.gz"
+  sha256 "e4d9cb46da78a639d6eadb4ff3ab955f68c3099579b5310af64b37091e28957e"
   license :public_domain
   compatibility_version 1
 
@@ -12,7 +12,7 @@ class Libmodplug < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b5fe8bc64e69c404d92eccc87797f5dd87ba38bb07f1a9c9da7dfb4ce3e56a55"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "58ada9ee0500b0907d1f9d8f84faa21d3bc9d66010672db2dbb76d0a1cf5ee8a"
   end
 
   resource "testmod", :test do
@@ -22,12 +22,7 @@ class Libmodplug < Formula
     sha256 "b869c3e70c66010eda066452791cc3f1536bd3ad0bc01b98924c79765b03ceb2"
   end
 
-  # Fix -flat_namespace being used on Big Sur and later.
-  patch do
-    url "https://raw.githubusercontent.com/Homebrew/homebrew-core/387bb81ddd33238404a43182d6daf36de73247e9/Patches/libtool/configure-big_sur.diff"
-
-    sha256 "35acd6aebc19843f1a2b3a63e880baceb0f5278ab1ace661e57a502d9d78c93c"
-  end
+  deny_network_access!
 
   def install
     system "./configure", "--disable-debug",
