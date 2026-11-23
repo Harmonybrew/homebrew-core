@@ -11,6 +11,10 @@ class SwiProlog < Formula
     regex(/href=.*?swipl[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "08bcd91c9aa5a016e9d3757b2953dadba70d3db3c158c6f3d6192ff1a56eda7d"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "berkeley-db@5" # keep berkeley-db < 6 to avoid AGPL incompatibility
