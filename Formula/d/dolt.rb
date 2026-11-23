@@ -13,7 +13,7 @@ class Dolt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cb8c5c8cc236d5bd632467412ff3c544e38aa5db561063e849d104bcef71cf82"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6be84cd06ee0b24204c007b0b7c803cc1986a75fbd9f94658f82bbf0a55839e"
   end
 
   depends_on "go" => :build
