@@ -6,7 +6,7 @@ class VimClassic < Formula
   license "Vim"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e71b6de1e47b36a0423951f7bd26f874b9291f5d6e49e99098ed70a5a34708de"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "918080032e8053c4031c2ced0372826b2f1327c316626b79b66596d653078889"
   end
 
   # Homebrew Ruby installs (4.x) currently cause a linker error with vim-classic,
