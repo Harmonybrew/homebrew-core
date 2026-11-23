@@ -12,8 +12,7 @@ class Cortex < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "de9af180783b91400352b1f7a5c17847bc54bb068a29f54669aad54592409f86"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5dc0afaacfb41f528cb29fe92af20403d8630c0fc2a09bb0eaabf69f8b08b7ae"
   end
 
   depends_on "go" => :build
