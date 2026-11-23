@@ -1,12 +1,12 @@
 class Nessie < Formula
   desc "Transactional Catalog for Data Lakes with Git-like semantics"
   homepage "https://projectnessie.org"
-  url "https://github.com/projectnessie/nessie/archive/refs/tags/nessie-0.110.0.tar.gz"
-  sha256 "ce25ee365697e8be771d5c46e6bab2c97a6e933f843e56d289a92cc08fcd6037"
+  url "https://github.com/projectnessie/nessie/archive/refs/tags/nessie-0.110.1.tar.gz"
+  sha256 "1c509dec4cbbeca5098e0f170082a1fad4111ffed007a489451f0c11701c2b86"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e278df9351f159045c989c9a5c337ea89011671cb7ab23bc76f6cb55fa2415a4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ce13054740e9d30beefaad13fd247e10f994b9420259e2ef504b8b67434eeab"
   end
 
   depends_on "gradle" => :build
