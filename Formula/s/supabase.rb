@@ -12,7 +12,7 @@ class Supabase < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e05d274f61d88c380674904a49868d82c9b4f1cb78763e16cd7d8b6602c9efae"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5cbd10caed28c4b9eba69eb72677facadd496c6af38146783fb4310ee9f3761"
   end
 
   depends_on "bun" => :build
