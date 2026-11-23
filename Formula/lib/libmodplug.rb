@@ -12,7 +12,7 @@ class Libmodplug < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b5fe8bc64e69c404d92eccc87797f5dd87ba38bb07f1a9c9da7dfb4ce3e56a55"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "58ada9ee0500b0907d1f9d8f84faa21d3bc9d66010672db2dbb76d0a1cf5ee8a"
   end
 
   resource "testmod", :test do
