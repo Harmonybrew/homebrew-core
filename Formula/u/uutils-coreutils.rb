@@ -12,7 +12,7 @@ class UutilsCoreutils < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3909a7240e2fda7838d9585b1eb881ac434d4969dcbb6971f4df8d386303a598"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d03d53ec0502eca1f0fcf76a1f8b66d46bd40e5ca344f3b31aee08323b8959ed"
   end
 
   depends_on "rust" => :build
