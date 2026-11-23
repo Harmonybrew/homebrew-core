@@ -1,13 +1,12 @@
 class Nbytes < Formula
   desc "Library of byte handling functions extracted from Node.js core"
   homepage "https://github.com/nodejs/nbytes"
-  url "https://github.com/nodejs/nbytes/archive/refs/tags/v0.1.4.tar.gz"
-  sha256 "67f4b8363f12abb64c07a0cecf2bf2dce7ab47b5f8b9fd2efdb852ea254c2d40"
+  url "https://github.com/nodejs/nbytes/archive/refs/tags/v0.1.5.tar.gz"
+  sha256 "5158c92a34b02f54778ae7367dab77cc02861c69f4d8cfd4eeed608d586ca900"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b7bbcff5962ed07bd9d5aa6fbcd7bc509ac04f23a5fbc02187993a829bd34d50"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a2a6c244ea5398940b856ec22b78e494c9a46db2ab5672b73ba07c9358c66e0"
   end
 
   depends_on "cmake" => :build
