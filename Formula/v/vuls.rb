@@ -12,7 +12,7 @@ class Vuls < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0deaed33cefa830856a0fd538b033eb247a83d31230d6e2c53f815e636529d31"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa532ebea2272c6c164670a1e8b23bb85450f76f56606ea492061193b8494af1"
   end
 
   depends_on "go" => :build
