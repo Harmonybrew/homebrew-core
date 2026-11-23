@@ -1,14 +1,13 @@
 class ManifestTool < Formula
   desc "Command-line tool to create and query container image manifest list/indexes"
   homepage "https://github.com/estesp/manifest-tool/"
-  url "https://github.com/estesp/manifest-tool/archive/refs/tags/v2.2.2.tar.gz"
-  sha256 "97a9535830d6cd9d382c1d9ebae01a64dcbb400c540086a738e0e5297904ae3b"
+  url "https://github.com/estesp/manifest-tool/archive/refs/tags/v2.2.3.tar.gz"
+  sha256 "20f3136b61614bb72b4b95342644e78345a544091dc5ae660d0237ecebc102ff"
   license "Apache-2.0"
   head "https://github.com/estesp/manifest-tool.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c554972df1155421b090ea351ee566fa9e452f966220fe1be824f884376e41b3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd0decc8ce80817ae6cd49551c5adc86382140a8fc3074176cdded4e40c62ea2"
   end
 
   depends_on "go" => :build
