@@ -11,7 +11,7 @@ class Jags < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4001e788af3ed31e3a7f18c8dc31b13584927b2f02c0409be37ca0ec414a8d6c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a321a421112a06fff3aa37c8724ba89d6ce7d176eadfc6679e302dae33df345"
   end
 
   if OS.ohos?
