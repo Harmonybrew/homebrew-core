@@ -7,7 +7,7 @@ class Kuttl < Formula
   head "https://github.com/kudobuilder/kuttl.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7fecdb6f14284bf94ca1f6352cdcf17314926ab9dd35362be43b5ef8ee6b5ac6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "323aaf74a0dd7403e6ae225980b9c7d9fa9d4cbc424b937d41a8b35dd4d17c2b"
   end
 
   depends_on "go" => :build
