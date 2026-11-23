@@ -11,7 +11,7 @@ class Armadillo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3adc74faf412f5a020d0a0a3085af9ad165e78c3934da2470652f6c68a94263"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c133f05f69cb56f26d2589f7a3ce74d1721ccc84c84a1744cffa8d091d2bb08f"
   end
 
   depends_on "cmake" => :build
