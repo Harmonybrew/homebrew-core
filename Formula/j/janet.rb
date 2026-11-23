@@ -7,7 +7,7 @@ class Janet < Formula
   head "https://github.com/janet-lang/janet.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe48a9ff7f3bb93682e875ee8dff3a132ee934e5e41b247591532060213b3578"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0afd2d21c3b70f39d5301a6a4451ec547b094bf26ed450274055bff484c0273"
   end
 
   resource "jpm" do
