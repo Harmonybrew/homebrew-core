@@ -12,7 +12,7 @@ class Ipsw < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "525052ff9c7d7b8b97f87ff40a56530925d98a7485f0972dffc694b9e049aeaf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7641e67e887d1288d887ff7f9bec7fb494a05c064fd1aff07031d0c3a3087c34"
   end
 
   depends_on "go" => :build
