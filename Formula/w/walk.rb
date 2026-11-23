@@ -6,7 +6,7 @@ class Walk < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e7bd195299c0877a7cbccdd9c6812675aa9c15b5aca252652c9785b35b09242"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d45c26faae3c09776193a37b45b2014c6323523234dc93ad527e4146fbdcfdd"
   end
 
   depends_on "go" => :build
