@@ -1,10 +1,9 @@
 class Lerna < Formula
   desc "Tool for managing JavaScript projects with multiple packages"
   homepage "https://lerna.js.org"
-  url "https://registry.npmjs.org/lerna/-/lerna-10.1.1.tgz"
-  sha256 "ffa7bfd387c52f8e22d367dbcc91da4d873a814e02f42a01381e35279967b4ea"
+  url "https://registry.npmjs.org/lerna/-/lerna-10.1.3.tgz"
+  sha256 "2ab0a784ddb4f70b2d8f4c1901fd564b3c3c5c3f872588a8a3c2fe3ad1dcd6d3"
   license "MIT"
-  revision 1
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "8c0b58955a4ebd4cc0f59b7e4e703e148fe3f6d24fd203ecda840d709d1edf63"
@@ -14,13 +13,13 @@ class Lerna < Formula
 
   def install
     if OS.ohos?
-      # Pin nx to 23.1.1: nx 23.2.x (resolved by lerna's ">=23.1.0 < 24.0.0"
-      # range since 2026-09-02) hangs the CLI after init completes (WASM
-      # worker lifecycle regression), breaking brew test with a timeout.
-      # 23.1.1 is the version the official 2026-08-21 CI build
-      # (harmonybrew-ci-17302) installed and passed with.
-      inreplace "package.json", '"@nx/devkit": ">=23.1.0 < 24.0.0"', '"@nx/devkit": "23.1.1"'
-      inreplace "package.json", '"nx": ">=23.1.0 < 24.0.0"', '"nx": "23.1.1"'
+      # Pin nx to 23.1.1: nx 23.2.x+ (resolved by lerna's ">=23.1.0 < 25.0.0"
+      # range) hangs the CLI after init completes (WASM worker lifecycle
+      # regression), breaking brew test with a timeout. 23.1.1 is the version
+      # the official 2026-08-21 CI build (harmonybrew-ci-17302) installed and
+      # passed with.
+      inreplace "package.json", '"@nx/devkit": ">=23.1.0 < 25.0.0"', '"@nx/devkit": "23.1.1"'
+      inreplace "package.json", '"nx": ">=23.1.0 < 25.0.0"', '"nx": "23.1.1"'
     end
 
     system "npm", "install", *std_npm_args
@@ -33,9 +32,11 @@ class Lerna < Formula
       # ancestor of cwd so the WASM fallback works on OpenHarmony.
       # NOTE: locate nx dynamically since the pin above may cause npm to
       # hoist it to the top-level node_modules instead of nesting it.
+      nx_native = Dir[libexec/"lib/node_modules/**/nx/dist/src/native"].first
+      odie "Could not find the nx WASI loader under #{libexec}!" if nx_native.nil?
+
       patch_dir = File.expand_path("../../Patches/lerna", __dir__)
-      wasi_dir = Dir[libexec/"lib/node_modules/**/nx/dist/src/native"].map(&:to_s).first
-      system "patch", "-p1", "-d", wasi_dir, "-i", "#{patch_dir}/0001-nx-wasi-preopen-accessible-root.patch"
+      system "patch", "-p1", "-d", nx_native, "-i", "#{patch_dir}/0001-nx-wasi-preopen-accessible-root.patch"
     end
   end
 
