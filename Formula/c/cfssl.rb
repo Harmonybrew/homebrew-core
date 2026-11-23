@@ -1,13 +1,13 @@
 class Cfssl < Formula
   desc "CloudFlare's PKI toolkit"
   homepage "https://cfssl.org/"
-  url "https://github.com/cloudflare/cfssl/archive/refs/tags/v1.7.1.tar.gz"
-  sha256 "6eb828923ad1e43efacab8dde17d86bf05c17ab97c072114a5f17d0184d55a92"
+  url "https://github.com/cloudflare/cfssl/archive/refs/tags/v1.7.2.tar.gz"
+  sha256 "2f11682791c7d86fb24bfe1eb2a074a0a03bb8c7ad544da0daa12e43b747daa8"
   license "BSD-2-Clause"
   head "https://github.com/cloudflare/cfssl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ea729fce59e09fc2a184cce2a10f4669ffa4de2b05e4c1722a1de5d2b16d102"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d88f80c4ac3d6d04e884c521c9cb6274af1a14e88bce8e90af0d9efdd3b569b"
   end
 
   depends_on "go" => :build
