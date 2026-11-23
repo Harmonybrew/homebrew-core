@@ -1,10 +1,20 @@
 class DeepseekHarness < Formula
   desc "Open-source agent harness developed by DeepSeek AI"
   homepage "https://github.com/deepseek-ai/deepseek-harness"
-  url "https://github.com/deepseek-ai/deepseek-harness/archive/refs/tags/dsh-v0.2.2-rc.2.tar.gz"
-  sha256 "d376fe64ec4b7c9b5837fb1155ed3a48e7e0e5f5b0aae0b91d9fb836daa8c20e"
+  url "https://github.com/deepseek-ai/deepseek-harness/archive/refs/tags/dsh-v0.2.2-rc.5.tar.gz"
+  sha256 "4e24e132a9fc267d5cdc5724525873db2575680e073fd2db4519b92553614215"
   license "MIT"
-  revision 1
+
+  # npm `next` carries the rc line while `latest` may lag behind it, so read the
+  # published version list and take the newest entry instead of trusting a
+  # dist-tag. alpha/beta builds are filtered out because this formula tracks the
+  # rc line.
+  livecheck do
+    url "https://registry.npmjs.org/@deepseek-ai/dsh"
+    strategy :json do |json|
+      json["versions"].keys.grep_v(/-(?:alpha|beta|dev)\./i)
+    end
+  end
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "2478f70e2cf68f5baf9093dbeaedb47285e528ff449bab53254fd10dd7541943"
