@@ -7,7 +7,7 @@ class Vvdec < Formula
   head "https://github.com/fraunhoferhhi/vvdec.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6bb2728ee0cdf4ae026d09c5659f08342207b78f59d409bfb119c2784eb79620"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3ef49e6ac6e82931f49a3a8fb3be592f1bc90c7b85b470f9a29161299e4f833"
   end
 
   depends_on "cmake" => :build
