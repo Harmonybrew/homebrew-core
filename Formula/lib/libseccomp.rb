@@ -12,7 +12,7 @@ class Libseccomp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdb07e77bae3ebaa5baf762392a7534b7655434f10501013933477710eadf0e8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b94ff828b9dd744e698d61ccba0cf38dd3d6fe830f189595f5381757c234f6a0"
   end
 
   head do
