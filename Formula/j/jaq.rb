@@ -1,8 +1,8 @@
 class Jaq < Formula
   desc "JQ clone focussed on correctness, speed, and simplicity"
   homepage "https://github.com/01mf02/jaq"
-  url "https://github.com/01mf02/jaq/archive/refs/tags/v3.1.2.tar.gz"
-  sha256 "54ac66fac30a1d28c54f19716215cf4256877c69964c1c0150c3976bde618b93"
+  url "https://github.com/01mf02/jaq/archive/refs/tags/v3.2.0.tar.gz"
+  sha256 "5478dd880f98abe4fdf13e7c38289aaa98b25e063ba40e8b9e69b22e2dc64ce7"
   license "MIT"
   head "https://github.com/01mf02/jaq.git", branch: "main"
 
@@ -17,36 +17,11 @@ class Jaq < Formula
 
   depends_on "rust" => :build
 
-  if OS.ohos?
-    # jaq's readline dependency pulls in nix 0.27.1. nix assumes a glibc-style
-    # libc whenever target_env is not "musl", but OHOS uses a musl-derived libc
-    # with target_env "ohos", so backport the musl code paths for OHOS.
-    resource "nix" do
-      url "https://static.crates.io/crates/nix/nix-0.27.1.crate"
-      sha256 "2eb04e9c688eff1c89d72b407f168cf79bb9e867a9d3323ed6c01519eb9cc053"
-
-      patch do
-        file "Patches/jaq/0001-ohos-nix-musl-compat.patch"
-      end
-    end
-  end
-
   conflicts_with "json2tsv", because: "both install `jaq` binaries"
 
   deny_network_access!
 
   def fetch
-    if OS.ohos?
-      # Mount the patched nix crate as a path source, then refresh Cargo.lock
-      # while network access is still permitted; the build itself is offline.
-      resource("nix").stage { (buildpath/"vendor/nix").install Dir["*"] }
-      File.write(buildpath/"Cargo.toml", <<~EOS, mode: "a")
-        [patch.crates-io]
-        nix = { path = "vendor/nix" }
-      EOS
-      system "cargo", "update", "--package", "nix@0.27.1", "--precise", "0.27.1"
-    end
-
     system "cargo", "fetch", *std_cargo_fetch_args
   end
 
