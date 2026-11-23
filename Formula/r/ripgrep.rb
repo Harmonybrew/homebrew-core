@@ -1,10 +1,9 @@
 class Ripgrep < Formula
   desc "Search tool like grep and The Silver Searcher"
   homepage "https://github.com/BurntSushi/ripgrep"
-  url "https://github.com/BurntSushi/ripgrep/archive/refs/tags/15.2.0.tar.gz"
-  sha256 "7605249d3eb0d5f170e3414498e3344e26b1e7a147aec518b57090b80036a562"
+  url "https://github.com/BurntSushi/ripgrep/archive/refs/tags/16.0.0.tar.gz"
+  sha256 "17e7a1a0db80ed9618a0963c7ae4aecb8fce25c70cf7ebed514daf2b38a0d153"
   license "Unlicense"
-  revision 1
   compatibility_version 1
   head "https://github.com/BurntSushi/ripgrep.git", branch: "master"
 
@@ -14,8 +13,7 @@ class Ripgrep < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a95fbd20c5d9dbf31e7f5ff064a431581e07dd36aa85633311f6416646045158"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e952ac5185b4fffb4a5ba7ff70f34d4cfb196310f1742d89a17d117df6573a40"
   end
 
   depends_on "asciidoctor" => :build
