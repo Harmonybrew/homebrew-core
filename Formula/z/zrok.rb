@@ -1,14 +1,14 @@
 class Zrok < Formula
   desc "Geo-scale, next-generation sharing platform built on top of OpenZiti"
   homepage "https://zrok.io"
-  url "https://github.com/openziti/zrok/releases/download/v2.0.10/source-v2.0.10.tar.gz"
-  sha256 "d0424960543227c2323106a7cd464d8a262b68dd233e4117a998f87463d18d81"
+  url "https://github.com/openziti/zrok/releases/download/v2.0.11/source-v2.0.11.tar.gz"
+  sha256 "e635462229fcb8be6710f4858e290367ebec279a54f5cdd6832cd398f745b61e"
   # The main license is Apache-2.0. ACKNOWLEDGEMENTS.md lists licenses for parts of code
   license all_of: ["Apache-2.0", "BSD-3-Clause", "MIT"]
   head "https://github.com/openziti/zrok.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "635397cc8320dd32dd2675966fd7b0dd9fa508729b0074daac705d5209cdd201"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba0797861054fe912fb4d1dc8f3da0e8b6202fdb59131d56f4f3d5158ec542b8"
   end
 
   depends_on "go" => :build
