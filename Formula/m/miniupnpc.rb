@@ -1,9 +1,9 @@
 class Miniupnpc < Formula
   desc "UPnP IGD client library and daemon"
   homepage "http://miniupnp.free.fr/"
-  url "https://miniupnp.tuxfamily.org/files/download.php?file=miniupnpc-2.3.3.tar.gz"
-  mirror "http://miniupnp.free.fr/files/miniupnpc-2.3.3.tar.gz"
-  sha256 "d52a0afa614ad6c088cc9ddff1ae7d29c8c595ac5fdd321170a05f41e634bd1a"
+  url "https://miniupnp.tuxfamily.org/files/download.php?file=miniupnpc-2.3.5.tar.gz"
+  mirror "http://miniupnp.free.fr/files/miniupnpc-2.3.5.tar.gz"
+  sha256 "b9a1e57233216c5f62572de6d628e73e910f50cdb71e9c0eb89b169ce154d256"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/miniupnp/miniupnp.git", branch: "master"
@@ -16,8 +16,7 @@ class Miniupnpc < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb77e686428df62427ce3868db56aa4ee4b3db1f5ed158c587ddb19eb3bd6b8e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "39ed05315f61d8c36a548dd3588dcab8b64a5881a19355539a7ce2885be758aa"
   end
 
   deny_network_access!
