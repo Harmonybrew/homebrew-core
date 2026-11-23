@@ -1,9 +1,10 @@
 class Bitwuzla < Formula
   desc "SMT solver for bit-vectors, floating-points, arrays and uninterpreted functions"
   homepage "https://bitwuzla.github.io"
-  url "https://github.com/bitwuzla/bitwuzla/archive/refs/tags/0.9.1.tar.gz"
-  sha256 "42707f38900a20bb18108e426ba667560d1fd2ccce0d4f75aa60439b546488b4"
+  url "https://github.com/bitwuzla/bitwuzla/archive/refs/tags/0.10.0.tar.gz"
+  sha256 "5f4309dfe3e7d716889fa113e7a48a3b4e33efc95348b3cafb036f10e8d17e1d"
   license "MIT"
+  compatibility_version 2
 
   livecheck do
     url :stable
@@ -11,7 +12,7 @@ class Bitwuzla < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "adcb4e2a9c9e6917a8e18abdb9e2ca65f46b6e180a484239666078b4fbaf30bd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86125cb3f7d63649197a1635b4db4f5223b663604c7eb91d16562bd4eed8df17"
   end
 
   depends_on "meson" => :build
@@ -19,6 +20,19 @@ class Bitwuzla < Formula
   depends_on "pkgconf" => :build
   depends_on "gmp"
   depends_on "mpfr"
+
+  deny_network_access!
+
+  def fetch
+    system "meson", "subprojects", "download", "cadical", "symfpu"
+  end
+
+  if OS.ohos?
+    # The OHOS SDK's libc++ 15 does not implement std::ranges::count.
+    patch do
+      file "Patches/bitwuzla/0001-ohos-libcxx-ranges-count.patch"
+    end
+  end
 
   def install
     # Not compatible with brew cadical (>= 3)

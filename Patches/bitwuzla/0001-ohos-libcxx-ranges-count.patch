@@ -1,0 +1,14 @@
+diff --git a/src/bitblast/bitblaster.h b/src/bitblast/bitblaster.h
+--- a/src/bitblast/bitblaster.h
++++ b/src/bitblast/bitblaster.h
+@@ -350,8 +350,8 @@
+     // mul_helper() emits one accumulate row per bit of its second operand that
+     // is not statically false, so the operand with more false bits goes there.
+     T false_bit = d_bit_mgr.mk_false();
+-    auto fa     = std::ranges::count(a, false_bit);
+-    auto fb     = std::ranges::count(b, false_bit);
++    auto fa     = std::count(a.begin(), a.end(), false_bit);
++    auto fb     = std::count(b.begin(), b.end(), false_bit);
+     if (fa != fb)
+     {
+       return fa > fb ? mul_helper(b, a) : mul_helper(a, b);
