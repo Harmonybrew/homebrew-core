@@ -1,8 +1,8 @@
 class Zizmor < Formula
   desc "Find security issues in GitHub Actions setups"
   homepage "https://docs.zizmor.sh/"
-  url "https://github.com/zizmorcore/zizmor/archive/refs/tags/v1.32.0.tar.gz"
-  sha256 "8f4ebf26fef5920c0d133925a162dd4e772c088bdbb7a4971bbd589ebf572c47"
+  url "https://github.com/zizmorcore/zizmor/archive/refs/tags/v1.33.1.tar.gz"
+  sha256 "a31b5fe6252d58fac123731de4690bad14740ef61fc98689c4e9c91ce87b5a2c"
   license "MIT"
   head "https://github.com/zizmorcore/zizmor.git", branch: "main"
 
