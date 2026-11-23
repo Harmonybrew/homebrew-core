@@ -1,12 +1,12 @@
 class Netwatch < Formula
   desc "Cross-platform realtime network diagnostics TUI"
   homepage "https://www.netwatchlabs.com/labs/netwatch"
-  url "https://github.com/matthart1983/netwatch/archive/refs/tags/v0.40.0.tar.gz"
-  sha256 "f72a0d41530f86f81a18f719b59115fd3a995e211eadda35685f68ceba469164"
+  url "https://github.com/matthart1983/netwatch/archive/refs/tags/v0.40.1.tar.gz"
+  sha256 "0a8cccd31d1ffff41f6ab832731e4de02885078d8475750fd1a9baafb894d727"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e34a7acfc8ba222218c94b3e1459b00e12b4e2259045fa64a7ff0ff8f28623f6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f960df9c7deb3a1fa544daa95ffd43ebc51ea6b961dd72599f3c3d3413149a97"
   end
 
   depends_on "rust" => :build
@@ -63,8 +63,8 @@ class Netwatch < Formula
     end
 
     screenlog = (testpath/"screenlog.ansi").binread
-    assert_match "topology", screenlog
+    assert_match "topo", screenlog
     # match text in help dialog
-    assert_match "DASHBOARD", screenlog
+    assert_match "Toggle this help overlay", screenlog
   end
 end
