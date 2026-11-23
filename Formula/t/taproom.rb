@@ -5,12 +5,12 @@ class Taproom < Formula
   head "https://github.com/hzqtc/taproom.git", branch: "main"
 
   stable do
-    url "https://github.com/hzqtc/taproom/archive/refs/tags/v0.7.1.tar.gz"
-    sha256 "66c8c6ab96f08382b95c3f8bebae15915c0bc1678bcecb4811cdab6f21063e31"
+    url "https://github.com/hzqtc/taproom/archive/refs/tags/v0.7.2.tar.gz"
+    sha256 "626329f1bdcd3e982c690a90e1147fc995584c69583f20ba7dfb6cc72419760e"
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "171849a8b37837a08dc9ec097245a3554c8bcd5a04784e95c05c547dfe5d957e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d79c5e1d53c77711feb922d7f2c63105a8a8af4d7e5a64c6f74ba0fa5bfe140d"
   end
 
   depends_on "go" => :build
