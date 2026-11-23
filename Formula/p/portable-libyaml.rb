@@ -3,8 +3,8 @@ require File.expand_path("../../Abstract/portable-formula", __dir__)
 class PortableLibyaml < PortableFormula
   desc "YAML Parser"
   homepage "https://github.com/yaml/libyaml"
-  url "https://github.com/yaml/libyaml/releases/download/0.2.5/yaml-0.2.5.tar.gz"
-  sha256 "c642ae9b75fee120b2d96c712538bd2cf283228d2337df2cf2988e3c02678ef4"
+  url "https://github.com/yaml/libyaml/releases/download/0.2.6/yaml-0.2.6.tar.gz"
+  sha256 "43b393a117bd4fe39812fddc94e3d654359a3ae05653dcf0110a1122d1747e61"
   license "MIT"
 
   livecheck do
@@ -12,8 +12,7 @@ class PortableLibyaml < PortableFormula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "184da0941bc998a4087a6ca792348bb43be2e544119194f1dfc3c9b7ee94bffe"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cb7ea21d3e819774595fa92c9f8dddf70a497ff81f13eae22ab291020de63cbc"
   end
 
   def install
