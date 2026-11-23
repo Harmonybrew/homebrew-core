@@ -1,14 +1,14 @@
 class GitDelta < Formula
   desc "Syntax-highlighting pager for git and diff output"
   homepage "https://dandavison.github.io/delta/"
-  url "https://github.com/dandavison/delta/archive/refs/tags/0.20.1.tar.gz"
-  sha256 "d9d502396e3595ee8fd926f1ed2e54ac9935baabd3569a3753efab36304f90fa"
+  url "https://github.com/dandavison/delta/archive/refs/tags/0.21.1.tar.gz"
+  sha256 "2fc82657d692dec135fce408b3f20c9ab6c23198ed35a983e79a04c5fb133f04"
   license "MIT"
   compatibility_version 1
   head "https://github.com/dandavison/delta.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "67e41cb263a4f4fdd72f9bb54af1eec17ddc782e09170efa6cf4aafe19b4b3a1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f542bc39200880304079c2d6ab45de94998f658c3e3f1f6e291b643b48c1f18"
   end
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
@@ -23,13 +23,17 @@ class GitDelta < Formula
 
   if OS.ohos?
     # OHOS uses target_env "ohos", which nix 0.27 (pulled in by ctrlc 3.4)
-    # does not recognize. Use the newer ctrlc/nix releases with OHOS support.
+    # does not recognize. Raise the ctrlc requirement, then let Cargo
+    # regenerate the lock with nix 0.32, which supports OHOS.
     patch do
       file "Patches/git-delta/0001-ohos-use-nix-with-ohos-support.patch"
     end
   end
 
   def fetch
+    if OS.ohos?
+      system "cargo", "update", "--package", "ctrlc", "--precise", "3.5.3"
+    end
     system "cargo", "fetch", *std_cargo_fetch_args
   end
 
