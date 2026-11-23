@@ -7,7 +7,7 @@ class Rtk < Formula
   head "https://github.com/rtk-ai/rtk.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1eda0d5b014acc789c106934173fd253f5da77fdf85f48c80688bb7503966159"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "77ed3066d48bbd107117c4ca7ce239c090cdd4e36ac2dc4db5699e39daa52f8b"
   end
 
   depends_on "rust" => :build
