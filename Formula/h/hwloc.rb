@@ -1,8 +1,8 @@
 class Hwloc < Formula
   desc "Portable abstraction of the hierarchical topology of modern architectures"
   homepage "https://www.open-mpi.org/projects/hwloc/"
-  url "https://download.open-mpi.org/release/hwloc/v2.15/hwloc-2.15.0.tar.bz2"
-  sha256 "0084b926fff9a960ddbf175654db39054ed60afbb830d2039d8a60686ca06a7f"
+  url "https://download.open-mpi.org/release/hwloc/v2.16/hwloc-2.16.0.tar.bz2"
+  sha256 "ad05eb466b915a4f0e0228173d7e09974ac38760c38d5b6f060254c050fca12d"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -12,7 +12,7 @@ class Hwloc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "07b3051d2175c87b72074135a2e979af11287416d3d14b4645afcd851bacb4aa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f3a9a12b389b2c840dd2e40e462550a1db608e285e2ceb439652df6c47eb91a"
   end
 
   head do
