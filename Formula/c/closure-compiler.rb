@@ -11,7 +11,7 @@ class ClosureCompiler < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c728c01d4cadeb49b68867bf225130ab115d0cb6be8347a384adfac0aac68691"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5913afb25d7ce583a20f019764714da633297bc9d57637eb3e518490fa7d63e0"
   end
 
   depends_on "openjdk"
