@@ -7,7 +7,7 @@ class Vnu < Formula
   version_scheme 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "45bc1bce3412c2ba260a8b426dc320dad49d432df3a4f62e6449a178ef51e147"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "08d1bd07661a1934aad74ac17cb41d1bb5ea5ad57af1e5b5ebd82857ad5a9a7e"
   end
 
   depends_on "openjdk"
