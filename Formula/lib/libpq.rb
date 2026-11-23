@@ -12,7 +12,7 @@ class Libpq < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ee086f7c2ef317ca00b48cf004370cb49cf8c05bf65872091c1ea1cc7c7e934"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d8e763a97eb13459bb8b215628899c9ce2d79253ed0a02d9de43b19cc8ae579"
   end
 
   keg_only "it conflicts with PostgreSQL"
