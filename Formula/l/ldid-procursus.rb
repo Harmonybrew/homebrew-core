@@ -17,6 +17,10 @@ class LdidProcursus < Formula
     regex(/^v?(\d+(?:\.\d+)+-procursus\d+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7633e695ceb935edf67085e8150682ae8f22134b1b696a7154651017f4546062"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "libplist"
   depends_on "openssl@3"
