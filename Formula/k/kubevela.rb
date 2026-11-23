@@ -2,13 +2,13 @@ class Kubevela < Formula
   desc "Application Platform based on Kubernetes and Open Application Model"
   homepage "https://kubevela.io"
   url "https://github.com/kubevela/kubevela.git",
-      tag:      "v1.11.1",
-      revision: "6552be81df471e35a612a5a0b3f38e5d6f944b02"
+      tag:      "v1.11.2",
+      revision: "6b09de2813dd9909b39ae8b0820768e194bf4da2"
   license "Apache-2.0"
   head "https://github.com/kubevela/kubevela.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2fb02ce46f078306670364f830c6b135335266f7d274f534a3963ca9b584338"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a15306350182c4491ee2e7bab3e88e781f0e3db139de7f6458f0898b583622b"
   end
 
   depends_on "go" => :build
