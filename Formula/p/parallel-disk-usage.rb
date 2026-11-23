@@ -1,13 +1,13 @@
 class ParallelDiskUsage < Formula
   desc "Highly parallelized, blazing fast directory tree analyzer"
   homepage "https://github.com/KSXGitHub/parallel-disk-usage"
-  url "https://github.com/KSXGitHub/parallel-disk-usage/archive/refs/tags/0.24.0.tar.gz"
-  sha256 "3250ede56826cc268c8fb05db8ce345204ec79ce541cd339ffdad9747c2b853c"
+  url "https://github.com/KSXGitHub/parallel-disk-usage/archive/refs/tags/0.24.1.tar.gz"
+  sha256 "cb2c84ca8c98124890cfabf10e48ce6ff5219f240d2f3b6ea8d58d2791c295a3"
   license "Apache-2.0"
   head "https://github.com/KSXGitHub/parallel-disk-usage.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fbc246290f8e69b0c037a8c03dbfa80354465920ab029c52e83e9f35a9bfa7a6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2475da1ff0bcee9ee2efbfb7084e8e86e3b69f293ff45b171196605300129485"
   end
 
   depends_on "rust" => :build
