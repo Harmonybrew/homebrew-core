@@ -1,12 +1,12 @@
 class AngularCli < Formula
   desc "CLI tool for Angular"
   homepage "https://angular.dev/cli/"
-  url "https://registry.npmjs.org/@angular/cli/-/cli-22.2.7.tgz"
-  sha256 "f77fef613d5afac2d68b5a0f80153655b58b07d6cc8c4f21f2682e5f57b9950b"
+  url "https://registry.npmjs.org/@angular/cli/-/cli-22.3.0.tgz"
+  sha256 "cb7eb35f2aa5242e5e161c5a906eaf2f72dd78423d3dcff1b564ef8a23646336"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ffacc94e86337a317ac361b6a54a926b4505c97ca0b75750c7ec77372be29d31"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8975cf66650d058a399220039cc892e6ac29cfe0f52c4d593a0c6327cf6df5fc"
   end
 
   depends_on "node"
