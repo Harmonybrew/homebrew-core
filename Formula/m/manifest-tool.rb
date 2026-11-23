@@ -7,8 +7,7 @@ class ManifestTool < Formula
   head "https://github.com/estesp/manifest-tool.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c554972df1155421b090ea351ee566fa9e452f966220fe1be824f884376e41b3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd0decc8ce80817ae6cd49551c5adc86382140a8fc3074176cdded4e40c62ea2"
   end
 
   depends_on "go" => :build
