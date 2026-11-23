@@ -1,14 +1,13 @@
 class DockerLanguageServer < Formula
   desc "Language server for Dockerfiles, Compose files, and Bake files"
   homepage "https://www.docker.com"
-  url "https://github.com/docker/docker-language-server/archive/refs/tags/v0.20.1.tar.gz"
-  sha256 "df94194ce63f0a1217944c72b941a842101aee7b7dd16018d71818d070d146a8"
+  url "https://github.com/docker/docker-language-server/archive/refs/tags/v0.20.2.tar.gz"
+  sha256 "f5dc558745a7a7324fd496a613f2ff3ada179f94499cbd3427d18f5c08d9d31f"
   license "Apache-2.0"
   head "https://github.com/docker/docker-language-server.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6f1d5b6f15e779ffd61bf86315ca6b0c269241a5ccb1bebfaa32aaf10344373"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f6c76abad6f356be643fe92cd2adb225148e9233d7228fde7d18031f9a08fc8"
   end
 
   depends_on "go" => :build
