@@ -7,8 +7,7 @@ class Resticprofile < Formula
   head "https://github.com/creativeprojects/resticprofile.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e5fc03275fb9cc0ffa134821040dea10409e518b272ec7d6e7911ffe990a197"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d90203a052d355479d0072f1c40ce4d4226a28fd39edb04cf7ee82e60a42dbc6"
   end
 
   depends_on "go" => :build
