@@ -12,7 +12,7 @@ class Opencode < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "35b38ffd827e9cf0c7a8593b828b6e254863b6342fbf47006e56fc8c56696bf0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "94770a52707e58525bed8991f22de279a2edf260ab3c0452f6bd46a0f79efee9"
   end
 
   depends_on "bun" => :build
