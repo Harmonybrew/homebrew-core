@@ -1,13 +1,13 @@
 class Libnfs < Formula
   desc "C client library for NFS"
   homepage "https://github.com/sahlberg/libnfs"
-  url "https://github.com/sahlberg/libnfs/archive/refs/tags/libnfs-8.0.1.tar.gz"
-  sha256 "03653086471ceddd846077151adc6fda9ebc47118010a196e27f4f2e3e5e32f0"
+  url "https://github.com/sahlberg/libnfs/archive/refs/tags/libnfs-8.1.0.tar.gz"
+  sha256 "7a8c39bed7678b84ac0ab4607b64b5ce44e14c1bbe463cc072314ff4e75754ae"
   license "LGPL-2.1-or-later"
   compatibility_version 5
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e45d01905bd87121c95afb86da6016676ae641f6578fd288ed081f3b9f0798b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d8302beec1ef8d87e8ac9fbed761f4444bd130683da57bbd71ca6c4c173a56c"
   end
 
   depends_on "cmake" => :build
