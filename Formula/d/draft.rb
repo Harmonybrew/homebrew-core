@@ -1,13 +1,13 @@
 class Draft < Formula
   desc "Day 0 tool for getting your app on Kubernetes fast"
   homepage "https://github.com/Azure/draft"
-  url "https://github.com/Azure/draft/archive/refs/tags/v0.17.17.tar.gz"
-  sha256 "02417432eaa374505829ea2e8d80655f5555436a5f3b737dca1fa19a8e570026"
+  url "https://github.com/Azure/draft/archive/refs/tags/v0.17.18.tar.gz"
+  sha256 "3dcec7ae0e5abf39cde7623fbf2ab392f02b08107516f22bc669b6ba3e8031ee"
   license "MIT"
   head "https://github.com/Azure/draft.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "884f3e7739d449d50be2c58773a5ccdcda621801d77487e06e7e6f9f891f7ddc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "04d44c1d5ce09b0c7380f17de92b135b207f20af1fba2883d0135114fe76f8e1"
   end
 
   depends_on "go" => :build
