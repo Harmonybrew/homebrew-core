@@ -1,8 +1,8 @@
 class Superfile < Formula
   desc "Modern and pretty fancy file manager for the terminal"
   homepage "https://superfile.dev/"
-  url "https://github.com/yorukot/superfile/archive/refs/tags/v1.6.0.tar.gz"
-  sha256 "7340ce9e3e7db401164310dd5d2d1dfa3ccf76118ac49d192b0fac2a292c5b0d"
+  url "https://github.com/yorukot/superfile/archive/refs/tags/v1.6.1.tar.gz"
+  sha256 "cdca43cebee4b302104274084d67de31e244b4add39a247a76ab2ae3b255e7d6"
   license "MIT"
 
   # Upstream creates releases that use a stable tag (e.g., `v1.2.3`) but are
@@ -14,8 +14,7 @@ class Superfile < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0127267f840fa559b37db7918e0e27651f2dc353a86058728896ff83e9b5d6ad"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8edba8c51acd30addb8aeceafd0b20284f94c35fb3cab7476d5f07074b222144"
   end
 
   depends_on "go" => :build
