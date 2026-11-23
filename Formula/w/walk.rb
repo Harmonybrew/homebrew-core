@@ -1,12 +1,12 @@
 class Walk < Formula
   desc "Terminal navigator"
   homepage "https://github.com/antonmedv/walk"
-  url "https://github.com/antonmedv/walk/archive/refs/tags/v1.13.0.tar.gz"
-  sha256 "9f62377438908757fcb2210bd08bf346391858f21d0ef664d7998abf635880cb"
+  url "https://github.com/antonmedv/walk/archive/refs/tags/v1.14.0.tar.gz"
+  sha256 "1d611d683c6764de089971e838dd8462dc1d6e63b3faf1a8f8d2a144d7264a3e"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e7bd195299c0877a7cbccdd9c6812675aa9c15b5aca252652c9785b35b09242"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d45c26faae3c09776193a37b45b2014c6323523234dc93ad527e4146fbdcfdd"
   end
 
   depends_on "go" => :build
