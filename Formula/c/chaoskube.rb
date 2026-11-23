@@ -1,8 +1,8 @@
 class Chaoskube < Formula
   desc "Periodically kills random pods in your Kubernetes cluster"
   homepage "https://github.com/linki/chaoskube"
-  url "https://github.com/linki/chaoskube/archive/refs/tags/v0.39.1.tar.gz"
-  sha256 "2228937790850075ca424bbfa221172fc0be0d1b3fb3c2d755dab7101945a5dd"
+  url "https://github.com/linki/chaoskube/archive/refs/tags/v0.39.2.tar.gz"
+  sha256 "135d9570499cef12a3d4fffe46e815a639c79d0cf39113ccec09cf3905141f17"
   license "MIT"
   head "https://github.com/linki/chaoskube.git", branch: "master"
 
@@ -12,8 +12,7 @@ class Chaoskube < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e73a4292648fa8b7e7ce39e4ffa3ce764187900ce25ebb955f46e6cc65f468a1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4dcbd28df3349fb0f7b452b94f81769107f90b217abcab7212be1a67f6173b4e"
   end
 
   depends_on "go" => :build
