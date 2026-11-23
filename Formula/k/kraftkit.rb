@@ -1,8 +1,8 @@
 class Kraftkit < Formula
   desc "Build and use highly customized and ultra-lightweight unikernel VMs"
   homepage "https://unikraft.org/docs/cli"
-  url "https://github.com/unikraft/kraftkit/archive/refs/tags/v0.12.16.tar.gz"
-  sha256 "a7d26ba2a73583e0aaa5e027a09bf583b080cb2e60ccaba10e7a445eafd4fa22"
+  url "https://github.com/unikraft/kraftkit/archive/refs/tags/v0.13.1.tar.gz"
+  sha256 "7e9c1f7e0d83e245987517892af64bdf555c76818ecd61d28a2d6620252ea8cc"
   license "BSD-3-Clause"
   head "https://github.com/unikraft/kraftkit.git", branch: "staging"
 
@@ -12,11 +12,16 @@ class Kraftkit < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf40d144081dd17327554256ff8132c81de6d60a4a89e9503e174d3b1da7012b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "822954457f13549f6d10e6ad79ca555fc41a68eacb2046194dfb03e71964a86f"
   end
 
   depends_on "go" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1"
@@ -26,11 +31,7 @@ class Kraftkit < Formula
       -X kraftkit.sh/internal/version.commit=#{tap.user}
       -X kraftkit.sh/internal/version.buildTime=#{time.iso8601}
     ]
-    # Upstream suggested workaround for undefined: securejoin functions
-    # Issue ref: https://github.com/unikraft/kraftkit/issues/2581
-    tags = %w[
-      containers_image_storage_stub containers_image_openpgp netgo osusergo
-    ]
+    tags = %w[containers_image_openpgp exclude_graphdriver_btrfs netgo osusergo]
     system "go", "build", *std_go_args(ldflags:, tags:, output: bin/"kraft"), "./cmd/kraft"
 
     generate_completions_from_executable(bin/"kraft", shell_parameter_format: :cobra)
