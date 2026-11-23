@@ -7,7 +7,7 @@ class Pkgx < Formula
   head "https://github.com/pkgxdev/pkgx.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba863a4eaa62430bcb9fb1a11e6846d8bda08769aa7a681876c7f3b16dabaecd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3a8cb846f89747e9e5c7500eb4d6a9f806f0d9784931a8ddd5eea0c54be5fdb"
   end
 
   depends_on "cmake" => :build if OS.ohos?
