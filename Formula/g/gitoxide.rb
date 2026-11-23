@@ -12,7 +12,7 @@ class Gitoxide < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b810038af82924be0134750b5067f3295a4cfe53770f7d7228d6bb055eae5f4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "655783614a30c23b0819d2efa89598211f6f96db7e1fc6794d433c0df6da38c4"
   end
 
   depends_on "pkgconf" => :build
