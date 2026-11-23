@@ -1,13 +1,13 @@
 class FoxgloveCli < Formula
   desc "Foxglove command-line tool"
   homepage "https://github.com/foxglove/foxglove-cli"
-  url "https://github.com/foxglove/foxglove-cli/archive/refs/tags/v2.1.0.tar.gz"
-  sha256 "e0119c482828d9b54702cbada860d35349aa362aa8ab97a0f7d977c20574d56c"
+  url "https://github.com/foxglove/foxglove-cli/archive/refs/tags/v2.2.0.tar.gz"
+  sha256 "2c6295a593ba1714e9e75ba3c48820fb526e951ce63d64ec4d0de0ce6f45122f"
   license "MIT"
   head "https://github.com/foxglove/foxglove-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "73033e695fd518abe6e6ee0db71ed6048383715ba6559fb67b0c403c4a7a14cd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0917605afd015f4f6c9cbd7210fa1bb6570e4b0deca870eafeb6e08a86915036"
   end
 
   depends_on "rust" => :build
@@ -29,9 +29,9 @@ class FoxgloveCli < Formula
   end
 
   test do
+    assert_match "Not signed in", shell_output("#{bin}/foxglove auth info 2>&1", 1)
     system bin/"foxglove", "auth", "configure-api-key", "--api-key", "foobar"
-    expected = "Authenticated with API key"
-    assert_match expected, shell_output("#{bin}/foxglove auth info")
+    assert_match "bearer_token: foobar", (testpath/".foxgloverc").read
     assert_match version.to_s, shell_output("#{bin}/foxglove version")
   end
 end
