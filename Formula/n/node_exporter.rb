@@ -12,7 +12,7 @@ class NodeExporter < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "68bafabad4554bb563fc0baf93dd38476de6e06bd2ea0b27ac56d69267db1be7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd778267366c66e756ff09d539f0ec124682733c8dfc409cef41153dbfdb34de"
   end
 
   depends_on "go" => :build
