@@ -2,25 +2,15 @@ class ProxychainsNg < Formula
   desc "Hook preloader"
   homepage "https://github.com/rofl0r/proxychains-ng"
   license "GPL-2.0-or-later"
-  revision 1
   head "https://github.com/rofl0r/proxychains-ng.git", branch: "master"
 
   stable do
-    url "https://github.com/rofl0r/proxychains-ng/archive/refs/tags/v4.17.tar.gz"
-    sha256 "1a2dc68fcbcb2546a07a915343c1ffc75845f5d9cc3ea5eb3bf0b62a66c0196f"
-
-    # Backport fix for incompatible function pointer types
-    patch do
-      url "https://github.com/rofl0r/proxychains-ng/commit/fffd2532ad34bdf7bf430b128e4c68d1164833c6.patch?full_index=1"
-      sha256 "86b5db00415bb7d81a8dc1a3d2429ddafbf135090dc67e57620cd18cd71f3b28"
-      type :backport
-      resolves "https://github.com/rofl0r/proxychains-ng/issues/557"
-    end
+    url "https://github.com/rofl0r/proxychains-ng/archive/refs/tags/v4.18.tar.gz"
+    sha256 "23000aaeee4702048580d9f4ed46cf1ce07917f6e3b8a08334df48fd74b66453"
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "66203a1bd18059b92549b716c31102ccd5ba202665355047177ae06436e60f69"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "da957b2a3699e9681c91a787d49dc1a64dd69b75aade0558042288c9447832f2"
   end
 
   deny_network_access!
