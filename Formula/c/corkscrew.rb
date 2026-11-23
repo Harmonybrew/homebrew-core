@@ -11,8 +11,7 @@ class Corkscrew < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "198fc118309552ab557aad47abe1ba3549edac8ffdcb8cf4f7ae59bf38dc3963"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1129613ad3ad3cbf30204023a464d7ec38c576eb045d818cbb01343e16665f7b"
   end
 
   depends_on "autoconf" => :build
