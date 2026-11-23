@@ -1,8 +1,8 @@
 class ReleaseIt < Formula
   desc "Generic CLI tool to automate versioning and package publishing related tasks"
   homepage "https://github.com/release-it/release-it"
-  url "https://registry.npmjs.org/release-it/-/release-it-21.1.2.tgz"
-  sha256 "f1a86b64bbe50643920ac52ee0a406b5b7007f94ff156be2e85fd87536161145"
+  url "https://registry.npmjs.org/release-it/-/release-it-21.1.3.tgz"
+  sha256 "054e70acd9db3f5b20f9874da53ee2b8ef323f163edb898c23a904bdfb56de21"
   license "MIT"
 
   livecheck do
@@ -11,7 +11,7 @@ class ReleaseIt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a56ac60cc5cbebbd5e975713a9dc0c9188ead7b6590e7bb35a1ca8fd5b97eaca"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9346b2ecfbe577cb3e5199f626dc6260babbdbd6f53319d90aea1ffbb4a264e"
   end
 
   depends_on "node"
