@@ -11,7 +11,7 @@ class Qrcp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed85b8a73b249211de1aa5b1b6284538ce0fee3de9dd742af7f37f901a1a2694"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d33a5d687f149df4d352956bd110ec30bc7519992a6939f4d891bf68e9efeb60"
   end
 
   depends_on "go" => :build
