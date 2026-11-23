@@ -5,6 +5,10 @@ class Context7Mcp < Formula
   sha256 "ffa998e5c835fc5eff2ae59770531340e4d7ed42be00740c52893097425548af"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d46a525351ae3f68d4b0fdf27ed39c904423c3febe1445e10c171f171b0509e1"
+  end
+
   depends_on "node"
 
   def install
