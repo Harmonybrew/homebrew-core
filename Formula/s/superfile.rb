@@ -14,8 +14,7 @@ class Superfile < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0127267f840fa559b37db7918e0e27651f2dc353a86058728896ff83e9b5d6ad"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8edba8c51acd30addb8aeceafd0b20284f94c35fb3cab7476d5f07074b222144"
   end
 
   depends_on "go" => :build
