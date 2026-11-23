@@ -6,7 +6,7 @@ class Tcpreplay < Formula
   license all_of: ["BSD-2-Clause", "BSD-3-Clause", "BSD-4-Clause", "GPL-3.0-or-later", "ISC"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "63386babeff379ce9e0619da0595c350bbf947182a5a9bc7255afd44c5ae80d4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dfd8de4d358986458ae8edb0443c435c4b6dbd72457cba55e4ed9dd517fba133"
   end
 
   depends_on "cmake" => :build
