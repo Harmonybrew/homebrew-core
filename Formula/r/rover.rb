@@ -12,7 +12,7 @@ class Rover < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4ccec0b7bbd44cd4a0e415fc8d812ed9767bdf411115957898049f5e138fbb3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "267f462101f4ea799a47d187f3ed191e3ad42ee54e8877a75b8beac5612cb708"
   end
 
   depends_on "cmake" => :build if OS.ohos?
