@@ -16,7 +16,7 @@ class Ffmpeg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "43ee651bfd64be1dd156a18408e011996e648d90c91025626b9772ad2904d793"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "48ecbd9dab63221d36ccd0fd0e81af6f1f3c0be8bfca07ac58eff8ef8e9ce215"
   end
 
   depends_on "pkgconf" => :build
