@@ -8,7 +8,7 @@ class EvernoteBackup < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c98a0ea0254a0ecddcef470426fa0d58f4800566db9bffcc3d32e5879d7d50e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "18e835f814d960197f743897b7d0875d56afe8190f2c444cbf08bbf9a5653c42"
   end
 
   depends_on "rust" => :build
