@@ -6,7 +6,7 @@ class McpToolbox < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a296958a87e0f46f3b5660e16afbba8e0ea1d0ed8826c816b734e999b51b2712"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "43216f672751ebe1f5bd04714b7f70c51974a4098836e36ba0b914c5f515911e"
   end
 
   depends_on "go" => :build
