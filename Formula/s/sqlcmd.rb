@@ -1,8 +1,8 @@
 class Sqlcmd < Formula
   desc "Microsoft SQL Server command-line interface"
   homepage "https://github.com/microsoft/go-sqlcmd"
-  url "https://github.com/microsoft/go-sqlcmd/archive/refs/tags/v1.10.0.tar.gz"
-  sha256 "47fa2637d492c39ea75a0b41da4bbd127bf1891116f04861a96fba8bc5e654b6"
+  url "https://github.com/microsoft/go-sqlcmd/archive/refs/tags/v1.11.0.tar.gz"
+  sha256 "0191aac329e749b4ccc2e94ae56b5d1fc27caf3269d37bb7e5114329ebd7211e"
   license "MIT"
 
   livecheck do
@@ -11,8 +11,7 @@ class Sqlcmd < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fad0b433c99f834cfe03598ebc409ddacbf96a36dbadb6e9721e098b9c35a76e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fc3912cfb78fff7ec4f49ea6dc1eda26bb8af1f4039341a84371de7565ac4b2a"
   end
 
   depends_on "go" => :build
