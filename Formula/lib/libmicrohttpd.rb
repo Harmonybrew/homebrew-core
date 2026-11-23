@@ -1,14 +1,14 @@
 class Libmicrohttpd < Formula
   desc "Light HTTP/1.1 server library"
   homepage "https://www.gnu.org/software/libmicrohttpd/"
-  url "https://ftpmirror.gnu.org/gnu/libmicrohttpd/libmicrohttpd-1.0.10.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/libmicrohttpd/libmicrohttpd-1.0.10.tar.gz"
-  sha256 "04bfe8ef75db7d629a33de767599765cecadc56274a39822d5d081030d577685"
+  url "https://ftpmirror.gnu.org/gnu/libmicrohttpd/libmicrohttpd-1.0.11.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/libmicrohttpd/libmicrohttpd-1.0.11.tar.gz"
+  sha256 "f227a044b75688e449b58ddedf0582255cc562899ff69f173a8ef76439744b4e"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "efd14c2938f13ce5c6693c34b374c36b55ccd903cda1a575e313151ceab05ba7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b382ed75babbd5f8c6e8677e37b8ad5047f6436598ee81e75a5aa46b1d231e12"
   end
 
   depends_on "pkgconf" => :build
