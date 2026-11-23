@@ -6,7 +6,7 @@ class ProtonPassCli < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e89fde1c8651f54a2afafa749bc08660d98561738096a7ffff5289792421a8c5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "00179376fd37a080e63a0cc8a16aeb0d9f051e8386da45070257b3a8e8b14dc2"
   end
 
   depends_on "pkgconf" => :build
