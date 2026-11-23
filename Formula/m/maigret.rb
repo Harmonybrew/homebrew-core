@@ -9,8 +9,7 @@ class Maigret < Formula
   head "https://github.com/soxoj/maigret.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e655e7431b4683063916a9881ecf0a94f912639285ef9cb8142dab5696d511d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3264c647ccf452919552454001628e04738a3e90255c1334fcf2fdc8242e47a0"
   end
 
   depends_on "cmake" => :build # for pycares
