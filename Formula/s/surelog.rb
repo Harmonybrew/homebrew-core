@@ -7,7 +7,7 @@ class Surelog < Formula
   head "https://github.com/chipsalliance/Surelog.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c95aba81e729ffc03e8ac9f5ed7644d7dd7bf243a127d4a72ac0f4192b28b0c3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e465c7bd3e686d71a7b4ad15318d5f5256cebc2ef1db1198c7fd7c5d01dd57bc"
   end
 
   depends_on "antlr" => :build
