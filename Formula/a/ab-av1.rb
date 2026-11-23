@@ -7,7 +7,7 @@ class AbAv1 < Formula
   head "https://github.com/alexheretic/ab-av1.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "71f37530b6c22a72f4d84a57add1eba1919bc92bf98e2ec33472de5cf1c23361"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe2ba6f722bd5e799b59d267ecfd510a45f6c1cbaaabdf7cab83ce83d560a88e"
   end
 
   depends_on "rust" => :build
