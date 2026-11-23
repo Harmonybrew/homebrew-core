@@ -6,7 +6,7 @@ class Findomain < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f650c590f190d1e36fc135930c85b6a41b0bada9eaef7f6120ee6b2fd9fca947"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d527790bbafd9ee3affdb9eb910b04e87789bcddd4dbf346cb7a0d601f95f18"
   end
 
   # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
