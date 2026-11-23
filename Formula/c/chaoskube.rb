@@ -12,8 +12,7 @@ class Chaoskube < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e73a4292648fa8b7e7ce39e4ffa3ce764187900ce25ebb955f46e6cc65f468a1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4dcbd28df3349fb0f7b452b94f81769107f90b217abcab7212be1a67f6173b4e"
   end
 
   depends_on "go" => :build
