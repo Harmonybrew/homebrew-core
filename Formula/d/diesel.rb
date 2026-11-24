@@ -6,6 +6,10 @@ class Diesel < Formula
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/diesel-rs/diesel.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a08e937c7f7be9828cc63fef76c8b658ed48931897d4cd21a119da99a67e400"
+  end
+
   depends_on "rust" => [:build, :test]
   depends_on "libpq"
   depends_on "mariadb-connector-c"
