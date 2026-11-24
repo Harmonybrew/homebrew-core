@@ -12,7 +12,7 @@ class Turso < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ccffee633d0694ab104329613c0290aea515cfc50dff4dc8d150b278a8196030"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b77bcf67e71778e254ebe09ae76fad94b820bd7bf87f4dd2fbdd20ab05b59e4e"
   end
 
   depends_on "rust" => :build
