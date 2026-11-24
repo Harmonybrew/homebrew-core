@@ -6,7 +6,7 @@ class Lerna < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c0b58955a4ebd4cc0f59b7e4e703e148fe3f6d24fd203ecda840d709d1edf63"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "742614fb8bf31c5790cbb2b347dc5dd4b1830c22ea8a4163f5b87bb74143bba1"
   end
 
   depends_on "node"
