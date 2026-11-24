@@ -12,7 +12,7 @@ class Xgo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "99b19e2814c3956c93de96de1f6fd7ef91179a9d21ba1ced7437b925ebabb937"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "234b292324d2f4f08681d6b0e4c0862e09c1cc76fbdb219b28be6eacbe478e71"
   end
 
   depends_on "go"
