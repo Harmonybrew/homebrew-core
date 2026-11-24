@@ -1,13 +1,14 @@
 class Libfaketime < Formula
   desc "Report faked system time to programs"
   homepage "https://github.com/wolfcw/libfaketime"
-  url "https://github.com/wolfcw/libfaketime/archive/refs/tags/v0.9.13.tar.gz"
-  sha256 "8e56deeb805682b025107e095f1d94a6ea677472f05824cd475f5c5e6e1a5ddf"
+  url "https://github.com/wolfcw/libfaketime/archive/refs/tags/v0.9.14.tar.gz"
+  sha256 "d6468957b11bae8e541524ad43f2cdf91e5d87c8996183897c0499856024c90c"
   license "GPL-2.0-only"
+  compatibility_version 1
   head "https://github.com/wolfcw/libfaketime.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bcffbcb54d99e3c64aef7613be587ff9ab4dc4896ccd24ddc9d573a591abf279"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7297e634e60891293539d0e259ec812b3f1bd88541a8357560de717fd222fb3c"
   end
 
   on_macos do
@@ -22,8 +23,8 @@ class Libfaketime < Formula
 
   if OS.ohos?
     # OpenHarmony uses musl libc, which has no glibc-style symbol versioning.
-    # Drop the version script and build the unversioned pthread/timer
-    # interposers, matching the existing Android branch in the source.
+    # Drop the version script and use unversioned timer/pthread interposers
+    # instead of glibc symbol versions.
     patch do
       file "Patches/libfaketime/0001-ohos-musl-no-symbol-versioning.patch"
     end
