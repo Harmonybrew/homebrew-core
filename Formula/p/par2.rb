@@ -12,8 +12,7 @@ class Par2 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2322c74337c64ce08707ff112777b778bcaba4a17df63540db5146bebf47e732"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1737a1dec98900d2ddab116a2854346c4f66fdbc1ef1e9db73494ffbb7915f3e"
   end
 
   depends_on "cmake" => :build
