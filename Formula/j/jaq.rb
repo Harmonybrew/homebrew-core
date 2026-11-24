@@ -12,7 +12,7 @@ class Jaq < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f30b76e62c1578ea44d2c45f8b6e64554551c801a369bb702bd30c1dee12bbfb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb1a1b5417e80ba207eec73557a164a6f2f56e8252b94df9252a687f9c8584de"
   end
 
   depends_on "rust" => :build
