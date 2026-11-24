@@ -8,7 +8,7 @@ class Libfaketime < Formula
   head "https://github.com/wolfcw/libfaketime.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bcffbcb54d99e3c64aef7613be587ff9ab4dc4896ccd24ddc9d573a591abf279"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7297e634e60891293539d0e259ec812b3f1bd88541a8357560de717fd222fb3c"
   end
 
   on_macos do
