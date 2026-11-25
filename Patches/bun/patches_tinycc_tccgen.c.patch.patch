@@ -4,8 +4,8 @@ index 00000000000..3734b9fb246
 --- /dev/null
 +++ b/patches/tinycc/tccgen.c.patch
 @@ -0,0 +1,26 @@
-+--- a/vendor/tinycc/tccgen.c
-++++ b/vendor/tinycc/tccgen.c
++--- tccgen.c
+++++ tccgen.c
 +@@ -4121,7 +4121,15 @@
 +             /* skip parameters */
 + skip_param:
