@@ -10,6 +10,10 @@ class JenkinsLts < Formula
     regex(%r{href=.*?/war-stable/v?(\d+(?:\.\d+)+)/jenkins\.war}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "526eae5e3d096bd0973fd15f206af82bc8f4af15f370d9ac78245c0f5a30d0e6"
+  end
+
   depends_on "openjdk@21"
 
   if OS.ohos?
