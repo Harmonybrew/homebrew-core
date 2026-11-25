@@ -11,6 +11,10 @@ class Gmic < Formula
     regex(/Latest\s+stable:.*?href=.*?gmic[._-]v?(\d+(?:\.\d+)+)\.t/im)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d7923980f1e4200b9bec10dd40726772f68b8a0ad8b82fbe367b1aa06a66c2a"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "cimg"
