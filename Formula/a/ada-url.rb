@@ -8,7 +8,7 @@ class AdaUrl < Formula
   head "https://github.com/ada-url/ada.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d64580793dba832179ca7a5c9683893da9abcb32b9f1a0077c06aeefbd269f1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a1ded6382056d9b48f41f810964d243e89fc432573baabdc868148035032402"
   end
 
   depends_on "cmake" => :build
