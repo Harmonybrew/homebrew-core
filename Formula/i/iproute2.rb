@@ -11,6 +11,10 @@ class Iproute2 < Formula
     regex(/href=.*?iproute2[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "478aad54901f974bdacdc8cf461df9b040a1ef836823305aced7351a3366fd08"
+  end
+
   depends_on "bison" => :build
   depends_on "flex" => :build
   depends_on "ohos-sdk-native" => :build if OS.ohos?
