@@ -12,6 +12,10 @@ class Mydumper < Formula
     strategy :github_latest
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6674bf611251ff5d00aa2739b4dd4ab527ce4d8ab0ae0e4e54962ee842a55308"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "sphinx-doc" => :build
