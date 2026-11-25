@@ -6,6 +6,10 @@ class CargoBundle < Formula
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/burtonageo/cargo-bundle.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f2db87e714793f0951325e7ea81dd2d995418e99a1c6f6d97763a9cbcf39df86"
+  end
+
   depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
