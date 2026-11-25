@@ -6,7 +6,7 @@ class HermesAgent < Formula
   url "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.22.4.tar.gz"
   sha256 "808464c45097ebc4febaed2d08bb936095262c6997ba7c49ee1a0c4e7f7c593e"
   license "MIT"
-  revision 1
+  revision 2
   version_scheme 1
   head "https://github.com/NousResearch/hermes-agent.git", branch: "main"
 
@@ -16,7 +16,7 @@ class HermesAgent < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1a2a80e02f7423c6a18ce3db74dc4b0a4cf87ecc5010f08a280e1eef03a3c3e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a2089dffd5aaff20e92a6031c0661620afa439d08c3f912d11ff83fc5b53a0c"
   end
 
   depends_on "cmake" => :build if OS.ohos?
@@ -587,6 +587,19 @@ class HermesAgent < Formula
     rm_r buildpath.glob("{skills,optional-skills,plugins,locales,optional-mcps}/**/__pycache__")
     pkgshare.install %w[skills optional-skills plugins locales optional-mcps]
 
+    # OpenHarmony: hmdfs reports one synthetic owner for every node and ignores
+    # chmod, so the gateway rejects its own control files under $HOME. Keep the
+    # default state dir on the app sandbox filesystem, which has real ownership.
+    ohos_launcher_env = {}
+    if OS.ohos?
+      ohos_home = "/data/storage/el2/base/files/.hermes"
+      ohos_launcher_env = {
+        HERMES_HOME:                "${HERMES_HOME:-#{ohos_home}}",
+        HERMES_GATEWAY_LOCK_DIR:    "${HERMES_GATEWAY_LOCK_DIR:-${HERMES_HOME:-#{ohos_home}}/gateway-locks}",
+        HERMES_LAZY_INSTALL_TARGET: "${HERMES_LAZY_INSTALL_TARGET:-${HERMES_HOME:-#{ohos_home}}/lazy-packages}",
+      }
+    end
+
     %w[hermes hermes-agent hermes-acp].each do |cmd|
       rm bin/cmd
       (bin/cmd).write_env_script libexec/"bin/#{cmd}", {
@@ -603,6 +616,7 @@ class HermesAgent < Formula
         HERMES_REVISION:            "v#{version}",
         # Not in the Nix wrapper: keep lazily installed extras out of the keg so `brew upgrade` doesn't drop them
         HERMES_LAZY_INSTALL_TARGET: "${HERMES_LAZY_INSTALL_TARGET:-${HERMES_HOME:-$HOME/.hermes}/lazy-packages}",
+        **(ohos_launcher_env if OS.ohos?),
       }
     end
 
@@ -617,6 +631,9 @@ class HermesAgent < Formula
   end
 
   test do
+    # The OHOS launcher defaults HERMES_HOME to the app sandbox; keep the test
+    # harness and its MCP config inside testpath.
+    ENV["HERMES_HOME"] = (testpath/".hermes").to_s if OS.ohos?
     assert_match version.to_s, shell_output("#{bin}/hermes --version")
     assert_match "Hermes ACP check OK", shell_output("#{bin}/hermes-acp --check")
     assert_match "#compdef hermes", shell_output("#{bin}/hermes completion zsh")
