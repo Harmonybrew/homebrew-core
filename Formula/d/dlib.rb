@@ -13,7 +13,7 @@ class Dlib < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "60427f7f619306defc1b119391e26e2ffc8b9d9ff7a9f59d81bf15aa8877e0a0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d8736ab4857622b1c999138329813bedc4d78fc93eda946c13ac381b8996b0b"
   end
 
   depends_on "cmake" => :build
