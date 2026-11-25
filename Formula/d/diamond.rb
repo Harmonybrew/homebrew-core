@@ -7,7 +7,7 @@ class Diamond < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c581aea36788d71d1f3533a56c1855bfd40e5828398145ab9b2191d47fcd777"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f73c0ea958c35fd1a38105f2aec28dd40b118c997990cd3cb68e7b5e61fc7bc"
   end
 
   depends_on "cmake" => :build
