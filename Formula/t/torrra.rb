@@ -13,6 +13,10 @@ class Torrra < Formula
   # A temporary workaround to bump version is to resolve resources with Python 3.13.
   no_autobump! because: "`update-python-resources` cannot determine dependencies"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d47298628abb235c24464e33893c355ca049683fa8276c5ddca2c854d5fbe21"
+  end
+
   depends_on "certifi" => :no_linkage
   depends_on "libtorrent-rasterbar" => :no_linkage
   depends_on "python@3.15"
