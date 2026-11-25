@@ -27,8 +27,7 @@ class Bun < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e465fbeb8bc84528275774977b6051afabdab75d87cf8b290244ea72aea3ea13"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b59c5ac63b20bf91a44dd4cf231902cea1cc396f8253648a97162ed1d767cd85"
   end
 
   depends_on "cmake" => :build
