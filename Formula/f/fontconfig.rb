@@ -10,6 +10,7 @@ class Fontconfig < Formula
     "MIT",                # src/fcfoundry.h
     :public_domain,       # src/fcmd5.h, src/ftglue.[ch]
   ]
+  revision 1
   compatibility_version 1
   head "https://gitlab.freedesktop.org/fontconfig/fontconfig.git", branch: "main"
 
@@ -53,6 +54,12 @@ class Fontconfig < Formula
       -Dcache-build=disabled
       -Dadditional-fonts-dirs=no
     ]
+
+    # OHOS keeps its system fonts in /system/fonts, outside fontconfig's
+    # default search path.
+    if OS.ohos?
+      args << "-Ddefault-fonts-dirs=/system/fonts,/usr/share/fonts,/usr/local/share/fonts"
+    end
 
     # Cannot use default dirs on macOS due to fc-cache recursing unnecessary directories
     # Issue ref: https://gitlab.freedesktop.org/fontconfig/fontconfig/-/work_items/547
