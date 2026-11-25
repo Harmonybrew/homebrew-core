@@ -1,12 +1,12 @@
 class FirebaseCli < Formula
   desc "Firebase command-line tools"
   homepage "https://firebase.google.com/docs/cli/"
-  url "https://registry.npmjs.org/firebase-tools/-/firebase-tools-15.36.0.tgz"
-  sha256 "5784ea62f0b1066a55317d51d6faf4f932fef58c226f7828f5390729c0e56e59"
+  url "https://registry.npmjs.org/firebase-tools/-/firebase-tools-15.37.0.tgz"
+  sha256 "3917a60aa6f1878945265892ca7ebefe0f54d1c9b03ce8af043acf3d80d16e1d"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "01ea41a0561d43f8c908bc168320ebda03b426e8c5addd1935deaed84ef4cd2a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5be2479ae30e426aade6dcc30eebbd0f237ee1653329260b8684d37fa355ca28"
   end
 
   depends_on "node"
@@ -16,12 +16,11 @@ class FirebaseCli < Formula
     bin.install_symlink libexec.glob("bin/*")
 
     node_modules = libexec/"lib/node_modules/firebase-tools/node_modules"
-    deuniversalize_machos node_modules/"fsevents/fsevents.node" if OS.mac?
 
-    # Remove incompatible pre-built `bare-fs`/`bare-os`/`bare-url` binaries
+    # Remove incompatible pre-built `bare-*` binaries
     os = OS.kernel_name.downcase
     arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch.to_s
-    node_modules.glob("{bare-fs,bare-os,bare-url}/prebuilds/*")
+    node_modules.glob("bare-{buffer,fs,path,os,url}/prebuilds/*")
                 .each { |dir| rm_r(dir) if dir.basename.to_s != "#{os}-#{arch}" }
   end
 
