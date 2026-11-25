@@ -1,0 +1,25 @@
+diff --git a/packages/cli/script/build.ts b/packages/cli/script/build.ts
+--- a/packages/cli/script/build.ts
++++ b/packages/cli/script/build.ts
+@@ -148,6 +148,10 @@
+     avx2: false,
+   },
+   {
++    os: "openharmony",
++    arch: "arm64",
++  },
++  {
+     os: "win32",
+     arch: "arm64",
+   },
+@@ -229,7 +233,9 @@
+       autoloadDotenv: false,
+       autoloadTsconfig: true,
+       autoloadPackageJson: true,
+-      target: name.replace(BINARY_PREFIX, "bun") as any,
++      // OHOS Bun does not recognise a "bun-openharmony-*" compile target; omitting
++      // the target makes Bun embed the running (native OHOS) runtime instead.
++      ...(item.os === "openharmony" ? {} : { target: name.replace(BINARY_PREFIX, "bun") as any }),
+       outfile: `dist/${name}/bin/mimo`,
+       execArgv: [`--user-agent=mimocode/${Script.version}`, "--use-system-ca", "--"],
+       windows: {},
