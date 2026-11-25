@@ -6,7 +6,7 @@ class Dopewars < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c9e3354c74e80295924663aa5223eb1fc48416dd8e547695eb7b8097b1aa4c2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "57321918fb2f94e05bd8344b58aec5784da981e1628a5f4ea953b4be0d48cb87"
   end
 
   depends_on "pkgconf" => :build
