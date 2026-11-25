@@ -1,8 +1,8 @@
 --- a/wrangler-dist/cli.js
 +++ b/wrangler-dist/cli.js
-@@ -1,5 +1,27 @@
- 'use strict';
- 
+@@ -1,4 +1,27 @@
+ Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
++
 +// OpenHarmony: workerd is distributed only as prebuilt binaries for glibc
 +// Linux, macOS and Windows, so requiring it aborts every wrangler command.
 +// Seed the module cache with a stub; commands that need the local Workers
@@ -25,6 +25,6 @@
 +  };
 +}
 +
- var fs14 = require('fs');
- var path29 = require('path');
- var nodeModule = require('module');
+ //#region \0rolldown/runtime.js
+ var __create$1 = Object.create;
+ var __defProp$2 = Object.defineProperty;
