@@ -1,0 +1,26 @@
+--- a/include/uapi/linux/socket.h
++++ b/include/uapi/linux/socket.h
+@@ -9,6 +9,23 @@
+ 
+ typedef unsigned short __kernel_sa_family_t;
+ 
++#if defined(__OHOS__)
++/*
++ * OpenHarmony's <sys/socket.h> includes <linux/socket.h> when __MUSL__ is
++ * defined instead of providing struct sockaddr_storage itself.  This bundled
++ * UAPI header shadows the system one, so it must expose the type as well.
++ */
++struct sockaddr_storage {
++	union {
++		struct {
++			__kernel_sa_family_t	ss_family;
++			char			__data[_K_SS_MAXSIZE - sizeof(unsigned short)];
++		};
++		void *__align;
++	};
++};
++#endif
++
+ /*
+  * The definition uses anonymous union and struct in order to control the
+  * default alignment.

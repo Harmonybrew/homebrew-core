@@ -1,0 +1,14 @@
+--- a/tc/f_flower.c
++++ b/tc/f_flower.c
+@@ -22,6 +22,11 @@
+ #include "tc_util.h"
+ #include "rt_names.h"
+ 
++#if defined(__OHOS__)
++/* OpenHarmony's libc does not provide the BSD rindex() alias. */
++#define rindex strrchr
++#endif
++
+ /* maximum length of options string */
+ #define FLOWER_OPTS_MAX	4096
+ 
