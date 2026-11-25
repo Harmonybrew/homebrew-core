@@ -17,6 +17,10 @@ class Mu < Formula
     regex(/^v?(\d+\.\d*[02468](?:\.\d+)*)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c01096dc9aa05448b42f81ed8abc70876c36486afe2c65b588b7a70ff31ee2a1"
+  end
+
   depends_on "cli11" => :build
   depends_on "cmake" => :build
   depends_on "emacs" => :build
