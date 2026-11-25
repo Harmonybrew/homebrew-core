@@ -1,13 +1,13 @@
 class Atuin < Formula
   desc "Improved shell history for zsh, bash, fish and nushell"
   homepage "https://atuin.sh/"
-  url "https://github.com/atuinsh/atuin/releases/download/v18.24.6/source.tar.gz"
-  sha256 "10dac85691ddab85d12ac4a5d12266166630013a36fa64e0f6b46805c38042de"
+  url "https://github.com/atuinsh/atuin/releases/download/v18.24.8/source.tar.gz"
+  sha256 "2dda9f81e1b42c4f7107aeb7dc8d957f55b43d4b104db73d05caa72a0a675c71"
   license "MIT"
   head "https://github.com/atuinsh/atuin.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "27c8dc59353a4bb2f7fa6929d8c2e901318e5a288e827f3086560e6a3bfe3460"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8943bd92ce234b68d676c04825e3b8a474cf078713e0cfe095373a84c68f18fa"
   end
 
   depends_on "pkgconf" => :build
@@ -25,6 +25,12 @@ class Atuin < Formula
   end
 
   def install
+    if OS.ohos?
+      # OHOS ships libc++ instead of libstdc++, but luau0-src defaults to
+      # libstdc++ for non-Android Unix targets.
+      ENV["CXXSTDLIB"] = "c++"
+    end
+
     system "cargo", "install", *std_cargo_args(path: "crates/atuin")
 
     generate_completions_from_executable(bin/"atuin", "gen-completion", "--shell",
