@@ -7,8 +7,7 @@ class Libcue < Formula
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b71fd54d8d32cb5a6b41767a16af88425f63a902bc4721c10994b306caa277d4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1de7477e4fad9c8ab875272222849ca2047e67e4309890385327668b5ff633bf"
   end
 
   depends_on "bison" => :build # Needs bison 2.4+
