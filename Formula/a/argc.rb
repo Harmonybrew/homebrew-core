@@ -6,8 +6,7 @@ class Argc < Formula
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9cac39422ce73f3136bb685d72df37b2f105079b9ccc32c5a620820f6feca338"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "655d5b447b45e40fcddd19bf331f345655204a757c1d84204e005444f1c9f654"
   end
 
   depends_on "rust" => :build
