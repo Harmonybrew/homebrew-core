@@ -1,0 +1,14 @@
+diff --git a/src/util/memory/memory_resource.h b/src/util/memory/memory_resource.h
+--- a/src/util/memory/memory_resource.h
++++ b/src/util/memory/memory_resource.h
+@@ -57,6 +57,10 @@
+ 
+ template<typename T>
+ struct list : public std::list<T> {
++    list(const std::allocator<T>&) :
++        std::list<T>()
++    {
++    }
+     list(memory_resource*) :
+         std::list<T>()
+     {
