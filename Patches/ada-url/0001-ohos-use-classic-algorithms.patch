@@ -10,21 +10,6 @@ diff -ruN a/include/ada/url_pattern-inl.h b/include/ada/url_pattern-inl.h
  
    url_pattern_component_type component_type =
        url_pattern_component_type::REGEXP;
-diff -ruN a/include/ada/url_pattern_helpers-inl.h b/include/ada/url_pattern_helpers-inl.h
---- a/include/ada/url_pattern_helpers-inl.h	2026-07-27 20:10:09.000000000 +0000
-+++ b/include/ada/url_pattern_helpers-inl.h	2026-10-29 09:03:40.949868876 +0000
-@@ -685,8 +685,9 @@
-   }
-   // If the result of running is a duplicate name given parser and name is
-   // true, then throw a TypeError.
--  if (std::ranges::any_of(
--          parts, [&name](const auto& part) { return part.name == name; })) {
-+  if (std::any_of(
-+          parts.begin(), parts.end(),
-+          [&name](const auto& part) { return part.name == name; })) {
-     return errors::type_error;
-   }
-   // Let encoded prefix be the result of running parser's encoding callback
 diff -ruN a/include/ada/url_search_params-inl.h b/include/ada/url_search_params-inl.h
 --- a/include/ada/url_search_params-inl.h	2026-07-27 20:10:09.000000000 +0000
 +++ b/include/ada/url_search_params-inl.h	2026-10-29 09:03:40.947868844 +0000
