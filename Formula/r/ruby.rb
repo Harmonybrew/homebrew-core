@@ -2,6 +2,7 @@ class Ruby < Formula
   desc "Powerful, clean, object-oriented scripting language"
   homepage "https://www.ruby-lang.org/"
   license "Ruby"
+  revision 1
   compatibility_version 1
 
   stable do
@@ -29,7 +30,7 @@ class Ruby < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "55cb4c9b045908d562ad833b7f8d17efdb8305552f9330bbc97968a6824ff36a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "016199167a1833420b7dd0418576502f81ca9cdd8033df584e4eed33995969f9"
   end
 
   head do
