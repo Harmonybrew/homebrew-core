@@ -1,0 +1,15 @@
+--- a/misc/ss.c
++++ b/misc/ss.c
+@@ -1601,7 +1601,12 @@
+ 		else
+ 			continue;
+ 
++#if defined(__OHOS__)
++		/* OpenHarmony's libtirpc does not export getrpcbynumber(). */
++		rpc = NULL;
++#else
+ 		rpc = getrpcbynumber(rhead->rpcb_map.r_prog);
++#endif
+ 		if (rpc) {
+ 			strncat(prog, rpc->r_name, 128 - strlen(prog));
+ 			c->name = strdup(prog);
