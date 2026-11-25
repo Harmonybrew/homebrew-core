@@ -10,6 +10,10 @@ class Jenkins < Formula
     regex(%r{href=.*?/war/v?(\d+(?:\.\d+)+)/jenkins\.war}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0bf1b7bc8827588d344fd4006ab09e830516fbfeebf4ac9f6783cb795365a18e"
+  end
+
   head do
     url "https://github.com/jenkinsci/jenkins.git", branch: "master"
     depends_on "maven" => :build
