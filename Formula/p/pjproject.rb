@@ -5,16 +5,8 @@ class Pjproject < Formula
   head "https://github.com/pjsip/pjproject.git", branch: "master"
 
   stable do
-    url "https://github.com/pjsip/pjproject/archive/refs/tags/2.17.tar.gz"
-    sha256 "065fe06c06788d97c35f563796d59f00ce52fe9558a52d7b490a042a966facce"
-
-    # Backport support for OpenSSL 4.0
-    patch do
-      url "https://github.com/pjsip/pjproject/commit/3923fad2e4f6f3403c3d6f1176b113c1c1b91066.patch?full_index=1"
-      sha256 "6958040fc0b0502381aa1514cacf1d947ea1a6104b2da388e1c99870f67bc998"
-      type :backport
-      resolves "https://github.com/pjsip/pjproject/pull/5036"
-    end
+    url "https://github.com/pjsip/pjproject/archive/refs/tags/2.18.tar.gz"
+    sha256 "3b5e875d6023e608b3230901cc50b08582d8483a647d0c11578ac29f39101634"
   end
 
   livecheck do
@@ -23,7 +15,7 @@ class Pjproject < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1f326c1cd15b6d409d4210b0e76c784b9049bcbeccf9494cb4012fe261713eb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0061c674b18cfe2e3ea5733583f80b0caad9ff50baf76e5e7baa35832a477c0"
   end
 
   depends_on "openssl@4"
