@@ -6,7 +6,7 @@ class CalmCli < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "08b1a478a70196504a77baf2979d783728b65c835275feff8ef83978c3572771"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "39d64e9f57175614abd660799f0c7d8773875cb824ec76ea1caffafb7ce00d4f"
   end
 
   depends_on "node"
