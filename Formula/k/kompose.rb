@@ -1,14 +1,13 @@
 class Kompose < Formula
   desc "Tool to move from `docker-compose` to Kubernetes"
   homepage "https://kompose.io/"
-  url "https://github.com/kubernetes/kompose/archive/refs/tags/v1.38.0.tar.gz"
-  sha256 "1a6eb3e9a5084d0ce6d1a81628b314686b7cfa41124bace13eb188865f7640a0"
+  url "https://github.com/kubernetes/kompose/archive/refs/tags/v1.39.0.tar.gz"
+  sha256 "10520140fb3854fc19471c32d994e4479850e2fa2e44f88e07d6877872c00baf"
   license "Apache-2.0"
   head "https://github.com/kubernetes/kompose.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "590c926e46b045e9505e9ebdc26b5b8406e8116053235253d8c27b7786f17efd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6372084fb5cc16abf09bdbcb49a8cb12c89ec13815f400d2933bc1fae679e12b"
   end
 
   depends_on "go" => :build
