@@ -16,7 +16,7 @@ class Getmail6 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbcb076f5ecd72292b052535ea6f991c0eccbe411e22576a8da9212ba28cbce6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa1d909a63ecddde0cf8eaacfdc8ecec6ab37fce340693650c65f031ffff8700"
   end
 
   uses_from_macos "python"
