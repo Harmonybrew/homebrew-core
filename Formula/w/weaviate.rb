@@ -11,7 +11,7 @@ class Weaviate < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5fda710d556a7b90c7f9277d35a31088e2304b617189f0a4c437ef79c08e29b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "11541ecce8e4424f4d264bbed7824d68c3afbbe6017f76c1a69197134778cbfb"
   end
 
   depends_on "go" => :build
