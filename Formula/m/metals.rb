@@ -1,8 +1,8 @@
 class Metals < Formula
   desc "Scala language server"
   homepage "https://scalameta.org/metals/"
-  url "https://github.com/scalameta/metals/archive/refs/tags/v1.6.7.tar.gz"
-  sha256 "a83ab1596997720e83980b781f3d96d2753b7548415606694e15c26e93359445"
+  url "https://github.com/scalameta/metals/archive/refs/tags/v1.6.9.tar.gz"
+  sha256 "31b53eddde4ea6f9ea2fb743c8b83979fcba8c96429a6d3d23390446542bb200"
   license "Apache-2.0"
 
   # Some version tags don't become a release, so it's necessary to check the
@@ -13,7 +13,7 @@ class Metals < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "51b44cf927f84fae93e7dabb86eaf1e63952721b02a591ba816c5322dacde96e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "31f3dd4c353952c3af0e170d5aeb8f7b219f7eb5697a6f4d2293b59b560d83ca"
   end
 
   depends_on "sbt" => :build
