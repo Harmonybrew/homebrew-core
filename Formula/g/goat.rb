@@ -1,12 +1,12 @@
 class Goat < Formula
   desc "General purpose AT Protocol CLI in Go"
   homepage "https://github.com/bluesky-social/goat"
-  url "https://github.com/bluesky-social/goat/archive/refs/tags/v0.2.9.tar.gz"
-  sha256 "4bb6694de3b5621de3b6cc309671ebe3366cc68eea77b58b7118954cb974f863"
+  url "https://github.com/bluesky-social/goat/archive/refs/tags/v0.2.10.tar.gz"
+  sha256 "259ade7fab8301c65a88d3a4add23b1a286bc3ff0b7bc233c5e45cb03679c498"
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8937af8012e7d6f23221c3b3d35e8e9d4d0fb4394974d56e699bf87d40099f77"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c8f2b355b7aa0d52d96e4bcdea5968cf35adf25fdd2cfc44d27388b32b1c7cf"
   end
 
   depends_on "go" => :build
