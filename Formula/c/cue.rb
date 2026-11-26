@@ -8,8 +8,7 @@ class Cue < Formula
   head "https://github.com/cue-lang/cue.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8af3d76de2e28168e878b6834b24903c20ecbacd336a62698c8d0464f8fc2ca7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dbd16ae58bbfcd678370aded912902dd9fdb7cde58ffe9fafb3253da0b42ead7"
   end
 
   depends_on "go" => :build
