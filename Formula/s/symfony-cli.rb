@@ -1,12 +1,12 @@
 class SymfonyCli < Formula
   desc "Build, run, and manage Symfony applications"
   homepage "https://symfony.com/download"
-  url "https://github.com/symfony-cli/symfony-cli/archive/refs/tags/v5.22.2.tar.gz"
-  sha256 "5cb2eb468eb90501519395d24f2023ed19cb1b49299124eeba2516335b2510d2"
+  url "https://github.com/symfony-cli/symfony-cli/archive/refs/tags/v5.23.0.tar.gz"
+  sha256 "649e6a9583c5c6456eada1ca8102e9cbe00a6b8d66ff5bfe5e5c89fd370172a5"
   license "AGPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "127a101c17429131cf3828e07191a34ca06eafffb311257b77973300f456df47"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2aa40ba195f1f23774187b6fb5de617fd276a4bb35eec198641aedad6763c2b1"
   end
 
   depends_on "go" => :build
