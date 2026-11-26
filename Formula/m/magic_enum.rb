@@ -1,13 +1,12 @@
 class MagicEnum < Formula
   desc "Static reflection for enums (to string, from string, iteration) for modern C++"
   homepage "https://github.com/Neargye/magic_enum"
-  url "https://github.com/Neargye/magic_enum/archive/refs/tags/v0.9.8.tar.gz"
-  sha256 "1e54959a3f3cb675938d858603ad69d0f3f7c82439fc2bf86d7232daec2bd10e"
+  url "https://github.com/Neargye/magic_enum/archive/refs/tags/v0.10.0.tar.gz"
+  sha256 "931ff9bc24e6e0712d524692dc95943b2679048be7e1732b9637134f6f2a58c1"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "94fdf8534df25b9c41a2dc34fd7aae9a9456f6081ae553011f07c0218ad47967"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "72d5c43c4feb30f15c40cf11b92d9fc89db571d496b07e664f7296daa14a7de1"
   end
 
   depends_on "cmake" => :build
