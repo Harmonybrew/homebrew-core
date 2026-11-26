@@ -8,7 +8,7 @@ class Zookeeper < Formula
   head "https://gitbox.apache.org/repos/asf/zookeeper.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f2a937555c9326f48d0558912c62e0daf084fe0cc5507ec9c0b1093c30b8c4a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aebe41e4d20f8e357e9c3a82882b47517d154ee5ddfbe54822f2d947d15443aa"
   end
 
   depends_on "autoconf" => :build
