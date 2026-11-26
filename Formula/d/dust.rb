@@ -1,8 +1,8 @@
 class Dust < Formula
   desc "More intuitive version of du in rust"
   homepage "https://github.com/bootandy/dust"
-  url "https://github.com/bootandy/dust/archive/refs/tags/v1.2.7.tar.gz"
-  sha256 "923a2eed637d2ea5f4ad5f820b6f87cc6e0081cfa4bc5ed1fe09278dd74db963"
+  url "https://github.com/bootandy/dust/archive/refs/tags/v1.2.8.tar.gz"
+  sha256 "2df7ea0258025b2061e1a1819ee7fc48b69fbf8c084c5f0e51a457f37695453e"
   license "Apache-2.0"
   head "https://github.com/bootandy/dust.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Dust < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "03dcc93c513db5f0c9e014872a80d3e719ca9c1af61f00ede30532efd91a7462"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "83c106dadc0ffeb765db6aba8b023537e2b318852130f5fe7454438699ba450b"
   end
 
   depends_on "rust" => :build
