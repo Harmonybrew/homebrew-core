@@ -12,7 +12,7 @@ class Telegraf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9cc615a930a881be3955e49fe0e34e1491d0af2427b7bd77cfbdeca3281b79c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "22cd354a0815748ac487fecfe76acf943a0da422530023c3b1f02857c97ca524"
   end
 
   depends_on "go" => :build
