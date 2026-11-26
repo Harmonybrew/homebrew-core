@@ -1,12 +1,12 @@
 class ProtocGenGrpcJava < Formula
   desc "Protoc plugin for gRPC Java"
   homepage "https://grpc.io/docs/languages/java/"
-  url "https://github.com/grpc/grpc-java/archive/refs/tags/v1.85.1.tar.gz"
-  sha256 "67436b0b6666cd928dc6b7f32c738fce63c2b1b98984dbf351049af5203a853c"
+  url "https://github.com/grpc/grpc-java/archive/refs/tags/v1.86.0.tar.gz"
+  sha256 "6bf087bf5bb0dd616d66e8af34b400478d7e770688e0476fee2210d8fda4dc23"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a349ca8424d1b428d18c3e49acb62887a379afb611f1bfa38d06ea1a1f462e0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e060dd18d2b7d071bf797bf858a5587c2e4133377f02e93bccb45ec82b25c681"
   end
 
   depends_on "gradle@8" => :build
