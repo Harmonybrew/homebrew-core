@@ -1,14 +1,13 @@
 class LtexLsPlus < Formula
   desc "LTeX+ Language Server: maintained fork of LTeX Language Server"
   homepage "https://ltex-plus.github.io/ltex-plus/"
-  url "https://github.com/ltex-plus/ltex-ls-plus/releases/download/18.7.0/ltex-ls-plus-18.7.0-src.tar.gz"
-  sha256 "8c5ad69fdbf38061bc511439473b081f2b2db35b0f4788f3516c632345788d2f"
+  url "https://github.com/ltex-plus/ltex-ls-plus/releases/download/19.0.0/ltex-ls-plus-19.0.0-src.tar.gz"
+  sha256 "639799f55909f59bf1c3802890680f053d173d2b7eca34e6c4bf137b59c5aa80"
   license "MPL-2.0"
-  revision 2
   head "https://github.com/ltex-plus/ltex-ls-plus.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9cab254012c0fc6e4448184a3bc09c65b12d6657bd548b1be21f6459018b61d9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "add4dd2f4686da643a75e02f7eca4abccecd1f773946ebaeb931852a23fe97be"
   end
 
   depends_on "maven" => :build
