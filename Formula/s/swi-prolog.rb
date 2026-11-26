@@ -1,8 +1,8 @@
 class SwiProlog < Formula
   desc "ISO/Edinburgh-style Prolog interpreter"
   homepage "https://www.swi-prolog.org/"
-  url "https://www.swi-prolog.org/download/stable/src/swipl-11.0.0.tar.gz"
-  sha256 "64b9e2b8a862ee56dd54cf6820775111afc87310511c8f03f6fd978614e37c33"
+  url "https://www.swi-prolog.org/download/stable/src/swipl-11.0.1.tar.gz"
+  sha256 "f976bec4351143b7219bf1ba65a72e9a1183d44cd44813b944723b6df49db92f"
   license "BSD-2-Clause"
   head "https://github.com/SWI-Prolog/swipl-devel.git", branch: "master"
 
@@ -12,7 +12,7 @@ class SwiProlog < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "08bcd91c9aa5a016e9d3757b2953dadba70d3db3c158c6f3d6192ff1a56eda7d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "87f2b933602bf7fcaed45a08b6ce10b1d93819934983c0475a19e009a42018cd"
   end
 
   depends_on "cmake" => :build
