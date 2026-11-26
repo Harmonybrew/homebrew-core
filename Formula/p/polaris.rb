@@ -7,7 +7,7 @@ class Polaris < Formula
   head "https://github.com/FairwindsOps/polaris.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4465bd445fb7053579d71055355e544d6dc58fafc862dece46363e53fdb5f6e4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5cca8c543bc20200e116e23bd1e04aef0902d5dff9685618592894ee3900cc8c"
   end
 
   depends_on "go" => :build
