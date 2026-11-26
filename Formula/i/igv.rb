@@ -1,8 +1,8 @@
 class Igv < Formula
   desc "Interactive Genomics Viewer"
   homepage "https://igv.org/doc/desktop/"
-  url "https://data.broadinstitute.org/igv/projects/downloads/2.19/IGV_2.19.8.zip"
-  sha256 "7476fc44f15788f52dfe1d40e99748c7aedcb9dbf6a91f7634a81344e50d07a6"
+  url "https://data.broadinstitute.org/igv/projects/downloads/2.19/IGV_2.19.9.zip"
+  sha256 "733131d4537c7158b23c976cb57f2490afd609fc38153f4861bef88a36edf105"
   license "MIT"
 
   livecheck do
@@ -11,8 +11,7 @@ class Igv < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "38b27a3e203d942b30e85e9d2d71d3d89eed2e72bc2e9329a9ac34c44395aeaa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5bc466bf562861e64a26fc77a3d271248a362913bca34afe4ac53e1c3a3262a2"
   end
 
   depends_on "openjdk"
