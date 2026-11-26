@@ -7,7 +7,7 @@ class Ocm < Formula
   head "https://github.com/openshift-online/ocm-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e9e3ee01a1e19450d9c6b94a4c839ae9ff56278443ea4071edfbc01923b8daf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "837bfa73eb2c7d339be73eef250bd6ec505b9460642bdc6844025c04608e118d"
   end
 
   depends_on "go" => :build
