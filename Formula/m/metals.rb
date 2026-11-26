@@ -13,7 +13,7 @@ class Metals < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "51b44cf927f84fae93e7dabb86eaf1e63952721b02a591ba816c5322dacde96e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "31f3dd4c353952c3af0e170d5aeb8f7b219f7eb5697a6f4d2293b59b560d83ca"
   end
 
   depends_on "sbt" => :build
