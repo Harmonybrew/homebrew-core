@@ -9,7 +9,7 @@ class Ipython < Formula
   head "https://github.com/ipython/ipython.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cd4651b833d48eb372b61130ba63f826c15a9a0e8ab8823abf0d59e0b8238f54"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fd1442e90083326e41f1345426e5e68a1fdddc1bdc8e30c5867c29dbe4923a8"
   end
 
   # muslext supplies the utmpx accessors, which musl libc does not export.
