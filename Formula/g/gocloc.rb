@@ -7,8 +7,7 @@ class Gocloc < Formula
   head "https://github.com/hhatto/gocloc.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ac60d605339e1779808ce6add079cc533677b2f3538e05333dacab61c7dd385"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5fda5774d2a647abc610584a2adc82588704ba282606f7c4548463c4647c2205"
   end
 
   depends_on "go" => :build
