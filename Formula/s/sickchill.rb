@@ -9,7 +9,7 @@ class Sickchill < Formula
   head "https://github.com/SickChill/SickChill.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a202880e228cd401823f898da3d44510c4479280ad2b003f91e719bd685fd51d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "550863f5e3495cb398c808e0e279ed87d03c0baae8ac0c2284cf319086894288"
   end
 
   depends_on "rust" => :build # for cachecontrol
