@@ -9,7 +9,7 @@ class Sigstore < Formula
   head "https://github.com/sigstore/sigstore-python.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c35efdd2cc94127e27163ae3782a8173d802b9975b9fd5d0e13aff6bddb93423"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ff3e21f885fab9a3f6ad1499930e9132d13f832f5f20a09252a76d2ad1aaeed"
   end
 
   depends_on "pkgconf" => :build # for rfc3161-client
