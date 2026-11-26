@@ -15,7 +15,7 @@ class Coder < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "78b02948b815c409ffa503e0e3ec4650afd6d3381f4f5d7e3e09b2455546c942"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dcbb0684d39a2035057f7acdda157c98fa977d117150e0736b16bf11f2ae2855"
   end
 
   # TODO: unpin go@1.26 when coder supports go 1.27
