@@ -6,7 +6,7 @@ class Goat < Formula
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8937af8012e7d6f23221c3b3d35e8e9d4d0fb4394974d56e699bf87d40099f77"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c8f2b355b7aa0d52d96e4bcdea5968cf35adf25fdd2cfc44d27388b32b1c7cf"
   end
 
   depends_on "go" => :build
