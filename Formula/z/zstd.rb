@@ -1,16 +1,15 @@
 class Zstd < Formula
   desc "Zstandard is a real-time compression algorithm"
   homepage "https://facebook.github.io/zstd/"
-  url "https://github.com/facebook/zstd/archive/refs/tags/v1.5.7.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/zstd-1.5.7.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/legacy/zstd-1.5.7.tar.gz"
-  sha256 "37d7284556b20954e56e1ca85b80226768902e2edabd3b649e9e72c0c9012ee3"
+  url "https://github.com/facebook/zstd/archive/refs/tags/v1.6.0.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/zstd-1.6.0.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/legacy/zstd-1.6.0.tar.gz"
+  sha256 "289bb207935e5b4f241239f9832e665fa6b9636c3f87f479e125371e13842b8e"
   license all_of: [
     { any_of: ["BSD-3-Clause", "GPL-2.0-only"] },
     "BSD-2-Clause", # programs/zstdgrep, lib/libzstd.pc.in
     "MIT", # lib/dictBuilder/divsufsort.c
   ]
-  revision 3
   compatibility_version 1
   head "https://github.com/facebook/zstd.git", branch: "dev"
 
@@ -22,7 +21,7 @@ class Zstd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "25a6d665312581e23a51724b325831ab8245beb1e35be05e56566e8c5ad80c4a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a38482b4e5c50a6352dc77c19cac36e7d42ff55360edda2be0d5d84852a8296f"
   end
 
   depends_on "cmake" => :build
