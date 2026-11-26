@@ -8,7 +8,7 @@ class Ggml < Formula
   head "https://github.com/ggml-org/ggml.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f132fb0ea2263013759a2c7faa351d385214b486c3154cb31b268053fac3cf7e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f947d21b64687e8e6ab6ac56e03d2eaed8eb915d2af1d71dd74780caedabefb"
   end
 
   depends_on "cmake" => [:build, :test]
