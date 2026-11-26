@@ -11,7 +11,7 @@ class Composer < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5b7449979f6cc2f0004268a63cd9bf7f5cb593244d4792fd2c91b58da141d28"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0353deca074621d0508eaf22bb5cad029dc0ad3bf1f2ed962bac7a52c4872cab"
   end
 
   depends_on "php"
