@@ -1,13 +1,13 @@
 class Oasis < Formula
   desc "CLI for interacting with the Oasis Protocol network"
   homepage "https://github.com/oasisprotocol/cli"
-  url "https://github.com/oasisprotocol/cli/archive/refs/tags/v0.24.0.tar.gz"
-  sha256 "6d2fe798de3d71a7c8f7daf678580bb6979ddaa0a24b15b25d43d8792ba4b779"
+  url "https://github.com/oasisprotocol/cli/archive/refs/tags/v0.25.0.tar.gz"
+  sha256 "ee608ff2b9979096bae2653fede1072f24b54b019bb5b5e1fe5865956847495a"
   license "Apache-2.0"
   head "https://github.com/oasisprotocol/cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c38a43a4e08a6e32530076fcfa61bd32ae2c80e35e7a38ed6e73268ae94d9777"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "04136488ecf5426fcdbbf0b47161fecd7a8acee5c84627e26a17c76155aa1c52"
   end
 
   depends_on "go" => :build
