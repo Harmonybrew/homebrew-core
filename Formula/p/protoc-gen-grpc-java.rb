@@ -6,7 +6,7 @@ class ProtocGenGrpcJava < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a349ca8424d1b428d18c3e49acb62887a379afb611f1bfa38d06ea1a1f462e0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e060dd18d2b7d071bf797bf858a5587c2e4133377f02e93bccb45ec82b25c681"
   end
 
   depends_on "gradle@8" => :build
