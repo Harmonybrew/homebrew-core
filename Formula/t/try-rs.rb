@@ -1,13 +1,13 @@
 class TryRs < Formula
   desc "Temporary workspace manager for fast experimentation in the terminal"
   homepage "https://try-rs.org/"
-  url "https://github.com/tassiovirginio/try-rs/archive/refs/tags/v1.7.14.tar.gz"
-  sha256 "76bd9b029445daf2a58242f37d0ee19ebb72684aed17c2c3daf6ff6c7beceb02"
+  url "https://github.com/tassiovirginio/try-rs/archive/refs/tags/v1.7.17.tar.gz"
+  sha256 "67574410ebbb1f6dd8a2cc7426c387d45df35da1df9670873ce999dc6f71315d"
   license "MIT"
   head "https://github.com/tassiovirginio/try-rs.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c2c1b770b4013636d71106eb6eafcee5cb2894b6334af617172b399c1c97350"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "482aa607d15ca1c51c4ae6de7c0022b85ffc9a9bd59cb71aecb467dde25f3729"
   end
 
   depends_on "rust" => :build
