@@ -1,8 +1,8 @@
 class Task < Formula
   desc "Feature-rich console based todo list manager"
   homepage "https://taskwarrior.org/"
-  url "https://github.com/GothenburgBitFactory/taskwarrior/releases/download/v3.5.0/task-3.5.0.tar.gz"
-  sha256 "9ea64b411f8314414f440ec765dfdf5a86c9f6159df47e2f60cff3db6b31157a"
+  url "https://github.com/GothenburgBitFactory/taskwarrior/releases/download/v3.6.0/task-3.6.0.tar.gz"
+  sha256 "2873ca80feb03ac202816d69a57f06403bf1c2d7ca082ac9f3aa06ad9f1d7a8a"
   license "MIT"
   compatibility_version 1
   head "https://github.com/GothenburgBitFactory/taskwarrior.git", branch: "develop"
@@ -13,7 +13,7 @@ class Task < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec7067e1365921a7ce77d8de5cb2a1120be99a71ac601d3ce7a426d488198b49"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a467df94a9fa63dfa857aab98e9fc7f9e74cf1435a959af4bcc946c09d0302a"
   end
 
   depends_on "cmake" => :build
