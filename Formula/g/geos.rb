@@ -1,8 +1,8 @@
 class Geos < Formula
   desc "Geometry Engine"
   homepage "https://libgeos.org/"
-  url "https://download.osgeo.org/geos/geos-3.15.0.tar.bz2"
-  sha256 "d5e5192a686d065eaed082de14dd26244c5c8e02bff16b2c6cce3265f648e00e"
+  url "https://download.osgeo.org/geos/geos-3.15.1.tar.bz2"
+  sha256 "8eb6dc2ea78b00c2f5109c6b0dba9e028c60bad42d7b1b0cc9952b12dc71f571"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
@@ -12,7 +12,7 @@ class Geos < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "79b52800dd8f40577f616f51566f50fcf3e15f3f8902ee272f57ee58a907251c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4e27f552e2d5d99cee0d0cc2c1e4c12e0f0d1678374082cfdbb268b6eea3eac"
   end
 
   depends_on "cmake" => :build
