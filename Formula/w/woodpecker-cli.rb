@@ -1,13 +1,13 @@
 class WoodpeckerCli < Formula
   desc "CLI client for the Woodpecker Continuous Integration server"
   homepage "https://woodpecker-ci.org/"
-  url "https://github.com/woodpecker-ci/woodpecker/archive/refs/tags/v3.20.1.tar.gz"
-  sha256 "1f5efc0ef0ec99440be5c22a8f3dc9ebd75cd4e0ccd5abdead756b978988391b"
+  url "https://github.com/woodpecker-ci/woodpecker/archive/refs/tags/v3.21.0.tar.gz"
+  sha256 "ce921e4228c3e58a960004d07115708d3898366ec6d04af21c5d37ec05269d7a"
   license "Apache-2.0"
   head "https://github.com/woodpecker-ci/woodpecker.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "243fba664fab831ed39d574bd57db9b419dd5fe259b2e04539a5f73b275a76fe"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cd874cd2a851ab57144fc642ad63ff63ad25a69a2611522b3c8e9a650c44bb2a"
   end
 
   depends_on "go" => :build
