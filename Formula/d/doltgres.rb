@@ -15,7 +15,7 @@ class Doltgres < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0016a9b01d8c3064852b36d6cedfedc1352ce744067bf40c805a1a88aa27fe93"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "38afde553c798c30fe241b00bda53e22fb39444c9abab7af516e552822ecd355"
   end
 
   depends_on "go" => :build
