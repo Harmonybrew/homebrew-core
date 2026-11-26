@@ -6,7 +6,7 @@ class OpenclawCli < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a4bd17314313fae859be16ebcbc40e567d362f5c40bc5fcf46771b8d92bf640"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e85070025de51f6eb137076f6ac768199e78e1feda8f63f4ce695fd1f3776c4d"
   end
 
   depends_on "node"
