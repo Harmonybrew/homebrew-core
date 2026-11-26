@@ -7,8 +7,7 @@ class Goshs < Formula
   head "https://github.com/goshs-labs/goshs.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d4eacbe4b3208d70d7296b1970072ddc98981fd01620d3e15cb490c04dae08e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdc7a26951fa4727ec105f2e821c3d26e75c116ed229875760f294906f3d1c74"
   end
 
   depends_on "go" => :build
