@@ -7,7 +7,7 @@ class Tailcat < Formula
   head "https://github.com/tailscale/tailcat.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7980a8e5020e61ad083677d996001bbbd0d83115fe978c28473e5cacd15c5eb3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc4e6f2ce18575f856d41fbe628183ca919797e888fad66ddac55496e06f9fd1"
   end
 
   depends_on "go" => :build
