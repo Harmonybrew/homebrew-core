@@ -7,7 +7,7 @@ class Opentofu < Formula
   head "https://github.com/opentofu/opentofu.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1210ef874fc775b9cc20babd67467c1bc0003fdb32d9b9193db7f5a34af9e088"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "721bc6c2996f9919a34eacb93e61ee3e2959ded5e489802bac927ece8c88d88a"
   end
 
   depends_on "go" => :build
