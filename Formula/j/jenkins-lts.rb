@@ -11,7 +11,7 @@ class JenkinsLts < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "526eae5e3d096bd0973fd15f206af82bc8f4af15f370d9ac78245c0f5a30d0e6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "396d5151a4f93769ef92ca9f89e00a546f4b5575edd4a8c83cc7b12172f98896"
   end
 
   depends_on "openjdk@21"
