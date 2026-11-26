@@ -12,7 +12,7 @@ class PortableLibffi < PortableFormula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "874d391d5da5418d176e88a7a092bfc0bc40c293bce4820e430ae786556a66e3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "de0025915c2049ad61b55ca17911c6e1d5fa0782ae082baa9a9872253cd91bbd"
   end
 
   def install
