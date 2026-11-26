@@ -8,7 +8,7 @@ class Cronboard < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7296dd07fb4ca08b336b11fccf7f7854c7680fc3678dab70f97e78179ce5956e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a657962a20df85f94b069767a40360710e27557a026342dea5f38f03f006a11d"
   end
 
   # `pkgconf` and `rust` are for bcrypt
