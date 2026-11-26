@@ -1,8 +1,8 @@
 class Glooctl < Formula
   desc "Envoy-Powered API Gateway"
   homepage "https://docs.solo.io/gloo-edge/main/reference/cli/glooctl/"
-  url "https://github.com/solo-io/gloo/archive/refs/tags/v1.22.8.tar.gz"
-  sha256 "fd4b381c81a253bbd7b64efe5c6e0037f015a4784c023ae057bee3a9b5eec0cd"
+  url "https://github.com/solo-io/gloo/archive/refs/tags/v1.22.10.tar.gz"
+  sha256 "af702898413c0c24f99e389b62fecaa0ef0219f7e9ba2e954c70b0653c0bd3a5"
   license "Apache-2.0"
   head "https://github.com/solo-io/gloo.git", branch: "main"
 
@@ -16,7 +16,7 @@ class Glooctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae9482162808e63c8d1bb05bcb62effd4b289e1fd9b3cd958b8ef9e8eb90a8f2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "25cbc77de7f88f5d404e2e5c6762581b1918aa51917ac4dcdc3481501d96888b"
   end
 
   deprecate! date: "2026-12-31", because: :deprecated_upstream
