@@ -13,7 +13,7 @@ class Task < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec7067e1365921a7ce77d8de5cb2a1120be99a71ac601d3ce7a426d488198b49"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a467df94a9fa63dfa857aab98e9fc7f9e74cf1435a959af4bcc946c09d0302a"
   end
 
   depends_on "cmake" => :build
