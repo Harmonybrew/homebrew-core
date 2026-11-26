@@ -6,7 +6,7 @@ class Sanity < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c0822634ee228901ac544fe0a4ecadc4aeb65fb42d7988c436b6694b2e95e1e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5344f2d707c78c02a9386dea8a66815e3de59634a36a562bd9e9541203c818a"
   end
 
   depends_on "node"
