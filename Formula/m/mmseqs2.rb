@@ -1,14 +1,14 @@
 class Mmseqs2 < Formula
   desc "Software suite for very fast sequence search and clustering"
   homepage "https://mmseqs.com/"
-  url "https://github.com/soedinglab/MMseqs2/archive/refs/tags/19-ab57c.tar.gz"
-  version "19-ab57c"
-  sha256 "68b20700b82c93f2a30a8a7fbe545ab6ec715bfccb13ddcab144d3f3f504c5a4"
+  url "https://github.com/soedinglab/MMseqs2/archive/refs/tags/20-ae60e.tar.gz"
+  version "20-ae60e"
+  sha256 "0245e45b705bbcd14e46291d82c977aff0a3600200f36c4d04dceb57d211dabc"
   license "MIT"
   head "https://github.com/soedinglab/MMseqs2.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "460845f1dc464def4341731f5add91b3ac23a51c25383a0baa25859ff5c2844b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "312cd41ffb8bd73be002b18c52ed728b73f231aeb6e4b2f1c82bef2b140a2bb4"
   end
 
   depends_on "cmake" => [:build, :test]
