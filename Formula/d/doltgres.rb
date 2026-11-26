@@ -1,8 +1,8 @@
 class Doltgres < Formula
   desc "Dolt for Postgres"
   homepage "https://github.com/dolthub/doltgresql"
-  url "https://github.com/dolthub/doltgresql/archive/refs/tags/v1.5.2.tar.gz"
-  sha256 "886099d2452a56dab656423d5c62130489bf333ff714788b4f131d10f5442618"
+  url "https://github.com/dolthub/doltgresql/archive/refs/tags/v1.5.3.tar.gz"
+  sha256 "056e88ea936cb121ab5461932a40dd1b88fe06749e42b9443988b83f05fb6a17"
   license "Apache-2.0"
   head "https://github.com/dolthub/doltgresql.git", branch: "main"
 
@@ -15,7 +15,7 @@ class Doltgres < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0016a9b01d8c3064852b36d6cedfedc1352ce744067bf40c805a1a88aa27fe93"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "38afde553c798c30fe241b00bda53e22fb39444c9abab7af516e552822ecd355"
   end
 
   depends_on "go" => :build
