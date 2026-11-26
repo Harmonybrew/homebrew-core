@@ -1,8 +1,8 @@
 class Logstash < Formula
   desc "Tool for managing events and logs"
   homepage "https://www.elastic.co/products/logstash"
-  url "https://github.com/elastic/logstash/archive/refs/tags/v9.5.6.tar.gz"
-  sha256 "13511434181f0c048411d23d5cf1409122df2eb643daf3a2c4c76db8d89eebe1"
+  url "https://github.com/elastic/logstash/archive/refs/tags/v9.5.7.tar.gz"
+  sha256 "fc052c9b5c2482770adfc1817c64f5811f6ce05ecccac5b8f2edf6d854163bc3"
   license "Apache-2.0"
   version_scheme 1
   head "https://github.com/elastic/logstash.git", branch: "main"
@@ -13,7 +13,7 @@ class Logstash < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "333f94abd350ccf2fdd5c623083d6974768779d918a05ec41e5412a241e107fd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8624cdb25f72919e58e67fb3b380bae4330ee2e491933384d3327678cc0fd727"
   end
 
   depends_on "gradle@8" => :build # gradle 9 support issue, https://github.com/elastic/logstash/issues/16641
