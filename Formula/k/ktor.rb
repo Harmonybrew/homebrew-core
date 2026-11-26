@@ -1,13 +1,13 @@
 class Ktor < Formula
   desc "Generates Ktor projects through the command-line interface"
   homepage "https://github.com/ktorio/ktor-cli"
-  url "https://github.com/ktorio/ktor-cli/archive/refs/tags/0.5.1.tar.gz"
-  sha256 "dae763ded73a786dd183258e71af6001bea9b63fa357f50be78d0c3c2dcc8953"
+  url "https://github.com/ktorio/ktor-cli/archive/refs/tags/0.5.3.tar.gz"
+  sha256 "ce633bc15f8d15f79d438cf6aee1bf005714ae54551cf35dd4f6f2d4381f3fe1"
   license "Apache-2.0"
   head "https://github.com/ktorio/ktor-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "295cc2e388a9b9c9302cfb24dae86d772078e775caf845322ee006bba353334e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ed1f7a83a6d83eb79e1de42f156e644e5bc439cb6498c0549de976196d89cce"
   end
 
   depends_on "go" => :build
