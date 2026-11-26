@@ -7,7 +7,7 @@ class Rustywind < Formula
   head "https://github.com/avencera/rustywind.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a16fcd3d009a87cb524958397ee68779528febaaab90d71d0a7b76c7c79bfe13"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb424e310d4fae2df1c8cd9d907592d5c0b53623e97d288981fea2a9b1ffbcd7"
   end
 
   depends_on "rust" => :build
