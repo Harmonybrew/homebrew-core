@@ -8,7 +8,7 @@ class Esptool < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f121037156f76cbe72a500b2b72a3736f167c855649524713e2303fe98ede12"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "12917f3ff7a4be1d06750aa4927c313f91376ffdcd71ff6c9905c4f374eb44d1"
   end
 
   depends_on "rust" => :build # for tibs
