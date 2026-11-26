@@ -11,7 +11,7 @@ class Checkbashisms < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "283f2aada49315b7b88262d98c0fbb434f9969abef0b083b1227d435a527b96f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8ee7eb1b86189d22fdef976c852c2a6f93a48379a9527aa9a0c583654fd3afb"
   end
 
   def install
