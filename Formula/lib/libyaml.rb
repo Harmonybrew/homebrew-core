@@ -1,8 +1,8 @@
 class Libyaml < Formula
   desc "YAML Parser"
   homepage "https://github.com/yaml/libyaml"
-  url "https://github.com/yaml/libyaml/archive/refs/tags/0.2.6.tar.gz"
-  sha256 "d872e14e3439245919bc0ec2793182e89b4dc6dcc156ef7db47fe3510dee8bc7"
+  url "https://github.com/yaml/libyaml/archive/refs/tags/0.2.7.tar.gz"
+  sha256 "7f76964485c67dc4e1537fdfd4ad5c8772bcef501c5451b617e43f831034994e"
   license "MIT"
   compatibility_version 1
 
@@ -12,7 +12,7 @@ class Libyaml < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b40db789c2a9930549830935a0953e5dae6630139077b3f71747d5ab75b08f1d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4bdd64a0889cca763a026726148ce5d42cc8fb4931317974f674692505ab0dba"
   end
 
   depends_on "autoconf" => :build
