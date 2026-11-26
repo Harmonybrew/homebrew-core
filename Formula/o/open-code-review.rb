@@ -7,7 +7,7 @@ class OpenCodeReview < Formula
   head "https://github.com/alibaba/open-code-review.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b740cba71795c49e630a361fc1254379d1f0f1788b6687dc274d53d571bc5870"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b8b81d7804bcb4eb1af59e5e1ccae7965da45773dee0cbad94097fc01731309"
   end
 
   depends_on "go" => :build
