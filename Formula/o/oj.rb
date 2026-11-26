@@ -1,13 +1,13 @@
 class Oj < Formula
   desc "JSON parser and visualization tool"
   homepage "https://github.com/ohler55/ojg"
-  url "https://github.com/ohler55/ojg/archive/refs/tags/v1.28.9.tar.gz"
-  sha256 "34aa1fc7dd518ca4a2e7be8bf6e063c3985f941caa3e26c9c56b70102c75efa3"
+  url "https://github.com/ohler55/ojg/archive/refs/tags/v1.28.10.tar.gz"
+  sha256 "d1f80279c468ba6702e621a2fbf94ee05b3b47d06f99687ea88d3fe3c5b895f9"
   license "MIT"
   head "https://github.com/ohler55/ojg.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9dc73194ebb9f34bd98f2664116513fe4912178b1eb83e7883a99b5960551def"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f9eaf8d3c59c4c1e52ac5a39f6af6e40c34ebe7aae9bbcd521921a07edb1c34f"
   end
 
   depends_on "go" => :build
