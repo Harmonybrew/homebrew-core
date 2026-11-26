@@ -1,13 +1,13 @@
 class Hermit < Formula
   desc "Manages isolated, self-bootstrapping sets of tools in software projects"
   homepage "https://cashapp.github.io/hermit"
-  url "https://github.com/cashapp/hermit/archive/refs/tags/v0.56.0.tar.gz"
-  sha256 "0fd7beadf347693f24b843496a20f92ed465c98dff2673fa9d173a8a3ecde3ef"
+  url "https://github.com/cashapp/hermit/archive/refs/tags/v0.56.1.tar.gz"
+  sha256 "5522cecffb059e9a55ad68e9093f37fdfe0b0b1a3f3b136143e29e91d2e6aa70"
   license "Apache-2.0"
   head "https://github.com/cashapp/hermit.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4cf884e3249bbfd4eab90c61064ef8683dc5921c594ab8dad744cad2ae269bde"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "065785972004825f9f6f524844ac4a81a724310c40641a395d008c412d3666ce"
   end
 
   depends_on "go" => :build
