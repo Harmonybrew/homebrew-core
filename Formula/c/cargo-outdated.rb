@@ -10,7 +10,7 @@ class CargoOutdated < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c78381a57ef368839ed1fa50eee69b3f24470d5372fd84ce1cdbde2272effa08"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ab7214b1858a487b8f0d67fd8fac360f0466bbeb11ed628794577cc17bde59a"
   end
 
   depends_on "pkgconf" => :build
