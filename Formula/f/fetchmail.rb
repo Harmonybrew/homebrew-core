@@ -17,7 +17,7 @@ class Fetchmail < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "31f334ebb39c2c28cdf4d6417e1c63edaaca09c90c80084ad6c4a8de1bcc6325"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc4681881b5ba51b49383004f106dcdffe4868372113340b9ed04208f427a3b1"
   end
 
   depends_on "pkgconf" => :build
