@@ -7,7 +7,7 @@ class Zxc < Formula
   head "https://github.com/hellobertrand/zxc.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "974e77ba2c8d3b11471f8abf0c6b1fd77a57624b925e5642b44b4b64871460a4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a38aea3bf31a6d073e15cdc7b048da88010ba16759abf4ff40a1190fe501d05"
   end
 
   depends_on "cmake" => :build
