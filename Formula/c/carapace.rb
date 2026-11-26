@@ -7,7 +7,7 @@ class Carapace < Formula
   head "https://github.com/carapace-sh/carapace-bin.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "144e5993980516e645fbae753326e6fdfd6b6b89f603d2ac83b93b195e703cfc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3f301957c1d78cb9625d5da8370269fdd7a4e92cfc0b92487c01bdd05d7dcf2"
   end
 
   depends_on "go" => :build
