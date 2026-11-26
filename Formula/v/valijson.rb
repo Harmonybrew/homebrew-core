@@ -6,7 +6,7 @@ class Valijson < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a485d10ce0cb1a61c820ff7e398a5617dc3a99731bdb41da63653bd9c78adca"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a00161084dcfb596308bffa6850c5605937bdd705ded005d0bd914583850532"
   end
 
   depends_on "cmake" => :build
