@@ -12,7 +12,7 @@ class YaraX < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9547f36f39ca2c74abcde4dde8b501cbf9c097210f3e5711dbba5246f11d1e52"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "99eaad6b6f187488282c2842db03670be8d62d2ce6a4f31db1ac60bbbb13a51e"
   end
 
   depends_on "cargo-c" => :build
