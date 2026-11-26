@@ -1,13 +1,13 @@
 class CargoAuditable < Formula
   desc "Make production Rust binaries auditable"
   homepage "https://github.com/rust-secure-code/cargo-auditable"
-  url "https://github.com/rust-secure-code/cargo-auditable/archive/refs/tags/v0.7.7.tar.gz"
-  sha256 "cab2a4b65cfde0734c98416740d24d4e3f03441ea8a0b385f0431e35244a05aa"
+  url "https://github.com/rust-secure-code/cargo-auditable/archive/refs/tags/v0.7.8.tar.gz"
+  sha256 "42dc4181cccccac38b38d877febece32e324c3f72b2664c628113c1686926adc"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/rust-secure-code/cargo-auditable.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dcaa5d3e87ef1c702133051cf411bac82987c61d7ba91969e95705849078e1da"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3757f4a6a04d0537011acf0e90bd425deb7b96fd5e5f6fc123eedd0a9913038a"
   end
 
   depends_on "rust" => :build
