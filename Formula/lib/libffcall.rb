@@ -1,14 +1,13 @@
 class Libffcall < Formula
   desc "GNU Foreign Function Interface library"
   homepage "https://www.gnu.org/software/libffcall/"
-  url "https://ftpmirror.gnu.org/gnu/libffcall/libffcall-2.5.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/libffcall/libffcall-2.5.tar.gz"
-  sha256 "7f422096b40498b1389093955825f141bb67ed6014249d884009463dc7846879"
+  url "https://ftpmirror.gnu.org/gnu/libffcall/libffcall-2.6.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/libffcall/libffcall-2.6.tar.gz"
+  sha256 "7e3951d642a1884adaf7f15c60df1bf8fbde686daa9fa69df1a514471b8cff39"
   license "GPL-2.0-or-later"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe13e8ed2bff32cc9c1a88844e1dad241fc526f2535ba093573940dc193dc890"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "730d19c9e2aef41c47787f9b26b8ddefb80fc39d335a2bcedc46a77119978a09"
   end
 
   conflicts_with "epics-base", because: "both install `callback.h` header"
