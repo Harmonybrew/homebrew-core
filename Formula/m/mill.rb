@@ -11,7 +11,7 @@ class Mill < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b5dd90aadf1645f5fca5c9e96ece0459daa759f2feb204e3b8e300ab4118385b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "43d3ea062ed0e24e7307dfded5e206b16809a63943c501efd68c33ad023bde67"
   end
 
   depends_on "openjdk"
