@@ -6,8 +6,7 @@ class Mdless < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "828b6b8cb3b937e3637ecd6ef14cb452416fc8d6b229a0d4d33f1cef24971e37"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dbaef7ad0879e9aa535fa0717c4c2b59ba0f8eebb3b0573c5bb35a967bc563e6"
   end
 
   depends_on "ruby"
