@@ -12,7 +12,7 @@ class WlaDx < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "02f1e9e9890eb6d8ea0b0e48b7a8bf105de68c0ca61b4444cc28f5a76ffd2d03"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1009dba96a73a9eb29dd8803add174ae469547b4c5745dc132ec8e86a649a401"
   end
 
   depends_on "cmake" => :build
