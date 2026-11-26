@@ -7,8 +7,7 @@ class Reckoner < Formula
   head "https://github.com/FairwindsOps/reckoner.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c53b262ee2e1535eba39e749f745b07642d0b14a9fdb0f09c509c8bb72ba66f1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ed79cbe5b39e7f6be2696be63f256d81d4a9fbd795d58cba39258e94becac75"
   end
 
   depends_on "go" => :build
