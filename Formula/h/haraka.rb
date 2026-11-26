@@ -6,7 +6,7 @@ class Haraka < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3adf12aa42321ad274e401a226c7163bcc1662c50d3f57905cef3a156da98cb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fce28158dfae8dc61db36b39b1ccd4d74149bf88fc34fd39d89e8a20a36f9c4b"
   end
 
   depends_on "node"
