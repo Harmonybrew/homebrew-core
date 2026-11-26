@@ -7,7 +7,7 @@ class Gauge < Formula
   head "https://github.com/getgauge/gauge.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "46372683ae0e86883473bdacebeb9dfd08b1e0941e7d33510fd0458acc357d55"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "07614b032fca20bb4933221fabb025861b09a30189c1a697ed0d6f115c146a63"
   end
 
   depends_on "go" => :build
