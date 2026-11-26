@@ -1,13 +1,13 @@
 class Tailcat < Formula
   desc "Netcat-like tool over Tailscale's data plane, without its control plane"
   homepage "https://github.com/tailscale/tailcat"
-  url "https://github.com/tailscale/tailcat/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "54a97d9046d0bf2afbf99987ff630fc425ee79272c6c7ccd645a49a076d3cecb"
+  url "https://github.com/tailscale/tailcat/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "4bcf86535445f1160f29958dbce57fda54bb203ffb89e5a153b6ecc933e91814"
   license "BSD-3-Clause"
   head "https://github.com/tailscale/tailcat.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7980a8e5020e61ad083677d996001bbbd0d83115fe978c28473e5cacd15c5eb3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc4e6f2ce18575f856d41fbe628183ca919797e888fad66ddac55496e06f9fd1"
   end
 
   depends_on "go" => :build
