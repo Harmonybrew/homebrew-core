@@ -10,6 +10,10 @@ class Jdupes < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e06fc9b678d764bc3787ef41364c366a547c19cdf5b4334f6ac3429df550416"
+  end
+
   depends_on "libjodycode"
 
   deny_network_access!
