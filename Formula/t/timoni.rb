@@ -1,13 +1,13 @@
 class Timoni < Formula
   desc "Package manager for Kubernetes, powered by CUE and inspired by Helm"
   homepage "https://timoni.sh/"
-  url "https://github.com/stefanprodan/timoni/archive/refs/tags/v0.37.0.tar.gz"
-  sha256 "1d0b370008bdbbe56060d26d7c5527ce6c31bb4d2d15b70f729f0d325c80a3e8"
+  url "https://github.com/stefanprodan/timoni/archive/refs/tags/v0.38.0.tar.gz"
+  sha256 "d6affddecfb2a68d27dbf3fe5ed42a7043534cadba30481f80e6f14735cf711e"
   license "Apache-2.0"
   head "https://github.com/stefanprodan/timoni.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f99a71bb1fef8fc1710ee4e03f2d05663f90578fff55222dc25f11e24b6aa6be"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "424333a6e1027429af9c94b9e1c3a805f1cb068c88e355c9b17d7544b221078a"
   end
 
   depends_on "go" => :build
