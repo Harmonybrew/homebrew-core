@@ -1,12 +1,12 @@
 class SignalwireClientC < Formula
   desc "SignalWire C Client SDK"
   homepage "https://github.com/signalwire/signalwire-c"
-  url "https://github.com/signalwire/signalwire-c/archive/refs/tags/v2.0.6.tar.gz"
-  sha256 "e49f1e2686058b1aa1ae30e84b00248da3d109b9b8fce682058f1b53c0e2280d"
+  url "https://github.com/signalwire/signalwire-c/archive/refs/tags/v2.0.7.tar.gz"
+  sha256 "8b06862b0535d8ff4e3f0ca7cf34cebcf24972744dc251080131e517b067e60e"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c040d685b5f7d572c4ca0a57fb78255910b611dbd70bb2f85bc55de3ebed38b0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "12d2342539d65957b1c3e8def34442083287828625da464ab5cd21cc3c19624c"
   end
 
   depends_on "cmake" => :build
