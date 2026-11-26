@@ -16,7 +16,7 @@ class Pdns < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fdf7d6d85a0a65b4411924ed25d23065eb465b5133ba680f89f514877cdb8e9b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e934f21128f64b32c2822c752c585dac9e6b5567fc6dd55108669061a8c9e3f"
   end
 
   head do
