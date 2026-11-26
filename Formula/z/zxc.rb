@@ -1,13 +1,13 @@
 class Zxc < Formula
   desc "High-performance asymmetric lossless compression library"
   homepage "https://github.com/hellobertrand/zxc"
-  url "https://github.com/hellobertrand/zxc/archive/refs/tags/v1.0.1.tar.gz"
-  sha256 "57d7b5486d2d6a59c85a1de046db38f069af45725d1144986ab2b54c2811b09e"
+  url "https://github.com/hellobertrand/zxc/archive/refs/tags/v1.0.2.tar.gz"
+  sha256 "b589d2cabc4e577cb09a4faf18a7d787d93379db6918c7ae6e3cae4a07ba86bc"
   license "BSD-3-Clause"
   head "https://github.com/hellobertrand/zxc.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "974e77ba2c8d3b11471f8abf0c6b1fd77a57624b925e5642b44b4b64871460a4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a38aea3bf31a6d073e15cdc7b048da88010ba16759abf4ff40a1190fe501d05"
   end
 
   depends_on "cmake" => :build
