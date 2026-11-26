@@ -7,8 +7,7 @@ class GoBindata < Formula
   head "https://github.com/kevinburke/go-bindata.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ddbccbf1653b2a6088af5c8db9c540e9a820a714a630f51a8b30f15949a22c3b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "192aef4e0054e3a89b9c25c48f1482ffae64d9df5fec854becbca7a02955dcec"
   end
 
   depends_on "go"
