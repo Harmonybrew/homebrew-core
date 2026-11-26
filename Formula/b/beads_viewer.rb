@@ -6,7 +6,7 @@ class BeadsViewer < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d00a9f6d46f1a2de1efdfed97c8293b9940d8e7b8d9c360f8fe881a83697047"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "20db2df6ab6af4df8d254eee7de45db7c3a2fe109be23205e85d864a2373fb6a"
   end
 
   depends_on "go" => :build
