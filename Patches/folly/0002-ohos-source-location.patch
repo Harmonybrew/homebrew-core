@@ -1,0 +1,55 @@
+diff --git a/ohos-source-location/source_location b/ohos-source-location/source_location
+new file mode 100644
+index 0000000..5a2bd35
+--- /dev/null
++++ b/ohos-source-location/source_location
+@@ -0,0 +1,49 @@
++// Minimal C++20 <source_location> for OHOS.
++// The OHOS SDK Clang 15 libc++ does not ship this header, but folly/result
++// and folly/coro use std::source_location. Implement it with the Clang
++// builtin so both the build and downstream users of the installed headers
++// can find it.
++#ifndef OHOS_LIBCXX_SOURCE_LOCATION
++#define OHOS_LIBCXX_SOURCE_LOCATION
++
++#include <cstdint>
++
++namespace std {
++
++class source_location {
++public:
++  struct __impl {
++    const char* _M_file_name;
++    const char* _M_function_name;
++    uint_least32_t _M_line;
++    uint_least32_t _M_column;
++  };
++
++  static consteval source_location current(
++      const __impl* impl = __builtin_source_location()) noexcept {
++    return source_location(*impl);
++  }
++
++  constexpr source_location() noexcept = default;
++
++  constexpr const char* file_name() const noexcept { return file_; }
++  constexpr const char* function_name() const noexcept { return function_; }
++  constexpr uint_least32_t line() const noexcept { return line_; }
++  constexpr uint_least32_t column() const noexcept { return column_; }
++
++private:
++  constexpr source_location(const __impl& impl) noexcept
++      : file_(impl._M_file_name),
++        function_(impl._M_function_name),
++        line_(impl._M_line),
++        column_(impl._M_column) {}
++
++  const char* file_{""};
++  const char* function_{""};
++  uint_least32_t line_{0};
++  uint_least32_t column_{0};
++};
++
++} // namespace std
++
++#endif

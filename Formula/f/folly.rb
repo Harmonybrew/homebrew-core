@@ -1,21 +1,16 @@
 class Folly < Formula
   desc "Collection of reusable C++ library artifacts developed at Facebook"
-  homepage "https://github.com/facebook/folly"
-  url "https://github.com/facebook/folly/archive/refs/tags/v2026.10.26.00.tar.gz"
-  sha256 "b47fe04b804adfb51c65cda6b171505e67b9d1d69621106e54697821d1bf7ebc"
+  homepage "https://github.com/meta/folly"
+  url "https://github.com/meta/folly/archive/refs/tags/v2026.11.23.00.tar.gz"
+  sha256 "44946e05dbeb6cf1d74ff590c76586e87de54fdf7e045388341b5755af8edb0b"
   license "Apache-2.0"
   compatibility_version 1
-  head "https://github.com/facebook/folly.git", branch: "main"
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e17da169e717476dac991c6c569514af0c5aa80c9a095f5ced137d031297bbe3"
-  end
+  head "https://github.com/meta/folly.git", branch: "main"
 
   depends_on "cmake" => :build
   depends_on "fast_float" => :build
   depends_on "pkgconf" => :build
   depends_on "boost"
-  depends_on "double-conversion"
   depends_on "fmt"
   depends_on "gflags"
   depends_on "glog"
@@ -33,11 +28,19 @@ class Folly < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   if OS.ohos?
     # OHOS uses musl libc, whose <elf.h> does not define __ELF_NATIVE_CLASS,
     # which folly's ELF symbolizer relies on. Derive it from the pointer size.
     patch do
       file "Patches/folly/0001-ohos-elf-native-class.patch"
+    end
+
+    # OHOS's libc++ 15 does not ship the C++20 <source_location> header
+    # required by folly/result, so supply a compatibility header.
+    patch do
+      file "Patches/folly/0002-ohos-source-location.patch"
     end
   end
 
@@ -45,6 +48,12 @@ class Folly < Formula
     args = %w[
       -DFOLLY_USE_JEMALLOC=OFF
     ]
+
+    if OS.ohos?
+      # OHOS's libc++ 15 gates Ranges as incomplete, but folly's irange relies
+      # on std::ranges::iota_view, which is implemented in that library.
+      ENV.append "CXXFLAGS", "-I#{buildpath}/ohos-source-location -D_LIBCPP_ENABLE_EXPERIMENTAL"
+    end
 
     system "cmake", "-S", ".", "-B", "build/shared",
                     "-DBUILD_SHARED_LIBS=ON",
@@ -58,6 +67,9 @@ class Folly < Formula
                     *args, *std_cmake_args
     system "cmake", "--build", "build/static"
     lib.install "build/static/libfolly.a", "build/static/folly/libfollybenchmark.a"
+
+    # Keep the installed folly/result and folly/coro headers usable on OHOS.
+    include.install "ohos-source-location/source_location" if OS.ohos?
   end
 
   test do
