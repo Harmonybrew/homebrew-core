@@ -7,7 +7,7 @@ class Ntfy < Formula
   head "https://github.com/binwiederhier/ntfy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1357fbdfa01fe143b6a1078297049c3daac5f3589315a7827854dec40fb88ac"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "14eab30abc9daa0fc9cb6220e3611b432c87da48c6bbfbd9cd19cd8c824a6a4a"
   end
 
   depends_on "go" => :build
