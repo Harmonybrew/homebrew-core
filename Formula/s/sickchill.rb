@@ -3,8 +3,8 @@ class Sickchill < Formula
 
   desc "Automatic Video Library Manager for TV Shows"
   homepage "https://sickchill.github.io"
-  url "https://github.com/SickChill/sickchill/archive/refs/tags/2026.10.8.tar.gz"
-  sha256 "52b8d786ccfb6870da996bf9b62530dd80d01e818470d8340967c3a8d006cdbb"
+  url "https://github.com/SickChill/sickchill/archive/refs/tags/2026.11.23.tar.gz"
+  sha256 "2df8e5414b9f3012b61e28f01a962752951d7ed0066e88cf5db8c1731c10e03d"
   license "GPL-3.0-or-later"
   head "https://github.com/SickChill/SickChill.git", branch: "master"
 
