@@ -1,13 +1,13 @@
 class VolcanoCli < Formula
   desc "CLI for Volcano, Cloud Native Batch System"
   homepage "https://volcano.sh"
-  url "https://github.com/volcano-sh/volcano/archive/refs/tags/v1.16.0.tar.gz"
-  sha256 "334e93a189028f0cf941fcca437fc2511bfeadb6ac6b6c4af5f361a4ccc0ea0d"
+  url "https://github.com/volcano-sh/volcano/archive/refs/tags/v1.16.1.tar.gz"
+  sha256 "80326f033d3713904ac5076473106a51f46a510a0ab08739ca21127110717daa"
   license "Apache-2.0"
   head "https://github.com/volcano-sh/volcano.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba07306e645cda0cf0ddaf4b35f24f4aad483adb374e1ad22ede07fbd51793ef"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d839e5f433d92c446efc1e840aa4ae9285dfa6cc46b4ac0693ac21c4608112d0"
   end
 
   depends_on "go" => :build
