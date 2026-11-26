@@ -18,7 +18,7 @@ class Renovate < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "78324a38762293c8f114ec4e444fab95f27c5d8461e6a10d5cbd979c1c95e7db"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa91362b7b7e73f5d59f8d07c417279836e71e5775336e2d3f9fd7f9dc4f6da4"
   end
 
   depends_on "node@24"
