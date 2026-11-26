@@ -7,7 +7,7 @@ class NifiRegistry < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dafd08e599964a6d359d21cd175ad0a47b4432d61f5e7ce7209597e98070b505"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c78761cd6aee8bce5ca86a29e1816ba8e203a4ddbf51a5cb54c880c49eab5b08"
   end
 
   depends_on "openjdk"
