@@ -11,8 +11,7 @@ class Igv < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "38b27a3e203d942b30e85e9d2d71d3d89eed2e72bc2e9329a9ac34c44395aeaa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5bc466bf562861e64a26fc77a3d271248a362913bca34afe4ac53e1c3a3262a2"
   end
 
   depends_on "openjdk"
