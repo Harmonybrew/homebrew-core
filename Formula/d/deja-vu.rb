@@ -7,7 +7,7 @@ class DejaVu < Formula
   head "https://github.com/vshulcz/deja-vu.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1738d18cf7d58bed6c960d9510c2d71f67da6469e5230df8e8ffeeb886a066da"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "04c818839642e151240eccdffc968d57d92a2fe0904c4063a38583e457c998be"
   end
 
   depends_on "go" => :build
