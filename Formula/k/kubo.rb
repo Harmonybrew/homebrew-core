@@ -15,8 +15,7 @@ class Kubo < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "342d6c271515940ace184e99bf6c1ba182a9ae500445bff204238174cbac390c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1800b9e1b4b3b0a7b2c9a23352afd7c912145d7fbf872bfab4303a2ada20f3dc"
   end
 
   depends_on "go" => :build
