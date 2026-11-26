@@ -6,12 +6,13 @@ class Redo < Formula
   url "https://github.com/apenwarr/redo/archive/refs/tags/redo-0.42d.tar.gz"
   sha256 "47056b429ff5f85f593dcba21bae7bc6a16208a56b189424eae3de5f2e79abc1"
   license "Apache-2.0"
-  revision 4
+  revision 5
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a142be75d51e63bf620ba4f12ea345878632e092d934e6f7d7a9f486c061450"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2434978a30606dfa32174232bb2288d57d1867e457943546b05fc04862ed83a8"
   end
 
+  depends_on "bash" if OS.ohos?
   depends_on "python@3.14"
 
   conflicts_with "goredo", because: "both install `redo` and `redo-*` binaries"
@@ -57,7 +58,12 @@ class Redo < Formula
 
     # Ensure this symlink is the same across all our bottles,
     # otherwise the Linux bottle points to `/usr/bin/dash`.
-    ln_sf "/bin/dash", lib/"redo/sh"
+    if OS.ohos?
+      # OpenHarmony has no /bin/dash; use bash for POSIX-compatible .do execution
+      ln_sf "#{formula_opt_bin("bash")}/bash", lib/"redo/sh"
+    else
+      ln_sf "/bin/dash", lib/"redo/sh"
+    end
   end
 
   test do
