@@ -12,7 +12,7 @@ class Connect < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d2107f75f1d3cc20d06e1ec853b1628825997747691794c99124d7cb4c4468a6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "92e9b044f62aa9bae1c605e9ca061b185d0a0845974c717da010af804d97aaea"
   end
 
   if OS.ohos?
