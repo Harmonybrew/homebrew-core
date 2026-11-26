@@ -1,13 +1,13 @@
 class Nifi < Formula
   desc "Easy to use, powerful, and reliable system to process and distribute data"
   homepage "https://nifi.apache.org"
-  url "https://www.apache.org/dyn/closer.lua?path=/nifi/2.12.0/nifi-2.12.0-bin.zip"
-  mirror "https://archive.apache.org/dist/nifi/2.12.0/nifi-2.12.0-bin.zip"
-  sha256 "46482ddb2a5869a9ef005d7b19a463739695b1a7a8a646030aa3eadc427a61a3"
+  url "https://www.apache.org/dyn/closer.lua?path=/nifi/2.13.0/nifi-2.13.0-bin.zip"
+  mirror "https://archive.apache.org/dist/nifi/2.13.0/nifi-2.13.0-bin.zip"
+  sha256 "9e08620e8a329148448da1f3ab5020b4684478797cac059cb44f42bc5c2e700d"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9b2da1626a92088a636b3ee386fd9397b32748db0a6f861560ff528cb741f89"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "212fcee3cb60c28c4081138180f4d2f0bfdc3b7c43209c88bf149a89735ec438"
   end
 
   depends_on "openjdk@21"
