@@ -12,7 +12,7 @@ class PortableLibyaml < PortableFormula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cb7ea21d3e819774595fa92c9f8dddf70a497ff81f13eae22ab291020de63cbc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c03b6e87bfeec58894a833c69c9aeb59698ebe33dfeee731ac2850a9ff9af843"
   end
 
   def install
