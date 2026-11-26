@@ -1,9 +1,9 @@
 class Gpsd < Formula
   desc "Global Positioning System (GPS) daemon"
   homepage "https://gpsd.gitlab.io/gpsd/"
-  url "https://download.savannah.gnu.org/releases/gpsd/gpsd-3.27.5.tar.xz"
-  mirror "https://download-mirror.savannah.gnu.org/releases/gpsd/gpsd-3.27.5.tar.xz"
-  sha256 "dc4a62bad835282bae788772bc7cc8f8bec4c7a48e8dceeb37477a89091c4656"
+  url "https://download.savannah.gnu.org/releases/gpsd/gpsd-3.28.tar.xz"
+  mirror "https://download-mirror.savannah.gnu.org/releases/gpsd/gpsd-3.28.tar.xz"
+  sha256 "a3e76caa74a10929f13addfc89ea3dcf0b6be38ec528817101a6e6bf8cdad06d"
   license "BSD-2-Clause"
   head "https://gitlab.com/gpsd/gpsd.git", branch: "master"
 
@@ -13,7 +13,7 @@ class Gpsd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "627d4ae871c07c087ec1d38d1d69a46c03c8d606b1f94c8665ed9ce7ae3ced02"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0d4c2bc42a1dec38155d2d913e6204c8c8b0ea403d7b471b2aa49186d37a346"
   end
 
   depends_on "asciidoctor" => :build
