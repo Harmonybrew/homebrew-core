@@ -7,7 +7,7 @@ class Libxlsxwriter < Formula
   head "https://github.com/jmcnamara/libxlsxwriter.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "95ac9ef1720a7bea62a133f6b57192ddd441fc54b44c28b0257e835340e2da00"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e1991a44c08824f5a70615bfcaeb4632b3b4390b134319b993c50a8fab10793"
   end
 
   on_linux do
