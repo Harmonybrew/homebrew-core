@@ -13,7 +13,7 @@ class Sbt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "378f5d1f3d629986c4efeb60f328ee8b1694561757698c05605ee4aff7467e3f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e3153e356c8b08c09dd0c2a80a0f972dc9a487ae9edd1708278e44fbc8eacf5"
   end
 
   depends_on "openjdk"
