@@ -1,8 +1,8 @@
 class Kubo < Formula
   desc "Peer-to-peer hypermedia protocol"
   homepage "https://docs.ipfs.tech/how-to/command-line-quick-start/"
-  url "https://github.com/ipfs/kubo/archive/refs/tags/v0.43.1.tar.gz"
-  sha256 "f8c9a584a4588a469a3029bc10d7334f63552678a07b9f8cd530345e666f2646"
+  url "https://github.com/ipfs/kubo/archive/refs/tags/v0.43.2.tar.gz"
+  sha256 "ce670c4973471d9a526f8ce728448df8b0a18f383464e1c54a0841706707f73c"
   license all_of: [
     "MIT",
     any_of: ["MIT", "Apache-2.0"],
@@ -15,8 +15,7 @@ class Kubo < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "342d6c271515940ace184e99bf6c1ba182a9ae500445bff204238174cbac390c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1800b9e1b4b3b0a7b2c9a23352afd7c912145d7fbf872bfab4303a2ada20f3dc"
   end
 
   depends_on "go" => :build
