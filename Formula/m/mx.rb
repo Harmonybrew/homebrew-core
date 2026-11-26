@@ -11,7 +11,7 @@ class Mx < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "340feaa43cf6ff94e8d9b5103dcab4f6dab08e496ff3417bbb659ec1423420ac"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d016d4fcf66723e89cfcb74c6de5e80a56bebf0207ba6f1c2181536ac06e4c5f"
   end
 
   depends_on "openjdk" => [:build, :test]
