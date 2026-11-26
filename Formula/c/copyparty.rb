@@ -8,7 +8,7 @@ class Copyparty < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "53637dfd638b794054ab339116a58b26d2bf43de0a82bfad0ca370483d708042"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d2296af9e8c869ab9d85cb84ec164c819025143ce8a08c2cc318f3b8871daa0a"
   end
 
   # `pkgconf` and `rust` are for bcrypt
