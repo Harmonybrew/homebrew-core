@@ -7,7 +7,7 @@ class Distrobox < Formula
   head "https://github.com/89luca89/distrobox.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "baf69db78dd0734ff575cc57d7b244db91a33fd682bd3afe758c3678059fa3f6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f2589150a34f86a35a33f8c904841b15fca49e2aa7dd1f35177ce94497222b63"
   end
 
   depends_on :linux
