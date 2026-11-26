@@ -3,13 +3,13 @@ class Cycode < Formula
 
   desc "Boost security in your dev lifecycle via SAST, SCA, Secrets & IaC scanning"
   homepage "https://github.com/cycodehq/cycode-cli"
-  url "https://files.pythonhosted.org/packages/a4/6c/f91d45edbd0032367c3e5af790758aa5d375b5cd369d8e531299a3061ff4/cycode-3.28.1.tar.gz"
-  sha256 "65cbcc2df3788f3f17f1b03dcda9e3cbf16847aade0e143925e07837362a9060"
+  url "https://files.pythonhosted.org/packages/4e/ae/cae176abc701adc36591e80f278f7155c60d6e3cd1e2bdd0f8ce9c081560/cycode-3.28.2.tar.gz"
+  sha256 "9057466dd779e6c7a43bbc297d2a2d7191d444e7c93b0d12c573da8ddcd9895b"
   license "MIT"
   head "https://github.com/cycodehq/cycode-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c04cd8215ab0f5b70445f96b160cc79b6678ee9e58fd8e84db6f893602bd90d1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "838a011fc1f5bbecc25cbe019134243b62d59b9752adc4900a11c6c3961ab0de"
   end
 
   depends_on "certifi" => :no_linkage
@@ -42,8 +42,8 @@ class Cycode < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "click" do
@@ -192,8 +192,8 @@ class Cycode < Formula
   end
 
   resource "sse-starlette" do
-    url "https://files.pythonhosted.org/packages/41/43/a232e3cd804293bd4f6d01e8895bc0f6f83ea148d712baf9d783c7d93d23/sse_starlette-3.7.0.tar.gz"
-    sha256 "326416da2ab52e9a41b3f409d3ff897eda45aa68c9f3b7b17d0913aab8d219c3"
+    url "https://files.pythonhosted.org/packages/12/c0/eb8c9eec5c0e29ce2a1c4d4654ddfb06c77b52b4db63ab40226198456be6/sse_starlette-3.7.1.tar.gz"
+    sha256 "9a8256e3e80a0fdc8d1dec14f2bb0b3f304c99f23a6d4d26c61ff50145761597"
   end
 
   resource "starlette" do
