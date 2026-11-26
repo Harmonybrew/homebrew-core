@@ -1,13 +1,13 @@
 class Rustywind < Formula
   desc "CLI for organizing Tailwind CSS classes"
   homepage "https://github.com/avencera/rustywind"
-  url "https://github.com/avencera/rustywind/archive/refs/tags/v0.28.0.tar.gz"
-  sha256 "3094863289e70a999699898032d8c5c5e3d0f2448c6c85f84f323ca9c9e1462f"
+  url "https://github.com/avencera/rustywind/archive/refs/tags/v0.29.0.tar.gz"
+  sha256 "63b8f81d94a05130c985157824d491ffb1454e8afc3bc927d23c3980900da75b"
   license "Apache-2.0"
   head "https://github.com/avencera/rustywind.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a16fcd3d009a87cb524958397ee68779528febaaab90d71d0a7b76c7c79bfe13"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb424e310d4fae2df1c8cd9d907592d5c0b53623e97d288981fea2a9b1ffbcd7"
   end
 
   depends_on "rust" => :build
