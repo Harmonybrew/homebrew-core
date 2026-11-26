@@ -13,7 +13,7 @@ class Docker < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "69716935be07d18c7441ba7a1d17b9566a99eb4b36e93669840de200cab790ab"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27762ab7598666a932c49c790ae6df9c303e41877fe179bd5948d2156b39acbb"
   end
 
   depends_on "go" => :build
