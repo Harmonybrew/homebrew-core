@@ -6,7 +6,7 @@ class Redo < Formula
   url "https://github.com/apenwarr/redo/archive/refs/tags/redo-0.42d.tar.gz"
   sha256 "47056b429ff5f85f593dcba21bae7bc6a16208a56b189424eae3de5f2e79abc1"
   license "Apache-2.0"
-  revision 5
+  revision 6
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "2434978a30606dfa32174232bb2288d57d1867e457943546b05fc04862ed83a8"
@@ -39,6 +39,13 @@ class Redo < Formula
   resource "typing-extensions" do
     url "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz"
     sha256 "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
+  end
+
+  if OS.ohos?
+    # Distinguish fs-verity metadata updates from real content edits
+    patch do
+      file "Patches/redo/0001-fsverity-content-hash.patch"
+    end
   end
 
   def install
