@@ -1,12 +1,12 @@
 class Octomap < Formula
   desc "Efficient probabilistic 3D mapping framework based on octrees"
   homepage "https://octomap.github.io/"
-  url "https://github.com/OctoMap/octomap/archive/refs/tags/v2.0.0.tar.gz"
-  sha256 "a47231ec8b7cca3147e611caf31a100dfc24a2257dcc58cff1a047519586befa"
+  url "https://github.com/OctoMap/octomap/archive/refs/tags/v2.0.1.tar.gz"
+  sha256 "b3bbadf9ee9f05792d08f626dd0e784489fdad662eb2fbf311683241706bf60f"
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c5fccd7b10c396af75e22773a9629eda5b3c68a8b388568d589d3b87ff4d6cf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad3f51a550988cb5e7dba31d5c6cd521346cad71300ba9bcefb1ee942d1fa023"
   end
 
   depends_on "cmake" => :build
