@@ -1,8 +1,8 @@
 class Pdns < Formula
   desc "Authoritative nameserver"
   homepage "https://www.powerdns.com"
-  url "https://downloads.powerdns.com/releases/pdns-5.1.5.tar.bz2"
-  sha256 "7b670653ccd72be30d973bbdd349c4505beda1b87b842af702a341fa6837f8aa"
+  url "https://downloads.powerdns.com/releases/pdns-5.1.7.tar.bz2"
+  sha256 "70cb249cebf982285d44c41704ad1524d3739d59de0534832c576f95a75953a6"
   license "GPL-2.0-or-later"
 
   # The first-party download page (https://www.powerdns.com/downloads) isn't
@@ -16,7 +16,7 @@ class Pdns < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fdf7d6d85a0a65b4411924ed25d23065eb465b5133ba680f89f514877cdb8e9b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e934f21128f64b32c2822c752c585dac9e6b5567fc6dd55108669061a8c9e3f"
   end
 
   head do
