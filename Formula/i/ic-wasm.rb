@@ -6,7 +6,7 @@ class IcWasm < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1034a5a370f9d9cb51eb3eaea6319f4039c041ed5d729a46a4d669e20a4e1976"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "112a1525a3a94df41e0d22109c860f72af867eb069dacd9d3a09e36ccb3d685a"
   end
 
   depends_on "rust" => :build
