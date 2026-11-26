@@ -9,7 +9,7 @@ class Redo < Formula
   revision 5
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a142be75d51e63bf620ba4f12ea345878632e092d934e6f7d7a9f486c061450"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2434978a30606dfa32174232bb2288d57d1867e457943546b05fc04862ed83a8"
   end
 
   depends_on "bash" if OS.ohos?
