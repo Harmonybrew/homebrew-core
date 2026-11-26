@@ -7,7 +7,7 @@ class Fn < Formula
   head "https://github.com/fnproject/cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dcfb4bc9a394a003ce2de97b9d7d71919c163f2fc4a787f602d962125814528c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "16da29a2e7f0441d6dc85287a281be673cb59db39c546a2a8a6c8980d32761b8"
   end
 
   depends_on "go" => [:build, :test]
