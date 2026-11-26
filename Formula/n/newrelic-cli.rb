@@ -1,8 +1,8 @@
 class NewrelicCli < Formula
   desc "Command-line interface for New Relic"
   homepage "https://github.com/newrelic/newrelic-cli"
-  url "https://github.com/newrelic/newrelic-cli/archive/refs/tags/v0.117.0.tar.gz"
-  sha256 "8c5c23d5be832fb185813036b7b423e54a40c3065723d77f305a30709c5ce2c4"
+  url "https://github.com/newrelic/newrelic-cli/archive/refs/tags/v0.117.1.tar.gz"
+  sha256 "c0e50831fe301a8d4f6b5e398dbb018e2fe79f720df870eef8313615dce6f0ae"
   license "Apache-2.0"
   head "https://github.com/newrelic/newrelic-cli.git", branch: "main"
 
@@ -12,7 +12,7 @@ class NewrelicCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "68059d7e41af89dc881a85562299bf96b3b6737d7fdae5c29889dc5fec7e56a1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d7a8de365708c6b16784b68d2e2a18d449d62a3a2d05948fb401609f0e7c6fd"
   end
 
   depends_on "go" => :build
