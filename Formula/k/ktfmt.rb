@@ -6,7 +6,7 @@ class Ktfmt < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "43633dd5289de3867a0ab0113adf0c559ba548f969dbc63338b5c7fd542c2cce"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e42c906d09701cb5f6cf91ba6cf83c316e4f3b6b8092d990b6cef031b3eef8fc"
   end
 
   depends_on "gradle" => :build
