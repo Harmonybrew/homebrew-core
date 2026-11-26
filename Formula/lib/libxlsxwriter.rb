@@ -1,13 +1,13 @@
 class Libxlsxwriter < Formula
   desc "C library for creating Excel XLSX files"
   homepage "https://libxlsxwriter.github.io/"
-  url "https://github.com/jmcnamara/libxlsxwriter/archive/refs/tags/v1.2.4.tar.gz"
-  sha256 "e0db59fc248a5ffa465a05ea83a9d466d4bca0e53ab42771515d4ebb467a41c1"
+  url "https://github.com/jmcnamara/libxlsxwriter/archive/refs/tags/v1.2.5.tar.gz"
+  sha256 "41b7d307d7b579dada6a007b97b0b74d2e3068e1cf3f8b4a7774421873477215"
   license "BSD-2-Clause"
   head "https://github.com/jmcnamara/libxlsxwriter.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "95ac9ef1720a7bea62a133f6b57192ddd441fc54b44c28b0257e835340e2da00"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e1991a44c08824f5a70615bfcaeb4632b3b4390b134319b993c50a8fab10793"
   end
 
   on_linux do
