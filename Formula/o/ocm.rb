@@ -1,13 +1,13 @@
 class Ocm < Formula
   desc "CLI for the Red Hat OpenShift Cluster Manager"
   homepage "https://www.openshift.com/"
-  url "https://github.com/openshift-online/ocm-cli/archive/refs/tags/v1.0.17.tar.gz"
-  sha256 "32a1cdb04cf69e8a221448866ecd3a3c853059cbac718ac66e85c9cff9d04305"
+  url "https://github.com/openshift-online/ocm-cli/archive/refs/tags/v1.0.18.tar.gz"
+  sha256 "c4938dfe4680a1b065209df0202860a21d7d41df301978abe9ddd388db7d8a0b"
   license "Apache-2.0"
   head "https://github.com/openshift-online/ocm-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e9e3ee01a1e19450d9c6b94a4c839ae9ff56278443ea4071edfbc01923b8daf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "837bfa73eb2c7d339be73eef250bd6ec505b9460642bdc6844025c04608e118d"
   end
 
   depends_on "go" => :build
