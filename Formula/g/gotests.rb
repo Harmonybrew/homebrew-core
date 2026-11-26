@@ -7,8 +7,7 @@ class Gotests < Formula
   head "https://github.com/cweill/gotests.git", branch: "develop"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "effb407378b0d0eaa8b0b8fc4612fd0121e4bca2e930a0c2d1a9a28f59372fe7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "669e1e061d8f0f10421b4276cd9a9cb7f4fc9f4df53bf1fe415d7e7384432b37"
   end
 
   depends_on "go" => [:build, :test]
