@@ -1,8 +1,8 @@
 class Aube < Formula
   desc "Fast Node.js package manager"
   homepage "https://aube.en.dev"
-  url "https://github.com/jdx/aube/archive/refs/tags/v2.10.1.tar.gz"
-  sha256 "72c07145c40fe69f40d7758644b50788a09426ae524c43a5aef3b16ead3b4bc8"
+  url "https://github.com/jdx/aube/archive/refs/tags/v2.11.0.tar.gz"
+  sha256 "b80d5f093cddcf4bd9c295686ae6c1faa2fde838cafc061aa1b347c84dde3323"
   license "MIT"
 
   livecheck do
@@ -11,7 +11,7 @@ class Aube < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "afb2d25f0e759ee5c21a617613268736f81e5b2c578b8c524dd23047c066ff51"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b67d0db30ecadf111c56391e38f66fd570f767c3b7804bccdf7cd9705246b42"
   end
 
   depends_on "cmake" => :build
