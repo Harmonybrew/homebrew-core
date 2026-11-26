@@ -3,8 +3,8 @@ class Cronboard < Formula
 
   desc "Terminal-based dashboard for managing cron jobs locally and on servers"
   homepage "https://cronboard.dev/"
-  url "https://github.com/antoniorodr/cronboard/archive/refs/tags/v1.2.1.tar.gz"
-  sha256 "af60bc6ee7894e527e59d4efa5374eaff6d5bb61d45afdb4ad614ae65b44a310"
+  url "https://github.com/antoniorodr/cronboard/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "56e2a5dc3e4994ab701eeed4339b9c1790bfab9e9f019d27d4f5669fc988cd5a"
   license "Apache-2.0"
 
   bottle do
