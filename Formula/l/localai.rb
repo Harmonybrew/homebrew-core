@@ -1,13 +1,13 @@
 class Localai < Formula
   desc "OpenAI alternative"
   homepage "https://localai.io"
-  url "https://github.com/mudler/LocalAI/releases/download/v5.0.0/LocalAI-v5.0.0-source.tar.gz"
-  sha256 "8879ff68b4356bef0c14997609d2e9740c4fbbbe62e8428e621286b9c5aaf42e"
+  url "https://github.com/mudler/LocalAI/releases/download/v5.0.1/LocalAI-v5.0.1-source.tar.gz"
+  sha256 "d2ca736513a89a56761e5ba5d1c9659db177ad605855cb3b66a94b61d5a559f7"
   license "MIT"
   head "https://github.com/mudler/LocalAI.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2627aedcfec3d9c3945a183ad13d968e3cfa9aabcf45cf1f212bbba3301f3b41"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac36e7358f1ea1d1ecb12b8476c91b422c1e98e71791bb68e8c7b5ace3198448"
   end
 
   depends_on "go" => :build
