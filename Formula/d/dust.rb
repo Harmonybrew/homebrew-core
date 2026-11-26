@@ -12,7 +12,7 @@ class Dust < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "03dcc93c513db5f0c9e014872a80d3e719ca9c1af61f00ede30532efd91a7462"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "83c106dadc0ffeb765db6aba8b023537e2b318852130f5fe7454438699ba450b"
   end
 
   depends_on "rust" => :build
