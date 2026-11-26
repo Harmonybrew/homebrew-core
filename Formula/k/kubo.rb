@@ -1,8 +1,8 @@
 class Kubo < Formula
   desc "Peer-to-peer hypermedia protocol"
   homepage "https://docs.ipfs.tech/how-to/command-line-quick-start/"
-  url "https://github.com/ipfs/kubo/archive/refs/tags/v0.43.1.tar.gz"
-  sha256 "f8c9a584a4588a469a3029bc10d7334f63552678a07b9f8cd530345e666f2646"
+  url "https://github.com/ipfs/kubo/archive/refs/tags/v0.43.2.tar.gz"
+  sha256 "ce670c4973471d9a526f8ce728448df8b0a18f383464e1c54a0841706707f73c"
   license all_of: [
     "MIT",
     any_of: ["MIT", "Apache-2.0"],
