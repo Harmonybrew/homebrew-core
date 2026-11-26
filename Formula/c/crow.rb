@@ -12,8 +12,7 @@ class Crow < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "61ef740d79f6c937ece4f513e3f077738a37df9d311736a73518c39b85cd4e8a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "63b38f1bf086b9eedcbdca58c41cf1663e331fb9e78ca07959c30268aee21f68"
   end
 
   depends_on "cmake" => :build
