@@ -10,8 +10,7 @@ class Filebeat < Formula
   head "https://github.com/elastic/beats.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f26dd5f311512cb05b6742de47bf18c3b0d0de04fe9fe643832a8d1f37af0aa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ad6c3f5391f2211fcbcf747b1c4b2e3a6044f3f952b67ed5f627e8c8f0dd2f4"
   end
 
   # OpenHarmony does not provide /etc/os-release, so go-sysinfo cannot
