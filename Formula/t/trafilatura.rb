@@ -8,7 +8,7 @@ class Trafilatura < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "77cf5c9be69257c41cc502e0d92eab41fde86640b8a4413fd837b18c659391db"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2f49dbc8e74ec330b989cc23970a4848774520905af2e91786ed9164c5c44cc"
   end
 
   depends_on "certifi"
