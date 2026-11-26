@@ -1,8 +1,8 @@
 class GeminiCli < Formula
   desc "Interact with Google Gemini AI models from the command-line"
   homepage "https://geminicli.com"
-  url "https://registry.npmjs.org/@google/gemini-cli/-/gemini-cli-0.70.0.tgz"
-  sha256 "be811606fc364c5679693d686c456fa2413c50bc6174d568439b4ddb4533906b"
+  url "https://registry.npmjs.org/@google/gemini-cli/-/gemini-cli-0.71.1.tgz"
+  sha256 "3381cebd8a58b43ab161fd9302d5b1f097ab2eb010278176e8afd3533d1c98bc"
   license "Apache-2.0"
 
   livecheck do
@@ -10,7 +10,7 @@ class GeminiCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "167580bdafbccec8d385ea99dd7331dc8f9935b39a1e2edca00755397576b270"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "00070bf5ca908c0116691ee93c9b888e467007adcc555fc64996c2d8ae1aed54"
   end
 
   deprecate! date: "2026-06-18", because: :unsupported, replacement_cask: "antigravity-cli"
