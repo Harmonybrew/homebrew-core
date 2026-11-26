@@ -1,8 +1,8 @@
 class Pie < Formula
   desc "PHP Installer for Extensions"
   homepage "https://github.com/php/pie"
-  url "https://github.com/php/pie/releases/download/1.5.5/pie.phar"
-  sha256 "2ca0dff6868f1b53c095625674deef38ac698588e0a25e4321cd834a5b7553bc"
+  url "https://github.com/php/pie/releases/download/1.6.0/pie.phar"
+  sha256 "81041b276f4e23dfdfa6dc941e5745f9adec824a1bcf6141e226181ef43f519e"
   license "BSD-3-Clause"
 
   bottle do
@@ -11,13 +11,20 @@ class Pie < Formula
 
   depends_on "pkgconf" => :test
   depends_on "re2c" => :test
-  depends_on "php"
+  depends_on "php@8.5"
 
   allow_network_access! :test
 
   def install
-    bin.install "pie.phar" => "pie"
-    generate_completions_from_executable("php", bin/"pie", "completion")
+    # TODO: Switch to following when using unversioned `php`:
+    # bin.install "pie.phar" => "pie"
+    libexec.install "pie.phar" => "pie"
+    (bin/"pie").write <<~PHP
+      #!#{formula_opt_bin("php@8.5")}/php
+      <?php require '#{libexec}/pie';
+    PHP
+    chmod "+x", bin/"pie"
+    generate_completions_from_executable(bin/"pie", "completion")
   end
 
   test do
