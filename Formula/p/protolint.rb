@@ -1,13 +1,13 @@
 class Protolint < Formula
   desc "Pluggable linter and fixer to enforce Protocol Buffer style and conventions"
   homepage "https://github.com/yoheimuta/protolint"
-  url "https://github.com/yoheimuta/protolint/archive/refs/tags/v0.58.0.tar.gz"
-  sha256 "7d5f4650ed23f68c34a6be1ba77fb3661dd4b7b28b64664a479b6835febceb18"
+  url "https://github.com/yoheimuta/protolint/archive/refs/tags/v0.59.1.tar.gz"
+  sha256 "dc8c48dc380f8ee362b7855c5677cc076995bcaf8633bf2b731add0f6052c0ff"
   license "MIT"
   head "https://github.com/yoheimuta/protolint.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "20500d4e36a38ed68768661f68d0b8530def8e865fb089e367d04f0ea427d455"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e9e7ef9333aded63b19570adfed627080b48a853916fd9f09441e3f01883ccf5"
   end
 
   depends_on "go" => :build
