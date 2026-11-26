@@ -12,7 +12,7 @@ class FluentBit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8783541f2c7a21540c967b6a95b3f0c3b366b2c80edea7b4b6ba1a5574780492"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "597cb8cadf29528ce890ce12b11879d97804183e235c76a69c81473e3cdde405"
   end
 
   depends_on "bison" => :build
