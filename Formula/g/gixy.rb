@@ -3,12 +3,12 @@ class Gixy < Formula
 
   desc "NGINX configuration static analyzer focused on security"
   homepage "https://gixy.getpagespeed.com/"
-  url "https://files.pythonhosted.org/packages/1a/db/7e99c8fe473d466d62afc49ecdc5d36befd806e6f7a62deb976e86ce3689/gixy_ng-0.2.63.tar.gz"
-  sha256 "ccff12aa3fdda85e125d7540aa4b51219ed7ab7e59adbafafffb47d6e4b348a5"
+  url "https://files.pythonhosted.org/packages/ce/b0/2ce6455741358066ae65bd7e8b6f14880d0dcedb0b9996014ba8d7e24c53/gixy_ng-0.2.64.tar.gz"
+  sha256 "3cb264372f5ab70316a0221a62488891fd89665b115a15926efa753f90392278"
   license "MPL-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2da80824d6561bc9d4984ffb23000133b3eabd5f1918556c19e40453a512e5e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "28233ac373384421bbece8de9adc525c1b7d8af5f2f0303cdaba64ddb1cd6411"
   end
 
   depends_on "python@3.15"
