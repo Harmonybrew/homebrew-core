@@ -1,8 +1,8 @@
 class Astyle < Formula
   desc "Source code beautifier for C, C++, C#, and Java"
   homepage "https://astyle.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/astyle/astyle/astyle%203.6/astyle-3.6.27.tar.bz2"
-  sha256 "cfb2e432fc03c0da61593c0cedce69111284a620e0c5e969ff3c1e4363f00064"
+  url "https://downloads.sourceforge.net/project/astyle/astyle/astyle%203.6/astyle-3.6.28.tar.bz2"
+  sha256 "816bbd1e3c41b0dc606ae10fdd5492253030fc5506903d61f3575bff9178b7d4"
   license "MIT"
   head "https://svn.code.sf.net/p/astyle/code/trunk/AStyle"
 
@@ -12,7 +12,7 @@ class Astyle < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "48901510afe0098134984fb212016238adf8018465e176b571f74bae81715d13"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c246ac0fc15fbd05cd2fd929f061a6fc7de00f816236543b3802acc7c1ffbd0"
   end
 
   depends_on "cmake" => :build
