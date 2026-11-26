@@ -8,7 +8,7 @@ class Cosign < Formula
   head "https://github.com/sigstore/cosign.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0e213b1eed36594ae50e5d66baaa157fdb3647d583bba8a83d213151a1b326d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e60a98b96567a32d5d8f07ac56858f17089cee745a5c1c68307c360e85ce77f"
   end
 
   depends_on "go" => :build
