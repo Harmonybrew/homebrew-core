@@ -1,8 +1,8 @@
 class LibtorrentRasterbar < Formula
   desc "C++ bittorrent library with Python bindings"
   homepage "https://www.libtorrent.org/"
-  url "https://github.com/arvidn/libtorrent/releases/download/v2.1.2/libtorrent-rasterbar-2.1.2.tar.gz"
-  sha256 "3362546d9cd71b9e49ee6cac7d3f1f914ce9cdb217c86b63d5b22cbed0334dbc"
+  url "https://github.com/arvidn/libtorrent/releases/download/v2.1.3/libtorrent-rasterbar-2.1.3.tar.gz"
+  sha256 "de05681acc564651211b4351af7d633a7a225587f0604611d657729dec299ae6"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/arvidn/libtorrent.git", branch: "RC_2_1"
@@ -13,7 +13,7 @@ class LibtorrentRasterbar < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "513aaa7d7cbadc767d1734b56c0e64b7706c75a9af36898a7e66238c9d109631"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "708aeea75c2182c0973681cdc54c9105e719b5eb5ae3ff1b2d709c45cd768b64"
   end
 
   depends_on "cmake" => :build
