@@ -2,8 +2,8 @@ class KubernetesCli < Formula
   desc "Kubernetes command-line interface"
   homepage "https://kubernetes.io/docs/reference/kubectl/"
   url "https://github.com/kubernetes/kubernetes.git",
-      tag:      "v1.37.2",
-      revision: "c50e5395f1ae2d4a2c05f28fdcc38c0916cc1a32"
+      tag:      "v1.37.3",
+      revision: "f81a9c5f95912fd97b7c8aa4966301aeae84a253"
   license "Apache-2.0"
   head "https://github.com/kubernetes/kubernetes.git", branch: "master"
 
@@ -13,7 +13,7 @@ class KubernetesCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6fc9330372b64d942d05aa8386595ad18e7e706eb15202875a1fe76558af2ca"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "05d5e75f391a6ea535583938c9e0acd9bd0e4c09cfa257e03a0864272ec2f1fe"
   end
 
   depends_on "go" => :build
