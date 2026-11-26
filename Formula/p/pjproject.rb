@@ -15,7 +15,7 @@ class Pjproject < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1f326c1cd15b6d409d4210b0e76c784b9049bcbeccf9494cb4012fe261713eb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0061c674b18cfe2e3ea5733583f80b0caad9ff50baf76e5e7baa35832a477c0"
   end
 
   depends_on "openssl@4"
