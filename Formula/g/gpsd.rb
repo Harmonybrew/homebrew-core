@@ -13,7 +13,7 @@ class Gpsd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "627d4ae871c07c087ec1d38d1d69a46c03c8d606b1f94c8665ed9ce7ae3ced02"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0d4c2bc42a1dec38155d2d913e6204c8c8b0ea403d7b471b2aa49186d37a346"
   end
 
   depends_on "asciidoctor" => :build
