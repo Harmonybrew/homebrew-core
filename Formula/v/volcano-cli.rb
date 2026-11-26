@@ -7,7 +7,7 @@ class VolcanoCli < Formula
   head "https://github.com/volcano-sh/volcano.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba07306e645cda0cf0ddaf4b35f24f4aad483adb374e1ad22ede07fbd51793ef"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d839e5f433d92c446efc1e840aa4ae9285dfa6cc46b4ac0693ac21c4608112d0"
   end
 
   depends_on "go" => :build
