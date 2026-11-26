@@ -13,7 +13,7 @@ class KubernetesCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6fc9330372b64d942d05aa8386595ad18e7e706eb15202875a1fe76558af2ca"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "05d5e75f391a6ea535583938c9e0acd9bd0e4c09cfa257e03a0864272ec2f1fe"
   end
 
   depends_on "go" => :build
