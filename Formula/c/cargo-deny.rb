@@ -1,13 +1,13 @@
 class CargoDeny < Formula
   desc "Cargo plugin for linting your dependencies"
   homepage "https://github.com/EmbarkStudios/cargo-deny"
-  url "https://github.com/EmbarkStudios/cargo-deny/archive/refs/tags/0.22.0.tar.gz"
-  sha256 "0a80f1a7c79a5ba638e88f33049c4cf41aae71d86a93404a20a8d3beddd1ade6"
+  url "https://github.com/EmbarkStudios/cargo-deny/archive/refs/tags/0.22.1.tar.gz"
+  sha256 "d7f5ed86cca7f85b16db245c06841c1977218bf3570199aae0f6dcf4b3b7e6db"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/EmbarkStudios/cargo-deny.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e3385ca8cec8a2417e8906710dddd02d452f448080e842ad6dd98c7d6ac803d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b05064bc538c0d5e2d1f3e74846d44a5cd2b0e4532e9ec20dea928ffd3d2950"
   end
 
   depends_on "pkgconf" => :build
