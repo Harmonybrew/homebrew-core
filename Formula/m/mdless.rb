@@ -1,13 +1,12 @@
 class Mdless < Formula
   desc "Provides a formatted and highlighted view of Markdown files in Terminal"
   homepage "https://github.com/ttscoff/mdless"
-  url "https://github.com/ttscoff/mdless/archive/refs/tags/2.1.68.tar.gz"
-  sha256 "e7fa23436f97f03f141d5fed8f8c8b178e56a9c2712574b7dba7988f64e7d171"
+  url "https://github.com/ttscoff/mdless/archive/refs/tags/2.1.70.tar.gz"
+  sha256 "5ac948be56777e861fed3230b16b6c8741eb81fabe60d681fbc592f7bdee5b48"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "828b6b8cb3b937e3637ecd6ef14cb452416fc8d6b229a0d4d33f1cef24971e37"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dbaef7ad0879e9aa535fa0717c4c2b59ba0f8eebb3b0573c5bb35a967bc563e6"
   end
 
   depends_on "ruby"
