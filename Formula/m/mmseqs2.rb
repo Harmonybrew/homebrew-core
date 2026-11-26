@@ -8,7 +8,7 @@ class Mmseqs2 < Formula
   head "https://github.com/soedinglab/MMseqs2.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "460845f1dc464def4341731f5add91b3ac23a51c25383a0baa25859ff5c2844b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "312cd41ffb8bd73be002b18c52ed728b73f231aeb6e4b2f1c82bef2b140a2bb4"
   end
 
   depends_on "cmake" => [:build, :test]
