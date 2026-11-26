@@ -5,6 +5,10 @@ class MimoCode < Formula
   sha256 "b31dbb1f7ed1fb601778e30ef9b07de65968193937ddbfa42dc783dd4a058e59"
   license "MIT"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e33701f33c1fab77983decdf5cfcc5e5b0e330357b31d3a73549af010ebc85cd"
+  end
+
   depends_on "bun" => :build
   depends_on "ripgrep"
 
