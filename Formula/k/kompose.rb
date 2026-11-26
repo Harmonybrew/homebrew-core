@@ -7,8 +7,7 @@ class Kompose < Formula
   head "https://github.com/kubernetes/kompose.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "590c926e46b045e9505e9ebdc26b5b8406e8116053235253d8c27b7786f17efd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6372084fb5cc16abf09bdbcb49a8cb12c89ec13815f400d2933bc1fae679e12b"
   end
 
   depends_on "go" => :build
