@@ -22,6 +22,10 @@ class Redis < Formula
     regex(/href=.*?redis[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf4a6453b0356114f055836f3539b9e54874c3b946e02a2bcfb49c721f94c52a"
+  end
+
   if OS.ohos?
     # BlocksRuntime is statically linked into Redis modules that use Blocks.
     resource "blocksruntime" do
