@@ -15,7 +15,7 @@ class Apko < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "213b3f6f749551dfe31883c4564d62bb5b0c38d1fa7ad671934903db8312fa89"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3333b6b0b3cab89f4a65527135f13015df32e0157218d74c587ecbb05d398e93"
   end
 
   depends_on "go" => :build
