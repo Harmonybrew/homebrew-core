@@ -1,15 +1,14 @@
 class Faac < Formula
   desc "ISO AAC audio encoder"
   homepage "https://freewareadvancedaudio.github.io"
-  url "https://github.com/knik0/faac/archive/refs/tags/faac-2.2.tar.gz"
-  sha256 "a93963573907c83e26e8cfabbf80d3a9c360f06ea4ecf1ea6cb74a202494d8d9"
+  url "https://github.com/FreewareAdvancedAudio/faac/archive/refs/tags/faac-3.0.1.tar.gz"
+  sha256 "add89f93bbbbe3b7df3c17124719853b47dc3ae1f07afc35bd57ecc2816044a9"
   license "LGPL-2.1-or-later"
   compatibility_version 3
-  head "https://github.com/knik0/faac.git", branch: "master"
+  head "https://github.com/FreewareAdvancedAudio/faac.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "86c994e6f65a3921acc4d47328572698787ae6ac8b7d895dc69f1054679c3bf7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0a31c69e6e3ecdb3c302dfee332f3a9913ef74ea70ca652faf07f98772df750"
   end
 
   depends_on "meson" => :build
