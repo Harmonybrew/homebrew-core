@@ -5,7 +5,7 @@ class Mysql < Formula
   mirror "https://repo.mysql.com/apt/ubuntu/pool/mysql-innovation/m/mysql-community/mysql-community_26.10.0.orig.tar.gz"
   sha256 "984507622ddfa4d84ad23fc56ec5b5f18f4fda328af5a23e5f5b1a062301ea2c"
   license "GPL-2.0-only" => { with: "Universal-FOSS-exception-1.0" }
-  revision 1
+  revision 2
   compatibility_version 1
 
   livecheck do
@@ -169,9 +169,11 @@ class Mysql < Formula
     if OS.ohos?
       # OHOS dependencies such as ICU, protobuf and abseil are ELF DSOs whose
       # DT_NEEDED entries request libc++_shared.so. Copy llvm's shared runtime
-      # next to the product so the executable and every DSO use the same
-      # libc++ version instead of loading the host's older runtime.
-      libcxx_runtime = lib/"mysql"
+      # into a private libexec directory so the executable and every DSO use
+      # the same libc++ version. Keep it out of lib/mysql: creating that
+      # directory makes mysql_config's fix_path report it as pkglibdir even
+      # though libmysqlclient is installed in lib.
+      libcxx_runtime = libexec/"libcxx"
       libcxx_runtime.mkpath
       libcxx_shared = formula_opt_prefix("llvm")/"lib/aarch64-linux-ohos/libc++_shared.so"
       cp libcxx_shared, libcxx_runtime/"libc++_shared.so"
