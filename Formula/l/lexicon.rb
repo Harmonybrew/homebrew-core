@@ -8,6 +8,10 @@ class Lexicon < Formula
   license "MIT"
   head "https://github.com/dns-lexicon/dns-lexicon.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b74f7e41ea3670cc859563494dca3cbb50e3c34db48a17a1b5b406e04130689"
+  end
+
   depends_on "rust" => :build
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
