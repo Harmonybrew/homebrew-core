@@ -1,0 +1,14 @@
+--- a/crates/uv-python-interpreter/python/get_interpreter_info.py
++++ b/crates/uv-python-interpreter/python/get_interpreter_info.py
+@@ -746,8 +746,10 @@
+ def _linux_aarch64_cpu_info():
+     try:
+         import ctypes
+-    except ImportError as error:
++    except Exception as error:  # noqa: BLE001 - ctypes init can fail on OHOS
+         # Python can be built without the optional _ctypes extension.
++        # OHOS: the downloaded musl interpreters' libffi cannot allocate
++        # closures, so importing ctypes raises MemoryError.
+         return {"unavailable": str(error)}
+ 
+     # The auxiliary vector describes instructions available to this process, even under

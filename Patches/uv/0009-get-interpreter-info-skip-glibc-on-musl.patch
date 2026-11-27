@@ -1,0 +1,13 @@
+--- a/crates/uv-python-interpreter/python/get_interpreter_info.py
++++ b/crates/uv-python-interpreter/python/get_interpreter_info.py
+@@ -474,7 +474,9 @@
+                 architecture = "armv8l"
+ 
+         musl_version = _get_musl_version(sys.executable)
+-        glibc_version = _get_glibc_version()
++        # OHOS: _get_glibc_version() imports ctypes, which is broken for the
++        # downloaded musl interpreters; skip it when musl was detected.
++        glibc_version = None if musl_version is not None else _get_glibc_version()
+ 
+         if musl_version is not None:
+             operating_system = {
