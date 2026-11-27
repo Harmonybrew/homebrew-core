@@ -1,7 +1,7 @@
 --- a/packages/native/build.zig
 +++ b/packages/native/build.zig
-@@ -41,6 +41,9 @@
-     "-frtti",
+@@ -37,6 +37,9 @@
+     "-fno-semantic-interposition",
  };
  
 +var ohos_sysroot: ?[]const u8 = null;
@@ -10,7 +10,7 @@
  const YOGA_CXX_SOURCES = [_][]const u8{
      "yoga/YGConfig.cpp",
      "yoga/YGEnums.cpp",
-@@ -496,12 +499,21 @@
+@@ -495,12 +498,21 @@
      optimize: std.lang.Optimize,
      target: std.Build.ResolvedTarget,
  ) void {
@@ -32,7 +32,7 @@
      module.addImport("miniaudio", miniaudio_translate.createModule());
  
      const yoga_dep = b.dependency("yoga", .{});
-@@ -511,7 +523,17 @@
+@@ -510,7 +522,17 @@
          .optimize = optimize,
      });
      yoga_translate.addIncludePath(yoga_dep.path(""));
@@ -50,20 +50,20 @@
      addContextABIHeader(b, module, optimize, target);
  }
  
-@@ -592,9 +614,10 @@
-     var is_supported = false;
+@@ -591,9 +613,10 @@
  
-     for (SUPPORTED_ZIG_VERSIONS) |supported| {
-+        // The OpenHarmony build uses the Zig formula on the 0.17 release line;
-+        // accept any patch release rather than requiring the exact 0.17.0.
-         if (current_version.major == supported.major and
--            current_version.minor == supported.minor and
--            current_version.patch == supported.patch)
-+            current_version.minor == supported.minor)
-         {
-             is_supported = true;
-             break;
-@@ -628,6 +651,8 @@
+ fn checkZigVersion() void {
+     const current_version = builtin.zig_version;
++    // The OpenHarmony build uses the Zig formula on the 0.17 release line;
++    // accept any patch release rather than requiring the exact 0.17.1.
+     if (current_version.major == ZIG_VERSION.major and
+-        current_version.minor == ZIG_VERSION.minor and
+-        current_version.patch == ZIG_VERSION.patch) return;
++        current_version.minor == ZIG_VERSION.minor) return;
+ 
+     std.debug.print("\x1b[31mError: Unsupported Zig version {}.{}.{}\x1b[0m\n", .{
+         current_version.major,
+@@ -613,6 +636,8 @@
      const test_optimize = b.option(std.lang.Optimize, "test-optimize", "Optimize mode for native tests") orelse .debug;
      const debug_use_llvm = b.option(bool, "debug-llvm", "Use LLVM backend for debug/test artifacts");
      const target_option = b.option([]const u8, "library-target", "Build static/shared libraries for a specific target (e.g., 'x86_64-linux-gnu.2.17').");
@@ -72,7 +72,7 @@
      const build_all = b.option(bool, "all", "Build for all supported targets") orelse false;
      const gpa_safe_stats = b.option(bool, "gpa-safe-stats", "Enable GPA safety checks for trustworthy allocator stats") orelse false;
      require_video = b.option(bool, "require-video", "Fail when a target's FFmpeg prefix is missing instead of building without video") orelse false;
-@@ -990,6 +1015,19 @@
+@@ -1013,6 +1038,19 @@
          .root_module = module,
          .linkage = .dynamic,
      });

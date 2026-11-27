@@ -1,8 +1,8 @@
 class Opencode < Formula
   desc "AI coding agent, built for the terminal"
   homepage "https://opencode.ai"
-  url "https://github.com/anomalyco/opencode/archive/refs/tags/v2.3.2.tar.gz"
-  sha256 "de809cbf853ad98374961c525bd124e3e86bd285264b69fae53943a6e2dcdd5d"
+  url "https://github.com/anomalyco/opencode/archive/refs/tags/v2.4.2.tar.gz"
+  sha256 "306007d4b26be266f54249723028753647082f081ca6abc28beac68226bc0db4"
   license "MIT"
 
   livecheck do
@@ -12,7 +12,7 @@ class Opencode < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "94770a52707e58525bed8991f22de279a2edf260ab3c0452f6bd46a0f79efee9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c64c8a5249870dfb65cdef9def5e8eab38f369bcf9805d6b5ed0617ef21bc078"
   end
 
   depends_on "bun" => :build
@@ -29,7 +29,7 @@ class Opencode < Formula
     depends_on "node" => :build
     depends_on "ohos-sdk-native" => :build
     depends_on "python@3.14" => :build
-    # OpenTUI 0.8 requires the Zig 0.17 release line; Ghostty still builds with 0.16.
+    # OpenTUI 0.9 requires the Zig 0.17 release line; Ghostty still builds with 0.16.
     depends_on "zig" => :build
   end
 
@@ -51,8 +51,8 @@ class Opencode < Formula
     # Sources for the npm packages which opencode needs at build time. Their
     # OHOS bindings are built below rather than substituted from a third party.
     resource "opentui" do
-      url "https://github.com/anomalyco/opentui/archive/d4a2af24ba50636da5f222367f91746a1bf89644.tar.gz"
-      sha256 "58226a31d3ef1efaf2ad1319bc6843a64a6d7d7ce1c91c734aa448084dbc8917"
+      url "https://github.com/anomalyco/opentui/archive/c93d6f5a57c6d206399d2506aa7e05153b88ffd5.tar.gz"
+      sha256 "a9a0d37f091623695ba68e430ce1f2e1abd5e5693527fde9e983dc5c9997476f"
     end
 
     resource "parcel-watcher" do
@@ -233,7 +233,7 @@ class Opencode < Formula
     inreplace "packages/cli/script/build.ts", "splitting: true,", "splitting: false,"
 
     if OS.ohos?
-      opentui = Pathname.pwd.glob("node_modules/.bun/@opentui+core@0.8.4*/node_modules/@opentui/core").first
+      opentui = Pathname.pwd.glob("node_modules/.bun/@opentui+core@0.9.9*/node_modules/@opentui/core").first
       system "patch", "-p1", "-d", opentui, "-i", patch_dir/"0005-opentui-loader.patch"
 
       opentui_native = Pathname("node_modules/@opentui/core-openharmony-arm64")
@@ -242,7 +242,7 @@ class Opencode < Formula
       (opentui_native/"package.json").write <<~JSON
         {
           "name": "@opentui/core-openharmony-arm64",
-          "version": "0.8.4",
+          "version": "0.9.9",
           "type": "module",
           "main": "index.js",
           "exports": {
