@@ -6,6 +6,10 @@ class UnameIsLinux < Formula
   license "0BSD"
   revision 2
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a8b7534f4eded8acca5825b60f0f58e3de337d6f45a1d10e86b4127381f0872e"
+  end
+
   keg_only "it is a library for explicit LD_PRELOAD injection and should not be linked globally"
 
   def install
