@@ -8,7 +8,7 @@ class Argo < Formula
   head "https://github.com/argoproj/argo-workflows.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f90535bf13e94df0d8bf4214b0da5375a602f1547371c5c8311299aeeb512ca"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "abe37d8e896c8c7bcc166c233d69ffdb3dc94d33ef0ace3c5fa3b5f84877f77b"
   end
 
   depends_on "go" => :build
