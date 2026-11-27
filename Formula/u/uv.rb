@@ -1,14 +1,14 @@
 class Uv < Formula
   desc "Extremely fast Python package installer and resolver, written in Rust"
   homepage "https://docs.astral.sh/uv/"
-  url "https://github.com/astral-sh/uv/archive/refs/tags/0.13.9.tar.gz"
-  sha256 "66b26bd860dd35790bd7e3b721bbb3d39451cb18e3ff25fb0557d25a26f06c00"
+  url "https://github.com/astral-sh/uv/archive/refs/tags/0.13.10.tar.gz"
+  sha256 "70ca6903100629c77f0539ed2944dcada30d05448eee8bae51a2b28c36b02ca9"
   license any_of: ["Apache-2.0", "MIT"]
   compatibility_version 1
   head "https://github.com/astral-sh/uv.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "728ed322a3caea4130bcc428a75c46d1c37e97f49cae06b9d92cd8ae263f055e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac265b86960f5ad3880269f6e5aa3c57cda13cdf5b18d00e8e725b8389ca725f"
   end
 
   # aws-lc-sys needs an explicit CMake toolchain on OHOS.
@@ -18,6 +18,19 @@ class Uv < Formula
   # `uv python install` auto-signs the interpreters it downloads on OHOS.
   depends_on "musl-compat" if OS.ohos?
   depends_on "patchelf" if OS.ohos?
+
+  if OS.ohos?
+    # cap-primitives 4.0.3 attempts `openat2`, which OHOS app sandboxes kill
+    # with SIGSYS. The patch makes it return ENOSYS so callers fall back to
+    # the portable openat path.
+    resource "cap-primitives" do
+      url "https://static.crates.io/crates/cap-primitives/cap-primitives-4.0.3.crate"
+      sha256 "8b5f74729fd2f44701d1a8eb47e906cdb3ccd9ec0f02baad85a744b791940b18"
+      patch do
+        file "Patches/uv/0008-cap-primitives-ohos-openat2.patch"
+      end
+    end
+  end
 
   uses_from_macos "python" => :test
   uses_from_macos "bzip2"
@@ -32,6 +45,21 @@ class Uv < Formula
       # shipped Cargo.lock is stale and `cargo fetch --locked` aborts with
       # "cannot update the lock file ... because --locked was passed". Let
       # cargo update the lock; the install below still runs offline.
+      #
+      # cap-primitives is a path patch so cargo uses the patched copy above.
+      resource("cap-primitives").stage do
+        (buildpath/"vendor/cap-primitives").install Dir["*"]
+      end
+      File.write(buildpath/"Cargo.toml", <<~EOS, mode: "a")
+        [patch.crates-io]
+        cap-primitives = { path = "vendor/cap-primitives" }
+      EOS
+      # A path-patched crate must not keep the registry source/checksum in the
+      # lock file; keep the version so cap-std's requirement is satisfied.
+      inreplace buildpath/"Cargo.lock" do |s|
+        s.sub!(/(\[\[package\]\]\nname = "cap-primitives"\nversion = "4\.0\.3"\n)source = .*\nchecksum = .*\n/, '\1')
+      end
+
       args = std_cargo_fetch_args
       args.delete("--locked")
       system "cargo", "fetch", *args
@@ -57,6 +85,10 @@ class Uv < Formula
     #   0005: Auto-sign wheel native modules on install (uv-install-wheel)
     #   0006: Auto-sign downloaded interpreters + disable bundled pip
     #   0007: Map HarmonyOS to linux (musllinux)
+    #   0009: Skip glibc detection when musl was detected (ctypes is broken
+    #         in the downloaded musl interpreters on OHOS)
+    #   0010: Treat ctypes-based CPU probing as unavailable when libffi is
+    #         broken, instead of surfacing a MemoryError warning
     # ═══════════════════════════════════════════════════════════════════
 
     patch do
@@ -85,6 +117,14 @@ class Uv < Formula
 
     patch do
       file "Patches/uv/0007-map-harmonyos-to-linux.patch"
+    end
+
+    patch do
+      file "Patches/uv/0009-get-interpreter-info-skip-glibc-on-musl.patch"
+    end
+
+    patch do
+      file "Patches/uv/0010-get-interpreter-info-cpu-info-ctypes.patch"
     end
   end
 

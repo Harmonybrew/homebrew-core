@@ -1,16 +1,16 @@
 --- a/crates/uv-python-interpreter/python/packaging/_musllinux.py
 +++ b/crates/uv-python-interpreter/python/packaging/_musllinux.py
-@@ -47,8 +47,11 @@
+@@ -50,8 +50,11 @@
          return None
      if ld is None or "musl" not in ld:
          return None
 -    proc = subprocess.run([ld], stderr=subprocess.PIPE)
 -    return _parse_musl_version(ld, proc.stderr)
 +    # OHOS: sandboxed processes cannot execve() the dynamic linker directly,
-+    # so we cannot parse a live "Version X.Y" banner like upstream does here.
-+    # Mirrors the same hardcoded-(1, 2) fallback Harmonybrew's python@3.14
-+    # already ships in pip's vendored copy of this exact file.
-+    return _MuslVersion(major=1, minor=2)
++    # so parse a synthetic banner instead of running the loader. Passing it
++    # through the parser also keeps this independent of packaging's internal
++    # result type (renamed from _MuslVersion to _MuslInterpreter in 0.13.10).
++    return _parse_musl_version(ld, b"musl libc\nVersion 1.2\n")
  
  
  def platform_tags(archs: Sequence[str]) -> Iterator[str]:

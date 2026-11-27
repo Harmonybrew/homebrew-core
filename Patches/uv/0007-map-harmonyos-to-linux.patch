@@ -1,11 +1,9 @@
-diff --git a/crates/uv-python-interpreter/python/get_interpreter_info.py b/crates/uv-python-interpreter/python/get_interpreter_info.py
-index f45580b..308595a 100644
 --- a/crates/uv-python-interpreter/python/get_interpreter_info.py
 +++ b/crates/uv-python-interpreter/python/get_interpreter_info.py
-@@ -456,7 +456,11 @@ def get_operating_system_and_architecture():
-         )
+@@ -458,7 +458,11 @@
          sys.exit(0)
  
+     libc_path = None
 -    if operating_system == "linux":
 +    if operating_system in ("linux", "harmonyos"):
 +        # OHOS: sysconfig.get_platform() reports "harmonyos-aarch64"; uv's
@@ -15,7 +13,7 @@ index f45580b..308595a 100644
          # noinspection PyProtectedMember
          from .packaging._manylinux import _get_glibc_version
  
-@@ -618,7 +622,11 @@ def main() -> None:
+@@ -912,7 +916,11 @@
          "platform_machine": platform.machine(),
          "platform_python_implementation": platform.python_implementation(),
          "platform_release": platform.release(),
