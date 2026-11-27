@@ -8,8 +8,7 @@ class Faac < Formula
   head "https://github.com/FreewareAdvancedAudio/faac.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "86c994e6f65a3921acc4d47328572698787ae6ac8b7d895dc69f1054679c3bf7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0a31c69e6e3ecdb3c302dfee332f3a9913ef74ea70ca652faf07f98772df750"
   end
 
   depends_on "meson" => :build
