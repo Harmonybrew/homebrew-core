@@ -10,6 +10,21 @@ diff -ruN a/src/setproctitle.c b/src/setproctitle.c
  	if (!(tmp = strdup(program_invocation_name)))
  		goto syerr;
  
+diff -ruN a/src/server.h b/src/server.h
+--- a/src/server.h	2026-10-26 12:04:32.000000000 +0000
++++ b/src/server.h	2026-11-26 03:05:00.000000000 +0000
+@@ -35,6 +35,11 @@
+ #include <inttypes.h>
+ #include <pthread.h>
++#ifdef __OHOS__
++int pthread_cancel(pthread_t thread);
++int pthread_setcancelstate(int state, int *oldstate);
++int pthread_setcanceltype(int type, int *oldtype);
++#endif
+ #include <syslog.h>
+ #include <netinet/in.h>
+ #include <sys/socket.h>
+ #include <lua.h>
 diff -ruN a/src/threads_mngr.c b/src/threads_mngr.c
 --- a/src/threads_mngr.c	2026-05-05 21:23:21.000000000 +0800
 +++ b/src/threads_mngr.c	2026-05-20 10:22:37.929582764 +0800
