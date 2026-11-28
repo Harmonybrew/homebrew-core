@@ -12,6 +12,10 @@ class OpenjdkAT17 < Formula
     regex(/^jdk[._-]v?(17(?:\.\d+)*)-ga$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f594234f7f6969deba2e82fdfa13f4831d5777c6181a591f2a627878ca6413d"
+  end
+
   keg_only :versioned_formula
 
   deprecate! date: "2027-09-30", because: :unmaintained
