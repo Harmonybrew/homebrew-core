@@ -1,19 +1,18 @@
 class Wangle < Formula
   desc "Modular, composable client/server abstractions framework"
-  homepage "https://github.com/facebook/wangle"
-  url "https://github.com/facebook/wangle/archive/refs/tags/v2026.10.26.00.tar.gz"
-  sha256 "5c482135fbea0ca6359c2093f1b725e5abfbed205fa59cecb0ed2fb9234cfbf3"
+  homepage "https://github.com/meta/wangle"
+  url "https://github.com/meta/wangle/archive/refs/tags/v2026.11.23.00.tar.gz"
+  sha256 "0eeb85060bd8174b5cda2ad8cae6b3db95cba99a20e333eeb93e8e5afe438feb"
   license "Apache-2.0"
   compatibility_version 1
-  head "https://github.com/facebook/wangle.git", branch: "main"
+  head "https://github.com/meta/wangle.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b8a9d614a526b8e481cb3cf1bc0a37a3ed116095a9c063e2ec2f90aa325c38c6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2dffb1e3fdc00e15a0bdcf53e366bb01e2769b23a8147413a1da9acf73f31522"
   end
 
   depends_on "cmake" => [:build, :test]
   depends_on "libevent" => :build
-  depends_on "double-conversion"
   depends_on "fizz"
   depends_on "fmt"
   depends_on "folly"
