@@ -5,6 +5,7 @@ class OpenjdkAT17 < Formula
   sha256 "e25ed894ac1c20173e52435d56bc3d44030e7a468a9fd12d184a097e3ebde752"
   license "GPL-2.0-only" => { with: "Classpath-exception-2.0" }
   compatibility_version 1
+  revision 1
 
   livecheck do
     url :stable
@@ -12,7 +13,7 @@ class OpenjdkAT17 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a00da91f54bf424ddbaec17cf0a61b9e243dba509cd934af17796984ad8f65b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f594234f7f6969deba2e82fdfa13f4831d5777c6181a591f2a627878ca6413d"
   end
 
   keg_only :versioned_formula
