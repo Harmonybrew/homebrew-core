@@ -18,8 +18,7 @@ class Proxify < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b78805768c771a5b55d9df5e15076cb7389cc6f0f4ccac400c7562da5e1520d9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "faa3ca89d1d535f6af1682576c627391fcb0e84a3a34a17e5a7e376791e23e78"
   end
 
   depends_on "go" => :build
