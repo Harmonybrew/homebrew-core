@@ -1,8 +1,8 @@
 class Supabase < Formula
   desc "Postgres development platform"
   homepage "https://supabase.com/docs/reference/cli/about"
-  url "https://github.com/supabase/cli/archive/refs/tags/v3.2.0.tar.gz"
-  sha256 "39f354b995cb0935342b39ce7a521a419ed96a1a5ae753a5e11594b74ec14cb5"
+  url "https://github.com/supabase/cli/archive/refs/tags/v3.4.0.tar.gz"
+  sha256 "07df917b082137497f14961a67a8fb73494c7ac4accad923307a9aee471c6dd1"
   license "MIT"
   head "https://github.com/supabase/cli.git", branch: "develop"
 
@@ -12,7 +12,7 @@ class Supabase < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5cbd10caed28c4b9eba69eb72677facadd496c6af38146783fb4310ee9f3761"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "14ebcd59fb6fc8740168df4d72130eca9402c99ee4f5b57b570ed199b2f94294"
   end
 
   depends_on "bun" => :build
@@ -51,7 +51,7 @@ class Supabase < Formula
     assert_match version.to_s, shell_output("#{bin}/supabase --version")
 
     system bin/"supabase", "init", "--yes"
-    assert_path_exists testpath/"supabase/config.toml"
+    assert_path_exists testpath/"supabase/config.jsonc"
     assert_match "failed to inspect container health", shell_output("#{bin}/supabase status 2>&1", 1)
     assert_match "Access token not provided", shell_output("#{bin}/supabase projects list 2>&1", 1)
   end
