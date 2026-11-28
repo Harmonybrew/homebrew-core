@@ -16,7 +16,7 @@ class Hdf5 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "31bdbc1d0ea1c7e285365ce7c396b88cfc83fc890004023538a7871f62e465b6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "934e508469cad65f61c9d1c3191e80bb4d11a000ee8bc4e71700e27a14be70fa"
   end
 
   depends_on "cmake" => :build
