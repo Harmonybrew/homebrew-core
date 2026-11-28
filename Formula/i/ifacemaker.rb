@@ -7,8 +7,7 @@ class Ifacemaker < Formula
   head "https://github.com/vburenin/ifacemaker.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cda41e1fbbc11cbf25baafea88ad0758295db35fc7af800a36728a44c9b00fa3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "39e7e3b75a99f1aa21b670c00e8231a088f4a6ca0044800809bc58108745eec2"
   end
 
   depends_on "go"
