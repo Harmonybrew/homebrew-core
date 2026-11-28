@@ -1,0 +1,14 @@
+--- a/storage/innobase/log/log0log.cc
++++ b/storage/innobase/log/log0log.cc
+@@ -50,6 +50,11 @@
+ # include <fcntl.h> /* fallocate(2) */
+ #endif
+ 
++#if defined(__OHOS__) && !defined(FALLOC_FL_ZERO_RANGE)
++/* The OHOS fcntl.h only exposes the punch-hole flags. */
++# define FALLOC_FL_ZERO_RANGE 0x10
++#endif
++
+ /*
+ General philosophy of InnoDB redo-logs:
+ 

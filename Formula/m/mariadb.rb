@@ -1,10 +1,9 @@
 class Mariadb < Formula
   desc "Drop-in replacement for MySQL"
   homepage "https://mariadb.org/"
-  url "https://archive.mariadb.org/mariadb-13.0.2/source/mariadb-13.0.2.tar.gz"
-  sha256 "8ee8d955530faedcea344535de85495afb5b98128bbf660e56893e93e21ee8f7"
+  url "https://archive.mariadb.org/mariadb-13.1.2/source/mariadb-13.1.2.tar.gz"
+  sha256 "097bf3b7692ebbe8106a854af4ada1f4ecb0759c93ebd946b536fe9ef78eaa7a"
   license "GPL-2.0-only"
-  revision 2
 
   livecheck do
     url "https://downloads.mariadb.org/rest-api/mariadb/all-releases/?olderReleases=false"
@@ -18,8 +17,7 @@ class Mariadb < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "02c05c320b45552547358544bcf89c628cb4e3f924f3aa323d452f01aa770a85"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dee55d7dd32d6a2d8d6dfc6f9bac5d002d3d231b91b30f2c1d1447bf30947584"
   end
 
   depends_on "bison" => :build
@@ -88,6 +86,12 @@ class Mariadb < Formula
       # hmdfs does not implement fallocate() and reports EACCES, which InnoDB
       # treats as fatal instead of falling back to zero-filling the file.
       file "Patches/mariadb/0004-innodb-fallocate-eacces-fallback.patch"
+    end
+
+    patch do
+      # The OHOS fcntl.h exposes FALLOC_FL_PUNCH_HOLE and
+      # FALLOC_FL_KEEP_SIZE but not FALLOC_FL_ZERO_RANGE.
+      file "Patches/mariadb/0005-innodb-fallocate-zero-range-on-ohos.patch"
     end
   end
 
