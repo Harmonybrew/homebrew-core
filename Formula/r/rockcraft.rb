@@ -5,8 +5,8 @@ class Rockcraft < Formula
   homepage "https://documentation.ubuntu.com/rockcraft/"
   # git checkout needed for setuptools-scm
   url "https://github.com/canonical/rockcraft.git",
-      tag:      "1.21.2",
-      revision: "06ab2aeacfe45ec880a25d9ea504c6028a92b248"
+      tag:      "1.22.1",
+      revision: "2e49ff8380e396a6aa0b59e47940627c416c2316"
   license "GPL-3.0-only"
   head "https://github.com/canonical/rockcraft.git", branch: "main"
 
