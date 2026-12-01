@@ -2,8 +2,8 @@ class Ollama < Formula
   desc "Create, run, and share large language models (LLMs)"
   homepage "https://ollama.com/"
   url "https://github.com/ollama/ollama.git",
-      tag:      "v0.40.18",
-      revision: "924cc286cc592f49c481fa84e15fa60dbc75989e"
+      tag:      "v0.40.19",
+      revision: "8ae8acb81afba9c3c67adf08190964eb7d1207ef"
   license "MIT"
   compatibility_version 1
   head "https://github.com/ollama/ollama.git", branch: "main"
@@ -41,8 +41,8 @@ class Ollama < Formula
   # Pinned dependency required by llama-server
   resource "llama.cpp" do
     url "https://github.com/ggml-org/llama.cpp.git",
-        tag:      "b12651",
-        revision: "f5e6915c28f10330885fcb9243a93ae98d3115ab"
+        tag:      "b12734",
+        revision: "52f6e0247a5a7b0aecaa8e70ac128f6942899c4c"
 
     livecheck do
       url "https://raw.githubusercontent.com/ollama/ollama/refs/tags/v#{LATEST_VERSION}/LLAMA_CPP_VERSION"
@@ -54,6 +54,15 @@ class Ollama < Formula
       url "https://github.com/ggml-org/llama.cpp/commit/1f92170dc9d4620b5aadb9bacba502c726e5b587.patch?full_index=1"
       sha256 "1e51afe4b8cfed5653289270064370d926258b5bbd662a93eac240d7a37f2735"
       type :unofficial
+    end
+
+    if OS.ohos?
+      # OpenHarmony ships libc++, whose standard headers do not pull in
+      # <clocale> transitively, so quantize.cpp needs an explicit include for
+      # std::setlocale.
+      patch do
+        file "Patches/ollama/0001-ohos-llama-cpp-clocale.patch"
+      end
     end
   end
 
@@ -158,6 +167,8 @@ class Ollama < Formula
   end
 
   test do
+    ENV["OLLAMA_MODELS"] = testpath/"models"
+
     # Avoid compiling Metal shaders during backend discovery and the server test.
     ENV["GGML_METAL_DEVICES"] = "0" if OS.mac?
 
