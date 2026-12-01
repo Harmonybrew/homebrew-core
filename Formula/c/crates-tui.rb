@@ -1,8 +1,8 @@
 class CratesTui < Formula
   desc "TUI for exploring crates.io using Ratatui"
   homepage "https://github.com/ratatui/crates-tui"
-  url "https://github.com/ratatui/crates-tui/archive/refs/tags/v0.1.25.tar.gz"
-  sha256 "b02e2fa3b7225b5638f9ab8716c3cf21dfb32d96aee140ead2f451005abd58c2"
+  url "https://github.com/ratatui/crates-tui/archive/refs/tags/v0.1.26.tar.gz"
+  sha256 "ea2a844f1e9a2ece95c3a09ad165c18529847b48141cf1a52a18eb9191ea8f45"
   license "MIT"
   head "https://github.com/ratatui/crates-tui.git", branch: "main"
 
