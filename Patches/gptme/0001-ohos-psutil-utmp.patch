@@ -1,0 +1,19 @@
+--- a/psutil/arch/posix/users.c
++++ b/psutil/arch/posix/users.c
+@@ -10,7 +10,16 @@
+ #include <Python.h>
+ #include <string.h>
+ 
++#if defined(__OHOS__)
++/* OpenHarmony's musl libc only exports the legacy utmp entry points, while
++ * <utmp.h> maps struct utmp to struct utmpx. */
++#include <utmp.h>
++#define getutxent getutent
++#define setutxent setutent
++#define endutxent endutent
++#else
+ #include <utmpx.h>
++#endif
+ 
+ 
+ static void
