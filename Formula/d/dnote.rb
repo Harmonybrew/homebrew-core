@@ -1,8 +1,8 @@
 class Dnote < Formula
   desc "Simple command-line notebook"
   homepage "https://www.getdnote.com"
-  url "https://github.com/dnote/dnote/archive/refs/tags/cli-v0.17.0.tar.gz"
-  sha256 "29a15bc4e397a1c02117adc1e5a35ff8f6bd35d50cb36f570144a3d10c2ed0bc"
+  url "https://github.com/dnote/dnote/archive/refs/tags/cli-v0.20.0.tar.gz"
+  sha256 "7ef2d595e901bc3ccac31ec0ec0c1175fd5a87fc89fba4ead1107e84a0a20c24"
   license "Apache-2.0"
   head "https://github.com/dnote/dnote.git", branch: "master"
 
@@ -17,7 +17,7 @@ class Dnote < Formula
 
   depends_on "go" => :build
 
-  # HarmonyOS users are not listed in /etc/passwd, so os/user.Current() fails
+  # OpenHarmony users are not listed in /etc/passwd, so os/user.Current() fails
   # (getpwuid returns NULL); fall back to $HOME.
   if OS.ohos?
     patch do
