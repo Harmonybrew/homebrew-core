@@ -1,8 +1,8 @@
 class Tevent < Formula
   desc "Event system based on the talloc memory management library"
   homepage "https://tevent.samba.org"
-  url "https://www.samba.org/ftp/tevent/tevent-0.17.2.tar.gz"
-  sha256 "e53b1ac288d017d66dde0471cd429a806168ecf07179d7f019572d7a7e05f0d6"
+  url "https://www.samba.org/ftp/tevent/tevent-0.17.4.tar.gz"
+  sha256 "ffe5eff04c26fba4f710942635a4e520f9000c96cf1ad0c7cab16a516d93c852"
   license "LGPL-3.0-or-later"
 
   livecheck do
