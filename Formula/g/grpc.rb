@@ -2,10 +2,10 @@ class Grpc < Formula
   desc "Next generation open source RPC library and framework"
   homepage "https://grpc.io/"
   url "https://github.com/grpc/grpc.git",
-      tag:      "v1.85.4",
-      revision: "ee6c934222c4ad96bbec18845c4d8e8762983189"
+      tag:      "v1.86.0",
+      revision: "a7de7690dfd1a3d94cf77d36399b18f35cf94052"
   license "Apache-2.0"
-  compatibility_version 7
+  compatibility_version 8
   head "https://github.com/grpc/grpc.git", branch: "master"
 
   # There can be a notable gap between when a version is tagged and a
@@ -35,6 +35,14 @@ class Grpc < Formula
     depends_on "zlib-ng-compat"
   end
 
+  # Fix build with OpenSSL 4
+  patch do
+    url "https://github.com/grpc/grpc/commit/a4ce13edd2440357ed5e2bb1b01a8101252564eb.patch?full_index=1"
+    sha256 "bb69e2e95121e1c1fde93049b647ef4b0f1a1c813606deb10f615d425d5f0c45"
+    type :unofficial
+    resolves "https://github.com/grpc/grpc/issues/44051"
+  end
+
   if OS.ohos?
     # OpenHarmony's musl libc does not provide pthread_cancel(); reuse the
     # upstream Android no-op fallback for Thread::Kill.
@@ -42,6 +50,8 @@ class Grpc < Formula
       file "Patches/grpc/0001-ohos-disable-pthread-cancel.patch"
     end
   end
+
+  deny_network_access!
 
   def install
     args = %W[
@@ -55,8 +65,9 @@ class Grpc < Formula
       -DgRPC_SSL_PROVIDER=package
       -DgRPC_ZLIB_PROVIDER=package
       -DgRPC_RE2_PROVIDER=package
+      -DgRPC_BUILD_TESTS=OFF
     ]
-    system "cmake", "-S", ".", "-B", "_build", "-DgRPC_BUILD_TESTS=OFF", *args, *std_cmake_args
+    system "cmake", "-S", ".", "-B", "_build", *args, *std_cmake_args
     system "cmake", "--build", "_build"
     system "cmake", "--install", "_build"
   end
