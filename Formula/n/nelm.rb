@@ -1,8 +1,8 @@
 class Nelm < Formula
   desc "Kubernetes deployment tool that manages and deploys Helm Charts"
   homepage "https://github.com/werf/nelm"
-  url "https://github.com/werf/nelm/archive/refs/tags/v2.2.0.tar.gz"
-  sha256 "1c9c845399607c0fe7bcdc6d746bc0858647adcc153312567a5feac830ce58c6"
+  url "https://github.com/werf/nelm/archive/refs/tags/v2.3.0.tar.gz"
+  sha256 "b0ec3ec476254555182e566c906668a59dbc96e69c173a7b0ef6447eb2b5bc97"
   license "Apache-2.0"
   head "https://github.com/werf/nelm.git", branch: "main"
 
