@@ -1,9 +1,10 @@
 class GnustepBase < Formula
   desc "Library of general-purpose, non-graphical Objective C objects"
   homepage "https://www.gnustep.org/"
-  url "https://github.com/gnustep/libs-base/releases/download/base-1_31_1/gnustep-base-1.31.1.tar.gz"
-  sha256 "e7546f1c978a7c75b676953a360194a61e921cb45a4804497b4f346a460545cd"
+  url "https://github.com/gnustep/libs-base/releases/download/base-1_32_0/gnustep-base-1.32.0.tar.gz"
+  sha256 "65222e80a9f2afec40da2f1080f0c66a65a065706398ad6d87a0f7c127ca629e"
   license "GPL-2.0-or-later"
+  compatibility_version 1
 
   livecheck do
     url :stable
@@ -25,6 +26,7 @@ class GnustepBase < Formula
   depends_on "curl" if OS.ohos?
   depends_on "gmp"
   depends_on "gnutls"
+  depends_on "zstd"
 
   uses_from_macos "llvm" => :build
   uses_from_macos "libffi"
@@ -40,18 +42,18 @@ class GnustepBase < Formula
   on_linux do
     depends_on "libobjc2"
     depends_on "zlib-ng-compat"
-    depends_on "zstd"
   end
 
   fails_with :gcc do
     cause "GCC Objective-C support is insufficient"
   end
 
+  # Fix building the Additions library on macOS
   patch do
-    url "https://github.com/gnustep/libs-base/commit/bace6f54fd5fb882cb3adc79c87cc82d5c6d9c70.patch?full_index=1"
-    sha256 "7b8a8a4465c5807ff6df48a23b9a3085eaa7ff0fef44bf8aeb4c7d9d05df10bf"
+    url "https://github.com/gnustep/libs-base/commit/828d726c82aab4b79dc4f553bee3acb41c47941f.patch?full_index=1"
+    sha256 "8246b420510efff45eeb1fa6c06c7ec0fb1e62ecc38fbcce9ce93007fea4e35d"
     type :backport
-    resolves "https://github.com/gnustep/libs-base/issues/589"
+    resolves "https://github.com/gnustep/libs-base/pull/938"
   end
 
   if OS.ohos?
@@ -59,12 +61,6 @@ class GnustepBase < Formula
     # configure test already reports that STREAMS modules are unavailable.
     patch do
       file "Patches/gnustep-base/0001-nstask-stropts-availability.patch"
-    end
-
-    # OHOS finalizes the libobjc2 weak-reference table before atexit handlers,
-    # so avoid releasing weakly-observed objects during exit cleanup.
-    patch do
-      file "Patches/gnustep-base/0002-ohos-skip-unstable-atexit-cleanup.patch"
     end
 
     # Installation must not modify /etc/services on the build host.
@@ -84,8 +80,8 @@ class GnustepBase < Formula
     end
 
     if OS.mac? && MacOS.version > :big_sur && (sdk = MacOS.sdk_path)
-      ENV["ICU_CFLAGS"] = "-I#{sdk}/usr/include"
-      ENV["ICU_LIBS"] = "-L#{sdk}/usr/lib -licucore"
+      ENV["ICU_I18N_CFLAGS"] = "-I#{sdk}/usr/include"
+      ENV["ICU_I18N_LIBS"] = "-L#{sdk}/usr/lib -licucore"
 
       # Fix compile with newer Clang
       ENV.append_to_cflags "-Wno-implicit-function-declaration" if DevelopmentTools.clang_build_version >= 1403
@@ -106,6 +102,7 @@ class GnustepBase < Formula
                               "GNUSTEP_LIBRARY=#{share}",
                               "GNUSTEP_LOCAL_DOC_MAN=#{man}",
                               "GNUSTEP_LOCAL_LIBRARIES=#{lib}",
+                              "GNUSTEP_LOCAL_RESOURCES=#{share}",
                               *(["GNUSTEP_SKIP_ETC_SERVICES=1"] if OS.ohos?),
                               "GNUSTEP_LOCAL_TOOLS=#{bin}"
   end
