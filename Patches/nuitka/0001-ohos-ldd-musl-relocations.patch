@@ -1,0 +1,38 @@
+--- a/nuitka/freezer/DllDependenciesPosix.py
++++ b/nuitka/freezer/DllDependenciesPosix.py
+@@ -69,12 +69,30 @@
+     if process_result.exit_code != 0:
+         error_output = stderr or process_result.stdout
+ 
+-        if str is not bytes:
+-            error_output = error_output.decode("utf8", "replace")
++        # On musl-based systems such as OpenHarmony, the loader that "ldd"
++        # invokes exits with an error for extension modules with unresolved
++        # Python symbols. That is expected, since these symbols are provided by
++        # the main executable rather than a DT_NEEDED libpython. Dependencies
++        # resolved by "ldd" are still usable, so only ignore this specific
++        # relocation error and keep other failures fatal.
++        relocation_errors = [line for line in stderr.splitlines() if line.strip()]
++        relocation_errors_only = bool(relocation_errors) and all(
++            line.startswith(b"Error relocating ")
++            and line.endswith(b": symbol not found")
++            for line in relocation_errors
++        )
++
++        if not relocation_errors_only:
++            if str is not bytes:
++                error_output = error_output.decode("utf8", "replace")
++
++            return inclusion_logger.sysexit(
++                "Error, 'ldd' failed with exit code %d for '%s':\n%s"
++                % (process_result.exit_code, dll_filename, error_output)
++            )
+ 
+-        return inclusion_logger.sysexit(
+-            "Error, 'ldd' failed with exit code %d for '%s':\n%s"
+-            % (process_result.exit_code, dll_filename, error_output)
++        inclusion_logger.debug(
++            "ldd reported unresolved symbols for %s:\n%s" % (dll_filename, stderr)
+         )
+ 
+     return process_result, stderr
