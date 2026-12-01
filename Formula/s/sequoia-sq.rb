@@ -1,8 +1,8 @@
 class SequoiaSq < Formula
   desc "Sequoia-PGP command-line tool"
   homepage "https://sequoia-pgp.org"
-  url "https://static.crates.io/crates/sequoia-sq/sequoia-sq-1.5.0.crate"
-  sha256 "43f230abc78a8daec8a06cfc8c1191045b7b210fee5bee50dc3f75bd9f22950e"
+  url "https://static.crates.io/crates/sequoia-sq/sequoia-sq-1.5.1.crate"
+  sha256 "4595a9049928871805149af80f27311fa7c735e3dfe53c91f738e04cddf195f1"
   license "LGPL-2.0-or-later"
   head "https://gitlab.com/sequoia-pgp/sequoia-sq.git", branch: "main"
 
@@ -11,12 +11,17 @@ class SequoiaSq < Formula
   end
 
   depends_on "capnp" => :build
+  # OHOS build environment doesn't provide cmake, which aws-lc-sys requires
+  # because it cannot use prebuilt bindings for aarch64-unknown-linux-ohos.
+  depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
   depends_on "openssl@4"
 
-  uses_from_macos "llvm" => :build
+  # Upstream pulls the macOS-provided LLVM for libclang. Our OHOS build has never
+  # needed it, so keep it off the OHOS dependency set.
+  uses_from_macos "llvm" => :build unless OS.ohos? # for libclang (bindgen)
   uses_from_macos "bzip2"
   uses_from_macos "sqlite"
 
@@ -29,6 +34,9 @@ class SequoiaSq < Formula
   end
 
   def install
+    # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
+
     ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
     ENV["ASSET_OUT_DIR"] = buildpath
 
