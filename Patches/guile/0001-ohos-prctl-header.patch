@@ -1,0 +1,13 @@
+--- a/libguile/jit.c
++++ b/libguile/jit.c
+@@ -39,7 +39,9 @@
+ #include "vm-operations.h"
+ 
+ #ifdef __linux__
+-# include <linux/prctl.h>
++# ifndef __OHOS__
++#  include <linux/prctl.h>
++# endif
+ # include <sys/prctl.h>
+ # ifndef PR_SET_VMA
+ #  define PR_SET_VMA 0x53564d41
