@@ -1,8 +1,8 @@
 class GetIplayer < Formula
   desc "Utility for downloading TV and radio programmes from BBC iPlayer"
   homepage "https://github.com/get-iplayer/get_iplayer"
-  url "https://github.com/get-iplayer/get_iplayer/archive/refs/tags/v3.36.tar.gz"
-  sha256 "9a70383143b6e3f43ee079f551b7f5719037ada86eb48d9defc66e00e619d996"
+  url "https://github.com/get-iplayer/get_iplayer/archive/refs/tags/v3.37.tar.gz"
+  sha256 "8986ddb5317847c8c00735e0f688ae48a355aaa541ab3eb72bed7096becc3ccc"
   license "GPL-3.0-or-later"
   head "https://github.com/get-iplayer/get_iplayer.git", branch: "master"
 
