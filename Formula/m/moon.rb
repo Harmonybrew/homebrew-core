@@ -5,8 +5,8 @@ class Moon < Formula
   head "https://github.com/moonrepo/moon.git", branch: "master"
 
   stable do
-    url "https://github.com/moonrepo/moon/archive/refs/tags/v2.6.6.tar.gz"
-    sha256 "c488915d88621582274baa829ab85b06451273e409b31d6bafa43b4aba65871e"
+    url "https://github.com/moonrepo/moon/archive/refs/tags/v2.6.8.tar.gz"
+    sha256 "ca8d1d03c3b607f7ae29bfb71253874b0911230586f0b017819f2f61d2d911ed"
 
     resource "git-url-parse" do
       url "https://static.crates.io/crates/git-url-parse/git-url-parse-0.6.0.crate"
