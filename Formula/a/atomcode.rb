@@ -1,8 +1,8 @@
 class Atomcode < Formula
   desc "Open-source alternative to Claude Code / Cursor Agent, living in your terminal"
   homepage "https://atomcode.atomgit.com/"
-  url "https://github.com/atomgit-atomcode/atomcode/archive/refs/tags/v5.2.8.tar.gz"
-  sha256 "0b4494659a53b92ea53147c823320861ad132790dc5217f0f90e17657ceec2d4"
+  url "https://github.com/atomgit-atomcode/atomcode/archive/refs/tags/v5.2.10.tar.gz"
+  sha256 "5436569beb476c6f9f716a1a227dcdf60889804dc8070dee267c6a02c6753f9b"
   license "MIT"
 
   livecheck do
