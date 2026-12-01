@@ -1,8 +1,8 @@
 class Chroma < Formula
   desc "General purpose syntax highlighter in pure Go"
   homepage "https://github.com/alecthomas/chroma"
-  url "https://github.com/alecthomas/chroma/archive/refs/tags/v2.27.0.tar.gz"
-  sha256 "45deb53e12a92cea43e797ed3d1edde0bf6ca7492d454126506e35e8822863a1"
+  url "https://github.com/alecthomas/chroma/archive/refs/tags/v3.1.0.tar.gz"
+  sha256 "db9377124fb47de9b57335ad754012c8a589a9959dff0e1e7f4853433d4798c0"
   license "MIT"
   head "https://github.com/alecthomas/chroma.git", branch: "master"
 
