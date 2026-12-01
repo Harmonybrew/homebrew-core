@@ -1,10 +1,9 @@
 class Liblouis < Formula
   desc "Open-source braille translator and back-translator"
   homepage "https://liblouis.io"
-  url "https://github.com/liblouis/liblouis/releases/download/v3.39.0/liblouis-3.39.0.tar.gz"
-  sha256 "629fa8cb0dfd9ad457c5bf47a42f0953b673e62c8ad6b1d03ddc4e2bd20008f1"
+  url "https://github.com/liblouis/liblouis/releases/download/v3.40.0/liblouis-3.40.0.tar.gz"
+  sha256 "0527738de38be935dca6e9e0031d4700a07cb4ccf6e078939f330268bd482231"
   license all_of: ["GPL-3.0-or-later", "LGPL-2.1-or-later"]
-  revision 1
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "8652f86630bdb189e2b80cade18a43ffe47f84d7c3f61dcc60560812a2e1346f"
