@@ -1,8 +1,8 @@
 class Lutok < Formula
   desc "Lightweight C++ API for Lua"
   homepage "https://github.com/freebsd/lutok"
-  url "https://github.com/freebsd/lutok/releases/download/lutok-0.6.3/lutok-0.6.3.tar.gz"
-  sha256 "5f33fdf8be36c2d95b866947ff49aa4a90ffd6f10a6172d9ed9243f6a6b42f18"
+  url "https://github.com/freebsd/lutok/releases/download/lutok-0.7.1/lutok-0.7.1.tar.gz"
+  sha256 "6a9a8b95515dee536d3ffc95f981f3060828eef543e2edfd54f795e7868a7455"
   license "BSD-3-Clause"
   head "https://github.com/freebsd/lutok.git", branch: "master"
 
