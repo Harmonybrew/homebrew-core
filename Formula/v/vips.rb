@@ -1,8 +1,8 @@
 class Vips < Formula
   desc "Image processing library"
   homepage "https://github.com/libvips/libvips"
-  url "https://github.com/libvips/libvips/releases/download/v8.18.7/vips-8.18.7.tar.xz"
-  sha256 "5baaead3b0bb20ffdb9e9ff09aa9fda08620923df77b63b436654cb5e0b3bf94"
+  url "https://github.com/libvips/libvips/releases/download/v8.19.0/vips-8.19.0.tar.xz"
+  sha256 "a2eb91459bd12bbe25c5a76e186efb410f56291bec4b8939a40f80228c153464"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
