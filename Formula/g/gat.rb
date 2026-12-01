@@ -1,8 +1,8 @@
 class Gat < Formula
   desc "Cat alternative written in Go"
   homepage "https://github.com/koki-develop/gat"
-  url "https://github.com/koki-develop/gat/archive/refs/tags/v0.31.0.tar.gz"
-  sha256 "424ad788c91081fe5db432f99d108802bb96ef5688b0ccb263cc4ca673efb155"
+  url "https://github.com/koki-develop/gat/archive/refs/tags/v0.32.0.tar.gz"
+  sha256 "be95ce5d07d23b036b48a600467aa4d1f67894bcbde414fb720daae749609f46"
   license "MIT"
   head "https://github.com/koki-develop/gat.git", branch: "main"
 
