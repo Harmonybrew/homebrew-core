@@ -1,8 +1,8 @@
 class Psqlodbc < Formula
   desc "Official PostgreSQL ODBC driver"
   homepage "https://odbc.postgresql.org"
-  url "https://github.com/postgresql-interfaces/psqlodbc/archive/refs/tags/REL-18_00_0007.tar.gz"
-  sha256 "421215067d91152b10d3b7e251de1d02d627766e3c99ca2ed9065a7babca7a85"
+  url "https://github.com/postgresql-interfaces/psqlodbc/archive/refs/tags/REL-18_00_0008.tar.gz"
+  sha256 "bcaf584fef6adeaf6dc4a50a2b8bf58efb56ed09836934982b7e09274832a2a9"
   license "LGPL-2.0-or-later"
   head "https://github.com/postgresql-interfaces/psqlodbc.git", branch: "main"
 
@@ -15,7 +15,7 @@ class Psqlodbc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2ad5ec8a05447f970c62ec28617f75911a250854c4ab681e3d0a0ccc26aa015"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d78ac4ba16b6c48760e16e2bc66199bc24fab54e575c6cbca30b26254177b95f"
   end
 
   depends_on "autoconf" => :build
