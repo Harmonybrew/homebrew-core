@@ -3,8 +3,8 @@ class ArxivLatexCleaner < Formula
 
   desc "Clean LaTeX code to submit to arXiv"
   homepage "https://github.com/google-research/arxiv-latex-cleaner"
-  url "https://files.pythonhosted.org/packages/d6/58/821d6ceb815eee35bbc45a4c46b28fc2154c03f599cb8cd7ca9cea7e53df/arxiv_latex_cleaner-1.4.2.tar.gz"
-  sha256 "fca5712358cfc499bdc1baf381d661ab9f502103edb43882f7ec90b63b61665d"
+  url "https://files.pythonhosted.org/packages/26/05/c76f29166e7c64ced4ecd0f878cc60802b28c84f3bf9449cf3e3e7255cc3/arxiv_latex_cleaner-1.4.3.tar.gz"
+  sha256 "bebac02282ece41bd527d9ef4fcd6218c7fa98f6f003e4c0a70908d0813e53bb"
   license "Apache-2.0"
   head "https://github.com/google-research/arxiv-latex-cleaner.git", branch: "main"
 
@@ -29,8 +29,8 @@ class ArxivLatexCleaner < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/fa/b8/61d96601b737305a04161da340499cbb3299029d4ea0f9c717bc35977c2b/regex-2026.11.25.tar.gz"
-    sha256 "d3ea8d9698f13f3fd08c65f9bed0bb07bcfff80b61dfa14d86b8cc398f886588"
+    url "https://files.pythonhosted.org/packages/a2/60/19b5ec2ec57aeebbbe885ef4ee4722e135397b682380ecaf5e17fcbad068/regex-2026.11.30.tar.gz"
+    sha256 "6f40525f29f780b384f85511d83c4be4ae3832ed1a5eb786cc13cf3d62a7fef4"
   end
 
   def install
