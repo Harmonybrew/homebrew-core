@@ -8,7 +8,7 @@ class Gsl < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "34cb1e84a35c7c2a121717fa6bac2b8ae4570e1d7ee7e877bb1897fdf0f6f501"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8cf53efc7b4cdb91ebc6bd14ac99dea0e0c647c37bf25a47a3afb8c5400d15f0"
   end
 
   def install
