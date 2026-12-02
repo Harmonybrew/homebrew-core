@@ -7,7 +7,7 @@ class Lazyjournal < Formula
   head "https://github.com/Lifailon/lazyjournal.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "36d38379f016a2b91a4f0fff7e96e37508fa25854ed3b57f3a8e44f6aaee3005"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f7c77387e8ea02bf3600ee93d35d3d50aaf2e210b1ee3a00b6aaec5a66208c74"
   end
 
   depends_on "go" => :build
