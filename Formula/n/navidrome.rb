@@ -7,7 +7,7 @@ class Navidrome < Formula
   head "https://github.com/navidrome/navidrome.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a83e25fa19fd1a21ca4ad8611656abdcd2a57fe056649b89a983680239c3d93a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "07153d55aa13e8ae80cdfb5f702f8296034e286f4fd8577d36dabea3a5753b5e"
   end
 
   depends_on "go" => :build
