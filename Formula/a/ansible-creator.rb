@@ -8,7 +8,7 @@ class AnsibleCreator < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b11156d05d909d9e2b7c6bae267dbf430b14414133d0d379da0c8a9b741f2ad"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "402f5ffe44cdb92fc62056dd6408c6326f86b0f98983f9ce512d8ea5767a8c2e"
   end
 
   depends_on "libyaml"
