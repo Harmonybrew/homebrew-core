@@ -1,13 +1,13 @@
 class Keploy < Formula
   desc "Testing Toolkit creates test-cases and data mocks from API calls, DB queries"
   homepage "https://keploy.io"
-  url "https://github.com/keploy/keploy/archive/refs/tags/v3.7.24.tar.gz"
-  sha256 "6fa0f2e4b06a14570eee583c071ebb8182551e31912994b1f5379549ebd579c3"
+  url "https://github.com/keploy/keploy/archive/refs/tags/v3.7.39.tar.gz"
+  sha256 "105de6855779b19974fe070ecaca62057c7b7acd69f764ad315876b8647089e4"
   license "Apache-2.0"
   head "https://github.com/keploy/keploy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a1e46a07f7a037fed56b6fcc2d6a8934679326196820f079986cd55663fba43"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "119b1fbbf8910be10aaddebdadb53043fdabd93e8534b33f9ad2ad01ee343250"
   end
 
   depends_on "go" => :build
