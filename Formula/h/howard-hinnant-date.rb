@@ -1,12 +1,12 @@
 class HowardHinnantDate < Formula
   desc "C++ library for date and time operations based on <chrono>"
   homepage "https://github.com/HowardHinnant/date"
-  url "https://github.com/HowardHinnant/date/archive/refs/tags/v3.0.5.tar.gz"
-  sha256 "ef786edc203daec76475825640b3af247bd08e31fc52217e5ce8f76107b4bb05"
+  url "https://github.com/HowardHinnant/date/archive/refs/tags/v3.0.6.tar.gz"
+  sha256 "19f393877190e346ecbded5df4bbbb9bbfcc5aa57008becafeaacf5ea32d210b"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "807cd053df5373542e1b4d5af87ac4ca40003c0bd009943fb81921427eadc9ee"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d7a4ad11d30bc7c18868b8d3aac14e7987ed128ab0fd20384014d5525e2bc761"
   end
 
   depends_on "cmake" => :build
