@@ -1,12 +1,12 @@
 class IcebergCli < Formula
   desc "Command-line interface for Apache Iceberg"
   homepage "https://go.iceberg.apache.org/cli.html"
-  url "https://github.com/apache/iceberg-go/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "8c6bf515c17bd54127a20670f810f40ec1c4542ade2f862c07c323fa67718241"
+  url "https://github.com/apache/iceberg-go/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "3feba9ae3a0bd9d9e958da8f4a517718c45f7a01a45f11a87a176cd6f33c96bb"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a383ee3db567f068309ae11b030c19bce4e6fa68e342ed8d50f787bf1cd11dcc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86ef82a87fa76bb9f57dd0099a99a5ade057096cd21f9f78fcc9cfa2418828af"
   end
 
   depends_on "go" => :build
