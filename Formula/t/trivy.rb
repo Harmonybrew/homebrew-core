@@ -8,7 +8,7 @@ class Trivy < Formula
   head "https://github.com/aquasecurity/trivy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e70eb0dd517056fb1748f1b3ae9448089dc2049a87c2ebb7f3387adaf3d36207"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "33f77d466177d42f3b6f9c8960e9bb8933087ffdc97559ae1d86e3b1b909fb25"
   end
 
   depends_on "go" => :build
