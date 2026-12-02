@@ -15,7 +15,7 @@ class Samba < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fa376e9a816d525e956ef1b6f214a69595ed7d118d8beab887bc083e89eaf14"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9c698b3766f961354ba2b8af6500eb256827c6fd67e9f5ea3ec2d497270eccb"
   end
 
   depends_on "bison" => :build
