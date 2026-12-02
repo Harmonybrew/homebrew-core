@@ -6,7 +6,7 @@ class Primecount < Formula
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a472eb1cb91db8a2169d0e8772fee2beed5c3430f408e8579c034f294271c139"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "da94d05bab9472f01fd329274525998396361471e9ea2043f9bc78fc025c0d38"
   end
 
   depends_on "cmake" => :build
