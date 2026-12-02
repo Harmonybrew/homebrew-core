@@ -11,7 +11,7 @@ class Limine < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc615469e1125622488fdee72695ecaba36f5a3afb88549f898bd6b999961cab"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "47da8a69d2db254086c192dc32dcc16a0a3ac6e36b5995ac71dd4180c3682927"
   end
 
   # The reason to have LLVM and LLD as dependencies here is because building the
