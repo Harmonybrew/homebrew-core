@@ -11,7 +11,7 @@ class Pmd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "487f21637cb22420e1e5a870325ba69e39c81cd2a907aa22856ece181c915935"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c985efc076d882fd6df966d3e030ebf5946785eea322fa8bc9089289fcac68ed"
   end
 
   depends_on "openjdk"
