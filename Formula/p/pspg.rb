@@ -7,7 +7,7 @@ class Pspg < Formula
   head "https://github.com/okbob/pspg.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cea73da6c5008a5986e66b1825a3171cb4fe118764398981cefeaadb97cc2dd8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0c6b68a7eef10084c917aeefce5d102e9cf050cc64bd7e7af5cef436671faee"
   end
 
   depends_on "pkgconf" => :build
