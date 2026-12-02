@@ -1,12 +1,12 @@
 class Libredwg < Formula
   desc "DWG utilities"
   homepage "https://www.gnu.org/software/libredwg/"
-  url "https://ftpmirror.gnu.org/gnu/libredwg/libredwg-0.14.tar.gz"
-  sha256 "cb6ee0b078c6d9e0f09d66f1feac33ba6342df88ae544e9f9335fab475218351"
+  url "https://ftpmirror.gnu.org/gnu/libredwg/libredwg-0.15.tar.gz"
+  sha256 "5e6ffef2d680079e25029a88058ca8a1ccae735924ce0bc576331107da740fe6"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3651425521593e18f00d45540272064fae4fc503b3e06ee626f41b4e1bf50f9b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a28bd2469e3d4bfe3d35f8420be5a63436a2d96e3a5c5a4d0a3e67299c515858"
   end
 
   depends_on "autoconf" => :build
