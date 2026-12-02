@@ -13,7 +13,7 @@ class DashShell < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "98d2a0a355c983dc395d97555ffde1c7efb6dcb8020b7b312c76c2e945f4d328"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2972c4601e2e231526882db6b03a975f6d88c64cca8318e6b3e922dea2ede4c3"
   end
 
   depends_on "autoconf" => :build
