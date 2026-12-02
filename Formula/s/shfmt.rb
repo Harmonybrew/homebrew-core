@@ -1,14 +1,13 @@
 class Shfmt < Formula
   desc "Autoformat shell script source code"
   homepage "https://github.com/mvdan/sh"
-  url "https://github.com/mvdan/sh/archive/refs/tags/v3.14.1.tar.gz"
-  sha256 "ec4bdb88ab6c95686be3a4eeb4ad77d2b49d33d2ed7b0a65035cd52d2d87c443"
+  url "https://github.com/mvdan/sh/archive/refs/tags/v3.15.0.tar.gz"
+  sha256 "ca93e26f8270722b2185245238e32a83a605334f51f3f76384d7e3cb19410f35"
   license "BSD-3-Clause"
   head "https://github.com/mvdan/sh.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "95c75879fdef999c2a5aaff5d1144095634ae547717fcfa5d3d0aa3c3453ec4e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b8a92038753ea620d422418fe4039dd44b0fbcf2268be6e11b6245f5f3a19d85"
   end
 
   depends_on "go" => :build
