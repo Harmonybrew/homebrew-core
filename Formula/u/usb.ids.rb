@@ -12,7 +12,7 @@ class UsbIds < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7e426dee0323ab12a9175aed0e3ef5d446bd43cd2b9463eddd12f5e769182485"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "596aa4ab46d5d6faff126532cfef1624bc937911b2fbded973cbc582ec6adc4b"
   end
 
   def install
