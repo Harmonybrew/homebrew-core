@@ -1,12 +1,12 @@
 class ProtonPassCli < Formula
   desc "Command-line interface for Proton Pass"
   homepage "https://protonpass.github.io/pass-cli/"
-  url "https://github.com/protonpass/pass-cli/archive/refs/tags/2.7.1.tar.gz"
-  sha256 "a413bbac7d7b77e8cc465fad26aa8aed3407e48e9b8e96a903100fffc6434d94"
+  url "https://github.com/protonpass/pass-cli/archive/refs/tags/2.8.0.tar.gz"
+  sha256 "ca42434c2fb6825083e3952a0f90d2063a645ae6c25fbb5654b74a404e299d87"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "00179376fd37a080e63a0cc8a16aeb0d9f051e8386da45070257b3a8e8b14dc2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "803ae22c18ecba65a98cb5dbc3a5a49d8ebe37717687003e5e8359082115531b"
   end
 
   depends_on "pkgconf" => :build
