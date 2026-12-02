@@ -7,7 +7,7 @@ class CratesTui < Formula
   head "https://github.com/ratatui/crates-tui.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "497ae7cc619e3eaa07ae3d355834ee26f9acaf5fbbc88655f0f03c3b3bc23f2c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e40d493879638054daec9fe3a3d6ae6ff3b7a2e0eb167054078aff0a8eae4635"
   end
 
   depends_on "pkgconf" => :build
