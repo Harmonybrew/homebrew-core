@@ -6,7 +6,7 @@ class Lmod < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "454853e3c232b985d7081ef684308166b6c3463c5bb5709575aa90724f372c76"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d99e75db6b5c6ef30f97f7685e5959f5725e12adf2ab96856950cec6098d3c1"
   end
 
   depends_on "luarocks" => :build
