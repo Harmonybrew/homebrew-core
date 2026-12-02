@@ -1,10 +1,9 @@
 class Xapian < Formula
   desc "C++ search engine library"
   homepage "https://xapian.org/"
-  url "https://oligarchy.co.uk/xapian/2.1.0/xapian-core-2.1.0.tar.xz"
-  sha256 "8e1259586d342e3d12b5e1f772e9185a10f2ba16e541566b5c3c239f71b8aacc"
+  url "https://oligarchy.co.uk/xapian/2.2.0/xapian-core-2.2.0.tar.xz"
+  sha256 "9b6dafef9fbdb20a49c7a918279fb3acefa2a9d7cb2b5ffd06846d4cf345f595"
   license "GPL-2.0-or-later"
-  revision 1
   version_scheme 1
   compatibility_version 1
 
@@ -18,7 +17,7 @@ class Xapian < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "9a3255c03c3dc8db1af065daa765d1684e29ea3e4e8a477a746f244049b71282"
   end
 
-  depends_on "python@3.14" => [:build, :test]
+  depends_on "python@3.15" => [:build, :test]
   depends_on "sphinx-doc" => :build
 
   on_linux do
@@ -29,13 +28,15 @@ class Xapian < Formula
   skip_clean :la
 
   resource "bindings" do
-    url "https://oligarchy.co.uk/xapian/2.1.0/xapian-bindings-2.1.0.tar.xz"
-    sha256 "f52ec189f13b4fa66ea625a6eb94bb32dd651b9ec806be6a911dda54cbe3875c"
+    url "https://oligarchy.co.uk/xapian/2.2.0/xapian-bindings-2.2.0.tar.xz"
+    sha256 "2ecdd328a65fdd8b979ef27cece619c21e73fac068ff2bd8dc3e46f60b5a1f10"
 
     livecheck do
       formula :parent
     end
   end
+
+  deny_network_access!
 
   def install
     odie "bindings resource needs to be updated" if version != resource("bindings").version
