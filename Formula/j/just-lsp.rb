@@ -7,7 +7,7 @@ class JustLsp < Formula
   head "https://github.com/terror/just-lsp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa15753e9241db8be93458d05314b80db011aea2d350dca277ecc48e41cd90e9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1c9eef9a60b8c65fae57b942c7a82d1e488b8b1a35d15dd86d7d2453d958cf2"
   end
 
   depends_on "rust" => :build
