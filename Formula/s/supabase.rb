@@ -1,8 +1,8 @@
 class Supabase < Formula
   desc "Postgres development platform"
   homepage "https://supabase.com/docs/reference/cli/about"
-  url "https://github.com/supabase/cli/archive/refs/tags/v3.4.0.tar.gz"
-  sha256 "07df917b082137497f14961a67a8fb73494c7ac4accad923307a9aee471c6dd1"
+  url "https://github.com/supabase/cli/archive/refs/tags/v3.5.0.tar.gz"
+  sha256 "2f27248e6ba2a86e403523554a3121659a1661a704b3d3d0e912d8bbc69d628c"
   license "MIT"
   head "https://github.com/supabase/cli.git", branch: "develop"
 
@@ -12,7 +12,7 @@ class Supabase < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "14ebcd59fb6fc8740168df4d72130eca9402c99ee4f5b57b570ed199b2f94294"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d130957094829f21d8e5c11a2f2bddd0b27d208cdce84c6b59bb8c044b8ee23f"
   end
 
   depends_on "bun" => :build
