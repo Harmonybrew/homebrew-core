@@ -6,7 +6,7 @@ class MimoCode < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e33701f33c1fab77983decdf5cfcc5e5b0e330357b31d3a73549af010ebc85cd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a0c128d95035b79367810720d525431772346959d32f1e671c0518e4d3f2865"
   end
 
   depends_on "bun" => :build
