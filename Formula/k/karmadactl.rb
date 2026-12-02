@@ -7,7 +7,7 @@ class Karmadactl < Formula
   head "https://github.com/karmada-io/karmada.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8389c14ce0f2377b50fc411f8f2e9bd17355f0e7a8cfa0ce76ef35be16f53ba9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fda1bc59421c3110419fd8255b2fc8612bd7bb1cf410e72837d4ecac16bfcadb"
   end
 
   depends_on "go" => :build
