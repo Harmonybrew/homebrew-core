@@ -1,13 +1,13 @@
 class Upx < Formula
   desc "Compress/expand executable files"
   homepage "https://upx.github.io/"
-  url "https://github.com/upx/upx/releases/download/v5.3.0/upx-5.3.0-src.tar.xz"
-  sha256 "6229b5564dd91dd423a5280a7c15b70fc05449d2605bb853ce076743057fcf55"
+  url "https://github.com/upx/upx/releases/download/v5.3.1/upx-5.3.1-src.tar.xz"
+  sha256 "ece4a0cbbe9b6584de2e39d0d887b3ecdfd1648d5ad8e20266485a76de09c28a"
   license "GPL-2.0-or-later"
   head "https://github.com/upx/upx.git", branch: "devel"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c70d753a7ec3a262008ac0c740b3b8367d2893189fc5b6d030251ae463628a9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f5450a602e0cf2d5cf9b87e8b8513c687103e95663884562861aa94ff298ff5"
   end
 
   depends_on "cmake" => :build
