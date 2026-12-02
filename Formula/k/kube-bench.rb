@@ -7,8 +7,7 @@ class KubeBench < Formula
   head "https://github.com/aquasecurity/kube-bench.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e807df7c98ebdfd44dc456847cc0755b766ba13b7243c5ebeb1d7614e835822"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6c85d2388f85be097f21bc97ff04bf2250aebe26706c303049983410e4ae24a"
   end
 
   depends_on "go" => :build
