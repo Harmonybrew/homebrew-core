@@ -1,8 +1,8 @@
 class B3sum < Formula
   desc "Command-line implementation of the BLAKE3 cryptographic hash function"
   homepage "https://github.com/BLAKE3-team/BLAKE3"
-  url "https://github.com/BLAKE3-team/BLAKE3/archive/refs/tags/1.8.7.tar.gz"
-  sha256 "c6782a28842b1c0478524ac06a4f2ede784038ee298d6e2162c0b089c4306a3c"
+  url "https://github.com/BLAKE3-team/BLAKE3/archive/refs/tags/1.8.9.tar.gz"
+  sha256 "e5c4e4cc0cf38530aa34ed9db3579e0bcfb8a130029f724196a7e8ec9be69748"
   license any_of: [
     "CC0-1.0",
     "Apache-2.0",
@@ -10,7 +10,7 @@ class B3sum < Formula
   ]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "50e9d484780218d43f66612aad6d5549bd873b7710669cda9823dfaaa058b8ac"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f395500c916349802325ffd8db7aa04d48a33877594054a596f011229b772dc"
   end
 
   depends_on "rust" => :build
