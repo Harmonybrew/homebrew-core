@@ -1,14 +1,13 @@
 class Selene < Formula
   desc "Blazing-fast modern Lua linter"
   homepage "https://kampfkarren.github.io/selene"
-  url "https://github.com/Kampfkarren/selene/archive/refs/tags/0.32.0.tar.gz"
-  sha256 "cd208a4b3bae38decc9c7bb797c19615caaecf67606b3e593ca60b64d3416cd5"
+  url "https://github.com/Kampfkarren/selene/archive/refs/tags/0.33.0.tar.gz"
+  sha256 "918ec607f0c11023139f67b4d96185233cfc23430841697db9f54c76ad8c9355"
   license "MPL-2.0"
-  revision 1
   head "https://github.com/Kampfkarren/selene.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd36a5ee2ade4645fba0860b5bd9907b9910f743ed7a9bf002b223b18e1e464a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "16b0050c6ae2cf73fb657d54db40d6d52e2f78e83579a5389c82d8bb9df15499"
   end
 
   depends_on "rust" => :build
