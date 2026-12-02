@@ -10,7 +10,7 @@ class B3sum < Formula
   ]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "50e9d484780218d43f66612aad6d5549bd873b7710669cda9823dfaaa058b8ac"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f395500c916349802325ffd8db7aa04d48a33877594054a596f011229b772dc"
   end
 
   depends_on "rust" => :build
