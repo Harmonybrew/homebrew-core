@@ -1,8 +1,8 @@
 class Testkube < Formula
   desc "Kubernetes-native framework for test definition and execution"
   homepage "https://testkube.io"
-  url "https://github.com/kubeshop/testkube/archive/refs/tags/2.15.3.tar.gz"
-  sha256 "36273a709be4c3b70db8a90f599c0b1496d648aa9e4fe985ef590ec85ac86606"
+  url "https://github.com/kubeshop/testkube/archive/refs/tags/2.16.0.tar.gz"
+  sha256 "8aab9f504fc50efca9014f9bede743a4321a7715a271709b1777fa2bf6fe5271"
   license "MIT"
   head "https://github.com/kubeshop/testkube.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Testkube < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbbaefe5e6449767b1fe095079c6abf46a26f548fbbd147a65a9b6314ebc5f2c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c4e88856d2a8d94b993c2308091694e9c255c4917580c189ccaa4c5e4cdc783"
   end
 
   depends_on "go" => :build
