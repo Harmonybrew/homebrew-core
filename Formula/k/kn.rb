@@ -8,7 +8,7 @@ class Kn < Formula
   head "https://github.com/knative/client.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "066f72626f6d02bd26d2606f758cb469e4ee2840527ef6e9b58262e668e33a7c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b04c956194dd0cd608a8c236b92ae51c12199281e54b62368e833ef9038679be"
   end
 
   depends_on "go" => :build
