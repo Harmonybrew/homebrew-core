@@ -1,8 +1,8 @@
 class Tevent < Formula
   desc "Event system based on the talloc memory management library"
   homepage "https://tevent.samba.org"
-  url "https://www.samba.org/ftp/tevent/tevent-0.17.2.tar.gz"
-  sha256 "e53b1ac288d017d66dde0471cd429a806168ecf07179d7f019572d7a7e05f0d6"
+  url "https://www.samba.org/ftp/tevent/tevent-0.17.4.tar.gz"
+  sha256 "ffe5eff04c26fba4f710942635a4e520f9000c96cf1ad0c7cab16a516d93c852"
   license "LGPL-3.0-or-later"
 
   livecheck do
@@ -11,8 +11,7 @@ class Tevent < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6bb58d39c3c1699eb6270a254eb2ee8c1c6b5f6f24ca8aa99421d5172ae9068"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "256f3f2a077e4226ed4588778a4c286c1131fcf10ab9f153800b196eb17e377d"
   end
 
   depends_on "cmocka" => :build
