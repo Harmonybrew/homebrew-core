@@ -1,13 +1,13 @@
 class Libpathrs < Formula
   desc "C-friendly API to make path resolution safer on Linux"
   homepage "https://github.com/cyphar/libpathrs"
-  url "https://github.com/cyphar/libpathrs/archive/refs/tags/v0.2.6.tar.gz"
-  sha256 "6aac480634e9b1dd8a74db4022dbb2ae70208fe5335f4d25345513ac53dbf3e9"
+  url "https://github.com/cyphar/libpathrs/archive/refs/tags/v0.2.7.tar.gz"
+  sha256 "c5afd804bb347f9ba7489601c12191f24b485c94182086350419baec4ee257e3"
   license any_of: ["MPL-2.0", "LGPL-3.0-or-later"]
   head "https://github.com/cyphar/libpathrs.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4a887936fc6ab9b90bbf4f9c14e653b8cf66d666dd53fe37f09183c5af8823b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b7fab521b92b48ea35139ea4bc63582b1bfa13154aab125d27d8fa665763041"
   end
 
   depends_on "lld" => :build
