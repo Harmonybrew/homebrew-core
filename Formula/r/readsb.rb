@@ -1,12 +1,12 @@
 class Readsb < Formula
   desc "ADS-B decoder swiss knife"
   homepage "https://github.com/wiedehopf/readsb"
-  url "https://github.com/wiedehopf/readsb/archive/refs/tags/v3.16.21.tar.gz"
-  sha256 "b89c0b9a241384b709a9febfea61533169f4e7b3be5f01b99810e36b751c0a03"
+  url "https://github.com/wiedehopf/readsb/archive/refs/tags/v3.16.22.tar.gz"
+  sha256 "52b29556674c69cdf54893c7c8445b82cbd423bcc1d08144c39117af2ab92810"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7adffa852e9d7aa77ffbc95404b4fde179f919c35c6bc65e3cc66e80ca837cde"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d714497e71e084aa50c094f76a350c9731a7ee357198fa839c808ec375c40805"
   end
 
   depends_on "pkgconf" => :build
