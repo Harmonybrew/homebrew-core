@@ -7,7 +7,7 @@ class Prek < Formula
   head "https://github.com/j178/prek.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "14b0fb9091917d01af05432bb13c6cee8ff12b2e40d8ab6faa8669e65b7a1865"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2391f64bfa3e238a06abbb74b6a9fb170ed21a70c5438f8a0f67b06000180b8b"
   end
 
   depends_on "rust" => :build
