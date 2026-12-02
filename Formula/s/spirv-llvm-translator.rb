@@ -1,13 +1,13 @@
 class SpirvLlvmTranslator < Formula
   desc "Tool and a library for bi-directional translation between SPIR-V and LLVM IR"
   homepage "https://github.com/KhronosGroup/SPIRV-LLVM-Translator"
-  url "https://github.com/KhronosGroup/SPIRV-LLVM-Translator/archive/refs/tags/v23.1.3.tar.gz"
-  sha256 "9ed57de3f31c575c836bef8f05ce5dfa98a8d80e64d948a02aac83c2e124f842"
+  url "https://github.com/KhronosGroup/SPIRV-LLVM-Translator/archive/refs/tags/v23.1.4.tar.gz"
+  sha256 "8fdf6e9f1991b883af31e7592bb535f7191a1f24438ad8b833099a0989725e86"
   license "Apache-2.0" => { with: "LLVM-exception" }
   compatibility_version 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf8ad8c9c153d3c51d7c558fe378925b49075f454fa72c83ec5bf1aaeded6f1d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0808dc0dcc019b91552625b50189c42485c1afd8acef53de5f06e93c4509f94"
   end
 
   depends_on "cmake" => :build
@@ -16,9 +16,9 @@ class SpirvLlvmTranslator < Formula
 
   resource "spirv-headers" do
     # Match the upstream spirv-headers-tag.conf.
-    url "https://github.com/KhronosGroup/SPIRV-Headers/archive/cb42dec3830d3ac67fa449ecdc0c0f73d5e74498.tar.gz"
-    version "cb42dec3830d3ac67fa449ecdc0c0f73d5e74498"
-    sha256 "117010e525fe36b1ce006e0e58a6e0a3b415aabc9179d912b92737f41f3f994f"
+    url "https://github.com/KhronosGroup/SPIRV-Headers/archive/5c6004e758e0c80185ef2cee93ae5c10fa342a5b.tar.gz"
+    version "5c6004e758e0c80185ef2cee93ae5c10fa342a5b"
+    sha256 "cc1bdb9d3ecee75c00eab4e60387909d27152ec5f13ac928ee984ae952b6f70c"
 
     livecheck do
       url "https://raw.githubusercontent.com/KhronosGroup/SPIRV-LLVM-Translator/refs/tags/v#{LATEST_VERSION}/spirv-headers-tag.conf"
