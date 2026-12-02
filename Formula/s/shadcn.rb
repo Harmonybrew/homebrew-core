@@ -1,12 +1,12 @@
 class Shadcn < Formula
   desc "CLI for adding components to your project"
   homepage "https://ui.shadcn.com"
-  url "https://registry.npmjs.org/shadcn/-/shadcn-4.23.0.tgz"
-  sha256 "d47c1aaae4d274b0f4343ca61be34eac0976c81de3c79965c2ab9b4e5dc09e3b"
+  url "https://registry.npmjs.org/shadcn/-/shadcn-4.23.1.tgz"
+  sha256 "77b90293fed975ed3435d5a0ba9fa93663739703a446df465af6a22d9d1e18b7"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "af572c28197fb8f11b886f4206beb480f55e28110e96a2aee2bf9068cfbfe2ad"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f49ebf31b3cbb48884b820179aede0be53aa382ade7810e76c9d1643804c481"
   end
 
   depends_on "node"
