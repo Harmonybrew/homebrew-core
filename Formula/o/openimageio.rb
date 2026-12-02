@@ -1,8 +1,8 @@
 class Openimageio < Formula
   desc "Library for reading, processing and writing images"
   homepage "https://openimageio.readthedocs.io/en/stable/"
-  url "https://github.com/AcademySoftwareFoundation/OpenImageIO/archive/refs/tags/v3.2.2.0.tar.gz"
-  sha256 "fa94876cfbd4c817deaba81ced8bad4af2956689faf4085f277b20197cd70b4e"
+  url "https://github.com/AcademySoftwareFoundation/OpenImageIO/archive/refs/tags/v3.2.3.0.tar.gz"
+  sha256 "c6d1211d3869852032eaaffe9a22f964ff2fe0feeee6b93b115dfb57c50a816e"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/AcademySoftwareFoundation/OpenImageIO.git", branch: "main"
@@ -14,7 +14,7 @@ class Openimageio < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e79317ea1e7e8aa043dbec90190f1679726c1db8d5170b88dc70cce97a3daf85"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ff3f8f5d84d89eff16edc7a4c58ffdc4d7572eba51ff3903dcf361d8c664463"
   end
 
   depends_on "cmake" => :build
