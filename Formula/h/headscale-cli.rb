@@ -11,7 +11,7 @@ class HeadscaleCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "050106020c0fbcaec2b54f5453084cc5721c20ad55d038c25b599092bbc7323f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad34b9bdec3d54a491f5451f28b4e810b6424b0c4139d047f6a128ec021d9058"
   end
 
   depends_on "go" => :build
