@@ -1,8 +1,8 @@
 class TodoTxt < Formula
   desc "Minimal, todo.txt-focused editor"
   homepage "http://todotxt.org/"
-  url "https://github.com/todotxt/todo.txt-cli/releases/download/v2.14.0/todo.txt_cli-2.14.0.tar.gz"
-  sha256 "71a703ecbf79a163f1aa9b831e7ea0e6036cdbb06fdfc6b5c3502b627efb873d"
+  url "https://github.com/todotxt/todo.txt-cli/releases/download/v2.15.0/todo.txt_cli-2.15.0.tar.gz"
+  sha256 "f7b5da8e5c43cfc217efd62b874a7ab2a4b4d9db7c3567a1bdb54c807201ece2"
   license "GPL-3.0-only"
   head "https://github.com/todotxt/todo.txt-cli.git", branch: "master"
 
@@ -12,7 +12,7 @@ class TodoTxt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa3c96966d9dd5c47089215dd79e32bceea518ac97f74564c41b286c1a7af943"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2232be7c9c37eaa1ee921f0daa1858354165a8b97c1deb0c01bd64a042cdae96"
   end
 
   def install
