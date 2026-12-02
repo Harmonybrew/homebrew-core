@@ -7,8 +7,7 @@ class LinuxPam < Formula
   head "https://github.com/linux-pam/linux-pam.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "84bcaf7dd482af0cc9751718c8e4e7c9338e40a946ebb7dd98ade8621704f8c5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d353e22abc9352e1cf1ba5b32e5a3049c8e642feb8af87bc61fe79a5d124718"
   end
 
   depends_on "meson" => :build
