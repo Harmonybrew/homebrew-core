@@ -11,7 +11,7 @@ class Codegraph < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf9fd79e4bd3fae9e3f90fc712e88a2a7539617803a8f094e10c9d0031a00637"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8045999d0a7e13fd654693ed11626f6cb03557c59dfefa3988de82460e06b8da"
   end
 
   depends_on "rust" => :build
