@@ -1,14 +1,13 @@
 class Clive < Formula
   desc "Automates terminal operations"
   homepage "https://github.com/koki-develop/clive"
-  url "https://github.com/koki-develop/clive/archive/refs/tags/v0.12.17.tar.gz"
-  sha256 "fda25e28dece565770d192633aee113f8cfc8f24fc974f0a8ecd59a7fe224f3f"
+  url "https://github.com/koki-develop/clive/archive/refs/tags/v0.12.18.tar.gz"
+  sha256 "9bd82d738d36e1198959ffbf31fa7525f17e9210aca5005774729dcece03d026"
   license "MIT"
   head "https://github.com/koki-develop/clive.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "668953a029deda3d59db74dfa5fc4ee8757ed89f51ce7d195b98cd40f620536a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d38e511b773c19a5307400b3ee23dd9fe5b414686e2bbfe9c79bdddef791ad20"
   end
 
   depends_on "go" => :build
