@@ -6,7 +6,7 @@ class HowardHinnantDate < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "807cd053df5373542e1b4d5af87ac4ca40003c0bd009943fb81921427eadc9ee"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d7a4ad11d30bc7c18868b8d3aac14e7987ed128ab0fd20384014d5525e2bc761"
   end
 
   depends_on "cmake" => :build
