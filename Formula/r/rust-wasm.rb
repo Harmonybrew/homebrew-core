@@ -1,8 +1,8 @@
 class RustWasm < Formula
   desc "Rust standard library and sysroot for WebAssembly targets"
   homepage "https://www.rust-lang.org/"
-  url "https://static.rust-lang.org/dist/rustc-1.100.0-src.tar.gz"
-  sha256 "e8904548563117043c24a67c4967119b7c9ed304821988283e7681122ceec98b"
+  url "https://static.rust-lang.org/dist/rustc-1.100.1-src.tar.gz"
+  sha256 "67a6e519b177b5f62cb3685a200527fc0fc685df40a33ca2017f14bafd6bf710"
   license any_of: ["Apache-2.0", "MIT"]
   compatibility_version 1
 
@@ -11,7 +11,7 @@ class RustWasm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c8da9dd3cff3e5c82945fb79d1e2573124e39348334e565afbff271f3a13d72"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b23c39abe412f3e2b504e971aad2db592dc95607c0933a965e6ab46d6018462"
   end
 
   depends_on "wasmtime" => :test
