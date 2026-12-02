@@ -7,7 +7,7 @@ class Serie < Formula
   head "https://github.com/lusingander/serie.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ff10c0975ae304cab6b3a2b22a0154747ae2722a86312301d60d7c1573b863f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2404f64f603bdaba2ecff04377e50a03fae49bce6177a075d68cab8e9b57dbbf"
   end
 
   depends_on "rust" => :build
