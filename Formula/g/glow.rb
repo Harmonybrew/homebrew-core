@@ -1,14 +1,13 @@
 class Glow < Formula
   desc "Render markdown on the CLI"
   homepage "https://github.com/charmbracelet/glow"
-  url "https://github.com/charmbracelet/glow/archive/refs/tags/v3.0.0.tar.gz"
-  sha256 "18df6f3c09157021366b8c702b5badba405d37dbb42f132353eb50c1b0d3f464"
+  url "https://github.com/charmbracelet/glow/archive/refs/tags/v3.1.0.tar.gz"
+  sha256 "84e681f919fdbc0d004d4b8bf04bf9ea270de849763f324220264f97ce98e4d6"
   license "MIT"
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "511f68dc8ea5aee3135bb6d85658af9514e3cb1b8ea0b1f163991357ecfec1ae"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca94c2f91d285400afcf7446098429f9d93b801166c743b5cf7eea5e6e4377cd"
   end
 
   depends_on "go" => :build
