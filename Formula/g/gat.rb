@@ -7,8 +7,7 @@ class Gat < Formula
   head "https://github.com/koki-develop/gat.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "debbe54559433f8f3dbb59ae3983a8acf850e617770bb65d312b656df5582b93"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "463d9a550ab270dfbeb1178f0bfdcc9e8c8dc0d9f3e6a775b26559053728bbaa"
   end
 
   depends_on "go" => :build
