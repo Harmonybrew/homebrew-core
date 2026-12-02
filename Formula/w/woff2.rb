@@ -6,7 +6,7 @@ class Woff2 < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ef5e7e79d2332695e012a0f39587dfea0eea288dbf43711f4b1524c7193dd0c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1985418acb40a3aee293aa2c7db9efe296a99808f12f19896cc3b95c54ed38f0"
   end
 
   depends_on "cmake" => :build
