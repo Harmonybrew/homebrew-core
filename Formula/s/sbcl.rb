@@ -1,8 +1,8 @@
 class Sbcl < Formula
   desc "Steel Bank Common Lisp system"
   homepage "https://www.sbcl.org/"
-  url "https://downloads.sourceforge.net/project/sbcl/sbcl/2.6.10/sbcl-2.6.10-source.tar.bz2"
-  sha256 "c23eac1d0aa9ae0add7eb741f3c91b816f5ce216147f37b99da1578e5261b17c"
+  url "https://downloads.sourceforge.net/project/sbcl/sbcl/2.6.11/sbcl-2.6.11-source.tar.bz2"
+  sha256 "198009fd584aa45e4a580d3f73957d50f549c4e9d98f51b08709d407ebbe634f"
   license all_of: [:public_domain, "MIT", "Xerox", "BSD-3-Clause"]
   compatibility_version 9
   head "https://git.code.sf.net/p/sbcl/sbcl.git", branch: "master"
@@ -12,7 +12,7 @@ class Sbcl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba05ecefa9d98f29f1ba05deb4104afca75f6b7d6a3c9363841fd868f7c2fe13"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f8709c30e6db0de41da6569cb226f6d02cf1b8b7f6fe516a5aa08c57de2e547"
   end
 
   depends_on "ecl" => :build
