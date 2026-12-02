@@ -7,7 +7,7 @@ class GetIplayer < Formula
   head "https://github.com/get-iplayer/get_iplayer.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d0ddbd4592bd3ab9dd608440cc4aa41b3b4cfb1d9b7507ff44bca52d3f34cd1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "68bf2743e28cbe5200914079107fe1b4aee73622b97d6523d2fbea391760d48f"
   end
 
   depends_on "atomicparsley"
