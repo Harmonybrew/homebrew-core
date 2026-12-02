@@ -9,7 +9,7 @@ class Watson < Formula
   head "https://github.com/jazzband/Watson.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f53161178cd6cf4f94320bbce6f69937f7be984eff0b049b7addd2b4e24dc39c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5bd48be4a713dec5787bda7996820963c958f8b97a6f996d56bff1c61e5db3b4"
   end
 
   depends_on "certifi" => :no_linkage
