@@ -1,12 +1,12 @@
 class Sofka < Formula
   desc "Kubernetes TUI, reimagined in Rust"
   homepage "https://github.com/nklmilojevic/sofka"
-  url "https://github.com/nklmilojevic/sofka/archive/refs/tags/v0.39.0.tar.gz"
-  sha256 "f8400c9ca4fcf46acc4754745e60d136c77d4cf47947965ade24ec00da6a64e7"
+  url "https://github.com/nklmilojevic/sofka/archive/refs/tags/v0.41.0.tar.gz"
+  sha256 "35e308102f4de56cfa496e4eb7f7d377ec5a62af60a588c3920c2baa7e1808a8"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8384d5173a6312a6acd2add926830202ad5813767c21c5e2191f92865f2b0545"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "397a3fae99c56cf5dc86bdab74fe894b6aef15bdb0d5c9aa7fe6b4e3f171c078"
   end
 
   depends_on "cmake" => :build if OS.ohos?
