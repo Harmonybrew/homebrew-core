@@ -7,8 +7,7 @@ class Openfortivpn < Formula
   head "https://github.com/adrienverge/openfortivpn.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9bd99f6e3e6b1984cbb1d225b1e520b70c34d6e86e020280bc62c7881a1fe871"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "350cafd3d8b6b17f37932fe271b9d5216e5c2d892d53c03d442409d6c47d28f0"
   end
 
   depends_on "autoconf" => :build
