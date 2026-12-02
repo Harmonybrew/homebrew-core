@@ -7,7 +7,7 @@ class Webdav < Formula
   head "https://github.com/hacdias/webdav.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "81b2e81bf01fba542f9e41d5858bf3dbf02451964995147519c90591bfdb4def"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "05d33b70c043d076ede029544523b0abda5b426eea15cd727f89853587464ffa"
   end
 
   depends_on "go" => :build
