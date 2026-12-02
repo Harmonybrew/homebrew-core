@@ -12,7 +12,7 @@ class AnycableGo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "17f1a3fc937ec36e0be66cac23f415195fd395d5c1958895fddebea44728c818"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "00c424a6ca4c5d6a42faf9d4553e734c81ddc861cd93b6d1643d8fed24e9ac49"
   end
 
   depends_on "go" => :build
