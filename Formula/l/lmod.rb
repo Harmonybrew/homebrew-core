@@ -1,12 +1,12 @@
 class Lmod < Formula
   desc "Lua-based environment modules system to modify PATH variable"
   homepage "https://lmod.readthedocs.io"
-  url "https://github.com/TACC/Lmod/archive/refs/tags/9.5.tar.gz"
-  sha256 "85472c15590a2f5d89fc5c15cf1446f68c5e1479e2b1c2bd0e46a68ad1c504ac"
+  url "https://github.com/TACC/Lmod/archive/refs/tags/9.5.1.tar.gz"
+  sha256 "cbbadec6ac27c2de37550297c7532027f22f6ebcf4692766b8a26239ecaa5a72"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "454853e3c232b985d7081ef684308166b6c3463c5bb5709575aa90724f372c76"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d99e75db6b5c6ef30f97f7685e5959f5725e12adf2ab96856950cec6098d3c1"
   end
 
   depends_on "luarocks" => :build
