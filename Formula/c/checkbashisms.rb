@@ -1,8 +1,8 @@
 class Checkbashisms < Formula
   desc "Checks for bashisms in shell scripts"
   homepage "https://launchpad.net/ubuntu/+source/devscripts/"
-  url "https://deb.debian.org/debian/pool/main/d/devscripts/devscripts_2.26.16.tar.xz"
-  sha256 "cf7c1cf316da8a6134589044c0e37ccfe2f313a7aad06cf0fdfd669ab6ab4ff5"
+  url "https://deb.debian.org/debian/pool/main/d/devscripts/devscripts_2.26.17.tar.xz"
+  sha256 "a4a3d68d8950df21024238fcfe1f71342c7cb96d1de6f7e10595e94be83d066e"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,7 +11,7 @@ class Checkbashisms < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8ee7eb1b86189d22fdef976c852c2a6f93a48379a9527aa9a0c583654fd3afb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea1e4ba445f5d606b123f04cd17085da178979ceec05e855e3615c5dba8b56ba"
   end
 
   def install
