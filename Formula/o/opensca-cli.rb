@@ -7,8 +7,7 @@ class OpenscaCli < Formula
   head "https://github.com/XmirrorSecurity/OpenSCA-cli.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a0125d9cceb801a38cebfbf679777cc16b971dcdc771c0974c5c2bfe613c49d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2174022fdc589168c8faea041063bf00249c5bc53eba2f44e8c7ff0e69ab0cf5"
   end
 
   depends_on "go" => :build
