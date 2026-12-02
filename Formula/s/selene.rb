@@ -7,7 +7,7 @@ class Selene < Formula
   head "https://github.com/Kampfkarren/selene.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd36a5ee2ade4645fba0860b5bd9907b9910f743ed7a9bf002b223b18e1e464a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "16b0050c6ae2cf73fb657d54db40d6d52e2f78e83579a5389c82d8bb9df15499"
   end
 
   depends_on "rust" => :build
