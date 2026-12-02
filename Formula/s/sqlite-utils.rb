@@ -9,8 +9,7 @@ class SqliteUtils < Formula
   head "https://github.com/simonw/sqlite-utils.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6583266bc9ae81eda75adf9e176050f317c1e33906d8b12804e23f7f88759dc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "97513e9172d1880ce8290ca6e8d2a4ed10abb2c28ef3ce9ceb26bf406835755c"
   end
 
   depends_on "python@3.14"
