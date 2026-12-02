@@ -6,7 +6,7 @@ class Marked < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2969401753373c1ecee26a62a7421037395ae91e53dbf4784c31e66df9ee58f9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d70b9cc5eae0a07e51f837c0d37e9637bbd02fd96dd2b666fe43aa343a64da70"
   end
 
   depends_on "node"
