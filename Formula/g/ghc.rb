@@ -15,8 +15,7 @@ class Ghc < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4384edc1fd1995e0e2e844e8b0fd5829a2b3b03ca1d5154141cbdec092a67777"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a08bb3f67cd9fa2b055b6f15aad36ad3832c6f07564dfc939f912a292a8376b"
   end
 
   depends_on "autoconf" => :build
