@@ -7,8 +7,7 @@ class Uncrustify < Formula
   head "https://github.com/uncrustify/uncrustify.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "98083f0d727ebda8fa5ec18b26423d068fdda40e4c4c3afa3be5519f50334bb2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e9718e932517b62d4118a54dc56efc1645785f03b5fb1d59447f43ca45ca9b66"
   end
 
   depends_on "cmake" => :build
