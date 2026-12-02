@@ -3,8 +3,8 @@ class Flexget < Formula
 
   desc "Multipurpose automation tool for content"
   homepage "https://www.flexget.com"
-  url "https://files.pythonhosted.org/packages/39/e5/b8e1f55c02341005d7cfe5d8082d1bf34944fa24e381bef4a1778b5f1947/flexget-3.22.15.tar.gz"
-  sha256 "6abd9637819a1a4f96967a74cb2ede611a947c5ce0b15d7b9a5f15b1e323872f"
+  url "https://files.pythonhosted.org/packages/45/c3/e7756024e64a8f62032a54bc15ba8d8a02c67d2b3c05d06f77b30fc2809b/flexget-3.22.16.tar.gz"
+  sha256 "8df50e6e05c0674cdf53f2211ff057e27dc07f9913e95b47648e7fdae1fdbd78"
   license "MIT"
 
   bottle do
@@ -342,8 +342,8 @@ class Flexget < Formula
   end
 
   resource "soupsieve" do
-    url "https://files.pythonhosted.org/packages/82/77/d59ca6aa338bdd8d880234d15b7c466cb176e44502899a9df81ba2e13cd0/soupsieve-4.1.3.tar.gz"
-    sha256 "13f70186c8f40bf8d0ff7bbab09a18fb149600b465269207b5e5b588f55fda08"
+    url "https://files.pythonhosted.org/packages/0c/68/ea74670eae744f7da505778c4e555dbd7b59bf4458342f56fded9fac09f0/soupsieve-4.1.4.tar.gz"
+    sha256 "9f12cb9fabef3bbde8eea07539412512960fe2320d67834b3c5be71d9aea522f"
   end
 
   resource "sqlalchemy" do
