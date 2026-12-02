@@ -1,12 +1,12 @@
 class CcConnect < Formula
   desc "Bridges local AI coding agents to messaging platforms"
   homepage "https://github.com/chenhg5/cc-connect"
-  url "https://github.com/chenhg5/cc-connect/archive/refs/tags/v1.5.3.tar.gz"
-  sha256 "c3a47e27464dd33fbdfa0723e26e63b03350b9e15f78fd8b59e76eb15293e3af"
+  url "https://github.com/chenhg5/cc-connect/archive/refs/tags/v1.5.4.tar.gz"
+  sha256 "f2098f7d61bf90c932221950a86d60fd68f9ab6cdab64430f619700bad348f8e"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "678a7c47200ea09a726733f437f1220d13a1bb588104a7354648b47175ae2ebd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d0f1aa35809a50a396751172f8e20420ddd24f3cd8a6749e29e913ee62d8a05"
   end
 
   depends_on "go" => :build
