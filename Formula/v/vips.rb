@@ -12,7 +12,7 @@ class Vips < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4df58d31e71229cb40f723f933c28241ff8b224171c4142a01a993aff4971512"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e3a481e772e188eb0ffd28fe00ff7d515b65df3cd4ce47f9544db4e80e594dca"
   end
 
   depends_on "gettext" => :build
