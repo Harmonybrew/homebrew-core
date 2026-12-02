@@ -4,10 +4,11 @@ class Zellij < Formula
   url "https://github.com/zellij-org/zellij/archive/refs/tags/v0.46.1.tar.gz"
   sha256 "f512621f3f54970ba46fc736e0f6581a438db9da1e5c3a8b69b314296f938a80"
   license "MIT"
+  revision 1
   head "https://github.com/zellij-org/zellij.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "48977c86d059558f4f73f049376daf7e1e00a2179a5b9e136abef4dc44eede87"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8814bce98903131d40d56c10db79d8b071df51039078401830ce976898f737ad"
   end
 
   depends_on "rust" => :build
@@ -52,6 +53,10 @@ class Zellij < Formula
       # stays consistent.
       system "cargo", "update", "--package", "curl", "--precise", "0.4.50"
 
+      # tokio 1.44.2 has a spurious pidfd-readiness panic in the child reaper
+      # used by session_suggestions; fixed in tokio 1.48.0.
+      system "cargo", "update", "--package", "tokio", "--precise", "1.48.0"
+
       # Vendor the patched close_fds crate and re-resolve it here, where network
       # access is still allowed, so the offline build picks it up.
       resource("close_fds").stage { (buildpath/"vendor/close_fds").install Dir["*"] }
@@ -85,6 +90,17 @@ class Zellij < Formula
     system "cargo", "install", "--no-default-features", *std_cargo_args(features:)
 
     generate_completions_from_executable(bin/"zellij", "setup", "--generate-completion")
+
+    if OS.ohos?
+      # HiShell points TMPDIR at hmdfs, which rejects AF_UNIX bind().
+      (bin/"zellij").rename(bin/"zellij.real")
+      (bin/"zellij").write <<~SH
+        #!/bin/sh
+        export TMPDIR=/tmp
+        exec "#{formula_opt_bin("zellij")}/zellij.real" "$@"
+      SH
+      chmod 0755, bin/"zellij"
+    end
   end
 
   service do
