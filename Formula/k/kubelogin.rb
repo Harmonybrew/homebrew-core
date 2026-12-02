@@ -1,14 +1,13 @@
 class Kubelogin < Formula
   desc "OpenID Connect authentication plugin for kubectl"
   homepage "https://github.com/int128/kubelogin"
-  url "https://github.com/int128/kubelogin/archive/refs/tags/v1.36.4.tar.gz"
-  sha256 "ddae6975006895791d0bbf8464f228b3911f697b869446fdf1b8233c12c30544"
+  url "https://github.com/int128/kubelogin/archive/refs/tags/v1.36.5.tar.gz"
+  sha256 "c22864749dfc7d299ec18bead6e32501de6f278fcb0d82781feb63d65f3d80ed"
   license "Apache-2.0"
   head "https://github.com/int128/kubelogin.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b7a4032ed734699384726b43998847b23fe20bd0fd07c7cf61cbe56f9383102"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "34fc879855ebf973c625219947a08851720cbc5350a9e1dd5710739ca58591fa"
   end
 
   depends_on "go" => :build
