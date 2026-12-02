@@ -1,15 +1,13 @@
 class LibcapNg < Formula
   desc "Library for Linux that makes using posix capabilities easy"
   homepage "https://people.redhat.com/sgrubb/libcap-ng/"
-  url "https://github.com/stevegrubb/libcap-ng/archive/refs/tags/v0.9.6.tar.gz"
-  sha256 "399040138e0ca62fa2bcabd63da9af4431a246ef7a654561a0ca3cb00010a539"
+  url "https://github.com/stevegrubb/libcap-ng/archive/refs/tags/v1.0.tar.gz"
+  sha256 "c6d1d1bff16023846300bf73b6b06339a1c0753a9c0557500bc3d71e7764f865"
   license all_of: ["LGPL-2.1-or-later", "GPL-2.0-or-later"]
-  revision 1
   head "https://github.com/stevegrubb/libcap-ng.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed95a1cf0cb10aaf82fe3137c067bf6fa322b9ce84b9af97e919941d523a5c86"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe9e25bc5ae249027d343b31235c5a043bbd089f8bcf4bdd8cc618bb67369471"
   end
 
   depends_on "autoconf" => :build
