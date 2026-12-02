@@ -7,7 +7,7 @@ class Krakend < Formula
   head "https://github.com/krakend/krakend-ce.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "11c3b35957b6b4c76bb5b3449797dd9d2f19d29f4619ccd89071e5026d53a785"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "77ac7066dc144635a5b28c9ffe3290a04aeb72773da8204df7c638b5750cd410"
   end
 
   depends_on "go" => :build
