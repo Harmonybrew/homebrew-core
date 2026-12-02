@@ -7,7 +7,7 @@ class FastFloat < Formula
   head "https://github.com/fastfloat/fast_float.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ea7b68895cf52ba94e70b6223119911d5ac1b221d9d615de319ad545c154737"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "44796ceff27f0c7bfd9936f43e324d0ad80f00fddf7c08b15a7e443da8f4feec"
   end
 
   depends_on "cmake" => :build
