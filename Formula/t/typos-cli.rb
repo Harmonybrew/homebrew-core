@@ -1,8 +1,8 @@
 class TyposCli < Formula
   desc "Source code spell checker"
   homepage "https://github.com/crate-ci/typos"
-  url "https://github.com/crate-ci/typos/archive/refs/tags/v1.52.2.tar.gz"
-  sha256 "72d8b9ab9cc54512865f51d8ff65903532785b1c32d58fc4e179ddf89299c5be"
+  url "https://github.com/crate-ci/typos/archive/refs/tags/v1.53.0.tar.gz"
+  sha256 "ff47281e0ca32edd8489910d5e34c74236b65ccb271acc5f92c7d32eff8012a4"
   license any_of: ["Apache-2.0", "MIT"]
 
   livecheck do
@@ -11,7 +11,7 @@ class TyposCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "50b1db8231a775d20852d832bd633a2018519cf56ef5225525f4f89c92456679"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b97db36a9b3dcaf744123b480d9417809ac5ea802ffc450ca78eedd7695f9a0"
   end
 
   depends_on "rust" => :build
