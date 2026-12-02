@@ -15,7 +15,7 @@ class GnustepMake < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b743a1a281cc7a11c8f3e90fdaef914f1a84c907ff63ed8935a4e79f215d1d39"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "461b24ba4d327765a1eb74a384a268ef794048f76d53a19a6924c31878ce3a8a"
   end
 
   deny_network_access!
