@@ -1,14 +1,13 @@
 class Age < Formula
   desc "Simple, modern, secure file encryption"
   homepage "https://github.com/FiloSottile/age"
-  url "https://github.com/FiloSottile/age/archive/refs/tags/v1.3.2.tar.gz"
-  sha256 "b07c28c6c4bdafa272073a310b75bc22c49da8904585a89c30e5ca4233e63843"
+  url "https://github.com/FiloSottile/age/archive/refs/tags/v1.4.0.tar.gz"
+  sha256 "9f0d15f26b5cc6c8f5770ba7442c3d42196eb8a10f9ac136c8dae06408a74a72"
   license "BSD-3-Clause"
   head "https://github.com/FiloSottile/age.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3dfce96dcbe3eb64e775facbc864ed7a3c6315dc148150fd0d4d487f4074d5d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "caf64fee6739b1108ff8c450a3e30d9734d0f7a723c9208659ae0133a1f36084"
   end
 
   depends_on "go" => :build
