@@ -10,7 +10,7 @@ class PetscComplex < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e1e0b0e60b0132a0d97181b9628a41cb777cc17ced60f34f06e1e7b9a42a731"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8890ca0013e0970e3daaa8d49c319bdf25b894ed334cfcc8d8c52dfe1dbee8a"
   end
 
   depends_on "fftw"
