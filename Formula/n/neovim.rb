@@ -83,7 +83,7 @@ class Neovim < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e798b11eb797cf7779cc21af3c94af87de589019ad7778159ea9ce7bd74e8e8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd866e4ea3f34c373d4b3bcadd17731454ecdb75104cb8e59161f11060e4eea4"
   end
 
   depends_on "cmake" => :build
