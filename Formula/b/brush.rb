@@ -1,8 +1,8 @@
 class Brush < Formula
   desc "Bourne RUsty SHell (command interpreter)"
   homepage "https://brush.sh"
-  url "https://github.com/reubeno/brush/archive/refs/tags/brush-shell-v0.4.0.tar.gz"
-  sha256 "0cce607454972c18bc4a30d2f44a2c91fccf02c458475fda7720370a3dc8a4f0"
+  url "https://github.com/reubeno/brush/archive/refs/tags/brush-shell-v0.5.0.tar.gz"
+  sha256 "c55a57d399112d5509b17518e756acb613886702bccfe9243ba2020a664fc066"
   license "MIT"
   head "https://github.com/reubeno/brush.git", branch: "main"
 
@@ -12,8 +12,7 @@ class Brush < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "37ad64922685ff768605724792330965e23e0f007a49e37beb7a6cbeebcfbe22"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e00104cee4a73c09a5a31e994e5772a9db38c2cf9a35450be4ebb85f3d10e382"
   end
 
   depends_on "rust" => :build
