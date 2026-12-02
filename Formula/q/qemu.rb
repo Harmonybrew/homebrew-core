@@ -1,8 +1,8 @@
 class Qemu < Formula
   desc "Generic machine emulator and virtualizer"
   homepage "https://www.qemu.org/"
-  url "https://download.qemu.org/qemu-11.1.3.tar.xz"
-  sha256 "5a8289c7940dc77d3873c81a6c29ba3afe1446fc9d36e77fa1658cdbecb84b22"
+  url "https://download.qemu.org/qemu-11.1.4.tar.xz"
+  sha256 "2ec793f6eb71425797906837e05f7539df2ba580810d5bcfcbb06f2dc9b07458"
   license "GPL-2.0-only"
   compatibility_version 1
   head "https://gitlab.com/qemu-project/qemu.git", branch: "master"
@@ -13,7 +13,7 @@ class Qemu < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "312217ef750e8207908921c3301f63b109b5b00b9f2d297be02a2d006496bf3c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "80b05ec99f28c536bdb05b239dbafa78148b07f62feee10134cb82d63ebfcb9a"
   end
 
   depends_on "bison" => :build # >= 3.0
