@@ -9,7 +9,7 @@ class CyclonedxPython < Formula
   head "https://github.com/CycloneDX/cyclonedx-python.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "08aaac35e6116118947165cb1dced09acddc6fd98231f803d700a2748ffde743"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "75bb55aa06688e4c61eccb6b5b64a8d7889500aca4ddf337548b2435aee24158"
   end
 
   depends_on "python@3.15"
