@@ -9,7 +9,7 @@ class SigmaCli < Formula
   head "https://github.com/SigmaHQ/sigma-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5dfeb427115a01b837362af1856c181d68d935dcfc25a977d0c364a4d2c3d1f1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4edf1848e4894f4e21b0126022b82e3f4be200e713cfb73d425c55b6744ebc13"
   end
 
   depends_on "pybind11" => :build # for `google-re2`
