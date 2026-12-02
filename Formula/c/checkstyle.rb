@@ -11,7 +11,7 @@ class Checkstyle < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c52d653bdf5c1ba69768031c6db562efb2cbdd1199c9bfd5dbaace7d9449324"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e5c65a4afbe4789e0d4c3df48006e7f9c9299e4f331c46b0d18129d1870c7f8f"
   end
 
   depends_on "openjdk"
