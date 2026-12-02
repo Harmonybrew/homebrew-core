@@ -1,13 +1,13 @@
 class Nuxi < Formula
   desc "Nuxt CLI (nuxi) for creating and managing Nuxt projects"
   homepage "https://github.com/nuxt/cli"
-  url "https://registry.npmjs.org/nuxi/-/nuxi-4.1.0.tgz"
-  sha256 "0c862866e1794cc31619a670b58474384bd28f5bfbe0a1ccb21ac4bd354ae16c"
+  url "https://registry.npmjs.org/nuxi/-/nuxi-4.1.1.tgz"
+  sha256 "3174b23f5f8a339eac459c1a573465b2919a4331313919592df2692ddddeb934"
   license "MIT"
   head "https://github.com/nuxt/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cd2acccc7e87d4b152cabd957dde885f24bd4e4c597d9d2fc3e64a477d96667e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "16f68fa584d704e35cd02e83960bc07c70401f80b5641f9c97f72b517000fbd4"
   end
 
   depends_on "node"
