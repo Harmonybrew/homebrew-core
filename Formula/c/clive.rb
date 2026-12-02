@@ -7,8 +7,7 @@ class Clive < Formula
   head "https://github.com/koki-develop/clive.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "668953a029deda3d59db74dfa5fc4ee8757ed89f51ce7d195b98cd40f620536a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d38e511b773c19a5307400b3ee23dd9fe5b414686e2bbfe9c79bdddef791ad20"
   end
 
   depends_on "go" => :build
