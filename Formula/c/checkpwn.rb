@@ -7,7 +7,7 @@ class Checkpwn < Formula
   head "https://github.com/brycx/checkpwn.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "88644044ad7ce6b97ee7d3195d50b56e059400fa00bb888c4383e5d2f7145bd9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9a08efba21e8af4fff2a91316dc0196fb206d4ea5c44d8625059b8a3ffe7b97"
   end
 
   depends_on "rust" => :build
