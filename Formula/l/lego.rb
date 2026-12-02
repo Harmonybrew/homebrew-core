@@ -12,7 +12,7 @@ class Lego < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bec5587ccd2ebe90e04c052956a670c130d5bcafa68e36f07769a230d4c7ebbe"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b22f4b9044b3a0423df7ff333eda25c8f14347cfd047b7cc3e71be2a52f512f6"
   end
 
   depends_on "go" => :build
