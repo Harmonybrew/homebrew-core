@@ -7,8 +7,7 @@ class Chroma < Formula
   head "https://github.com/alecthomas/chroma.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba29547dfa0e50f5acbd7692036d037bfb0e9ddee1749132a672ed2f8996b5b4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26735d8f0f2e1ad3a745ef1ee99e9eeeff1ffa8c15b4eb8f0545b86db18fabb2"
   end
 
   depends_on "go" => :build
