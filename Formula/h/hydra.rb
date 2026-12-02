@@ -7,7 +7,7 @@ class Hydra < Formula
   head "https://github.com/vanhauser-thc/thc-hydra.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b677a12db5ee01939051853ef2302a6f5bc3102dae1d51deb5f1bc573b500037"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "037ed7afc03a7268604fefffd585503840969fdbb94f5a436227ecbc33b6ce72"
   end
 
   depends_on "pkgconf" => :build
