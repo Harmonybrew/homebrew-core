@@ -9,7 +9,7 @@ class Fonttools < Formula
   head "https://github.com/fonttools/fonttools.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7afac1b82877493b2e8ac0a01b6a10789e511b1653685aad7129819ea2aff19f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa4e055f55b0e8337e16a7dc0b73cb5d0a9596673adcdedfd3656713717a4db5"
   end
 
   depends_on "python@3.14"
