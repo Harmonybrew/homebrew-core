@@ -1,8 +1,8 @@
 class WpCli < Formula
   desc "Command-line interface for WordPress"
   homepage "https://wp-cli.org/"
-  url "https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar"
-  sha256 "ce34ddd838f7351d6759068d09793f26755463b4a4610a5a5c0a97b68220d85c"
+  url "https://github.com/wp-cli/wp-cli/releases/download/v3.0.1/wp-cli-3.0.1.phar"
+  sha256 "9fa301a5a49818abc77f5a0c70656978487cefc53150c1abc3ac2562d733a161"
   license "MIT"
 
   livecheck do
@@ -11,7 +11,7 @@ class WpCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1c12a030c7b6e5b07d308490505f86b871ecffdf5f940c1caebe0556557a0db"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec65d863532d33a9da6db1aae53241566e48c32f2a6acda7008be7b322e15b5a"
   end
 
   depends_on "php"
