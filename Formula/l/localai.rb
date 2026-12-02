@@ -7,7 +7,7 @@ class Localai < Formula
   head "https://github.com/mudler/LocalAI.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac36e7358f1ea1d1ecb12b8476c91b422c1e98e71791bb68e8c7b5ace3198448"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d7e9c3a338257e6be0ac8e1399bb72245f2cb9a5662e0f2ca8800a73fd4f26c2"
   end
 
   depends_on "go" => :build
