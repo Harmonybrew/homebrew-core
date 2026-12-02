@@ -7,7 +7,7 @@ class Ortp < Formula
   head "https://gitlab.linphone.org/BC/public/linphone-sdk.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0ee4d5f40d44836d186e3cc7f9c05807a10fe4746756da0baa05b882f16d97c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8924fa8912e9338c65c58a38e86d0c6e9c9cf254bae418f42b36d62bef7084d6"
   end
 
   depends_on "cmake" => :build
