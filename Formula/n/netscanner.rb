@@ -7,7 +7,7 @@ class Netscanner < Formula
   head "https://github.com/Chleba/netscanner.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "81d2ef6e29532546a4222bdc5278f5094c40dce2a6b57b1b27af6d9f5a96912e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d8f41e8b6fbcb821f1bf177cc5b37fe3ed3b350141b48a09269fdbb60006f45"
   end
 
   depends_on "rust" => :build
