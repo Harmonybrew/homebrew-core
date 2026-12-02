@@ -18,7 +18,7 @@ class Openblas64 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d18335b182ccdd972aca108582bace1828babf97dd01bf065012d0c49768d5b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "71a460d72fac415c8881ac2ce3459497b50fd006c60b5fa0bc947569fbc6fa43"
   end
 
   keg_only "the headers conflict with `openblas`"
