@@ -7,6 +7,10 @@ class Zellij < Formula
   revision 1
   head "https://github.com/zellij-org/zellij.git", branch: "main"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8814bce98903131d40d56c10db79d8b071df51039078401830ce976898f737ad"
+  end
+
   depends_on "rust" => :build
 
   uses_from_macos "curl"
