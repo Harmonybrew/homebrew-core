@@ -6,7 +6,7 @@ class Lune < Formula
   license "MPL-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb29b6469ddf9dc18c9568e59c2e2469fd5d87bde8adcc5709391fcd4bcc8aaf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c496a372ee32a7aae0979d98a6639f11049bfc9a99e00ec864336dc305715517"
   end
 
   depends_on "cmake" => :build
