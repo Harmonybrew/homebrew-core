@@ -1,8 +1,8 @@
 class DbxCli < Formula
   desc "Command-line interface for DBX database connections, schema, and safe queries"
   homepage "https://dbxio.com"
-  url "https://github.com/t8y2/dbx/archive/refs/tags/packages-v0.4.147.tar.gz"
-  sha256 "49aef2547eb0162585a3ad866461b7c40e4d7471cadb7902c42508ed47ec3a56"
+  url "https://github.com/t8y2/dbx/archive/refs/tags/packages-v0.4.148.tar.gz"
+  sha256 "d9249d3a57a6c78c47682d0be3e8b8708fcc46495667ac51059ba30afa6000be"
   license "Apache-2.0"
 
   livecheck do
