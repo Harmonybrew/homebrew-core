@@ -1,8 +1,8 @@
 class Sbt < Formula
   desc "Build tool for Scala projects"
   homepage "https://www.scala-sbt.org/"
-  url "https://github.com/sbt/sbt/releases/download/v2.1.1/sbt-2.1.1.tgz"
-  sha256 "54f99416b027f201d881326075bf85f20680d8c3f2b09415584829e868b34999"
+  url "https://github.com/sbt/sbt/releases/download/v2.1.2/sbt-2.1.2.tgz"
+  sha256 "e6e647d04c8308507080993b0f41bed7e6a2964a3fc3482feeb52514930a8c64"
   license "Apache-2.0"
 
   # Upstream sometimes creates releases that use a stable tag (e.g., `v1.2.3`)
@@ -13,7 +13,7 @@ class Sbt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e3153e356c8b08c09dd0c2a80a0f972dc9a487ae9edd1708278e44fbc8eacf5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6675483d9dd7e29077eb9e5ce7cec95e518fa2863185caa0e028ea6f45655c8"
   end
 
   depends_on "openjdk"
