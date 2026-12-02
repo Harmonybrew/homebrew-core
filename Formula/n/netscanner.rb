@@ -1,13 +1,13 @@
 class Netscanner < Formula
   desc "Network scanner with features like WiFi scanning, packetdump and more"
   homepage "https://github.com/Chleba/netscanner"
-  url "https://github.com/Chleba/netscanner/archive/refs/tags/v0.6.43.tar.gz"
-  sha256 "6f16a5f2359035ec19652aac790eccf93f319b57aefe09693c9aa4f5dcdc1b62"
+  url "https://github.com/Chleba/netscanner/archive/refs/tags/v0.7.3.tar.gz"
+  sha256 "626988692b3cab4c66bf5c9a2f61c12c4b14a2bef4ecb0b9f851896f282392d1"
   license "MIT"
   head "https://github.com/Chleba/netscanner.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "81d2ef6e29532546a4222bdc5278f5094c40dce2a6b57b1b27af6d9f5a96912e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d8f41e8b6fbcb821f1bf177cc5b37fe3ed3b350141b48a09269fdbb60006f45"
   end
 
   depends_on "rust" => :build
