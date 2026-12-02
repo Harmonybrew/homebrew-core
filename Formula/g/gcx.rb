@@ -7,7 +7,7 @@ class Gcx < Formula
   head "https://github.com/grafana/gcx.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4cc1639141eeb3a74680942ea939dfd8c45685f8a69b6885919998af5a2f173"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b80b4758d495fcf000b6a3fe7030a7dc02df499ca9116854060731a545d966a4"
   end
 
   depends_on "go" => :build
