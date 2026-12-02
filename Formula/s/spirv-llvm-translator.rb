@@ -7,7 +7,7 @@ class SpirvLlvmTranslator < Formula
   compatibility_version 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf8ad8c9c153d3c51d7c558fe378925b49075f454fa72c83ec5bf1aaeded6f1d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0808dc0dcc019b91552625b50189c42485c1afd8acef53de5f06e93c4509f94"
   end
 
   depends_on "cmake" => :build
