@@ -6,8 +6,7 @@ class Czg < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1dcb4ed4cfe743cd389617c7f9e0f0945b3c7814960201e7ef23cfb6c01462b6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f272a1de1057207b99c8ea96ded366d0acb54d4c6c49f72d57573ded9dba87c3"
   end
 
   depends_on "node"
