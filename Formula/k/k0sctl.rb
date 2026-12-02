@@ -7,8 +7,7 @@ class K0sctl < Formula
   head "https://github.com/k0sproject/k0sctl.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b8aadb6e7401b2c11ee907cd1fc681f5f2f35592cf4219ff118648e3fec199a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d17528d89bf042e1b60a9e08b75fc8ecc033dd73f4663c243344c804ee1460ae"
   end
 
   depends_on "go" => :build
