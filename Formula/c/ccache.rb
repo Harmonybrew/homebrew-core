@@ -8,7 +8,7 @@ class Ccache < Formula
   head "https://github.com/ccache/ccache.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f92e1a397cd0fb02284a3a782f28b5364370da499cc0b7b6a4a8ee16ab85619"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8f0d7283355f8e37f55a73d97c5417083020b3b13face951cfea013db80c32c"
   end
 
   depends_on "asciidoctor" => :build
