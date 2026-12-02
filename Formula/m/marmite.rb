@@ -7,8 +7,7 @@ class Marmite < Formula
   head "https://github.com/rochacbruno/marmite.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d21b255542ed5eb486fc9c9af982e439fdb0d709f9bfd38655faee99e990a09f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ab5fff2daaa3df66ad51250110d03a4a56182af0e554bc761582fdde0364dc9"
   end
 
   depends_on "rust" => :build
