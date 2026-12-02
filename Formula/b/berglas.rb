@@ -7,7 +7,7 @@ class Berglas < Formula
   head "https://github.com/GoogleCloudPlatform/berglas.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2a0c27eb6f0a6ae4690f2ef590e031e6d22bac6cae4390c18fd0eae9af2897d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ebedc7d75b1c2a3c0f3a8ba712c6c4db8ddd396e61c9426dde4fea3c489a7d84"
   end
 
   depends_on "go" => :build
