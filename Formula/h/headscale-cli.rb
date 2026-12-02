@@ -1,8 +1,8 @@
 class HeadscaleCli < Formula
   desc "CLI for headscale, an open-source implementation of the Tailscale control server"
   homepage "https://github.com/juanfont/headscale"
-  url "https://github.com/juanfont/headscale/archive/refs/tags/v0.29.7.tar.gz"
-  sha256 "625e8f877ddcbacd0936dcd9bb191ea7b8914ef9f653b3e1a3b5fa6c611a36c8"
+  url "https://github.com/juanfont/headscale/archive/refs/tags/v0.29.8.tar.gz"
+  sha256 "77dcadd5e9f6620a20152508af38d65e61aef2c9977bdc031d76db3355e54300"
   license "BSD-3-Clause"
 
   livecheck do
@@ -11,7 +11,7 @@ class HeadscaleCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "050106020c0fbcaec2b54f5453084cc5721c20ad55d038c25b599092bbc7323f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad34b9bdec3d54a491f5451f28b4e810b6424b0c4139d047f6a128ec021d9058"
   end
 
   depends_on "go" => :build
