@@ -1,8 +1,8 @@
 class SoxNg < Formula
   desc "Sound eXchange NG"
   homepage "https://codeberg.org/sox_ng/sox_ng"
-  url "https://codeberg.org/sox_ng/sox_ng/releases/download/sox_ng-14.9.0/sox_ng-14.9.0.tar.gz"
-  sha256 "221c59acccc55946170f5ea49968930584a2672cf3217d03dff2627bf3270502"
+  url "https://codeberg.org/sox_ng/sox_ng/releases/download/sox_ng-14.9.0.1/sox_ng-14.9.0.1.tar.gz"
+  sha256 "0e17171b4a4963f431419c234ea81612bb4c5d2d44d934954abc0e4498d8863b"
   license "GPL-2.0-only"
   head "https://codeberg.org/sox_ng/sox_ng.git", branch: "main"
 
@@ -12,7 +12,7 @@ class SoxNg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0037d6853f49952ce553ba5f22ceecabe13bd228460f1c98c4e65f2e90389cfb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8d958a1f5623b5981377d0fca56c1222146d5767e6a0d6382665c6b6c98a9c1"
   end
 
   depends_on "pkgconf" => :build
