@@ -1,14 +1,13 @@
 class HelmLs < Formula
   desc "Language server for Helm"
   homepage "https://github.com/mrjosh/helm-ls"
-  url "https://github.com/mrjosh/helm-ls/archive/refs/tags/v0.5.4.tar.gz"
-  sha256 "a8a5490084839af3506c85efcf603fbd71bb9ee37222bbd7817da1da3f054ab3"
+  url "https://github.com/mrjosh/helm-ls/archive/refs/tags/v0.5.5.tar.gz"
+  sha256 "014a7118a291ea73d0792e4426b19b3b39d623b75ad50c2bbca588477ffea9da"
   license "MIT"
   head "https://github.com/mrjosh/helm-ls.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9687d2010dfdd5712d92c098dd97da3d8f41b48652864d1760f9e7d25b5145a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4ad0177f4ea02eead5562f5a9fb70599f3ec98d459a5d983a88e976763b9d72"
   end
 
   depends_on "go" => :build
