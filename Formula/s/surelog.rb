@@ -1,13 +1,13 @@
 class Surelog < Formula
   desc "SystemVerilog Pre-processor, parser, elaborator, UHDM compiler"
   homepage "https://github.com/chipsalliance/Surelog"
-  url "https://github.com/chipsalliance/Surelog/archive/refs/tags/v1.90.tar.gz"
-  sha256 "b306236715491801b90afb794c93051d81a3194b5c88fff48726ac3e0c7ae0a1"
+  url "https://github.com/chipsalliance/Surelog/archive/refs/tags/v1.93.tar.gz"
+  sha256 "3c5fc7d0806c904e482612f9202f17509828c83f3083da888c94899549889629"
   license "Apache-2.0"
   head "https://github.com/chipsalliance/Surelog.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e465c7bd3e686d71a7b4ad15318d5f5256cebc2ef1db1198c7fd7c5d01dd57bc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a2683d2fbf32e331993ff6988ef105e5060272194a94c9e0eeb56d0d0548ab3"
   end
 
   depends_on "antlr" => :build
