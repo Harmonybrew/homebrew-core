@@ -1,8 +1,8 @@
 class Groovy < Formula
   desc "Java-based scripting language"
   homepage "https://www.groovy-lang.org/"
-  url "https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-6.0.0.zip"
-  sha256 "54ab1a877f01da2ed16ed43c1ed7a8d6c36b122714c6959712700e89e6efde7c"
+  url "https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-6.0.1.zip"
+  sha256 "aa04f3eded7761171c2d4260d352bd72ce742b2b6aa3284e5d531e5355ede881"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class Groovy < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf71569f9d44af4e4e1f5d1ac3348eb2b29f2c4844921920001870c073b4ca84"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "33f92738c1acca8c829847632d3e4980d39ab15f5dd085b1f2bb872229b1571e"
   end
 
   depends_on "openjdk"
