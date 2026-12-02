@@ -1,12 +1,12 @@
 class MimoCode < Formula
   desc "AI coding agent with cross-session memory"
   homepage "https://github.com/XiaomiMiMo/MiMo-Code"
-  url "https://github.com/XiaomiMiMo/MiMo-Code/archive/refs/tags/v0.1.17.tar.gz"
-  sha256 "b31dbb1f7ed1fb601778e30ef9b07de65968193937ddbfa42dc783dd4a058e59"
+  url "https://github.com/XiaomiMiMo/MiMo-Code/archive/refs/tags/v0.1.18.tar.gz"
+  sha256 "25256c3174b71191e33a5bf28f80faa21f16dcc8f0b3d8ba041f83b5f0101a81"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e33701f33c1fab77983decdf5cfcc5e5b0e330357b31d3a73549af010ebc85cd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a0c128d95035b79367810720d525431772346959d32f1e671c0518e4d3f2865"
   end
 
   depends_on "bun" => :build
