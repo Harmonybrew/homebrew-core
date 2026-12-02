@@ -1,0 +1,173 @@
+diff -ruN '--exclude=*.pyc' '--exclude=*.orig' a/redo/builder.py b/redo/builder.py
+--- a/redo/builder.py	2026-11-26 11:39:37.914550001 +0800
++++ b/redo/builder.py	2026-11-26 12:11:13.606549532 +0800
+@@ -161,7 +161,9 @@
+         newstamp = sf.read_stamp()
+         if (sf.is_generated and
+                 newstamp != state.STAMP_MISSING and
+-                (sf.is_override or state.detect_override(sf.stamp, newstamp))):
++                (sf.is_override or state.detect_override(sf.stamp, newstamp,
++                                                         sf.name,
++                                                         os.path.abspath(t)))):
+             state.warn_override(_nice(t))
+             if not sf.is_override:
+                 warn('%s - old: %r\n' % (_nice(t), sf.stamp))
+@@ -451,6 +453,7 @@
+                 sf.csum = None
+                 sf.update_stamp()
+                 sf.set_changed()
++            state.record_content_hash(sf.name, os.path.abspath(t))
+         # rv might have changed up above
+         if rv:
+             helpers.unlink(self.tmpname)
+diff -ruN '--exclude=*.pyc' '--exclude=*.orig' a/redo/deps.py b/redo/deps.py
+--- a/redo/deps.py	2026-11-26 11:39:37.918551719 +0800
++++ b/redo/deps.py	2026-11-26 11:43:09.274550782 +0800
+@@ -64,26 +64,33 @@
+
+     newstamp = f.read_stamp()
+     if f.stamp != newstamp:
+-        if newstamp == state.STAMP_MISSING:
+-            debug('%s-- DIRTY (missing)\n' % depth)
+-            if f.stamp and f.is_generated:
+-                # previously was stamped and generated, but suddenly missing.
+-                # We can safely forget that it is/was a target; if someone
+-                # does redo-ifchange on it and it doesn't exist, we'll mark
+-                # it a target again, but if someone creates it by hand,
+-                # it'll be a source.  This should reduce false alarms when
+-                # files change from targets to sources as a project evolves.
+-                debug('%s   converted target -> source %r\n' % (depth, f.id))
+-                f.is_generated = f.failed_runid = 0
+-                f.save()
+-                f.refresh()
+-                assert not f.is_generated
+-        else:
+-            debug('%s-- DIRTY (mtime)\n' % depth)
+-        if f.csum:
+-            return [f]
+-        else:
+-            return DIRTY
++        clean_metadata = state.is_fsverity_metadata_only_change(
++            f.stamp, newstamp, f.name, os.path.join(env.v.BASE, f.name))
++        if clean_metadata:
++            f.stamp = newstamp
++            f.save()
++            debug('%s-- CLEAN (content hash)\n' % depth)
++        if not clean_metadata:
++            if newstamp == state.STAMP_MISSING:
++                debug('%s-- DIRTY (missing)\n' % depth)
++                if f.stamp and f.is_generated:
++                    # previously was stamped and generated, but suddenly missing.
++                    # We can safely forget that it is/was a target; if someone
++                    # does redo-ifchange on it and it doesn't exist, we'll mark
++                    # it a target again, but if someone creates it by hand,
++                    # it'll be a source.  This should reduce false alarms when
++                    # files change from targets to sources as a project evolves.
++                    debug('%s   converted target -> source %r\n' % (depth, f.id))
++                    f.is_generated = f.failed_runid = 0
++                    f.save()
++                    f.refresh()
++                    assert not f.is_generated
++            else:
++                debug('%s-- DIRTY (mtime)\n' % depth)
++            if f.csum:
++                return [f]
++            else:
++                return DIRTY
+
+     must_build = []
+     for mode, f2 in f.deps():
+diff -ruN '--exclude=*.pyc' '--exclude=*.orig' a/redo/state.py b/redo/state.py
+--- a/redo/state.py	2026-11-26 11:39:37.918551719 +0800
++++ b/redo/state.py	2026-11-26 11:41:52.362549376 +0800
+@@ -104,6 +104,9 @@
+         _db.execute("insert into Runid values (1000000000)")
+         _db.execute("insert into Files (name) values (?)", [ALWAYS])
+
++    _db.execute("create table if not exists ContentHash "
++                "    (name not null primary key, digest)")
++
+     if not env.v.RUNID:
+         _db.execute("insert into Runid values "
+                     "     ((select max(id)+1 from Runid))")
+@@ -216,7 +219,68 @@
+     return relpath(t, target_dir)
+
+
+-def detect_override(stamp1, stamp2):
++def file_sha1(path):
++    """Return the SHA-1 of a regular file, or None if it cannot be read."""
++    import hashlib
++    sh = hashlib.sha1()
++    try:
++        with open(path, 'rb') as f:
++            while True:
++                b = f.read(1024*1024)
++                if not b:
++                    break
++                sh.update(b)
++    except OSError:
++        return None
++    return sh.hexdigest()
++
++
++def _is_relevant_elf(path):
++    """Return True only for non-symlink ET_EXEC/ET_DYN files."""
++    if os.path.islink(path):
++        return False
++    try:
++        with open(path, 'rb') as f:
++            header = f.read(20)
++    except OSError:
++        return False
++    if len(header) < 20 or header[:4] != b'\x7fELF':
++        return False
++    import struct
++    return struct.unpack('<H', header[16:18])[0] in (2, 3)
++
++
++def record_content_hash(target_name, target_path):
++    """Record a content hash without changing the stamp or csum fields."""
++    if not _is_relevant_elf(target_path):
++        _write("delete from ContentHash where name=?", [target_name])
++        return
++    digest = file_sha1(target_path)
++    if digest is None:
++        _write("delete from ContentHash where name=?", [target_name])
++    else:
++        _write("insert or replace into ContentHash (name, digest) values (?,?)",
++               [target_name, digest])
++
++
++def _get_content_hash(target_name):
++    row = db().execute("select digest from ContentHash where name=?",
++                       [target_name]).fetchone()
++    return row and row[0] or None
++
++
++def is_fsverity_metadata_only_change(stamp1, stamp2, target_name, target_path):
++    """Return True when an ELF's content is unchanged despite stamp changes."""
++    if stamp1 == stamp2:
++        return True
++    old_hash = _get_content_hash(target_name)
++    if old_hash is None or not _is_relevant_elf(target_path):
++        return False
++    current_hash = file_sha1(target_path)
++    return current_hash is not None and current_hash == old_hash
++
++
++def detect_override(stamp1, stamp2, target_name=None, target_path=None):
+     """Determine if two stamps differ in a way that means manual override.
+
+     When two stamps differ at all, that means the source is dirty and so we
+@@ -229,6 +293,10 @@
+     """
+     if stamp1 == stamp2:
+         return False
++    if target_name is not None and target_path is not None:
++        if is_fsverity_metadata_only_change(stamp1, stamp2,
++                                            target_name, target_path):
++            return False
+     crit1 = stamp1.split('-', 2)[0:2]
+     crit2 = stamp2.split('-', 2)[0:2]
+     return crit1 != crit2
