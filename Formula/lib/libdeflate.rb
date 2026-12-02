@@ -1,15 +1,13 @@
 class Libdeflate < Formula
   desc "Heavily optimized DEFLATE/zlib/gzip compression and decompression"
   homepage "https://github.com/ebiggers/libdeflate"
-  url "https://github.com/ebiggers/libdeflate/archive/refs/tags/v1.26.tar.gz"
-  sha256 "bba03fffc5538576213675ce6968fcff6ce2e67d82e4d5febea2d05f9f13cf85"
+  url "https://github.com/ebiggers/libdeflate/archive/refs/tags/v1.27.tar.gz"
+  sha256 "ba2050017be82bac2b18b0bb0e27f1991fc2365cbe5ad5582e05371c617ab1cb"
   license "MIT"
-  revision 1
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b2c4d5652b0d60e19efa1212e399e995166cdbb8c005b2239125a7b0280a1ac"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "48a86df7b901016e6c51bb9c2a55b1d6193077a4e5128667e506082a555b3c1c"
   end
 
   depends_on "cmake" => :build
