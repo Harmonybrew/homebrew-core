@@ -2,8 +2,8 @@ class Mimirtool < Formula
   desc "CLI for interacting with Grafana Mimir"
   homepage "https://grafana.com/docs/mimir/latest/operators-guide/tools/mimirtool/"
   url "https://github.com/grafana/mimir.git",
-        tag:      "mimir-3.2.6",
-        revision: "634964f9567675883abf003393e9cd1cafcc584e"
+        tag:      "mimir-3.2.7",
+        revision: "8ee7c07863ad0692dea3cc149d2a0d2279e5a330"
   license "AGPL-3.0-only"
   head "https://github.com/grafana/mimir.git", branch: "main"
 
@@ -17,7 +17,7 @@ class Mimirtool < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4d2ccec9593ea91fb8ce54feeeedd0b100982ceec5182ccbb757bc26c812e9a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "068c0fa6a41d5caf0b213963e73e65a5d930fe3c17ef95a7a19838a188f57126"
   end
 
   depends_on "go" => :build
