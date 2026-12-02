@@ -11,7 +11,7 @@ class RustWasm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c8da9dd3cff3e5c82945fb79d1e2573124e39348334e565afbff271f3a13d72"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b23c39abe412f3e2b504e971aad2db592dc95607c0933a965e6ab46d6018462"
   end
 
   depends_on "wasmtime" => :test
