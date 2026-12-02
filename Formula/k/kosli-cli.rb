@@ -1,8 +1,8 @@
 class KosliCli < Formula
   desc "CLI for managing Kosli"
   homepage "https://docs.kosli.com"
-  url "https://github.com/kosli-dev/cli/archive/refs/tags/v2.59.0.tar.gz"
-  sha256 "19a0a38a86c39aa6160158775312fe4c6fcd35a8a4c27900c70717d939966434"
+  url "https://github.com/kosli-dev/cli/archive/refs/tags/v2.61.0.tar.gz"
+  sha256 "63ffda261964b74a5ecf5a59e09fa3c2840d7f7e90a75484224b640182bfa68b"
   license "MIT"
   head "https://github.com/kosli-dev/cli.git", branch: "main"
 
@@ -12,7 +12,7 @@ class KosliCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "28dd50cf098d052f38356ddad318cc36106ed308ab8013d707fe255953d3e238"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "20144f4b21d9c6bb76e2e5d1eb020c96ca7f98493fe6f37dac8a55a4834b6db6"
   end
 
   depends_on "go" => :build
