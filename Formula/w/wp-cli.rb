@@ -11,7 +11,7 @@ class WpCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1c12a030c7b6e5b07d308490505f86b871ecffdf5f940c1caebe0556557a0db"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec65d863532d33a9da6db1aae53241566e48c32f2a6acda7008be7b322e15b5a"
   end
 
   depends_on "php"
