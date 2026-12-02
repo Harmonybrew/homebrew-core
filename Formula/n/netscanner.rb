@@ -1,8 +1,8 @@
 class Netscanner < Formula
   desc "Network scanner with features like WiFi scanning, packetdump and more"
   homepage "https://github.com/Chleba/netscanner"
-  url "https://github.com/Chleba/netscanner/archive/refs/tags/v0.7.3.tar.gz"
-  sha256 "626988692b3cab4c66bf5c9a2f61c12c4b14a2bef4ecb0b9f851896f282392d1"
+  url "https://github.com/Chleba/netscanner/archive/refs/tags/v0.7.4.tar.gz"
+  sha256 "6ced94f5b68dce49330105e95e0a3404767c4a682822b1359db164f2db36152d"
   license "MIT"
   head "https://github.com/Chleba/netscanner.git", branch: "main"
 
