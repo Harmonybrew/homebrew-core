@@ -1,8 +1,8 @@
 class OpensslAT3 < Formula
   desc "Cryptography and SSL/TLS Toolkit"
   homepage "https://openssl-library.org"
-  url "https://github.com/openssl/openssl/releases/download/openssl-3.5.9/openssl-3.5.9.tar.gz"
-  sha256 "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a"
+  url "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz"
+  sha256 "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03"
   license "Apache-2.0"
   version_scheme 1
   compatibility_version 1
@@ -13,7 +13,7 @@ class OpensslAT3 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "299c14ea46b238d852c3e3936bff50da932893d98b34a043b7b914701ddeab3b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7736acb4cb22ef8ad807829c2160635ff5592fbf8d1415f5fb787088694bd4ea"
   end
 
   # OpenHarmony: some devices have heterogeneous CPU cores where only part of
