@@ -5,8 +5,8 @@ class Rockcraft < Formula
   homepage "https://documentation.ubuntu.com/rockcraft/"
   # git checkout needed for setuptools-scm
   url "https://github.com/canonical/rockcraft.git",
-      tag:      "1.21.2",
-      revision: "06ab2aeacfe45ec880a25d9ea504c6028a92b248"
+      tag:      "1.22.1",
+      revision: "2e49ff8380e396a6aa0b59e47940627c416c2316"
   license "GPL-3.0-only"
   head "https://github.com/canonical/rockcraft.git", branch: "main"
 
@@ -16,7 +16,7 @@ class Rockcraft < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0354a16802d4efe82e5041a406362987e460ffb3fdea7f8c448e7934cbf85086"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7e22da446c28dd0c631fc3c7599eb41ab2bded6c67c09da29744cfb714ece98b"
   end
 
   depends_on "certifi" => :no_linkage
