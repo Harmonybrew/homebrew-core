@@ -7,8 +7,7 @@ class Shfmt < Formula
   head "https://github.com/mvdan/sh.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "95c75879fdef999c2a5aaff5d1144095634ae547717fcfa5d3d0aa3c3453ec4e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b8a92038753ea620d422418fe4039dd44b0fbcf2268be6e11b6245f5f3a19d85"
   end
 
   depends_on "go" => :build
