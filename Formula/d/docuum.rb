@@ -6,7 +6,7 @@ class Docuum < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9aa336a93657f148386defa06e074f22fad9a0ef9469a9238cf92f5d4136d0d4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c7fb834c741350031d417d242ac4a42aac5443893c862d22d44a1893ed4b734"
   end
 
   depends_on "rust" => :build
