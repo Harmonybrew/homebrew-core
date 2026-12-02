@@ -6,7 +6,7 @@ class HelixDb < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "871c9a552d704e3f7928d98751ea649eff816264a9ed2a7213f684ca7333b204"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c9101a3609ce9bfd73bfff167062f2472387f5462fb6ebe6af583d5e0b76b4f"
   end
 
   depends_on "rust"
