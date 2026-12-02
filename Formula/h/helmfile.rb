@@ -1,14 +1,14 @@
 class Helmfile < Formula
   desc "Deploy Kubernetes Helm Charts"
   homepage "https://github.com/helmfile/helmfile"
-  url "https://github.com/helmfile/helmfile/archive/refs/tags/v1.8.5.tar.gz"
-  sha256 "916370931c502d9b33f7aec56737b990d65e4b342c946506cdf8e8a9259c0303"
+  url "https://github.com/helmfile/helmfile/archive/refs/tags/v1.8.6.tar.gz"
+  sha256 "b0aaa99fff72cae82517355a9bf49223ee58f962612825de87034ae04f708109"
   license "MIT"
   version_scheme 1
   head "https://github.com/helmfile/helmfile.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b20d37bf1d9edad81b35c7717c15562690e8bcaae85074de74afa6c5c911cef"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c16cec9f6e2f4fa7909d1ab0021bfabfc5686ccccc8b906aaac9748daeec489"
   end
 
   depends_on "go" => :build
