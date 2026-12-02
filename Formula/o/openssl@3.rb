@@ -13,7 +13,7 @@ class OpensslAT3 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "299c14ea46b238d852c3e3936bff50da932893d98b34a043b7b914701ddeab3b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7736acb4cb22ef8ad807829c2160635ff5592fbf8d1415f5fb787088694bd4ea"
   end
 
   # OpenHarmony: some devices have heterogeneous CPU cores where only part of
