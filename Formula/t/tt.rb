@@ -14,7 +14,7 @@ class Tt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "50d70d9d49fe379c49611d0defeaaeb935f3893af7f679ce12ab9ed88a7644d0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0484489d0f2a03a079964f226491652cd2a76953e18049e3af9e6f4257accb85"
   end
 
   depends_on "go" => :build
