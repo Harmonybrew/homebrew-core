@@ -1,15 +1,14 @@
 class GameMusicEmu < Formula
   desc "Videogame music file emulator collection"
   homepage "https://github.com/libgme/game-music-emu"
-  url "https://github.com/libgme/game-music-emu/archive/refs/tags/0.6.5.tar.gz"
-  sha256 "8531678502451c2cf04248cda45c8b4645e19fcfb63e6a7ec2549641c47bb392"
+  url "https://github.com/libgme/game-music-emu/archive/refs/tags/0.6.6.tar.gz"
+  sha256 "26cc300d0259b694fa228502a51e5cda9c9897d6a82389fb93ce7a261511708d"
   license one_of: ["LGPL-2.1-or-later", "GPL-2.0-or-later"]
   compatibility_version 1
   head "https://github.com/libgme/game-music-emu.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "94b6bce70af0fd77e87e3b19a670b6a661c0e4ed4f7aeae9badfbeff9b395e9c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c11cf4ce2c0a22cd76cce8beb74dba0c2dae5bb7f502fd790ba7bd1adc00ede1"
   end
 
   depends_on "cmake" => :build
