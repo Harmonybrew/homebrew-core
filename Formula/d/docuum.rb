@@ -1,12 +1,12 @@
 class Docuum < Formula
   desc "Perform least recently used (LRU) eviction of Docker images"
   homepage "https://github.com/stepchowfun/docuum"
-  url "https://github.com/stepchowfun/docuum/archive/refs/tags/v0.27.3.tar.gz"
-  sha256 "678b5f949e8b4b84d72fbc82a04c203d42ddf8ce10e8201131b8c2b964cb224e"
+  url "https://github.com/stepchowfun/docuum/archive/refs/tags/v0.27.4.tar.gz"
+  sha256 "3d91d8cc0947a802ba22b0196cf48f857a010daf7b434c376a81e2acb47db187"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9aa336a93657f148386defa06e074f22fad9a0ef9469a9238cf92f5d4136d0d4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c7fb834c741350031d417d242ac4a42aac5443893c862d22d44a1893ed4b734"
   end
 
   depends_on "rust" => :build
