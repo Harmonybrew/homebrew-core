@@ -1,14 +1,14 @@
 class Ccache < Formula
   desc "Object-file caching compiler wrapper"
   homepage "https://ccache.dev/"
-  url "https://github.com/ccache/ccache/releases/download/v4.14.3/ccache-4.14.3.tar.xz"
-  sha256 "e1999132cf7dbce48de7d946b767f3e26ea09adcb5daa4a7103a8fa09ee0637d"
+  url "https://github.com/ccache/ccache/releases/download/v4.14.4/ccache-4.14.4.tar.xz"
+  sha256 "0f07db5da857f9aec867069799f643c8c44f11318521bfcaeb5633159f57310b"
   license "GPL-3.0-or-later"
   compatibility_version 1
   head "https://github.com/ccache/ccache.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f92e1a397cd0fb02284a3a782f28b5364370da499cc0b7b6a4a8ee16ab85619"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8f0d7283355f8e37f55a73d97c5417083020b3b13face951cfea013db80c32c"
   end
 
   depends_on "asciidoctor" => :build
