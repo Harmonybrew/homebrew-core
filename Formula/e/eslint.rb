@@ -7,7 +7,7 @@ class Eslint < Formula
   head "https://github.com/eslint/eslint.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e01150d58f998182011402f78affda9d2287a8f71db532f7c305d1411114183"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d2e163db31e11d5074caa3db5c65b98f5e06e5a413ef3b1d461b1ab95b17e570"
   end
 
   depends_on "node"
