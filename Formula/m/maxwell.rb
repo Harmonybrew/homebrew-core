@@ -11,7 +11,7 @@ class Maxwell < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c37703142fbaae419d77fccab5dadfe30928e04abf601d69148bf523ddee7d4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b8d3f05b5d94c6514bb220efe4cb5f4ed8595f2c6e82205dca04902decd14513"
   end
 
   depends_on "openjdk"
