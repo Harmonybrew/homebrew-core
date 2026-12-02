@@ -8,8 +8,7 @@ class GnuWhich < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "49203ff60c773a853a0e6fbe225dd5d03f8ad171ccbc4ea9c1cb162ba107c65e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c09554677952f3e745dda3dc04476a75767a52cf6e3fd1176c21cb5dc624edd3"
   end
 
   def install
