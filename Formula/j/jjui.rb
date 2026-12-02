@@ -6,7 +6,7 @@ class Jjui < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1220e583d44d91d331a8ac5ccac42ff9a6cec88c7c23db23aa18b52086e3240d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "84777c9708cd0e0e23e9a2ebc5a7c30869637943648d9d7d6247fc1316b1b3c3"
   end
 
   depends_on "go" => :build
