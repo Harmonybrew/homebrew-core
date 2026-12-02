@@ -9,7 +9,7 @@ class Yoke < Formula
   head "https://github.com/yokecd/yoke.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5960ed0bf1c75336ca674d444881cd7a49466c5999a6f00f4c2e45464dcd569"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "87921529c5ad8df888b146539c6bb0a56c2f2fc3a937beec6a3e59e0fd4178a5"
   end
 
   depends_on "go" => :build
