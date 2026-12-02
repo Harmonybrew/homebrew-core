@@ -1,8 +1,8 @@
 class Vips < Formula
   desc "Image processing library"
   homepage "https://github.com/libvips/libvips"
-  url "https://github.com/libvips/libvips/releases/download/v8.18.7/vips-8.18.7.tar.xz"
-  sha256 "5baaead3b0bb20ffdb9e9ff09aa9fda08620923df77b63b436654cb5e0b3bf94"
+  url "https://github.com/libvips/libvips/releases/download/v8.19.0/vips-8.19.0.tar.xz"
+  sha256 "a2eb91459bd12bbe25c5a76e186efb410f56291bec4b8939a40f80228c153464"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
@@ -12,7 +12,7 @@ class Vips < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4df58d31e71229cb40f723f933c28241ff8b224171c4142a01a993aff4971512"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e3a481e772e188eb0ffd28fe00ff7d515b65df3cd4ce47f9544db4e80e594dca"
   end
 
   depends_on "gettext" => :build
