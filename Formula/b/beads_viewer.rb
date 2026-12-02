@@ -1,12 +1,12 @@
 class BeadsViewer < Formula
   desc "Terminal-based UI for the Beads issue tracker"
   homepage "https://github.com/Dicklesworthstone/beads_viewer"
-  url "https://github.com/Dicklesworthstone/beads_viewer/archive/refs/tags/v0.29.0.tar.gz"
-  sha256 "1cb6ddacbcd0ed22c748facd41766fb71f720ff3211c19d2449f43f43419e3c6"
+  url "https://github.com/Dicklesworthstone/beads_viewer/archive/refs/tags/v0.29.1.tar.gz"
+  sha256 "d8e3a45e20db849c0c46a5e5da3ec301af6d50d378f7fc9ca7b6972a18684eef"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "20db2df6ab6af4df8d254eee7de45db7c3a2fe109be23205e85d864a2373fb6a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c0231abbf171884bbc7141f3062cd94eb997421d943218306d5794829fe7cd5d"
   end
 
   depends_on "go" => :build
