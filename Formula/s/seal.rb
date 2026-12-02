@@ -6,7 +6,7 @@ class Seal < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f2d4e8978c9062d342a0719d760cd13b04bb237d85a9ce72b74e2522303171cc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6adeb7eb60c2ad4a3a0863ca17758b687396b60a29760894581ae6d4d5c57968"
   end
 
   depends_on "cmake" => [:build, :test]
