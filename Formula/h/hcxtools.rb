@@ -7,7 +7,7 @@ class Hcxtools < Formula
   head "https://github.com/ZerBea/hcxtools.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a46ee0133a3aa9316e3964f0e054ac7a3f95d3e523fae5313f465ca01138d091"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4694eacd5c391ebeb0248fa07ef0916c32e32c15b61390860e651f468f6f2d59"
   end
 
   depends_on "pkgconf" => :build
