@@ -1,8 +1,8 @@
 class Opencode < Formula
   desc "AI coding agent, built for the terminal"
   homepage "https://opencode.ai"
-  url "https://github.com/anomalyco/opencode/archive/refs/tags/v2.4.2.tar.gz"
-  sha256 "306007d4b26be266f54249723028753647082f081ca6abc28beac68226bc0db4"
+  url "https://github.com/anomalyco/opencode/archive/refs/tags/v2.4.3.tar.gz"
+  sha256 "d91c6b946249011ba86a93442daf0b4ffff7da2bb88d0260df265acc172e8c14"
   license "MIT"
 
   livecheck do
@@ -12,7 +12,7 @@ class Opencode < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c64c8a5249870dfb65cdef9def5e8eab38f369bcf9805d6b5ed0617ef21bc078"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c42644348934714ae239d14c6a0aa6c1673d59de18ffc75c4d2be1b270a300a7"
   end
 
   depends_on "bun" => :build
