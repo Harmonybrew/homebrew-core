@@ -1,13 +1,13 @@
 class Rustnet < Formula
   desc "Cross-platform network monitoring terminal UI with deep packet inspection"
   homepage "https://github.com/domcyrus/rustnet"
-  url "https://github.com/domcyrus/rustnet/archive/refs/tags/v1.7.0.tar.gz"
-  sha256 "9d3f6509da06f832c04c5accc7b777c18f3de8b32c885137c9a1346990694dda"
+  url "https://github.com/domcyrus/rustnet/archive/refs/tags/v1.8.0.tar.gz"
+  sha256 "86f4566f02f9266a33c24ed667d15f6f645a810d670f44fe59c113d98d9edd9e"
   license "Apache-2.0"
   head "https://github.com/domcyrus/rustnet.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "510b64a329ab28cac14612403de016bb354e8aa2ce7d26156b7c07234d7e9bab"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "52c7f55055a806f64956f2ff572edd7cb7a24fa3790f9a42a62a4d7d3df29375"
   end
 
   depends_on "rust" => :build
