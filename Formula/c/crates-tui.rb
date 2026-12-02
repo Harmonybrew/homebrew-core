@@ -1,13 +1,13 @@
 class CratesTui < Formula
   desc "TUI for exploring crates.io using Ratatui"
   homepage "https://github.com/ratatui/crates-tui"
-  url "https://github.com/ratatui/crates-tui/archive/refs/tags/v0.1.25.tar.gz"
-  sha256 "b02e2fa3b7225b5638f9ab8716c3cf21dfb32d96aee140ead2f451005abd58c2"
+  url "https://github.com/ratatui/crates-tui/archive/refs/tags/v0.1.26.tar.gz"
+  sha256 "ea2a844f1e9a2ece95c3a09ad165c18529847b48141cf1a52a18eb9191ea8f45"
   license "MIT"
   head "https://github.com/ratatui/crates-tui.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "497ae7cc619e3eaa07ae3d355834ee26f9acaf5fbbc88655f0f03c3b3bc23f2c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e40d493879638054daec9fe3a3d6ae6ff3b7a2e0eb167054078aff0a8eae4635"
   end
 
   depends_on "pkgconf" => :build
