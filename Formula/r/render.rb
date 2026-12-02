@@ -1,13 +1,13 @@
 class Render < Formula
   desc "Command-line interface for Render"
   homepage "https://render.com/docs/cli"
-  url "https://github.com/render-oss/cli/archive/refs/tags/v2.39.0.tar.gz"
-  sha256 "76c7df59a364f56f9c9a2997996dc229eea127a00928812d75f014164cf2bd0f"
+  url "https://github.com/render-oss/cli/archive/refs/tags/v2.40.0.tar.gz"
+  sha256 "1f7b9979e5832f317b71c4be871ddd06c4ad67c5387490fbc85b2018fcaf771a"
   license "Apache-2.0"
   head "https://github.com/render-oss/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e70a821471b6f92a72d4db4ca41c5dba5f7631fb0184a7dd94f14be927e2b13c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0256f10da8175d2bd2116cb2a7d52ac494465f956a0b3f8d2544d376a958d16"
   end
 
   depends_on "go" => :build
