@@ -1,12 +1,12 @@
 class Lune < Formula
   desc "Standalone Luau script runtime"
   homepage "https://lune-org.github.io/docs"
-  url "https://github.com/lune-org/lune/archive/refs/tags/v0.11.1.tar.gz"
-  sha256 "d1cde4a4bb82385d7cfa964b9910cc2bac85273a8088471a50f0223838fbd39c"
+  url "https://github.com/lune-org/lune/archive/refs/tags/v0.11.2.tar.gz"
+  sha256 "7a09e5435d894689f1c481efe0edad6f04833302f99bfd648acef88c599d126b"
   license "MPL-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb29b6469ddf9dc18c9568e59c2e2469fd5d87bde8adcc5709391fcd4bcc8aaf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c496a372ee32a7aae0979d98a6639f11049bfc9a99e00ec864336dc305715517"
   end
 
   depends_on "cmake" => :build
