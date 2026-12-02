@@ -14,7 +14,7 @@ class Victorialogs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e5092aa90566ee67677426d848d5ed04a1643f0b80b238cb0a60291f1b44074a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c42110195cf8aad75ae7411c155d91381c71b279c063eed7b5c410ff98aa241e"
   end
 
   depends_on "go" => :build
