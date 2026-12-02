@@ -15,7 +15,7 @@ class GtkDoc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2083df7dc39969dd32f6896d00d830de68e6845dea525a50f6ea69c5fdd17af8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b29b100a9f5c9cdca9eb9695a3db1ae979ce94de6033b6efa4284d6f3565ccd"
   end
 
   depends_on "meson" => :build
