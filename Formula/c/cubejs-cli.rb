@@ -6,7 +6,7 @@ class CubejsCli < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3689d19d63aea85c91d25535213d7b8330ecf8c84b213d794aeef74d769a4f0b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3637d6ee49c3559b4dcd7c869a39a81b3d79daf5fb23cc2c9c831e305eb9137e"
   end
 
   depends_on "node"
