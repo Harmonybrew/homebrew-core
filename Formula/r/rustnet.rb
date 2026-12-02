@@ -7,7 +7,7 @@ class Rustnet < Formula
   head "https://github.com/domcyrus/rustnet.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "510b64a329ab28cac14612403de016bb354e8aa2ce7d26156b7c07234d7e9bab"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "52c7f55055a806f64956f2ff572edd7cb7a24fa3790f9a42a62a4d7d3df29375"
   end
 
   depends_on "rust" => :build
