@@ -1,14 +1,13 @@
 class D2 < Formula
   desc "Modern diagram scripting language that turns text to diagrams"
   homepage "https://d2lang.com/"
-  url "https://github.com/d2lang/d2/archive/refs/tags/v0.9.0.tar.gz"
-  sha256 "1256ad3907bceb4fcee7ed40d17c5726f8b602eea900e94500ba3352e96febbc"
+  url "https://github.com/d2lang/d2/archive/refs/tags/v0.10.1.tar.gz"
+  sha256 "0d5feef3944d1c84ca974bd9ccca0b71c68fe08372f56b58b3c35b2327108f47"
   license "MPL-2.0"
   head "https://github.com/d2lang/d2.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e5d6829b3bf591921557b2ed21e7b0f63bec00783cf3362760dbe6864a0c1cb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "319fb2cdc7ed8578dd1bd9ae396fad5d7a10ba06be92cb274ac73bb085542c43"
   end
 
   depends_on "go" => :build
