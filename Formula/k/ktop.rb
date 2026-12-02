@@ -7,7 +7,7 @@ class Ktop < Formula
   head "https://github.com/vladimirvivien/ktop.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad647ea5b4bc8c316a55c705bca20d860d9824b9e6494f1914aa9fbc3b9d8611"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "38e300d85b052972aa5fab690cf66d615b075134bfd180965c98e70b149260d3"
   end
 
   depends_on "go" => :build
