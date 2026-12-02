@@ -7,8 +7,7 @@ class Assh < Formula
   head "https://github.com/moul/assh.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "59163b06b958676ea96a862ef7cc028e6d477b0ad55bb70d6742ac440c953ee7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee2f14efa8c378dcc03dc298e42752c4ddf74c83968563f5b3763ffb64a32b8f"
   end
 
   depends_on "go" => :build
