@@ -7,8 +7,7 @@ class DockerGen < Formula
   head "https://github.com/nginx-proxy/docker-gen.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b8cb7100421b2a210ab5c7bb04184c6a264d6321f3d8cf4b114bfd1149bef165"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7529ddca1d26cf46bd97295e32628c62ec4b57b36212b6ad9f7ca8c02a224882"
   end
 
   depends_on "go" => :build
