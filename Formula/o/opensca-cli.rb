@@ -1,14 +1,13 @@
 class OpenscaCli < Formula
   desc "OpenSCA is a supply-chain security tool for security researchers and developers"
   homepage "https://opensca.xmirror.cn"
-  url "https://github.com/XmirrorSecurity/OpenSCA-cli/archive/refs/tags/v3.0.11.tar.gz"
-  sha256 "91a4951baf951580ef8eeda6096521026193c177f2ed4082c08a9d74442fd7fa"
+  url "https://github.com/XmirrorSecurity/OpenSCA-cli/archive/refs/tags/v3.0.12.tar.gz"
+  sha256 "79335bd9c09a6723a9914b5e5ac529a92846bf9ec504f62c54d1dda652a798a6"
   license "Apache-2.0"
   head "https://github.com/XmirrorSecurity/OpenSCA-cli.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a0125d9cceb801a38cebfbf679777cc16b971dcdc771c0974c5c2bfe613c49d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2174022fdc589168c8faea041063bf00249c5bc53eba2f44e8c7ff0e69ab0cf5"
   end
 
   depends_on "go" => :build
