@@ -7,7 +7,7 @@ class Weechat < Formula
   head "https://github.com/weechat/weechat.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c99ce6074f23ca66373bac38f2812090bc1346dc35e0b603042edc3b14c32ec8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "66456c41dd9c5a5346860cd3eb2628bc1ac12d89b74ccdb5111426d1a6066c8f"
   end
 
   depends_on "asciidoctor" => :build
