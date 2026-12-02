@@ -6,7 +6,7 @@ class Fselect < Formula
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b825b9e60daf605b16e984ec1bd36b945d7e5af9bf0d5f4bb795f3034556ca1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e54f8b70bff6da5c88d607e2c446ebe94621f5101392ceac6e8d77f1a9e3e353"
   end
 
   depends_on "cmake" => :build # for libz-ng-sys
