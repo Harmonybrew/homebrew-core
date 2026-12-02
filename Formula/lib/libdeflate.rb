@@ -7,8 +7,7 @@ class Libdeflate < Formula
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b2c4d5652b0d60e19efa1212e399e995166cdbb8c005b2239125a7b0280a1ac"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "48a86df7b901016e6c51bb9c2a55b1d6193077a4e5128667e506082a555b3c1c"
   end
 
   depends_on "cmake" => :build
