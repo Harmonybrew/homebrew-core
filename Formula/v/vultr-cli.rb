@@ -7,7 +7,7 @@ class VultrCli < Formula
   head "https://github.com/vultr/vultr-cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d8e6f14720a59754f6d3b5e952ca86907f022e90a43f6f56ee837a40b10818a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6dfeea7a4beb3f74b7a3b54f1cee1385e8944d00157fcb6e230f85f00e902619"
   end
 
   depends_on "go" => :build
