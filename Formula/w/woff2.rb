@@ -1,12 +1,12 @@
 class Woff2 < Formula
   desc "Utilities to create and convert Web Open Font File (WOFF) files"
   homepage "https://github.com/google/woff2"
-  url "https://github.com/google/woff2/archive/refs/tags/v1.0.2.tar.gz"
-  sha256 "add272bb09e6384a4833ffca4896350fdb16e0ca22df68c0384773c67a175594"
+  url "https://github.com/google/woff2/archive/refs/tags/v1.0.3.tar.gz"
+  sha256 "d57762026a77a83f85f6fac7b73fbf431e3258305cdfd8497447bad5b36f36c3"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ef5e7e79d2332695e012a0f39587dfea0eea288dbf43711f4b1524c7193dd0c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1985418acb40a3aee293aa2c7db9efe296a99808f12f19896cc3b95c54ed38f0"
   end
 
   depends_on "cmake" => :build
