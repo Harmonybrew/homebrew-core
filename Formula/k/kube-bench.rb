@@ -1,14 +1,13 @@
 class KubeBench < Formula
   desc "Checks Kubernetes deployment against security best practices (CIS Benchmark)"
   homepage "https://github.com/aquasecurity/kube-bench"
-  url "https://github.com/aquasecurity/kube-bench/archive/refs/tags/v0.16.0.tar.gz"
-  sha256 "41fb9a5db1030439270a6a969da49cccb5149bd760fa478c0ca8757d0ef7bcce"
+  url "https://github.com/aquasecurity/kube-bench/archive/refs/tags/v0.17.0.tar.gz"
+  sha256 "491afb651b02df49f640e22259b648036d7da5998d19620f765b75f4f22d0741"
   license "Apache-2.0"
   head "https://github.com/aquasecurity/kube-bench.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e807df7c98ebdfd44dc456847cc0755b766ba13b7243c5ebeb1d7614e835822"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6c85d2388f85be097f21bc97ff04bf2250aebe26706c303049983410e4ae24a"
   end
 
   depends_on "go" => :build
