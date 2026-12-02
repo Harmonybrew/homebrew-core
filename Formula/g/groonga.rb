@@ -1,8 +1,8 @@
 class Groonga < Formula
   desc "Fulltext search engine and column store"
   homepage "https://groonga.org/"
-  url "https://github.com/groonga/groonga/releases/download/v16.1.5/groonga-16.1.5.tar.gz"
-  sha256 "f7ae843e80aec4a8b83743b570c0f82ffe44939405db0843f06ecd6190801476"
+  url "https://github.com/groonga/groonga/releases/download/v16.1.8/groonga-16.1.8.tar.gz"
+  sha256 "1aa4266e548fbafd65d5e481b6e536755c9ef48c8f6b6ed7240192edd015a0cb"
   license "LGPL-2.1-or-later"
   compatibility_version 1
   head "https://github.com/groonga/groonga.git", branch: "main"
@@ -13,7 +13,7 @@ class Groonga < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e17d5554cc55967937a315252841afbee68430358d8f8d4458295a88ce966c8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "84b4dad7d6e5109721cba63b6565e4e3d184008d04cadb4ac2172c4d66d258b3"
   end
 
   depends_on "cmake" => :build
@@ -37,8 +37,8 @@ class Groonga < Formula
   link_overwrite "lib/pkgconfig/groonga-normalizer-mysql.pc"
 
   resource "groonga-normalizer-mysql" do
-    url "https://github.com/groonga/groonga-normalizer-mysql/releases/download/v1.3.0/groonga-normalizer-mysql-1.3.0.tar.gz"
-    sha256 "693c24eff9ba95cd498ba28f8d5826843caec347b5aa6976e565e69535b44147"
+    url "https://github.com/groonga/groonga-normalizer-mysql/releases/download/v1.3.1/groonga-normalizer-mysql-1.3.1.tar.gz"
+    sha256 "b882436872068b68045e5081bc8ef849ae054a6e0c0973c43709561b087b8c72"
 
     livecheck do
       url :url
