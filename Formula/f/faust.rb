@@ -14,7 +14,7 @@ class Faust < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e80f350de562e8a62af84cf45bfb506f345867d3f7763253528c2d6831a5da50"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "178a5d9025f2e3e726ecfcfbbe6d071664a0a7360662a2e0452f7dfcadd62294"
   end
 
   depends_on "cmake" => :build
