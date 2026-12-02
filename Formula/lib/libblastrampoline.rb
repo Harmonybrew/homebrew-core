@@ -10,6 +10,10 @@ class Libblastrampoline < Formula
   ]
   compatibility_version 1
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8477abaa06cbfe5ed7a8ba4c01135d2530cf6f5635ea08d1303dfe31ff019d68"
+  end
+
   depends_on "openblas64" => :test
 
   def install
