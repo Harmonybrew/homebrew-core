@@ -7,7 +7,7 @@ class Libpathrs < Formula
   head "https://github.com/cyphar/libpathrs.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4a887936fc6ab9b90bbf4f9c14e653b8cf66d666dd53fe37f09183c5af8823b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b7fab521b92b48ea35139ea4bc63582b1bfa13154aab125d27d8fa665763041"
   end
 
   depends_on "lld" => :build
