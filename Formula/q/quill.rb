@@ -7,7 +7,7 @@ class Quill < Formula
   head "https://github.com/odygrd/quill.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ba3e0b2e4a73da4586ef701626a9b483a20bd8ac72bdf1365403121692314b0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c4d1f3aa5cebbebd1bc51038c0aea05488b2cb9fb925d1746a4f660c472aeba"
   end
 
   depends_on "cmake" => :build
