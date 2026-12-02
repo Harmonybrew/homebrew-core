@@ -1,9 +1,9 @@
 class DashShell < Formula
   desc "POSIX-compliant descendant of NetBSD's ash (the Almquist SHell)"
   homepage "http://gondor.apana.org.au/~herbert/dash/"
-  url "https://cdn.netbsd.org/pub/pkgsrc/distfiles/dash-0.5.13.5.tar.gz"
-  mirror "http://gondor.apana.org.au/~herbert/dash/files/dash-0.5.13.5.tar.gz"
-  sha256 "40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d"
+  url "https://cdn.netbsd.org/pub/pkgsrc/distfiles/dash-0.5.13.6.tar.gz"
+  mirror "http://gondor.apana.org.au/~herbert/dash/files/dash-0.5.13.6.tar.gz"
+  sha256 "26aac476f476cef391c600cb064417d82a5465d8fc7c4fd56158c276e86538c1"
   license "BSD-3-Clause"
   head "https://git.kernel.org/pub/scm/utils/dash/dash.git", branch: "master"
 
@@ -13,7 +13,7 @@ class DashShell < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "98d2a0a355c983dc395d97555ffde1c7efb6dcb8020b7b312c76c2e945f4d328"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2972c4601e2e231526882db6b03a975f6d88c64cca8318e6b3e922dea2ede4c3"
   end
 
   depends_on "autoconf" => :build
