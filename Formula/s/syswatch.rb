@@ -1,13 +1,13 @@
 class Syswatch < Formula
   desc "Cross-platform system diagnostics TUI"
   homepage "https://www.netwatchlabs.com/labs/syswatch"
-  url "https://github.com/matthart1983/syswatch/archive/refs/tags/v0.14.5.tar.gz"
-  sha256 "660855f2d03dbc5cea6921a0ebd66b97d55eac3b83c27bef525802c9f189668d"
+  url "https://github.com/matthart1983/syswatch/archive/refs/tags/v0.14.6.tar.gz"
+  sha256 "a3ea52bc80c8188f0085a65588fdab6b6d852d80a159c1ba898822243d2b1aa1"
   license "MIT"
   head "https://github.com/matthart1983/syswatch.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ad1fc438b41846c3e9af75ed138e792e2526e941e3293dca004bd6736873c36"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b280debdcab5605167e3f07002c7d0bda1b21da392c42f150d8a9bdeb3357f68"
   end
 
   depends_on "rust" => :build
