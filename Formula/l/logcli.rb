@@ -11,7 +11,7 @@ class Logcli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd5e03fbdf0ec6561cca44261b6eb917813d74bb227933998da3d75f50e57492"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "92fbf9ed0f6af991fba94263849dc72cbe5b84f18c1fc9863ca392eb42bed70f"
   end
 
   depends_on "go" => :build
