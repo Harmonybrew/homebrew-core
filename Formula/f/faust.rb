@@ -1,10 +1,9 @@
 class Faust < Formula
   desc "Functional programming language for real time signal processing"
   homepage "https://faust.grame.fr"
-  url "https://github.com/grame-cncm/faust/releases/download/2.88.0/faust-2.88.0.tar.gz"
-  sha256 "e4e175cf236924b5b7d4784cbb8c50cc01e211159e169655dd9e6d8f92b871d9"
+  url "https://github.com/grame-cncm/faust/releases/download/2.95.5/faust-2.95.5.tar.gz"
+  sha256 "0ae56172af8b44199b7cecf4ac96fc613a6ead69b8e244bd524464e5e4a1b98e"
   license "GPL-2.0-or-later"
-  revision 1
 
   # Upstream creates releases that use a stable tag (e.g., `v1.2.3`) but are
   # labeled as "pre-release" on GitHub before the version is released, so it's
@@ -15,7 +14,7 @@ class Faust < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e80f350de562e8a62af84cf45bfb506f345867d3f7763253528c2d6831a5da50"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "178a5d9025f2e3e726ecfcfbbe6d071664a0a7360662a2e0452f7dfcadd62294"
   end
 
   depends_on "cmake" => :build
