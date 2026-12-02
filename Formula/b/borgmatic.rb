@@ -9,8 +9,7 @@ class Borgmatic < Formula
   head "https://projects.torsion.org/borgmatic-collective/borgmatic.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e5750ab95b883c85928ae4c72fae406f89806eaad001f40770cf2c5c5804181"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c336d36dd042f832327c0fa3fb9783d728953382ff67ef15a8dda5ecec0450cf"
   end
 
   depends_on "certifi" => :no_linkage
