@@ -1,13 +1,13 @@
 class Muffet < Formula
   desc "Fast website link checker in Go"
   homepage "https://github.com/raviqqe/muffet"
-  url "https://github.com/raviqqe/muffet/archive/refs/tags/v2.11.9.tar.gz"
-  sha256 "528852785fb2a01c78b0688cfdac726b0140900f6bb1e59541a5e80fe203e779"
+  url "https://github.com/raviqqe/muffet/archive/refs/tags/v2.11.10.tar.gz"
+  sha256 "886e89be8a43c9ce769f38b6929e137fe1d1b9008f5d62fb6e2af0084713d97b"
   license "MIT"
   head "https://github.com/raviqqe/muffet.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "af07c0aef7963195349cf0b699cf807b32215833183c33e7ccf6aee22c4619d9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f79e9b92d65c0300e3c4e3b165e61e32b7b83ec2603894206c6aaa385173306"
   end
 
   depends_on "go" => :build
