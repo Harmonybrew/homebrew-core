@@ -1,8 +1,8 @@
 class Petsc < Formula
   desc "Portable, Extensible Toolkit for Scientific Computation (real)"
   homepage "https://petsc.org/"
-  url "https://web.cels.anl.gov/projects/petsc/download/release-snapshots/petsc-3.26.1.tar.gz"
-  sha256 "a4dc46c1b4403545ac2274741ce10801366c4a9a7b2683b678d18f6663b93496"
+  url "https://web.cels.anl.gov/projects/petsc/download/release-snapshots/petsc-3.26.2.tar.gz"
+  sha256 "991dfb273ffa2c31d0730c5066ef1a733ffb6bd8c865474ca8bf107caf1d34ca"
   license "BSD-2-Clause"
   compatibility_version 3
 
@@ -12,7 +12,7 @@ class Petsc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fea12ece0ca9944e059f8d74e94916613135db9444611bdc0875ea697b3aa13e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "18e5532a083d19824a0ca196a9eabcd74e71af16fca5b6ef36503aee74ae26b6"
   end
 
   depends_on "fftw"
