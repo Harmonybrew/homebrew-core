@@ -16,7 +16,7 @@ class Rockcraft < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0354a16802d4efe82e5041a406362987e460ffb3fdea7f8c448e7934cbf85086"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7e22da446c28dd0c631fc3c7599eb41ab2bded6c67c09da29744cfb714ece98b"
   end
 
   depends_on "certifi" => :no_linkage
