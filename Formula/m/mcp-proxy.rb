@@ -8,7 +8,7 @@ class McpProxy < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4157ef2dccaeb608168f412e921a2630fff199c3e5fea8abf69b0e11adfc9d7d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb42181df42026a1bfa0497323089eed1ce6f1997df00d83a6b5e1337f7d8503"
   end
 
   depends_on "certifi" => :no_linkage
