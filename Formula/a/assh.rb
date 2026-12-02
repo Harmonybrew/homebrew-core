@@ -1,14 +1,13 @@
 class Assh < Formula
   desc "Advanced SSH config - Regex, aliases, gateways, includes and dynamic hosts"
   homepage "https://v1.manfred.life/assh/"
-  url "https://github.com/moul/assh/archive/refs/tags/v2.17.3.tar.gz"
-  sha256 "531cb10be20c86f464637428cc216525bb33e4651dc8aa801c09034521497172"
+  url "https://github.com/moul/assh/archive/refs/tags/v2.17.4.tar.gz"
+  sha256 "8fb62ecf5dbc3369cca56cebe9298c84791c688b05f98d155dc58ac208f541f2"
   license "MIT"
   head "https://github.com/moul/assh.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "59163b06b958676ea96a862ef7cc028e6d477b0ad55bb70d6742ac440c953ee7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee2f14efa8c378dcc03dc298e42752c4ddf74c83968563f5b3763ffb64a32b8f"
   end
 
   depends_on "go" => :build
