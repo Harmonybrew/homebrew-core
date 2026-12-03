@@ -12,7 +12,7 @@ class Gmic < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d7923980f1e4200b9bec10dd40726772f68b8a0ad8b82fbe367b1aa06a66c2a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f248702511e69a8f8f1ea21fbd9c23f10da883776d4eb9c05bf682581efa350"
   end
 
   depends_on "cmake" => :build
