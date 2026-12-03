@@ -6,6 +6,10 @@ class Sheldon < Formula
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/rossmacarthur/sheldon.git", branch: "trunk"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "64db06c5c5e1adc5054039818ed1793b7b70b5b4ca3f92758ed74a7f2dde991f"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "libgit2"
