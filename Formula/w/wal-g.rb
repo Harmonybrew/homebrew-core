@@ -1,12 +1,12 @@
 class WalG < Formula
   desc "Archival restoration tool for databases"
   homepage "https://github.com/wal-g/wal-g"
-  url "https://github.com/wal-g/wal-g/archive/refs/tags/v3.0.10.tar.gz"
-  sha256 "e7ad190500da1eb7cc7fdbe7e86543ce5b884992e99491042c5b2592caacf5fe"
+  url "https://github.com/wal-g/wal-g/archive/refs/tags/v3.0.11.tar.gz"
+  sha256 "3002f1193d24dc67e9519c6c50fe19f81a62935555c7463a18be1230379ef2f4"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a7dd99758002f2424bbfd54bcddc5c54bc6a0d311fcaf80621c688c90610248"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "357f1590a562e895381e7f72e9ad1c1feb7a8b44314b782f4d376257e03c07aa"
   end
 
   depends_on "go" => :build
