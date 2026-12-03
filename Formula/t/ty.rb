@@ -7,7 +7,7 @@ class Ty < Formula
   head "https://github.com/astral-sh/ty.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9cc7f05e98297bec4f5cc3257f7eb4037b7db521fbb01890f955b14143419c9e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b5194fafcc7ff0e2765c1d95c61f4ecefc7da4430fac4e529439ba7185ca604e"
   end
 
   depends_on "rust" => :build
