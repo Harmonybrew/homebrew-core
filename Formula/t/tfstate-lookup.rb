@@ -6,7 +6,7 @@ class TfstateLookup < Formula
   license "MPL-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7de69caf5bb5477c3b69b306273953b7795cc5dbb98fe03a49873cb44c82fb7d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ed90b3b117d60899aac0cac54b1de260c1bcc00406e6ec328d26768645b8bfc"
   end
 
   depends_on "go" => :build
