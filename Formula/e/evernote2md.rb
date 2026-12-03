@@ -7,8 +7,7 @@ class Evernote2md < Formula
   head "https://github.com/wormi4ok/evernote2md.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbb86baaee6016412b519d63ac230c3014af5ad1333eb045e578c499fb0ebf31"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "53bbcc759efa5024dec67d59c378ecbfb2a09ee8ff0fe63394097df2f59dbe9b"
   end
 
   depends_on "go" => :build
