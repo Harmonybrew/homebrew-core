@@ -12,7 +12,7 @@ class GitGraph < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8576700f248ed87e7951884a9302cd562cd9c3477e0c260654d2edd4b897c638"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4cd30282e1577ae3517178f1941fbd23270edf50f810ed4c7629b77648ee5c7"
   end
 
   depends_on "rust" => :build
