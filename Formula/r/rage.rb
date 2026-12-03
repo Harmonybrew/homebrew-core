@@ -1,8 +1,8 @@
 class Rage < Formula
   desc "Simple, modern, secure file encryption"
   homepage "https://str4d.xyz/rage"
-  url "https://github.com/str4d/rage/archive/refs/tags/v0.12.1.tar.gz"
-  sha256 "3684e7e269a677180db116cb8115b008ea462dbb6f223f6983dd6750a863afaa"
+  url "https://github.com/str4d/rage/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "de27faca0514d83d89ab42cd52657e263b0e0b4434accb621cf571df6a803ff8"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/str4d/rage.git", branch: "main"
 
@@ -12,23 +12,18 @@ class Rage < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "449fefb01795b10b8614bd4f605b22be095d854a5fc4777d7faba674c761ca89"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c38d5af60ed1705bd72f33797adb58666395f6f79be189647d009ed8d5c039dd"
   end
 
   depends_on "rust" => :build
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
-    system "cargo", "install", *std_cargo_args(path: "./rage")
-
-    src_dir = "target/release/completions"
-    bash_completion.install "#{src_dir}/rage.bash" => "rage"
-    fish_completion.install "#{src_dir}/rage.fish"
-    zsh_completion.install "#{src_dir}/_rage"
-    bash_completion.install "#{src_dir}/rage-keygen.bash" => "rage-keygen"
-    fish_completion.install "#{src_dir}/rage-keygen.fish"
-    zsh_completion.install "#{src_dir}/_rage-keygen"
-
-    man.install Dir["target/release/manpages/*"]
+    system "cargo", "install", *std_cargo_args(path: "rage")
   end
 
   test do
