@@ -1,13 +1,13 @@
 class Imgproxy < Formula
   desc "Fast and secure server for resizing and converting remote images"
   homepage "https://imgproxy.net"
-  url "https://github.com/imgproxy/imgproxy/archive/refs/tags/v4.0.25.tar.gz"
-  sha256 "816a19a07e1a835854d34982f0a5ec70406fbe97e04679b244198c1deb6377cc"
+  url "https://github.com/imgproxy/imgproxy/archive/refs/tags/v4.0.26.tar.gz"
+  sha256 "3775fdd5ecf41bd69b2acea6ce9eeecfca41ccb85318f091ee475a71be8310cd"
   license "Apache-2.0"
   head "https://github.com/imgproxy/imgproxy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b2cdca1be4d2c486a3bcb9146621726ea9f30788c26c784fffce53d67a18c9a7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8914707ec65a45b7ac376f907cd48f72057611c3f1bb0fe8adad89a2d58ffa8b"
   end
 
   depends_on "go" => :build
@@ -15,8 +15,17 @@ class Imgproxy < Formula
   depends_on "glib"
   depends_on "vips"
 
+  # OHOS uses musl, which does not provide libintl, so gettext is still needed;
+  # upstream only depends on it on macOS.
+  depends_on "gettext" if OS.ohos?
+
   on_macos do
     depends_on "gettext"
+  end
+
+  # vips 8.19 no longer installs the deprecated vips7compat.h API.
+  patch do
+    file "Patches/imgproxy/0001-vips-8.19-compat.patch"
   end
 
   allow_network_access! :test
