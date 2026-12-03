@@ -1,9 +1,10 @@
 class Atf < Formula
   desc "Automated testing framework"
   homepage "https://github.com/freebsd/atf"
-  url "https://github.com/freebsd/atf/releases/download/atf-0.26.1/atf-0.26.1.tar.gz"
-  sha256 "95b9755134842da125c58d93582e78d357c6bef11e856c7af2eb5bacbdf9edc7"
+  url "https://github.com/freebsd/atf/archive/refs/tags/atf-0.27.0.tar.gz"
+  sha256 "0aba628d822f5d87e7cad174a1c7b5cb719eaa65b9b31e6d0ce113028de67908"
   license "BSD-2-Clause"
+  compatibility_version 1
   head "https://github.com/freebsd/atf.git", branch: "master"
 
   livecheck do
@@ -12,12 +13,14 @@ class Atf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f4c2578307e3f95e87eb9a196b00c061ddaba4505517ad9440052f8463d94aa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "557b039967dadd97c95ed309bdfa0c5079100ad4614ff3161b1fe46e54ef7723"
   end
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
+
+  deny_network_access!
 
   def install
     system "glibtoolize", "--force", "--install"
@@ -32,11 +35,11 @@ class Atf < Formula
   end
 
   test do
-    (testpath/"test.sh").write <<~SHELL
+    (testpath/"test.sh").write <<~SH
       #!/usr/bin/env atf-sh
       echo test
       exit 0
-    SHELL
+    SH
     system "bash", "test.sh"
   end
 end
