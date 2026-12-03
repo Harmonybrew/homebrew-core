@@ -12,7 +12,7 @@ class Rage < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "449fefb01795b10b8614bd4f605b22be095d854a5fc4777d7faba674c761ca89"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c38d5af60ed1705bd72f33797adb58666395f6f79be189647d009ed8d5c039dd"
   end
 
   depends_on "rust" => :build
