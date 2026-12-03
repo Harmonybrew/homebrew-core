@@ -7,7 +7,7 @@ class Kargo < Formula
   head "https://github.com/akuity/kargo.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5acafda859c64889fffa38545b7ab177db82a261dae2b80d39bdf25845e1093d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b9c65072bd5dfa97ff5c243ac90d2be30ae3f49b56b5e85aecdaf2b75b42e9f3"
   end
 
   depends_on "go" => :build
