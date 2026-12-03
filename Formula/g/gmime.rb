@@ -7,7 +7,7 @@ class Gmime < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bac4418029a3f223631b986c28791924664e19913535387def36b491c2ba1ecc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f71276a827020d0f1aa51bf6673195467d62c70926feb4c469d6a24f93809282"
   end
 
   head do
