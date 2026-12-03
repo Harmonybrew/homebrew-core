@@ -1,8 +1,8 @@
 class Nmstatectl < Formula
   desc "Command-line tool that manages host networking settings in a declarative manner"
   homepage "https://nmstate.io/"
-  url "https://github.com/nmstate/nmstate/releases/download/v2.2.63/nmstate-2.2.63.tar.gz"
-  sha256 "8bdc0ad400082b245ec3fc9a51d8bd4625d6a8aaf8ff7903f785355b65eef48b"
+  url "https://github.com/nmstate/nmstate/releases/download/v2.2.64/nmstate-2.2.64.tar.gz"
+  sha256 "cf0508c7a60ab6719030c328d063910ef2dc530b4bc40bec34900e055d002658"
   license "Apache-2.0"
   head "https://github.com/nmstate/nmstate.git", branch: "base"
 
@@ -12,7 +12,7 @@ class Nmstatectl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a626514ef812dbabfe11af1f395e36c0f55f848859719f2dd536aa55f0e714dc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "21aa384249df0e6764b941f9e248ce9201eaf1f0bb2031b104b861c2edc2984f"
   end
 
   depends_on "rust" => :build
