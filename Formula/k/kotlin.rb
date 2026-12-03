@@ -14,7 +14,7 @@ class Kotlin < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ccb3ba10e08fcf2220ab187e78f60905f36f717c006a7069be31c81c77ff626"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "201e56716d53e112e81da5d9a32d657aa95191b3dada75a507e901141c1d8d8f"
   end
 
   depends_on "openjdk"
