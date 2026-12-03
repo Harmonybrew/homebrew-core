@@ -8,8 +8,7 @@ class Bat < Formula
   head "https://github.com/sharkdp/bat.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca276fa66ae080f235ceeedbc1eecf629729fee566d2868d59c8ec14c342b6db"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "502497263b39e4caca4458170546b48cde6e0e23c673916cd58dfa4e727963d9"
   end
 
   depends_on "pkgconf" => :build
