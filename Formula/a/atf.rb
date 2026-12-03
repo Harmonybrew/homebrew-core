@@ -13,7 +13,7 @@ class Atf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f4c2578307e3f95e87eb9a196b00c061ddaba4505517ad9440052f8463d94aa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "557b039967dadd97c95ed309bdfa0c5079100ad4614ff3161b1fe46e54ef7723"
   end
 
   depends_on "autoconf" => :build
