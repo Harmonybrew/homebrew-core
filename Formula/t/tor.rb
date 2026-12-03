@@ -1,9 +1,9 @@
 class Tor < Formula
   desc "Anonymizing overlay network for TCP"
   homepage "https://www.torproject.org/"
-  url "https://dist.torproject.org/tor-0.4.9.17.tar.gz"
-  mirror "https://fossies.org/linux/misc/tor-0.4.9.17.tar.gz"
-  sha256 "ff372c41ee7013557fe5b7acd96c909950b27a7959c59fcb87c02591682fabe2"
+  url "https://dist.torproject.org/tor-0.4.9.18.tar.gz"
+  mirror "https://fossies.org/linux/misc/tor-0.4.9.18.tar.gz"
+  sha256 "d40321e3b9fadd8783e2c9d1606586592f2c65184b1c6e81d1fbe3fd586cdc59"
   # Complete list of licenses:
   # https://gitweb.torproject.org/tor.git/plain/LICENSE
   license all_of: [
@@ -20,7 +20,7 @@ class Tor < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3124bc2fa647b8d027aeb23f742621ee98d7d8245b28f63ea6d41c063b4534d8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b29e41b0a12d5006cd132512edf2236d618967ec9c34b7c5a428771ec44e168"
   end
 
   depends_on "pkgconf" => :build
