@@ -14,7 +14,7 @@ class Epinio < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "081a26f07139ee1f91706e672c9f7a9288f5f5c3e15e25ff28ecd5b3f9765b07"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c70efdfc76f71c1ea0a5e990160bb7b9dab4ba380360ce03f4d5311cccaed060"
   end
 
   depends_on "go" => :build
