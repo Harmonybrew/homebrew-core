@@ -1,8 +1,8 @@
 class WasmTools < Formula
   desc "Low level tooling for WebAssembly in Rust"
   homepage "https://github.com/bytecodealliance/wasm-tools"
-  url "https://github.com/bytecodealliance/wasm-tools/archive/refs/tags/v1.263.0.tar.gz"
-  sha256 "2c5eaf1006b7302c154c9aefb19bb30bad480ccc4e45cf3c6395ae9dc8073058"
+  url "https://github.com/bytecodealliance/wasm-tools/archive/refs/tags/v1.264.0.tar.gz"
+  sha256 "7e5377e651a477f7353030fba84b05d1c03673cb7d3c20cba799cc6009b653f9"
   license any_of: [
     { "Apache-2.0" => { with: "LLVM-exception" } },
     "Apache-2.0",
@@ -16,7 +16,7 @@ class WasmTools < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6cd1240275380725da52463a86d10b7752a17da8e6efd27bc223109c3c6b8bce"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1af7e3ed268434b4e220c4e93dafbc2edd1dbe867c4357a87909566e52ead2ae"
   end
 
   depends_on "rust" => :build
