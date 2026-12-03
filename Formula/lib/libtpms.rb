@@ -1,13 +1,12 @@
 class Libtpms < Formula
   desc "Library for software emulation of a Trusted Platform Module"
   homepage "https://github.com/stefanberger/libtpms"
-  url "https://github.com/stefanberger/libtpms/archive/refs/tags/v0.10.2.tar.gz"
-  sha256 "edac03680f8a4a1c5c1d609a10e3f41e1a129e38ff5158f0c8deaedc719fb127"
+  url "https://github.com/stefanberger/libtpms/archive/refs/tags/v0.10.3.tar.gz"
+  sha256 "624b1bb12f0c491c1bcad7ea5255997a3b2620a05daae3d6ad0f803891cb4723"
   license "BSD-2-Clause"
-  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "40cb9ccf95de57c062ba1a27cf5fbc02de0ad0127b67d5cf448cef6eae76977c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "605f3b56c637c09be62a19b0e822a8e7d0150e4fc9c8afd6a38f158427a73bee"
   end
 
   depends_on "autoconf" => :build
