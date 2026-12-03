@@ -8,7 +8,7 @@ class Docutils < Formula
   license all_of: [:public_domain, "BSD-2-Clause", "GPL-3.0-or-later", "Python-2.0"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d08dc977d0428b67f5807db348ab250cda969a1e6886907dc9f140f28b23b48"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "67a38b60f7f7ad60d7c91dfdcfd969d631923449d06c58d23699da7443502f87"
   end
 
   depends_on "python@3.14"
