@@ -3,12 +3,12 @@ class Specify < Formula
 
   desc "Toolkit to help you get started with Spec-Driven Development"
   homepage "https://github.github.com/spec-kit/"
-  url "https://github.com/github/spec-kit/archive/refs/tags/v1.4.6.tar.gz"
-  sha256 "bcf7ba12face42f81e449d7b46d5143524edb0b80bb76f1c0fa2f1584e07fe78"
+  url "https://github.com/github/spec-kit/archive/refs/tags/v1.4.7.tar.gz"
+  sha256 "3b2ee7f2ffed8074fd7dd984ef87c100f57d785f12cc219b0f75f2a26255541b"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0ae8ed8582afd547d11d4df69f9c8643b7c5b63ed813f5259882ba3c2495848"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2db8bf5b1122f59d7ccecd94da01c4bb1578f5bc0fb6a14d1cd004c7419a7f92"
   end
 
   depends_on "certifi" => :no_linkage
