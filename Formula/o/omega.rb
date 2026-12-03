@@ -11,7 +11,7 @@ class Omega < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "63c06450dfe9e9c5d630f7f1bf20ff5153f39e0f582e5eae156ff7d39ad44165"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c9e27579a49585680ae024f607a1a886e1aa1ad17af59728e8ee53b70b348da"
   end
 
   depends_on "pkgconf" => :build
