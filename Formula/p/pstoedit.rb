@@ -1,15 +1,17 @@
 class Pstoedit < Formula
   desc "Convert PostScript and PDF files to editable vector graphics"
   homepage "http://www.pstoedit.net/"
-  url "https://github.com/woglu/pstoedit/archive/refs/tags/v4.3.tar.gz"
-  sha256 "36dfdc79c750930dd57e2c4a4dee2a6ab1a1fe65cd8fc4dc047dbfb6f2cfa15b"
+  url "https://github.com/woglu/pstoedit/archive/refs/tags/v4.4.tar.gz"
+  sha256 "da1ba1f1ef9c96f2b8845fafb430f0492314eafb7570976f4c5b44a97bb20fd3"
   license "GPL-2.0-or-later"
+  compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "af1973bd448a885c966f80c345cc257d5a332a16dddc25e6856bb5f3403f1554"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "98c6f990d18560c590e0555d5f523ff8eb3ac50d41a47739d661622dc0c2a73c"
   end
 
   depends_on "autoconf" => :build
+  depends_on "autoconf-archive" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
   depends_on "pkgconf" => :build
@@ -19,6 +21,8 @@ class Pstoedit < Formula
   depends_on "imagemagick"
   depends_on "libzip"
   depends_on "plotutils"
+
+  deny_network_access!
 
   def install
     # Workaround for windows only header `io.h`
