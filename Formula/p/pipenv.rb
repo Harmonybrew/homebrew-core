@@ -3,13 +3,13 @@ class Pipenv < Formula
 
   desc "Python dependency management tool"
   homepage "https://github.com/pypa/pipenv"
-  url "https://files.pythonhosted.org/packages/c6/d5/7c50227a18d3129da089dc92f2c183f8b4ff1ea334a3e6a5caf92edfda1c/pipenv-2026.12.1.tar.gz"
-  sha256 "7026d5bb6d5e06c9c61aa04957f80a311740b432c6efcfb6e71ddd778de66f17"
+  url "https://files.pythonhosted.org/packages/55/3a/fbbf95c625ca97a51860c90817910a929c8a2cd73c6dad68567d5265379c/pipenv-2026.12.2.tar.gz"
+  sha256 "093a52a7eebbc19ff9c87f1180c66c9f464bed6c54ba9cff1a27ef1a46ecaf21"
   license "MIT"
   head "https://github.com/pypa/pipenv.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6525bc3cd926d7368771f24baa52b7978e1002bf8f87eca95e1b1e1bb6cf9ced"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "02fd0b0b7412984c0b5fa85110192a35a9dc09881d4718f069622d8afdab7d1c"
   end
 
   depends_on "certifi" => :no_linkage
@@ -44,8 +44,8 @@ class Pipenv < Formula
   end
 
   resource "python-discovery" do
-    url "https://files.pythonhosted.org/packages/e1/07/81ae90b187d2fa1731fbb3e729beb63aa28f51f4c1744cf46269e47d67aa/python_discovery-1.9.8.tar.gz"
-    sha256 "5d66dd004e6972687438a799fa0895b7a900c1b7324a525196f1826bf7cebb03"
+    url "https://files.pythonhosted.org/packages/a7/8b/8ba2210506a25f82481d554833e475218d9d36e8bf1bb91649ba7d5ace32/python_discovery-1.9.9.tar.gz"
+    sha256 "6dfa5a9d3bb478eaf4f4e6afe55dc8367ec4bcca61715c7f5542d3c5b2df51e8"
   end
 
   resource "setuptools" do
