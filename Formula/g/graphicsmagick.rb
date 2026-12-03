@@ -12,7 +12,7 @@ class Graphicsmagick < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "02daaf7a94bbeaa2464cbeed975327cf1a159adb186b2e0567f4bced8f5c628e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c7b11d21a0fc0ce7801ba488f8fbe79a1ab80b64b6bb95cf8021c932f6280c7"
   end
 
   depends_on "pkgconf" => :build
