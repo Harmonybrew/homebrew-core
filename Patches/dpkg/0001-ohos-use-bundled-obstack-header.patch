@@ -1,0 +1,28 @@
+--- a/lib/dpkg/nfmalloc.c
++++ b/lib/dpkg/nfmalloc.c
+@@ -23,7 +23,11 @@
+ 
+ #include <string.h>
+ #include <stdlib.h>
++#ifdef HAVE_OBSTACK_FREE
+ #include <obstack.h>
++#else
++#include <compat/obstack.h>
++#endif
+ 
+ #include <dpkg/i18n.h>
+ #include <dpkg/dpkg.h>
+--- a/src/main/archives.c
++++ b/src/main/archives.c
+@@ -37,7 +37,11 @@
+ #include <stdint.h>
+ #include <stdlib.h>
+ #include <stdio.h>
++#ifdef HAVE_OBSTACK_FREE
+ #include <obstack.h>
++#else
++#include <compat/obstack.h>
++#endif
+ #define obstack_chunk_alloc m_malloc
+ #define obstack_chunk_free free
+ 

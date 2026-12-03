@@ -4,8 +4,8 @@ class Dpkg < Formula
   # Please use a mirror as the primary URL as the
   # dpkg site removes tarballs regularly which means we get issues
   # unnecessarily and older versions of the formula are broken.
-  url "https://deb.debian.org/debian/pool/main/d/dpkg/dpkg_1.23.11.tar.xz"
-  sha256 "4baf0632157bfac430b7dc1fe8800ea0787dac91f8bb272404ae19d98e569dd3"
+  url "https://deb.debian.org/debian/pool/main/d/dpkg/dpkg_1.23.12.tar.xz"
+  sha256 "829e7a454f61232b33372c1564b803ab16cfc98e08bd2ec1e2b94bdb1fb97502"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
@@ -41,6 +41,15 @@ class Dpkg < Formula
   end
 
   patch :DATA
+
+  if OS.ohos?
+    # zstd pulls in muslext, whose partial <obstack.h> shadows dpkg's bundled
+    # compat header. dpkg still builds and links its own obstack implementation,
+    # so select the matching header.
+    patch do
+      file "Patches/dpkg/0001-ohos-use-bundled-obstack-header.patch"
+    end
+  end
 
   deny_network_access!
 
