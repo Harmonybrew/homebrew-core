@@ -13,8 +13,7 @@ class Glslang < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "26768f8ecd10c66f928b0abbe6d93cfae1f9d75d12da778b4696350472f15132"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e97f00d892f7a1c7becb7be57625f4dc5ef6bb61b8678c438bf9fc05aa89fd5"
   end
 
   depends_on "cmake" => :build
