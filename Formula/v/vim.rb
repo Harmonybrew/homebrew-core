@@ -26,7 +26,7 @@ class Vim < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "91407886b3a2b27bebf55d93b25ccb461762a6160fa738fa38fe91a412616e9a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3763ee0cfea511b16ee450e760c5f6cdfc0f63854623f2ab9b53f2873c58bc25"
   end
 
   # OHOS is musl-based and its libc provides no libintl, so gettext is also
