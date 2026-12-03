@@ -7,7 +7,7 @@ class HfMount < Formula
   head "https://github.com/huggingface/hf-mount.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aabcc4250ab0d972d90c37c335b386a65a9a24f71dc564f21db36c1d07d59ce7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f77e1cf8e5994c24ad16ccbcfa02395c79ab886dbe6d727423552d313b3dc435"
   end
 
   depends_on "cmake" => :build if OS.ohos?
