@@ -6,7 +6,7 @@ class Himalaya < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "55e3f69eb19858320408c6f94df6faff2aad1ff9483989389760a514705a1367"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1fcef84f275aa12ea9aa906ad78da374f11b58ce9ee5663c61a8fd374963c383"
   end
 
   depends_on "pkgconf" => :build
