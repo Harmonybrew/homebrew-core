@@ -1,13 +1,13 @@
 class Naabu < Formula
   desc "Fast port scanner"
   homepage "https://docs.projectdiscovery.io/tools/naabu/overview"
-  url "https://github.com/projectdiscovery/naabu/archive/refs/tags/v2.7.0.tar.gz"
-  sha256 "6eee1b4b4c9b4b5eb19f175c2ac67e04babc6290f937b9c72fca0b1183e3fe47"
+  url "https://github.com/projectdiscovery/naabu/archive/refs/tags/v2.8.0.tar.gz"
+  sha256 "8cb095524a70f4d53ec9446aa240725e203b5a295f378952a4ab52a86adf5a4f"
   license "MIT"
   head "https://github.com/projectdiscovery/naabu.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "19ae48231705dd116724c5219e8ad0f46c7645e4d97b3fd0283f97fa39743534"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b80a61d61ea89bf8f8d034a62e02117b32a03121ce3a477a1ac345cf2a7a2707"
   end
 
   depends_on "go" => :build
