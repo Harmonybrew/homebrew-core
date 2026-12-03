@@ -1,12 +1,12 @@
 class HelixDb < Formula
   desc "Open-source graph-vector database built from scratch in Rust"
   homepage "https://helix-db.com"
-  url "https://github.com/HelixDB/helix-db/archive/refs/tags/v3.8.0.tar.gz"
-  sha256 "8a4a326ad335e1f17d263487f1bf8437988eadb564ea6ce8fc6f66fdd7a7b362"
+  url "https://github.com/HelixDB/helix-db/archive/refs/tags/v3.9.0.tar.gz"
+  sha256 "deda936f64300ffa1f2d8c3b2fb5a713ca46704e37ea42c2fda092a7f918e66a"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c9101a3609ce9bfd73bfff167062f2472387f5462fb6ebe6af583d5e0b76b4f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "80d4646d2951c083a35ab37154e05c671b7fcab0b191fce898bea95eb62bfaec"
   end
 
   depends_on "rust"
