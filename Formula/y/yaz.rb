@@ -14,7 +14,7 @@ class Yaz < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1896c55c0043d5a29edce7aa010799a6856e7a8ef0ab6c657907abdccff1396"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6777a00dbaa50cb2ed6dcee570ac47ce94384d42a53dd80c397bf800e8e40a1e"
   end
 
   head do
