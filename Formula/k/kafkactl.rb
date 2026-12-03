@@ -7,7 +7,7 @@ class Kafkactl < Formula
   head "https://github.com/deviceinsight/kafkactl.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7917eae4a751959fa33546b5fbad82837d225a810e613fd709ca9be6f2d8aa72"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0bc4ccb2a006e862496298400314239e811c8d1e2528fd5886d6c44082946e62"
   end
 
   depends_on "go" => :build
