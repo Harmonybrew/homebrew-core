@@ -1,11 +1,10 @@
 class Xterm < Formula
   desc "Terminal emulator for the X Window System"
   homepage "https://invisible-island.net/xterm/"
-  url "https://invisible-mirror.net/archives/xterm/xterm-412.tgz"
-  mirror "https://deb.debian.org/debian/pool/main/x/xterm/xterm_412.orig.tar.gz"
-  sha256 "b48bc780c1cbc14f6d89269f7e593712af6095876960d650be28b55e5dad65a6"
+  url "https://invisible-mirror.net/archives/xterm/xterm-413.tgz"
+  mirror "https://deb.debian.org/debian/pool/main/x/xterm/xterm_413.orig.tar.gz"
+  sha256 "c7f6b6dd9aeab68e8cf23f152b10a39d36629c8e81b501703980242644de086e"
   license all_of: ["X11", "HPND"]
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -14,7 +13,7 @@ class Xterm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f4e30ae003a31e3571ccba9a0eaff38101e092197725db2f61edce86638a5b4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f1e6f9b0a8159cb12a4fc79adef45aae8fa1bd154778e0183c4b42535af7e21"
   end
 
   depends_on "pkgconf" => :build
