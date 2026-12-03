@@ -1,9 +1,10 @@
 class Memcached < Formula
   desc "High performance, distributed memory object caching system"
   homepage "https://memcached.org/"
-  url "https://www.memcached.org/files/memcached-1.6.45.tar.gz"
-  sha256 "d362c64e6d8d5287153501eabf7c85b4a761432fbf53f5d7b085d0bb1653c1dd"
+  url "https://www.memcached.org/files/memcached-1.6.46.tar.gz"
+  sha256 "a2a91689bfef6b773d7c7d4ddeaf9ceaf6b765e496fe62126db04c5251d0c33e"
   license "BSD-3-Clause"
+  compatibility_version 1
 
   livecheck do
     url :homepage
@@ -11,7 +12,7 @@ class Memcached < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "705dd2481d235329fceeff8830bc2e0234f5f91b4544c5edbf423a0b00cd8966"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "827befff39d7be942ae802954037c62be6df070bde8c5e8fc57ca3ac1e75f621"
   end
 
   head do
@@ -21,8 +22,11 @@ class Memcached < Formula
     depends_on "automake" => :build
   end
 
+  depends_on "pkgconf" => :build
   depends_on "libevent"
   depends_on "openssl@4"
+
+  allow_network_access! :test
 
   def install
     # Workaround to disable sandbox feature due to https://github.com/memcached/memcached/issues/1313
