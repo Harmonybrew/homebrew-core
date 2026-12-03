@@ -13,7 +13,7 @@ class Xterm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f4e30ae003a31e3571ccba9a0eaff38101e092197725db2f61edce86638a5b4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f1e6f9b0a8159cb12a4fc79adef45aae8fa1bd154778e0183c4b42535af7e21"
   end
 
   depends_on "pkgconf" => :build
