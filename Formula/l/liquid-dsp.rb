@@ -6,7 +6,7 @@ class LiquidDsp < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f19ce9d1feeb848fade5d598549b05717ef499955b62348f1b08359fb295747"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a463a3779e16a7513474b34a2b7c23a6d8cc41e3be01c267bcd7db874bc7fc3"
   end
 
   depends_on "autoconf" => :build
