@@ -7,7 +7,7 @@ class Xmake < Formula
   head "https://github.com/xmake-io/xmake.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "98fee394daa182556a50e7a090a3de7e66f5c99262c5d6279c34cec4bd120c65"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b326d6a4636081811628dd8db36d384ec792860a5fea8acdb59158edb464c31"
   end
 
   uses_from_macos "ncurses"
