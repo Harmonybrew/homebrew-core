@@ -11,7 +11,7 @@ class Libupnp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "23d8001c18edded376efabcfa4a8168234aeb01e2f3626409e9cec7fb8190d82"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b3615d609547a891245ba9b14c5912297662db53118b4aa643607944a7840f5"
   end
 
   depends_on "cmake" => :build
