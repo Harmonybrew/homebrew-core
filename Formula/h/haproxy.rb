@@ -11,7 +11,7 @@ class Haproxy < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "45bb0433913b2b8050fe3a23f435494cd6a00140a40fe11bc05ece11b7725a80"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9da66e901c31aa0be8443f7a67d72641038a863fcfa6096db72749864b99faba"
   end
 
   depends_on "openssl@4"
