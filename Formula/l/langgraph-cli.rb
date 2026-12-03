@@ -3,8 +3,8 @@ class LanggraphCli < Formula
 
   desc "Command-line interface for deploying apps to the LangGraph platform"
   homepage "https://www.github.com/langchain-ai/langgraph"
-  url "https://files.pythonhosted.org/packages/01/45/5978998423533f4c21a6e4f835f790d88761d5e46176df7209ab09004055/langgraph_cli-0.4.44.tar.gz"
-  sha256 "79b9708da0d0b2c64efc3f434720db67a844b9788fa6b02faf508232f3d8f644"
+  url "https://files.pythonhosted.org/packages/67/b0/b0a2d7062b2a84fa00a98b8281bf85329afc3eea0bd88d4fe7f01a20231c/langgraph_cli-0.4.45.tar.gz"
+  sha256 "f27c81d21cffa07bd9c295eff89941740ebe33289d3daf32aa59f4eb72b11306"
   license "MIT"
 
   bottle do
@@ -52,8 +52,8 @@ class LanggraphCli < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/92/9d/df40b41f7db0370f82019820709244e7b660c52aa3da3c9e5c4e8141f6e6/httpcore2-2.16.2.tar.gz"
-    sha256 "6c519d0f7b44f7269fa9bbb4d2763db395a4a2370f046d8e8e0a4b38227815d2"
+    url "https://files.pythonhosted.org/packages/ae/c2/5ceabefc58023fb8d40d16f35e389d6ce1f0641e07852e20b10a17723ada/httpcore2-2.17.0.tar.gz"
+    sha256 "cf652b1f8e892ada4ab189b395c444ca3afbea4cb9a05f9a8359431228c0d040"
   end
 
   resource "httpx" do
@@ -62,8 +62,8 @@ class LanggraphCli < Formula
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/1c/77/6515121dc5ac3c743ad1bff5afe635bcd1a3f23cc40db3c5c89f7d02917d/httpx2-2.16.2.tar.gz"
-    sha256 "748b615678f07d8e3b183efe81ad13b655ca88bfc56ce4589219b2d442860574"
+    url "https://files.pythonhosted.org/packages/65/39/26097287d6ff579ce0e74e5d2e0559bc38cbfe193aa6b816d922ae8ec4c2/httpx2-2.17.0.tar.gz"
+    sha256 "807d9eb393c8d8c20accf33a6a596343dfda6c7cdbcb972ed4163c900dcdf89f"
   end
 
   resource "idna" do
@@ -97,8 +97,8 @@ class LanggraphCli < Formula
   end
 
   resource "langsmith" do
-    url "https://files.pythonhosted.org/packages/03/46/3904adfe4d30a4f20a585650c394467755769f222d1933833146601ddb62/langsmith-0.16.3.tar.gz"
-    sha256 "d0e269f95686130670259929d00a99e5a1b94f660ba750098c9eab60b97a772a"
+    url "https://files.pythonhosted.org/packages/a8/25/a8c6bb6d8b8523cc86d2ab54ab8c467598ad4d0463e85636e1b6659eab71/langsmith-0.16.6.tar.gz"
+    sha256 "428b40a98cf1dabf35e5d5cd6269bf5fe7058a0bcb9d2af477e5d4f8f84636b6"
   end
 
   resource "orjson" do
