@@ -1,13 +1,13 @@
 class Kafkactl < Formula
   desc "CLI for managing Apache Kafka"
   homepage "https://deviceinsight.github.io/kafkactl/"
-  url "https://github.com/deviceinsight/kafkactl/archive/refs/tags/v5.21.0.tar.gz"
-  sha256 "31baacbaab41a9b3f945a894440b11647b99e1dd49744ccfa750aa082fb4632e"
+  url "https://github.com/deviceinsight/kafkactl/archive/refs/tags/v5.22.0.tar.gz"
+  sha256 "3937e7ca40e42435238ae5ec7fb3eb7b7a3e7a2ec8be79305d26b0593962ce25"
   license "Apache-2.0"
   head "https://github.com/deviceinsight/kafkactl.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7917eae4a751959fa33546b5fbad82837d225a810e613fd709ca9be6f2d8aa72"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0bc4ccb2a006e862496298400314239e811c8d1e2528fd5886d6c44082946e62"
   end
 
   depends_on "go" => :build
