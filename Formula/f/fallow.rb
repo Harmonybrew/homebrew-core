@@ -1,13 +1,13 @@
 class Fallow < Formula
   desc "Codebase intelligence for TypeScript and JavaScript"
   homepage "https://docs.fallow.tools"
-  url "https://github.com/fallow-rs/fallow/archive/refs/tags/v3.51.0.tar.gz"
-  sha256 "e41699136f5b0cd9952e6fe967a73e680bb82c1134060831a2357736b483743b"
+  url "https://github.com/fallow-rs/fallow/archive/refs/tags/v3.52.0.tar.gz"
+  sha256 "ff51296b99812ab50835b1db0770978389c5a1410fdb748eb1d17d8589b6f847"
   license "MIT"
   head "https://github.com/fallow-rs/fallow.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "813ff6c0d8c1ebf4ffb03766e418a27eedfdc8275b76f9fd90fd5faa3777f6c2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "185c6a1954f9aab9ad1ada5d1608c82f19edb1e3a65066c86ba9926ac1879a4c"
   end
 
   depends_on "rust" => :build
