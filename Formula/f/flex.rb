@@ -7,7 +7,7 @@ class Flex < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f5a758c7284874812a6ca473c3e3355b7a01fa11ae82af510115e3680b38a65"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "348ef2f4f89aadcb12062fbef104f8685f4ef44bbc56788a5fff00f6a40536f4"
   end
 
   head do
