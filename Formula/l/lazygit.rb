@@ -1,8 +1,8 @@
 class Lazygit < Formula
   desc "Simple terminal UI for git commands"
   homepage "https://github.com/jesseduffield/lazygit/"
-  url "https://github.com/jesseduffield/lazygit/archive/refs/tags/v0.66.3.tar.gz"
-  sha256 "49e80d28e03e53048105f6ebb5afefbe5caacffa8549347d8a59eab3a00dafe1"
+  url "https://github.com/jesseduffield/lazygit/archive/refs/tags/v0.67.0.tar.gz"
+  sha256 "759a1dc5163db5ce86dbeff9eb5b9bd9c38304ba65e9e6733af533f1671f07fd"
   license "MIT"
   head "https://github.com/jesseduffield/lazygit.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Lazygit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ccdf30d8d3ef3c2a0bcacde3d7520a7a5ff257be05fd1612bc5fb2dd4395cef5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "76cbe043be11af7767a426b95f23f28f5652c1063c0bb1d32e29b4a1335a2053"
   end
 
   depends_on "go" => :build
