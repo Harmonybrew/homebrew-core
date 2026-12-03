@@ -15,7 +15,7 @@ class Massdriver < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f7304b6d61766ba5aff55063482d9a7f8cde8c10d3a895e92e6d80db5535d836"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2662138c63d5705901bd732f479f45e7c827a444f7820af6fe2dd01f7da60eb"
   end
 
   depends_on "go" => :build
