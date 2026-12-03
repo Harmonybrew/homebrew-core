@@ -1,12 +1,12 @@
 class Antidote < Formula
   desc "Plugin manager for zsh, inspired by antigen and antibody"
   homepage "https://antidote.sh/"
-  url "https://github.com/mattmc3/antidote/archive/refs/tags/v2.3.0.tar.gz"
-  sha256 "c8b4f85d01c8c8715f279a8fed075a1e03e755e914bf1fd98688f24156fc110e"
+  url "https://github.com/mattmc3/antidote/archive/refs/tags/v2.4.0.tar.gz"
+  sha256 "c35f87c063211ffb4b39de4f152b7846e3df6335aa8f4fe6edd19ea0dae3046b"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "db01d8c73247282640535b0a71e71e0faa6ae5ab9ea3960a05e890cea85a3229"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "755cc15ba58049c429213ba08ece914e90eb255058c11a35ff90532fd453a5cc"
   end
 
   uses_from_macos "zsh"
