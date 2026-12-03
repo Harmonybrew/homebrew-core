@@ -1,13 +1,13 @@
 class Katana < Formula
   desc "Crawling and spidering framework"
   homepage "https://github.com/projectdiscovery/katana"
-  url "https://github.com/projectdiscovery/katana/archive/refs/tags/v1.8.0.tar.gz"
-  sha256 "490f23c25daeea0ccf93268a81b4a89ba84ec43ac2bf6dc988392ec3a65d9329"
+  url "https://github.com/projectdiscovery/katana/archive/refs/tags/v1.9.0.tar.gz"
+  sha256 "d5b3d4f6facb1f6c0e888f031d46ac0d383d42906e1bcdbeb3305fca1695a405"
   license "MIT"
   head "https://github.com/projectdiscovery/katana.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d19c645a608b520315d95ad531f387776e08a9122b188e820bc0d065187449d6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d17f8704885e2e9ccbe57b38a7933dbc964353f26eab09005a7065473fb67c7d"
   end
 
   depends_on "go" => :build
