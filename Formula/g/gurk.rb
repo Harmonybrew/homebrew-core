@@ -6,7 +6,7 @@ class Gurk < Formula
   license "AGPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f898c0d3362172021c17954747f6c2295e9dbfae34961e58ac7d84992c0f1b9f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "09732f028588c7dd99d6e2a5dec19f33600866e3a16399811b1a4c9d77275b54"
   end
 
   # OpenHarmony does not ship cmake, which aws-lc-sys needs for its build path.
