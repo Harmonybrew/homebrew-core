@@ -9,7 +9,7 @@ class MailDeduplicate < Formula
   head "https://github.com/kdeldycke/mail-deduplicate.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "365db44e06ee8f0c41d41c6635a251d65149c365fc5f96546a7a17db2df2cd26"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8281d8f87dc356199e72814374c9fc365a237247a1b9028b166b77f138305caf"
   end
 
   depends_on "rust" => :build # for click_extra > uv_build
