@@ -8,7 +8,7 @@ class Guile < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fbdc02e50ce514e2c29ab99835f9334e081a3787878d531ec1b9fbd32764623"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a8193688dc2aed85d9c6819ce1a40a9546a824b8865acc4c1f2c29868f2f283"
   end
 
   head do
