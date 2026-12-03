@@ -1,8 +1,8 @@
 class Istioctl < Formula
   desc "Istio configuration command-line utility"
   homepage "https://istio.io/"
-  url "https://github.com/istio/istio/archive/refs/tags/1.32.0.tar.gz"
-  sha256 "223c10f3460c3361214e9bc3a041b7f466bfba7847302675662f7890247afd34"
+  url "https://github.com/istio/istio/archive/refs/tags/1.32.1.tar.gz"
+  sha256 "b7c0081986e782c44fc920d05eb3eb07809a8c61368e67f987d6982bcf21befb"
   license "Apache-2.0"
   head "https://github.com/istio/istio.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Istioctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "016b955278a5285632c1dc840f289aed4b346c821e2df6691ed1958818638fe6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f592bacd4a131a11b874f4e4e8c552b495a806a266bd7ebafdeffd4962285de2"
   end
 
   depends_on "go" => :build
