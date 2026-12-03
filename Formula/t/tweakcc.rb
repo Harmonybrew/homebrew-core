@@ -1,12 +1,12 @@
 class Tweakcc < Formula
   desc "Customize your Claude Code themes, thinking verbs, and more"
   homepage "https://github.com/Piebald-AI/tweakcc"
-  url "https://registry.npmjs.org/tweakcc/-/tweakcc-4.4.0.tgz"
-  sha256 "125b94a0c97743f3374071c78a3fc22829c5ee9497a7740a5f652ba7629d8d9d"
+  url "https://registry.npmjs.org/tweakcc/-/tweakcc-4.5.0.tgz"
+  sha256 "145d7f646f1309852bb9d606191db40a30e198470d41fec0681200dc5435ba94"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c5d7628e7becf4488036d7944ca06ec6c9908cf72cda45cbf694ff9acc91091"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f72abaf3c750219e59265d292afcfd4c75a82e85b4362ac17fe917b2878baa70"
   end
 
   depends_on "node"
