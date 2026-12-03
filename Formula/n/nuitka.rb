@@ -9,7 +9,7 @@ class Nuitka < Formula
   head "https://github.com/Nuitka/Nuitka.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4137cf45bc188d7fa0d0cdbddbbbf855b92cdc256fa92d00b764e119795497a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b00e0f8efd9b1634974c707aad10372bae395308874042684e044510cfcf164"
   end
 
   depends_on "ccache"
