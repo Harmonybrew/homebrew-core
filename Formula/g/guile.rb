@@ -1,14 +1,14 @@
 class Guile < Formula
   desc "GNU Ubiquitous Intelligent Language for Extensions"
   homepage "https://www.gnu.org/software/guile/"
-  url "https://ftpmirror.gnu.org/guile/guile-3.0.11.tar.xz"
-  mirror "https://ftp.gnu.org/gnu/guile/guile-3.0.11.tar.xz"
-  sha256 "818c79d236657a7fa96fb364137cc7b41b3bdee0d65c6174ca03769559579460"
+  url "https://ftpmirror.gnu.org/guile/guile-3.0.12.tar.xz"
+  mirror "https://ftp.gnu.org/gnu/guile/guile-3.0.12.tar.xz"
+  sha256 "3054cf7d383eb94c3e197e0cfb1389c3da07d2259a918a4166eb257badba5359"
   license "LGPL-3.0-or-later"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fbdc02e50ce514e2c29ab99835f9334e081a3787878d531ec1b9fbd32764623"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a8193688dc2aed85d9c6819ce1a40a9546a824b8865acc4c1f2c29868f2f283"
   end
 
   head do
@@ -35,6 +35,16 @@ class Guile < Formula
   uses_from_macos "gperf"
   uses_from_macos "libffi"
   uses_from_macos "libxcrypt"
+
+  deny_network_access!
+
+  if OS.ohos?
+    # OpenHarmony's <sys/prctl.h> already defines struct prctl_mm_map and
+    # PR_SET_VMA; including <linux/prctl.h> as well redefines the struct.
+    patch do
+      file "Patches/guile/0001-ohos-prctl-header.patch"
+    end
+  end
 
   def install
     # So we can find libraries with (dlopen).
