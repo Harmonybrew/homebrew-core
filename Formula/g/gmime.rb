@@ -1,13 +1,13 @@
 class Gmime < Formula
   desc "MIME mail utilities"
   homepage "https://github.com/jstedfast/gmime"
-  url "https://github.com/jstedfast/gmime/releases/download/3.2.15/gmime-3.2.15.tar.xz"
-  sha256 "84cd2a481a27970ec39b5c95f72db026722904a2ccf3fdbd57b280cf2d02b5c4"
+  url "https://github.com/jstedfast/gmime/releases/download/3.2.16/gmime-3.2.16.tar.xz"
+  sha256 "c633b79e4375f274ae4dfb19a7c7a1a8d687ebd502de39ee3521052068195342"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bac4418029a3f223631b986c28791924664e19913535387def36b491c2ba1ecc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f71276a827020d0f1aa51bf6673195467d62c70926feb4c469d6a24f93809282"
   end
 
   head do
