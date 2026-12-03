@@ -1,8 +1,8 @@
 class Immudb < Formula
   desc "Lightweight, high-speed immutable database"
   homepage "https://immudb.io/"
-  url "https://github.com/codenotary/immudb/archive/refs/tags/v1.12.1.tar.gz"
-  sha256 "08d31dece90e219f306ab969256b358c7ad353c5166d811c971b6cdb4c447446"
+  url "https://github.com/codenotary/immudb/archive/refs/tags/v1.12.2.tar.gz"
+  sha256 "67548f96d9b9a1c337a8b424a62c8d330694260b721ca31b98cee060b29773f1"
   license "Apache-2.0"
   head "https://github.com/codenotary/immudb.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Immudb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "76dca7fe5d1b2d5dd8b7ef54875b64570a56cc05d8ab0d5776fe2833ad819003"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "02f56161fdbd24b3f65a67402c5041177557ce917534a02abcfb0208cd26e975"
   end
 
   depends_on "go" => :build
