@@ -1,14 +1,13 @@
 class Evernote2md < Formula
   desc "Convert Evernote .enex file to Markdown"
   homepage "https://github.com/wormi4ok/evernote2md"
-  url "https://github.com/wormi4ok/evernote2md/archive/refs/tags/v0.23.0.tar.gz"
-  sha256 "14615324b12362e6ee15bf5354cf2db8ea6ce37016fb409126cf334062ab36ee"
+  url "https://github.com/wormi4ok/evernote2md/archive/refs/tags/v0.23.1.tar.gz"
+  sha256 "803313cf37aaec8adcbd714128ffb9242796173b849de7a51ded3e6220ff895c"
   license "MIT"
   head "https://github.com/wormi4ok/evernote2md.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbb86baaee6016412b519d63ac230c3014af5ad1333eb045e578c499fb0ebf31"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "53bbcc759efa5024dec67d59c378ecbfb2a09ee8ff0fe63394097df2f59dbe9b"
   end
 
   depends_on "go" => :build
