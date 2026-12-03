@@ -1,8 +1,8 @@
 class HelmDocs < Formula
   desc "Tool for automatically generating markdown documentation for helm charts"
   homepage "https://github.com/norwoodj/helm-docs"
-  url "https://github.com/norwoodj/helm-docs/archive/refs/tags/v1.15.0.tar.gz"
-  sha256 "d216f2d69e24a761864149e55772f6aecfee4038aa8fa155c42aac19d9ce2ad1"
+  url "https://github.com/norwoodj/helm-docs/archive/refs/tags/v1.15.1.tar.gz"
+  sha256 "6d4c8ded5f0f51cbbbf0bc087731940204e1a0fae775730c35da33aca691f83c"
   license "GPL-3.0-or-later"
   head "https://github.com/norwoodj/helm-docs.git", branch: "master"
 
@@ -16,7 +16,7 @@ class HelmDocs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "47b3d4c4827e056f6505f7bafe359abeee830178bf7d4df2cd02211c9f93d5b1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "12edc7a4443f31c5abf409347f51c5228bf6eb5b85222089354c1f727d475c0e"
   end
 
   depends_on "go" => :build
