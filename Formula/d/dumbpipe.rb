@@ -1,8 +1,8 @@
 class Dumbpipe < Formula
   desc "Unix pipes between devices"
   homepage "https://dumbpipe.dev"
-  url "https://github.com/n0-computer/dumbpipe/archive/refs/tags/v0.40.2.tar.gz"
-  sha256 "a70093278dc8742946c55a58825203ffea0f380969cc2ab50563bef378f75f13"
+  url "https://github.com/n0-computer/dumbpipe/archive/refs/tags/v0.40.3.tar.gz"
+  sha256 "baa87aaff7613602e7b6f8367d65880a551883b94d042ef37fddbcc325ae5876"
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
@@ -10,6 +10,12 @@ class Dumbpipe < Formula
   end
 
   depends_on "rust" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
     system "cargo", "install", *std_cargo_args
