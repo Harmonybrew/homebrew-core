@@ -6,7 +6,7 @@ class WalG < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a7dd99758002f2424bbfd54bcddc5c54bc6a0d311fcaf80621c688c90610248"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "357f1590a562e895381e7f72e9ad1c1feb7a8b44314b782f4d376257e03c07aa"
   end
 
   depends_on "go" => :build
