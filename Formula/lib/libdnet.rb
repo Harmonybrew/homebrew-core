@@ -1,10 +1,9 @@
 class Libdnet < Formula
   desc "Portable low-level networking library"
   homepage "https://github.com/ofalk/libdnet"
-  url "https://github.com/ofalk/libdnet/archive/refs/tags/libdnet-1.18.2.tar.gz"
-  sha256 "95611c6d2703f1772fc01ce74acf4ebcc4bcd4315cede35b343bb90dc43bfd8f"
+  url "https://github.com/ofalk/libdnet/archive/refs/tags/libdnet-1.18.3.tar.gz"
+  sha256 "b5c730b607ffd304e14bf73b5472e7bc317d55d7c2a5c89e704ee141b4b645c6"
   license "BSD-3-Clause"
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -13,8 +12,7 @@ class Libdnet < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3df6eb130c64ec402511b760fef5c148d10b771ec99478f53994c8debfd95ccf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "934b04cdd140d2d5e00b7ce2d29d60742ab16cdc9449b8e4241ac126872edd71"
   end
 
   depends_on "pkgconf" => :build
