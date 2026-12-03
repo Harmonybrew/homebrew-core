@@ -1,8 +1,8 @@
 class Graphicsmagick < Formula
   desc "Image processing tools collection"
   homepage "https://graphicsmagick.sourceforge.io/"
-  url "https://downloads.sourceforge.net/project/graphicsmagick/graphicsmagick/1.3.49/GraphicsMagick-1.3.49.tar.xz"
-  sha256 "7efa070dc31116b4315061b39f84bc7181e8b060bf61214ec9af851131af9c81"
+  url "https://downloads.sourceforge.net/project/graphicsmagick/graphicsmagick/1.3.50/GraphicsMagick-1.3.50.tar.xz"
+  sha256 "86d0e17c428ca8fbd7a313879831a2d3cd8f62ff436ab906fdec0b9b83a13d8f"
   license "MIT"
   compatibility_version 1
   head "http://hg.code.sf.net/p/graphicsmagick/code", using: :hg
@@ -12,7 +12,7 @@ class Graphicsmagick < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "02daaf7a94bbeaa2464cbeed975327cf1a159adb186b2e0567f4bced8f5c628e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c7b11d21a0fc0ce7801ba488f8fbe79a1ab80b64b6bb95cf8021c932f6280c7"
   end
 
   depends_on "pkgconf" => :build
