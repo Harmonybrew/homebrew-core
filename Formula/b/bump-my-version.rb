@@ -9,7 +9,7 @@ class BumpMyVersion < Formula
   head "https://github.com/callowayproject/bump-my-version.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca29a658f2cadd62d46d78a8f7af67d9568518ce4abf4adbc0f49c6ea31f2815"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d60c70dfdfac650f5b2c165f3b895817bce8724cd94668f11f0e5ab713b320bf"
   end
 
   depends_on "certifi" => :no_linkage
