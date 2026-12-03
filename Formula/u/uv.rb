@@ -8,7 +8,7 @@ class Uv < Formula
   head "https://github.com/astral-sh/uv.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "72d01048c048c5fcfd550c3d703d0de64f54119c30105ab37296957075223304"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e46e93df5e4cbb8723f12d22b28c37ef34fe8f765fc19822e99cc2fc478f9152"
   end
 
   # aws-lc-sys needs an explicit CMake toolchain on OHOS.
