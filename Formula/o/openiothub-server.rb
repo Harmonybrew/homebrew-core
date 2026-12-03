@@ -2,14 +2,13 @@ class OpeniothubServer < Formula
   desc "Server for OpenIoTHub"
   homepage "https://github.com/OpenIoTHub/server-go"
   url "https://github.com/OpenIoTHub/server-go.git",
-      tag:      "v1.2.25",
-      revision: "fdb2c316abb5b128cc1862032d3a724ba4378d59"
+      tag:      "v1.2.26",
+      revision: "0bd215fbb7df3c4eede33db1463323651fb096d1"
   license "MIT"
   head "https://github.com/OpenIoTHub/server-go.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cd704ee0f534968192aebcc866762ca77c0eaa763647a1b53bd2b64183baf17b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4544bf8cded82a14c6d07ffb98ea39a6e0dfe21038c99cff4b7aaa705bbaeaac"
   end
 
   depends_on "go" => :build
