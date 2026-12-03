@@ -12,7 +12,7 @@ class Lazygit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ccdf30d8d3ef3c2a0bcacde3d7520a7a5ff257be05fd1612bc5fb2dd4395cef5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "76cbe043be11af7767a426b95f23f28f5652c1063c0bb1d32e29b4a1335a2053"
   end
 
   depends_on "go" => :build
