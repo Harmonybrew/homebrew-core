@@ -6,7 +6,7 @@ class Librime < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a43ee3a66581b424f08751a60e07fabcf6e78f1f1c1a3d5746a17ebd4a19ef7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "51a3826131260246a0f0be92dedf91bcae8df91a66c5e8d0400917857c3feccc"
   end
 
   depends_on "boost" => :build
