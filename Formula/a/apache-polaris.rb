@@ -1,8 +1,8 @@
 class ApachePolaris < Formula
   desc "Interoperable, open source catalog for Apache Iceberg"
   homepage "https://polaris.apache.org/"
-  url "https://github.com/apache/polaris/archive/refs/tags/apache-polaris-1.9.0.tar.gz"
-  sha256 "272cca5ea964339a48fc9cf2e6d5548107ce2160e26bc048695020fe39706089"
+  url "https://github.com/apache/polaris/archive/refs/tags/apache-polaris-1.9.1.tar.gz"
+  sha256 "67f472d661ac4dea61b82bf5fc8ba2a0cf8b63727f839fdbc613c15f1a225834"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class ApachePolaris < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5fb7c4639a229c72058107dccba1ef9c39b30dd4cf6dc02af1a1411cb00a20c7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fa51cf255788c779b554ee27b7a5b4c71b3585bcb81ad947c087ad87edfd55e"
   end
 
   depends_on "gradle" => :build
