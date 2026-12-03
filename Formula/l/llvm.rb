@@ -25,7 +25,7 @@ class Llvm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4c2f7a173b8f689347f02b89ae28cb6ee636819a92cd8055cdd033234098f24"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "855274cca4bd23f96690290620d1efb8aefa34eaa4138b42d96825241a2bf917"
   end
 
   keg_only :provided_by_macos
