@@ -11,7 +11,7 @@ class ApachePolaris < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5fb7c4639a229c72058107dccba1ef9c39b30dd4cf6dc02af1a1411cb00a20c7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fa51cf255788c779b554ee27b7a5b4c71b3585bcb81ad947c087ad87edfd55e"
   end
 
   depends_on "gradle" => :build
