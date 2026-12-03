@@ -9,7 +9,7 @@ class Pipenv < Formula
   head "https://github.com/pypa/pipenv.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6525bc3cd926d7368771f24baa52b7978e1002bf8f87eca95e1b1e1bb6cf9ced"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "02fd0b0b7412984c0b5fa85110192a35a9dc09881d4718f069622d8afdab7d1c"
   end
 
   depends_on "certifi" => :no_linkage
