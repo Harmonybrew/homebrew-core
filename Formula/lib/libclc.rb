@@ -12,7 +12,7 @@ class Libclc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5f3194720256a4ccbb15d5c0f9eec70c6b68dbc50b3860175cd6aedc6d79bece"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ec56089869b91fcd3bd619c0a4877f1c6a2beb91bbc6c840d425bb44e658949"
   end
 
   depends_on "cmake" => :build
