@@ -6,7 +6,7 @@ class Antidote < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "db01d8c73247282640535b0a71e71e0faa6ae5ab9ea3960a05e890cea85a3229"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "755cc15ba58049c429213ba08ece914e90eb255058c11a35ff90532fd453a5cc"
   end
 
   uses_from_macos "zsh"
