@@ -8,8 +8,7 @@ class OpeniothubServer < Formula
   head "https://github.com/OpenIoTHub/server-go.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cd704ee0f534968192aebcc866762ca77c0eaa763647a1b53bd2b64183baf17b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4544bf8cded82a14c6d07ffb98ea39a6e0dfe21038c99cff4b7aaa705bbaeaac"
   end
 
   depends_on "go" => :build
