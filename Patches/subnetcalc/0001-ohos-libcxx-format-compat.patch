@@ -1,0 +1,314 @@
+diff --git a/src/format_compat.h b/src/format_compat.h
+new file mode 100644
+index 0000000..e73e02d
+--- /dev/null
++++ b/src/format_compat.h
+@@ -0,0 +1,282 @@
++// ==========================================================================
++// Minimal C++20 <format> compatibility layer for OHOS (libc++ 15).
++//
++// The OHOS SDK ships libc++ 15, whose <format> implementation is not enabled
++// (std::format is unavailable).  SubNetCalc 3.x relies on std::format for
++// nearly all of its text/JSON/YAML/XML output, so provide the small subset of
++// the <format> interface that the program uses.
++// ==========================================================================
++#ifndef SUBNETCALC_FORMAT_COMPAT_H
++#define SUBNETCALC_FORMAT_COMPAT_H
++
++#include <charconv>
++#include <cstdio>
++#include <functional>
++#include <iterator>
++#include <stdexcept>
++#include <string>
++#include <string_view>
++#include <type_traits>
++#include <vector>
++
++namespace std {
++
++class format_error : public runtime_error {
++public:
++   explicit format_error(const string& s) : runtime_error(s) { }
++   explicit format_error(const char* s)  : runtime_error(s) { }
++};
++
++class format_parse_context {
++public:
++   explicit format_parse_context(string_view spec) : spec_(spec) { }
++   const char* begin() const { return spec_.data(); }
++   const char* end()   const { return spec_.data() + spec_.size(); }
++   void advance_to(const char*) { }
++   size_t next_arg_id() { return 0; }
++   void check_arg_id(size_t) { }
++
++private:
++   string_view spec_;
++};
++
++class format_context {
++public:
++   explicit format_context(string& out) : out_(out) { }
++   back_insert_iterator<string> out() { return back_inserter(out_); }
++   void append(string_view text) { out_ += text; }
++
++private:
++   string& out_;
++};
++
++template<class T, class CharT = char>
++struct formatter {
++   constexpr auto parse(format_parse_context& context) { return context.begin(); }
++};
++
++template<class CharT>
++struct formatter<basic_string_view<CharT>, CharT> {
++   constexpr auto parse(format_parse_context& context) { return context.begin(); }
++   auto format(basic_string_view<CharT> value, format_context& context) const {
++      context.append(value);
++      return context.out();
++   }
++};
++
++namespace detail {
++
++inline void appendPaddedHex(string& out, unsigned long long value, unsigned width, bool upper) {
++   char buffer[32];
++   const int n = snprintf(buffer, sizeof(buffer),
++                          upper ? "%0*llX" : "%0*llx", static_cast<int>(width), value);
++   if(n > 0) {
++      out.append(buffer, static_cast<size_t>(n));
++   }
++}
++
++inline void appendPaddedDecimal(string& out, long long value, unsigned width) {
++   char buffer[32];
++   const int n = snprintf(buffer, sizeof(buffer), "%0*lld", static_cast<int>(width), value);
++   if(n > 0) {
++      out.append(buffer, static_cast<size_t>(n));
++   }
++}
++
++inline void appendPaddedUnsigned(string& out, unsigned long long value, unsigned width) {
++   char buffer[32];
++   const int n = snprintf(buffer, sizeof(buffer), "%0*llu", static_cast<int>(width), value);
++   if(n > 0) {
++      out.append(buffer, static_cast<size_t>(n));
++   }
++}
++
++inline void appendDouble(string& out, double value, string_view spec) {
++   // Supported specifications: "" (shortest round-trip) and ".Nf".
++   if(spec.empty()) {
++      char buffer[64];
++      const auto result = to_chars(buffer, buffer + sizeof(buffer), value);
++      if(result.ec == errc()) {
++         out.append(buffer, static_cast<size_t>(result.ptr - buffer));
++      }
++      return;
++   }
++   if(spec.size() >= 2 && spec.front() == '.') {
++      const char type = spec.back();
++      if(type != 'f' && type != 'F') {
++         throw format_error("unsupported floating-point format specification");
++      }
++      const string digits(spec.substr(1, spec.size() - 2));
++      const int precision = stoi(digits);
++      char buffer[128];
++      const int n = snprintf(buffer, sizeof(buffer), "%.*f", precision, value);
++      if(n > 0) {
++         out.append(buffer, static_cast<size_t>(n));
++      }
++      return;
++   }
++   throw format_error("unsupported floating-point format specification");
++}
++
++inline void appendInteger(string& out, long long signedValue, unsigned long long unsignedValue,
++                          bool isSigned, string_view spec) {
++   if(spec.empty() || spec == "d") {
++      if(isSigned) {
++         appendPaddedDecimal(out, signedValue, 0);
++      }
++      else {
++         appendPaddedUnsigned(out, unsignedValue, 0);
++      }
++      return;
++   }
++
++   unsigned width = 0;
++   size_t   pos   = 0;
++   if(spec[pos] == '0') {
++      ++pos;
++      while(pos < spec.size() && spec[pos] >= '0' && spec[pos] <= '9') {
++         width = width * 10 + static_cast<unsigned>(spec[pos] - '0');
++         ++pos;
++      }
++   }
++   if(pos + 1 != spec.size()) {
++      throw format_error("unsupported integer format specification");
++   }
++   const char type = spec[pos];
++   if(type == 'x' || type == 'X') {
++      appendPaddedHex(out, unsignedValue, width, type == 'X');
++   }
++   else if(type == 'd') {
++      if(isSigned) {
++         appendPaddedDecimal(out, signedValue, width);
++      }
++      else {
++         appendPaddedUnsigned(out, unsignedValue, width);
++      }
++   }
++   else {
++      throw format_error("unsupported integer format specification");
++   }
++}
++
++template<class T>
++void formatValue(const T& value, string& out, string_view spec) {
++   using U = decay_t<T>;
++   if constexpr(is_same_v<U, string>) {
++      out += value;
++   }
++   else if constexpr(is_same_v<U, string_view>) {
++      out += value;
++   }
++   else if constexpr(is_same_v<U, const char*> || is_same_v<U, char*>) {
++      out += (value != nullptr ? value : "");
++   }
++   else if constexpr(is_same_v<U, char>) {
++      out += value;
++   }
++   else if constexpr(is_same_v<U, bool>) {
++      out += (value ? "true" : "false");
++   }
++   else if constexpr(is_integral_v<U>) {
++      appendInteger(out,
++                    static_cast<long long>(value),
++                    static_cast<unsigned long long>(value),
++                    is_signed_v<U>, spec);
++   }
++   else if constexpr(is_floating_point_v<U>) {
++      appendDouble(out, static_cast<double>(value), spec);
++   }
++   else {
++      formatter<U>       f;
++      format_parse_context parseContext(spec);
++      format_context       context(out);
++      f.parse(parseContext);
++      f.format(value, context);
++   }
++}
++
++}  // namespace detail
++
++class format_args {
++public:
++   using callback = function<void(string&, string_view)>;
++   vector<callback> values;
++
++   void format(size_t index, string& out, string_view spec) const {
++      values.at(index)(out, spec);
++   }
++   size_t size() const { return values.size(); }
++};
++
++template<class... Args>
++format_args make_format_args(const Args&... args) {
++   format_args result;
++   result.values.reserve(sizeof...(Args));
++   (result.values.push_back([&args](string& out, string_view spec) {
++      detail::formatValue(args, out, spec);
++   }), ...);
++   return result;
++}
++
++inline string vformat(string_view formatString, const format_args& args) {
++   string out;
++   size_t nextAutomaticIndex = 0;
++   size_t pos = 0;
++   while(pos < formatString.size()) {
++      const char c = formatString[pos];
++      if(c == '{') {
++         if(pos + 1 < formatString.size() && formatString[pos + 1] == '{') {
++            out += '{';
++            pos += 2;
++            continue;
++         }
++         const size_t end = formatString.find('}', pos + 1);
++         if(end == string_view::npos) {
++            throw format_error("unmatched '{' in format string");
++         }
++         const string_view field = formatString.substr(pos + 1, end - pos - 1);
++         const size_t      colon = field.find(':');
++         const string_view id    = field.substr(0, colon);
++         const string_view spec  = (colon == string_view::npos) ? string_view() : field.substr(colon + 1);
++         size_t            index = 0;
++         if(id.empty()) {
++            index = nextAutomaticIndex++;
++         }
++         else {
++            for(const char digit : id) {
++               if(digit < '0' || digit > '9') {
++                  throw format_error("invalid argument index in format string");
++               }
++               index = index * 10 + static_cast<size_t>(digit - '0');
++            }
++         }
++         if(index >= args.size()) {
++            throw format_error("argument index out of range in format string");
++         }
++         args.format(index, out, spec);
++         pos = end + 1;
++      }
++      else if(c == '}') {
++         if(pos + 1 < formatString.size() && formatString[pos + 1] == '}') {
++            out += '}';
++            pos += 2;
++            continue;
++         }
++         throw format_error("unmatched '}' in format string");
++      }
++      else {
++         out += c;
++         ++pos;
++      }
++   }
++   return out;
++}
++
++template<class... Args>
++string format(string_view formatString, const Args&... args) {
++   return vformat(formatString, make_format_args(args...));
++}
++
++}  // namespace std
++
++#endif
+diff --git a/src/subnetcalc.cc b/src/subnetcalc.cc
+index d563bf0..92501c1 100644
+--- a/src/subnetcalc.cc
++++ b/src/subnetcalc.cc
+@@ -45,7 +45,7 @@
+ #include <cstdlib>
+ #include <cstring>
+ #include <filesystem>
+-#include <format>
++#include "format_compat.h"
+ #include <fstream>
+ #include <iostream>
+ #include <random>
+diff --git a/src/tools.h b/src/tools.h
+index e7f67a1..e223b51 100644
+--- a/src/tools.h
++++ b/src/tools.h
+@@ -37,7 +37,7 @@
+ #include <cassert>
+ #include <cstdint>
+ #include <cstring>
+-#include <format>
++#include "format_compat.h"
+ #include <iosfwd>
+ #include <string>
+ #include <string_view>
