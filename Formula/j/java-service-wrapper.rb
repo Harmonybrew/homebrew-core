@@ -11,7 +11,7 @@ class JavaServiceWrapper < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ec4900cb56794b6b4d215401b9904415462a14db66402cba3ba46382ec2ebab"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6baf51ebd30f6dd3b8a15ea21ed89066f6fd9014f426a72c728ee0eea3f3e5c"
   end
 
   depends_on "ant" => :build
