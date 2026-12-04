@@ -1,8 +1,8 @@
 class Terragrunt < Formula
   desc "Thin wrapper for Terraform e.g. for locking state"
   homepage "https://terragrunt.gruntwork.io/"
-  url "https://github.com/gruntwork-io/terragrunt/archive/refs/tags/v1.2.3.tar.gz"
-  sha256 "4f80482960f2ebbde94a0471e8fb0e805046ef31ef2f6c04716502bcef81a180"
+  url "https://github.com/gruntwork-io/terragrunt/archive/refs/tags/v1.2.4.tar.gz"
+  sha256 "95c3b378e3a11199c35a6914464c5727a1bd45591b44dd4ffa3dc3957c798109"
   license "MIT"
   head "https://github.com/gruntwork-io/terragrunt.git", branch: "main"
   # Upstream creates releases that use a stable tag (e.g., `v1.2.3`) but are
@@ -14,7 +14,7 @@ class Terragrunt < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c60e1797911fef3b3f3b70b4237ca70daec2cc1e29682cf63c79d0a94674cb2b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "87144c11d2afc198de74e6527b42ee6ddddbf59d420849d884c4cb435bcfa905"
   end
 
   depends_on "go" => :build
