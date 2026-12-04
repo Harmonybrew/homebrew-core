@@ -1,8 +1,8 @@
 class Jruby < Formula
   desc "Ruby implementation in pure Java"
   homepage "https://www.jruby.org/"
-  url "https://search.maven.org/remotecontent?filepath=org/jruby/jruby-dist/10.1.3.0/jruby-dist-10.1.3.0-src.zip"
-  sha256 "8b33682fd33f0338e9435ed9941d60d5b1ad5b28bc3ee688c1a288d039252dc6"
+  url "https://search.maven.org/remotecontent?filepath=org/jruby/jruby-dist/10.1.3.1/jruby-dist-10.1.3.1-src.zip"
+  sha256 "9ff3566481d109d841eef07a1b82bb61d878285bb0c9ca20db6c3c5a49f374e4"
   license any_of: ["EPL-2.0", "GPL-2.0-only", "LGPL-2.1-only"]
 
   livecheck do
@@ -11,7 +11,7 @@ class Jruby < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4886b1534007876a814a2cbdfb3f3089e82995ea095818834accaf34414d567"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d86746d81fb978354bc616220e52f2f3577c54f029659df9532b8f9cc1ef860a"
   end
 
   depends_on "ant" => :build # for jffi
