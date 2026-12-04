@@ -1,0 +1,78 @@
+--- a/base/binaryplatforms.jl
++++ b/base/binaryplatforms.jl
+@@ -84,9 +84,9 @@
+         end
+ 
+         # Auto-map call_abi and libc where necessary:
+-        if os == "linux" && !haskey(tags, "libc")
+-            # Default to `glibc` on Linux
+-            tags["libc"] = "glibc"
++        if os ∈ ("linux", "ohos") && !haskey(tags, "libc")
++            # OHOS uses musl; other Linux platforms default to glibc.
++            tags["libc"] = os == "ohos" ? "musl" : "glibc"
+         end
+         if os == "linux" && arch ∈ ("armv7l", "armv6l") && "call_abi" ∉ keys(tags)
+             # default `call_abi` to `eabihf` on 32-bit ARM
+@@ -198,7 +198,7 @@
+         throw_invalid_key("arch")
+     end
+     # Validate `os`
+-    if tags["os"] ∉ ("linux", "macos", "freebsd", "openbsd", "windows")
++    if tags["os"] ∉ ("linux", "macos", "freebsd", "openbsd", "windows", "ohos")
+         throw_invalid_key("os")
+     end
+     # Validate `os`/`arch` combination
+@@ -212,8 +212,8 @@
+ 
+     # Validate `os`/`libc` combination
+     throw_libc_mismatch() = throw(ArgumentError("Invalid os/libc combination: $(tags["os"])/$(tags["libc"])"))
+-    if tags["os"] == "linux"
+-        # Linux always has a `libc` entry
++    if tags["os"] ∈ ("linux", "ohos")
++        # Linux and OHOS always have a `libc` entry
+         if tags["libc"] ∉ ("glibc", "musl")
+             throw_libc_mismatch()
+         end
+@@ -421,6 +421,7 @@
+ 
+ const platform_names = Dict(
+     "linux" => "Linux",
++    "ohos" => "OHOS",
+     "macos" => "macOS",
+     "windows" => "Windows",
+     "freebsd" => "FreeBSD",
+@@ -546,6 +547,8 @@
+ function os_str(p::AbstractPlatform)
+     if os(p) == "linux"
+         return "-linux"
++    elseif os(p) == "ohos"
++        return "-linux-ohos"
+     elseif os(p) == "macos"
+         osvn = os_version(p)
+         if osvn !== nothing
+@@ -572,7 +575,7 @@
+ # Helper functions for Linux and FreeBSD libc/abi mishmashes
+ function libc_str(p::AbstractPlatform)
+     lc = libc(p)
+-    if lc === nothing
++    if lc === nothing || os(p) == "ohos"
+         return ""
+     elseif lc === "glibc"
+         return "-gnu"
+@@ -586,7 +589,7 @@
+ end
+ 
+ Sys.isapple(p::AbstractPlatform) = os(p) == "macos"
+-Sys.islinux(p::AbstractPlatform) = os(p) == "linux"
++Sys.islinux(p::AbstractPlatform) = os(p) ∈ ("linux", "ohos")
+ Sys.iswindows(p::AbstractPlatform) = os(p) == "windows"
+ Sys.isfreebsd(p::AbstractPlatform) = os(p) == "freebsd"
+ Sys.isopenbsd(p::AbstractPlatform) = os(p) == "openbsd"
+@@ -643,6 +646,7 @@
+     )
+ end
+ const os_mapping = Dict(
++    "ohos" => "-(.*-)?linux-ohos",
+     "macos" => "-apple-darwin[\\d\\.]*",
+     "freebsd" => "-(.*-)?freebsd[\\d\\.]*",
+     "openbsd" => "-(.*-)?openbsd[\\d\\.]*",
