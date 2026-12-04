@@ -12,7 +12,7 @@ class Lizard < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e65637132fe18d34e76d7ef08ed551aaa7ab65b080b3a3b500d19a21fad7427"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb3c9edacd84937cd4e545f6fb1a3bdffc345fcb10e58ef025c4b62aa8df69e0"
   end
 
   conflicts_with "lizard-analyzer", because: "both install `lizard` binaries"
