@@ -1,8 +1,8 @@
 class Lizard < Formula
   desc "Efficient compressor with very fast decompression"
   homepage "https://github.com/inikep/lizard"
-  url "https://github.com/inikep/lizard/archive/refs/tags/v2.1.tar.gz"
-  sha256 "0c1a7efceeb8ae66bfa2b7b659f01dec120925d846b01ce4dfc6960ba8cd61e5"
+  url "https://github.com/inikep/lizard/archive/refs/tags/v2.2.tar.gz"
+  sha256 "5415fe5d5e54e7075ba482f65e6a227375c4d2c50e5323efc904e447fc85310c"
   license all_of: ["BSD-2-Clause", "GPL-2.0-or-later"]
   version_scheme 1
 
@@ -12,7 +12,7 @@ class Lizard < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e65637132fe18d34e76d7ef08ed551aaa7ab65b080b3a3b500d19a21fad7427"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb3c9edacd84937cd4e545f6fb1a3bdffc345fcb10e58ef025c4b62aa8df69e0"
   end
 
   conflicts_with "lizard-analyzer", because: "both install `lizard` binaries"
