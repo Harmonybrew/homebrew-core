@@ -12,7 +12,7 @@ class Libslirp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef879cec55d4a0ba705fdd2a54e16a853346826ba5f68abb4f40c2e2892f5632"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "33252bfbe15819e623d756c5f9c0460c423808053ae56583327a2c31df525b43"
   end
 
   depends_on "meson" => :build
