@@ -12,7 +12,7 @@ class Ryelang < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f7d794e118e278e408c009e9efe0e4f86cf6445d2e0597f84dfdc49f3432159a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "73e90e18d1209781f1cb02ed1923c4eeb3f50307256cecd1d985df2ce12fb978"
   end
 
   depends_on "go" => :build
