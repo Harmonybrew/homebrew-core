@@ -9,7 +9,7 @@ class Sqlmap < Formula
   head "https://github.com/sqlmapproject/sqlmap.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d3f2d088112be0f3d50116641ce140e98c316e53e51e66cbfc1f40f2261afbd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d6c5c2da225f652b94477c143272ce00aa862d1d10560ad314227ff5fa9eb1c"
   end
 
   uses_from_macos "sqlite" => :test
