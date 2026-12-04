@@ -3,8 +3,8 @@ class Apm < Formula
 
   desc "Dependency manager for AI agent configuration"
   homepage "https://microsoft.github.io/apm/"
-  url "https://files.pythonhosted.org/packages/e4/9c/ca7fe55579894fc164a20100fddf6a30b8c8fb481b808025697305fc63c7/apm_cli-0.39.3.tar.gz"
-  sha256 "6ca73b1877d95e891173c83cde077ade82de381bc8406805eff14bbe9177bcd0"
+  url "https://files.pythonhosted.org/packages/a9/21/d8d1dada50c53b114dfc8cdfedb6fccb46e8dc5f771a54b102a5bf34ca2c/apm_cli-0.39.4.tar.gz"
+  sha256 "5e3d31c76d1e6341a7c458a949b14948368026021cb1dfea35cade8a3de1d9f7"
   license "MIT"
   head "https://github.com/microsoft/apm.git", branch: "main"
 
@@ -106,13 +106,13 @@ class Apm < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/ae/c2/5ceabefc58023fb8d40d16f35e389d6ce1f0641e07852e20b10a17723ada/httpcore2-2.17.0.tar.gz"
-    sha256 "cf652b1f8e892ada4ab189b395c444ca3afbea4cb9a05f9a8359431228c0d040"
+    url "https://files.pythonhosted.org/packages/7c/bb/5f89529f945a2d9c100694ba38b0f2629e80ebcd4eae1722ecd4f5005afa/httpcore2-2.17.1.tar.gz"
+    sha256 "5bc23de02364943da9b1171a554a25f2ff318fca4c8812c0d1bd42890e47e8b0"
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/65/39/26097287d6ff579ce0e74e5d2e0559bc38cbfe193aa6b816d922ae8ec4c2/httpx2-2.17.0.tar.gz"
-    sha256 "807d9eb393c8d8c20accf33a6a596343dfda6c7cdbcb972ed4163c900dcdf89f"
+    url "https://files.pythonhosted.org/packages/c3/06/10c186f8d1a72d7e025260ce5c2b2509e59a0d18e41813fc604018838c38/httpx2-2.17.1.tar.gz"
+    sha256 "8d5130ce59b9fd78e1ee0c5bee4fe738ada7968897580e1037b7f68aba064dd3"
   end
 
   resource "idna" do
@@ -156,8 +156,8 @@ class Apm < Formula
   end
 
   resource "openai" do
-    url "https://files.pythonhosted.org/packages/a2/f9/782171a4e15424c02df5de4bd1beb57363887065c3bc5b58b2086b8ae10f/openai-3.61.0.tar.gz"
-    sha256 "8a43220fd5c0325a2d1bd1dcfc5dd30898313cf6e889dfb57d5467fb000421d0"
+    url "https://files.pythonhosted.org/packages/a3/f9/8cd6cb229260dd80be128079f27c705ffe2e828cad446b73d3b72b3da942/openai-3.63.0.tar.gz"
+    sha256 "d97e2cc745641c855140205671aea7b5d262219764340916ee4d96b94c806ce4"
   end
 
   resource "pluggy" do
