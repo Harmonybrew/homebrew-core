@@ -1,13 +1,13 @@
 class Hcloud < Formula
   desc "Command-line interface for Hetzner Cloud"
   homepage "https://github.com/hetznercloud/cli"
-  url "https://github.com/hetznercloud/cli/archive/refs/tags/v1.72.0.tar.gz"
-  sha256 "5f76317d46f1bf70d6452fb3dc9a94fdce34b70364dc19a8438112071f40b13c"
+  url "https://github.com/hetznercloud/cli/archive/refs/tags/v1.72.1.tar.gz"
+  sha256 "cd56db106a191759d0c5dd0c5c6896b5dd80b7ee4582ed7939c36588bb600585"
   license "MIT"
   head "https://github.com/hetznercloud/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9921eacf5d760b81ab0dc0880298b39be7643abde6f3ea50ae7e03f1fc0caf74"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4431fb6b6022f5fbe4950e62b357ae3e6d9271ef75b836ff8ad5f632531b8098"
   end
 
   depends_on "go" => :build
