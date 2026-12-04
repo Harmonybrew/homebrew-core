@@ -1,8 +1,8 @@
 class Buf < Formula
   desc "New way of working with Protocol Buffers"
   homepage "https://buf.build"
-  url "https://github.com/bufbuild/buf/archive/refs/tags/v1.75.0.tar.gz"
-  sha256 "e1b688283938b19ff072789d37f371e9bdfbc866ebb719b20c1f1bdc4a9ca8ff"
+  url "https://github.com/bufbuild/buf/archive/refs/tags/v1.76.0.tar.gz"
+  sha256 "03f461d8e5a325bc67a86172994a8e9ec7de167a5aca0d256e4d72c314ee1f49"
   license "Apache-2.0"
   head "https://github.com/bufbuild/buf.git", branch: "main"
 
@@ -15,7 +15,7 @@ class Buf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "df18de5bbfe71390d6771bd819ba0d2e88730e418bc76349b633cb4be23bd8f7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "69416653e29f3e2af474ccae6ffacabea3f81c2698c5af66574bc813003edb50"
   end
 
   depends_on "go" => :build
