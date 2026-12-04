@@ -1,8 +1,8 @@
 class Wildmidi < Formula
   desc "Simple software midi player"
   homepage "https://github.com/Mindwerks/wildmidi"
-  url "https://github.com/Mindwerks/wildmidi/archive/refs/tags/wildmidi-0.5.0.tar.gz"
-  sha256 "2164396d5fe80153fd2af9764fcd991883d06fbf1fdfd96efbc99eed21ed1a2f"
+  url "https://github.com/Mindwerks/wildmidi/archive/refs/tags/wildmidi-0.5.1.tar.gz"
+  sha256 "89d3230f75449283f4d8e5ab203e3abb937ecba8b854090384e08586b2676496"
   license all_of: ["GPL-3.0-only", "LGPL-3.0-only"]
 
   bottle do
