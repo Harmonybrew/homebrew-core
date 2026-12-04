@@ -11,7 +11,7 @@ class WildflyAs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "12f550a6a0adc34eb745d75c29e539af6ece5d95de0b99a74136ff8a390c5097"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3b4d81652ac4c119bebb49c6aeca26d160dd2e841d45cb2d946f5931f053ad9"
   end
 
   depends_on "autoconf" => :build
