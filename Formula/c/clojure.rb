@@ -13,7 +13,7 @@ class Clojure < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "22ccb14c1d876d75506a1556217f9b3f3e29b4d4de09e269f47a42485f20f38c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f887deb7d535b79f32f18bad7d07b10c601dbe84a194d2349aca8878a6de5fbb"
   end
 
   depends_on "openjdk"
