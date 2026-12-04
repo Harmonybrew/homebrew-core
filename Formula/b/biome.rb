@@ -11,6 +11,10 @@ class Biome < Formula
     regex(%r{^@biomejs/biome@v?(\d+(?:\.\d+)+)$}i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "20d8597620055d43a206a986915972822d5869047f049b1a5de7187ce4f2d246"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
