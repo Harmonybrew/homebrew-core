@@ -1,33 +1,20 @@
 class AzureCoreCpp < Formula
   desc "Primitives, abstractions and helpers for Azure SDK client libraries"
   homepage "https://github.com/Azure/azure-sdk-for-cpp/tree/main/sdk/core/azure-core"
-  url "https://github.com/Azure/azure-sdk-for-cpp/archive/refs/tags/azure-core_1.16.4.tar.gz"
-  sha256 "25f8badf23c66ae82debd95e0d074d6269b276e5fa2ce5d4d3cff38fda9ab8c2"
+  url "https://github.com/Azure/azure-sdk-for-cpp/archive/refs/tags/azure-core_1.16.5.tar.gz"
+  sha256 "058bf5652bc3d70bf0fdb996e5df5296baba60db2ff54572a46c1dbc26ec4d0c"
   license "MIT"
-  revision 3
-  compatibility_version 2
+  compatibility_version 3
 
   livecheck do
     url :stable
     regex(/^azure-core[._-]v?(\d+(?:\.\d+)+)$/i)
   end
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "225b5e5069881eef10d424988051b82cd798f0c7e65c747d920e63d8aa3d8e80"
-  end
-
   depends_on "cmake" => :build
   depends_on "openssl@4"
 
   uses_from_macos "curl"
-
-  # Fix Linux build with OpenSSL 4.0 where X509 name getters return const
-  patch do
-    url "https://github.com/Azure/azure-sdk-for-cpp/commit/df5f5783fbe525a06b0146fbeea6515d25376cb2.patch?full_index=1"
-    sha256 "f351cc0bcc32523bededc4e1e3099c07ef582a8c4234cbf8e8b60bb4f714920a"
-    type :unofficial
-    resolves "https://github.com/Azure/azure-sdk-for-cpp/pull/7456"
-  end
 
   deny_network_access!
 
