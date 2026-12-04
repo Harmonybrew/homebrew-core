@@ -6,7 +6,7 @@ class LettaCode < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "611e3ca51edb4458ec6171623dada5c18d93d2c5a0fb338b6bb4df445913f42b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "09a3d34221865ff23ee1096efd6e74c8f4f420f1937817393f5b7824a9fd599c"
   end
 
   depends_on "pkgconf" => :build
