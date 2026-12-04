@@ -7,8 +7,7 @@ class Bagel < Formula
   head "https://github.com/boostsecurityio/bagel.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6631f64f989d81120f8679a65d221f10d146692384b9211ed2a7253d5e39f82c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "173622c879c4d47b7826775543549e40f32ef7483ecea1cdcc5e26026b74bf8c"
   end
 
   depends_on "go" => :build
