@@ -1,12 +1,12 @@
 class QwenCode < Formula
   desc "AI-powered command-line workflow tool for developers"
   homepage "https://github.com/QwenLM/qwen-code"
-  url "https://registry.npmjs.org/@qwen-code/qwen-code/-/qwen-code-0.29.1.tgz"
-  sha256 "42b8cd2949aaf6ae4940fcd85fee17b3674372b8505fecf36f75d1c4b65cdf21"
+  url "https://registry.npmjs.org/@qwen-code/qwen-code/-/qwen-code-0.29.2.tgz"
+  sha256 "a7de34762fef2915400fc0c75205015256745d60c2b958787d904bba822f3a29"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f16f2f5b2c908a63f388175a028fbd1003180dae43f839f9ee15f0d7b4cd87a3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "baca1a037048e8c1ba1649f3f891bee9e78d3edc2f7e07451b3ba45a3a57a34a"
   end
 
   depends_on "node"
