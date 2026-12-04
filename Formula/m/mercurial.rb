@@ -3,8 +3,8 @@
 class Mercurial < Formula
   desc "Scalable distributed version control system"
   homepage "https://mercurial-scm.org/"
-  url "https://www.mercurial-scm.org/release/mercurial-7.2.5.tar.gz"
-  sha256 "717da551ddd9feb301454cd9a24623122c15d5d1929a55b71afd8ae0c0b9e239"
+  url "https://www.mercurial-scm.org/release/mercurial-7.2.6.tar.gz"
+  sha256 "925cae0dda1a97406ef999e53c92a1d18ef375add42e2d35415bf48115a31799"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
@@ -14,7 +14,7 @@ class Mercurial < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "520754963853376a2c09b4d434a79bc78ea8a0c9d210472b5d26e6f0d6f6a8e3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bef2a1eb4c31bc983964b5d5bf6b232bef68e8cb5b5a5c3583a89bf36d502616"
   end
 
   depends_on "python@3.15"
