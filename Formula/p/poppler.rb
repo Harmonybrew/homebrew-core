@@ -1,8 +1,8 @@
 class Poppler < Formula
   desc "PDF rendering library (based on the xpdf-3.0 code base)"
   homepage "https://poppler.freedesktop.org/"
-  url "https://poppler.freedesktop.org/poppler-26.11.0.tar.xz"
-  sha256 "41c32680160addf5a8dd7a830e4869c01e9f6bee1abb91e44fabd1ba9d7828fb"
+  url "https://poppler.freedesktop.org/poppler-26.12.0.tar.xz"
+  sha256 "1c15f3b4ce790e30bc3c4d32d98efb068a4d48701820ea377d257ced083be024"
   license any_of: ["GPL-2.0-only", "GPL-3.0-only"] # see README-XPDF
   compatibility_version 8
   head "https://gitlab.freedesktop.org/poppler/poppler.git", branch: "master"
@@ -13,7 +13,7 @@ class Poppler < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "187fdea4f7164ceb146e0c85fb2a37fada28061119efe711e7e1f132720f5b22"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "94c3baf0c16f3bc18e842742db115bdc4b05cb370e7113b50e2fe1e4d5edebfd"
   end
 
   depends_on "cmake" => :build
