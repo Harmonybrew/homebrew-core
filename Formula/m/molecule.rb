@@ -8,7 +8,7 @@ class Molecule < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "846c66f533886d00b3dc5365c08a5fc96d32c62245104d08c53f18359e04d487"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b22340bad858a8dda709c70299a8da02b06daf806bf904e92292f3e5a88d440"
   end
 
   depends_on "ansible"
