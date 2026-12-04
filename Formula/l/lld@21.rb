@@ -13,7 +13,8 @@ class LldAT21 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "10a6433bb8b70682d444570b7964b9a1b9e6dd65cabf88283d05d44191a44662"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "70ff777c29979a2c21ca205e2dd64c2b5168abff8e9bfada881aeb07fa1040fd"
   end
 
   keg_only :versioned_formula
