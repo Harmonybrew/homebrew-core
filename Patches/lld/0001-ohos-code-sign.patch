@@ -1,3 +1,7 @@
+This patch was ported from OpenHarmony third_party_llvm-project PR 882:
+https://atomgit.com/openharmony/third_party_llvm-project/pull/882
+Do not remove this attribution. Keep the upstream source link for future maintainers.
+
 diff -ruN a/lld/ELF/CMakeLists.txt b/lld/ELF/CMakeLists.txt
 --- a/lld/ELF/CMakeLists.txt	2026-08-25 19:15:21.000000000 +0000
 +++ b/lld/ELF/CMakeLists.txt	2026-09-08 02:30:46.465302488 +0000
