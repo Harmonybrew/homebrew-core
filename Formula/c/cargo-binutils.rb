@@ -8,6 +8,10 @@ class CargoBinutils < Formula
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/rust-embedded/cargo-binutils.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f0c15437da17da3a3bdcc508607ff336f895d96b4d02a9f2ba536d23861dd4e"
+  end
+
   depends_on "rust" => :build
   # Rust does not publish the llvm-tools component for OHOS hosts, so the
   # rustup-based test below cannot work there.
