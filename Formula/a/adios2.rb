@@ -1,8 +1,8 @@
 class Adios2 < Formula
   desc "Next generation of ADIOS developed in the Exascale Computing Program"
   homepage "https://adios2.readthedocs.io"
-  url "https://github.com/ornladios/ADIOS2/archive/refs/tags/v2.12.1.tar.gz"
-  sha256 "71edd8f721448311852122fca8d83ae497b43846e5bfcdfd275dc06bb7f3d0c5"
+  url "https://github.com/ornladios/ADIOS2/archive/refs/tags/v2.13.0.tar.gz"
+  sha256 "fd228dcab305ae2ec40787a2196da799b608a579b4d9cc623e35b7fdf81c9336"
   license "Apache-2.0"
   head "https://github.com/ornladios/ADIOS2.git", branch: "master"
 
@@ -15,6 +15,7 @@ class Adios2 < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "06e7ccb7ed237e0ef50480a4f042ac9782ca17227761b86cce16f3af95ac1515"
   end
 
+  depends_on "cli11" => :build
   depends_on "cmake" => :build
   depends_on "nlohmann-json" => :build
   depends_on "pybind11" => :build
