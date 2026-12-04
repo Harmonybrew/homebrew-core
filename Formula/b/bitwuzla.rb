@@ -12,7 +12,7 @@ class Bitwuzla < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd9afadc3825a8f35e115ed8b7954d597ea56aabaf21a5476664b499561cd2d5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7703105e645097c8868a041bbda4c4527495f7bd199af690d728785b96b50583"
   end
 
   depends_on "meson" => :build
