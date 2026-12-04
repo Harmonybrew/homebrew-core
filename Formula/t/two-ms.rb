@@ -1,8 +1,8 @@
 class TwoMs < Formula
   desc "Detect secrets in files and communication platforms"
   homepage "https://github.com/Checkmarx/2ms"
-  url "https://github.com/Checkmarx/2ms/archive/refs/tags/v5.4.0.tar.gz"
-  sha256 "392938f0a55a0fcb30c537700d1b0ba37659d09bd52fac045d49e78248e17868"
+  url "https://github.com/Checkmarx/2ms/archive/refs/tags/v5.5.0.tar.gz"
+  sha256 "bad23605777320752dc96b73ea914dffa6cbe968ddcf4518287a5c4b35e75ed8"
   license "Apache-2.0"
   head "https://github.com/Checkmarx/2ms.git", branch: "master"
 
@@ -12,8 +12,7 @@ class TwoMs < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a046fdce3e2919a9d5ebb767b80db1bf523ba210bbd5bc07558b84901e196979"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3449fba869a70f22a771cf728ffa9ca593f4babaf004d29b75a606885298a18"
   end
 
   depends_on "go" => :build
