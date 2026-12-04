@@ -11,10 +11,6 @@ class Lld < Formula
     formula "llvm"
   end
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb8752b33174b614f2a9f6c54239a0420e48c182048a55c1a72205c47e8d1165"
-  end
-
   conflicts_with "ohos-sdk", because: "both install `lld` binaries" if OS.ohos?
 
   depends_on "cmake" => :build
