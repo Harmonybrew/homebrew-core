@@ -1,8 +1,8 @@
 class Surelog < Formula
   desc "SystemVerilog Pre-processor, parser, elaborator, UHDM compiler"
   homepage "https://github.com/chipsalliance/Surelog"
-  url "https://github.com/chipsalliance/Surelog/archive/refs/tags/v1.93.tar.gz"
-  sha256 "3c5fc7d0806c904e482612f9202f17509828c83f3083da888c94899549889629"
+  url "https://github.com/chipsalliance/Surelog/archive/refs/tags/v1.95.tar.gz"
+  sha256 "e471412eaa3887389a64a2bf17444e095af23c0804d577a4f3f2aa3247f3211c"
   license "Apache-2.0"
   head "https://github.com/chipsalliance/Surelog.git", branch: "master"
 
@@ -30,15 +30,16 @@ class Surelog < Formula
 
   def install
     antlr = Formula["antlr"]
-    system "cmake", "-S", ".", "-B", "build",
-                    "-DANTLR_JAR_LOCATION=#{antlr.opt_prefix}/antlr-#{antlr.version}-complete.jar",
-                    "-DBUILD_SHARED_LIBS=ON",
-                    "-DCMAKE_INSTALL_RPATH=#{rpath}",
-                    "-DPython3_EXECUTABLE=#{python3}",
-                    "-DSURELOG_BUILD_TESTS=OFF",
-                    "-DSURELOG_USE_HOST_ALL=ON",
-                    "-DSURELOG_WITH_ZLIB=ON",
-                    *std_cmake_args
+    args = %W[
+      -DANTLR_JAR_LOCATION=#{antlr.opt_prefix}/antlr-#{antlr.version}-complete.jar
+      -DBUILD_SHARED_LIBS=ON
+      -DCMAKE_INSTALL_RPATH=#{rpath}
+      -DPython3_EXECUTABLE=#{python3}
+      -DSURELOG_BUILD_TESTS=OFF
+      -DSURELOG_USE_HOST_ALL=ON
+      -DSURELOG_WITH_ZLIB=ON
+    ]
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end
