@@ -12,7 +12,7 @@ class Kics < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0bd1dfc7ec5210a27e388992a6db07f6c025668eb43c931e1a5a2b174055c4ae"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "975504ebadc83d2d984de0537aeb5f570baa23d7c6c56cb32b9f26dad8ca5be9"
   end
 
   depends_on "go" => :build
