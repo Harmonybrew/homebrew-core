@@ -1,14 +1,12 @@
 class Zoxide < Formula
   desc "Shell extension to navigate your filesystem faster"
   homepage "https://github.com/ajeetdsouza/zoxide"
-  url "https://github.com/ajeetdsouza/zoxide/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "4fcd4272b013a10b637dbcc299c58a9924b94470a9042677ca1a204cc2e9150e"
+  url "https://github.com/ajeetdsouza/zoxide/archive/refs/tags/v0.11.0.tar.gz"
+  sha256 "86f29b85c02341f05d41407357bb061934ad0e9cb4c620cb14be39bf45a36508"
   license "MIT"
-  revision 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f3a2d39062af3b2c9a602a097dc568f82192bcfbab59c6ba7449fbe69608351"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7fd3177551adcc2dc79fb1438178735c92c1b8974af677c9ae0690f8ede6db39"
   end
 
   depends_on "rust" => :build
