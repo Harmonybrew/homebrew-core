@@ -1,12 +1,12 @@
 class Containerd < Formula
   desc "Open and reliable container runtime"
   homepage "https://containerd.io"
-  url "https://github.com/containerd/containerd/archive/refs/tags/v2.4.2.tar.gz"
-  sha256 "02cbbecd0ef78a521d124afa791b843ba5458ef206e1f7f017999ff45c80c0b4"
+  url "https://github.com/containerd/containerd/archive/refs/tags/v2.4.3.tar.gz"
+  sha256 "8358a8a09b482f86dd16398503ec76841bb8ea9bc6facc3322d83a55fbd6dac4"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fdd95e879608b60cd0d3cf16384d917edb8ff7b35aca22cfc37c4f6f2389c468"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b268f8a07de316220a9dcdd3e3183c2772e82536c3de2705cf92f4b9e03cd2a2"
   end
 
   depends_on "go" => :build
