@@ -2,8 +2,8 @@ class Wasmer < Formula
   desc "Universal WebAssembly Runtime"
   homepage "https://wasmer.io"
   url "https://github.com/wasmerio/wasmer.git",
-    tag:      "v7.5.0",
-    revision: "82ff099e082da586b38af79986abbb8b677f8baf"
+    tag:      "v7.6.0",
+    revision: "5684dea91d0d2d70d13ba667b77dcb2ff5ea123c"
   license "MIT"
   head "https://github.com/wasmerio/wasmer.git", branch: "main"
 
@@ -28,6 +28,12 @@ class Wasmer < Formula
     end
   end
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     # superenv appends -O3 to C compiler invocations, overriding the -O0 that
     # aws-lc-sys requires for its CPU Jitter RNG. Use the OS entropy source on
@@ -43,6 +49,6 @@ class Wasmer < Formula
     wasm = ["0061736d0100000001070160027f7f017f030201000707010373756d00000a09010700200020016a0b"].pack("H*")
     (testpath/"sum.wasm").write(wasm)
     assert_equal "3\n",
-      shell_output("#{bin}/wasmer run #{testpath/"sum.wasm"} --invoke sum 1 2")
+      shell_output("#{bin}/wasmer run #{testpath}/sum.wasm --invoke sum 1 2")
   end
 end
