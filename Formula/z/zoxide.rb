@@ -6,8 +6,7 @@ class Zoxide < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f3a2d39062af3b2c9a602a097dc568f82192bcfbab59c6ba7449fbe69608351"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7fd3177551adcc2dc79fb1438178735c92c1b8974af677c9ae0690f8ede6db39"
   end
 
   depends_on "rust" => :build
