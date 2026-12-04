@@ -1,0 +1,11 @@
+diff --git a/tools/quantize/quantize.cpp b/tools/quantize/quantize.cpp
+--- a/tools/quantize/quantize.cpp
++++ b/tools/quantize/quantize.cpp
+@@ -3,6 +3,7 @@
+ #include "imatrix-loader.h"
+ 
+ #include <atomic>
++#include <clocale>
+ #include <cmath>
+ #include <cstdlib>
+ #include <cstring>
