@@ -12,7 +12,7 @@ class VespaCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a467f14b238109f2efa3d39624f52d87023a1e37d66c7742118a539418a2288"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "49883621ce7f191c943b360072c0a522eb0ceb5d8d0097822c898e858f9f0691"
   end
 
   depends_on "go" => :build
