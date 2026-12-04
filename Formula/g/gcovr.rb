@@ -9,7 +9,7 @@ class Gcovr < Formula
   head "https://github.com/gcovr/gcovr.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "382fc745582ac328efde32e1763aa9ae81e565192d7df52acd07a51284364ded"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa82b70e19a37321ce11efc7cfba301596a130fdf18135e600865847f0ff7c95"
   end
 
   depends_on "python@3.15"
