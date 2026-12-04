@@ -7,7 +7,7 @@ class CloudSqlProxy < Formula
   head "https://github.com/GoogleCloudPlatform/cloud-sql-proxy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e2905b7bb0c85ef23996bad3440a1c76f7711923145d50c949b5b110c57c8c8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "101698227c867f2ebfa5ad83b1825b228604af2beb36c9e50c552402850fdfd3"
   end
 
   depends_on "go" => :build
