@@ -1,8 +1,8 @@
 class Kokkos < Formula
   desc "C++ Performance Portability Ecosystem for parallel execution and abstraction"
   homepage "https://kokkos.org"
-  url "https://github.com/kokkos/kokkos/releases/download/5.3.0/kokkos-5.3.0.tar.gz"
-  sha256 "f1875cacec93d4d4cbd6f391a38994abb67ccffea5ecee2b4be7a8191941ef88"
+  url "https://github.com/kokkos/kokkos/releases/download/5.3.1/kokkos-5.3.1.tar.gz"
+  sha256 "7b0f5499a9543ceb2d3741f5c7f07e02821bf1954499ded4d4223054953f8998"
   license "Apache-2.0"
   compatibility_version 2
   head "https://github.com/kokkos/kokkos.git", branch: "develop"
@@ -13,7 +13,7 @@ class Kokkos < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1136482c258c4f934fc4042d89278b0bea2bbf84d6b914eb3d54e49ae70b4539"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc9d9de2750e9138b45a539c8a71d8a7fccd08338542502815b80e2ddb594c79"
   end
 
   depends_on "cmake" => :build
