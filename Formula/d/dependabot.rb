@@ -1,13 +1,13 @@
 class Dependabot < Formula
   desc "Tool for testing and debugging Dependabot update jobs"
   homepage "https://github.com/dependabot/cli"
-  url "https://github.com/dependabot/cli/archive/refs/tags/v1.97.0.tar.gz"
-  sha256 "c3823fe5c90b57b5dad4ea9f52c4f64113c5444be7bf1dfd2f05eb1376a9c459"
+  url "https://github.com/dependabot/cli/archive/refs/tags/v1.98.0.tar.gz"
+  sha256 "ba9835fefc45fff9f43a569af2cffc195255b7e9037039d093606ac3c30531f2"
   license "MIT"
   head "https://github.com/dependabot/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "54f02f266e65300e7dc4be931c14f98126a8a61779bd41a471678ca6eb0be5a5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4fe23d71901e5f3d2aa5e1d1beb07e6da47464a850a0c01f5584d29ce0c624c"
   end
 
   depends_on "go" => :build
