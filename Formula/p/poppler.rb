@@ -13,7 +13,7 @@ class Poppler < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "187fdea4f7164ceb146e0c85fb2a37fada28061119efe711e7e1f132720f5b22"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "94c3baf0c16f3bc18e842742db115bdc4b05cb370e7113b50e2fe1e4d5edebfd"
   end
 
   depends_on "cmake" => :build
