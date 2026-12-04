@@ -4,14 +4,14 @@ class Shaderc < Formula
   license "Apache-2.0"
 
   stable do
-    url "https://github.com/google/shaderc/archive/refs/tags/v2026.4.tar.gz"
-    sha256 "f06ce5bcca94e5df7f34e115743597d0ad2e13c5fe9213c67dc8c76031241947"
+    url "https://github.com/google/shaderc/archive/refs/tags/v2026.5.tar.gz"
+    sha256 "3fc77a44b18ab866009575675fb0cfd0c2953677d78d78e99b787f898c8b0d4b"
 
     resource "glslang" do
       # https://github.com/google/shaderc/blob/DEPS
       url "https://github.com/KhronosGroup/glslang.git",
-          revision: "168d452a4f460d24b588fed08477a81c44ee27a1"
-      version "168d452a4f460d24b588fed08477a81c44ee27a1"
+          revision: "d1af4663be4afac702c852479b233a93272165b9"
+      version "d1af4663be4afac702c852479b233a93272165b9"
 
       livecheck do
         url "https://raw.githubusercontent.com/google/shaderc/refs/tags/v#{LATEST_VERSION}/DEPS"
@@ -22,8 +22,8 @@ class Shaderc < Formula
     resource "spirv-headers" do
       # https://github.com/google/shaderc/blob/DEPS
       url "https://github.com/KhronosGroup/SPIRV-Headers.git",
-          revision: "29981f65241605e08b0ede4cfeb999fe3b723c6a"
-      version "29981f65241605e08b0ede4cfeb999fe3b723c6a"
+          revision: "fb1379425b16e58dcbdda7be0f8604a7f5cdce78"
+      version "fb1379425b16e58dcbdda7be0f8604a7f5cdce78"
 
       livecheck do
         url "https://raw.githubusercontent.com/google/shaderc/refs/tags/v#{LATEST_VERSION}/DEPS"
@@ -34,8 +34,8 @@ class Shaderc < Formula
     resource "spirv-tools" do
       # https://github.com/google/shaderc/blob/DEPS
       url "https://github.com/KhronosGroup/SPIRV-Tools.git",
-          revision: "b707790a898e44038547df54580022fc1cf89c3d"
-      version "b707790a898e44038547df54580022fc1cf89c3d"
+          revision: "bae21b0eccf2959ae63addd37723403a30eb1070"
+      version "bae21b0eccf2959ae63addd37723403a30eb1070"
 
       livecheck do
         url "https://raw.githubusercontent.com/google/shaderc/refs/tags/v#{LATEST_VERSION}/DEPS"
@@ -45,7 +45,7 @@ class Shaderc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3136a241949529f6fcd5c0a2af6166920d22abd9dd171c77b20f7acb2c6e2134"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "93a7620aa0e05c5d852392e79c53526c0bce411e828405e6fdc2820c1c02e668"
   end
 
   head do
