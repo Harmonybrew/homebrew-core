@@ -11,7 +11,7 @@ class Psalm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a328e91a39c625334b90ea4a4897418edad3e3b7c1baecdb5e69fe3a9af39afa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a0213c6d0d41344fa711484874305213f0e63e7b5c6241ebd21c9051fcd5941"
   end
 
   depends_on "composer" => :test
