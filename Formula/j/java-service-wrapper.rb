@@ -1,8 +1,8 @@
 class JavaServiceWrapper < Formula
   desc "Simplify the deployment, launch and monitoring of Java applications"
   homepage "https://wrapper.tanukisoftware.com/"
-  url "https://download.tanukisoftware.com/wrapper/3.7.4/wrapper_3.7.4_src.tar.gz"
-  sha256 "d8c5936fb894d27701e96a5685fdbf8cf1a3d4d61c465c3abdc944361ea23905"
+  url "https://download.tanukisoftware.com/wrapper/3.7.5/wrapper_3.7.5_src.tar.gz"
+  sha256 "e0dee18ece6a77389bfba74d7b646449f76986edbd3885353428af803ea81067"
   license any_of: ["GPL-2.0-only", "GPL-3.0-only"]
 
   livecheck do
@@ -11,7 +11,7 @@ class JavaServiceWrapper < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ec4900cb56794b6b4d215401b9904415462a14db66402cba3ba46382ec2ebab"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6baf51ebd30f6dd3b8a15ea21ed89066f6fd9014f426a72c728ee0eea3f3e5c"
   end
 
   depends_on "ant" => :build
