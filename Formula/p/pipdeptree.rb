@@ -8,7 +8,7 @@ class Pipdeptree < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "955a030d4c738e069103103800bb09e1161b26d71a659999393cd4121e729abe"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc9445ed8752f46611d5b867c13e983d2da530c6b73f7c8762855756d4432b2c"
   end
 
   depends_on "meson" => :build
