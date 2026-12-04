@@ -8,7 +8,7 @@ class Locust < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b71cd07351ca49e30d6057e1fc354dcf109b3660767118892ccffc50d934dde0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6bc1414c10fbc61f38631612829fc2c65da1c7cbe21897b62242382d8406e5be"
   end
 
   depends_on "cmake" => :build # for pyzmq
