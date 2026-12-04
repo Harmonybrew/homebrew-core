@@ -11,10 +11,6 @@ class LldAT22 < Formula
     formula "llvm@22"
   end
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "59a2dfea555e7612946b6cc32a55490865e6992c9e40fd7cfdb26fab579e8552"
-  end
-
   keg_only :versioned_formula
 
   conflicts_with "ohos-sdk", because: "both install `lld` binaries" if OS.ohos?
