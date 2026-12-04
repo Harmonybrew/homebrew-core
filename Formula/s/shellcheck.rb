@@ -1,16 +1,14 @@
 class Shellcheck < Formula
   desc "Static analysis and lint tool, for (ba)sh scripts"
   homepage "https://www.shellcheck.net/"
-  url "https://github.com/koalaman/shellcheck/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "8b07554f92e4fbfc33f1539a1f475f21c6503ceae8f806efcc518b1f529f7102"
+  url "https://github.com/koalaman/shellcheck/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "613e86f171ea29e9078e0503c7a97e0059fec6f9d77f10e314d7c7aea81dac2a"
   license "GPL-3.0-or-later"
-  revision 1
   compatibility_version 1
   head "https://github.com/koalaman/shellcheck.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "19ce5d11a0cabe35e61d1d03cae9ca6ffd2fb8594a2a8225160eac973f6babab"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2eef896575fe69ebb0e9d35a555a3b3e31f47e1047bb58a43e9da0625224c5d1"
   end
 
   depends_on "cabal-install" => :build
