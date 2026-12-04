@@ -10,7 +10,7 @@ class GeminiCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "00070bf5ca908c0116691ee93c9b888e467007adcc555fc64996c2d8ae1aed54"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "05e57be7e6d0058e7a440528f6c2400973013d371e3d21caa8fc904a330b4c2a"
   end
 
   deprecate! date: "2026-06-18", because: :unsupported, replacement_cask: "antigravity-cli"
