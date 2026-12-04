@@ -45,7 +45,7 @@ class Shaderc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3136a241949529f6fcd5c0a2af6166920d22abd9dd171c77b20f7acb2c6e2134"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "93a7620aa0e05c5d852392e79c53526c0bce411e828405e6fdc2820c1c02e668"
   end
 
   head do
