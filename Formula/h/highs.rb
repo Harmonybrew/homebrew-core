@@ -1,8 +1,8 @@
 class Highs < Formula
   desc "Linear optimization software"
   homepage "https://www.maths.ed.ac.uk/hall/HiGHS/"
-  url "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.16.0.tar.gz"
-  sha256 "0fa9da512955fb08c6cca7bfb274ca12e8a0e8a12e44189bd6e0c355ce7701bc"
+  url "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.16.1.tar.gz"
+  sha256 "91c2c1ff3e062590f37fbc3e8f37d4107bae6e663fab63e1093bb3d209266a3b"
   license "MIT"
   compatibility_version 4
 
@@ -15,7 +15,7 @@ class Highs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "285713233352d240d47ba41c672a62c9c88112154d3d15482183c7ae55539a78"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef1157f6681babeeb73f66c7c0bf3e06883ec81efd3a5861ae354a46655dbfa3"
   end
 
   depends_on "cmake" => :build
