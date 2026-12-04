@@ -1,8 +1,8 @@
 class Rulesync < Formula
   desc "Unified AI rules management CLI tool"
   homepage "https://github.com/dyoshikawa/rulesync"
-  url "https://registry.npmjs.org/rulesync/-/rulesync-43.18.2.tgz"
-  sha256 "2740180b2f433a8630e15f7019d5ea06084b1bc04c63bfb4240eb8d65797add8"
+  url "https://registry.npmjs.org/rulesync/-/rulesync-43.20.0.tgz"
+  sha256 "fa77c7ebfb01aba8b7ec3a0cfb29a96f6117887e0aa6d3f5e17d355b217fac4e"
   license "MIT"
 
   bottle do
