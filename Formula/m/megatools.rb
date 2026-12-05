@@ -1,8 +1,8 @@
 class Megatools < Formula
   desc "Command-line client for Mega.co.nz"
   homepage "https://xff.cz/megatools/"
-  url "https://xff.cz/megatools/builds/megatools-1.12.2.20261116.tar.gz"
-  sha256 "2c8cfbb41eabf1ffac92f08f5b3aecb361bcfb9c02ac258769fb5e3ba2f15b84"
+  url "https://xff.cz/megatools/builds/megatools-1.12.3.20261204.tar.gz"
+  sha256 "9b3ce406c2aa2bad1dd73619cd08289e71521a71a6ffeb067c85eb525b4823cd"
   license "GPL-2.0-or-later" => { with: "cryptsetup-OpenSSL-exception" }
 
   livecheck do
