@@ -3,10 +3,9 @@ class EyeD3 < Formula
 
   desc "Work with ID3 metadata in .mp3 files"
   homepage "https://eyed3.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/ee/aa/5873b98fa5f570724a65757987c155dea68d27f0acae17da1b1ffc8cd0d2/eyed3-0.9.9.tar.gz"
-  sha256 "a8affaae19384aca66f6efef3babd705042a76e546f08e886f5f28691ac62a3b"
+  url "https://files.pythonhosted.org/packages/cf/96/4199a6fabcc16cd960d2b9ae403be2450a37b87ac700b2ed463b9c0df896/eyed3-0.9.10.tar.gz"
+  sha256 "829e92f22789259ebf91421374ae61033a03b8b2c4534d6d1b1d056059067dd1"
   license "GPL-3.0-or-later"
-  revision 1
   head "https://github.com/nicfit/eyeD3.git", branch: "0.9.x"
 
   bottle do
@@ -26,8 +25,8 @@ class EyeD3 < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/a1/d4/1fc4078c65507b51b96ca8f8c3ba19e6a61c8253c72794544580a7b6c24d/packaging-25.0.tar.gz"
-    sha256 "d443872c98d677bf60f6a1f2f8c1cb748e8fe762d2bf9d3148b5599295b0fc4f"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   def install
