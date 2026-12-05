@@ -1,11 +1,11 @@
 --- a/src/sstp-event.c
 +++ b/src/sstp-event.c
-@@ -365,7 +365,7 @@
-         /* In case we are running in a sandbox */
-         if (getuid() != 0)
-         {
--            name = rindex(ctx->sockname, '/')+1;
-+            name = strrchr(ctx->sockname, '/')+1;
-         }
+@@ -282,7 +282,7 @@
+     /* In case we are running in a sandbox (chroot to the runtime directory) */
+     if (getuid() != 0)
+     {
+-        name = rindex(sockname, '/')+1;
++        name = strrchr(sockname, '/')+1;
+     }
  
-         /* Unlink the file */
+     return unlink(name);

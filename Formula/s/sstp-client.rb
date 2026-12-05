@@ -1,8 +1,8 @@
 class SstpClient < Formula
   desc "SSTP (Microsoft's Remote Access Solution for PPP over SSL) client"
   homepage "https://gitlab.com/sstp-project/sstp-client"
-  url "https://gitlab.com/sstp-project/sstp-client/-/releases/1.0.20/downloads/dist-gzip/sstp-client-1.0.20.tar.gz"
-  sha256 "6c84b6cdcc21ebea6daeb8c5356dcdfd8681f4981a734f8485ed0b31fc30aadd"
+  url "https://gitlab.com/sstp-project/sstp-client/-/releases/1.0.21/downloads/dist-gzip/sstp-client-1.0.21.tar.gz"
+  sha256 "2011b1f1b5c65476280caff6876175678c17a7ae79fa3b92e4197570ab0b35b1"
   license "GPL-2.0-or-later"
   version_scheme 1
   head "https://gitlab.com/sstp-project/sstp-client.git", branch: "master"
@@ -14,6 +14,8 @@ class SstpClient < Formula
   depends_on "pkgconf" => :build
   depends_on "libevent"
   depends_on "openssl@4"
+
+  deny_network_access!
 
   if OS.ohos?
     # OHOS is musl-based and its <strings.h> does not declare rindex(), so use
