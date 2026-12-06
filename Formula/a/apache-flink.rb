@@ -1,12 +1,11 @@
 class ApacheFlink < Formula
   desc "Scalable batch and stream data processing"
   homepage "https://flink.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=flink/flink-2.3.0/flink-2.3.0-bin-scala_2.12.tgz"
-  mirror "https://archive.apache.org/dist/flink/flink-2.3.0/flink-2.3.0-bin-scala_2.12.tgz"
-  version "2.3.0"
-  sha256 "b52864b0c42a3638adb0895b97542a3ca820a0c3defda99eba6e45c2f8ca496a"
+  url "https://www.apache.org/dyn/closer.lua?path=flink/flink-2.3.1/flink-2.3.1-bin-scala_2.12.tgz"
+  mirror "https://archive.apache.org/dist/flink/flink-2.3.1/flink-2.3.1-bin-scala_2.12.tgz"
+  version "2.3.1"
+  sha256 "2fda2358074ce886a7d1f869aff70f2ae72e2098d497dfc844ead86cbd64402b"
   license "Apache-2.0"
-  revision 1
   head "https://github.com/apache/flink.git", branch: "master"
 
   livecheck do
@@ -15,7 +14,7 @@ class ApacheFlink < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c6281c9498e2764e38a383a4314f7d856eab14b2e12b49aa494ed712cec816e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "23cccb2ce2ce54d56d65005fb9ffad0134646beb02a66c50a9ddb54a62acf43f"
   end
 
   # Java 11, 17 (Default), and 21 are supported.
