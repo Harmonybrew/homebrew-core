@@ -1,12 +1,12 @@
 class Notcurses < Formula
   desc "Blingful character graphics/TUI library"
   homepage "https://nick-black.com/dankwiki/index.php/Notcurses"
-  url "https://github.com/dankamongmen/notcurses/archive/refs/tags/v3.0.17.tar.gz"
-  sha256 "b0fbe824984fe25b5a16770dbd00b85d44db5d09cc35bd881b95335d0db53128"
+  url "https://github.com/dankamongmen/notcurses/archive/refs/tags/v3.0.18.tar.gz"
+  sha256 "229c6ee7448019c1a4b277df2c47ec0bf3a2ea18bde4f91d96232fc9387a4ea1"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e807c16bcf68239ed264dfa58e3ac1afd47cbebe433a540d7751a180da75557"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d47a0d136995e9fc0e35464368edbccfe305ff56038fbd58cbee66e4747b014"
   end
 
   depends_on "cmake" => :build
