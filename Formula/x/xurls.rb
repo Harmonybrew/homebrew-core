@@ -1,14 +1,13 @@
 class Xurls < Formula
   desc "Extract urls from text"
   homepage "https://github.com/mvdan/xurls"
-  url "https://github.com/mvdan/xurls/archive/refs/tags/v2.6.0.tar.gz"
-  sha256 "476d92a0416fee965f928180a950691b85dbb8d11efc3dc7f795ecc106c76075"
+  url "https://github.com/mvdan/xurls/archive/refs/tags/v2.7.0.tar.gz"
+  sha256 "d28561f09f78ff632e04ef606263098ff6bc445e1e7824b77a94501baf999ffc"
   license "BSD-3-Clause"
   head "https://github.com/mvdan/xurls.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d271367ead35f06c68d3cf335d872df2eea0f0b586e08ebc26907b66876020d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f483f56e4e486bacd1dccf2966b9b3818149805cf61b1f28e522c88358a38f07"
   end
 
   depends_on "go" => :build
