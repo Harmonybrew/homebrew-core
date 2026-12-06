@@ -1,14 +1,14 @@
 class Utf8cpp < Formula
   desc "UTF-8 with C++ in a Portable Way"
   homepage "https://github.com/nemtrif/utfcpp"
-  url "https://github.com/nemtrif/utfcpp/archive/refs/tags/v5.0.0.tar.gz"
-  sha256 "42c36e1ef1307b1186996e4644f9999970e26325670b99019f3408bf0d3c952a"
+  url "https://github.com/nemtrif/utfcpp/archive/refs/tags/v5.0.1.tar.gz"
+  sha256 "e9f2bf7fa5f6a0729cbdb9084658951a05016962c223924b956b1f0f1f607942"
   license "BSL-1.0"
   version_scheme 1
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f240f35cca2b6bb5388a027736108886e219f4fa864629a89434480ad97c3a3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26e0b915d784b360fa4ab74a6b18a3d229b1a270488e3db61a11d3d677eedd85"
   end
 
   depends_on "cmake" => [:build, :test]
