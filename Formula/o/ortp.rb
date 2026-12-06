@@ -1,13 +1,13 @@
 class Ortp < Formula
   desc "Real-time transport protocol (RTP, RFC3550) library"
   homepage "https://linphone.org/"
-  url "https://gitlab.linphone.org/BC/public/linphone-sdk/-/archive/5.5.46/linphone-sdk-5.5.46.tar.bz2"
-  sha256 "fb24f44004507f29fbffc5c79379b96fd96fd753920f07b4f36cea37e5e198b8"
+  url "https://gitlab.linphone.org/BC/public/linphone-sdk/-/archive/5.5.47/linphone-sdk-5.5.47.tar.bz2"
+  sha256 "3354d5afbc90c7d1af4eae7c3524e6c4eaa437b882758e9ffd25d592eddc578f"
   license all_of: ["AGPL-3.0-or-later", "GPL-3.0-or-later"]
   head "https://gitlab.linphone.org/BC/public/linphone-sdk.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e9e2ccb5146a5efa2e2adebbd8264909810a1e4ac2a5320da32b7d1d514b451b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f8b99bd865c2b809f27a97ff0d7c7ee78f01817778afffa54d85c72d2ff0e48"
   end
 
   depends_on "cmake" => :build
