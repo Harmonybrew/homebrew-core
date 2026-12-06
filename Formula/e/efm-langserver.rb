@@ -7,8 +7,7 @@ class EfmLangserver < Formula
   head "https://github.com/mattn/efm-langserver.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "49716948519f3754a0a1fff74240ee713d0accf95e38f51838902e8dc04a5228"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a298e3656cde49122c5316e22df3bbe7c7a2b8832b6a82cd33d07030eb98816b"
   end
 
   depends_on "go" => :build
