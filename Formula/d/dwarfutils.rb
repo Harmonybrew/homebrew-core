@@ -1,8 +1,8 @@
 class Dwarfutils < Formula
   desc "Dump and produce DWARF debug information in ELF objects"
   homepage "https://www.prevanders.net/dwarf.html"
-  url "https://www.prevanders.net/libdwarf-2.3.3.tar.xz"
-  sha256 "bde13d1c49be6f2467326a6e0b3919247471455d16eefc3c6be26c7d4baca36a"
+  url "https://www.prevanders.net/libdwarf-2.3.4.tar.xz"
+  sha256 "099e338ee44e4e34817c8ecce5a88c591dc03a60abeb86f9180f0b89357821a8"
   license all_of: ["BSD-2-Clause", "LGPL-2.1-or-later", "GPL-2.0-or-later"]
   version_scheme 1
   compatibility_version 1
@@ -13,7 +13,7 @@ class Dwarfutils < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "02f1a62faa83fd4e574bfad0594cf446cbb1b886343a78ac0a81ad296ddbab75"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5cb3ba2c9d0dd6201e71b8cbcf1f063f74983a29ebd60ea3e54c39d70406a439"
   end
 
   head do
