@@ -7,7 +7,7 @@ class Felinks < Formula
   head "https://github.com/rkd77/elinks.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c8dac3dc1be3e4c4fb57a727c5f33e9c0a7b35dbda06d019ea6ad6b583e639f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4260d6a9183d66ae83279a7dcb18f87cdf2ab4edfd4c29a863fc3681c45c100"
   end
 
   depends_on "meson" => :build
