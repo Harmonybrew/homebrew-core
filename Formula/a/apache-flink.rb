@@ -14,7 +14,7 @@ class ApacheFlink < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c6281c9498e2764e38a383a4314f7d856eab14b2e12b49aa494ed712cec816e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "23cccb2ce2ce54d56d65005fb9ffad0134646beb02a66c50a9ddb54a62acf43f"
   end
 
   # Java 11, 17 (Default), and 21 are supported.
