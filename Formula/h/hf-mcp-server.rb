@@ -6,7 +6,7 @@ class HfMcpServer < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "516c5e7821d96154c83c81c9432a79015e378aaf10135d18fc80d50a36fe9909"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dacdfd448208fdb12bd13335663dd82c7e932b30ae0b2d2956ac4449bee54cb2"
   end
 
   depends_on "node"
