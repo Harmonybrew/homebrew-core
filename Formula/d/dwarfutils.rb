@@ -13,7 +13,7 @@ class Dwarfutils < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "02f1a62faa83fd4e574bfad0594cf446cbb1b886343a78ac0a81ad296ddbab75"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5cb3ba2c9d0dd6201e71b8cbcf1f063f74983a29ebd60ea3e54c39d70406a439"
   end
 
   head do
