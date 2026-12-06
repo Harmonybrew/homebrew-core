@@ -6,7 +6,7 @@ class Jhipster < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e954ac5f4b31d2d26e8c0a7f8f0ff5060ef342607c955dcacfe7d57e13c64543"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7edc0f93c8e307b9921d5b47131cbfe7149edfb653e0b7caeb4bfeb485d728df"
   end
 
   depends_on "node"
