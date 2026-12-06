@@ -7,7 +7,7 @@ class Render < Formula
   head "https://github.com/render-oss/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0256f10da8175d2bd2116cb2a7d52ac494465f956a0b3f8d2544d376a958d16"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "324f6f3cb4053506b5d0bec69e950040c5f7ed23b780912100b5a28147b74a69"
   end
 
   depends_on "go" => :build
