@@ -6,8 +6,7 @@ class Sonobuoy < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e99720677955200528de141b91a6bb7aeb141c8ead36024f9b0ede2f0c9ddbbc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "101f9d612da382d3350ac68fa920fbebe14ee3b2ba0c5172314dfb67bdf30481"
   end
 
   depends_on "go" => :build
