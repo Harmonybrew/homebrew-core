@@ -1,14 +1,13 @@
 class Parlay < Formula
   desc "Enrich SBOMs with data from third party services"
   homepage "https://github.com/snyk/parlay"
-  url "https://github.com/snyk/parlay/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "c1f9eaa073b6c958a0722b145fcea9fa3579c9b5552f3359d86f91917441253b"
+  url "https://github.com/snyk/parlay/archive/refs/tags/v0.11.1.tar.gz"
+  sha256 "6954805fc941ba59be1f50218665924f1dcb7aeae173fdbe6680cfb75fa96fba"
   license "Apache-2.0"
   head "https://github.com/snyk/parlay.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "982ba19add51505cb9f748b591046eea80464ec3ec00778fca0ff819b8e728d1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c61f8fe63cbf09ab81f24a610e8028964d8d158580623d111b5bf82935005638"
   end
 
   depends_on "go" => :build
