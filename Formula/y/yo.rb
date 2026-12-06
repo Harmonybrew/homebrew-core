@@ -7,7 +7,7 @@ class Yo < Formula
   head "https://github.com/yeoman/yo.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6eabb276d2dbf794eb6121faee668a2602d242b6d6b4f9b835c8e28a37ffad49"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e63f73bfde78ae23e9bc72d4cf499a9a0bb43fc5eb62c5315a61d4ab48379da"
   end
 
   depends_on "node"
