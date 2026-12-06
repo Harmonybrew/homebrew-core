@@ -1,12 +1,12 @@
 class Primesieve < Formula
   desc "Fast C/C++ prime number generator"
   homepage "https://github.com/kimwalisch/primesieve"
-  url "https://github.com/kimwalisch/primesieve/archive/refs/tags/v12.18.tar.gz"
-  sha256 "be8ee102fc248ef0ba8b8a39a9599ca623dfa17bbd10762b4533137db9c8f1f0"
+  url "https://github.com/kimwalisch/primesieve/archive/refs/tags/v13.0.tar.gz"
+  sha256 "e671f2925cc30efbdee3849bb6a8dacfe6b3402955e307577590091f7dbf811d"
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "320d69f2de79e762c8025017e130ea966a8308b17c2510b58e0824bd63ea0828"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8a6171613684754cb6d59f41b4dba43eb24d44544735747bdf4564e8933616d"
   end
 
   depends_on "cmake" => :build
