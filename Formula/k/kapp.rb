@@ -12,7 +12,7 @@ class Kapp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c4737b650107d03eeb13e14b35b51475c33979af4a63721ca113e5011b1ba33"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6dee99f3482ef6f50aaa6f48967bdf504d689edbefbdf206024218fe97c25490"
   end
 
   depends_on "go" => :build
