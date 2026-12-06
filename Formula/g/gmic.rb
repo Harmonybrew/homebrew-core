@@ -1,8 +1,8 @@
 class Gmic < Formula
   desc "Full-Featured Open-Source Framework for Image Processing"
   homepage "https://gmic.eu/"
-  url "https://gmic.eu/get_file.php?file=source/gmic_4.1.0.tar.gz"
-  sha256 "bf53c795c872ed8d16fa74de680c42fa5b4311f6a1bf2e62ab16714e2d81971a"
+  url "https://gmic.eu/get_file.php?file=source/gmic_4.1.1.tar.gz"
+  sha256 "75edac80b2ea682612fb59f746f27a699e63ea478a0ab4cc35548922508a53cc"
   license "CECILL-2.1"
   head "https://github.com/GreycLab/gmic.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Gmic < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f248702511e69a8f8f1ea21fbd9c23f10da883776d4eb9c05bf682581efa350"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a8bf7c249f3da77c664b67853c4afd5618b7b1dc3ee0f584c3b367b9eff836f3"
   end
 
   depends_on "cmake" => :build
