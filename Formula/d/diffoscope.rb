@@ -3,12 +3,12 @@ class Diffoscope < Formula
 
   desc "In-depth comparison of files, archives, and directories"
   homepage "https://diffoscope.org"
-  url "https://files.pythonhosted.org/packages/e7/fc/aa322d4b3d872333ddd313e2efdfb98777843f9b842a3192c1acf217f9af/diffoscope-340.tar.gz"
-  sha256 "970a7858f78a45b1333091984bb2c5a59ef6f661be9cf06c5bea758a69696bcc"
+  url "https://files.pythonhosted.org/packages/2d/3c/9580b97e8bb18c50f1698660c6fc8c6f4e320ec93194c9504b0f7cccfe33/diffoscope-341.tar.gz"
+  sha256 "36639483205251f3f2b8ff94c2dc9da25f91d009c1004d3d42b48474ebb6b2db"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3db285ab24659a7e134c1b52fc64eca1bdc09f1f11d172c314c1779b23256798"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdf76b25f595cb2ac83ef8b041db11c9b9cef7c3a174c6f607d39b0a3fe85a78"
   end
 
   depends_on "libarchive"
