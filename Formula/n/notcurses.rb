@@ -6,7 +6,7 @@ class Notcurses < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e807c16bcf68239ed264dfa58e3ac1afd47cbebe433a540d7751a180da75557"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d47a0d136995e9fc0e35464368edbccfe305ff56038fbd58cbee66e4747b014"
   end
 
   depends_on "cmake" => :build
