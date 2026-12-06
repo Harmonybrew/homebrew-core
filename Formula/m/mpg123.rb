@@ -13,8 +13,7 @@ class Mpg123 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a43e11c672a0be955c68fe86c00d713fd223a4e1ac1b29edc867314c2d3e539c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7068e188f246038d2cfc90a4fdb3116ae2a6387e90cfc57baaadef1d242c20a8"
   end
 
   deny_network_access!
