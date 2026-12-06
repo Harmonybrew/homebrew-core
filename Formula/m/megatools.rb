@@ -1,8 +1,8 @@
 class Megatools < Formula
   desc "Command-line client for Mega.co.nz"
   homepage "https://xff.cz/megatools/"
-  url "https://xff.cz/megatools/builds/megatools-1.12.2.20261116.tar.gz"
-  sha256 "2c8cfbb41eabf1ffac92f08f5b3aecb361bcfb9c02ac258769fb5e3ba2f15b84"
+  url "https://xff.cz/megatools/builds/megatools-1.12.3.20261204.tar.gz"
+  sha256 "9b3ce406c2aa2bad1dd73619cd08289e71521a71a6ffeb067c85eb525b4823cd"
   license "GPL-2.0-or-later" => { with: "cryptsetup-OpenSSL-exception" }
 
   livecheck do
@@ -11,7 +11,7 @@ class Megatools < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b790cc3565a85507412547547e12586b7038b55dfc11bd9ccc647489dfd80a8c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "42efc7107a2bdc8e25fa86bf7c7479db34aca74a045a72c2dc55ec5840d60a24"
   end
 
   depends_on "meson" => :build
