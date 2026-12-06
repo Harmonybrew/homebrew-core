@@ -8,7 +8,7 @@ class Sqlfluff < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fc2c6aab76c731fcf79fc6ecd4abc37fd78db09d6ae36787bc2f4595f591e53"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9cb521fe0e4df2d23968dd0ce54c0a572240045ca0ad5eb8dede20b2b3c6284b"
   end
 
   depends_on "libyaml"
