@@ -3,13 +3,13 @@ class Uhdm < Formula
 
   desc "Universal Hardware Data Model, modeling of the SystemVerilog Object Model"
   homepage "https://github.com/chipsalliance/UHDM"
-  url "https://github.com/chipsalliance/UHDM/archive/refs/tags/v1.93.tar.gz"
-  sha256 "1f5d3253d8b821c9b96513b02d76d4a3c8cd53d1a14749b94e00b36c46e9b06b"
+  url "https://github.com/chipsalliance/UHDM/archive/refs/tags/v1.94.tar.gz"
+  sha256 "2cf77fd1a5ca396a23a77e650ef74a0bbb21d9e90e9f2fca99e963506fa2862c"
   license "Apache-2.0"
   head "https://github.com/chipsalliance/UHDM.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cef5c57d706e7b5ecc522140c1b0c0b44684f92de83e1db9ed93f097d011baa6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86bda01e1145da27a9255cbd4dbe4b81982078cec0ad7cc5665da24d1d7860a8"
   end
 
   depends_on "cmake" => :build
