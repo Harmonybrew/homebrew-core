@@ -1,13 +1,13 @@
 class BackplaneCli < Formula
   desc "CLI for interacting with the OpenShift Backplane API"
   homepage "https://github.com/openshift/backplane-cli"
-  url "https://github.com/openshift/backplane-cli/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "d414d40975c0c1d9eb493b5b67363a867ec70b39cde611d53a5722f4f4731896"
+  url "https://github.com/openshift/backplane-cli/archive/refs/tags/v1.1.1.tar.gz"
+  sha256 "231d773fdb7d0e5d892c4108227cc388be6c84ab5fcabe9b1f10a52b231678b0"
   license "Apache-2.0"
   head "https://github.com/openshift/backplane-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "222a09fa75600d8f176206e97d07b17c6f149e9748662fedfc83eb5a43fde167"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "29f4e4f925be24ccf45803d103e8f81fc53affc19f06ebac14d3ec8c2a8e9ef3"
   end
 
   depends_on "go" => :build
