@@ -7,7 +7,7 @@ class Slackdump < Formula
   head "https://github.com/rusq/slackdump.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "022232eb660bce49feaac89414635feebd041d34c39633105e5da1807b9f31b8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d7fca603f6bfabb7b7bf8ed4838d6f91bf5ac810fbb7e044c1016e8ff21ee0a4"
   end
 
   depends_on "go" => :build
