@@ -7,8 +7,7 @@ class Mani < Formula
   head "https://github.com/alajmo/mani.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3aee5b2cf887f0d20838c33c74ce84f0d032d3291d79c024876c922f6c1e0f15"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eeff171186466f17118a67353567b0b1aa26a433f789e77fdfcc29e14dde0e26"
   end
 
   depends_on "go" => :build
