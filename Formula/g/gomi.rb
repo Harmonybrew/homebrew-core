@@ -7,7 +7,7 @@ class Gomi < Formula
   head "https://github.com/babarot/gomi.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "76fbb59e7daeb1cdf959b15a43285562170d366f9c3d7df4f0346d32a58a6b85"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1fdc4f5c5eee3c62552c1520d794ca79de64d457fd80c92e95ffe2f15557f9e8"
   end
 
   depends_on "go" => :build
