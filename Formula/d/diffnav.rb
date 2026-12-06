@@ -7,7 +7,7 @@ class Diffnav < Formula
   head "https://github.com/dlvhdr/diffnav.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c033b50966562d9c741414df5e5d1726cfa0899d1bdf4aa701547af74bbb629e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0485f6f9a28013031ae68103030402cfb91af58a392a7a187530ab85c46dde11"
   end
 
   depends_on "go" => :build
