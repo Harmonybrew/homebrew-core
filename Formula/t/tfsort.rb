@@ -7,7 +7,7 @@ class Tfsort < Formula
   head "https://github.com/AlexNabokikh/tfsort.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "db81f556acb47dc7fbc7b3c6965789826103e1246d73d271f026fa69cd216d14"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba342b15de15655ca4c2db173135ffc67cb51fd994bc499e5d5a9339c3c7f631"
   end
 
   depends_on "go" => :build
