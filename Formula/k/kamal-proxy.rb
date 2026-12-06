@@ -7,7 +7,7 @@ class KamalProxy < Formula
   head "https://github.com/basecamp/kamal-proxy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fc1f97413464d1d16d0285fccc9207e5f646550fdc5f2426683d7ffdd8e171cc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7da9f7708b8f803c5e1c5bce251be033446ad29e04e2583a81f037f9bb73cda1"
   end
 
   depends_on "go" => :build
