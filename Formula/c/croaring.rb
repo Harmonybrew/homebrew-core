@@ -8,7 +8,7 @@ class Croaring < Formula
   head "https://github.com/RoaringBitmap/CRoaring.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4b16566833857a0354fdf7bb2de677104555a1a168ace30033d4308c9bae4be"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3055ea100eaa8088602f4ccc7402d8b4c4ca891e9f0b04877423d6312c767bdf"
   end
 
   depends_on "cmake" => :build
