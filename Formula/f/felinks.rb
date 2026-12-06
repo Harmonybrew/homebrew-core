@@ -1,13 +1,13 @@
 class Felinks < Formula
   desc "Text mode browser and Gemini, NNTP, FTP, Gopher, Finger, and BitTorrent client"
   homepage "https://github.com/rkd77/elinks"
-  url "https://github.com/rkd77/elinks/releases/download/v0.20.0/elinks-0.20.0.tar.xz"
-  sha256 "75af7ba88af99ff5069ec7b4b7a3241d5920f4089764c7297cff3c8484a9e33f"
+  url "https://github.com/rkd77/elinks/releases/download/v0.20.1/elinks-0.20.1.tar.xz"
+  sha256 "5e12f62622f4817bc91e8562c73f06435997294ec7924230e873d9058e3d8800"
   license "GPL-2.0-only"
   head "https://github.com/rkd77/elinks.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c8dac3dc1be3e4c4fb57a727c5f33e9c0a7b35dbda06d019ea6ad6b583e639f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4260d6a9183d66ae83279a7dcb18f87cdf2ab4edfd4c29a863fc3681c45c100"
   end
 
   depends_on "meson" => :build
