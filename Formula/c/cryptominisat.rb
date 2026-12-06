@@ -1,8 +1,8 @@
 class Cryptominisat < Formula
   desc "Advanced SAT solver"
   homepage "https://www.msoos.org/cryptominisat5/"
-  url "https://github.com/msoos/cryptominisat/archive/refs/tags/release/v5.18.0.tar.gz"
-  sha256 "44b960a43c4eefc7f800ab5f3ec5c43f670c669e6bdec6a87b49138fedb0c34b"
+  url "https://github.com/msoos/cryptominisat/archive/refs/tags/release/v5.18.1.tar.gz"
+  sha256 "4ab7054aa1821e34badd0954fc352110bed1403de34d23066fb61321f0e5315b"
   # Everything that's needed to run/build/install/link the system is MIT licensed. This allows
   # easy distribution and running of the system everywhere.
   license "MIT"
@@ -14,7 +14,7 @@ class Cryptominisat < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5653a6ef1524825e52169a6b343e376b68827078bd7cd731089c18a275a916d4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "185b72de987edd61d079e65738e000ba89fa371d09663ea4d77d2450d9d9891b"
   end
 
   depends_on "cmake" => :build
