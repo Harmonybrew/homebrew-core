@@ -1,12 +1,12 @@
 class LettaCode < Formula
   desc "Memory-first coding agent"
   homepage "https://docs.letta.com/letta-code"
-  url "https://registry.npmjs.org/@letta-ai/letta-code/-/letta-code-0.34.80.tgz"
-  sha256 "e362dbb2b42f501c25b5909d8a88d97e1979ed8c98cb9ff79b69ceb912549d4d"
+  url "https://registry.npmjs.org/@letta-ai/letta-code/-/letta-code-0.34.86.tgz"
+  sha256 "a56d1320e8edc0e2b678004cf33ea60e6b7e70768b6866a17f696a4ac934a64d"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "09a3d34221865ff23ee1096efd6e74c8f4f420f1937817393f5b7824a9fd599c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "36733769585986c658ad1d9b3524ccb19e3b64f9e0e72864149465dc9b91dd75"
   end
 
   depends_on "pkgconf" => :build
