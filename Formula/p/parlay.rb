@@ -7,8 +7,7 @@ class Parlay < Formula
   head "https://github.com/snyk/parlay.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "982ba19add51505cb9f748b591046eea80464ec3ec00778fca0ff819b8e728d1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c61f8fe63cbf09ab81f24a610e8028964d8d158580623d111b5bf82935005638"
   end
 
   depends_on "go" => :build
