@@ -7,7 +7,7 @@ class Getparty < Formula
   head "https://github.com/vbauerster/getparty.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a1c5d7e2ace4393460eb1e2132f330888fd255951f3f67da9cb2c512525b744c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc2cb7197d9ddead9a29480a74c302c794d42f408ecbe6c73e85e593a3b4391e"
   end
 
   depends_on "go" => :build
