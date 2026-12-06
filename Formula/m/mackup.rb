@@ -9,7 +9,7 @@ class Mackup < Formula
   head "https://github.com/lra/mackup.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b5cf7cc5822050a23c7fdaf83b7b5acf3535a10a0daea4cfadd6b6691a7f3de0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c163952d2c0197ad6791a966564ce4811678d62213656fbe0d50d55370dc541"
   end
 
   depends_on "python@3.15"
