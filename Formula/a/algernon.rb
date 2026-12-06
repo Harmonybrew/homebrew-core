@@ -1,8 +1,8 @@
 class Algernon < Formula
   desc "Pure Go web server with Lua, Markdown, HTTP/2 and template support"
   homepage "https://algernon.roboticoverlords.org"
-  url "https://github.com/xyproto/algernon/archive/refs/tags/v1.18.0.tar.gz"
-  sha256 "cab6c9014601b475bb81b88181e427d471236c705eaff44e4709281ada59bd70"
+  url "https://github.com/xyproto/algernon/archive/refs/tags/v1.18.1.tar.gz"
+  sha256 "50e45432100774d2d039760dcea692c31ec327cde42650a1b50a59c890f8ed25"
   license "BSD-3-Clause"
   version_scheme 1
   head "https://github.com/xyproto/algernon.git", branch: "main"
@@ -13,7 +13,7 @@ class Algernon < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7194c3714a969d07ab7b92b4d7c487047a2954834bbc8c69daeb2530c3bbe4b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "682d465d4e3519bb87492333ddfd76ea519ca4bc4ed43f1ac99fd8d46d654a94"
   end
 
   depends_on "go" => :build
