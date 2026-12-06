@@ -7,7 +7,7 @@ class Regclient < Formula
   head "https://github.com/regclient/regclient.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c686d678f705e54629db3961915e928f0ec83cf944eedc9ccedb585e00f8058"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fcdd4928919649f10eea9679df615961712b41ec40949e08ddb6bd1625b974cd"
   end
 
   depends_on "go" => :build
