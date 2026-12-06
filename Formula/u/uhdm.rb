@@ -9,7 +9,7 @@ class Uhdm < Formula
   head "https://github.com/chipsalliance/UHDM.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cef5c57d706e7b5ecc522140c1b0c0b44684f92de83e1db9ed93f097d011baa6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "86bda01e1145da27a9255cbd4dbe4b81982078cec0ad7cc5665da24d1d7860a8"
   end
 
   depends_on "cmake" => :build
