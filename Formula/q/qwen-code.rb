@@ -6,7 +6,7 @@ class QwenCode < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "baca1a037048e8c1ba1649f3f891bee9e78d3edc2f7e07451b3ba45a3a57a34a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee30da5a879873e30b432e40e3a4f88a0d8738d037b5720f4d5a94e7488def39"
   end
 
   depends_on "node"
