@@ -1,13 +1,13 @@
 class Qpdf < Formula
   desc "Tools for and transforming and inspecting PDF files"
   homepage "https://qpdf.sourceforge.io/"
-  url "https://github.com/qpdf/qpdf/releases/download/v12.4.2/qpdf-12.4.2.tar.gz"
-  sha256 "8a58af5b6141319287c1883bec8bd1bd545b7567b7fc5e6ce5d25a1c85f36397"
+  url "https://github.com/qpdf/qpdf/releases/download/v12.4.3/qpdf-12.4.3.tar.gz"
+  sha256 "c65364f01a47bdbbe3347288fcb47974138192b780827ef815fc677429733563"
   license "Apache-2.0"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a568daf0020d5e042c389934ecf7d655efa853ece77d3d53fd2bfb7698755277"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "48765e7c161708f1024d583b533a1d5bf77da4810ac8c0c0e4fccee8144d8df4"
   end
 
   depends_on "cmake" => :build
