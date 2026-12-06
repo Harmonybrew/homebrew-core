@@ -1,8 +1,8 @@
 class Binaryen < Formula
   desc "Compiler infrastructure and toolchain library for WebAssembly"
   homepage "https://webassembly.org/"
-  url "https://github.com/WebAssembly/binaryen/archive/refs/tags/version_133.tar.gz"
-  sha256 "2f3e3d9edc56751499571da073a8a81943ca3fcbc08a945d2c619a7a1d4eb88b"
+  url "https://github.com/WebAssembly/binaryen/archive/refs/tags/version_134.tar.gz"
+  sha256 "009e0f68a5a9a688f56c78e0af1610b47cfb7439d7e2eee7791deb63c8eddbcd"
   license "Apache-2.0"
   head "https://github.com/WebAssembly/binaryen.git", branch: "main"
 
@@ -12,8 +12,7 @@ class Binaryen < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "39876bebe759879bdb17fb58468712d8dabdd6af982543471ad177ddc9a8428a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f655b4a48133c99e34baf251e750085566c8974b0754ed728749c2ecf83188a"
   end
 
   depends_on "cmake" => :build
