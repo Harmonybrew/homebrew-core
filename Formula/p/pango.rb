@@ -1,10 +1,9 @@
 class Pango < Formula
   desc "Framework for layout and rendering of i18n text"
   homepage "https://www.gtk.org/docs/architecture/pango"
-  url "https://download.gnome.org/sources/pango/1.58/pango-1.58.2.tar.xz"
-  sha256 "342385b6ca3b7c73455d7c80a13b7dbe4489e00bc3bd4c5bd6ed4dce421e374a"
+  url "https://download.gnome.org/sources/pango/1.58/pango-1.58.3.tar.xz"
+  sha256 "bab2411e28bfa926997be9846761ca67f6eb333f57d3bd6ef27fc576f9a38aac"
   license "LGPL-2.0-or-later"
-  revision 1
   compatibility_version 1
   head "https://gitlab.gnome.org/GNOME/pango.git", branch: "main"
 
@@ -17,8 +16,7 @@ class Pango < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba6c37f039fdd852c3aa9f2fad3c9c82b30692a133524f42ef1b490f44a7dd2b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e93ef81f6db2a1cc43d34d1caebc3edb15fc4727d1c3e8566c4902c349c4b289"
   end
 
   depends_on "gobject-introspection" => :build
