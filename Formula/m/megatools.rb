@@ -11,7 +11,7 @@ class Megatools < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b790cc3565a85507412547547e12586b7038b55dfc11bd9ccc647489dfd80a8c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "42efc7107a2bdc8e25fa86bf7c7479db34aca74a045a72c2dc55ec5840d60a24"
   end
 
   depends_on "meson" => :build
