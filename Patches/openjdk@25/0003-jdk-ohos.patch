@@ -1,0 +1,11 @@
+--- a/src/jdk.hotspot.agent/share/classes/sun/jvm/hotspot/utilities/PlatformInfo.java
++++ b/src/jdk.hotspot.agent/share/classes/sun/jvm/hotspot/utilities/PlatformInfo.java
+@@ -31,7 +31,7 @@
+   /* Returns "win32" if Windows; "linux" if Linux. */
+   public static String getOS() throws UnsupportedPlatformException {
+     String os = System.getProperty("os.name");
+-    if (os.equals("Linux")) {
++    if (os.equals("Linux") || os.equals("HarmonyOS")) {
+       return "linux";
+     } else if (os.equals("FreeBSD")) {
+       return "bsd";

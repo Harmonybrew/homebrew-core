@@ -12,7 +12,8 @@ class OpenjdkAT25 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "045a5b0633bc57c0dcaed1aca2a738918dd4824b1645ebebe1d73b1a4da92338"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b32b3dec7ce2a89555057a4c1767b804afd993c4f3d7f70b97ebe618d028c306"
   end
 
   keg_only :versioned_formula
@@ -83,7 +84,15 @@ class OpenjdkAT25 < Formula
   if OS.ohos?
     # OHOS support patch (musl/OHOS configure and build fixes).
     patch do
-      file "Patches/openjdk@25/0001-support-ohos.patch"
+      file "Patches/openjdk@25/0001-platform-ohos.patch"
+    end
+
+    patch do
+      file "Patches/openjdk@25/0002-hotspot-ohos.patch"
+    end
+
+    patch do
+      file "Patches/openjdk@25/0003-jdk-ohos.patch"
     end
 
     # The OHOS musl linker ignores a bare RTLD_GLOBAL at dlopen time: a library
@@ -92,7 +101,7 @@ class OpenjdkAT25 < Formula
     # it to keep the JVM's symbols visible to native libraries dlopened later,
     # as they are on Linux.
     patch do
-      file "Patches/openjdk@25/0002-mark-libjvm-global.patch"
+      file "Patches/openjdk@25/0004-mark-libjvm-global.patch"
     end
 
     # Same rule for the AWT toolkit library: libawt.so dlopens
@@ -101,7 +110,7 @@ class OpenjdkAT25 < Formula
     # resolve AWTFreeFont. Without DF_1_GLOBAL the toolkit library stays
     # invisible and headless AWT fails to initialize.
     patch do
-      file "Patches/openjdk@25/0003-mark-libawt-headless-global.patch"
+      file "Patches/openjdk@25/0005-mark-libawt-headless-global.patch"
     end
   end
 
@@ -145,7 +154,7 @@ class OpenjdkAT25 < Formula
       args += %W[
         --enable-headless-only=yes
         --with-toolchain-type=clang
-        --host=aarch64-unknown-linux-musl
+        --host=aarch64-unknown-linux-ohos
       ]
     end
 
@@ -153,6 +162,9 @@ class OpenjdkAT25 < Formula
       -Wl,-rpath,#{loader_path.gsub("$", "\\$$")}
       -Wl,-rpath,#{loader_path.gsub("$", "\\$$")}/server
     ]
+    if OS.ohos?
+      ldflags << "-Wl,-rpath,#{loader_path.gsub("$", "\\$$")}/../lib"
+    end
     args += if OS.mac?
       ldflags << "-headerpad_max_install_names"
 
@@ -178,6 +190,11 @@ class OpenjdkAT25 < Formula
     system "bash", "configure", *args
 
     ENV["MAKEFLAGS"] = "JOBS=#{ENV.make_jobs}"
+    if OS.ohos?
+      buildjdk_lib = buildpath/"build/linux-aarch64-server-release/buildjdk/jdk/lib"
+      ENV.prepend_path "LD_LIBRARY_PATH", buildjdk_lib
+      ENV.prepend_path "LD_LIBRARY_PATH", buildjdk_lib/"server"
+    end
     system "make", "images"
 
     jdk = libexec
