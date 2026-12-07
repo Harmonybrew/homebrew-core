@@ -1,0 +1,155 @@
+diff --git a/make/autoconf/build-aux/config.sub b/make/autoconf/build-aux/config.sub
+index 0a6f3627b..1f8fb6ea6 100644
+--- a/make/autoconf/build-aux/config.sub
++++ b/make/autoconf/build-aux/config.sub
+@@ -35,6 +35,12 @@ if echo $* | grep pc-wsl >/dev/null ; then
+     exit
+ fi
+ 
++# Allow OpenHarmony. The bundled autoconf copy predates the ohos environment.
++if echo $* | grep -E -- '(^|-)ohos(-|$)' >/dev/null ; then
++    echo $*
++    exit
++fi
++
+ while test $# -gt 0 ; do
+     case $1 in
+         -- )   # Stop option processing
+diff --git a/make/autoconf/flags-cflags.m4 b/make/autoconf/flags-cflags.m4
+index 423654cd5..00fd0dc1e 100644
+--- a/make/autoconf/flags-cflags.m4
++++ b/make/autoconf/flags-cflags.m4
+@@ -645,6 +650,10 @@ AC_DEFUN([FLAGS_SETUP_CFLAGS_HELPER],
+     OS_CFLAGS="$OS_CFLAGS -DMUSL_LIBC"
+   fi
+ 
++  if test "x$OPENJDK_TARGET_ABI" = xohos; then
++    OS_CFLAGS="$OS_CFLAGS -fno-emulated-tls"
++  fi
++
+   # Where does this really belong??
+   if test "x$TOOLCHAIN_TYPE" = xgcc || test "x$TOOLCHAIN_TYPE" = xclang; then
+     PICFLAG="-fPIC"
+diff --git a/make/autoconf/lib-std.m4 b/make/autoconf/lib-std.m4
+index e470cdbe6..8c3999150 100644
+--- a/make/autoconf/lib-std.m4
++++ b/make/autoconf/lib-std.m4
+@@ -48,6 +48,9 @@ AC_DEFUN_ONCE([LIB_SETUP_STD_LIBS],
+     # Test if stdc++ can be linked statically.
+     AC_MSG_CHECKING([if static link of stdc++ is possible])
+     STATIC_STDCXX_FLAGS="-static-libstdc++ -static-libgcc"
++    if test "x$OPENJDK_TARGET_ABI" = xohos; then
++      STATIC_STDCXX_FLAGS=""
++    fi
+     AC_LANG_PUSH(C++)
+     OLD_LIBS="$LIBS"
+     LIBS="$STATIC_STDCXX_FLAGS"
+diff --git a/make/autoconf/libraries.m4 b/make/autoconf/libraries.m4
+index 5daacdc1c..022fca91a 100644
+--- a/make/autoconf/libraries.m4
++++ b/make/autoconf/libraries.m4
+@@ -62,8 +62,8 @@ AC_DEFUN_ONCE([LIB_DETERMINE_DEPENDENCIES],
+   fi
+ 
+   # Check if cups is needed
+-  if test "x$OPENJDK_TARGET_OS" = xwindows; then
+-    # Windows have a separate print system
++  if test "x$OPENJDK_TARGET_OS" = xwindows || test "x$OPENJDK_TARGET_ABI" = xohos; then
++    # Windows has a separate print system; OHOS is headless.
+     NEEDS_LIB_CUPS=false
+   else
+     NEEDS_LIB_CUPS=true
+@@ -75,7 +75,7 @@ AC_DEFUN_ONCE([LIB_DETERMINE_DEPENDENCIES],
+   fi
+ 
+   # Check if alsa is needed
+-  if test "x$OPENJDK_TARGET_OS" = xlinux; then
++  if test "x$OPENJDK_TARGET_OS" = xlinux && test "x$OPENJDK_TARGET_ABI" != xohos; then
+     NEEDS_LIB_ALSA=true
+   else
+     NEEDS_LIB_ALSA=false
+diff --git a/make/autoconf/platform.m4 b/make/autoconf/platform.m4
+index 90d5d7956..2d599761b 100644
+--- a/make/autoconf/platform.m4
++++ b/make/autoconf/platform.m4
+@@ -238,6 +238,9 @@ AC_DEFUN([PLATFORM_EXTRACT_VARS_FROM_OS],
+ AC_DEFUN([PLATFORM_EXTRACT_VARS_FROM_LIBC],
+ [
+   case "$1" in
++    *linux*-ohos)
++      VAR_LIBC=musl
++      ;;
+     *linux*-musl)
+       VAR_LIBC=musl
+       ;;
+@@ -256,6 +259,9 @@ AC_DEFUN([PLATFORM_EXTRACT_VARS_FROM_LIBC],
+ AC_DEFUN([PLATFORM_EXTRACT_VARS_FROM_ABI],
+ [
+   case "$1" in
++    *linux*-ohos)
++      VAR_ABI=ohos
++      ;;
+     *linux*-musl)
+       VAR_ABI=musl
+       ;;
+diff --git a/make/autoconf/spec.gmk.template b/make/autoconf/spec.gmk.template
+index ecfd5dd0a..5f6a9a39e 100644
+--- a/make/autoconf/spec.gmk.template
++++ b/make/autoconf/spec.gmk.template
+@@ -89,6 +89,7 @@ OPENJDK_TARGET_CPU_BITS := @OPENJDK_TARGET_CPU_BITS@
+ OPENJDK_TARGET_CPU_ENDIAN := @OPENJDK_TARGET_CPU_ENDIAN@
+ 
+ OPENJDK_TARGET_LIBC := @OPENJDK_TARGET_LIBC@
++OPENJDK_TARGET_ABI := @OPENJDK_TARGET_ABI@
+ 
+ COMPILE_TYPE := @COMPILE_TYPE@
+ 
+diff --git a/make/autoconf/toolchain.m4 b/make/autoconf/toolchain.m4
+index 8a08e86d5..5a4475dff 100644
+--- a/make/autoconf/toolchain.m4
++++ b/make/autoconf/toolchain.m4
+@@ -864,6 +864,9 @@ AC_DEFUN_ONCE([TOOLCHAIN_SETUP_BUILD_COMPILERS],
+       if test "x$OPENJDK_BUILD_OS" = xmacosx; then
+         UTIL_REQUIRE_PROGS(BUILD_CC, clang)
+         UTIL_REQUIRE_PROGS(BUILD_CXX, clang++)
++      elif test "x$OPENJDK_TARGET_ABI" = xohos; then
++        UTIL_REQUIRE_PROGS(BUILD_CC, clang cc gcc)
++        UTIL_REQUIRE_PROGS(BUILD_CXX, clang++ CC g++)
+       else
+         UTIL_REQUIRE_PROGS(BUILD_CC, cc gcc)
+         UTIL_REQUIRE_PROGS(BUILD_CXX, CC g++)
+diff --git a/make/modules/java.desktop/Lib.gmk b/make/modules/java.desktop/Lib.gmk
+index 830e0553c..fa72d4cc3 100644
+--- a/make/modules/java.desktop/Lib.gmk
++++ b/make/modules/java.desktop/Lib.gmk
+@@ -37,6 +37,7 @@ $(call FillFindCache, $(wildcard $(TOPDIR)/src/java.desktop/*/native))
+ include lib/AwtLibraries.gmk
+ include lib/ClientLibraries.gmk
+ 
++ifneq ($(OPENJDK_TARGET_ABI), ohos)
+ ifeq ($(call isTargetOs, aix), false)
+   ##############################################################################
+   # Build libjsound
+@@ -81,6 +82,7 @@ ifeq ($(call isTargetOs, aix), false)
+ 
+   TARGETS += $(BUILD_LIBJSOUND)
+ endif
++endif
+ 
+ ifeq ($(call isTargetOs, macosx), true)
+   ##############################################################################
+diff --git a/make/modules/java.desktop/lib/AwtLibraries.gmk b/make/modules/java.desktop/lib/AwtLibraries.gmk
+index 887dfab01..6753c8f1c 100644
+--- a/make/modules/java.desktop/lib/AwtLibraries.gmk
++++ b/make/modules/java.desktop/lib/AwtLibraries.gmk
+@@ -181,6 +181,10 @@ ifeq ($(call isTargetOs, windows macosx), false)
+       X11SurfaceData.c \
+       #
+ 
++  ifeq ($(OPENJDK_TARGET_ABI), ohos)
++    LIBAWT_HEADLESS_EXCLUDE_FILES += CUPSfuncs.c
++  endif
++
+   LIBAWT_HEADLESS_EXTRA_HEADER_DIRS := \
+       $(LIBAWT_DEFAULT_HEADER_DIRS) \
+       common/awt/debug \
