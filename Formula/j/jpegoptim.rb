@@ -7,7 +7,7 @@ class Jpegoptim < Formula
   head "https://github.com/tjko/jpegoptim.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "79f1c098a3162319d383305f10daf2a2aec1747000f680b110211e2e64713459"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c9b8d5a805a44bea049ec22fe2be620bdd8cd1c127e3e3e1608ca067e7e476f8"
   end
 
   depends_on "jpeg-turbo"
