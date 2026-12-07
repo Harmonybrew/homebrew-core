@@ -1,0 +1,33 @@
+--- a/src/java.base/unix/classes/java/lang/ProcessImpl.java
++++ b/src/java.base/unix/classes/java/lang/ProcessImpl.java
+@@ -132,7 +132,7 @@
+         static Platform get() {
+             String osName = GetPropertyAction.privilegedGetProperty("os.name");
+ 
+-            if (osName.equals("Linux")) { return LINUX; }
++            if (osName.equals("Linux") || osName.equals("HarmonyOS")) { return LINUX; }
+             if (osName.contains("OS X")) { return BSD; }
+             if (osName.equals("AIX")) { return AIX; }
+ 
+--- a/src/java.desktop/share/classes/sun/awt/OSInfo.java
++++ b/src/java.desktop/share/classes/sun/awt/OSInfo.java
+@@ -95,7 +95,7 @@
+                 return WINDOWS;
+             }
+ 
+-            if (osName.contains("Linux")) {
++            if (osName.contains("Linux") || osName.contains("HarmonyOS")) {
+                 return LINUX;
+             }
+ 
+--- a/src/java.desktop/share/classes/sun/font/FontUtilities.java
++++ b/src/java.desktop/share/classes/sun/font/FontUtilities.java
+@@ -66,7 +66,7 @@
+             public Object run() {
+                 String osName = System.getProperty("os.name", "unknownOS");
+ 
+-                isLinux = osName.startsWith("Linux");
++                isLinux = osName.startsWith("Linux") || osName.startsWith("HarmonyOS");
+ 
+                 isMacOSX = osName.contains("OS X"); // TODO: MacOSX
+                 if (isMacOSX) {
