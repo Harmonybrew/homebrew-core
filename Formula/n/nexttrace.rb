@@ -14,7 +14,7 @@ class Nexttrace < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "00fe61e6f43d4f1eed47149df6aa892416c15814b6cdd55217238be479a272cf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc6c32184867421054f979e1958203f54052cce060477ab7587f3d78922deb00"
   end
 
   depends_on "go" => :build
