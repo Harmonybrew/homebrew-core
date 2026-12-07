@@ -1,8 +1,8 @@
 class Hadolint < Formula
   desc "Smarter Dockerfile linter to validate best practices"
   homepage "https://github.com/hadolint/hadolint"
-  url "https://github.com/hadolint/hadolint/archive/refs/tags/v2.15.1.tar.gz"
-  sha256 "52fbc1c8a4558f89e3b0c9d905e62016cf58ae842f9fa3ac93c56bb45f8c9ddb"
+  url "https://github.com/hadolint/hadolint/archive/refs/tags/v2.16.1.tar.gz"
+  sha256 "108a295a4fc9f73f3422abb6c53084503e22a97932538f6c35302c0a9b6e121b"
   license "GPL-3.0-only"
 
   bottle do
