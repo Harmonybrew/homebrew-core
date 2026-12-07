@@ -6,8 +6,7 @@ class BibtexTidy < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff5cfc2d20784ccbf5d8fb778f184f35da8741a140718cdec509c46eb41e241f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d94e3c5559fb9069b04b8d917920abca2d238ea31a029adf946ebf3ded746b0"
   end
 
   depends_on "node"
