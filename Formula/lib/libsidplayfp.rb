@@ -11,7 +11,7 @@ class Libsidplayfp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "15f85ef39bf48b4511038c7f0a2a7cac264a72ee9c0e61f44b4303f7a459992e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "29cc7b9d46e562d5058be38a6a3426d47a7ec6aaa69a9800b3556851c51e5ecc"
   end
 
   head do
