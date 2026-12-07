@@ -1,13 +1,13 @@
 class Carapace < Formula
   desc "Multi-shell multi-command argument completer"
   homepage "https://carapace.sh"
-  url "https://github.com/carapace-sh/carapace-bin/archive/refs/tags/v1.8.5.tar.gz"
-  sha256 "e301baf4c1921d22da98e01813dadb7c1c6db435120c3e9db5b4e209e307d5dd"
+  url "https://github.com/carapace-sh/carapace-bin/archive/refs/tags/v1.8.6.tar.gz"
+  sha256 "0bdaf311fdabb40795a32941100d8442a63ac7a90be7a545fb2105c0c52f246d"
   license "MIT"
   head "https://github.com/carapace-sh/carapace-bin.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3f301957c1d78cb9625d5da8370269fdd7a4e92cfc0b92487c01bdd05d7dcf2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dff701c613b1c8399c2fb87183108becda30f152cbafcea988d599a481d9edfa"
   end
 
   depends_on "go" => :build
