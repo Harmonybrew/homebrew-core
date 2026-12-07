@@ -11,6 +11,11 @@ class OpenjdkAT21 < Formula
     regex(/^jdk[._-]v?(21(?:\.\d+)*)-ga$/i)
   end
 
+  bottle do
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "01b33bfbc32730c0eb6d8bf372d0d2bb8e9dd60c7641a7cbbf2580492042c3f5"
+  end
+
   keg_only :versioned_formula
 
   deprecate! date: "2028-09-30", because: :unmaintained
