@@ -2,14 +2,13 @@ class Genometools < Formula
   desc "Versatile open source genome analysis software"
   homepage "https://genometools.org/"
   # genometools does not have source code on par with their binary dist on their website
-  url "https://github.com/genometools/genometools/archive/refs/tags/v1.6.6.tar.gz"
-  sha256 "cc5d92c44708a4566a07650bbe7e9009fb602262548427814c04d3a7043d26e9"
+  url "https://github.com/genometools/genometools/archive/refs/tags/v1.6.7.tar.gz"
+  sha256 "30bca6111dc6f2d3c4bf334419aa31c0a24e5b83db0fb09ab74c6021bb848314"
   license "ISC"
   head "https://github.com/genometools/genometools.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "41c7ef85a7ba4d2fbdeb2ecd6db215f8b3e14177e1c896c776cb0cc2f7cbd53d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8faf1ebc5061018d38098ab8795364df8fb37289c88b4a31e739b31f8cfc27b3"
   end
 
   depends_on "pkgconf" => :build
