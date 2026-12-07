@@ -1,0 +1,239 @@
+--- a/src/hotspot/cpu/aarch64/vm_version_aarch64.cpp
++++ b/src/hotspot/cpu/aarch64/vm_version_aarch64.cpp
+@@ -463,11 +463,15 @@
+ 
+   if (VM_Version::supports_sve2()) {
+     if (FLAG_IS_DEFAULT(UseSVE)) {
++#ifndef __OHOS__
+       FLAG_SET_DEFAULT(UseSVE, 2);
++#endif
+     }
+   } else if (VM_Version::supports_sve()) {
+     if (FLAG_IS_DEFAULT(UseSVE)) {
++#ifndef __OHOS__
+       FLAG_SET_DEFAULT(UseSVE, 1);
++#endif
+     } else if (UseSVE > 1) {
+       warning("SVE2 specified, but not supported on current CPU. Using SVE.");
+       FLAG_SET_DEFAULT(UseSVE, 1);
+--- a/src/hotspot/os/linux/os_linux.cpp
++++ b/src/hotspot/os/linux/os_linux.cpp
+@@ -137,7 +137,7 @@
+ 
+ #define MAX_PATH    (2 * K)
+ 
+-#ifdef MUSL_LIBC
++#if defined(MUSL_LIBC) && !defined(__OHOS__)
+ // dlvsym is not a part of POSIX
+ // and musl libc doesn't implement it.
+ static void *dlvsym(void *handle,
+@@ -2010,7 +2010,12 @@
+   const char* l_path = nullptr;
+   assert(lib != nullptr, "dll_path parameter must not be null");
+ 
++#ifdef __OHOS__
++  // dlinfo(RTLD_DI_LINKMAP) is unavailable in OpenHarmony libc.
++  int res_dli = -1;
++#else
+   int res_dli = ::dlinfo(lib, RTLD_DI_LINKMAP, &lmap);
++#endif
+   if (res_dli == 0) {
+     l_path = lmap->l_name;
+   }
+@@ -3329,17 +3334,25 @@
+ // Handle request to load libnuma symbol version 1.1 (API v1). If it fails
+ // load symbol from base version instead.
+ void* os::Linux::libnuma_dlsym(void* handle, const char *name) {
++#ifdef __OHOS__
++  return dlsym(handle, name);
++#else
+   void *f = dlvsym(handle, name, "libnuma_1.1");
+   if (f == nullptr) {
+     f = dlsym(handle, name);
+   }
+   return f;
++#endif
+ }
+ 
+ // Handle request to load libnuma symbol version 1.2 (API v2) only.
+ // Return null if the symbol is not defined in this particular version.
+ void* os::Linux::libnuma_v2_dlsym(void* handle, const char* name) {
++#ifdef __OHOS__
++  return dlsym(handle, name);
++#else
+   return dlvsym(handle, name, "libnuma_1.2");
++#endif
+ }
+ 
+ // Check numa dependent syscalls
+@@ -4826,6 +4839,12 @@
+   // initialize thread priority policy
+   prio_init();
+ 
++#ifdef __OHOS__
++  if (FLAG_IS_DEFAULT(StartAttachListener)) {
++    FLAG_SET_DEFAULT(StartAttachListener, true);
++  }
++#endif
++
+   if (!FLAG_IS_DEFAULT(AllocateHeapAt)) {
+     set_coredump_filter(DAX_SHARED_BIT);
+   }
+--- a/src/hotspot/os/posix/os_posix.cpp
++++ b/src/hotspot/os/posix/os_posix.cpp
+@@ -566,6 +566,7 @@
+ // unfortunately it does not work on macOS and Linux because the utx chain has no entry
+ // for reboot at least on my test machines
+ void os::Posix::print_uptime_info(outputStream* st) {
++#ifndef __OHOS__
+   int bootsec = -1;
+   time_t currsec = time(nullptr);
+   struct utmpx* ent;
+@@ -580,6 +581,7 @@
+   if (bootsec != -1) {
+     os::print_dhm(st, "OS uptime:", currsec-bootsec);
+   }
++#endif
+ }
+ 
+ static void print_rlimit(outputStream* st, const char* msg,
+--- a/src/hotspot/os/posix/perfMemory_posix.cpp
++++ b/src/hotspot/os/posix/perfMemory_posix.cpp
+@@ -134,18 +134,22 @@
+ // return the user specific temporary directory name.
+ // the caller is expected to free the allocated memory.
+ //
+-#define TMP_BUFFER_LEN (4+22)
++#ifdef __OHOS__
++static constexpr const char* OHOS_DEFAULT_USER = "100";
++#endif
+ static char* get_user_tmp_dir(const char* user, int vmid, int nspid) {
+   char* tmpdir = (char *)os::get_temp_directory();
+ #if defined(LINUX)
+   // On linux, if containerized process, get dirname of
+   // /proc/{vmid}/root/tmp/{PERFDATA_NAME_user}
+   // otherwise /tmp/{PERFDATA_NAME_user}
+-  char buffer[TMP_BUFFER_LEN];
++  char buffer[MAXPATHLEN + 1];
++#ifndef __OHOS__
+   assert(strlen(tmpdir) == 4, "No longer using /tmp - update buffer size");
++#endif
+ 
+   if (nspid != -1) {
+-    jio_snprintf(buffer, TMP_BUFFER_LEN, "/proc/%d/root%s", vmid, tmpdir);
++    jio_snprintf(buffer, sizeof(buffer), "/proc/%d/root%s", vmid, tmpdir);
+     tmpdir = buffer;
+   }
+ #endif
+@@ -437,7 +441,16 @@
+ // the caller is expected to free the allocated memory.
+ //
+ static char* get_user_name(uid_t uid) {
+-
++#ifdef __OHOS__
++  const char* user = getenv("USER");
++  if (user == nullptr || user[0] == '\0') {
++    // OpenHarmony service users commonly default to the numeric account name "100".
++    user = OHOS_DEFAULT_USER;
++  }
++  char* user_name = NEW_C_HEAP_ARRAY(char, strlen(user) + 1, mtInternal);
++  strcpy(user_name, user);
++  return user_name;
++#else
+   struct passwd pwent;
+ 
+   // Determine the max pwbuf size from sysconf, and hardcode
+@@ -486,6 +499,7 @@
+ 
+   FREE_C_HEAP_ARRAY(char, pwbuf);
+   return user_name;
++#endif
+ }
+ 
+ // return the name of the user that owns the process identified by vmid.
+@@ -517,7 +531,9 @@
+   char* tmpdirname = (char *)os::get_temp_directory();
+ #if defined(LINUX)
+   char buffer[MAXPATHLEN + 1];
++#ifndef __OHOS__
+   assert(strlen(tmpdirname) == 4, "No longer using /tmp - update buffer size");
++#endif
+ 
+   // On Linux, if nspid != -1, look in /proc/{vmid}/root/tmp for directories
+   // containing nspid, otherwise just look for vmid in /tmp.
+@@ -638,6 +654,13 @@
+ // return the name of the user that owns the JVM indicated by the given vmid.
+ //
+ static char* get_user_name(int vmid, int *nspid, TRAPS) {
++#ifdef __OHOS__
++  char *result = get_user_name((uid_t)geteuid());
++  if (result == nullptr) {
++    result = get_user_name_slow(vmid, *nspid, CHECK_NULL);
++  }
++  return result;
++#else
+   char *result = get_user_name_slow(vmid, *nspid, CHECK_NULL);
+ 
+ #if defined(LINUX)
+@@ -650,6 +673,7 @@
+   }
+ #endif
+   return result;
++#endif
+ }
+ 
+ // return the file name of the backing store file for the named
+--- a/src/hotspot/share/gc/shenandoah/shenandoahArguments.cpp
++++ b/src/hotspot/share/gc/shenandoah/shenandoahArguments.cpp
+@@ -70,9 +70,11 @@
+ 
+   // Enable NUMA by default. While Shenandoah is not NUMA-aware, enabling NUMA makes
+   // storage allocation code NUMA-aware.
++#ifndef __OHOS__
+   if (FLAG_IS_DEFAULT(UseNUMA)) {
+     FLAG_SET_DEFAULT(UseNUMA, true);
+   }
++#endif
+ 
+   // We use this as the time period for tracking minimum mutator utilization (MMU).
+   // In generational mode, the MMU is used as a signal to adjust the size of the
+--- a/src/hotspot/share/gc/z/zArguments.cpp
++++ b/src/hotspot/share/gc/z/zArguments.cpp
+@@ -124,9 +124,11 @@
+   // NUMA settings
+   if (FLAG_IS_DEFAULT(ZFakeNUMA)) {
+     // Enable NUMA by default
++#ifndef __OHOS__
+     if (FLAG_IS_DEFAULT(UseNUMA)) {
+       FLAG_SET_DEFAULT(UseNUMA, true);
+     }
++#endif
+   } else {
+     if (UseNUMA) {
+       if (!FLAG_IS_DEFAULT(UseNUMA)) {
+--- a/src/hotspot/share/jfr/periodic/sampling/jfrCPUTimeThreadSampler.cpp
++++ b/src/hotspot/share/jfr/periodic/sampling/jfrCPUTimeThreadSampler.cpp
+@@ -672,7 +672,11 @@
+ 
+ bool JfrCPUSamplerThread::create_timer_for_thread(JavaThread* thread, timer_t& timerid) {
+   struct sigevent sev;
++#ifdef __OHOS__
++  sev.sigev_notify = 4;
++#else
+   sev.sigev_notify = SIGEV_THREAD_ID;
++#endif
+   sev.sigev_signo = SIG;
+   sev.sigev_value.sival_ptr = nullptr;
+   ((int*)&sev.sigev_notify)[1] = thread->osthread()->thread_id();
+--- a/src/hotspot/share/runtime/globals.hpp
++++ b/src/hotspot/share/runtime/globals.hpp
+@@ -1986,6 +1986,9 @@
+           "(default) disables native heap trimming.")                       \
+           range(0, UINT_MAX)                                                \
+                                                                             \
++  product(bool, DisableDFXSignalHandler, true,                              \
++          "Disable DFX_SigchainHandler and use JVM's signalHandler only")   \
++                                                                            \
+   develop(bool, SimulateFullAddressSpace, false,                            \
+           "Simulates a very populated, fragmented address space; no "       \
+           "targeted reservations will succeed.")                            \
