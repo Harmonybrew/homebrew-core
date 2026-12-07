@@ -1,8 +1,8 @@
 class Libffi < Formula
   desc "Portable Foreign Function Interface library"
   homepage "https://sourceware.org/libffi/"
-  url "https://github.com/libffi/libffi/releases/download/v3.8.2/libffi-3.8.2.tar.gz"
-  sha256 "a699fda2b090c4b46cb79cf60c4dacfce480eb05742c0de66acf3af174a47f92"
+  url "https://github.com/libffi/libffi/releases/download/v3.8.3/libffi-3.8.3.tar.gz"
+  sha256 "ec4eced49619165c5a18a66b00a0a501250e74eb1b0e7b6547c8beabf95a98e2"
   license "MIT"
   compatibility_version 1
 
@@ -25,15 +25,6 @@ class Libffi < Formula
   keg_only :provided_by_macos
 
   deny_network_access!
-
-  if OS.ohos?
-    # OHOS sandbox/HMDFS hides real library paths in /proc/self/maps, so static
-    # trampolines cannot re-open libffi and fall back to W^X-blocked dynamic
-    # codegen; resolve the load path via dladdr() instead.
-    patch do
-      file "Patches/libffi/0001-fix-tramp-path-resolution-for-ohos-sandbox.patch"
-    end
-  end
 
   def install
     system "./autogen.sh" if build.head?
