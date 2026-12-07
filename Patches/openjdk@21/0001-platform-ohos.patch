@@ -1,0 +1,144 @@
+--- a/make/autoconf/build-aux/config.sub
++++ b/make/autoconf/build-aux/config.sub
+@@ -35,6 +35,12 @@
+     exit
+ fi
+ 
++# Allow OpenHarmony. The bundled autoconf copy predates the ohos environment.
++if echo $* | grep -E -- '(^|-)ohos(-|$)' >/dev/null ; then
++    echo $*
++    exit
++fi
++
+ while test $# -gt 0 ; do
+     case $1 in
+         -- )   # Stop option processing
+--- a/make/autoconf/flags-cflags.m4
++++ b/make/autoconf/flags-cflags.m4
+@@ -341,7 +341,7 @@
+       DISABLE_FORTIFY_CFLAGS="-U_FORTIFY_SOURCE"
+       # ASan doesn't work well with _FORTIFY_SOURCE
+       # See https://github.com/google/sanitizers/wiki/AddressSanitizer#faq
+-      if test "x$ASAN_ENABLED" = xyes; then
++      if test "x$ASAN_ENABLED" = xohos; then
+         ENABLE_FORTIFY_CFLAGS="${DISABLE_FORTIFY_CFLAGS}"
+       else
+         ENABLE_FORTIFY_CFLAGS="-D_FORTIFY_SOURCE=2"
+@@ -599,7 +599,11 @@
+     # Restrict the debug information created by Clang to avoid
+     # too big object files and speed the build up a little bit
+     # (see http://llvm.org/bugs/show_bug.cgi?id=7554)
+-    TOOLCHAIN_CFLAGS_JVM="$TOOLCHAIN_CFLAGS_JVM -flimit-debug-info"
++    if test "x$OPENJDK_TARGET_ABI" = xohos; then
++      TOOLCHAIN_CFLAGS_JVM="$TOOLCHAIN_CFLAGS_JVM -flimit-debug-info -fno-emulated-tls"
++    else
++      TOOLCHAIN_CFLAGS_JVM="$TOOLCHAIN_CFLAGS_JVM -flimit-debug-info"
++    fi
+ 
+     # In principle the stack alignment below is cpu- and ABI-dependent and
+     # should agree with values of StackAlignmentInBytes in various
+--- a/make/autoconf/lib-std.m4
++++ b/make/autoconf/lib-std.m4
+@@ -47,7 +47,11 @@
+   if test "x$OPENJDK_TARGET_OS" = xlinux; then
+     # Test if stdc++ can be linked statically.
+     AC_MSG_CHECKING([if static link of stdc++ is possible])
+-    STATIC_STDCXX_FLAGS="-static-libstdc++ -static-libgcc"
++    if test "x$OPENJDK_TARGET_ABI" = xohos; then
++      STATIC_STDCXX_FLAGS=""
++    else
++      STATIC_STDCXX_FLAGS="-static-libstdc++ -static-libgcc"
++    fi
+     AC_LANG_PUSH(C++)
+     OLD_LIBS="$LIBS"
+     LIBS="$STATIC_STDCXX_FLAGS"
+--- a/make/autoconf/platform.m4
++++ b/make/autoconf/platform.m4
+@@ -238,6 +238,9 @@
+ AC_DEFUN([PLATFORM_EXTRACT_VARS_FROM_LIBC],
+ [
+   case "$1" in
++    *linux*-ohos)
++      VAR_LIBC=musl
++      ;;
+     *linux*-musl)
+       VAR_LIBC=musl
+       ;;
+@@ -256,6 +259,9 @@
+ AC_DEFUN([PLATFORM_EXTRACT_VARS_FROM_ABI],
+ [
+   case "$1" in
++    *linux*-ohos)
++      VAR_ABI=ohos
++      ;;
+     *linux*-musl)
+       VAR_ABI=musl
+       ;;
+--- a/make/autoconf/toolchain.m4
++++ b/make/autoconf/toolchain.m4
+@@ -416,7 +416,12 @@
+       AC_MSG_NOTICE([The $COMPILER_NAME compiler (located as $COMPILER) does not seem to be the required $TOOLCHAIN_TYPE compiler.])
+       AC_MSG_NOTICE([The result from running with -qversion was: "$COMPILER_VERSION_OUTPUT"])
+       AC_MSG_NOTICE([The result from running with --version was: "$ALT_VERSION_OUTPUT"])
+-      AC_MSG_ERROR([A $TOOLCHAIN_TYPE compiler is required. Try setting --with-tools-dir.])
++      if test "x$OPENJDK_TARGET_ABI" = xohos; then
++        # OpenHarmony toolchains may use non-standard version banners.
++        AC_MSG_NOTICE([A $TOOLCHAIN_TYPE compiler is required. Try setting --with-tools-dir.])
++      else
++        AC_MSG_ERROR([A $TOOLCHAIN_TYPE compiler is required. Try setting --with-tools-dir.])
++      fi
+     fi
+     # Collapse compiler output into a single line
+     COMPILER_VERSION_STRING=`$ECHO $COMPILER_VERSION_OUTPUT`
+@@ -433,7 +438,12 @@
+     if test $? -ne 0; then
+       AC_MSG_NOTICE([The $COMPILER_NAME compiler (located as $COMPILER) does not seem to be the required $TOOLCHAIN_TYPE compiler.])
+       AC_MSG_NOTICE([The result from running it was: "$COMPILER_VERSION_OUTPUT"])
+-      AC_MSG_ERROR([A $TOOLCHAIN_TYPE compiler is required. Try setting --with-tools-dir.])
++      if test "x$OPENJDK_TARGET_ABI" = xohos; then
++        # OpenHarmony toolchains may use non-standard version banners.
++        AC_MSG_NOTICE([A $TOOLCHAIN_TYPE compiler is required. Try setting --with-tools-dir.])
++      else
++        AC_MSG_ERROR([A $TOOLCHAIN_TYPE compiler is required. Try setting --with-tools-dir.])
++      fi
+     fi
+     # Collapse compiler output into a single line
+     COMPILER_VERSION_STRING=`$ECHO $COMPILER_VERSION_OUTPUT`
+@@ -456,7 +466,12 @@
+     if test $? -ne 0; then
+       AC_MSG_NOTICE([The $COMPILER_NAME compiler (located as $COMPILER) does not seem to be the required $TOOLCHAIN_TYPE compiler.])
+       AC_MSG_NOTICE([The result from running with --version was: "$COMPILER_VERSION"])
+-      AC_MSG_ERROR([A $TOOLCHAIN_TYPE compiler is required. Try setting --with-tools-dir.])
++      if test "x$OPENJDK_TARGET_ABI" = xohos; then
++        # OpenHarmony toolchains may use non-standard version banners.
++        AC_MSG_NOTICE([A $TOOLCHAIN_TYPE compiler is required. Try setting --with-tools-dir.])
++      else
++        AC_MSG_ERROR([A $TOOLCHAIN_TYPE compiler is required. Try setting --with-tools-dir.])
++      fi
+     fi
+     # Remove Copyright and legalese from version string, and
+     # collapse into a single line
+@@ -479,7 +494,12 @@
+     if test $? -ne 0; then
+       AC_MSG_NOTICE([The $COMPILER_NAME compiler (located as $COMPILER) does not seem to be the required $TOOLCHAIN_TYPE compiler.])
+       AC_MSG_NOTICE([The result from running with --version was: "$COMPILER_VERSION_OUTPUT"])
+-      AC_MSG_ERROR([A $TOOLCHAIN_TYPE compiler is required. Try setting --with-tools-dir.])
++      if test "x$OPENJDK_TARGET_ABI" = xohos; then
++        # OpenHarmony toolchains may use non-standard version banners.
++        AC_MSG_NOTICE([A $TOOLCHAIN_TYPE compiler is required. Try setting --with-tools-dir.])
++      else
++        AC_MSG_ERROR([A $TOOLCHAIN_TYPE compiler is required. Try setting --with-tools-dir.])
++      fi
+     fi
+     # Collapse compiler output into a single line
+     COMPILER_VERSION_STRING=`$ECHO $COMPILER_VERSION_OUTPUT`
+@@ -933,6 +953,9 @@
+       if test "x$OPENJDK_BUILD_OS" = xmacosx; then
+         UTIL_REQUIRE_PROGS(BUILD_CC, clang)
+         UTIL_REQUIRE_PROGS(BUILD_CXX, clang++)
++      elif test "x$OPENJDK_TARGET_ABI" = xohos; then
++        UTIL_REQUIRE_PROGS(BUILD_CC, clang cc gcc)
++        UTIL_REQUIRE_PROGS(BUILD_CXX, clang++ CC g++)
+       else
+         UTIL_REQUIRE_PROGS(BUILD_CC, cc gcc)
+         UTIL_REQUIRE_PROGS(BUILD_CXX, CC g++)
