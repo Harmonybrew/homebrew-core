@@ -1,8 +1,8 @@
 class PcscLite < Formula
   desc "Middleware to access a smart card using SCard API"
   homepage "https://pcsclite.apdu.fr/"
-  url "https://pcsclite.apdu.fr/files/pcsc-lite-2.5.4.tar.xz"
-  sha256 "23b1c644ab4f13269d3a9ff26734f473f622deff6ed60492171a9a25f603f078"
+  url "https://pcsclite.apdu.fr/files/pcsc-lite-2.5.5.tar.xz"
+  sha256 "388142b5908763afacbe8fff25f50f025c30a45697e1314e0a113f2e7e6eee4d"
   license all_of: [
     "BSD-3-Clause",
     "BSD-2-Clause",     # src/auth.*
@@ -16,7 +16,7 @@ class PcscLite < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "101e98644e1a5128e14477f39540969cf4bd89aaae17e500a64d2e0d16b3fbf7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "13e972d096671133e748bc042a21e7842b19e221e51d399655d73e2dfc4070dd"
   end
 
   if OS.ohos?
