@@ -7,8 +7,7 @@ class GoAir < Formula
   head "https://github.com/air-verse/air.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea0bfb69b04b2fdc3f986a0f1f98a6a31fda2afdaa00cf666fae5e588fddd1e6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "32ef97f2ae915d10a1dc4345871efab417414a13dc7b3f65cb52ea4b54d8acbf"
   end
 
   depends_on "go"
