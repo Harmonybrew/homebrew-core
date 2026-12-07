@@ -7,7 +7,7 @@ class FabricAi < Formula
   head "https://github.com/danielmiessler/fabric.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e5c6efe3aeb60c68ad0000368e7ed56fcfc03ac3d77bffc78e9c2e309009ba7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b04ee49334b0fb9d62ada3090b983368c59dc0b1981cc4688971b06a80fad1b8"
   end
 
   depends_on "go" => :build
