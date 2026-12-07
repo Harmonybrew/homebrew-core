@@ -8,8 +8,7 @@ class Genometools < Formula
   head "https://github.com/genometools/genometools.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "41c7ef85a7ba4d2fbdeb2ecd6db215f8b3e14177e1c896c776cb0cc2f7cbd53d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8faf1ebc5061018d38098ab8795364df8fb37289c88b4a31e739b31f8cfc27b3"
   end
 
   depends_on "pkgconf" => :build
