@@ -12,7 +12,7 @@ class Libffi < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "94d5a30727b33a44aa777c767f5f5b69455406c3c7352351820ebf10b9cca436"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f99122b9c22f82de2cb7647d66dd39bd015f376c8e5c358456c70c09842bf95"
   end
 
   head do
