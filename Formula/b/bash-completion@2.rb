@@ -11,7 +11,7 @@ class BashCompletionAT2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea503a444dfc626e7200d0dd33d2161ad9299bc274aa10d098924b287d79cef3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7ccdc64d991f96c64e655b194e87b1f355718d94d45cdabe95f5aa1e11bc734"
   end
 
   head do
