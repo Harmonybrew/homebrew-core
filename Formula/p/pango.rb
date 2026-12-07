@@ -16,7 +16,7 @@ class Pango < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e93ef81f6db2a1cc43d34d1caebc3edb15fc4727d1c3e8566c4902c349c4b289"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "24fd3142ebe5a00c3a7df9e1fb2d867daf1f018c8958853b9cc0a5084970c822"
   end
 
   depends_on "gobject-introspection" => :build
