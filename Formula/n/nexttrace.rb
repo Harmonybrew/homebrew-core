@@ -1,8 +1,8 @@
 class Nexttrace < Formula
   desc "Open source visual route tracking CLI tool"
   homepage "https://www.nxtrace.org/"
-  url "https://github.com/nxtrace/NTrace-core/archive/refs/tags/v1.7.6.tar.gz"
-  sha256 "4956737ace65a2ae7623e291287c258493016f481fae96699c693f3c3fdd5e27"
+  url "https://github.com/nxtrace/NTrace-core/archive/refs/tags/v1.7.7.tar.gz"
+  sha256 "64991e2dec33a55b8e88446189b2427180372bf3d5195415db65f1d5ccc8eacb"
   license "GPL-3.0-only"
   head "https://github.com/nxtrace/NTrace-core.git", branch: "main"
 
@@ -14,7 +14,7 @@ class Nexttrace < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "00fe61e6f43d4f1eed47149df6aa892416c15814b6cdd55217238be479a272cf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc6c32184867421054f979e1958203f54052cce060477ab7587f3d78922deb00"
   end
 
   depends_on "go" => :build
