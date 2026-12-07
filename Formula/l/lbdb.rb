@@ -11,7 +11,7 @@ class Lbdb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a24fe81fdff56874f4b3943bac0c1d183471bcec7da31f3ab08cc511aa937617"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "564c543d003966de6ebca72ef70216700febf9c8a065e917175fcfe36167d744"
   end
 
   depends_on "abook"
