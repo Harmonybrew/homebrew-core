@@ -7,7 +7,7 @@ class Miller < Formula
   head "https://github.com/johnkerl/miller.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cff2a4a23b5391eebd9432ec96b0e91f9d0b79755dc7e1948488b1f3e4800c6f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5690d33d7cf9956ed7d0f6d1a1a16a627e5d581320e1ce5d4e70bb05fa92210"
   end
 
   depends_on "go" => :build
