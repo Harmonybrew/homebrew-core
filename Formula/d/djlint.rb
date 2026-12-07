@@ -3,13 +3,13 @@ class Djlint < Formula
 
   desc "Lint & Format HTML Templates"
   homepage "https://djlint.com"
-  url "https://files.pythonhosted.org/packages/97/e1/e17855c0cd361a14a6780331556b3790e87605e17152091bd6d39d087ace/djlint-1.54.4.tar.gz"
-  sha256 "3b133eb906a553c516534662a083b5f118bf2674d60c1aea07f2481361e9b9a8"
+  url "https://files.pythonhosted.org/packages/64/ad/c12d6adc25204eb7e0a13b44525892d690e39a00e9ab0b15a20b9381e36c/djlint-1.54.5.tar.gz"
+  sha256 "64487151b0cf2b764f2711f9e7aebf05f6cbf98f63632c66a9ced874b3d77a4f"
   license "GPL-3.0-or-later"
   head "https://github.com/djlint/djLint.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "02eeb62655e7b1d75aaf546ec901d158517115cfc2a541034735ca4b1e6aca3e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "647980f01fdc7bc451a3721a990e0ae48379ed70b15019f0fd617b70ee2d6b24"
   end
 
   depends_on "libyaml"
