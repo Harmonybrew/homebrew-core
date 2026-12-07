@@ -2,8 +2,8 @@ class K9s < Formula
   desc "Kubernetes CLI To Manage Your Clusters In Style!"
   homepage "https://k9scli.io/"
   url "https://github.com/derailed/k9s.git",
-      tag:      "v0.51.0",
-      revision: "558caafe7ba067467de46b320cc22ef11fef9c34"
+      tag:      "v0.60.0",
+      revision: "04f008ac9822ce10cac1483a45e372ae75a6208d"
   license "Apache-2.0"
   head "https://github.com/derailed/k9s.git", branch: "master"
 
@@ -13,8 +13,7 @@ class K9s < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8cec5ea37cfba4211e2057696760c971f1011a330915f6bccae3398b87abbb43"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f424a1fcc134cdcfe0a0874cb165e47191122984a3d6d9b8157463fbfa656dc1"
   end
 
   depends_on "go" => :build
