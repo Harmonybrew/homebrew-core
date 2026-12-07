@@ -1,8 +1,8 @@
 class BashCompletionAT2 < Formula
   desc "Programmable completion for Bash 4.2+"
   homepage "https://github.com/scop/bash-completion"
-  url "https://github.com/scop/bash-completion/releases/download/2.18.0/bash-completion-2.18.0.tar.xz"
-  sha256 "88bcf85124f77f74f2f2f8bcd16ac4382d807a827ede742a64940c7116aea33f"
+  url "https://github.com/scop/bash-completion/releases/download/2.19.0/bash-completion-2.19.0.tar.xz"
+  sha256 "2cd4103fedb5ab801d5dcee45fecc894a5452a76c9d4986039692b2f8899829f"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,7 +11,7 @@ class BashCompletionAT2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea503a444dfc626e7200d0dd33d2161ad9299bc274aa10d098924b287d79cef3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7ccdc64d991f96c64e655b194e87b1f355718d94d45cdabe95f5aa1e11bc734"
   end
 
   head do
