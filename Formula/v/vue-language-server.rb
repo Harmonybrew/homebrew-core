@@ -1,12 +1,12 @@
 class VueLanguageServer < Formula
   desc "Vue.js language server"
   homepage "https://deepwiki.com/vuejs/language-tools"
-  url "https://registry.npmjs.org/@vue/language-server/-/language-server-3.3.14.tgz"
-  sha256 "6cc94a4e823b2b5a6d7139a7dcb040d4c73a3b0f95435a7bc86f271fd8eb5eb8"
+  url "https://registry.npmjs.org/@vue/language-server/-/language-server-3.4.0.tgz"
+  sha256 "275c6c908fa6d3199af717fda056503791db6e2e7ac6d735f224aadb285f86e1"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b803b1a3e03106e230a7c7cdafdeb5dc6f28f4b31620c5005a039430abf71d8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7602aaec4c8d72acadf16e1a3d00c5ca87ed5a3ca375e8c553becae53990beea"
   end
 
   depends_on "node"
