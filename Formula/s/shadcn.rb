@@ -6,7 +6,7 @@ class Shadcn < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "53e1cf05cadef2dd95eb2cc5a50ebb5366fdff0eb484d74e3c2ac7ac26c00398"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d737998119611b5271e8653e9c067901418c106a50f1a042eb31548f6dd41693"
   end
 
   depends_on "node"
