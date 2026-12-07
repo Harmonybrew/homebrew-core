@@ -13,7 +13,7 @@ class Goreleaser < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d937e21bf7d74a7e5740518de2a70570fa75a7bf30b7c5b7257110295039c8ee"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bcbac70de1394de3412f39074458bd897a9f951535beca5d0a647aa2db658454"
   end
 
   depends_on "go" => :build
