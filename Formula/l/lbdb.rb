@@ -1,10 +1,9 @@
 class Lbdb < Formula
   desc "Little brother's database for the mutt mail reader"
   homepage "https://www.spinnaker.de/lbdb/"
-  url "https://www.spinnaker.de/lbdb/download/lbdb-0.57.tar.gz"
-  sha256 "212fe2e40df5ed3e5496bc5e821e4b0683a6c9523b8885e7e87b634bcf923a88"
+  url "https://www.spinnaker.de/lbdb/download/lbdb-0.58.tar.gz"
+  sha256 "cdcdb9790c6a97a688d54c070857f8966c9ed0c904f45803c78a60c85d8b2150"
   license "GPL-2.0-or-later"
-  revision 1
 
   livecheck do
     url "https://www.spinnaker.de/lbdb/download/"
@@ -12,7 +11,7 @@ class Lbdb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a24fe81fdff56874f4b3943bac0c1d183471bcec7da31f3ab08cc511aa937617"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "564c543d003966de6ebca72ef70216700febf9c8a065e917175fcfe36167d744"
   end
 
   depends_on "abook"
