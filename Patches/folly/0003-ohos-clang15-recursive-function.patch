@@ -1,0 +1,13 @@
+--- a/folly/settings/CommandLineParser.cpp
++++ b/folly/settings/CommandLineParser.cpp
+@@ -41,6 +41,10 @@
+ struct RecursiveStateHelper {
+   using type = Function<RecursiveStateHelper()>;
+   /* implicit */ RecursiveStateHelper(type f) : func(std::move(f)) {}
++  // `folly::Function` is move-only, so the implicit copy assignment operator is
++  // already deleted. Declaring it explicitly keeps Clang 15 from instantiating
++  // Function's constrained assignment operator while this class is incomplete.
++  RecursiveStateHelper& operator=(const RecursiveStateHelper&) = delete;
+   explicit operator type() { return std::move(func); }
+   type func;
+ };
