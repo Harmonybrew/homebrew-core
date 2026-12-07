@@ -1,0 +1,26 @@
+diff --git a/src/jdk.hotspot.agent/share/classes/sun/jvm/hotspot/utilities/PlatformInfo.java b/src/jdk.hotspot.agent/share/classes/sun/jvm/hotspot/utilities/PlatformInfo.java
+index 2ca720dd5..40b7cb681 100644
+--- a/src/jdk.hotspot.agent/share/classes/sun/jvm/hotspot/utilities/PlatformInfo.java
++++ b/src/jdk.hotspot.agent/share/classes/sun/jvm/hotspot/utilities/PlatformInfo.java
+@@ -31,7 +31,7 @@ public class PlatformInfo {
+   /* Returns "win32" if Windows; "linux" if Linux. */
+   public static String getOS() throws UnsupportedPlatformException {
+     String os = System.getProperty("os.name");
+-    if (os.equals("Linux")) {
++    if (os.equals("Linux") || os.equals("HarmonyOS")) {
+       return "linux";
+     } else if (os.equals("FreeBSD")) {
+       return "bsd";
+diff --git a/src/jdk.jpackage/share/native/common/SysInfo.h b/src/jdk.jpackage/share/native/common/SysInfo.h
+index 28609d084..d2359ac8c 100644
+--- a/src/jdk.jpackage/share/native/common/SysInfo.h
++++ b/src/jdk.jpackage/share/native/common/SysInfo.h
+@@ -27,6 +27,8 @@
+ #ifndef SYSINFO_H
+ #define SYSINFO_H
+ 
++#include <new>
++
+ #include "tstrings.h"
+ 
+ 

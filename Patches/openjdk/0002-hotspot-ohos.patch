@@ -1,0 +1,277 @@
+diff --git a/src/hotspot/cpu/aarch64/vm_version_aarch64.cpp b/src/hotspot/cpu/aarch64/vm_version_aarch64.cpp
+index d1cf8b6fe..dcdc963d0 100644
+--- a/src/hotspot/cpu/aarch64/vm_version_aarch64.cpp
++++ b/src/hotspot/cpu/aarch64/vm_version_aarch64.cpp
+@@ -496,11 +496,15 @@ void VM_Version::initialize() {
+ 
+   if (supports_sve2()) {
+     if (FLAG_IS_DEFAULT(UseSVE)) {
++#ifndef __OHOS__
+       FLAG_SET_DEFAULT(UseSVE, 2);
++#endif
+     }
+   } else if (supports_sve()) {
+     if (FLAG_IS_DEFAULT(UseSVE)) {
++#ifndef __OHOS__
+       FLAG_SET_DEFAULT(UseSVE, 1);
++#endif
+     } else if (UseSVE > 1) {
+       warning("SVE2 specified, but not supported on current CPU. Using SVE.");
+       FLAG_SET_DEFAULT(UseSVE, 1);
+diff --git a/src/hotspot/os/linux/os_linux.cpp b/src/hotspot/os/linux/os_linux.cpp
+index ad1f384fa..f4bf31fba 100644
+--- a/src/hotspot/os/linux/os_linux.cpp
++++ b/src/hotspot/os/linux/os_linux.cpp
+@@ -136,7 +136,7 @@
+ 
+ #define MAX_PATH    (2 * K)
+ 
+-#ifdef MUSL_LIBC
++#if defined(MUSL_LIBC) && !defined(__OHOS__)
+ // dlvsym is not a part of POSIX
+ // and musl libc doesn't implement it.
+ static void *dlvsym(void *handle,
+@@ -2029,7 +2043,12 @@ const char* os::Linux::dll_path(void* lib) {
+   const char* l_path = nullptr;
+   assert(lib != nullptr, "dll_path parameter must not be null");
+ 
++#ifdef __OHOS__
++  // dlinfo(RTLD_DI_LINKMAP) is unavailable in OpenHarmony libc.
++  int res_dli = -1;
++#else
+   int res_dli = ::dlinfo(lib, RTLD_DI_LINKMAP, &lmap);
++#endif
+   if (res_dli == 0) {
+     l_path = lmap->l_name;
+   }
+@@ -3270,17 +3289,25 @@ extern "C" JNIEXPORT void numa_error(char *where) { }
+ // Handle request to load libnuma symbol version 1.1 (API v1). If it fails
+ // load symbol from base version instead.
+ void* os::Linux::libnuma_dlsym(void* handle, const char *name) {
++#ifdef __OHOS__
++  return dlsym(handle, name);
++#else
+   void *f = dlvsym(handle, name, "libnuma_1.1");
+   if (f == nullptr) {
+     f = dlsym(handle, name);
+   }
+   return f;
++#endif
+ }
+ 
+ // Handle request to load libnuma symbol version 1.2 (API v2) only.
+ // Return null if the symbol is not defined in this particular version.
+ void* os::Linux::libnuma_v2_dlsym(void* handle, const char* name) {
++#ifdef __OHOS__
++  return dlsym(handle, name);
++#else
+   return dlvsym(handle, name, "libnuma_1.2");
++#endif
+ }
+ 
+ // Check numa dependent syscalls
+@@ -4767,6 +4794,12 @@ jint os::init_2(void) {
+   // initialize thread priority policy
+   prio_init();
+ 
++#ifdef __OHOS__
++  if (FLAG_IS_DEFAULT(StartAttachListener)) {
++    FLAG_SET_DEFAULT(StartAttachListener, true);
++  }
++#endif
++
+   if (!FLAG_IS_DEFAULT(AllocateHeapAt)) {
+     set_coredump_filter(DAX_SHARED_BIT);
+   }
+diff --git a/src/hotspot/os/posix/os_posix.cpp b/src/hotspot/os/posix/os_posix.cpp
+index 1eee76b46..feb8b3bd5 100644
+--- a/src/hotspot/os/posix/os_posix.cpp
++++ b/src/hotspot/os/posix/os_posix.cpp
+@@ -566,6 +566,7 @@ void os::Posix::print_load_average(outputStream* st) {
+ // unfortunately it does not work on macOS and Linux because the utx chain has no entry
+ // for reboot at least on my test machines
+ void os::Posix::print_uptime_info(outputStream* st) {
++#ifndef __OHOS__
+   int bootsec = -1;
+   time_t currsec = time(nullptr);
+   struct utmpx* ent;
+@@ -580,6 +581,7 @@ void os::Posix::print_uptime_info(outputStream* st) {
+   if (bootsec != -1) {
+     os::print_dhm(st, "OS uptime:", currsec-bootsec);
+   }
++#endif
+ }
+ 
+ static void print_rlimit(outputStream* st, const char* msg,
+diff --git a/src/hotspot/os/posix/perfMemory_posix.cpp b/src/hotspot/os/posix/perfMemory_posix.cpp
+index 300c86ffc..888998479 100644
+--- a/src/hotspot/os/posix/perfMemory_posix.cpp
++++ b/src/hotspot/os/posix/perfMemory_posix.cpp
+@@ -135,18 +135,22 @@ static void save_memory_to_file(char* addr, size_t size) {
+ // return the user specific temporary directory name.
+ // the caller is expected to free the allocated memory.
+ //
+-#define TMP_BUFFER_LEN (4+22)
++#ifdef __OHOS__
++static constexpr const char* OHOS_DEFAULT_USER = "100";
++#endif
+ static char* get_user_tmp_dir(const char* user, int vmid, int nspid) {
+   char* tmpdir = (char *)os::get_temp_directory();
+ #if defined(LINUX)
+   // On linux, if containerized process, get dirname of
+   // /proc/{vmid}/root/tmp/{PERFDATA_NAME_user}
+   // otherwise /tmp/{PERFDATA_NAME_user}
+-  char buffer[TMP_BUFFER_LEN];
++  char buffer[MAXPATHLEN + 1];
++#ifndef __OHOS__
+   assert(strlen(tmpdir) == 4, "No longer using /tmp - update buffer size");
++#endif
+ 
+   if (nspid != -1) {
+-    jio_snprintf(buffer, TMP_BUFFER_LEN, "/proc/%d/root%s", vmid, tmpdir);
++    jio_snprintf(buffer, sizeof(buffer), "/proc/%d/root%s", vmid, tmpdir);
+     tmpdir = buffer;
+   }
+ #endif
+@@ -445,7 +449,16 @@ static bool is_file_secure(int fd, const char *filename) {
+ // the caller is expected to free the allocated memory.
+ //
+ static char* get_user_name(uid_t uid) {
+-
++#ifdef __OHOS__
++  const char* user = getenv("USER");
++  if (user == nullptr || user[0] == '\0') {
++    // OpenHarmony service users commonly default to the numeric account name "100".
++    user = OHOS_DEFAULT_USER;
++  }
++  char* user_name = NEW_C_HEAP_ARRAY(char, strlen(user) + 1, mtInternal);
++  strcpy(user_name, user);
++  return user_name;
++#else
+   struct passwd pwent;
+ 
+   // Determine the max pwbuf size from sysconf, and hardcode
+@@ -492,6 +505,7 @@ static char* get_user_name(uid_t uid) {
+ 
+   FREE_C_HEAP_ARRAY(pwbuf);
+   return user_name;
++#endif
+ }
+ 
+ #ifndef __APPLE__
+@@ -524,7 +538,9 @@ static char* get_user_name_slow(int vmid, int nspid, TRAPS) {
+   char* tmpdirname = (char *)os::get_temp_directory();
+ #if defined(LINUX)
+   char buffer[MAXPATHLEN + 1];
++#ifndef __OHOS__
+   assert(strlen(tmpdirname) == 4, "No longer using /tmp - update buffer size");
++#endif
+ 
+   // On Linux, if nspid != -1, look in /proc/{vmid}/root/tmp for directories
+   // containing nspid, otherwise just look for vmid in /tmp.
+@@ -645,6 +661,13 @@ static char* get_user_name_slow(int vmid, int nspid, TRAPS) {
+ // return the name of the user that owns the JVM indicated by the given vmid.
+ //
+ static char* get_user_name(int vmid, int *nspid, TRAPS) {
++#ifdef __OHOS__
++  char *result = get_user_name((uid_t)geteuid());
++  if (result == nullptr) {
++    result = get_user_name_slow(vmid, *nspid, CHECK_NULL);
++  }
++  return result;
++#else
+   char *result = get_user_name_slow(vmid, *nspid, CHECK_NULL);
+ 
+ #if defined(LINUX)
+@@ -657,6 +680,7 @@ static char* get_user_name(int vmid, int *nspid, TRAPS) {
+   }
+ #endif
+   return result;
++#endif
+ }
+ #endif
+ 
+diff --git a/src/hotspot/share/gc/shenandoah/shenandoahArguments.cpp b/src/hotspot/share/gc/shenandoah/shenandoahArguments.cpp
+index 6d0895c5a..951073c43 100644
+--- a/src/hotspot/share/gc/shenandoah/shenandoahArguments.cpp
++++ b/src/hotspot/share/gc/shenandoah/shenandoahArguments.cpp
+@@ -79,9 +79,11 @@ void ShenandoahArguments::initialize() {
+ 
+   // Enable NUMA by default. While Shenandoah is not NUMA-aware, enabling NUMA makes
+   // storage allocation code NUMA-aware.
++#ifndef __OHOS__
+   if (FLAG_IS_DEFAULT(UseNUMA)) {
+     FLAG_SET_DEFAULT(UseNUMA, true);
+   }
++#endif
+ 
+   // We use this as the time period for tracking minimum mutator utilization (MMU).
+   // In generational mode, the MMU is used as a signal to adjust the size of the
+diff --git a/src/hotspot/share/gc/z/zArguments.cpp b/src/hotspot/share/gc/z/zArguments.cpp
+index f2ff35a6a..56f9d6fb8 100644
+--- a/src/hotspot/share/gc/z/zArguments.cpp
++++ b/src/hotspot/share/gc/z/zArguments.cpp
+@@ -124,9 +124,11 @@ void ZArguments::initialize() {
+   // NUMA settings
+   if (FLAG_IS_DEFAULT(ZFakeNUMA)) {
+     // Enable NUMA by default
++#ifndef __OHOS__
+     if (FLAG_IS_DEFAULT(UseNUMA)) {
+       FLAG_SET_DEFAULT(UseNUMA, true);
+     }
++#endif
+   } else {
+     if (UseNUMA) {
+       if (!FLAG_IS_DEFAULT(UseNUMA)) {
+diff --git a/src/hotspot/share/jfr/periodic/sampling/jfrCPUTimeThreadSampler.cpp b/src/hotspot/share/jfr/periodic/sampling/jfrCPUTimeThreadSampler.cpp
+index 7507b9c99..fb787fb91 100644
+--- a/src/hotspot/share/jfr/periodic/sampling/jfrCPUTimeThreadSampler.cpp
++++ b/src/hotspot/share/jfr/periodic/sampling/jfrCPUTimeThreadSampler.cpp
+@@ -671,7 +671,11 @@ static void set_timer_time(timer_t timerid, int64_t period_nanos) {
+ 
+ bool JfrCPUSamplerThread::create_timer_for_thread(JavaThread* thread, timer_t& timerid) {
+   struct sigevent sev;
++#ifdef __OHOS__
++  sev.sigev_notify = 4;
++#else
+   sev.sigev_notify = SIGEV_THREAD_ID;
++#endif
+   sev.sigev_signo = SIG;
+   sev.sigev_value.sival_ptr = nullptr;
+   ((int*)&sev.sigev_notify)[1] = thread->osthread()->thread_id();
+diff --git a/src/hotspot/share/runtime/globals.hpp b/src/hotspot/share/runtime/globals.hpp
+index f90a644ea..40b4d5896 100644
+--- a/src/hotspot/share/runtime/globals.hpp
++++ b/src/hotspot/share/runtime/globals.hpp
+@@ -1962,6 +1962,9 @@ const int ObjectAlignmentInBytes = 8;
+           "(default) disables native heap trimming.")                       \
+           range(0, UINT_MAX)                                                \
+                                                                             \
++  product(bool, DisableDFXSignalHandler, true,                              \
++          "Disable DFX_SigchainHandler and use JVM's signalHandler only")   \
++                                                                            \
+   develop(bool, SimulateFullAddressSpace, false,                            \
+           "Simulates a very populated, fragmented address space; no "       \
+           "targeted reservations will succeed.")                            \
+diff --git a/src/hotspot/share/utilities/forbiddenFunctions.hpp b/src/hotspot/share/utilities/forbiddenFunctions.hpp
+index 9b3c65b06..e54cd5956 100644
+--- a/src/hotspot/share/utilities/forbiddenFunctions.hpp
++++ b/src/hotspot/share/utilities/forbiddenFunctions.hpp
+@@ -25,6 +25,17 @@
+ #ifndef SHARE_UTILITIES_FORBIDDENFUNCTIONS_HPP
+ #define SHARE_UTILITIES_FORBIDDENFUNCTIONS_HPP
+ 
++#ifdef __OHOS__
++  #undef FORBID_IMPORTED_NORETURN_C_FUNCTION
++  #define FORBID_IMPORTED_NORETURN_C_FUNCTION(decl, noex, msg)
++
++  #undef FORBID_IMPORTED_C_FUNCTION
++  #define FORBID_IMPORTED_C_FUNCTION(decl, noex, msg)
++
++  #undef FORBID_C_FUNCTION
++  #define FORBID_C_FUNCTION(decl, noex, msg)
++#endif
++
+ #include "utilities/compilerWarnings.hpp"
+ #include "utilities/macros.hpp"
+ 

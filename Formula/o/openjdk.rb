@@ -11,10 +11,6 @@ class Openjdk < Formula
     regex(/^jdk[._-]v?(\d+(?:\.\d+)*)-ga$/i)
   end
 
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5aa0ba38f9dbbc82de60bfd5694aaf024deccf02bffa6451524b908e83fe83f6"
-  end
-
   keg_only :shadowed_by_macos
 
   depends_on "autoconf" => :build
@@ -75,7 +71,15 @@ class Openjdk < Formula
   # upstream behaviour. See Patches/openjdk/.
   if OS.ohos?
     patch do
-      file "Patches/openjdk/0001-support-ohos.patch"
+      file "Patches/openjdk/0001-platform-ohos.patch"
+    end
+
+    patch do
+      file "Patches/openjdk/0002-hotspot-ohos.patch"
+    end
+
+    patch do
+      file "Patches/openjdk/0003-jdk-ohos.patch"
     end
 
     # The OHOS musl linker ignores a bare RTLD_GLOBAL at dlopen time: a library
@@ -84,7 +88,7 @@ class Openjdk < Formula
     # it to keep the JVM's symbols visible to native libraries dlopened later,
     # as they are on Linux.
     patch do
-      file "Patches/openjdk/0002-mark-libjvm-global.patch"
+      file "Patches/openjdk/0004-mark-libjvm-global.patch"
     end
 
     # Same rule for the AWT toolkit library: libawt.so dlopens
@@ -93,7 +97,7 @@ class Openjdk < Formula
     # resolve AWTFreeFont. Without DF_1_GLOBAL the toolkit library stays
     # invisible and headless AWT fails to initialize.
     patch do
-      file "Patches/openjdk/0003-mark-libawt-headless-global.patch"
+      file "Patches/openjdk/0005-mark-libawt-headless-global.patch"
     end
   end
 
@@ -133,12 +137,13 @@ class Openjdk < Formula
       --with-zlib=system
     ]
 
-    # OHOS is built headless and configured for the aarch64 musl toolchain.
+    # OHOS is configured with its own target triplet; HotSpot reuses the Linux kernel backend.
     if OS.ohos?
       args += %w[
         --enable-headless-only=yes
         --with-toolchain-type=clang
-        --host=aarch64-unknown-linux-musl
+        --with-alsa=no
+        --host=aarch64-unknown-linux-ohos
       ]
     end
 
@@ -146,6 +151,10 @@ class Openjdk < Formula
       -Wl,-rpath,#{loader_path.gsub("$", "\\$$")}
       -Wl,-rpath,#{loader_path.gsub("$", "\\$$")}/server
     ]
+    # OHOS installs libjli.so under lib/, so the launcher needs this RUNPATH.
+    if OS.ohos?
+      ldflags << "-Wl,-rpath,#{loader_path.gsub("$", "\\$$")}/../lib"
+    end
     args += if OS.mac?
       ldflags << "-headerpad_max_install_names"
 
@@ -157,6 +166,12 @@ class Openjdk < Formula
         --with-freetype-include=#{formula_opt_include("freetype")}
         --with-freetype-lib=#{formula_opt_lib("freetype")}
         --with-sysroot=#{MacOS.sdk_path}
+      ]
+    elsif OS.ohos?
+      %W[
+        --with-x=#{HOMEBREW_PREFIX}
+        --with-fontconfig=#{HOMEBREW_PREFIX}
+        --with-stdc++lib=dynamic
       ]
     else
       %W[
@@ -171,6 +186,12 @@ class Openjdk < Formula
     system "bash", "configure", *args
 
     ENV["MAKEFLAGS"] = "JOBS=#{ENV.make_jobs}"
+    if OS.ohos?
+      buildjdk_lib = buildpath/"build/linux-aarch64-server-release/buildjdk/jdk/lib"
+      ENV.prepend_path "LD_LIBRARY_PATH", buildjdk_lib
+      ENV.prepend_path "LD_LIBRARY_PATH", buildjdk_lib/"server"
+    end
+
     system "make", "images"
 
     jdk = libexec
