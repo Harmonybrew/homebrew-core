@@ -1,15 +1,14 @@
 class Libxkbcommon < Formula
   desc "Keyboard handling library"
   homepage "https://xkbcommon.org/"
-  url "https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-1.13.2.tar.gz"
-  sha256 "acc4d5f7c3cbba5f9f8d08d8bdbeede84ecede46792f47929aa9321873385528"
+  url "https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-1.13.3.tar.gz"
+  sha256 "b50339154ec5351fe985cfa874cd3367e1e656b2688a1f23f3ed856fbb94d6f2"
   license "MIT"
-  revision 1
   compatibility_version 1
   head "https://github.com/xkbcommon/libxkbcommon.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "717c1659819f405be7b7727c96392ab38fef015241f0658fd76615b18e0fd2c4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3f7698ce228ef4b9a319fe78f2a61a51b8aada5137057072fa08fbb2b56c707"
   end
 
   depends_on "bison" => :build
