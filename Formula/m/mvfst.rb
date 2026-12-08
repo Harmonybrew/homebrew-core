@@ -1,14 +1,14 @@
 class Mvfst < Formula
   desc "QUIC transport protocol implementation"
   homepage "https://github.com/facebook/mvfst"
-  url "https://github.com/facebook/mvfst/archive/refs/tags/v2026.11.30.00.tar.gz"
-  sha256 "e1aa972ad6486bf0c47331b0819df6ff04e7366c657e99e082d48936db0a16c5"
+  url "https://github.com/facebook/mvfst/archive/refs/tags/v2026.12.07.00.tar.gz"
+  sha256 "da0e6f6daf582f815c7df37b5bc4eb60fcd953e1b8f01a9f77d7e1b85dfb256d"
   license "MIT"
   compatibility_version 1
   head "https://github.com/facebook/mvfst.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ad815ec2bb0e184215195892db6959d8ea34a5f4f6690cce9cd76402aa62bb1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d592a02596a7d00227d5376bdab195c609ffa961f11d58062c2465663bb2faf"
   end
 
   depends_on "cmake" => [:build, :test]
