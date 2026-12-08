@@ -14,7 +14,7 @@ class DockerMachine < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1dbb60930c90e0a83dcaec7e22e963a57a5c4142b091df9cca67ba3654e2ce98"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "19919e289b6c640bbb87457716c8f21ccfbe219952f89228d56294292f328d0a"
   end
 
   # After Docker ended support for original docker-machine[^1], we have used
