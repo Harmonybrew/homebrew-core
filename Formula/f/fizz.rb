@@ -1,14 +1,14 @@
 class Fizz < Formula
   desc "C++14 implementation of the TLS-1.3 standard"
   homepage "https://github.com/facebookincubator/fizz"
-  url "https://github.com/facebookincubator/fizz/archive/refs/tags/v2026.11.30.00.tar.gz"
-  sha256 "b36429b5a8e7b6bc17b155c2b5edaf7fdebfb181199a670d7819a2aa214b6958"
+  url "https://github.com/facebookincubator/fizz/archive/refs/tags/v2026.12.07.00.tar.gz"
+  sha256 "ea44831c58e569a04bb331e510846f91000537d3b52e175a8be21c6746ef4ca7"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/facebookincubator/fizz.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d434b4f21ca0b6a5da0e0fee68458bcbe4fa560667e909564b4866ae61dbaf8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0bc11d41484d4597dbff84930915ba27418eabf07b0b03428129bcb0ef859f5"
   end
 
   depends_on "cmake" => [:build, :test]
