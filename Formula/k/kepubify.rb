@@ -12,7 +12,7 @@ class Kepubify < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5403b9a332342ebc56f11266ea95512ba527e81cb3828495ddd710cd69248cf1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2004b15bd8b63485c7020da1dbc8e5ad25d1b67f08b0254e0b12d6b8026f1654"
   end
 
   depends_on "go" => :build
