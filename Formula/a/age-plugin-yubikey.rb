@@ -7,7 +7,7 @@ class AgePluginYubikey < Formula
   head "https://github.com/str4d/age-plugin-yubikey.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "689cdbd4b0e73038a960739485a9e79b008fcd0371d0d10c37df0dc01bcd6918"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a92b597bf23ac5a602f3ef10f75388c6eca0afa49e15c17760c6a916b2169c2"
   end
 
   depends_on "pkgconf" => :build
