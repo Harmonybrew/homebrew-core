@@ -7,7 +7,7 @@ class Termframe < Formula
   head "https://github.com/pamburus/termframe.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "077840438aa7547e202b9ea5651e3d255216a3b0b9224ca81d7d318d9e4102c9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2276d5a5611a140eb229a7e9d3669dd8b25c3b3143e137ea5fa9d02c1c9f881"
   end
 
   depends_on "rust" => :build
