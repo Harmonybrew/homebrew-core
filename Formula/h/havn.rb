@@ -1,12 +1,12 @@
 class Havn < Formula
   desc "Fast configurable port scanner with reasonable defaults"
   homepage "https://github.com/mrjackwills/havn"
-  url "https://github.com/mrjackwills/havn/archive/refs/tags/v0.3.10.tar.gz"
-  sha256 "3706e7c986cb5641ddd20e66d743ae8d978c7b8fd37075644a07e592fb991746"
+  url "https://github.com/mrjackwills/havn/archive/refs/tags/v0.3.11.tar.gz"
+  sha256 "52c0926c7287d628ac59337458fb47a7ed16165edb736ad97a72d39d7856a08e"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8bb07d69dddb2e1156c3067f6e94a95e327b4035ef50e98b4b13aa7dcfcfedbd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d651e0bd6f33310f051b770267b70315bc743e4f5126071911e16757612bde6"
   end
 
   depends_on "rust" => :build
