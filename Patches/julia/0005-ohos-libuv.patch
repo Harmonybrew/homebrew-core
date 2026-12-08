@@ -1,0 +1,61 @@
+--- a/src/unix/thread.c
++++ b/src/unix/thread.c
+@@ -205,7 +205,7 @@
+     if (cpumask[i])
+       CPU_SET(i, &cpuset);
+ 
+-#if defined(__ANDROID__)
++#if defined(__ANDROID__) || defined(__OHOS__)
+   if (sched_setaffinity(pthread_gettid_np(*tid), sizeof(cpuset), &cpuset))
+     r = errno;
+   else
+@@ -233,7 +233,7 @@
+     return UV_EINVAL;
+ 
+   CPU_ZERO(&cpuset);
+-#if defined(__ANDROID__)
++#if defined(__ANDROID__) || defined(__OHOS__)
+   if (sched_getaffinity(pthread_gettid_np(*tid), sizeof(cpuset), &cpuset))
+     r = errno;
+   else
+--- a/src/unix/process.c
++++ b/src/unix/process.c
+@@ -1077,7 +1077,9 @@
+ #ifdef __linux__
+   /* Acquire write lock to prevent opening new fds in worker threads */
+   uv_rwlock_wrlock(&loop->cloexec_lock);
++#if !defined(__OHOS__)
+   pthread_setcancelstate(PTHREAD_CANCEL_DISABLE, &cancelstate);
++#endif
+ 
+   exec_errorno = 0;
+   err = uv__spawn_and_init_child_fork(options, &exec_errorno, stdio_count, pipes, pid);
+@@ -1084,6 +1086,8 @@
+ 
+   /* Release lock in parent process */
++#if !defined(__OHOS__)
+   pthread_setcancelstate(cancelstate, NULL);
++#endif
+   uv_rwlock_wrunlock(&loop->cloexec_lock);
+ 
+   if (err == 0) {
+--- a/config.sub
++++ b/config.sub
+@@ -1718,7 +1718,7 @@
+ 	# Now accept the basic system types.
+ 	# The portable systems comes first.
+ 	# Each alternative MUST end in a * to match a version number.
+-	gnu* | android* | bsd* | mach* | minix* | genix* | ultrix* | irix* \
++	gnu* | android* | ohos* | bsd* | mach* | minix* | genix* | ultrix* | irix* \
+ 	     | *vms* | esix* | aix* | cnk* | sunos | sunos[34]* \
+ 	     | hpux* | unos* | osf* | luna* | dgux* | auroraux* | solaris* \
+ 	     | sym* |  plan9* | psp* | sim* | xray* | os68k* | v88r* \
+@@ -1766,7 +1766,7 @@
+ # (given a valid OS), if there is a kernel.
+ case $kernel-$os in
+ 	linux-gnu* | linux-dietlibc* | linux-android* | linux-newlib* \
+-		   | linux-musl* | linux-relibc* | linux-uclibc* )
++		   | linux-musl* | linux-ohos* | linux-relibc* | linux-uclibc* )
+ 		;;
+ 	uclinux-uclibc* )
+ 		;;

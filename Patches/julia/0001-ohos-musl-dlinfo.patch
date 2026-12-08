@@ -1,0 +1,20 @@
+--- a/src/sys.c
++++ b/src/sys.c
+@@ -569,7 +569,7 @@
+ #endif
+ }
+ 
+-#ifdef _OS_OPENBSD_
++#if defined(_OS_OPENBSD_) || (defined(_OS_LINUX_) && !defined(__GLIBC__))
+ // Helper for jl_pathname_for_handle()
+ struct dlinfo_data {
+     void       *searched;
+@@ -643,7 +643,7 @@
+     free(pth16);
+     return filepath;
+ 
+-#elif defined(_OS_OPENBSD_)
++#elif defined(_OS_OPENBSD_) || (defined(_OS_LINUX_) && !defined(__GLIBC__))
+     struct dlinfo_data data = {
+         .searched = handle,
+         .result = NULL,
