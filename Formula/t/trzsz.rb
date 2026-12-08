@@ -8,7 +8,7 @@ class Trzsz < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "df575f573c9bca3c5e826ecbd9a8f36817d67c49f733d7fe8a66470f3a41bf8b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "94a8c92bd3fe67664fff5ebfad5595b23c61b7648c20ff346f061df5456cab63"
   end
 
   depends_on "python@3.14"
