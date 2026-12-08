@@ -7,7 +7,7 @@ class Httpx < Formula
   head "https://github.com/projectdiscovery/httpx.git", branch: "dev"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "42ac99f7b48d593cd5e8a647e0cea52bdcd89a4944ee679e0b6e5f195597a2a3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d54d6951dc22c9ead384af335c340e92acd83ea4a463fdc42861ecea9b4cccc"
   end
 
   depends_on "go" => :build
