@@ -6,7 +6,7 @@ class Mago < Formula
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0bd64b3a0bf4a4517740aa65240c798ac2172a6f2aa39807f1f0501a6cfb336"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2feeaee4e18095781e52392ba8777709d5fa937783fedb9d5db34ed39b10f902"
   end
 
   depends_on "pkgconf" => :build
