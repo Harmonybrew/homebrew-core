@@ -1,8 +1,8 @@
 class Strongswan < Formula
   desc "VPN based on IPsec"
   homepage "https://www.strongswan.org"
-  url "https://download.strongswan.org/strongswan-6.1.0.tar.bz2"
-  sha256 "fe6c97481298767213cfc2e9a1da29fdd8018d481ff4cb9cf0283099654f20d4"
+  url "https://download.strongswan.org/strongswan-6.2.0.tar.bz2"
+  sha256 "d67e527b9d5c4293e5f018e58736e2617f51a2c1761665ca1b6ff34cf3a0421c"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,7 +11,7 @@ class Strongswan < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a9fa9a33a9f1f79a7953a0bab97e9971f667deecd17568b1a9f3b3ad275d575"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a1d198256e57a2548fb4241c453b3fe165f1ffc0eac65d70405d3a293d84fd88"
   end
 
   head do
