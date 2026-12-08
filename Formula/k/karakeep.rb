@@ -6,7 +6,7 @@ class Karakeep < Formula
   license "AGPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6efa8025b9d4e72c83da25bbcc1bbd4faddf167ca98dd21f7b0404acaf96d200"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7057090097c9916fb3845e2348fbad5fcb3a5436783b97f223bdaa2b2f6f5e4d"
   end
 
   depends_on "node"
