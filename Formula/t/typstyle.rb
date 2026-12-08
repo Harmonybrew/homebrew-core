@@ -7,7 +7,7 @@ class Typstyle < Formula
   head "https://github.com/typstyle-rs/typstyle.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4abd886c13eac713de03afb335f9409f8e9a2d26917763b50893e2375270fee"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bfdc249cbef3a94a2d91761432eed6e88876d281b493dfbff079dca1adb269e6"
   end
 
   depends_on "rust" => :build
