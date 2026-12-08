@@ -1,13 +1,13 @@
 class Gcx < Formula
   desc "CLI for managing Grafana Cloud resources"
   homepage "https://github.com/grafana/gcx"
-  url "https://github.com/grafana/gcx/archive/refs/tags/v1.9.1.tar.gz"
-  sha256 "a40ecede1c53ebc7b876456ea3d417cccc08b1adefb828f2587d7abb7402abc6"
+  url "https://github.com/grafana/gcx/archive/refs/tags/v1.10.0.tar.gz"
+  sha256 "e3f405927675e8e95c4bffc02e12a6c028457bb5ea860b40add307e949cfea67"
   license "Apache-2.0"
   head "https://github.com/grafana/gcx.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b80b4758d495fcf000b6a3fe7030a7dc02df499ca9116854060731a545d966a4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d13af6d5a28ae2c4a9369a040f0ad918fcdf180b4e1c32b50572d91b3d707892"
   end
 
   depends_on "go" => :build
