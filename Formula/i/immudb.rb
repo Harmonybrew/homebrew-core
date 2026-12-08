@@ -12,7 +12,7 @@ class Immudb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "02f56161fdbd24b3f65a67402c5041177557ce917534a02abcfb0208cd26e975"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c9b8cd6ad53088680a0ed64c74b791dee0d1f30b436837201d460bf47f61172"
   end
 
   depends_on "go" => :build
