@@ -6,7 +6,7 @@ class Cpdf < Formula
   license "AGPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8ee2bdbda584d994f5849286bd76388668cceb9de9fe678f1150904f5da38a2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "23b9c2e389c08ca6716ca4fca31c3a0b69e2f98a25e9e5c00bc3df939f7962e6"
   end
 
   depends_on "camlpdf" => :build
