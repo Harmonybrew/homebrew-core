@@ -11,7 +11,7 @@ class Strongswan < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a9fa9a33a9f1f79a7953a0bab97e9971f667deecd17568b1a9f3b3ad275d575"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a1d198256e57a2548fb4241c453b3fe165f1ffc0eac65d70405d3a293d84fd88"
   end
 
   head do
