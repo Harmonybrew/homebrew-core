@@ -1,14 +1,14 @@
 class Juju < Formula
   desc "DevOps management tool"
   homepage "https://canonical.com/juju"
-  url "https://github.com/juju/juju/archive/refs/tags/v4.0.16.tar.gz"
-  sha256 "d01fdd2778628b99d6c920d523efdfb6271a98e9ff32311fd953bcd59b901691"
+  url "https://github.com/juju/juju/archive/refs/tags/v4.0.17.tar.gz"
+  sha256 "5c8a25ca966ae5d50b9d67f66bd35ebd761b6cb233305e97bded1e9865677ada"
   license "AGPL-3.0-only"
   version_scheme 1
   head "https://github.com/juju/juju.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb49c7e0f30ca0dd81adb7c7d6b854a6655e165d5d47fc12be7b45a68f74b441"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "323b9e1fbce95a119927250354c8502542a7908194b56edde40458672cca6235"
   end
 
   depends_on "go" => :build
