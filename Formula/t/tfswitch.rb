@@ -1,8 +1,8 @@
 class Tfswitch < Formula
   desc "Command-line tool to switch between Terraform versions"
   homepage "https://tfswitch.warrensbox.com"
-  url "https://github.com/warrensbox/terraform-switcher/archive/refs/tags/v1.20.0.tar.gz"
-  sha256 "9cc776761add1d3a07f55db5ae0e53834341ec7b1ae8ec2dfa4e748907350761"
+  url "https://github.com/warrensbox/terraform-switcher/archive/refs/tags/v1.21.0.tar.gz"
+  sha256 "d439d200b2ba3c2477da073a1de6e8103efb8740cdab9d7eb0ec5c70dc697a56"
   license "MIT"
   head "https://github.com/warrensbox/terraform-switcher.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Tfswitch < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "786d89ea7f9bb12fb8ddc4441e2ed901211b1bbf291151481762f1f903581230"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "234423e26a38b86de5e9d1ed274f936643e7424654d210d2205f896a61fbef7f"
   end
 
   depends_on "go" => :build
