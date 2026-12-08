@@ -12,7 +12,7 @@ class Oxlint < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9369cb4bad0e2c7ab4cf095aba8452e3433c6e8fd3359cd1486e55908fde9dad"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ad08f9afd155fd771fa5f38d67d678fe6a696bdb043af4249691858823a712f"
   end
 
   depends_on "rust" => :build
