@@ -8,8 +8,7 @@ class Tile38 < Formula
   head "https://github.com/tidwall/tile38.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f25d09bb0639d682bec35dd87ce0c2d3d50f8790582e0f0fdb5723ed4a126d0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d94d4837b4f030423f8d5cd9e32653f4452b0c682c66237922f9c3168e0c4af7"
   end
 
   depends_on "go" => :build
