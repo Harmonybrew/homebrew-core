@@ -1,8 +1,8 @@
 class Swc < Formula
   desc "Super-fast Rust-based JavaScript/TypeScript compiler"
   homepage "https://swc.rs"
-  url "https://github.com/swc-project/swc/archive/refs/tags/v1.16.22.tar.gz"
-  sha256 "11e82b947cd2e819dd988c740c5c3f3409cfcaaaec3ab686374774355b912aa6"
+  url "https://github.com/swc-project/swc/archive/refs/tags/v1.16.30.tar.gz"
+  sha256 "2172d230894423328867d04af3b2075c8b9a49e1ab5fc4f9714d19c67cf05e62"
   license "Apache-2.0"
   head "https://github.com/swc-project/swc.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Swc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "44b1ffc3ab9519d90e58bbe34447f07f5da750aad24815bdb5cb0b949f4d6ad9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f9505cdf9cb83abdd8775f1cb8facdd95a3d3fbecf092f0125df7a1af75f732"
   end
 
   depends_on "rust" => :build
