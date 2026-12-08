@@ -8,7 +8,7 @@ class Apprise < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6487e07100b09e762fffdd54de3ffc7088670325b0839f2bb266c8b8767abf7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0820020400074b7681c7765ce427eb28d0640065a1ce20d597dbf2fa17cd698d"
   end
 
   depends_on "certifi"
