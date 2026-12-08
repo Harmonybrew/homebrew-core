@@ -6,8 +6,7 @@ class Hadolint < Formula
   license "GPL-3.0-only"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "180d0921c897ab5663cd1d9db15c8bface3e528b58aac451ca855744b4ccf623"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a72396b2541c56f7addbd5703f1829459fd285c43c5191b486caf605bcd8767"
   end
 
   depends_on "cabal-install" => :build
