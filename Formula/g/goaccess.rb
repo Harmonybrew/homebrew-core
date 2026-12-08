@@ -11,7 +11,7 @@ class Goaccess < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac44f3da07b96e57882bc0bc4cdb1679b6c074979be08385266f6d4e91501912"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d5281af5190bb3bf5feba55363ae0619050b51a4f1db3d2cfd9b7b6d37dbb34"
   end
 
   head do
