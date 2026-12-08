@@ -1,12 +1,12 @@
 class Camlpdf < Formula
   desc "OCaml library for reading, writing and modifying PDF files"
   homepage "https://github.com/johnwhitington/camlpdf"
-  url "https://github.com/johnwhitington/camlpdf/archive/refs/tags/v2.9.3.tar.gz"
-  sha256 "b90f79dacd9cfbae140581c8548b3d2e5cdda7176ce62d2724e616f94750f6cb"
+  url "https://github.com/johnwhitington/camlpdf/archive/refs/tags/v2.9.4.tar.gz"
+  sha256 "7537e41ca837f0f0eeeee9b29b7a074cd566dbca8d5bad165b1bc3f3ef5745ec"
   license "LGPL-2.1-only" => { with: "OCaml-LGPL-linking-exception" }
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b4ef75b0aa70c11b7588aea2c17dd3d3e42fbe8543304608666170ec409cea9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0231f4dfc04d9e6f348d6221bc54253bf06b7f2e6a556a2bacecfbea1534ab18"
   end
 
   depends_on "ocaml-findlib" => :build
