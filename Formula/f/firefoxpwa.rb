@@ -1,13 +1,13 @@
 class Firefoxpwa < Formula
   desc "Tool to install, manage and use Progressive Web Apps in Mozilla Firefox"
   homepage "https://pwasforfirefox.filips.si/"
-  url "https://github.com/filips123/PWAsForFirefox/archive/refs/tags/v2.20.1.tar.gz"
-  sha256 "97ee2e61698f79629871b7eeca1d70c32ccfc68a49902b9ecd6da05b142bfe19"
+  url "https://github.com/filips123/PWAsForFirefox/archive/refs/tags/v2.21.0.tar.gz"
+  sha256 "de88cb61365d529c517de4fc41fe0e39a3635454b43ae9127ec936f9d6227b2d"
   license "MPL-2.0"
   head "https://github.com/filips123/PWAsForFirefox.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fcadfefc38a5d2e8831c8f704f0d86a16f09aa238535454fa535a6cd8370e82"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "38f0b31b51d800ee0fb7e640691dd9b55a06f5114dfb4d99060c61273b5d0c1a"
   end
 
   depends_on "pkgconf" => :build
