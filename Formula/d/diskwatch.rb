@@ -1,12 +1,12 @@
 class Diskwatch < Formula
   desc "Cross-platform disk diagnostics TUI"
   homepage "https://www.netwatchlabs.com/labs/diskwatch"
-  url "https://github.com/matthart1983/diskwatch/archive/refs/tags/v0.7.2.tar.gz"
-  sha256 "7990caf4e1279bf853d4e0a8e630dae6826c4282d9d9c598fb19c10f99a42877"
+  url "https://github.com/matthart1983/diskwatch/archive/refs/tags/v0.7.3.tar.gz"
+  sha256 "a83bfb30ef6552dd72068a4740ee41f97453a91d8ce6c5b6fd2f86a78e0cf472"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "72728bba98cdf546cd38bab77080938620307f1f61b5fd90e985175c869a8e4b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1a3f7d4d22b0860458c516565e5efff47bd3fae286b141cc2e3b5e8f3061c6f"
   end
 
   depends_on "rust" => :build
