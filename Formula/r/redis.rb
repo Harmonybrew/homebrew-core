@@ -23,7 +23,7 @@ class Redis < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf4a6453b0356114f055836f3539b9e54874c3b946e02a2bcfb49c721f94c52a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cebab3fc10a3c6b47e6406a0e4844ef0be80a01f651d56a45b07c071e05fb2aa"
   end
 
   if OS.ohos?
