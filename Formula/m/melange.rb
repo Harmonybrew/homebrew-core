@@ -12,7 +12,7 @@ class Melange < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8702b12f3e6cac6a6c489b6f5ba1f2ff6379d54a1edb855169067241f4b97361"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "53936d62ffa731eae51c0f6079567f6fe32d9ec0cc734a496cca68e468aec218"
   end
 
   depends_on "go" => :build
