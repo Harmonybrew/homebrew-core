@@ -6,7 +6,7 @@ class Havn < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8bb07d69dddb2e1156c3067f6e94a95e327b4035ef50e98b4b13aa7dcfcfedbd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d651e0bd6f33310f051b770267b70315bc743e4f5126071911e16757612bde6"
   end
 
   depends_on "rust" => :build
