@@ -2,13 +2,13 @@ class Packetbeat < Formula
   desc "Lightweight Shipper for Network Data"
   homepage "https://www.elastic.co/products/beats/packetbeat"
   url "https://github.com/elastic/beats.git",
-      tag:      "v9.5.7",
-      revision: "9455ccba703306aae4ed36b86a03976c963c0186"
+      tag:      "v9.6.0",
+      revision: "65c673ed2474c0d30a862712d7d5289c0f169e9a"
   license "Apache-2.0"
   head "https://github.com/elastic/beats.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d4715f65d0468bd50b2fc982e9d1f6ad4183d4b864e57ef66b2842fc2500b02"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e328ed69f71fddcbfcfbc2a7ed5a1d7bb05f39cb7a3dfba84cdd1a8227da17f"
   end
 
   depends_on "go" => :build
