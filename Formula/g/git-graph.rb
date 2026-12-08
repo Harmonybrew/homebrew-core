@@ -1,8 +1,8 @@
 class GitGraph < Formula
   desc "Command-line tool to show clear git graphs arranged for your branching model"
   homepage "https://github.com/git-bahn/git-graph"
-  url "https://github.com/git-bahn/git-graph/archive/refs/tags/v0.9.0.tar.gz"
-  sha256 "8882680569e7a77d11a790fab934804a5c4762eb6513988638cee3f2de0d0c1b"
+  url "https://github.com/git-bahn/git-graph/archive/refs/tags/v0.9.1.tar.gz"
+  sha256 "11a3e73f778e1553082937035f4ddcf8c354eaafdff34d59a7f17d65f681d266"
   license "MIT"
   head "https://github.com/git-bahn/git-graph.git", branch: "master"
 
@@ -12,7 +12,7 @@ class GitGraph < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4cd30282e1577ae3517178f1941fbd23270edf50f810ed4c7629b77648ee5c7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d62223085ad8fee2765a75fe5a924d7df1ca795704665bfcfcefb6a8b3e2c89b"
   end
 
   depends_on "rust" => :build
