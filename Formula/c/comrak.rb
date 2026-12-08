@@ -1,13 +1,13 @@
 class Comrak < Formula
   desc "CommonMark + GFM compatible Markdown parser and renderer"
   homepage "https://comrak.ee"
-  url "https://github.com/kivikakk/comrak/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "b044929629fcad3ca2dfafeaccb3dfb8ea91deeae4ec10475eb7c322d1a721aa"
+  url "https://github.com/kivikakk/comrak/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "d0c29b4f1d8209656fced1e3c8859367c245a9729e4fef3ff1fb081c196de2c3"
   license "BSD-2-Clause"
   head "https://github.com/kivikakk/comrak.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "43a1465d3e8f0f4c490b848c3bd91100da5b5d396c8a2aa89f542dc3ded5e8e6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b465d3f6d1e33dd6543caf3a49f02093429860cb1930b46559405b901012febc"
   end
 
   depends_on "rust" => :build
