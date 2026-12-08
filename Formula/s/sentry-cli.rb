@@ -12,7 +12,7 @@ class SentryCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2698221011a78b504c60e08335a9bec6f64c665cd9886681dce4baf9a13a8b5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7491f5ceb12ef0a9cce159d45c6997e1606a7fdfcdb226b2666d53be04082f07"
   end
 
   depends_on "pkgconf" => :build
