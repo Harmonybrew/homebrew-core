@@ -7,8 +7,7 @@ class DexterLsp < Formula
   head "https://github.com/remoteoss/dexter.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a562532e27a54cdcf1ecc64cf5cc94aa4375710a3472e62d60f57fb9623a5273"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "feda3b0b03faf0dd969b4acf63ce4bcc0cb0c175ecfba4f811247c562e3df46b"
   end
 
   depends_on "go" => :build
