@@ -1,13 +1,13 @@
 class Diesel < Formula
   desc "Command-line tool for Rust ORM Diesel"
   homepage "https://diesel.rs"
-  url "https://static.crates.io/crates/diesel_cli/diesel_cli-2.4.0.crate"
-  sha256 "84223d1adcb1618dd0f68e7b309099d1323c59541eff336a8b83a7066edaae89"
+  url "https://static.crates.io/crates/diesel_cli/diesel_cli-2.4.1.crate"
+  sha256 "6aa3ce29083dc1f429ca4b293b72781e2591dfc3abb93cdeb7cfe6fa4fc2ae08"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/diesel-rs/diesel.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a08e937c7f7be9828cc63fef76c8b658ed48931897d4cd21a119da99a67e400"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "96977f56a498f2f1ca41475754110587732fe44a71828002d812398323a2efa7"
   end
 
   depends_on "rust" => [:build, :test]
