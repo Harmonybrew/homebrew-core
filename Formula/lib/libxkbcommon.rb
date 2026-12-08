@@ -8,7 +8,7 @@ class Libxkbcommon < Formula
   head "https://github.com/xkbcommon/libxkbcommon.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "717c1659819f405be7b7727c96392ab38fef015241f0658fd76615b18e0fd2c4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3f7698ce228ef4b9a319fe78f2a61a51b8aada5137057072fa08fbb2b56c707"
   end
 
   depends_on "bison" => :build
