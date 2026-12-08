@@ -13,7 +13,7 @@ class Srtp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "142d13d44fa14d6248ba10b45ef080b8937dda97fb1dbc5f604f1483ea432ba7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "79f84772deb47f20f305df2f62eb3e0eb2c29999a2740532f37342474bf180d2"
   end
 
   depends_on "pkgconf" => :build
