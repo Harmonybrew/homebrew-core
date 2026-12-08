@@ -2,13 +2,13 @@ class Metricbeat < Formula
   desc "Collect metrics from your systems and services"
   homepage "https://www.elastic.co/beats/metricbeat"
   url "https://github.com/elastic/beats.git",
-      tag:      "v9.5.7",
-      revision: "9455ccba703306aae4ed36b86a03976c963c0186"
+      tag:      "v9.6.0",
+      revision: "65c673ed2474c0d30a862712d7d5289c0f169e9a"
   license "Apache-2.0"
   head "https://github.com/elastic/beats.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "08f4e1ee59fcc6bc0d1c9b8d18ffa054ffde92398be84d945d1a7e43ea2eff98"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d785077a7d1f46163cdbd10759c5f71a3feb2a890a5fe1aab4757fca2221193"
   end
 
   depends_on "go" => :build
