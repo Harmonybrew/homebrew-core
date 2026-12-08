@@ -9,7 +9,7 @@ class Black < Formula
   head "https://github.com/psf/black.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1664749ec4eb5a6be7d1ebb4f77a61da8b7854e2f4f2d917338327dad4b55b34"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "19b6aa155f8e1639b68e7c8411b55d766a7240c00125b51c64cd5efcfb81d76a"
   end
 
   depends_on "rust" => :build # pytokens -> mypy -> ast-serialize
