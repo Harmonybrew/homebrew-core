@@ -1,13 +1,13 @@
 class Prek < Formula
   desc "Fast Git hook manager written in Rust, drop-in alternative to pre-commit"
   homepage "https://prek.j178.dev/"
-  url "https://github.com/j178/prek/archive/refs/tags/v0.6.0.tar.gz"
-  sha256 "6a18ae8d457f465c78ad1ce5a3e7c2ea88c09bf0bb11940edb86d52cf3b7e750"
+  url "https://github.com/j178/prek/archive/refs/tags/v0.6.1.tar.gz"
+  sha256 "fcd17ad7f9acbaeb6053153f394ce161d53a266157fb859be03fc0a397cb11ee"
   license "MIT"
   head "https://github.com/j178/prek.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e045fd8a380288d09c50d867922112aa3f4bfa1579107b0f07ce5a5e07ae4357"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "970d7cce1cfed9282db358fb35cfa5129bfa74981a86249683dbec5920847245"
   end
 
   depends_on "rust" => :build
