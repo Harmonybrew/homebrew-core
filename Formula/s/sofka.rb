@@ -6,7 +6,7 @@ class Sofka < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "397a3fae99c56cf5dc86bdab74fe894b6aef15bdb0d5c9aa7fe6b4e3f171c078"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bbb120d7eb20d68e95cdfda27a31a12593a263c98a12ead4432c627f6829f2df"
   end
 
   depends_on "cmake" => :build if OS.ohos?
