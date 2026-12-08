@@ -1,13 +1,13 @@
 class Starship < Formula
   desc "Cross-shell prompt for astronauts"
   homepage "https://starship.rs/"
-  url "https://github.com/starship/starship/archive/refs/tags/v1.27.0.tar.gz"
-  sha256 "f1887ffa88a7ba437d2932501794047e28d03387996f7d1c364631c053cffc44"
+  url "https://github.com/starship/starship/archive/refs/tags/v1.28.0.tar.gz"
+  sha256 "e9446b85b4cccba158637bbd2b1106d80a85b129f5f3b86605993963174271be"
   license "ISC"
   head "https://github.com/starship/starship.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "848edad287ce0663b9a6d42a99fd4dac73f4580094f5dd022ac234dd32b30a6a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "764b4df76e1aaa168f2ab76d24454b48631b531f8f402381d3c0c59868523d60"
   end
 
   depends_on "cmake" => :build
