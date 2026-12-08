@@ -14,7 +14,7 @@ class Libgit2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a3638718d99037e79be5eff46f8adad2f8309f766a449a727caa975346fe0854"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3c61bfc2d7687a7ce304a053e71efbe3231211783c93578891b7c04ab1caadd"
   end
 
   depends_on "cmake" => :build
