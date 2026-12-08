@@ -9,7 +9,7 @@ class Pipx < Formula
   head "https://github.com/pypa/pipx.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c61f5f4dc652f4142137216a377f734c2b9c44bb5a8cceb4a3908f3eccffba1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa0704d36fe0000ffbc6b8322deea8e93e238e22d0f42089bcc9b13e350d0de0"
   end
 
   depends_on "python@3.15"
