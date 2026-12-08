@@ -6,8 +6,7 @@ class Geni < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea58c94932ed82642d410560876f6bc71920aa6a1f4e790e37908605afa86c95"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "84146e67f57276e6dc022851f6da490c25e2ae9dbf2a771db3ae957216713072"
   end
 
   depends_on "rust" => :build
