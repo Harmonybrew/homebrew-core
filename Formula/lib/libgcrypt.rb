@@ -12,8 +12,7 @@ class Libgcrypt < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1388712dc959859935d6d675b45a8c32f8b04648f752530bfbae2a8a2967d38c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "70fde88155b207e03726dd4c80a4289c0ec3716425f194c2eee0db945d1421c9"
   end
 
   depends_on "libgpg-error"
