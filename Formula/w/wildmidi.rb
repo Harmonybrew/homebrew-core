@@ -1,13 +1,12 @@
 class Wildmidi < Formula
   desc "Simple software midi player"
   homepage "https://github.com/Mindwerks/wildmidi"
-  url "https://github.com/Mindwerks/wildmidi/archive/refs/tags/wildmidi-0.5.0.tar.gz"
-  sha256 "2164396d5fe80153fd2af9764fcd991883d06fbf1fdfd96efbc99eed21ed1a2f"
+  url "https://github.com/Mindwerks/wildmidi/archive/refs/tags/wildmidi-0.5.1.tar.gz"
+  sha256 "89d3230f75449283f4d8e5ab203e3abb937ecba8b854090384e08586b2676496"
   license all_of: ["GPL-3.0-only", "LGPL-3.0-only"]
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7fbcfa7a4f237a730a1ae8aba8ed98950dc38abc7fd9ecc6a555ad7294f8da8e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b53eeef13865ce39ef3447ea59b63d18a55e807c8a76554f5afdcd392bdb866"
   end
 
   depends_on "cmake" => :build
