@@ -12,7 +12,7 @@ class Lisette < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b240092c0e6a780f9b0f1cf381b31f28e8eb88700c8c4a7d3eb7af91a193c53"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8128f1202cceb452222e891030821023024dbdf0e7093dca644e26256d60e5f"
   end
 
   depends_on "rust" => :build
