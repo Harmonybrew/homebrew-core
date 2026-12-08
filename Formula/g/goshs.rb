@@ -1,13 +1,13 @@
 class Goshs < Formula
   desc "Simple, yet feature-rich web server written in Go"
   homepage "https://goshs.de"
-  url "https://github.com/goshs-labs/goshs/archive/refs/tags/v2.1.8.tar.gz"
-  sha256 "3d1e4ab15d7b6f5fba7d1e793fbb803dc085f6cc66d3c39d9f8a818ae4d55346"
+  url "https://github.com/goshs-labs/goshs/archive/refs/tags/v2.1.9.tar.gz"
+  sha256 "081b47c3f5dbe8bc06633e3ad2ea3d9faef7b89cb9abbce0c6cf060b0de58e20"
   license "MIT"
   head "https://github.com/goshs-labs/goshs.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdc7a26951fa4727ec105f2e821c3d26e75c116ed229875760f294906f3d1c74"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c1dc04fe5680df77f449ed625dd576a8df5a85eddc00ab320182f4b46497dac2"
   end
 
   depends_on "go" => :build
