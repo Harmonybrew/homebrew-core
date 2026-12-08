@@ -1,12 +1,12 @@
 class Cpdf < Formula
   desc "PDF Command-line Tools"
   homepage "https://github.com/johnwhitington/cpdf-source"
-  url "https://github.com/johnwhitington/cpdf-source/archive/refs/tags/v2.9.3.tar.gz"
-  sha256 "21f33258f29458a31bd6dc6a0a327adb4b3d6db08fb278523412bc721df87d20"
+  url "https://github.com/johnwhitington/cpdf-source/archive/refs/tags/v2.9.4.tar.gz"
+  sha256 "36a218cc5c2117b02d7315855c028f65dcca4f40befa9e65685bdeeeaa577424"
   license "AGPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8ee2bdbda584d994f5849286bd76388668cceb9de9fe678f1150904f5da38a2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "23b9c2e389c08ca6716ca4fca31c3a0b69e2f98a25e9e5c00bc3df939f7962e6"
   end
 
   depends_on "camlpdf" => :build
