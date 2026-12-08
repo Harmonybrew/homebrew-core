@@ -1,8 +1,8 @@
 class Kepubify < Formula
   desc "Convert ebooks from epub to kepub"
   homepage "https://pgaskin.net/kepubify/"
-  url "https://github.com/pgaskin/kepubify/archive/refs/tags/v5.0.0.tar.gz"
-  sha256 "bd8053d3927440a9bd54022bbda697b937ab0365e55ad70b73c998233e57c030"
+  url "https://github.com/pgaskin/kepubify/archive/refs/tags/v5.1.0.tar.gz"
+  sha256 "e5475851a9ebff090e56b9a41ec4c65fbb279d1c88775cb289a86fd07a5104fc"
   license "MIT"
   head "https://github.com/pgaskin/kepubify.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Kepubify < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5403b9a332342ebc56f11266ea95512ba527e81cb3828495ddd710cd69248cf1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2004b15bd8b63485c7020da1dbc8e5ad25d1b67f08b0254e0b12d6b8026f1654"
   end
 
   depends_on "go" => :build
