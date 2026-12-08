@@ -1,12 +1,12 @@
 class GraphqlInspector < Formula
   desc "Validate schema, get schema change notifications, validate operations, and more"
   homepage "https://the-guild.dev/graphql/inspector"
-  url "https://registry.npmjs.org/@graphql-inspector/cli/-/cli-7.0.10.tgz"
-  sha256 "24a94675671c25c0618797669f9d11551917c542b5364986f4d9711c1fe134a3"
+  url "https://registry.npmjs.org/@graphql-inspector/cli/-/cli-7.0.11.tgz"
+  sha256 "61c8200f9c04fbf6f23f448ec84e7b57b8da14a82016ad03154e9f684cc4433a"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "49e53e91404ffdb61ac48c9e1e3a17609a088424470ad036bde6c3e378fbfa50"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "41cb769b9acba5ff5979b7cd7f03fbe3387790cddba2d5f368328e8b91f911c0"
   end
 
   depends_on "node"
@@ -31,7 +31,7 @@ class GraphqlInspector < Formula
     GRAPHQL
 
     diff_output = shell_output("#{bin}/graphql-inspector diff oldSchema.graphql newSchema.graphql")
-    assert_match "Field world was added to object type Query", diff_output
+    assert_match "Object field Query.world was added", diff_output
     assert_match "No breaking changes detected", diff_output
 
     system bin/"graphql-inspector", "introspect", "oldSchema.graphql"
