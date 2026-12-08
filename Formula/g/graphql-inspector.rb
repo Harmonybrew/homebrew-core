@@ -6,7 +6,7 @@ class GraphqlInspector < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "49e53e91404ffdb61ac48c9e1e3a17609a088424470ad036bde6c3e378fbfa50"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "41cb769b9acba5ff5979b7cd7f03fbe3387790cddba2d5f368328e8b91f911c0"
   end
 
   depends_on "node"
