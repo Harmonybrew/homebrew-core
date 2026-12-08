@@ -1,13 +1,13 @@
 class Typstyle < Formula
   desc "Beautiful and reliable typst code formatter"
   homepage "https://typstyle-rs.github.io/typstyle/"
-  url "https://github.com/typstyle-rs/typstyle/archive/refs/tags/v0.15.3.tar.gz"
-  sha256 "8ce0c4a86c2478a6f0d840952f5076d7ef242b76e944096c60be98b604269dc6"
+  url "https://github.com/typstyle-rs/typstyle/archive/refs/tags/v0.15.4.tar.gz"
+  sha256 "80a5e7f1042bdd6fd4c4979c34ade7ce547a6b25dbd97273291358b91f0d9b55"
   license "Apache-2.0"
   head "https://github.com/typstyle-rs/typstyle.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4abd886c13eac713de03afb335f9409f8e9a2d26917763b50893e2375270fee"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bfdc249cbef3a94a2d91761432eed6e88876d281b493dfbff079dca1adb269e6"
   end
 
   depends_on "rust" => :build
