@@ -7,8 +7,7 @@ class Diffoci < Formula
   head "https://github.com/reproducible-containers/diffoci.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa93af8e307000da0bafe5f37e373ad0238731994f4a1a3758bc6425ba9960de"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "87e9a61dd3182bcb31a33c3898bb67f6a8231f8b64f20ab934ca0284200b38a4"
   end
 
   depends_on "go" => :build
