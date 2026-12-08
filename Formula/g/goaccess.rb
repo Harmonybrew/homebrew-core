@@ -1,8 +1,8 @@
 class Goaccess < Formula
   desc "Log analyzer and interactive viewer for the Apache Webserver"
   homepage "https://goaccess.io/"
-  url "https://tar.goaccess.io/goaccess-1.12.tar.gz"
-  sha256 "3aef5f6d5061decc6fc4946339b3a61b170bd256f80b4e861194b095df83ec86"
+  url "https://tar.goaccess.io/goaccess-1.13.1.tar.gz"
+  sha256 "52d4ccaecba4d17342f5c2eb7a89f1ba23b3218289d79f598497d0b36feeeaaf"
   license "MIT"
 
   livecheck do
@@ -11,7 +11,7 @@ class Goaccess < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac44f3da07b96e57882bc0bc4cdb1679b6c074979be08385266f6d4e91501912"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d5281af5190bb3bf5feba55363ae0619050b51a4f1db3d2cfd9b7b6d37dbb34"
   end
 
   head do
