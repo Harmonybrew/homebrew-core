@@ -1,8 +1,8 @@
 class Yutu < Formula
   desc "MCP server and CLI for YouTube"
   homepage "https://yutu.ifor.dev"
-  url "https://github.com/eat-pray-ai/yutu/archive/refs/tags/v0.11.1.tar.gz"
-  sha256 "ed7606328bd4012d50417f4611076d9a908f07f4d3e5e7f81d032301d21aeda6"
+  url "https://github.com/eat-pray-ai/yutu/archive/refs/tags/v0.11.2.tar.gz"
+  sha256 "2c1088514bc5944ad7803a8bdc92734a85c493daddc9e5d4986954e0768de80e"
   license "Apache-2.0"
   head "https://github.com/eat-pray-ai/yutu.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Yutu < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "431abb0f9fbf8fa96394c92f239ab3d85ea3680a95764514f63ecfff42f94220"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "09994c520518acb934ec77550e517d80eea0914b662d555eb4e0815a9032f9a1"
   end
 
   depends_on "go" => :build
