@@ -1,13 +1,13 @@
 class Versitygw < Formula
   desc "Versity S3 Gateway"
   homepage "https://www.versity.com/products/versitygw/"
-  url "https://github.com/versity/versitygw/archive/refs/tags/v1.11.0.tar.gz"
-  sha256 "97d35b99ce46c23c56723dbc46526de17b3b23e33b00e8044e9e3f420a3927c4"
+  url "https://github.com/versity/versitygw/archive/refs/tags/v1.12.0.tar.gz"
+  sha256 "e6d0d149767e2b11862ebaec16f785f480ba2e423a60f16f2134fd941d7d6cf4"
   license "Apache-2.0"
   head "https://github.com/versity/versitygw.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f7bfd012a5ec03fae79128bc8c947cda555127e46bbdc17ca1a391394cff5639"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "184de7e5ed4fc20446301c0695b5bce9ef7548b0a984e552336551d76216ca4c"
   end
 
   depends_on "go" => :build
