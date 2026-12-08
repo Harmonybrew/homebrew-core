@@ -6,7 +6,7 @@ class Camlpdf < Formula
   license "LGPL-2.1-only" => { with: "OCaml-LGPL-linking-exception" }
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b4ef75b0aa70c11b7588aea2c17dd3d3e42fbe8543304608666170ec409cea9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0231f4dfc04d9e6f348d6221bc54253bf06b7f2e6a556a2bacecfbea1534ab18"
   end
 
   depends_on "ocaml-findlib" => :build
