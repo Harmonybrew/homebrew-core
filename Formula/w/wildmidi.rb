@@ -6,8 +6,7 @@ class Wildmidi < Formula
   license all_of: ["GPL-3.0-only", "LGPL-3.0-only"]
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7fbcfa7a4f237a730a1ae8aba8ed98950dc38abc7fd9ecc6a555ad7294f8da8e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b53eeef13865ce39ef3447ea59b63d18a55e807c8a76554f5afdcd392bdb866"
   end
 
   depends_on "cmake" => :build
