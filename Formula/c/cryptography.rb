@@ -8,7 +8,7 @@ class Cryptography < Formula
   head "https://github.com/pyca/cryptography.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "79d3b1efb68b8e4648017103ef9ff417bbb27f73c3e605be4ec711376ba732ee"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b0bccfb178b221b7a0d82317330dceab5b705bbebfc410b014ce9e5cfd8b9cf"
   end
 
   depends_on "maturin" => :build
