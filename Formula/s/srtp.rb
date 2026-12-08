@@ -1,10 +1,9 @@
 class Srtp < Formula
   desc "Implementation of the Secure Real-time Transport Protocol"
   homepage "https://github.com/cisco/libsrtp"
-  url "https://github.com/cisco/libsrtp/archive/refs/tags/v2.8.1.tar.gz"
-  sha256 "ef5569220749529d778013aae1178391d972570a2b4f7288dda22effa875b07c"
+  url "https://github.com/cisco/libsrtp/archive/refs/tags/v2.8.3.tar.gz"
+  sha256 "dd658603493bfca0c66acee174c9655083a267f56f69d92a9d931300eb21b059"
   license "BSD-3-Clause"
-  revision 1
   compatibility_version 1
   head "https://github.com/cisco/libsrtp.git", branch: "main"
 
@@ -14,7 +13,7 @@ class Srtp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "142d13d44fa14d6248ba10b45ef080b8937dda97fb1dbc5f604f1483ea432ba7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "79f84772deb47f20f305df2f62eb3e0eb2c29999a2740532f37342474bf180d2"
   end
 
   depends_on "pkgconf" => :build
