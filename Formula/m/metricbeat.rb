@@ -8,7 +8,7 @@ class Metricbeat < Formula
   head "https://github.com/elastic/beats.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "08f4e1ee59fcc6bc0d1c9b8d18ffa054ffde92398be84d945d1a7e43ea2eff98"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d785077a7d1f46163cdbd10759c5f71a3feb2a890a5fe1aab4757fca2221193"
   end
 
   depends_on "go" => :build
