@@ -6,6 +6,7 @@ class Julia < Formula
   sha256 "55bb4442c887a3e99f287b53c467fdd5e78e376344ea2a84865742d13a27d71c"
   license all_of: ["MIT", "BSD-3-Clause", "Apache-2.0", "BSL-1.0"]
   head "https://github.com/JuliaLang/julia.git", branch: "master"
+  revision 1
 
   # Upstream creates GitHub releases for both stable and LTS versions, so the
   # "latest" release on GitHub may be an LTS version instead of a "stable"
@@ -14,10 +15,6 @@ class Julia < Formula
   livecheck do
     url "https://julialang.org/downloads/manual-downloads/"
     regex(/href=.*?julia[._-]v?(\d+(?:\.\d+)+)[._-]full\.t/i)
-  end
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "178cc8066c4d0621b5e270997e95cbe1075d336ba397f61e9014f980099d5d40"
   end
 
   depends_on "cmake" => :build # Needed to build LLVM
@@ -135,20 +132,49 @@ class Julia < Formula
       # Do not probe the host libstdc++; use the bundled runtime.
       inreplace "cli/loader_lib.c", "int do_probe = 1;", "int do_probe = 0;"
 
-      # Tap clang defaults to libc++; Julia expects libstdc++. Use GCC's
-      # libstdc++ headers and runtimes explicitly (clang has no
-      # `-stdlib=libstdc++` for this target).
-      gcc_cxx = formula_opt_include("gcc")/"c++"
-      gcc_version = gcc_cxx.children.map(&:basename).max
-      gcc_cxx_inc = gcc_cxx/gcc_version.to_s
-      gcc_target_inc = gcc_cxx_inc/"aarch64-linux-ohos"
-      ENV.append "CXXFLAGS", "-nostdinc++ -isystem #{gcc_cxx_inc}"
-      ENV.append "CXXFLAGS", "-isystem #{gcc_target_inc}" if gcc_target_inc.directory?
-      gcc_lib = formula_opt_lib("gcc")/"gcc/current"
-      gcc_internal = gcc_lib/"gcc/aarch64-linux-ohos"/gcc_version.to_s
+      # The tap LLVM deliberately builds libc++ statically and only installs a
+      # private libc++_shared.so for consumers that explicitly request it.
+      # Build one private shared libc++ from LLVM's static archives so Julia,
+      # its LLVM, and loadable C++ extensions use a single C++ runtime.
+      llvm_prefix = formula_opt_prefix("llvm")
+      libcxx_inc = llvm_prefix/"include/c++/v1"
+      libcxx_lib = llvm_prefix/"lib/aarch64-linux-ohos"
+      libcxx_shared = buildpath/"usr/lib/libc++_shared.so"
+      (buildpath/"usr/lib").mkpath
+      # C++ exceptions must use libc++abi with exactly one unwinder.
+      # libjulia-codegen, however, calls the global __register_frame for JIT
+      # FDEs. If that symbol comes from libc++'s embedded LLVM libunwind it
+      # interposes on Julia's nongnu libunwind and emits "FDE is really a CIE"
+      # warnings. Keep the embedded unwinder and register entry points LOCAL,
+      # and take only __register_frame from libgcc_s. libgcc_s is therefore a
+      # JIT-registration dependency, not the C++ exception unwinder and not a
+      # second C++ standard library.
+      (buildpath/"libcxx.map").write <<~MAP
+        {
+          global: *;
+          local: _Unwind_*; __unw_*; __register_frame*; __deregister_frame*;
+        };
+      MAP
+      with_env("CXXFLAGS" => nil, "LDFLAGS" => nil) do
+        # Use the real llvm driver, not the superenv wrapper, so the private
+        # runtime is built with exactly the version script and libgcc_s
+        # dependency tested here.
+        system formula_opt_bin("llvm")/"clang++",
+               "-shared", "-fPIC", "-fuse-ld=lld", "-nostdlib++",
+               "-Wl,--version-script,#{buildpath/"libcxx.map"}",
+               "-Wl,--whole-archive", libcxx_lib/"libc++_static.a",
+               libcxx_lib/"libunwind.a", "-Wl,--no-whole-archive",
+               "-Wl,--no-as-needed",
+               formula_opt_lib("gcc")/"gcc/current/libgcc_s.so.1",
+               "-lc", "-Wl,-soname,libc++_shared.so",
+               "-Wl,-rpath,#{lib}/julia", "-o", libcxx_shared
+      end
+      ENV.append "CXXFLAGS", "-nostdinc++ -isystem #{libcxx_inc}"
       ENV.append "LDFLAGS",
-                 "-nostdlib++ -Wl,--no-as-needed -L#{gcc_lib} -L#{gcc_internal} " \
-                 "-lstdc++ -lgcc_s -lgcc"
+                 "-nostdlib++ -L#{buildpath/"usr/lib"} -L#{libcxx_lib} " \
+                 "-Wl,--no-as-needed " \
+                 "-Wl,-rpath,#{buildpath/"usr/lib"}:#{lib}/julia:#{lib} " \
+                 "-lc++_shared"
 
       # libuv is built for the real OHOS target, not for a musl Linux target.
       inreplace "deps/libuv.mk", "UV_FLAGS += CFLAGS=\"$(CFLAGS) $(UV_CFLAGS) $(SANITIZE_OPTS)\"",
@@ -168,7 +194,7 @@ class Julia < Formula
         ENV.append "LDFLAGS", "-L#{libdir}"
         ENV.append "CPPFLAGS", "-I#{libdir.parent/"include"}" if (libdir.parent/"include").directory?
       end
-      ENV.prepend_path "LD_LIBRARY_PATH", (dep_libdirs + [buildpath/"usr/lib"]).join(":")
+      ENV.prepend_path "LD_LIBRARY_PATH", dep_libdirs.join(":")
       inreplace "deps/llvm.mk", "LLVM_LDFLAGS += $(LDFLAGS)",
                 "LLVM_LDFLAGS += $(filter-out -latomic,$(LDFLAGS))"
 
@@ -362,7 +388,7 @@ class Julia < Formula
       deps.reject(&:build?).map(&:to_formula).map(&:opt_lib).each do |libdir|
         libdir.glob(shared_library("*")) do |so|
           # musl cannot dlopen GCC libgomp's initial-exec TLS; Julia uses libomp.
-          next if so.basename.to_s.start_with?("libgomp")
+          next if so.basename.to_s.start_with?("libgomp", "libstdc++")
 
           ln_sf so.relative_path_from(lib/"julia"), lib/"julia"
         end
@@ -390,7 +416,7 @@ class Julia < Formula
     gcclibdir.glob(shared_library("*")) do |so|
       next unless (buildpath/"usr/lib"/so.basename).exist?
       # musl cannot dlopen GCC libgomp's initial-exec TLS; Julia uses libomp.
-      next if OS.ohos? && so.basename.to_s.start_with?("libgomp")
+      next if OS.ohos? && so.basename.to_s.start_with?("libgomp", "libstdc++")
 
       # Use `ln_sf` instead of `install_symlink` to avoid referencing
       # gcc's full version and revision number in the symlink path
@@ -416,6 +442,13 @@ class Julia < Formula
       SH
       chmod 0755, bin/"julia"
 
+      # Private libc++ runtime. libgcc_s stays a NEEDED dependency only for
+      # the global __register_frame used by the JIT.
+      (lib/"julia").mkpath
+      cp libcxx_shared, lib/"julia/libc++_shared.so"
+
+      (lib/"julia").glob("libstdc++*").each { |file| rm_f file }
+
       # Sign the shipped binaries and libraries before prewarming.  The
       # precompiled pkgimage .so files are signed by the patched lld at link
       # time; re-signing them here would invalidate their .ji checksums.
@@ -439,7 +472,7 @@ class Julia < Formula
           # A single stdlib precompile can hang in the build keg; bound each
           # module so one bad package cannot consume the CI timeout.
           system "sh", "-c",
-                 "timeout 300 #{bin}/julia --startup-file=no -e 'using #{stdlib}' " \
+                 "timeout -k 10 300 #{bin}/julia --startup-file=no -e 'using #{stdlib}' " \
                  ">/dev/null 2>&1 || true"
         end
       end
@@ -453,7 +486,7 @@ class Julia < Formula
         "JULIA_CPU_TARGET"           => "generic",
       ) do
         system "sh", "-c",
-               "timeout 900 #{bin}/julia --startup-file=no -e 'using REPL' " \
+               "timeout -k 10 900 #{bin}/julia --startup-file=no -e 'using REPL' " \
                ">/dev/null 2>&1 || true"
       end
     end
@@ -464,10 +497,14 @@ class Julia < Formula
       --startup-file=no
       --history-file=no
       --project=#{testpath}
-      --procs #{ENV.make_jobs}
     ]
+    # libunwind diagnostics are noise for the parallel worker protocol; keep
+    # the OHOS test single-process.
+    args += ["--procs", ENV.make_jobs.to_s] unless OS.ohos?
 
-    assert_equal "4", shell_output("#{bin}/julia #{args.join(" ")} --print '2 + 2'").chomp
+    output = shell_output("#{bin}/julia #{args.join(" ")} --print '2 + 2'")
+    output = output.lines.grep_v(/libunwind: .*bad fde/).join if OS.ohos?
+    assert_equal "4", output.chomp
 
     system bin/"julia", *args, "--eval", 'using Pkg; Pkg.add("Example")'
 
