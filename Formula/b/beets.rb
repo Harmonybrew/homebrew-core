@@ -9,7 +9,7 @@ class Beets < Formula
   head "https://github.com/beetbox/beets.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ff0865b77a3465974abc5573656aa91ebfb25cfc6c9c7d8b5e52ed3f3bb141b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d70af096bd33b0f90572392d1345dd0767683a7c4c1547b18f22e26792dcb00"
   end
 
   depends_on "cython" => :build
