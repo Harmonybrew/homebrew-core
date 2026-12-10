@@ -15,6 +15,10 @@ class Emscripten < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad7fb85e8656d24cdc8d97806c0f20d5c6162d14064796259bbb13799de20cff"
+  end
+
   depends_on "cmake" => :build
   # Use Homebrew's LLVM, LLD, and binaryen instead of building the bundled
   # copies: the private LLVM/binaryen builds would be linked against libc++ 23
