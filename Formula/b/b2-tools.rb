@@ -3,12 +3,12 @@ class B2Tools < Formula
 
   desc "B2 Cloud Storage Command-Line Tools"
   homepage "https://github.com/Backblaze/B2_Command_Line_Tool"
-  url "https://files.pythonhosted.org/packages/6d/51/24ac5f9aa1a07ee431208e4622afe9ee4f74819445b285386248f1207db5/b2-5.0.3.tar.gz"
-  sha256 "ffd86e0f6127592b078db94e0044c9ec13dfb85b46a379316dd9d617b1545494"
+  url "https://files.pythonhosted.org/packages/ff/38/f8aaac07e28e89f04b283a83629dc610dda026bb38e9c7a208b07669c8e4/b2-5.0.4.tar.gz"
+  sha256 "cdb66732a0118ec7bcc0298211d387451cea14f6349544dbc7d6ec3d17e0bde9"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a7ce4f4440fc4a206964469cfa960af7f133d6822149d0fb49d37c41034549d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5e98357a8ca2c936a9dcf9237f6443c2c71d5e24174ae99e968539329f16b5d"
   end
 
   depends_on "certifi"
@@ -24,8 +24,8 @@ class B2Tools < Formula
   end
 
   resource "argcomplete" do
-    url "https://files.pythonhosted.org/packages/87/6f/5a73f04007ca950701765949209f068da628bd11f9c2da287278ce91e0ee/argcomplete-3.7.2.tar.gz"
-    sha256 "aad8b69a0b9969edb62db0d1752354c0d50717b10e0cbb00e2a958381b9fc6b9"
+    url "https://files.pythonhosted.org/packages/19/0d/ca63f1b8b706c70590d0a4acc9c3c94ea8ed4dd9c83b4f7af195868abe76/argcomplete-3.8.0.tar.gz"
+    sha256 "0114d634013e11ac92cc329b3a7d886c3506e98ddc7bb23c99b1782aacc8b8bd"
   end
 
   resource "arrow" do
@@ -34,13 +34,13 @@ class B2Tools < Formula
   end
 
   resource "b2sdk" do
-    url "https://files.pythonhosted.org/packages/d4/fc/2a7b07726d88b488e41de6b8a7b983976aeb78d8913a018a2c6928b92082/b2sdk-2.13.5.tar.gz"
-    sha256 "584a5746be087476fd6106cc7635c2da032d484b73634f7e6afc5758f25c2b5b"
+    url "https://files.pythonhosted.org/packages/b6/29/3a3daf5489c6a58adef5022c12910f43c8809faa3dedf7a06196aed475a3/b2sdk-2.13.6.tar.gz"
+    sha256 "e355f8b32a8c64ceda42fb251b94ee3a1f0d3c4d2732df54782fadbe408e4e04"
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "docutils" do
@@ -59,8 +59,8 @@ class B2Tools < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/a6/2c/ec57eede0db493e61443c76ac7b4d24e94a24050afb3d598bf3678487f75/platformdirs-4.14.7.tar.gz"
-    sha256 "5472257c1cf97a14658af52997011c7e59e4aebf3a24950b973c11b579e1b074"
+    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
+    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
   end
 
   resource "python-dateutil" do
@@ -98,6 +98,8 @@ class B2Tools < Formula
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
 
+  allow_network_access! :build
+
   def install
     venv = virtualenv_install_with_resources without: "logfury"
     resource("logfury").stage do
@@ -109,11 +111,6 @@ class B2Tools < Formula
 
     system bin/"b2", "install-autocomplete", "--shell", "bash"
     bash_completion.install "#{Dir.home}/.bash_completion.d/b2"
-
-    # Build an `:all` bottle by replacing comments
-    inreplace venv.site_packages.glob("argcomplete-*.dist-info/METADATA"),
-              "/opt/homebrew/bin/bash",
-              "$HOMEBREW_PREFIX/bin/bash"
   end
 
   test do
