@@ -17,6 +17,10 @@ class Julia < Formula
     regex(/href=.*?julia[._-]v?(\d+(?:\.\d+)+)[._-]full\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c7a546dc8a7530ce101629cbd3f0b75996a862c5996d3321fcad05c998cee6d"
+  end
+
   depends_on "cmake" => :build # Needed to build LLVM
   depends_on "lld" => :build if OS.ohos?
   depends_on "llvm" => :build if OS.ohos?
