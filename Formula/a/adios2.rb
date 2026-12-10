@@ -12,7 +12,7 @@ class Adios2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "06e7ccb7ed237e0ef50480a4f042ac9782ca17227761b86cce16f3af95ac1515"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d3dab26f1ee904256df8d3efd95a7286e27fe73d77f3e63b7306458179ac234"
   end
 
   depends_on "cli11" => :build
