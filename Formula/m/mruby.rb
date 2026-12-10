@@ -6,6 +6,10 @@ class Mruby < Formula
   license "MIT"
   head "https://github.com/mruby/mruby.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "10926181505eab9199a186b8f23703f53d88a24d6aeb0c3b890a123af753007a"
+  end
+
   depends_on "bison" => :build
   # Build scripts need Ruby 3 keyword argument semantics
   depends_on "ruby" => :build
