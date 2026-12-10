@@ -1,12 +1,12 @@
 class Portless < Formula
   desc "Replace port numbers with stable, named local URLs for humans and agents"
   homepage "https://portless.sh"
-  url "https://registry.npmjs.org/portless/-/portless-0.18.1.tgz"
-  sha256 "f362d68270a847e8193be946c26c44eff0f2649e33c2cfe60af135f711e04ca9"
+  url "https://registry.npmjs.org/portless/-/portless-0.19.0.tgz"
+  sha256 "3740c752ce660fd685b13f5e38bccd0439b3ee9041d2b5de5ff1a0573e4ad3a8"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4973307d14879d00ff7c96cd69d4565cb9a3e154cb74805e397ce69db5400de1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0f6357297bb04fec5881b367b3e732f7bef0cce278acee3567a684122c70e0c"
   end
 
   if OS.ohos?
