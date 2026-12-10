@@ -8,7 +8,7 @@ class B2Tools < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a7ce4f4440fc4a206964469cfa960af7f133d6822149d0fb49d37c41034549d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5e98357a8ca2c936a9dcf9237f6443c2c71d5e24174ae99e968539329f16b5d"
   end
 
   depends_on "certifi"
