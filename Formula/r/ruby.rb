@@ -30,7 +30,7 @@ class Ruby < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "016199167a1833420b7dd0418576502f81ca9cdd8033df584e4eed33995969f9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ddc1f528da6ae35c860133e56bbc349e37ee1b515c40256626157abfae82e8d7"
   end
 
   head do
