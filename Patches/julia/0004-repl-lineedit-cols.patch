@@ -1,0 +1,22 @@
+--- a/stdlib/REPL/src/precompile.jl
++++ b/stdlib/REPL/src/precompile.jl
+@@ -122,7 +122,7 @@
+             "JULIA_LOAD_PATH" => "@stdlib",
+             "JULIA_DEPOT_PATH" => Sys.iswindows() ? ";" : ":",
+             "TERM" => "",
+-            "JULIA_FALLBACK_REPL" => "0" # Make sure REPL.jl is turned on
++            "JULIA_FALLBACK_REPL" => "0", "COLUMNS" => "80", "LINES" => "24"
+             ) do
+         rawpts, ptm = open_fake_pty()
+         pts = open(rawpts)::Base.TTY
+--- a/stdlib/REPL/src/LineEdit.jl
++++ b/stdlib/REPL/src/LineEdit.jl
+@@ -635,7 +635,7 @@
+                             indent::Int = 0, region_active::Bool = false)
+     _clear_input_area(termbuf, state)
+ 
+-    cols = width(terminal)
++    cols = max(width(terminal), 1)
+     rows = height(terminal)
+     curs_row = -1 # relative to prompt (1-based)
+     curs_pos = -1 # 1-based column position of the cursor
