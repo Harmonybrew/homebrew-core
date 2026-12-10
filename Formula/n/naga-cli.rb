@@ -7,7 +7,7 @@ class NagaCli < Formula
   head "https://github.com/gfx-rs/wgpu.git", branch: "trunk"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4350a86efd9c08c661811d308e8d76c624f0dfae980ed00a92e671a5e6a1c1ee"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4dd396d5d57b616410783538805659e915d4d65fc578df40922611a74a2d285"
   end
 
   depends_on "rust" => :build
