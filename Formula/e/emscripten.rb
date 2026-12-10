@@ -1,8 +1,8 @@
 class Emscripten < Formula
   desc "LLVM bytecode to JavaScript compiler"
   homepage "https://emscripten.org/"
-  url "https://github.com/emscripten-core/emscripten/archive/refs/tags/7.0.1.tar.gz"
-  sha256 "fa756c14b5006d8d11d5a09ac916df6ee8b7b4f519e27cad6b28070a59901304"
+  url "https://github.com/emscripten-core/emscripten/archive/refs/tags/7.0.4.tar.gz"
+  sha256 "c8b454ee3a62807cdcfd074465d61e44ae04f5ae34f689da4a1466ae1215dd3e"
   license all_of: [
     "Apache-2.0", # binaryen
     "Apache-2.0" => { with: "LLVM-exception" }, # llvm
@@ -16,32 +16,22 @@ class Emscripten < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "140f5103d29ce94ec9de3245e3225e4e5bb15e8a5604ff200cfe01b2e6786dca"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad7fb85e8656d24cdc8d97806c0f20d5c6162d14064796259bbb13799de20cff"
   end
 
   depends_on "cmake" => :build
-  # Use the binaryen bottle instead of building the bundled resource: it is
-  # pinned to the same revision (133), and a private build would be compiled
-  # against LLVM's libc++ 23 while OHOS provides libc++ 15 at run time, so
-  # wasm-opt would need a bundled libc++ runtime (which a separately installed
-  # `binaryen` package could then shadow at load time).
+  # Use Homebrew's LLVM, LLD, and binaryen instead of building the bundled
+  # copies: the private LLVM/binaryen builds would be linked against libc++ 23
+  # while OHOS provides libc++ 15 at run time, and building LLVM is impractical
+  # in the package build environment.
   depends_on "binaryen" if OS.ohos?
   depends_on "lld" if OS.ohos?
   depends_on "llvm" if OS.ohos?
   depends_on "node"
+  depends_on "openjdk"
   depends_on "python@3.15"
-  depends_on "yuicompressor"
-
-  # OpenJDK is needed as a dependency on Linux and ARM64 for google-closure-compiler,
-  # an emscripten dependency, because the native GraalVM image will not work.
-  on_macos do
-    on_arm do
-      depends_on "openjdk"
-    end
-  end
 
   on_linux do
-    depends_on "openjdk"
     depends_on "zlib-ng-compat"
   end
 
@@ -53,13 +43,13 @@ class Emscripten < Formula
   # https://chromium.googlesource.com/emscripten-releases/+/<commit>/DEPS
   # Then use the listed binaryen_revision for the revision below.
   resource "binaryen" do
-    url "https://github.com/WebAssembly/binaryen/archive/e7a4b90f3c638d57dc5a9bf5b49a9a0342278af4.tar.gz"
-    version "e7a4b90f3c638d57dc5a9bf5b49a9a0342278af4"
-    sha256 "98705ca9218e620cd1bb6fcd838ada2eb6b37db4864cc7991b4e8ac8cc5528fc"
+    url "https://github.com/WebAssembly/binaryen/archive/f087ec2fe3a06257875c10aacdca9ee449d1d926.tar.gz"
+    version "f087ec2fe3a06257875c10aacdca9ee449d1d926"
+    sha256 "efe98a804e89aa25ba2d346269dd77f9fdd5aab2a6f7dd140a3e749cd7562cae"
 
     livecheck do
       url "https://raw.githubusercontent.com/emscripten-core/emsdk/refs/tags/#{LATEST_VERSION}/emscripten-releases-tags.json"
-      regex(/["']binaryen_revision["']:\s*["']([0-9a-f]+)["']/i)
+      regex(/["']binaryen_revision["']:\s*["'](\h+)["']/i)
       strategy :json do |json, regex|
         # TODO: Find a way to replace `json.dig("aliases", "latest")` with substituted LATEST_VERSION
         release_hash = json.dig("releases", json.dig("aliases", "latest"))
@@ -79,13 +69,13 @@ class Emscripten < Formula
   # See binaryen resource above for instructions on how to update this.
   # Then use the listed llvm_project_revision for the tarball below.
   resource "llvm" do
-    url "https://github.com/llvm/llvm-project/archive/d361f7b3f5946f69f9e9e54fb28feac5da45d7d0.tar.gz"
-    version "d361f7b3f5946f69f9e9e54fb28feac5da45d7d0"
-    sha256 "f9f3f349913aee3df17e8a1d34224db679e560a18266dbcffc4dd9402e01557a"
+    url "https://github.com/llvm/llvm-project/archive/79063a6c194881d4d13e04e57e91d4d2e7bc431c.tar.gz"
+    version "79063a6c194881d4d13e04e57e91d4d2e7bc431c"
+    sha256 "b87a4dbc5931f5c88d67f81d6a212bcf1f14067d59725a0ccb248acd2bdf8795"
 
     livecheck do
       url "https://raw.githubusercontent.com/emscripten-core/emsdk/refs/tags/#{LATEST_VERSION}/emscripten-releases-tags.json"
-      regex(/["']llvm_project_revision["']:\s*["']([0-9a-f]+)["']/i)
+      regex(/["']llvm_project_revision["']:\s*["'](\h+)["']/i)
       strategy :json do |json, regex|
         # TODO: Find a way to replace `json.dig("aliases", "latest")` with substituted LATEST_VERSION
         release_hash = json.dig("releases", json.dig("aliases", "latest"))
@@ -101,35 +91,33 @@ class Emscripten < Formula
   end
 
   if OS.ohos?
-    # LLVM 23 predates the wasm memory builtins used by Emscripten 6, so use
-    # the portable fallbacks and accept the bundled LLVM version.
+    # OHOS ships LLVM 23, which predates the wasm memory builtins used by
+    # Emscripten 7, so use the portable implementations and accept LLVM 23.
     patch do
       file "Patches/emscripten/0001-ohos-llvm23-compat.patch"
     end
   end
 
+  deny_network_access!
+
+  def fetch
+    system "npm", "ci", *std_npm_args(prefix: false)
+  end
+
   def install
-    system "tools/maint/create_entry_points.py"
+    # Avoid trying to add git hooks or test/third_party submodules which are unneeded
+    ENV["CI"] = "1"
+    (buildpath/"out").mkpath
+    (buildpath/"out/git_submodules.stamp").write "Timestamp file created by Homebrew"
 
-    # Avoid hardcoding the executables we pass to `write_env_script` below.
-    # Prefer executables without `.py` extensions, but include those with `.py`
-    # extensions if there isn't a matching executable without the `.py` extension.
-    emscripts = buildpath.children.select do |pn|
-      pn.file? && pn.executable? && !(pn.extname == ".py" && pn.basename(".py").exist?)
-    end.map(&:basename)
-
-    # All files from the repository are required as emscripten is a collection
-    # of scripts which need to be installed in the same layout as in the Git
-    # repository.
-    libexec.install buildpath.children
-
-    # Remove unneeded files. See `tools/install.py`.
-    rm_r(libexec/"test/third_party")
+    # https://github.com/emscripten-core/emscripten/blob/main/docs/packaging.md
+    system "./bootstrap.py", "--verbose"
+    system "./tools/install.py", "--verbose", libexec
 
     # emscripten needs an llvm build with the following executables:
     # https://github.com/emscripten-core/emscripten/blob/#{version}/docs/packaging.md#dependencies
     resource("llvm").stage do
-      # On OHOS, use Homebrew's LLVM below instead of building a private copy.
+      # On OHOS, use Homebrew's LLVM and LLD below instead of building a private copy.
       next if OS.ohos?
 
       projects = %w[
@@ -198,7 +186,7 @@ class Emscripten < Formula
     end
 
     if OS.ohos?
-      # Use Homebrew's LLVM and LLD instead of building a private toolchain.
+      # Use Homebrew's LLVM, LLD, and binaryen instead of the bundled copies.
       llvm = formula_opt_prefix("llvm")
       lld = formula_opt_prefix("lld")
       (libexec/"llvm/bin").mkpath
@@ -221,7 +209,6 @@ class Emscripten < Formula
         bin.install_symlink libexec/"llvm/bin/wasm32-wasi-#{compiler}"
       end
 
-      # Same revision as the bundled binaryen resource above.
       libexec.install_symlink formula_opt_prefix("binaryen") => "binaryen"
     end
 
@@ -236,46 +223,27 @@ class Emscripten < Formula
       system "cmake", "--install", "build"
     end
 
-    cd libexec do
-      system "npm", "install", *std_npm_args(prefix: false)
-      system "npm", "run", "build"
-      # Delete native GraalVM image in incompatible platforms.
-      if OS.linux? && Hardware::CPU.intel?
-        rm_r("node_modules/google-closure-compiler-linux")
-      elsif OS.linux? && Hardware::CPU.arm? && !OS.ohos?
-        rm_r("node_modules/google-closure-compiler-linux-arm64")
-      elsif OS.mac? && Hardware::CPU.arm?
-        rm_r("node_modules/google-closure-compiler-macos")
-      end
-
-      # Remove incompatible pre-built binaries
-      os = OS.kernel_name.downcase
-      arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch.to_s
-      rollup = libexec/"node_modules/@rollup"
-      platform = OS.linux? ? "#{os}-#{arch}-gnu" : "#{os}-#{arch}"
-      permitted_dir = "rollup-#{platform}"
-      rollup.glob(rollup/"rollup-*").each do |dir|
-        next if Dir.glob("#{dir}/rollup.*.node").empty?
-
-        rm_r(dir) if permitted_dir != dir.basename.to_s
-      end
-
-      # Remove musl-libc native variants
-      rm_r libexec/"node_modules/lightningcss-#{os}-#{arch}-musl" if OS.linux? && !OS.ohos?
-      rm_r libexec/"node_modules/@rolldown/binding-#{os}-#{arch}-musl" if OS.linux? && !OS.ohos?
+    # Delete prebuilt GraalVM image
+    if OS.linux? && Hardware::CPU.intel?
+      rm_r(libexec/"node_modules/google-closure-compiler-linux")
+    # npm reports the platform as `openharmony` and does not install the
+    # glibc-only native image on OHOS.
+    elsif OS.linux? && Hardware::CPU.arm64? && !OS.ohos?
+      rm_r(libexec/"node_modules/google-closure-compiler-linux-arm64")
+    elsif OS.mac? && Hardware::CPU.arm?
+      rm_r(libexec/"node_modules/google-closure-compiler-macos")
     end
 
-    # Add JAVA_HOME to env_script on ARM64 macOS and Linux, so that google-closure-compiler
-    # can find OpenJDK
-    emscript_env = { EMSDK_PYTHON: python3 }
-    emscript_env.merge! Language::Java.overridable_java_home_env if OS.linux? || Hardware::CPU.arm?
-
-    emscripts.each do |emscript|
-      (bin/emscript).write_env_script libexec/emscript, emscript_env
+    # Avoid hardcoding the executables we pass to `env_script_all_files` below.
+    # Exclude executables with `.py` extensions as the only one without an
+    # entry point script is bootstrap.py which should not be exposed.
+    emscripts = libexec.children.select do |pn|
+      pn.file? && pn.executable? && pn.extname != ".py"
     end
 
-    # Replace universal binaries with their native slices
-    deuniversalize_machos libexec/"node_modules/fsevents/fsevents.node"
+    # Add JAVA_HOME to env_script so that google-closure-compiler can find OpenJDK
+    bin.install emscripts
+    bin.env_script_all_files libexec, Language::Java.overridable_java_home_env.merge(EMSDK_PYTHON: python3)
 
     (libexec/"post-install").write <<~SH
       #!/bin/sh
