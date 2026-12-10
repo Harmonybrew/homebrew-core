@@ -11,6 +11,10 @@ class AzureCoreCpp < Formula
     regex(/^azure-core[._-]v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e22f2eece7d6dd951f7e4d8df5136ffd733a0cf94e453eddd88c69f6b1ad96e4"
+  end
+
   depends_on "cmake" => :build
   depends_on "openssl@4"
 
