@@ -7,7 +7,7 @@ class Rmpc < Formula
   head "https://github.com/mierak/rmpc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a06a512fcfd3f18a13b5e6e750c64b4be4a09ea6c77879e682f9ba0cae780fef"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f52df3a062537798b92db24225b19b07382899ff7b2dcf09b0156d2a2104c50"
   end
 
   depends_on "rust" => :build
