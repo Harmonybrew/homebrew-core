@@ -20,7 +20,7 @@ class Grpc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d90330476a4ad1a0d838dbd4e3f29bc66c6a568a893d00a977ca8964306aa0d8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b9a8cf434bb23a7e2e053cdccb4eeac59daf5582b02480bcf4e6ef0bff712fd"
   end
 
   depends_on "cmake" => :build
