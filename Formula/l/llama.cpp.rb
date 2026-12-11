@@ -16,7 +16,7 @@ class LlamaCpp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b670f64e35d348d6378dabecad83f9cdd6b3ae570d5b1d92f803e4682191160"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5cebb3db5d46e9148c714bde95b05e25fa524edec968c73544736460ac514c1"
   end
 
   depends_on "cmake" => [:build, :test]
