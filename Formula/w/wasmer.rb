@@ -8,7 +8,7 @@ class Wasmer < Formula
   head "https://github.com/wasmerio/wasmer.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4943a9f37fcc20f7e9c8dd8dd9d63f1750d309b9d8e727c207c123dfcab772f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d53032150ec733ee42eb8e0ca495529e7c40480de41dfe262c913d0d6ab55a3"
   end
 
   depends_on "cmake" => :build
