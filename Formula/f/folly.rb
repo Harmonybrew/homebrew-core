@@ -8,7 +8,7 @@ class Folly < Formula
   head "https://github.com/meta/folly.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "96988f0258674f6fc3b03e43d31529272388e4c97c2163bc90264b622d4d9399"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5261f92f7c42faa29613442e328db5a84a9e927e06ba3622fd883360c0d19bf"
   end
 
   depends_on "cmake" => :build
