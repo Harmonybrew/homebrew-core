@@ -7,7 +7,7 @@ class SofiaSip < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "07cd6cf14dfe03646fef3494b107bab850ef5a107f8c46b0b3d8618528dcc800"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eacd77e7a8758fd2c7badc9f6506151f0c1248e0482c2d4dd1a18daf59b48234"
   end
 
   depends_on "autoconf" => :build
