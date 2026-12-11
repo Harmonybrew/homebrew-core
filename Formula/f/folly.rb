@@ -1,14 +1,14 @@
 class Folly < Formula
   desc "Collection of reusable C++ library artifacts developed at Facebook"
   homepage "https://github.com/meta/folly"
-  url "https://github.com/meta/folly/archive/refs/tags/v2026.11.30.00.tar.gz"
-  sha256 "38b3f75741595be23eb136e88bd888ada29efa860c94927e1b3d43514b9706f3"
+  url "https://github.com/meta/folly/archive/refs/tags/v2026.12.07.00.tar.gz"
+  sha256 "c34623572c60801282a6fd5ef46c5915e6680ed6ec3677fce356dcd71052126e"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/meta/folly.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "96988f0258674f6fc3b03e43d31529272388e4c97c2163bc90264b622d4d9399"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5261f92f7c42faa29613442e328db5a84a9e927e06ba3622fd883360c0d19bf"
   end
 
   depends_on "cmake" => :build
@@ -45,6 +45,13 @@ class Folly < Formula
     # required by folly/result, so supply a compatibility header.
     patch do
       file "Patches/folly/0002-ohos-source-location.patch"
+    end
+
+    # OHOS's Clang 15 instantiates folly::Function's constrained assignment
+    # operator while RecursiveStateHelper is still incomplete. Explicitly
+    # deleting the already-implicitly-deleted copy assignment avoids that.
+    patch do
+      file "Patches/folly/0003-ohos-clang15-recursive-function.patch"
     end
   end
 
