@@ -6,7 +6,7 @@ class Rmux < Formula
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8404bf6c656a3af6327e52b4a23e6bb2ea44bd6385877120358b1331fc21dda"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a33b94099058954e288503dd889c2d2b8e1c29a0cbcd4051fe70a53e9a209c25"
   end
 
   depends_on "rust" => :build
