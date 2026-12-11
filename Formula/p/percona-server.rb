@@ -1,8 +1,8 @@
 class PerconaServer < Formula
   desc "Drop-in MySQL replacement"
   homepage "https://www.percona.com"
-  url "https://downloads.percona.com/downloads/Percona-Server-9.7/Percona-Server-9.7.2-3/source/tarball/percona-server-9.7.2-3.tar.gz"
-  sha256 "df8dee9cdcfbb57c65aae864e6878aec43bf841c28b5c1fba60a12237351a053"
+  url "https://downloads.percona.com/downloads/Percona-Server-9.7/Percona-Server-9.7.4-4/source/tarball/percona-server-9.7.4-4.tar.gz"
+  sha256 "ff701158fdc707697f5af43865bcbfb9679dd5e5802c84d086e9adf0f2d13741"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -22,7 +22,7 @@ class PerconaServer < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a02033cded5a24b8134e86c9d0797610bdaa9b22adfc650db27f0cbb10a6e014"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ee28bc6fe213bf512918668666d8d0d3fe3555a28a66b38f0cd7e62700f7756"
   end
 
   depends_on "bison" => :build
@@ -118,10 +118,6 @@ class PerconaServer < Formula
       file "Patches/percona-server/0008-ohos-no-libatomic.patch"
     end
 
-    # libc++ 23 no longer includes <iterator> transitively for std::back_inserter.
-    patch do
-      file "Patches/percona-server/0009-ohos-libcxx23-compat.patch"
-    end
   end
 
   def datadir
