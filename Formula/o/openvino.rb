@@ -15,7 +15,7 @@ class Openvino < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "432eae8b2ce9cdbd19d4e7914303783890f6ca4d14c3d674a6b910a09dc7459c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b8bad2de48ebe35a5dba49c3bfd3824f875cbd5901cdcf05628260da5b409cd"
   end
 
   depends_on "cmake" => [:build, :test]
