@@ -1,0 +1,9 @@
+--- a/stack.yaml
++++ b/stack.yaml
+@@ -9,3 +9,6 @@
+ 
+ compiler: ghc-9.14
+ resolver: nightly-2026-11-18
++
++extra-deps:
++- encoding-0.10.4
