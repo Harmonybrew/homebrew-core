@@ -6,6 +6,10 @@ class Subnetcalc < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/dreibh/subnetcalc.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "08c935bcc54802d76dbbd0e02441726f13ea28fcf6f29065d660af136f62dee3"
+  end
+
   depends_on "cmake" => :build
   # OHOS has no system libintl, so gettext must stay a runtime dependency here
   # (upstream only needs it at build time on Linux and adds it on macOS).
