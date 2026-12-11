@@ -7,7 +7,7 @@ class Autobrr < Formula
   head "https://github.com/autobrr/autobrr.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0752c7789b793dc7c999e50add71272a7aced8365e95593742990896c6f277c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9eec2bc70ab1d7b584f84cec13cc523a77af308a31f4e89eae9c85c50af9213c"
   end
 
   depends_on "go" => :build
