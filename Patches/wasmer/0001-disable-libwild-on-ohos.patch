@@ -1,11 +1,13 @@
+diff --git a/lib/compiler/Cargo.toml b/lib/compiler/Cargo.toml
+index ff1edf4..9a61c1d 100644
 --- a/lib/compiler/Cargo.toml
 +++ b/lib/compiler/Cargo.toml
-@@ -51,13 +51,17 @@
+@@ -51,13 +51,17 @@ rangemap.workspace = true
  phf = { workspace = true, features = ["macros"] }
  
  [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 -libwild.workspace = true
- wasmer-vm = { path = "../vm", version = "=7.5.0" }
+ wasmer-vm = { path = "../vm", version = "=7.6.0" }
  region.workspace = true
  which.workspace = true
  rayon.workspace = true
@@ -19,9 +21,11 @@
  [target.'cfg(target_os = "windows")'.dependencies]
  windows-sys = { workspace = true, features = [
    "Win32_System_Diagnostics_Debug",
+diff --git a/lib/compiler/src/compiler.rs b/lib/compiler/src/compiler.rs
+index e3644bd..01cb4e8 100644
 --- a/lib/compiler/src/compiler.rs
 +++ b/lib/compiler/src/compiler.rs
-@@ -20,6 +20,7 @@
+@@ -20,6 +20,7 @@ use crate::{
  use crossbeam_channel::unbounded;
  use enumset::EnumSet;
  use itertools::Itertools;
@@ -29,7 +33,7 @@
  use libwild::{
      Args, FileSystem, FileType, InputFileData, Linker, OutputFileData, OutputOptions, error,
  };
-@@ -587,26 +588,31 @@
+@@ -604,26 +605,31 @@ fn emit_wasmer_meta_object(
          .map_err(|e| format!("failed to serialize Wasmer meta object: {e}"))
  }
  
@@ -61,7 +65,7 @@
  impl OutputFileData for InMemoryOutput {
      fn bytes(&self) -> &[u8] {
          &self.bytes
-@@ -623,6 +629,7 @@
+@@ -640,6 +646,7 @@ impl OutputFileData for InMemoryOutput {
      }
  }
  
@@ -69,21 +73,25 @@
  impl FileSystem for InMemoryFileSystem {
      type Input = InMemoryInput;
      type Output = InMemoryOutput;
-@@ -690,9 +697,13 @@
+@@ -707,7 +714,9 @@ impl FileSystem for InMemoryFileSystem {
      }
  }
  
 +#[cfg(not(target_env = "ohos"))]
- const WASMER_IMAGE_FILENAME: &str = "wasmer-image.so";
-+
+ const WASMER_IMAGE_FILENAME: &str = "wasmer-image";
 +#[cfg(not(target_env = "ohos"))]
  const WASMER_META_FILENAME: &str = "__wasmer_meta.o";
+ const WASMER_LIBRARY_FILENAME: &str = "libwasmer.dylib";
+ static WASMER_LIBRARY_TBD: LazyLock<String> = LazyLock::new(|| {
+@@ -727,6 +736,7 @@ static WASMER_LIBRARY_TBD: LazyLock<String> = LazyLock::new(|| {
+ });
  
-+#[cfg(not(target_env = "ohos"))]
  /// Emits Wasmer metadata sections and links backend-generated object buffers into a shared object.
++#[cfg(not(target_env = "ohos"))]
  pub fn emit_metadata_and_link(
      pool: &rayon::ThreadPool,
-@@ -784,6 +795,21 @@
+     target: &Target,
+@@ -858,6 +868,21 @@ pub fn emit_metadata_and_link(
      })
  }
  
