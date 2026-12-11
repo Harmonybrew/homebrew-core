@@ -3,8 +3,8 @@ class LlamaCpp < Formula
   homepage "https://llama.app"
   # CMake uses Git to generate version information.
   url "https://github.com/ggml-org/llama.cpp.git",
-      tag:      "v1.1.0",
-      revision: "171527522610996f5f0acf12334e185156ca8f44"
+      tag:      "v1.1.1",
+      revision: "1579b02545274244eb159d204218d8dfab37baf0"
   license "MIT"
   version_scheme 1
   compatibility_version 2
@@ -16,7 +16,7 @@ class LlamaCpp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b670f64e35d348d6378dabecad83f9cdd6b3ae570d5b1d92f803e4682191160"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5cebb3db5d46e9148c714bde95b05e25fa524edec968c73544736460ac514c1"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -29,12 +29,6 @@ class LlamaCpp < Formula
     # vendored subprocess library already has a portable fork()+exec() path.
     patch do
       file "Patches/llama.cpp/0001-ohos-subprocess-fork.patch"
-    end
-
-    # OHOS's libc++ does not expose std::setlocale through the headers
-    # quantize.cpp includes transitively.
-    patch do
-      file "Patches/llama.cpp/0002-ohos-quantize-clocale.patch"
     end
   end
 
