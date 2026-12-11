@@ -5,8 +5,8 @@ class Julia < Formula
   url "https://github.com/JuliaLang/julia/releases/download/v1.13.4/julia-1.13.4-full.tar.gz"
   sha256 "55bb4442c887a3e99f287b53c467fdd5e78e376344ea2a84865742d13a27d71c"
   license all_of: ["MIT", "BSD-3-Clause", "Apache-2.0", "BSL-1.0"]
+  revision 2
   head "https://github.com/JuliaLang/julia.git", branch: "master"
-  revision 1
 
   # Upstream creates GitHub releases for both stable and LTS versions, so the
   # "latest" release on GitHub may be an LTS version instead of a "stable"
@@ -18,7 +18,7 @@ class Julia < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c7a546dc8a7530ce101629cbd3f0b75996a862c5996d3321fcad05c998cee6d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5c0e1387771a2d5f8cc016474a06036cc97668555c3e2174f6ff42dff5107df"
   end
 
   depends_on "cmake" => :build # Needed to build LLVM
@@ -92,10 +92,13 @@ class Julia < Formula
       file "Patches/julia/0003-llvm-ohos-codesign.patch"
     end
 
-    # The in-tree stdlib precompile stalls at REPL under musl. Skip it here
-    # and populate the cache from the installed Julia after `make install`.
+    # REPL's precompile workload divides by the terminal width. In non-TTY
+    # builds COLUMNS can be 0, which makes LineEdit.refresh_multi_line raise
+    # DivideError and leaves the precompile task waiting forever. Give the
+    # fake pty a normal size before running the workload, and bound the width
+    # used by LineEdit.
     patch do
-      file "Patches/julia/0004-ohos-skip-stdlib-precompile.patch"
+      file "Patches/julia/0004-repl-lineedit-cols.patch"
     end
   end
 
@@ -453,46 +456,10 @@ class Julia < Formula
 
       (lib/"julia").glob("libstdc++*").each { |file| rm_f file }
 
-      # Sign the shipped binaries and libraries before prewarming.  The
+      # Sign the shipped binaries and libraries before the install finishes.  The
       # precompiled pkgimage .so files are signed by the patched lld at link
       # time; re-signing them here would invalidate their .ji checksums.
       sign_ohos_binaries!
-
-      # The in-tree stdlib precompile stalls at REPL. Prewarm every stdlib
-      # through the normal loading path instead, one process per module.  The
-      # pkgimage .so files keep their lld link-time signature so their .ji
-      # checksums stay valid; do not re-sign them after precompilation.
-      stdlib_dirs = (pkgshare/"stdlib/v1.13").children.select(&:directory?)
-      stdlibs = stdlib_dirs.map { |path| path.basename.to_s }
-                           .reject { |name| name == "REPL" }
-                           .sort
-      with_env(
-        "JULIA_DEPOT_PATH"           => pkgshare.to_s,
-        "JULIA_NUM_PRECOMPILE_TASKS" => "1",
-        "JULIA_IMAGE_THREADS"        => "1",
-        "JULIA_CPU_TARGET"           => "generic",
-      ) do
-        stdlibs.each do |stdlib|
-          # A single stdlib precompile can hang in the build keg; bound each
-          # module so one bad package cannot consume the CI timeout.
-          system "sh", "-c",
-                 "timeout -k 10 300 #{bin}/julia --startup-file=no -e 'using #{stdlib}' " \
-                 ">/dev/null 2>&1 || true"
-        end
-      end
-
-      # REPL must be prewarmed on its own after Pkg; doing it inside the loop
-      # waits on Pkg's REPLExt precompile and can deadlock in the build keg.
-      with_env(
-        "JULIA_DEPOT_PATH"           => pkgshare.to_s,
-        "JULIA_NUM_PRECOMPILE_TASKS" => "1",
-        "JULIA_IMAGE_THREADS"        => "1",
-        "JULIA_CPU_TARGET"           => "generic",
-      ) do
-        system "sh", "-c",
-               "timeout -k 10 900 #{bin}/julia --startup-file=no -e 'using REPL' " \
-               ">/dev/null 2>&1 || true"
-      end
     end
   end
 
