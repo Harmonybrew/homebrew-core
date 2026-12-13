@@ -1,6 +1,6 @@
 diff --git a/src/pip/_internal/autosign_hook.py b/src/pip/_internal/autosign_hook.py
 new file mode 100644
-index 0000000..26578f6
+index 0000000..1019319
 --- /dev/null
 +++ b/src/pip/_internal/autosign_hook.py
 @@ -0,0 +1,70 @@
@@ -75,10 +75,10 @@ index 0000000..26578f6
 +                    # Signing failure is non-fatal; keep the pip install result.
 +                    continue
 diff --git a/src/pip/_internal/commands/install.py b/src/pip/_internal/commands/install.py
-index e1482b9..b261f21 100644
+index d37e42a..4e9976c 100644
 --- a/src/pip/_internal/commands/install.py
 +++ b/src/pip/_internal/commands/install.py
-@@ -43,6 +43,13 @@ from pip._internal.metadata import BaseEnvironment, get_environment
+@@ -51,6 +51,13 @@ from pip._internal.metadata import BaseEnvironment, get_environment
  from pip._internal.models.installation_report import InstallationReport
  from pip._internal.operations.build.build_tracker import get_build_tracker
  from pip._internal.operations.check import ConflictDetails, check_install_conflicts
@@ -92,11 +92,10 @@ index e1482b9..b261f21 100644
  from pip._internal.req import InstallationResult, install_given_reqs
  from pip._internal.req.req_install import (
      InstallRequirement,
-@@ -599,6 +606,15 @@ class InstallCommand(RequirementCommand):
-             )
+@@ -780,6 +787,14 @@ class InstallCommand(RequirementCommand):
          if options.root_user_action == "warn":
              warn_if_run_as_root()
-+
+ 
 +        # OHOS: auto-sign ELF .so files in site-packages after a successful
 +        # install. Idempotent and non-fatal: signing issues never roll back
 +        # or interrupt the pip install itself.
