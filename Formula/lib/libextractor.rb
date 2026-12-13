@@ -1,10 +1,11 @@
 class Libextractor < Formula
   desc "Library to extract meta data from files"
   homepage "https://www.gnu.org/software/libextractor/"
-  url "https://ftpmirror.gnu.org/gnu/libextractor/libextractor-1.20.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/libextractor/libextractor-1.20.tar.gz"
-  sha256 "f4fd6c67076e04e907a3032e42bbaa7c0b35aa3a503393c5d74e303ec3eb84b4"
+  url "https://ftpmirror.gnu.org/libextractor/libextractor-1.21.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/libextractor/libextractor-1.21.tar.gz"
+  sha256 "f409b721c4116d97bc3934ffb7042ffd3d86c20197ab425d3a0de1911093722b"
   license "GPL-3.0-or-later"
+  compatibility_version 1
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "b95f5a4247c6233b5d5a2af0fc15121f23c4ecf9fe25721b10751b9896fe6d11"
@@ -19,13 +20,10 @@ class Libextractor < Formula
 
   conflicts_with "csound", because: "both install `extract` binaries"
 
+  deny_network_access!
+
   def install
     ENV.deparallelize
-
-    # macOS defines ntohll as a macro, clashing with the local definition
-    inreplace "src/plugins/qt_extractor.c",
-              "static uint64_t\nntohll (uint64_t n)",
-              "#undef ntohll\n\\0"
 
     system "./configure", "--disable-silent-rules", *std_configure_args
     system "make", "install"
