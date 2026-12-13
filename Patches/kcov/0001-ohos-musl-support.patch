@@ -1,9 +1,8 @@
-diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
 --- a/src/CMakeLists.txt
 +++ b/src/CMakeLists.txt
-@@ -10,16 +10,18 @@
- find_package (ZLIB REQUIRED)
- find_package (CURL REQUIRED)
+@@ -16,16 +16,18 @@
+     find_package (CURL REQUIRED)
+ endif (NOT KCOV_STATIC_BUILD)
  
 -if (CMAKE_SYSTEM_NAME STREQUAL FreeBSD)
 +# OHOS uses musl libc, where dlopen and friends live in libc itself and
@@ -23,7 +22,7 @@ diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
  
  if (CMAKE_SYSTEM_NAME STREQUAL FreeBSD)
  find_library (INTL_LIBRARY NAMES intl)
-@@ -32,12 +34,17 @@
+@@ -38,12 +40,17 @@
  set (INTL_LIBRARY "")
  endif (CMAKE_SYSTEM_NAME STREQUAL FreeBSD)
  
@@ -40,26 +39,4 @@ diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
 +endif (CMAKE_SYSTEM_NAME STREQUAL Linux)
  
  set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
- 
---- a/src/solib-handler.cc
-+++ b/src/solib-handler.cc
-@@ -61,9 +61,19 @@
- 		 */
- 		if (m_solibThreadValid)
- 		{
-+#if defined(__OHOS__)
-+			/*
-+			 * OHOS' musl libc does not provide pthread_cancel. The
-+			 * thread leaves its read loop once m_solibFd is closed
-+			 * above (or immediately after m_threadShouldExit is set),
-+			 * so waiting for it here is enough.
-+			 */
-+			pthread_join(m_solibThread, &rv);
-+#else
- 			pthread_cancel(m_solibThread);
- 			pthread_kill(m_solibThread, SIGTERM);
- 			pthread_join(m_solibThread, &rv);
-+#endif
- 		}
- 	}
  
