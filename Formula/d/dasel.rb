@@ -1,8 +1,8 @@
 class Dasel < Formula
   desc "JSON, YAML, TOML, XML, and CSV query and modification tool"
   homepage "https://daseldocs.tomwright.me"
-  url "https://github.com/TomWright/dasel/archive/refs/tags/v3.11.2.tar.gz"
-  sha256 "5471fe33b28c98efed2b1a13431ed24097785f56a24dc9fb15e37b1e266446e1"
+  url "https://github.com/TomWright/dasel/archive/refs/tags/v3.12.1.tar.gz"
+  sha256 "3f0357137f49afa6239a153082491042f8b196023b6c726bd496f7f45ce62402"
   license "MIT"
   head "https://github.com/TomWright/dasel.git", branch: "master"
 
