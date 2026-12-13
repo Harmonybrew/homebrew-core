@@ -1,8 +1,8 @@
 class SentryCli < Formula
   desc "Command-line utility to interact with Sentry"
   homepage "https://docs.sentry.io/cli/"
-  url "https://github.com/getsentry/sentry-cli/archive/refs/tags/3.8.3.tar.gz"
-  sha256 "93eba9472f6ae5aab015f92ccb69f0936877ffc6ec53eeb82313d04c89ca1697"
+  url "https://github.com/getsentry/sentry-cli/archive/refs/tags/3.8.4.tar.gz"
+  sha256 "072f418d1cb9389f24b464b5645cd6f4c40af34db998a94b0dae38a535b398f6"
   license "BSD-3-Clause"
   head "https://github.com/getsentry/sentry-cli.git", branch: "master"
 
