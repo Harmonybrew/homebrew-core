@@ -1,8 +1,8 @@
 class Pnpm < Formula
   desc "Fast, disk space efficient package manager"
   homepage "https://pnpm.io/"
-  url "https://github.com/pnpm/pnpm/archive/refs/tags/v12.26.0.tar.gz"
-  sha256 "cfab0ce87ffd3678de43dbd3c183314b46902b7ca6c73fd67eba6dd987eb1fef"
+  url "https://github.com/pnpm/pnpm/archive/refs/tags/v12.29.0.tar.gz"
+  sha256 "b625af82df0424c4e5ce68de25417c2b35de4fba5980d70112e00bac04a2f946"
   license "MIT"
   compatibility_version 1
   head "https://github.com/pnpm/pnpm.git", branch: "main"
