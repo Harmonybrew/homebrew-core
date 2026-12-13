@@ -1,8 +1,8 @@
 class Jqp < Formula
   desc "TUI playground to experiment and play with jq"
   homepage "https://github.com/noahgorstein/jqp"
-  url "https://github.com/noahgorstein/jqp/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "c70e83975edb1c1dacb0fb067a0685e9632e21360805ade3dda03e54751e4855"
+  url "https://github.com/noahgorstein/jqp/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "9867603fa20773b6bc701b15cfd1b1ea984c741151825eb83e8d6778fde6d18a"
   license "MIT"
 
   bottle do
