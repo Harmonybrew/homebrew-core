@@ -1,9 +1,10 @@
 class Meilisearch < Formula
   desc "Ultra relevant, instant and typo-tolerant full-text search API"
   homepage "https://docs.meilisearch.com/"
-  url "https://github.com/meilisearch/meilisearch/archive/refs/tags/v1.60.0.tar.gz"
-  sha256 "52b76a01559f6fb518c6c7f8b37699e2958559cb8fbfd029c7dfb4f8d10e13b7"
+  url "https://github.com/meilisearch/meilisearch/archive/refs/tags/v1.60.1.tar.gz"
+  sha256 "fa241ec8da9530a0e76173ef7b7f69f721d9025d82ee091422f65997a47e25ce"
   license "MIT"
+  head "https://github.com/meilisearch/meilisearch.git", branch: "main"
 
   # There can be a notable gap between when a version is tagged and a
   # corresponding release is created, so we check the "latest" release instead
@@ -18,12 +19,19 @@ class Meilisearch < Formula
   end
 
   depends_on "rust" => :build
+  # muslext supplies pthread_setaffinity_np, which musl libc does not declare.
+  depends_on "muslext" if OS.ohos?
+
+  # `:build` phase needs network access because of `lindera-ko-dic` crate
+  deny_network_access! :postinstall
 
   def install
     if OS.ohos?
       # OHOS musl libc does not provide the robust pthread mutex APIs used by
       # the bundled LMDB, so fall back to regular POSIX mutexes like Android.
       ENV.append "CFLAGS", "-DMDB_USE_ROBUST=0"
+      # candle-core calls pthread_setaffinity_np when pinning its rayon workers.
+      ENV.append "RUSTFLAGS", "-C link-arg=-Wl,--no-as-needed -C link-arg=-lmuslext"
     end
 
     system "cargo", "install", *std_cargo_args(path: "crates/meilisearch")
