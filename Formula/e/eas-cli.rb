@@ -1,8 +1,8 @@
 class EasCli < Formula
   desc "Command-line tool for working with Expo Application Services"
   homepage "https://docs.expo.dev/eas/"
-  url "https://registry.npmjs.org/eas-cli/-/eas-cli-28.2.0.tgz"
-  sha256 "50a68624928b2bf3b393e4402457fa16becd24cc48cea1efeeb0ff51692633a1"
+  url "https://registry.npmjs.org/eas-cli/-/eas-cli-28.3.1.tgz"
+  sha256 "c0f229c7af0372a460956ba46d0bca6492e3268fb686988afc007b8bedfe2cfb"
   license "MIT"
 
   bottle do
