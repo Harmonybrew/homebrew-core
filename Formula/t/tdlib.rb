@@ -1,10 +1,9 @@
 class Tdlib < Formula
   desc "Cross-platform library for building Telegram clients"
   homepage "https://core.telegram.org/tdlib"
-  url "https://github.com/tdlib/td/archive/refs/tags/v1.8.0.tar.gz"
-  sha256 "30d560205fe82fb811cd57a8fcbc7ac853a5b6195e9cb9e6ff142f5e2d8be217"
+  url "https://github.com/tdlib/td/archive/refs/tags/v1.8.71.tar.gz"
+  sha256 "ca92c4f7f984ca2105c7870d13cee5855a3f935a3d46c081ed9fd8a417d1c1ae"
   license "BSL-1.0"
-  revision 1
   head "https://github.com/tdlib/td.git", branch: "master"
 
   bottle do
@@ -13,6 +12,8 @@ class Tdlib < Formula
 
   depends_on "cmake" => :build
   depends_on "gperf" => :build
+  # muslext supplies pthread_setaffinity_np/pthread_getaffinity_np, which musl libc does not declare.
+  depends_on "muslext" if OS.ohos?
   depends_on "openssl@4"
   depends_on "readline"
 
@@ -23,6 +24,12 @@ class Tdlib < Formula
   deny_network_access!
 
   def install
+    if OS.ohos?
+      ENV.append "CXXFLAGS", "-D_GNU_SOURCE -include muslext/pthread_affinity.h"
+      ENV.append "LDFLAGS", "-Wl,--no-as-needed -lmuslext"
+      ENV.append "LIBS", "-lmuslext"
+    end
+
     # Workaround to build with CMake 4
     args = %w[-DCMAKE_POLICY_VERSION_MINIMUM=3.5]
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
