@@ -1,8 +1,8 @@
 class Imagemagick < Formula
   desc "Tools and libraries to manipulate images in select formats"
   homepage "https://imagemagick.org"
-  url "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-37/ImageMagick-7.1.2-37.7z"
-  sha256 "bdb5489e5bcdf75945185ceed6b856762580020bf48db4590a8716330727d2c4"
+  url "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-38/ImageMagick-7.1.2-38.7z"
+  sha256 "d320a3326de9c1a32f38a965b4c000f42a379ffa7f584bf57b1cccb6bb4aaed0"
   license "ImageMagick"
   compatibility_version 3
   head "https://github.com/ImageMagick/ImageMagick.git", branch: "main"
