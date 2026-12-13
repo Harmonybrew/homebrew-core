@@ -1,10 +1,9 @@
 class Asciidoctorj < Formula
   desc "Java wrapper and bindings for Asciidoctor"
   homepage "https://github.com/asciidoctor/asciidoctorj"
-  url "https://search.maven.org/remotecontent?filepath=org/asciidoctor/asciidoctorj/3.0.1/asciidoctorj-3.0.1-bin.zip"
-  sha256 "18b085b7f67a7f872abe00352be5caacd9b436400aec27f838c6380077cb88bf"
+  url "https://search.maven.org/remotecontent?filepath=org/asciidoctor/asciidoctorj/3.1.0/asciidoctorj-3.1.0-bin.zip"
+  sha256 "d9d654a18060c556afff4cd56cd3d199e6668c862e6d30b48d382a6be87f0fc3"
   license "Apache-2.0"
-  revision 2
 
   livecheck do
     url "https://search.maven.org/remotecontent?filepath=org/asciidoctor/asciidoctorj/maven-metadata.xml"
@@ -16,6 +15,8 @@ class Asciidoctorj < Formula
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   if OS.ohos?
     # OpenHarmony: the vendored libjffi-1.2.so inside the jruby jar is
@@ -82,11 +83,14 @@ class Asciidoctorj < Formula
         (libexec/"native").install "libjffi-1.2.so"
         # OpenHarmony: this stub statically links the `libffi` formula's
         # library, which the licenses bundled in the upstream jars do not cover.
-        (libexec/"native").install formula_opt_prefix("libffi")/"LICENSE" => "LICENSE.libffi"
+        cp formula_opt_prefix("libffi")/"LICENSE", libexec/"native/LICENSE.libffi"
       end
     end
 
     libexec.install Dir["*"]
+    # JDK 27 removed `-Xverify:none` (JDK-8382727) and refuses to start with it.
+    # Remove: https://github.com/asciidoctor/asciidoctorj/issues/1034
+    inreplace libexec/"bin/asciidoctorj", '"-Xverify:none" ', ""
     if OS.ohos?
       # OpenHarmony: jffi's platform detection does not recognise the
       # platform's os.name, and the stub built above has to be loaded
