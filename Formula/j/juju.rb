@@ -1,8 +1,8 @@
 class Juju < Formula
   desc "DevOps management tool"
   homepage "https://canonical.com/juju"
-  url "https://github.com/juju/juju/archive/refs/tags/v4.0.17.tar.gz"
-  sha256 "5c8a25ca966ae5d50b9d67f66bd35ebd761b6cb233305e97bded1e9865677ada"
+  url "https://github.com/juju/juju/archive/refs/tags/v4.0.18.tar.gz"
+  sha256 "161bf3270c4680b02f04c0add79a543470300d76806845321aa80a8385eac275"
   license "AGPL-3.0-only"
   version_scheme 1
   head "https://github.com/juju/juju.git", branch: "main"
