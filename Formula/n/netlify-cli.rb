@@ -1,8 +1,8 @@
 class NetlifyCli < Formula
   desc "Netlify command-line tool"
   homepage "https://www.netlify.com/docs/cli"
-  url "https://registry.npmjs.org/netlify-cli/-/netlify-cli-27.23.0.tgz"
-  sha256 "7198b09442ddd3e9a53a4a626294133c13676cfb529a19ecbfd7a68c70b8f342"
+  url "https://registry.npmjs.org/netlify-cli/-/netlify-cli-27.29.0.tgz"
+  sha256 "c2ff781ef44d56033161e46fe79906763900e549402d72abfe00fa468d8ab65f"
   license "MIT"
 
   bottle do
