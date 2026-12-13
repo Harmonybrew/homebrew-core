@@ -1,8 +1,8 @@
 class Spot < Formula
   desc "Platform for LTL and ω-automata manipulation"
   homepage "https://spot.lre.epita.fr"
-  url "https://www.lrde.epita.fr/dload/spot/spot-2.16.3.tar.gz"
-  sha256 "c17eb7f3d7634c8b4e1587ab37303a118805bbf5740bdd28e90589db3c7d2034"
+  url "https://www.lrde.epita.fr/dload/spot/spot-2.17.1.tar.gz"
+  sha256 "d85c5938070beae1d66bea096e6299e30a8230a53bfed0dcca36b3c479f17751"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -15,6 +15,14 @@ class Spot < Formula
   end
 
   depends_on "python@3.14" => :build
+
+  if OS.ohos?
+    # OHOS's Clang 15 does not support parenthesized aggregate initialization
+    # for var_owner in synthesis.cc; brace initialization is equivalent.
+    patch do
+      file "Patches/spot/0001-ohos-clang-parenthesized-aggregate-init.patch"
+    end
+  end
 
   def install
     system "./configure", "--disable-silent-rules", *std_configure_args
