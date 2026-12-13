@@ -1,8 +1,8 @@
 class Bitrise < Formula
   desc "Command-line automation tool"
   homepage "https://github.com/bitrise-io/bitrise"
-  url "https://github.com/bitrise-io/bitrise/archive/refs/tags/v3.5.0.tar.gz"
-  sha256 "65e4df655860dc2f3d4619114703fbff79c1826ac783805c2cbb68432ec7ac15"
+  url "https://github.com/bitrise-io/bitrise/archive/refs/tags/v3.6.0.tar.gz"
+  sha256 "787b1827e7355473813de56cf930eaa1cd2da3bf92c0667d3417580b9b77a98e"
   license "MIT"
   head "https://github.com/bitrise-io/bitrise.git", branch: "master"
 
