@@ -1,8 +1,8 @@
 class Mailpit < Formula
   desc "Web and API based SMTP testing"
   homepage "https://mailpit.axllent.org/"
-  url "https://github.com/axllent/mailpit/archive/refs/tags/v1.34.1.tar.gz"
-  sha256 "216eeda7878a1f1a68036c443b7f8b6448315e7bdf538677e8197f5e416d6ae4"
+  url "https://github.com/axllent/mailpit/archive/refs/tags/v1.35.1.tar.gz"
+  sha256 "f1670393c2d205772e4d80c2ded4e9b01815096e9c619dacae9709a772871ef0"
   license "MIT"
 
   bottle do
