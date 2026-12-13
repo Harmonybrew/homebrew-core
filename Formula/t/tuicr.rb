@@ -1,8 +1,8 @@
 class Tuicr < Formula
   desc "Code review TUI with vim keybindings"
   homepage "https://tuicr.dev/"
-  url "https://github.com/agavra/tuicr/archive/refs/tags/v0.30.0.tar.gz"
-  sha256 "90537d0823e8d55e1d81b6ee7742d65165cae8559d4e2aad566e2957ba53425c"
+  url "https://github.com/agavra/tuicr/archive/refs/tags/v0.31.0.tar.gz"
+  sha256 "5f0e9873d950d749ef6e5ac01a64736f81642d1fbd36a2c4d40941885a5621e0"
   license "MIT"
   head "https://github.com/agavra/tuicr.git", branch: "main"
 
@@ -10,6 +10,9 @@ class Tuicr < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "37d05885f7246c1c21993fae8883e6d10e7e83dbd5b25983c0928f829302a857"
   end
 
+  # OpenHarmony: aws-lc-sys (pulled in through rustls) only builds through
+  # CMake, which the OHOS build environment does not provide.
+  depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "libgit2"
@@ -21,6 +24,10 @@ class Tuicr < Formula
   end
 
   def install
+    # Superenv overrides the `-O0` that aws-lc-sys' CPU Jitter RNG needs, so
+    # opt out of building that entropy source.
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
+
     system "cargo", "install", *std_cargo_args
   end
 
