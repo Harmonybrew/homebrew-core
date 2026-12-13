@@ -1,8 +1,8 @@
 class Crit < Formula
   desc "Your feedback loop with the agent: review plans and code locally"
   homepage "https://crit.md/"
-  url "https://github.com/tomasz-tomczyk/crit/archive/refs/tags/v0.24.0.tar.gz"
-  sha256 "ad667b91f7ade11c0ac0a9527e7d099766f1a6f5cbcaec3344769c04afc957c1"
+  url "https://github.com/tomasz-tomczyk/crit/archive/refs/tags/v0.25.1.tar.gz"
+  sha256 "414873976f1d91f4ef6041fae9030ca652d38f77a38acc09f90e81c1481cce4f"
   license "MIT"
   head "https://github.com/tomasz-tomczyk/crit.git", branch: "main"
 
