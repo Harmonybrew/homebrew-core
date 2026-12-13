@@ -1,8 +1,8 @@
 class Codewhale < Formula
   desc "Local-first agent harness for DeepSeek V4 and open models"
   homepage "https://github.com/Hmbown/CodeWhale"
-  url "https://github.com/Hmbown/CodeWhale/archive/refs/tags/v0.10.4.tar.gz"
-  sha256 "e87d1c15b7069e71fad72d6995ac2d5ffda46d2914092edfa5a00c8379763a2b"
+  url "https://github.com/Hmbown/CodeWhale/archive/refs/tags/v0.10.5.tar.gz"
+  sha256 "0054bc1e0cd0380e1d84a2176010e81dc8442a789601efe9bda20303c23b6d83"
   license "MIT"
   head "https://github.com/Hmbown/CodeWhale.git", branch: "main"
 
