@@ -1,8 +1,8 @@
 class Manifold < Formula
   desc "Geometry library for topological robustness"
   homepage "https://github.com/elalish/manifold"
-  url "https://github.com/elalish/manifold/releases/download/v3.5.5/manifold-3.5.5.tar.gz"
-  sha256 "5b5bb677e819a73a7b4ac96bbf95d35120b2fc324bb22446a6b717a30bca82c0"
+  url "https://github.com/elalish/manifold/releases/download/v4.0.0/manifold-4.0.0.tar.gz"
+  sha256 "97d9086a644211ae4baca6e4e4fd48ad4aea0450c8e704f058a98b6350457da2"
   license "Apache-2.0"
 
   bottle do
