@@ -1,13 +1,13 @@
 class CargoGenerate < Formula
   desc "Use pre-existing git repositories as templates"
   homepage "https://github.com/cargo-generate/cargo-generate"
-  url "https://github.com/cargo-generate/cargo-generate/archive/refs/tags/v0.26.0.tar.gz"
-  sha256 "13b6037d031d411135a1c991615d8305e4e2993ab0a8854e0e6d453280ae3949"
+  url "https://github.com/cargo-generate/cargo-generate/archive/refs/tags/v0.26.1.tar.gz"
+  sha256 "aca22bdcc79e7a4c67d991b047c28b52657fd4e05c6c86f5d9f53e6a90cf3a7e"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/cargo-generate/cargo-generate.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "67ce6d70bcb484407ea9a8725d7056f8a6f2a056c75356dd365eaf28c4b14b44"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "efdf347c708ca036fe2a2f3d30f9d6c7d8c324444ac8a2d3d3656105ed0d4686"
   end
 
   # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
