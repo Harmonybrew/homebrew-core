@@ -1,8 +1,8 @@
 class NodeAT22 < Formula
   desc "Open-source, cross-platform JavaScript runtime environment"
   homepage "https://nodejs.org/"
-  url "https://nodejs.org/dist/v22.23.5/node-v22.23.5.tar.xz"
-  sha256 "6cce7c58bf058700c643944903d60a325e8c9ceede1f5c2c088b435f2ada091a"
+  url "https://nodejs.org/dist/v22.24.0/node-v22.24.0.tar.xz"
+  sha256 "96126a642227a60dc2c2b30d8ded771141da9e126903618e6ce2a6ac6d452102"
   license "MIT"
   compatibility_version 1
 
@@ -12,7 +12,7 @@ class NodeAT22 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b7d0da61853655ff88a62fe61eb602c0bab25341b11eec34d84f547e0c094120"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "33cde84e05c440bc68eedfaacc2a47324d3316d941523346745df4cb543efd57"
   end
 
   patch do
