@@ -1,9 +1,9 @@
 class Maven < Formula
   desc "Java-based project management"
   homepage "https://maven.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=maven/maven-3/3.10.2/binaries/apache-maven-3.10.2-bin.tar.gz"
-  mirror "https://archive.apache.org/dist/maven/maven-3/3.10.2/binaries/apache-maven-3.10.2-bin.tar.gz"
-  sha256 "8ba13121794243e604dbca50439f6ae649ce602675a167129556fd502947b249"
+  url "https://www.apache.org/dyn/closer.lua?path=maven/maven-3/3.10.3/binaries/apache-maven-3.10.3-bin.tar.gz"
+  mirror "https://archive.apache.org/dist/maven/maven-3/3.10.3/binaries/apache-maven-3.10.3-bin.tar.gz"
+  sha256 "b1700e1b386c37af31b844749c33b478b7074646af6bd7f399eede47538176a1"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -13,7 +13,7 @@ class Maven < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "55ece2ba2251cf544ff8514d4da346fd98eaf63a2d2e21f6aa89ff5d0d5e4504"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ac1d2bbc6dd53813e4232c824affe35efd6ae0237a291dbf706a9a6c05a24a7"
   end
 
   depends_on "openjdk"
