@@ -11,7 +11,7 @@ class Dropbear < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "35750d97e1e8c90d506b824eed006c66a07430862878c1f2740b00eddaa1334d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b551ddf347e951120412833469ba8056446e97bcb65bbe50138edc19335d3ed2"
   end
 
   head do
