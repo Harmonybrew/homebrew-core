@@ -1,10 +1,9 @@
 class Dropbear < Formula
   desc "Small SSH server/client for POSIX-based system"
   homepage "https://matt.ucc.asn.au/dropbear/dropbear.html"
-  url "https://matt.ucc.asn.au/dropbear/releases/dropbear-2026.94.tar.bz2"
-  sha256 "e098034a843699200c8c977a991fff73159735bf795d5f72ef672c41a6b1ae81"
+  url "https://matt.ucc.asn.au/dropbear/releases/dropbear-2026.95.tar.bz2"
+  sha256 "931b8ed5e8f5493951af656bf0e52164e7cc49a073f8942fabb580472680ad36"
   license "MIT"
-  revision 1
 
   livecheck do
     url :homepage
@@ -12,7 +11,7 @@ class Dropbear < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "35750d97e1e8c90d506b824eed006c66a07430862878c1f2740b00eddaa1334d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b551ddf347e951120412833469ba8056446e97bcb65bbe50138edc19335d3ed2"
   end
 
   head do
