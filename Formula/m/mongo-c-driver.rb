@@ -1,8 +1,8 @@
 class MongoCDriver < Formula
   desc "C driver for MongoDB"
   homepage "https://github.com/mongodb/mongo-c-driver"
-  url "https://github.com/mongodb/mongo-c-driver/archive/refs/tags/2.6.0.tar.gz"
-  sha256 "2acc123e1924ecdb32c2b9360a470094d16a78394aea79911a0e1136b0637407"
+  url "https://github.com/mongodb/mongo-c-driver/archive/refs/tags/2.6.1.tar.gz"
+  sha256 "d92d89cd602d3cc1450a9a62c00f4018566c56505d0095974c1a9a81c832a2bf"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/mongodb/mongo-c-driver.git", branch: "master"
@@ -13,7 +13,7 @@ class MongoCDriver < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e106632ff6e6af6beee32d05e2c7eaa7962ff0b9d0470f5090a66477b1333c0d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e72aed36703e15be6a9fba30156e842ee42e52133d2529345d664358377ab5a9"
   end
 
   depends_on "cmake" => :build
