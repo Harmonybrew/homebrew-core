@@ -7,7 +7,7 @@ class Fence < Formula
   head "https://github.com/fencesandbox/fence.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f0f2a7c5c35286629c8708e882ecddd0829185014cba65e9dde7cc491464bb7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "32d5420c2f9a9d6e994e494606803f6487543924ec725522b5b5fb61ebc0cb1d"
   end
 
   depends_on "go" => :build
