@@ -6,7 +6,7 @@ class Minisign < Formula
   license "ISC"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "00d911c7336f39f52bb659455d2b6fd2cd36e284449ce53fcad413ecdebd71e0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0d335f09058fd99ac5b3937228b529a92640a6a6f32b3ce17c05be0eda13b16"
   end
 
   depends_on "cmake" => :build
