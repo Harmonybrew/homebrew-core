@@ -6,8 +6,7 @@ class Jqp < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ecd97080be9208c69d9fdb707487468e9cd66d6d1f81df2c2d2a3934caa7b1c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b560472fbde789518ba7675f58e336cc9087d09f170c741652011d07d8956acd"
   end
 
   depends_on "go" => :build
