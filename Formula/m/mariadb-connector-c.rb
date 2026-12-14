@@ -25,7 +25,7 @@ class MariadbConnectorC < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a75ee50d86b7a16cb6ab3d3a6af7e246bbce1043d593c84f5e40b2d8d68fba6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91e8fa3a1dfe9b33511320a568817fcd7fd34c4fdd7fc34d6f31c915a898ccd2"
   end
 
   keg_only "it conflicts with mariadb"
