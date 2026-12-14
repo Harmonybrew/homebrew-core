@@ -1,8 +1,8 @@
 class Harper < Formula
   desc "Grammar Checker for Developers"
   homepage "https://writewithharper.com"
-  url "https://github.com/Automattic/harper/archive/refs/tags/v3.3.0.tar.gz"
-  sha256 "e3e4740b06622240bf4f03c7fb49916cc3e99d074358a37493a21f7489c1e0ed"
+  url "https://github.com/Automattic/harper/archive/refs/tags/v3.4.0.tar.gz"
+  sha256 "6f2a3cf305ddeced71b560e2bf9611e03c4d8f3bed40b62e95124d3a95692fc5"
   license "Apache-2.0"
   head "https://github.com/Automattic/harper.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Harper < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c09715981fe94d3cefb98749289b389c6751fe9ac91d2bb92aceacaa7c8e4214"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2063c61a0cdff5be94c3ec4092b34b243797d24886a510b6bc2542657e662d1"
   end
 
   depends_on "rust" => :build
