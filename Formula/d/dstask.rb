@@ -7,8 +7,7 @@ class Dstask < Formula
   head "https://github.com/naggie/dstask.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ad5e8a4803dab0398d6452a250bf287cef71219a30fe41c0ff7b7910d45889a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d0621c0f958b83d0542cb2423a627fa04a8b85342f6bec8a1c6fbc9a068b649"
   end
 
   depends_on "go" => :build
