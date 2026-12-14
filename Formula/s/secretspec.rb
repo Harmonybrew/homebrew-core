@@ -7,7 +7,7 @@ class Secretspec < Formula
   head "https://github.com/cachix/secretspec.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "00aca16d1e84a3248d968c7ad0e69d58b2cb03963d22765c51d868053be8fc46"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f87719cf1e8717d2e68999976b4f12990b1db590b88abffc56b77a1ae2b8ac9"
   end
 
   depends_on "cmake" => :build if OS.ohos?
