@@ -8,7 +8,7 @@ class Pylint < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4611792a659dccc38332c2f07ca65dc2bb3063a26ea9db3e3234ff5745ad1c9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a8ec2b2427aea868be94e91498f872111072b184b6d885383269540d3276491"
   end
 
   depends_on "rust" => :build # for `isort`
