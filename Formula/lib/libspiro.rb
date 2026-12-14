@@ -1,13 +1,13 @@
 class Libspiro < Formula
   desc "Library to simplify the drawing of curves"
   homepage "https://github.com/fontforge/libspiro"
-  url "https://github.com/fontforge/libspiro/releases/download/20240903/libspiro-dist-20240903.tar.gz"
-  sha256 "1412a21b943c6e1db834ee2d74145aad20b3f62b12152d475613b8241d9cde10"
+  url "https://github.com/fontforge/libspiro/releases/download/20261208/libspiro-dist-20261208.tar.gz"
+  sha256 "26173531494e2da8661f59fde227449bbe447c1b5f88f78b416643be185d100b"
   license "GPL-3.0-or-later"
   version_scheme 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c9f11f24879b9f183c99d90e73c7397131ef58920fa5d7d5975b33082bb36828"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c88a5e97305b0e8099f6825c6d400216c7d1aac7f2fbb6c53258b1b66ba871c"
   end
 
   head do
