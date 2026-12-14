@@ -1,8 +1,8 @@
 class Gh < Formula
   desc "GitHub command-line tool"
   homepage "https://cli.github.com/"
-  url "https://github.com/cli/cli/archive/refs/tags/v2.106.1.tar.gz"
-  sha256 "d466990f0fd150049e82d780b4144f950bc40c1e163945f42909a26d7a882544"
+  url "https://github.com/cli/cli/archive/refs/tags/v2.107.0.tar.gz"
+  sha256 "ad3c9d7e9c307940753d0c7121563e33e5c1f7d5912f3a6cdba97c2cbce9b2b6"
   license "MIT"
   compatibility_version 1
   head "https://github.com/cli/cli.git", branch: "trunk"
@@ -13,7 +13,7 @@ class Gh < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "55893063295e55c89f7b7ca06f41cfef161d66d6df8d002d56a846f7d645879e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8df4713a829c27d51bdc1d17f08340dc5a754c24ec51f6d7bb07943f5c74c347"
   end
 
   depends_on "go" => :build
