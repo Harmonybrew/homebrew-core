@@ -7,7 +7,7 @@ class Buildifier < Formula
   head "https://github.com/bazelbuild/buildtools.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "00d532e6c9c8ba62ffd257e629487d4ba45cf0dbb27e8639f80c1ef7a862621e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "923d73c44d8fbadea49ca195ee341ada67d78c5614e4840b260155af15329315"
   end
 
   depends_on "go" => :build
