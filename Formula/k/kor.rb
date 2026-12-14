@@ -7,7 +7,7 @@ class Kor < Formula
   head "https://github.com/yonahd/kor.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c59424ce1b40fd5219fbda2daa234b700d0172ec0615175a4c769972cf88240"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "278c74eb631d8940406de1ecc12ebf1d3418855ef3d79f57bfbd86f2e82aba59"
   end
 
   depends_on "go" => :build
