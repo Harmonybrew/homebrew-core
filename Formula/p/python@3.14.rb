@@ -1,10 +1,9 @@
 class PythonAT314 < Formula
   desc "Interpreted, interactive, object-oriented programming language"
   homepage "https://www.python.org/"
-  url "https://www.python.org/ftp/python/3.14.10/Python-3.14.10.tgz"
-  sha256 "9e4996c19ae5a3df31f10c37723661f71d3455d73bd005f79df7098e5cc13192"
+  url "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tgz"
+  sha256 "f5ef0f2eee3292c1f4bc08318f5325fa1fbb050d1f1182ec44f261492281a1c4"
   license "Python-2.0"
-  revision 4
   compatibility_version 1
 
   livecheck do
@@ -13,7 +12,7 @@ class PythonAT314 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0569ab0a77dd3983efed2aaeaa9a9d8aae8e9a63a8de2139fcb122683f47464e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ff63e3d2d7c622f9835fb33b4b88ef6dd3724b2cedc3f2a8647dd6c06d18242"
   end
 
   # https://devguide.python.org/versions/#versions
@@ -58,13 +57,13 @@ class PythonAT314 < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "pip" do
-    url "https://files.pythonhosted.org/packages/fa/e8/0842d757e483e895e670f655084cfe8b8c72580c6769a76b30b2789a0608/pip-26.2.2.tar.gz"
-    sha256 "3a8e5c800492787f33a4114ef54444546c340df428974ebba17e0fd47e11af2f"
+    url "https://files.pythonhosted.org/packages/a0/8b/08f444d34df3d628402a0ab6ba23de930808fe69f56f4a6cd25aecbf7609/pip-26.3.1.tar.gz"
+    sha256 "ee241985dd691cdaad474d27452e5014a546fb24b174c8b6419f8b77792c6a79"
 
     if OS.ohos?
       # OpenHarmony: vendor selfsign.py and hook pip auto-signing so that
