@@ -3,13 +3,13 @@ class Borgmatic < Formula
 
   desc "Simple wrapper script for the Borg backup software"
   homepage "https://torsion.org/borgmatic/"
-  url "https://files.pythonhosted.org/packages/9e/a8/5a9330b0a2d86c4b9d18c43614bf414193f3b7823f6082e493558e964092/borgmatic-2.2.1.tar.gz"
-  sha256 "b43ec682140d4077cf791045dea94a168bedaef7c843eed7c96c80ebbb315b7b"
+  url "https://files.pythonhosted.org/packages/ed/1e/304ca85fa85c673293dfd7c078f8b955ad93ab90830d670d4d7093311687/borgmatic-2.2.2.tar.gz"
+  sha256 "dadeaa9f67e6490cbdf41ec5b4c0543b3490afedea417ded8101bd26d37a86e5"
   license "GPL-3.0-or-later"
   head "https://projects.torsion.org/borgmatic-collective/borgmatic.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c336d36dd042f832327c0fa3fb9783d728953382ff67ef15a8dda5ecec0450cf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1297922bf5200293f242ff6d03e6ff951ab022e7bc77c9cdccc57f2856525e65"
   end
 
   depends_on "certifi" => :no_linkage
@@ -31,8 +31,8 @@ class Borgmatic < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jsonschema" do
