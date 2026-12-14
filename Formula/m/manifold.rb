@@ -1,12 +1,12 @@
 class Manifold < Formula
   desc "Geometry library for topological robustness"
   homepage "https://github.com/elalish/manifold"
-  url "https://github.com/elalish/manifold/releases/download/v3.5.5/manifold-3.5.5.tar.gz"
-  sha256 "5b5bb677e819a73a7b4ac96bbf95d35120b2fc324bb22446a6b717a30bca82c0"
+  url "https://github.com/elalish/manifold/releases/download/v4.0.0/manifold-4.0.0.tar.gz"
+  sha256 "97d9086a644211ae4baca6e4e4fd48ad4aea0450c8e704f058a98b6350457da2"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d5a7a8525257881cae8c74dcbf4b57228547a4e179e6e2137e37c4228e2b902"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e27adee4f7a529414e54e44ccfee17de95fe700de3516f92b55aa9108891dc87"
   end
 
   depends_on "cmake" => :build
