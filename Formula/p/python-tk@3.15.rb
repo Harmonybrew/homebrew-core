@@ -1,8 +1,8 @@
 class PythonTkAT315 < Formula
   desc "Python interface to Tcl/Tk"
   homepage "https://www.python.org/"
-  url "https://www.python.org/ftp/python/3.15.2/Python-3.15.2.tgz"
-  sha256 "f74e1db0eabd651cd01e4e2a00201bd41866abe74869ab716f9bf33cbbaa0943"
+  url "https://www.python.org/ftp/python/3.15.3/Python-3.15.3.tgz"
+  sha256 "c2ff884704a084b8c9ef7b63f4ab2f1c533901fad36be52cfac6835be8e6baf6"
   license "Python-2.0"
 
   livecheck do
@@ -10,7 +10,7 @@ class PythonTkAT315 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6682354bdd8d37e35d4cd68674f7587edb370e644b748a6fa3a0bf6e3a6f7515"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8741215e5575f10db6b0a8ba290940e74d535b2d840646f4d99fe6207478b684"
   end
 
   # https://devguide.python.org/versions/#versions
