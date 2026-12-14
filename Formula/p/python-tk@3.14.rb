@@ -10,7 +10,7 @@ class PythonTkAT314 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c97cbf9778e7116d159a0ad77b4fc70a14c6e55a64eb1a21ce30c6e47e88f37"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2383a85ed84d395ae34393f79d3118178b6f45b378479945e86b70bb2ac472fc"
   end
 
   # https://devguide.python.org/versions/#versions
