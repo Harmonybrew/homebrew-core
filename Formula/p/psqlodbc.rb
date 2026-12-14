@@ -15,7 +15,7 @@ class Psqlodbc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d78ac4ba16b6c48760e16e2bc66199bc24fab54e575c6cbca30b26254177b95f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b760f3ee66c71ee1bfbf1370907a00b72b8e318f131f4fa21f1fce513e067b03"
   end
 
   depends_on "autoconf" => :build
