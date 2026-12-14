@@ -14,7 +14,7 @@ class Keychain < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c082f4a1dbabf7fb100dbc31f5124dd915cc84ea0f4e35411241cdd24972f1c4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef3aca9ebd4cc9395d24f9f8d03cc209e2c2cbd41c936d9a8a69e2855d03231d"
   end
 
   # OpenHarmony base images do not ship ssh-agent(1), which keychain needs at runtime.
