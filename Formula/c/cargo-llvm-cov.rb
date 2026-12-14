@@ -8,7 +8,7 @@ class CargoLlvmCov < Formula
   head "https://github.com/taiki-e/cargo-llvm-cov.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6406bb260c8a4e2074c4339e36e57c8f0fc690e698fd6f6523732cea161da216"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "528310f077d108e28a5ec7bb46f902a19875daaae5b1072fb9036d2ac31162e3"
   end
 
   depends_on "rust" => :build
