@@ -7,7 +7,7 @@ class Auth0 < Formula
   head "https://github.com/auth0/auth0-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "35aa6347bcc987a272a7141c24b459c7f6e5cb06675d2bd30a97a0af537189f2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ac7f5325c390337bb2e81b7ec04c7d947064ecca58376ac5a4e540b6640cd49"
   end
 
   depends_on "go" => :build
