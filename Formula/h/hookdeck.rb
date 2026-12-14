@@ -12,7 +12,7 @@ class Hookdeck < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c5b3ef6683f42c5dcb46edb8a578a20a875090d272f30b53c81d4ef4b210992"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1cc9214a476a5764db2ccdd315bdd3df5fa384711fe79cd9aeed9591350e2228"
   end
 
   depends_on "go" => :build
