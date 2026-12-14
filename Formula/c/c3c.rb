@@ -15,7 +15,7 @@ class C3c < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6965a2a27a67d12a9c0656b64736ae947b61ee85fb4860ba6262e7166f8f2cf8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "34c3c48358d012ae8312a8616f9542fde492e7a9d190caaea4e45f7cafd464f3"
   end
 
   depends_on "cmake" => :build
