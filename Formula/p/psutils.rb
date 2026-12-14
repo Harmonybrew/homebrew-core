@@ -9,7 +9,7 @@ class Psutils < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a21e4717d0d03e629d00e00a58584e36f2c5151b29abedb66614018240315a15"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "64101dce12df518d490cd39d879f0804308d6388afa91cf6252a09fcdd654f09"
   end
 
   depends_on "libpaper"
