@@ -16,7 +16,7 @@ class LaceworkCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b9df3cdc5e20a0d3b69356f9bd539cee4275a7355d8302f989b256c74cfa0e31"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3512ae1aa6a2989016b61f1eb2625d4f75b8e8fe6f0e34a70c0af03bc10519b1"
   end
 
   depends_on "go" => :build
