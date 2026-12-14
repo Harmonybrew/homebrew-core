@@ -14,7 +14,7 @@ class Depot < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c001b58b0bd7099315f899edd85fc4110238ac950d8816ad3ea4197ccf50cec"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6db325dadc9e29d49cfd6ba0976bfe1968450242f8261027ec342ec2570a9fd7"
   end
 
   depends_on "go" => :build
