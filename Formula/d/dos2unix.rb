@@ -11,7 +11,7 @@ class Dos2unix < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ebd530ac206e67830a2bc4dee014b00385f3452b2de1e05c98e496ca2be14d4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a4b9a5c5ac5ac91e0b1b7fdc25ddeaa37bc8991e3221de4611e0194f5f815b5"
   end
 
   deny_network_access!
