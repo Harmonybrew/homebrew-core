@@ -1,8 +1,8 @@
 class Bitrise < Formula
   desc "Command-line automation tool"
   homepage "https://github.com/bitrise-io/bitrise"
-  url "https://github.com/bitrise-io/bitrise/archive/refs/tags/v3.5.0.tar.gz"
-  sha256 "65e4df655860dc2f3d4619114703fbff79c1826ac783805c2cbb68432ec7ac15"
+  url "https://github.com/bitrise-io/bitrise/archive/refs/tags/v3.6.0.tar.gz"
+  sha256 "787b1827e7355473813de56cf930eaa1cd2da3bf92c0667d3417580b9b77a98e"
   license "MIT"
   head "https://github.com/bitrise-io/bitrise.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Bitrise < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "966db2317d8e9b1db84494fff626c7d4c7b6dfb36678b96d965cab831cfaed78"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "72cbf704ecf939d70dd6857fce363aa83e605b2c79cbf982746e23b24b592f8d"
   end
 
   depends_on "go" => [:build, :test]
