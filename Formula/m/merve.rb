@@ -1,14 +1,12 @@
 class Merve < Formula
   desc "C++ lexer for extracting named exports from CommonJS modules"
   homepage "https://github.com/nodejs/merve"
-  url "https://github.com/nodejs/merve/archive/refs/tags/v1.2.2.tar.gz"
-  sha256 "8f19c2132447b9113545ffd399cb2bc1e61c6166743921b04883f8e1d778d69e"
+  url "https://github.com/nodejs/merve/archive/refs/tags/v1.2.3.tar.gz"
+  sha256 "22d237880c3037dae1373a940a5f2b31624aca58afad7efc3fd64232149264a7"
   license "Apache-2.0"
-  revision 2
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a004a4e93a2c281de9321f43eb6d6a9ea9bd96193960e590fac23a9383d32c8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3ff912cfcb40fea3a3c921557fc3d80b5046cd4672816f12791cf042c133d6c"
   end
 
   depends_on "cmake" => :build
