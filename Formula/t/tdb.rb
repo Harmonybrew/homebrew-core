@@ -1,8 +1,8 @@
 class Tdb < Formula
   desc "Trivial DataBase, by the Samba project"
   homepage "https://tdb.samba.org/"
-  url "https://www.samba.org/ftp/tdb/tdb-1.4.15.tar.gz"
-  sha256 "fba09d8df1f1b9072aeae8e78b2bd43c5afef20b2f6deefa633aa14a377a8dd2"
+  url "https://www.samba.org/ftp/tdb/tdb-1.4.16.tar.gz"
+  sha256 "2e0482c4c8578f0b740bff6b849dbe8a0c79e601edbf4f8fe25f2bee58b98ec8"
   license all_of: [
     "LGPL-3.0-or-later",
     "GPL-3.0-or-later", # tools/
@@ -14,7 +14,7 @@ class Tdb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f8734c9b988678bbd71f5e06b7e0fda140085e2d0bed221d2118aba6da6a453"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "84b716651de7b996713e0e2b205927412350385117a82100606c50264f3b77cd"
   end
 
   uses_from_macos "python" => :build
