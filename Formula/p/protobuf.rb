@@ -1,8 +1,8 @@
 class Protobuf < Formula
   desc "Protocol buffers (Google's data interchange format)"
   homepage "https://protobuf.dev/"
-  url "https://github.com/protocolbuffers/protobuf/releases/download/v36.2/protobuf-36.2.tar.gz"
-  sha256 "3d9642a662d10e68ebae5e53f14dcce5105684212d5078f8e0d47d1ab3ae6b64"
+  url "https://github.com/protocolbuffers/protobuf/releases/download/v37.0/protobuf-37.0.tar.gz"
+  sha256 "d754516f16e6b7ebe8a7bb7584e58660732cfff9e26a06d559153d72ed52467d"
   license "BSD-3-Clause"
   compatibility_version 7
 
@@ -12,8 +12,7 @@ class Protobuf < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd56d187bf4db6a8fb612174a0ae855ede4a66b30d7177e038bbdc40efd57c24"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e74170c17c0c3830f3bdcaf851b0bd68c2d0f12c455cb7ac0f3ccea06dc5fe3"
   end
 
   depends_on "cmake" => :build
