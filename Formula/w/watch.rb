@@ -6,8 +6,7 @@ class Watch < Formula
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4021897fa40250eb211c19c5a0ae3b705af0e961b60a23720a6b77b9d0976559"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a80bf82b1cfaeaf31daaf613fa504b1fb467d6116a6ae78be21aaec22349a425"
   end
 
   head do
