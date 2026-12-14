@@ -7,7 +7,7 @@ class CargoZigbuild < Formula
   head "https://github.com/rust-cross/cargo-zigbuild.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2cb3f85eeee842a2b89d91e34319556829281c2c3a8fdc3b6faa2c7750f62a32"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eacb0d90de842f50023934eec88b1c67956f6543caad6d2a00d554428e4a6a92"
   end
 
   depends_on "rust" => :build
