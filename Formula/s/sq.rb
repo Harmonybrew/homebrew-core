@@ -1,12 +1,12 @@
 class Sq < Formula
   desc "Data wrangler with jq-like query language"
   homepage "https://sq.io"
-  url "https://github.com/neilotoole/sq/archive/refs/tags/v0.56.0.tar.gz"
-  sha256 "1833d415ba4c347c0c99fea6608c9fdc0c688e55017f3d70219e332f0fd8990b"
+  url "https://github.com/neilotoole/sq/archive/refs/tags/v0.56.1.tar.gz"
+  sha256 "17e11b3de08f5f8fe6b0bdaaa33782e2a6ad64d5ac8c7df25506d47d27fa9165"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a0477b90aca198ccf9fc4dc29aa6fdee78760fecfc19c615f73552f444829c3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "17805c453ed2d818626fb73154f81eb72a630a71fe0eb1f5b25f72b7f33a52a9"
   end
 
   depends_on "go" => :build
