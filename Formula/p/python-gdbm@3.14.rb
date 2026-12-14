@@ -1,8 +1,8 @@
 class PythonGdbmAT314 < Formula
   desc "Python interface to gdbm"
   homepage "https://www.python.org/"
-  url "https://www.python.org/ftp/python/3.14.10/Python-3.14.10.tgz"
-  sha256 "9e4996c19ae5a3df31f10c37723661f71d3455d73bd005f79df7098e5cc13192"
+  url "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tgz"
+  sha256 "f5ef0f2eee3292c1f4bc08318f5325fa1fbb050d1f1182ec44f261492281a1c4"
   license "Python-2.0"
 
   livecheck do
@@ -10,7 +10,7 @@ class PythonGdbmAT314 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3eae51c479b5a4c21eccdb45ece80f243e6c64cc7cd8a280876c1941638f0922"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "217792ddd15f4b4ebff693474c65e065894c5b27f98f98043697ad77bca27783"
   end
 
   # https://devguide.python.org/versions/#versions
