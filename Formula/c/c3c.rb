@@ -1,8 +1,8 @@
 class C3c < Formula
   desc "Compiler for the C3 language"
   homepage "https://c3-lang.org"
-  url "https://github.com/c3lang/c3c/archive/refs/tags/v0.8.6.tar.gz"
-  sha256 "ce2bd6e7658b480278e3a3af7c999b7a55d8a042c26446e9ea317f9357a8416b"
+  url "https://github.com/c3lang/c3c/archive/refs/tags/v0.8.7.tar.gz"
+  sha256 "c64184b324f956ebe9f5d0dc0bd508cf18f2053dec41fd4f0fb822efa872b4a3"
   license "LGPL-3.0-only"
   head "https://github.com/c3lang/c3c.git", branch: "master"
 
@@ -15,7 +15,7 @@ class C3c < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6965a2a27a67d12a9c0656b64736ae947b61ee85fb4860ba6262e7166f8f2cf8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "34c3c48358d012ae8312a8616f9542fde492e7a9d190caaea4e45f7cafd464f3"
   end
 
   depends_on "cmake" => :build
