@@ -1,10 +1,9 @@
 class Capnp < Formula
   desc "Data interchange format and capability-based RPC system"
   homepage "https://capnproto.org/"
-  url "https://github.com/capnproto/capnproto/archive/refs/tags/v1.5.0.tar.gz"
-  sha256 "d5ebdf858e9885c33d4b3f765006d68bd66e9b002bf4d607ff4317ef9c1aac6a"
+  url "https://github.com/capnproto/capnproto/archive/refs/tags/v1.6.1.tar.gz"
+  sha256 "b293b30426b0cb7cf528a24c118ba484aaf9fbed887b723aded02ce4f369bfa2"
   license "MIT"
-  revision 2
   compatibility_version 3
   head "https://github.com/capnproto/capnproto.git", branch: "v2"
 
@@ -14,7 +13,7 @@ class Capnp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "25a36213317d1fe512910b390900d24a3037253df6b6263d63d8706ff7c1b6a0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ddc79a9294217704ee344e049245c7f0c9ffa135a60cb31d4164edc6e6928186"
   end
 
   depends_on "cmake" => :build
