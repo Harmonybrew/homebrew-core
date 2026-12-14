@@ -1,10 +1,9 @@
 class Cppcheck < Formula
   desc "Static analysis of C and C++ code"
   homepage "https://sourceforge.net/projects/cppcheck/"
-  url "https://github.com/cppcheck-opensource/cppcheck/archive/refs/tags/2.22.0.tar.gz"
-  sha256 "d74945deb2d50393430e07596b766f8a779512c7f60dac2a30ea64e059ece57b"
+  url "https://github.com/cppcheck-opensource/cppcheck/archive/refs/tags/2.23.0.tar.gz"
+  sha256 "ea25fe22db2b8570f8a08b38ffd1d669ef08428a84e64a22089e5a9c5a1d17b6"
   license "GPL-3.0-or-later"
-  revision 1
   head "https://github.com/cppcheck-opensource/cppcheck.git", branch: "main"
 
   # There can be a notable gap between when a version is tagged and a
@@ -16,7 +15,7 @@ class Cppcheck < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6accf8bc0f92b4dcd34bc1e88c2d953ee0ec17232340612c961695ac75a18259"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e871c3df795c335d22315f4a3795e1d643c63af2d536564784b875683e44927"
   end
 
   depends_on "cmake" => :build
