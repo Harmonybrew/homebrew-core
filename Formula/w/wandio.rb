@@ -1,9 +1,9 @@
 class Wandio < Formula
   desc "Transparently read from and write to zip, bzip2, lzma or zstd archives"
   homepage "https://github.com/LibtraceTeam/wandio"
-  url "https://github.com/LibtraceTeam/wandio/archive/refs/tags/4.2.7-1.tar.gz"
-  version "4.2.7"
-  sha256 "45021795b5c4d1609ba509358e730ea605c4c9621704d75214abb003f37602ab"
+  url "https://github.com/LibtraceTeam/wandio/archive/refs/tags/4.2.8-1.tar.gz"
+  version "4.2.8"
+  sha256 "ea94564f706e2b7cbab0cc6b57eb62f7c7468c7889f846b32e9ddc56b3a8b4f7"
   license "LGPL-3.0-or-later"
 
   livecheck do
@@ -15,7 +15,7 @@ class Wandio < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "885b400a2fe7f272ae4cfacc43e603c1b97616b3900052d55e5a3ae57f899773"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac2da6d5a4481d4da4697aeadf0e4e53fd6c14623305aa8ccb78d2fd078db38c"
   end
 
   depends_on "autoconf" => :build
