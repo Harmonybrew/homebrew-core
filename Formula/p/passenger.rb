@@ -1,13 +1,13 @@
 class Passenger < Formula
   desc "Server for Ruby, Python, and Node.js apps via Apache/NGINX"
   homepage "https://www.phusionpassenger.com/"
-  url "https://github.com/phusion/passenger/releases/download/release-6.2.2/passenger-6.2.2.tar.gz"
-  sha256 "753e74b89ffc7e0e9525b00c936d71da28f279f849e94781be72e7c19c617994"
+  url "https://github.com/phusion/passenger/releases/download/release-6.3.0/passenger-6.3.0.tar.gz"
+  sha256 "752c039907e9226da294807c7c2bb2c4937f57c8b39afa0d7ef571239e58304f"
   license "MIT"
   head "https://github.com/phusion/passenger.git", branch: "stable-6.2"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8aa49af2495d683c30021b4597e13b3e2fb0d15b0acb46791ab347bd701d9535"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ded3c9acf7f7691bb68492776b14bab955c9ae95951fe4045301d6428ff79a0"
   end
 
   depends_on "httpd" => :build # to build the apache2 module
