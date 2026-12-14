@@ -11,7 +11,7 @@ class TransmissionCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae449d852e3340943e2950bc36b62488088f2ff41a0e0fc42daa0300555bae57"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c38b76eceac1f39d8968d6167183a8ea156c03d0c307ce686154dfe98654391a"
   end
 
   depends_on "cmake" => :build
