@@ -1,13 +1,13 @@
 class CargoUpdate < Formula
   desc "Cargo subcommand for checking and applying updates to installed executables"
   homepage "https://github.com/nabijaczleweli/cargo-update"
-  url "https://github.com/nabijaczleweli/cargo-update/archive/refs/tags/v22.1.6.tar.gz"
-  sha256 "960d21389111e404073eb7ca049a45c8867dbe867fe7a29a8f6c7c3b88907642"
+  url "https://github.com/nabijaczleweli/cargo-update/archive/refs/tags/v22.1.7.tar.gz"
+  sha256 "4b660af764afb26fbb31f2a74d2ef353dda810ba629c421c0ace3ff693bc4fec"
   license "MIT"
   head "https://github.com/nabijaczleweli/cargo-update.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc7119c68d693312c1583ddc22baf67820875ffbe90432f066b91f9a2ca74575"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "baae47a3caff20946d2c718c4633a89c6743020207fdb92cae1800d21990a2e5"
   end
 
   depends_on "pkgconf" => :build
