@@ -1,10 +1,9 @@
 class Conserver < Formula
   desc "Allows multiple users to watch a serial console at the same time"
   homepage "https://www.conserver.com/"
-  url "https://github.com/bstansell/conserver/releases/download/v8.3.0/conserver-8.3.0.tar.gz"
-  sha256 "202b2ace3e14f36bca4de6ccd43cc962a99853c1d50799672ce0ffc5c02f8404"
+  url "https://github.com/bstansell/conserver/releases/download/v8.4.0/conserver-8.4.0.tar.gz"
+  sha256 "7ca0ecb8d290ef019495071d4567da7f7a8193e634e9feb1127e6b4afd6da70d"
   license "BSD-3-Clause"
-  revision 1
 
   livecheck do
     url :stable
@@ -12,7 +11,7 @@ class Conserver < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f113fe1cb10ba89bbf51c53bcda983fccef1e637bbbc2db1498d4b69e24c2e22"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "09801ed2ab9295a4e6f03cf91683ff77275f001300839973e929f49ba85fbe51"
   end
 
   depends_on "openssl@4"
