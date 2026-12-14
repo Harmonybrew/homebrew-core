@@ -15,7 +15,7 @@ class Wandio < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "885b400a2fe7f272ae4cfacc43e603c1b97616b3900052d55e5a3ae57f899773"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac2da6d5a4481d4da4697aeadf0e4e53fd6c14623305aa8ccb78d2fd078db38c"
   end
 
   depends_on "autoconf" => :build
