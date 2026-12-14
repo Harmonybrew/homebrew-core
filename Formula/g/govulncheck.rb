@@ -1,13 +1,13 @@
 class Govulncheck < Formula
   desc "Database client and tools for the Go vulnerability database"
   homepage "https://github.com/golang/vuln"
-  url "https://github.com/golang/vuln/archive/refs/tags/v1.10.0.tar.gz"
-  sha256 "7ed6972819c5fb627aee623d20b91d5cad7a7afd07405de03a74094bc6d8db96"
+  url "https://github.com/golang/vuln/archive/refs/tags/v1.11.0.tar.gz"
+  sha256 "1b9c3be90f4363400fa15f643a6af8b80df055e405e02faf976e5083a8792ac9"
   license "BSD-3-Clause"
   head "https://github.com/golang/vuln.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ff1e197f2ba70e7f7de97bf92c4a5ca4e0e7f3802793043e992f80e48b52bc3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c9e5efa3695754177ac4dcb5e3a023782d678832080619d8fd34a7a2fdc7fe44"
   end
 
   depends_on "go" => [:build, :test]
