@@ -7,7 +7,7 @@ class Libxc < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "42fc9ba98af66ff61ff544bd9011def294ad4b6adbc28cdaed5f3e8cdf4eb501"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d2f963427c02feb3239ea043afc3372f048bb8228cba67331c85705d10bf9c7"
   end
 
   depends_on "cmake" => [:build, :test]
