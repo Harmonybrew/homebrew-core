@@ -1,8 +1,8 @@
 class Re2 < Formula
   desc "Alternative to backtracking PCRE-style regular expression engines"
   homepage "https://github.com/google/re2"
-  url "https://github.com/google/re2/releases/download/2025-11-05/re2-2025-11-05.tar.gz"
-  sha256 "87f6029d2f6de8aa023654240a03ada90e876ce9a4676e258dd01ea4c26ffd67"
+  url "https://github.com/google/re2/releases/download/2026-12-08/re2-2026-12-08.tar.gz"
+  sha256 "d1f900f69d85bf46f5c3245b447d19f1830cc0d965bc8a5554545489d5244e0e"
   license "BSD-3-Clause"
   version_scheme 1
   compatibility_version 1
@@ -14,8 +14,7 @@ class Re2 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "073391186d05bc35e0b0824de50b6dd1fa3220d2545c2eaba523cad010857a7d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8cfba006399cae81971b691ee10b1abcd2ae5194fe7a5f7c05af6069cff2454f"
   end
 
   depends_on "cmake" => :build
