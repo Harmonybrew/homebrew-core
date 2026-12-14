@@ -1,12 +1,12 @@
 class DbmlCli < Formula
   desc "Convert DBML file to SQL and vice versa"
   homepage "https://www.dbml.org/cli/"
-  url "https://registry.npmjs.org/@dbml/cli/-/cli-13.1.0.tgz"
-  sha256 "3786db70753e4862aff2a087b4a6ef3a9ea074bcf945156055d908899b22c97c"
+  url "https://registry.npmjs.org/@dbml/cli/-/cli-13.1.1.tgz"
+  sha256 "7705cae2e9df7742ab49b3f16c4700dcd901511ae768ae10628f1be888e1557a"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "63593b2a1c31d8a7f97258f9c081ae6f3117722aca98b8a954bccedd5bf65425"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "348a6099676c376a23a91df35a03639c8fe4d323f8cd1c1416f405114c0a32b7"
   end
 
   depends_on "node"
