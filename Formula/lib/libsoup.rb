@@ -7,7 +7,7 @@ class Libsoup < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac2aaf64f3d6d427423fb50cbc29323e9f7baa4743edba00df2e764d4985abe4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "80ce4d7f5b99bd3542559c92e1d49ca6fc7ebdee27d51ddbf2157d0b13ee37f1"
   end
 
   depends_on "gobject-introspection" => :build
