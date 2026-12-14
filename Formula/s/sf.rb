@@ -1,8 +1,8 @@
 class Sf < Formula
   desc "Command-line toolkit for Salesforce development"
   homepage "https://developer.salesforce.com/tools/salesforcecli", browsed: "2026-09-05"
-  url "https://registry.npmjs.org/@salesforce/cli/-/cli-2.160.6.tgz"
-  sha256 "365133f83a64ac3a6edb9daf4cddf8f14ae0dfd390cd320a8208491677ebfbb5"
+  url "https://registry.npmjs.org/@salesforce/cli/-/cli-2.161.16.tgz"
+  sha256 "a4d558bf816c5612627196e8cb11c565dc0f4ad612d8217da104d58396f822ad"
   license "BSD-3-Clause"
 
   livecheck do
@@ -13,7 +13,7 @@ class Sf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "496a6a7f7186adebf51cc94e5e65cba1ca3da2aa87a6d74be32b7d4203fb534b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "537c6a5ff0f7bbcab5c2f69a395439a524948b68efa45867e8385d7aab20939a"
   end
 
   depends_on "node"
