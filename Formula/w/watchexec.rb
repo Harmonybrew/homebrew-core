@@ -1,8 +1,8 @@
 class Watchexec < Formula
   desc "Execute commands when watched files change"
   homepage "https://watchexec.github.io/"
-  url "https://github.com/watchexec/watchexec/archive/refs/tags/v2.8.0.tar.gz"
-  sha256 "861496cd1e7d8546f770551893077e9b898fef1a6623d5e2207cf28c932e7738"
+  url "https://github.com/watchexec/watchexec/archive/refs/tags/v2.9.1.tar.gz"
+  sha256 "ebf6ab9c51677893be97ac67519115b6d2f021973370c8645702b01ca950aa3e"
   license "Apache-2.0"
   head "https://github.com/watchexec/watchexec.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Watchexec < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "20baad735fd33028b2c90ada93a28ce14bba00aa2ed430f17dc3e9ca42537d46"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "06af62ab3e8eea0e4bac7b6c0332c5751d1bab1d3e3dfc4139bef6fb4632ab61"
   end
 
   depends_on "rust" => :build
