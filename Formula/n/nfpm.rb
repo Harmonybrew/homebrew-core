@@ -7,7 +7,7 @@ class Nfpm < Formula
   head "https://github.com/goreleaser/nfpm.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad29f0a858ec917418e9f7bfff734c8bfc08805f32ba21cac2b9b6103806ff81"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7bdf935a6da64722c14a0147ff02b32a7563f331e9766544cce93a974eb9c757"
   end
 
   depends_on "go" => :build
