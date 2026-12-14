@@ -1,13 +1,13 @@
 class Zlint < Formula
   desc "X.509 Certificate Linter focused on Web PKI standards and requirements"
   homepage "https://zmap.io/"
-  url "https://github.com/zmap/zlint/archive/refs/tags/v3.7.3.tar.gz"
-  sha256 "43509828d64135a47b7cc25e7e45acfa01abcc787669ec2bd86cc423fc822c6b"
+  url "https://github.com/zmap/zlint/archive/refs/tags/v3.7.4.tar.gz"
+  sha256 "5dede61fd8ee0b4a0387528587769f7353f8fd46d45a235af76719e403fcd0a9"
   license "Apache-2.0"
   head "https://github.com/zmap/zlint.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "06c4ffb7ae07511406d0bcb5a2b28725d5a7e8025a501f179ed105e84034f248"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6cae2d6d0bdef13d4d37c4187842807d39f9f1f35ca3f0ddde6b146471a0b385"
   end
 
   depends_on "go" => :build
