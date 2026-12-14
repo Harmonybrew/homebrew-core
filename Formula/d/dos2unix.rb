@@ -1,8 +1,8 @@
 class Dos2unix < Formula
   desc "Convert text between DOS, UNIX, and Mac formats"
   homepage "https://waterlander.net/dos2unix/"
-  url "https://waterlander.net/dos2unix/files/dos2unix-7.5.7.tar.gz"
-  sha256 "669ee27120ae71589f638fe3a167d6ea54f8633f5ab1b282551bd7a7c9510dfa"
+  url "https://waterlander.net/dos2unix/files/dos2unix-7.5.8.tar.gz"
+  sha256 "2f45beb650f3e84c3b8ae7f284d250c270166d0e1bba5a023e1cc64e1f6c4232"
   license "BSD-2-Clause"
 
   livecheck do
@@ -11,7 +11,7 @@ class Dos2unix < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ebd530ac206e67830a2bc4dee014b00385f3452b2de1e05c98e496ca2be14d4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a4b9a5c5ac5ac91e0b1b7fdc25ddeaa37bc8991e3221de4611e0194f5f815b5"
   end
 
   deny_network_access!
