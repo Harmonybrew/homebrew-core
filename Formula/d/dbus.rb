@@ -2,9 +2,9 @@ class Dbus < Formula
   # releases: even (1.12.x) = stable, odd (1.13.x) = development
   desc "Message bus system, providing inter-application communication"
   homepage "https://wiki.freedesktop.org/www/Software/dbus"
-  url "https://dbus.freedesktop.org/releases/dbus/dbus-1.16.4.tar.xz"
-  mirror "https://deb.debian.org/debian/pool/main/d/dbus/dbus_1.16.4.orig.tar.xz"
-  sha256 "d08b05526c2cb7966a5fb79210d6112b1aca3d135f315c1b302e14b4b0297dac"
+  url "https://dbus.freedesktop.org/releases/dbus/dbus-1.16.6.tar.xz"
+  mirror "https://deb.debian.org/debian/pool/main/d/dbus/dbus_1.16.6.orig.tar.xz"
+  sha256 "b22886548ec21a2a8347b47f32f0b97ec911c4cac86c421dc1e9ac52ed4d354a"
   license any_of: ["AFL-2.1", "GPL-2.0-or-later"]
   compatibility_version 1
   head "https://gitlab.freedesktop.org/dbus/dbus.git", branch: "main"
@@ -15,7 +15,7 @@ class Dbus < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "36c9c09f32e1d889eaa7c65898842400810f409bd5d9eec48e823a75a87dcf2f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "49fd8e9d0807a48f1b7552f021136de9c5b70f80ff3e95014e9c73980a285d88"
   end
 
   depends_on "docbook" => :build
