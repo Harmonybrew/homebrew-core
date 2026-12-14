@@ -7,7 +7,7 @@ class Tuxedo < Formula
   head "https://github.com/webstonehq/tuxedo.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "47d4b920f94f70e78a0b5477fb99253323d772041cb3bb124e105c62bbba7f5e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa5ea6c197c8e784ad9b47528d2ee6735e74ed70205405b4ef12a96170d81e8f"
   end
 
   depends_on "rust" => :build
