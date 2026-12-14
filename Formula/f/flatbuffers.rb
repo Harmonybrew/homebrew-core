@@ -1,8 +1,8 @@
 class Flatbuffers < Formula
   desc "Serialization library for C++, supporting Java, C#, and Go"
   homepage "https://google.github.io/flatbuffers"
-  url "https://github.com/google/flatbuffers/archive/refs/tags/v25.12.19.tar.gz"
-  sha256 "f81c3162b1046fe8b84b9a0dbdd383e24fdbcf88583b9cb6028f90d04d90696a"
+  url "https://github.com/google/flatbuffers/archive/refs/tags/v26.12.11.tar.gz"
+  sha256 "e08a67d118193cde575ad720f8c153984cfa2309971343cf7196612e689cb301"
   license "Apache-2.0"
   head "https://github.com/google/flatbuffers.git", branch: "master"
 
@@ -12,8 +12,7 @@ class Flatbuffers < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "91b6eccc2520d2b9bd5d7719f2eae30516903a0afb7cc1bb42ae3bbc385ec9b2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1bb75b774fef9d6fe6e5382553bf69ca42541fdd3351aec7e3b9ca61b5667e8c"
   end
 
   depends_on "cmake" => :build
