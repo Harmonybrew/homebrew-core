@@ -7,7 +7,7 @@ class Xlsxio < Formula
   head "https://github.com/brechtsanders/xlsxio.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b040a0102a6c164e63ee41c00a045420c2d62436d92088a341d22332dd0a49c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fcb562145f3a9cc879c2f43ce05294620edc145688fd73c95c030a64f2102665"
   end
 
   depends_on "libzip"
