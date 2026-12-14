@@ -10,7 +10,7 @@ class Taproom < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2bc034666653832fe8a8d34f710bf44391735fb7c953739132b91c6676e11375"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8140cbaf2f963ccd608fb8d91020d7a7d04fcae41282c31d9c51c812565b41f"
   end
 
   depends_on "go" => :build
