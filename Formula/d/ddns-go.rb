@@ -7,7 +7,7 @@ class DdnsGo < Formula
   head "https://github.com/jeessy2/ddns-go.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "09bcc1cde89f13a628ded6ab24b939321a2350e72d29b8444cdc4083b55123db"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "08d7f3efe066407640532f5cc0b58a6ef4ee37a80db7f14658b206adc05bcb1f"
   end
 
   depends_on "go" => :build
