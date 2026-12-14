@@ -12,7 +12,7 @@ class Gdu < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "818d5a19fa8077a58020d83ae59fdaa21050ee5c9fec0a7a6e31462212308137"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27aa6dbf6b4ab4ecb98e1fc0e0f8d1d833ddc05aa927a4a56b596e1d7ec69eaf"
   end
 
   depends_on "go" => :build
