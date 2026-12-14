@@ -11,7 +11,7 @@ class Rumdl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7e33fc59ca071f93633453d570dc36e80a470777c9fc02f6e4aaa94a14f03a23"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "757193839fb891755866de9ac593c28c5d6d691eeac3658fed72cb50c6d7886e"
   end
 
   depends_on "rust" => :build
