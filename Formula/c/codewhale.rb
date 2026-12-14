@@ -1,8 +1,8 @@
 class Codewhale < Formula
   desc "Local-first agent harness for DeepSeek V4 and open models"
   homepage "https://github.com/Hmbown/CodeWhale"
-  url "https://github.com/Hmbown/CodeWhale/archive/refs/tags/v0.10.4.tar.gz"
-  sha256 "e87d1c15b7069e71fad72d6995ac2d5ffda46d2914092edfa5a00c8379763a2b"
+  url "https://github.com/Hmbown/CodeWhale/archive/refs/tags/v0.10.5.tar.gz"
+  sha256 "0054bc1e0cd0380e1d84a2176010e81dc8442a789601efe9bda20303c23b6d83"
   license "MIT"
   head "https://github.com/Hmbown/CodeWhale.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Codewhale < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0dde2628884ec102e9ed9f1f44dcec43d6e3fd636b9ce01d45be3f68030bdce6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f0bb46ff71957940c75567ade40b002393dcded6601832d38a56c273f9414b0"
   end
 
   # HarmonyOS: aws-lc-sys (pulled in by jsonwebtoken's aws_lc_rs backend)
