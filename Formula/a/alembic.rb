@@ -1,13 +1,13 @@
 class Alembic < Formula
   desc "Open computer graphics interchange framework"
   homepage "http://www.alembic.io/"
-  url "https://github.com/alembic/alembic/archive/refs/tags/1.8.12.tar.gz"
-  sha256 "b6d916c40446e8c502c84273092ab3d98f3f7f6094f8a2b8203d23e2f1d2a4a0"
+  url "https://github.com/alembic/alembic/archive/refs/tags/1.8.13.tar.gz"
+  sha256 "cbef011ec3db5f5a003bde073660a34f245178a235d2c459d1bc302c1553eea7"
   license "BSD-3-Clause"
   head "https://github.com/alembic/alembic.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d7ab2d6cee05cd7b15b95ae73db77351f80c0fe34e0d5bd9252d97bc40f9cf1f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "14b029242101e5cecfbba858403002a3da530671f275a385a109076653310746"
   end
 
   depends_on "cmake" => :build
