@@ -13,8 +13,7 @@ class BoostBuild < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0bb08fdb4359ddfd5c82be815f23c4dc90ced08f08453081046f82c36fa3dfe"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a1c8bf6e53a56682eba2dfbb56d7a3193d4135b1dd6d4ca84b2cf6c9bd4a114e"
   end
 
   conflicts_with "b2-tools", because: "both install `b2` binaries"
