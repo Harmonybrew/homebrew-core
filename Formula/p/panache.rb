@@ -7,7 +7,7 @@ class Panache < Formula
   head "https://github.com/jolars/panache.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "32c6a53e3ef6b2131f3b5a0ebbcd4af150b69dc84dd482d623c0104979fdcc49"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "706b38225ce32d32fb3df8bb12e7eeb8261ab647be11294f82e3304c6e64d9dd"
   end
 
   depends_on "rust" => :build
