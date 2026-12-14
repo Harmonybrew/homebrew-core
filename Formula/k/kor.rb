@@ -1,13 +1,13 @@
 class Kor < Formula
   desc "CLI tool to discover unused Kubernetes resources"
   homepage "https://github.com/yonahd/kor"
-  url "https://github.com/yonahd/kor/archive/refs/tags/v0.7.1.tar.gz"
-  sha256 "0e568ced8149faadc8bcec2d3d4af35f6a0153c98604395a42e2b1244fbf455c"
+  url "https://github.com/yonahd/kor/archive/refs/tags/v0.7.2.tar.gz"
+  sha256 "4e1287df86f69cea2bcb7040b36103c6b4ff703e6c60b4a4e7ef4ed58cc808fe"
   license "MIT"
   head "https://github.com/yonahd/kor.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c59424ce1b40fd5219fbda2daa234b700d0172ec0615175a4c769972cf88240"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "278c74eb631d8940406de1ecc12ebf1d3418855ef3d79f57bfbd86f2e82aba59"
   end
 
   depends_on "go" => :build
