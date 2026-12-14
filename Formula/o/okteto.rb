@@ -7,7 +7,7 @@ class Okteto < Formula
   head "https://github.com/okteto/okteto.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "96327c493eddb210e9f6f6ee0dee037c95d8248b6dd3b48f62e64650f0eeca97"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "11dc598f76b3b12fbcc78f563c9c0ebe66966d1fdd3a1ab337eedcc64deba57c"
   end
 
   depends_on "go" => :build
