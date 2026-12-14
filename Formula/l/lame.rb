@@ -11,7 +11,7 @@ class Lame < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee2ea79b2c1e0578a5ffe9a2d9520c3b8f79fdd4636ddf31e16467ce4807ea7a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8785aa7ffa25d1c759717582da8995795ffcad58557369ca7d03a76245b1b440"
   end
 
   depends_on "pkgconf" => :build
