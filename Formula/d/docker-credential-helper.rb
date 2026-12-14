@@ -1,13 +1,13 @@
 class DockerCredentialHelper < Formula
   desc "Platform keystore credential helper for Docker"
   homepage "https://github.com/docker/docker-credential-helpers"
-  url "https://github.com/docker/docker-credential-helpers/archive/refs/tags/v0.9.13.tar.gz"
-  sha256 "b5bdcd9fe7539cbb4feb90aaf734e76c1232cd9ec5f0c976ad549657f53d7048"
+  url "https://github.com/docker/docker-credential-helpers/archive/refs/tags/v0.9.14.tar.gz"
+  sha256 "21c950f59d857354f64b72cd4f33686c9714f1b6a6574e4f65afaec1f8c7210a"
   license "MIT"
   head "https://github.com/docker/docker-credential-helpers.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c45a22e17fe572e8073e7957ee4f036a4e6c8a3ee637043b571c56741fa3b7f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0dd9a758cc3055a028d390a62f6f3e195440d02fbace5508a35e1dd515cccecc"
   end
 
   depends_on "go" => :build
