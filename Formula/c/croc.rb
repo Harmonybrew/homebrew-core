@@ -7,7 +7,7 @@ class Croc < Formula
   head "https://github.com/schollz/croc.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f6275f6a0451dc0d5a020bfeb754ec77c3dcdd9c3f7b3a86e143cf001c36ae8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c96874226ff66506d8ba46c43af3acea29954f95e84d1237bf79bb61ab860fd"
   end
 
   depends_on "go" => :build
