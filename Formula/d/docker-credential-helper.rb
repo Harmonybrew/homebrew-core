@@ -7,7 +7,7 @@ class DockerCredentialHelper < Formula
   head "https://github.com/docker/docker-credential-helpers.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c45a22e17fe572e8073e7957ee4f036a4e6c8a3ee637043b571c56741fa3b7f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0dd9a758cc3055a028d390a62f6f3e195440d02fbace5508a35e1dd515cccecc"
   end
 
   depends_on "go" => :build
