@@ -1,13 +1,13 @@
 class Slumber < Formula
   desc "Terminal-based HTTP/REST client"
   homepage "https://slumber.lucaspickering.me/"
-  url "https://github.com/LucasPickering/slumber/archive/refs/tags/v5.4.4.tar.gz"
-  sha256 "11341547a1c79711cf5fe270abe0a6c4c724c87a9fb34f702c01486adb77bdd9"
+  url "https://github.com/LucasPickering/slumber/archive/refs/tags/v5.4.5.tar.gz"
+  sha256 "9741d711a73a322a0a3ec95a419d4c2f5ff064d8321953574361f6cb617a85de"
   license "MIT"
   head "https://github.com/LucasPickering/slumber.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "98ef4ad350b4e88e3daf9273b7a5ee0321c80d0c73ee850ccba54853470f1b8a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9818ac8a4b97d76f9d198eb3a6adbd535dd536498fae60902a4e76ef2a67a70f"
   end
 
   depends_on "cmake" => :build if OS.ohos?
