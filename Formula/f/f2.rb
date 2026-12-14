@@ -1,8 +1,8 @@
 class F2 < Formula
   desc "Command-line batch renaming tool"
   homepage "https://f2.freshman.tech"
-  url "https://github.com/ayoisaiah/f2/archive/refs/tags/v2.2.2.tar.gz"
-  sha256 "0785e40b1fd2adb55165f668dc2635d47559fd7534b0f1da33849f155c4e539b"
+  url "https://github.com/ayoisaiah/f2/archive/refs/tags/v2.3.1.tar.gz"
+  sha256 "72544c0377a5ed99dccc9e70e235b076815fe0796df8847076eac76b71a495e0"
   license "MIT"
   head "https://github.com/ayoisaiah/f2.git", branch: "master"
 
@@ -14,8 +14,7 @@ class F2 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "813f28e8f13753d7df5444af12ef68323c9a8c3e44e746daaf5f7063733a955c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a11a70c810cbda24492efa9df835753b30da679fac689de58b3833938c1f403"
   end
 
   depends_on "go" => :build
