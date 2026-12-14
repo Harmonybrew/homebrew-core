@@ -6,7 +6,7 @@ class PiCodingAgent < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e4891281418d45f1b7737c98aed36599ee877b0e59a1fd29ea978ef3b1fa360"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "89a8902e7d2f7bac8a71a2e6938e325bd40ec14097edd12427ba825f20d9db84"
   end
 
   depends_on "node"
