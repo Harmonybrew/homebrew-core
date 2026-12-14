@@ -1,8 +1,8 @@
 class Hookdeck < Formula
   desc "Forward webhook events from Hookdeck to a local server"
   homepage "https://hookdeck.com"
-  url "https://github.com/hookdeck/hookdeck-cli/archive/refs/tags/v3.2.0.tar.gz"
-  sha256 "6926f7f18dd78a4c0f501bba9b49898d21253558ae4dbb0064d4f665307a1839"
+  url "https://github.com/hookdeck/hookdeck-cli/archive/refs/tags/v3.3.0.tar.gz"
+  sha256 "c58b2f89a306471964add57aca18b38b5dd7123cf9506bde872331d75b66b649"
   license "Apache-2.0"
   head "https://github.com/hookdeck/hookdeck-cli.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Hookdeck < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7c5b3ef6683f42c5dcb46edb8a578a20a875090d272f30b53c81d4ef4b210992"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1cc9214a476a5764db2ccdd315bdd3df5fa384711fe79cd9aeed9591350e2228"
   end
 
   depends_on "go" => :build
