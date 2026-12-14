@@ -11,7 +11,7 @@ class Gradle < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "960517abdc7d421717eda90e2ff88701c71815ea3859358a11a4e635129397c1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "404137824200dca24e92529ba7be7c2c107a769fda3b6d3efe71205757a1b585"
   end
 
   # OHOS ships toybox xargs; Gradle launchers need GNU xargs
