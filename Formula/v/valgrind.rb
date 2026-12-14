@@ -11,7 +11,7 @@ class Valgrind < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c143e2e3d4d5c786c4e7a4c557f5344ab75b3597d812810d6a76c56c1d0b506"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7987105cf6cbf30417adb4327375de2779a7962499e80c58475cb599165232db"
   end
 
   head do
