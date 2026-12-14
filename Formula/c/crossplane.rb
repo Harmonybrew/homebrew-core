@@ -1,8 +1,8 @@
 class Crossplane < Formula
   desc "Build control planes without needing to write code"
   homepage "https://github.com/crossplane/cli"
-  url "https://github.com/crossplane/cli/archive/refs/tags/v2.5.0.tar.gz"
-  sha256 "a88c0068f9d6f5a7589d5a0ef21ddb3268e617d709e68d25863f13b60ce6d5f6"
+  url "https://github.com/crossplane/cli/archive/refs/tags/v2.5.1.tar.gz"
+  sha256 "a6d3f18aa8dac4895ba1db6b3ad576f8550259404b0b1287f7f2d284ca9f90e5"
   license "Apache-2.0"
   head "https://github.com/crossplane/cli.git", branch: "main"
 
@@ -12,8 +12,7 @@ class Crossplane < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d433ed6bfbd39b65ef4e012088e892b921720e5efd016c8b064c7789ed2c310a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "79f85b37ea66f2e96e4fdea0377047c5333b4b4e16530d555b4b997ecbec096b"
   end
 
   depends_on "go" => :build
