@@ -14,7 +14,7 @@ class Erlang < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "914a6315eb884da52f68e6d813006c1194f0d138598fc5677d369c590a58eadb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7bef31973594fef23426e784ef28507c24c1695d43055e0105c67fc5b0389d40"
   end
 
   head do
