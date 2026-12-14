@@ -1,13 +1,13 @@
 class Chroma < Formula
   desc "General purpose syntax highlighter in pure Go"
   homepage "https://github.com/alecthomas/chroma"
-  url "https://github.com/alecthomas/chroma/archive/refs/tags/v3.1.0.tar.gz"
-  sha256 "db9377124fb47de9b57335ad754012c8a589a9959dff0e1e7f4853433d4798c0"
+  url "https://github.com/alecthomas/chroma/archive/refs/tags/v3.1.1.tar.gz"
+  sha256 "fd2cf23c32adefd01f6c2308094d83f79130e47a6bfc5a5ab58246556a70877e"
   license "MIT"
   head "https://github.com/alecthomas/chroma.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "26735d8f0f2e1ad3a745ef1ee99e9eeeff1ffa8c15b4eb8f0545b86db18fabb2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3750889ecb336700eac687a720b7cf272c2f266a86171ae14a07f1577c665911"
   end
 
   depends_on "go" => :build
