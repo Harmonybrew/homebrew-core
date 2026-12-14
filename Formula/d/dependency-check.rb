@@ -1,13 +1,13 @@
 class DependencyCheck < Formula
   desc "OWASP dependency-check"
   homepage "https://owasp.org/www-project-dependency-check/"
-  url "https://github.com/dependency-check/DependencyCheck/releases/download/v13.0.0/dependency-check-13.0.0-release.zip"
-  sha256 "44d920d1ec03e948df862a253f0912782a31b9beee8a7c8895b9cb95760176ed"
+  url "https://github.com/dependency-check/DependencyCheck/releases/download/v13.1.0/dependency-check-13.1.0-release.zip"
+  sha256 "978733c2db2c55f60638deb2ea35f5dd05873e8417f408493f1e54aa7b4a525d"
   license "Apache-2.0"
   head "https://github.com/dependency-check/DependencyCheck.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b6078bdb5615da2b8723b1f8271de373c34ace077818cf4bb32c46249717860"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d37affc06ea52f8250a87e1783b6933adb55f08503aa418d93c04cd72e90dc4c"
   end
 
   depends_on "openjdk"
