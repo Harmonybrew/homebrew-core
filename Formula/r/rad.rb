@@ -1,14 +1,13 @@
 class Rad < Formula
   desc "Modern CLI scripts made easy"
   homepage "https://amterp.dev/rad/"
-  url "https://github.com/amterp/rad/archive/refs/tags/v0.12.1.tar.gz"
-  sha256 "db6d974c777017724272f34e6b1221746bb850c0859443b9bb9337e1dbcafc1d"
+  url "https://github.com/amterp/rad/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "081fe30d03a430cfc885decb34cd16b272651849fe73d2b36105a381f661c0fd"
   license "Apache-2.0"
   head "https://github.com/amterp/rad.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "447050cf97740868c9acf2db1bf68f652c2453b72aa9e9bc85b51e9c44cfaaef"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f30e8f7eb61a27d9981facaea145a2100df6b94a094efb3677d2c7cbde8bd898"
   end
 
   depends_on "go" => :build
