@@ -3,8 +3,8 @@ class Keychain < Formula
 
   desc "User-friendly front-end to ssh-agent(1)"
   homepage "https://www.funtoo.org/Keychain"
-  url "https://github.com/danielrobbins/keychain/archive/refs/tags/3.0.10.tar.gz"
-  sha256 "9e2b68016faa6eef0f67584aa5f2889bcff71369b9246251095dc38fb839d035"
+  url "https://github.com/danielrobbins/keychain/archive/refs/tags/3.0.11.tar.gz"
+  sha256 "e5db14dd44caab2b479c00a7b3e2ce801d7ef6577a8bbf4f5295cd238da86115"
   license "GPL-3.0-only"
   head "https://github.com/danielrobbins/keychain.git", branch: "master"
 
@@ -14,7 +14,7 @@ class Keychain < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c082f4a1dbabf7fb100dbc31f5124dd915cc84ea0f4e35411241cdd24972f1c4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef3aca9ebd4cc9395d24f9f8d03cc209e2c2cbd41c936d9a8a69e2855d03231d"
   end
 
   # OpenHarmony base images do not ship ssh-agent(1), which keychain needs at runtime.
