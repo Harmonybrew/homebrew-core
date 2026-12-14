@@ -7,8 +7,7 @@ class ZshViMode < Formula
   head "https://github.com/jeffreytse/zsh-vi-mode.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "765a31ae1538422794db19798bf2835ca70e3aeb204f48c643e90ad0498ca81b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f65b51801abcd49fef822ad722508eac148f4ec8e51d957634b04c137079c2ee"
   end
 
   uses_from_macos "zsh"
