@@ -4,11 +4,11 @@ class PortableCurl < PortableFormula
   desc "Get a file from an HTTP, HTTPS or FTP server"
   homepage "https://curl.se"
   # Don't forget to update both instances of the version in the GitHub mirror URL.
-  url "https://curl.se/download/curl-8.23.0.tar.bz2"
-  mirror "https://github.com/curl/curl/releases/download/curl-8_23_0/curl-8.23.0.tar.bz2"
-  mirror "http://fresh-center.net/linux/www/curl-8.23.0.tar.bz2"
-  mirror "http://fresh-center.net/linux/www/legacy/curl-8.23.0.tar.bz2"
-  sha256 "95b22eb32bf6d1fa6e3e9463bdb61cece3efc56d86576a9b3cbd428246a6d854"
+  url "https://curl.se/download/curl-8.24.0.tar.bz2"
+  mirror "https://github.com/curl/curl/releases/download/curl-8_24_0/curl-8.24.0.tar.bz2"
+  mirror "http://fresh-center.net/linux/www/curl-8.24.0.tar.bz2"
+  mirror "http://fresh-center.net/linux/www/legacy/curl-8.24.0.tar.bz2"
+  sha256 "ceb3210eb2fb7b7fe7f461fb128da4eb7e71214717d7418ecfd01149041e7822"
   license "curl"
 
   livecheck do
@@ -17,7 +17,7 @@ class PortableCurl < PortableFormula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c5d3f4630aa8ec7a0b611efeefe646b779f84012e57290b214d7212b7c0259c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "50e7a3e85163ef9470ba70d565939e9afd70a19ce18f7af0308d0be3f2506974"
   end
 
   head do
