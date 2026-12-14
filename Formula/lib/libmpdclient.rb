@@ -13,7 +13,7 @@ class Libmpdclient < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7365d04e1669419737dd8e017c54d8dea1ef8a8754c9d89150af21f629240788"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f14736dae3dd691e3caef516a18a6b1d889d0babfe87b9514f70549e0ea33d3e"
   end
 
   depends_on "meson" => :build
