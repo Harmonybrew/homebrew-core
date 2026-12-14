@@ -15,7 +15,7 @@ class Nvm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d7aa28cb56f07f55f03c3bb4e497fcbf34f831f461f337ab3c7a32e91d951d2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c4b78dded812b558532b6af8d39433a5c3fae5816213ae6baccc79ced168065"
   end
 
   deny_network_access!
