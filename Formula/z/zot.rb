@@ -7,7 +7,7 @@ class Zot < Formula
   head "https://github.com/patriceckhart/zot.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ed26d88324f0261c37057f54f2c438c8ad100a50d02f7a345e03ae107b6ae1a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4e0e95b232bdf5c82262496e3996e586e67c3ac476cbef3948db0f7d11e0bfa"
   end
 
   depends_on "go" => :build
