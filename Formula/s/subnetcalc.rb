@@ -1,13 +1,13 @@
 class Subnetcalc < Formula
   desc "IPv4/IPv6 subnet calculator"
   homepage "https://www.nntb.no/~dreibh/subnetcalc/index.html"
-  url "https://github.com/dreibh/subnetcalc/archive/refs/tags/subnetcalc-3.0.0.tar.gz"
-  sha256 "cafbb79b5646abc1193e0376b888ae85de96911b6153bb155b869c66f5b67753"
+  url "https://github.com/dreibh/subnetcalc/archive/refs/tags/subnetcalc-3.0.2.tar.gz"
+  sha256 "39933b4032c18cf6a84f9c34f9b2cec4ef459e839f26854dbecf310e0061be6b"
   license "GPL-3.0-or-later"
   head "https://github.com/dreibh/subnetcalc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "08c935bcc54802d76dbbd0e02441726f13ea28fcf6f29065d660af136f62dee3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0dae3b4af0e0e9bc72a9570047cdd73732263eb91c91d248613d8b06cbea1df"
   end
 
   depends_on "cmake" => :build
