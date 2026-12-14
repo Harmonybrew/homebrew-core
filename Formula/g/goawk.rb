@@ -7,8 +7,7 @@ class Goawk < Formula
   head "https://github.com/benhoyt/goawk.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f25dc69919ed32b2b72067f2fb4ec96095f7eb74733cdf5953f667a413a361ff"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "69b8bf521c0200967cb64652698d528dae238ccc8196e6d0ba82a1496e13374f"
   end
 
   depends_on "go" => :build
