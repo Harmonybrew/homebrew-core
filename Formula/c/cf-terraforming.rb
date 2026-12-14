@@ -1,13 +1,13 @@
 class CfTerraforming < Formula
   desc "CLI to facilitate terraforming your existing Cloudflare resources"
   homepage "https://github.com/cloudflare/cf-terraforming"
-  url "https://github.com/cloudflare/cf-terraforming/archive/refs/tags/v0.31.0.tar.gz"
-  sha256 "62c7186f2c83b8065d0b3429635d1947f4b8271e44ff76acb9a7a0726bb61517"
+  url "https://github.com/cloudflare/cf-terraforming/archive/refs/tags/v0.33.0.tar.gz"
+  sha256 "503f95c36687d6a2b27956cb7baa8d35d4f3f9758d7272ab9903b667361b0fb5"
   license "MPL-2.0"
   head "https://github.com/cloudflare/cf-terraforming.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ac0449bf2059511d2f0dc13d83047093baada5ec4747aa808956293dcfc8d50"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5446f28f2804f1e06f251ff0acceb163dd1bf6aa2eb9538e521af464a33c341"
   end
 
   depends_on "go" => :build
