@@ -7,7 +7,7 @@ class CondaZshCompletion < Formula
   head "https://github.com/conda-incubator/conda-zsh-completion.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b892c5d81c8a8cbc29c9d8c0a411f95657494f75660ef79d3459881ef56e204"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b9d5f111af5a4be95d977a54fd4de42985ffea2b21abe61bde1341f826f951e9"
   end
 
   uses_from_macos "zsh" => :test
