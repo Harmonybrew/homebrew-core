@@ -9,7 +9,7 @@ class Bazarr < Formula
   head "https://github.com/morpheus65535/bazarr.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f2c28d1cb67d27a04a0563d264d4c939ea0d9241bc2936bf13b151afb13068f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5f8187937e7920aa18298b8ad32f3c2be483ef77bf641a4d9bb3014114605c6"
   end
 
   depends_on "node" => :build
