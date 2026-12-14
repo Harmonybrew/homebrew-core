@@ -3,8 +3,8 @@ class Nginx < Formula
   homepage "https://nginx.org/"
   # Use "mainline" releases only (odd minor version number), not "stable"
   # See https://www.nginx.com/blog/nginx-1-12-1-13-released/ for why
-  url "https://nginx.org/download/nginx-1.31.10.tar.gz"
-  sha256 "a9b690957fca84abdae8a9b52d66b1bb459282d7f01fe4b94b498ed8e977bdb3"
+  url "https://nginx.org/download/nginx-1.31.11.tar.gz"
+  sha256 "70a9423c0adb82c6092ce2aed7b724c0fb5a50ca15749b1be36f5d76eb19915e"
   license "BSD-2-Clause"
   compatibility_version 11
   head "https://github.com/nginx/nginx.git", branch: "master"
@@ -15,7 +15,7 @@ class Nginx < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e3400edb3335e93c70ce21b73cf38f43fab7c6c7da1569b7a39f9d02056373d0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "922030bc274cc756d02b3836242ba967ad4fec424f89c4588433425b411b0a66"
   end
 
   depends_on "openssl@4"
