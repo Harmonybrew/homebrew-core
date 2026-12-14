@@ -1,12 +1,12 @@
 class Mago < Formula
   desc "Toolchain for PHP to help developers write better code"
   homepage "https://github.com/carthage-software/mago"
-  url "https://github.com/carthage-software/mago/releases/download/1.63.2/source-code.tar.gz"
-  sha256 "3a27ddd9510213ea0a2cc30118ae0fd50c0358909cf6c7c803dba63be61c4cfc"
+  url "https://github.com/carthage-software/mago/releases/download/1.66.2/source-code.tar.gz"
+  sha256 "acaf505e05e3c668e1f74b2e4b07b3555340eccd34fc666343dacee8eb34b717"
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2feeaee4e18095781e52392ba8777709d5fa937783fedb9d5db34ed39b10f902"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "21172ac19c59520eb408e90356615c9402a61939ca0249ad10f5540ca58ddc0a"
   end
 
   depends_on "pkgconf" => :build
