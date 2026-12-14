@@ -1,13 +1,13 @@
 class Buildozer < Formula
   desc "Rewrite bazel BUILD files using standard commands"
   homepage "https://github.com/bazelbuild/buildtools"
-  url "https://github.com/bazelbuild/buildtools/archive/refs/tags/v10.2.0.tar.gz"
-  sha256 "5af90068e9e8812abdc455ad04cc474470bccc8bbabc8b571e3f58a66799680f"
+  url "https://github.com/bazelbuild/buildtools/archive/refs/tags/v10.3.0.tar.gz"
+  sha256 "702c430e765721c7936e60904bbd61d66a1830940caefc03b8f0df08281a50f1"
   license "Apache-2.0"
   head "https://github.com/bazelbuild/buildtools.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "66f2f06e132a8b95c9f608ec37479dd288f818b57fc853b32f85fbb0010f97f6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "03153e27be6c40839584f05f8eced507f9611a838ed1c6b17cde387ca394fb59"
   end
 
   depends_on "go" => :build
