@@ -6,7 +6,7 @@ class Babel < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "61159b6f466090b0f711c039fc5c9f09266938a5bbc00199996e12224b8a90fb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "96bc594f3855b2e5fbb342deaa76a314bc2af416dd35af232dee227b1ed7ede3"
   end
 
   depends_on "node"
