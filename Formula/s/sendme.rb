@@ -7,7 +7,7 @@ class Sendme < Formula
   head "https://github.com/n0-computer/sendme.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2cebca4e45a43fc961da30bf671a42fbe9268637e122cbc610d141403ac3ac6e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a814fb3cfbc955dbb0caf63933ed0ffc77bdfa973fdd6a36e647c26988469427"
   end
 
   depends_on "rust" => :build
