@@ -14,7 +14,7 @@ class Circleci < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7dc74b6b2ea1313268236c1ee726a29697f5a70aa1dab81c7d58b78e33b44a39"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "35163c5d8fbc440f1c93b77625283065cf3841deff9e55ec60ee4d58794a2add"
   end
 
   depends_on "go" => :build
