@@ -1,12 +1,12 @@
 class Minisign < Formula
   desc "Sign files & verify signatures. Works with signify in OpenBSD"
   homepage "https://jedisct1.github.io/minisign/"
-  url "https://github.com/jedisct1/minisign/archive/refs/tags/2.0.0.tar.gz"
-  sha256 "32d44d4b093a10ee428e2fe2180e01368cb4cf23e287651c2995ecc12706cdfb"
+  url "https://github.com/jedisct1/minisign/archive/refs/tags/2.0.1.tar.gz"
+  sha256 "7e3667e239d991f4741e2ad5471e789007fdd76bc753a20e9147c942ff47a6fb"
   license "ISC"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "00d911c7336f39f52bb659455d2b6fd2cd36e284449ce53fcad413ecdebd71e0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0d335f09058fd99ac5b3937228b529a92640a6a6f32b3ce17c05be0eda13b16"
   end
 
   depends_on "cmake" => :build
