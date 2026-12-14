@@ -1,13 +1,13 @@
 class Bacon < Formula
   desc "Background rust code check"
   homepage "https://dystroy.org/bacon/"
-  url "https://github.com/Canop/bacon/archive/refs/tags/v3.26.0.tar.gz"
-  sha256 "d86249d01175f83ce30c7d52d36ed3422855c7eef00907161e673d490955702d"
+  url "https://github.com/Canop/bacon/archive/refs/tags/v3.27.0.tar.gz"
+  sha256 "399bab77910997682e0753398372e2b4158e93c9fd9ecfdefa6ff214a013d66c"
   license "AGPL-3.0-or-later"
   head "https://github.com/Canop/bacon.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "585142d53eec3215a9ed509507dd751e0ba07562338730e0d9715a360e1da6e6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d8398702b508aaf54ac975efa78723cd90aa366133af2e4421dcfc19bb3c799"
   end
 
   depends_on "pkgconf" => :build
