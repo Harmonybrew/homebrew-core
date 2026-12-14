@@ -7,7 +7,7 @@ class Tmuxinator < Formula
   head "https://github.com/tmuxinator/tmuxinator.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d4b51f8e452c12109a159808dc4e326c417d968c11fe926adc23d01b25043fa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b010b040654ecf125bd420bc7978f63df00d3999444e21fc809649faf4384ed3"
   end
 
   depends_on "ruby"
