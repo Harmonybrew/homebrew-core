@@ -4,9 +4,19 @@ class Elm < Formula
   url "https://github.com/elm/compiler/archive/refs/tags/0.19.3.tar.gz"
   sha256 "e051f8700578a0920024ba9eb3496df6336119058ef996579b1b4a574b8313fa"
   license "BSD-3-Clause"
+  compatibility_version 1
+
+  # Upstream creates releases that use a stable tag (e.g., `v1.2.3`) but are
+  # labeled as "pre-release" on GitHub before the version is released, so it's
+  # necessary to use the `GithubLatest` strategy.
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3caee4eb8f0f237fb3c3ef95104aa1c2626b689e71a62621d3fcbe1735cc7586"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aad873d697dd56885fe57529948e8a8da34890a2f79fd7b95650d00905e873f2"
   end
 
   depends_on "cabal-install" => :build
@@ -19,6 +29,18 @@ class Elm < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  if OS.ohos?
+    # GHC 9.14 in the OHOS toolchain ships containers 0.8, where Set.merge has a
+    # different signature; Set.union provides the same union behavior.
+    patch do
+      file "Patches/elm/0001-ohos-containers-0.8-set-merge.patch"
+    end
+  end
+
+  # The reactor frontend is compiled by Template Haskell, which downloads Elm packages,
+  # so this cannot use an offline `fetch` phase; `elm make` in the test downloads them too.
+  allow_network_access! [:build, :test]
 
   def install
     # Following the process from the Dockerfile for building elm binaries here:

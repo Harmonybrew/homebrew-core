@@ -1,0 +1,12 @@
+diff --git a/src/utils/Data/Map/Utils.hs b/src/utils/Data/Map/Utils.hs
+--- a/src/utils/Data/Map/Utils.hs
++++ b/src/utils/Data/Map/Utils.hs
+@@ -536,7 +536,7 @@ uniqueKeys set dict =
+           case Set.split key set of
+             (l1,r1)
+               | Set.size l2 + Set.size r2 == size -> set
+-              | otherwise                         -> Set.merge l2 r2
++              | otherwise                         -> Set.union l2 r2
+               where
+                 !l2 = uniqueKeys l1 left
+                 !r2 = uniqueKeys r1 right
