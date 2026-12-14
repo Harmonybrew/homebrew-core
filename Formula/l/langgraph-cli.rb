@@ -8,7 +8,7 @@ class LanggraphCli < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdc15a3f428eeaa4d8679d2a9de56cdeb5e57883b5d1047096f8405a93a1cd54"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d9be63635920ac8331ea04a79a291b595d8b66d375303631c1393149a67e42d"
   end
 
   depends_on "rust" => :build # for orjson
