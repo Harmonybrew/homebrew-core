@@ -1,13 +1,13 @@
 class Pygobject3 < Formula
   desc "GNOME Python bindings (based on GObject Introspection)"
   homepage "https://pygobject.gnome.org"
-  url "https://download.gnome.org/sources/pygobject/3.58/pygobject-3.58.1.tar.gz"
-  sha256 "4c80598ade17fbaa7798e01a25d0bf29ce109740786026a074c5c62bb3e79d23"
+  url "https://download.gnome.org/sources/pygobject/3.58/pygobject-3.58.2.tar.gz"
+  sha256 "8247a76cf09b259e604d2d57320aecd5f4e904c20ce85604030f8678e3ea49e9"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "934a24b3da0ff0ae7d5160bd8f0eb8d3ba79d3e0b711571f81c4d2ce7672042c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "803158cf6ae7d4465b4c022edfcf1fb726744c8ea8efcec31f6b36d6b9c23b4d"
   end
 
   depends_on "meson" => :build
