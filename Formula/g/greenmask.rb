@@ -1,8 +1,8 @@
 class Greenmask < Formula
   desc "PostgreSQL dump and obfuscation tool"
   homepage "https://www.greenmask.io/"
-  url "https://github.com/GreenmaskIO/greenmask/archive/refs/tags/v0.3.0.tar.gz"
-  sha256 "7d11c08824597b1b390a44ad391ace095371bb33ff26e3e60eba600f1b83d008"
+  url "https://github.com/GreenmaskIO/greenmask/archive/refs/tags/v0.3.2.tar.gz"
+  sha256 "dcfbee027094c058fcc9af114d5814e9f7e716888078a641d7731600d741ff9c"
   license "Apache-2.0"
   head "https://github.com/GreenmaskIO/greenmask.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Greenmask < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b128900342f21cfcb4c2631c9849a674fa1c6b0763b88304f446d9e78f13492"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3f696f83d6278799a1e2489751aec118d1915cc784bcc10eb8f764a0785a0b5"
   end
 
   depends_on "go" => :build
