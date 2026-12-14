@@ -7,8 +7,7 @@ class Goodls < Formula
   head "https://github.com/tanaikech/goodls.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7fb8430cb38892351bf608ca6c29955b1429d0580d444ec961ef7a520f21b2b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "12a8e26f486d52e1475001877aa2e9e18314782a8322af900992af670f4c2674"
   end
 
   depends_on "go" => :build
