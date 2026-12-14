@@ -1,8 +1,8 @@
 class Azurehound < Formula
   desc "Azure Data Exporter for BloodHound"
   homepage "https://github.com/SpecterOps/AzureHound"
-  url "https://github.com/SpecterOps/AzureHound/archive/refs/tags/v3.1.4.tar.gz"
-  sha256 "2d584bd094cbbace984076bebb1cdc1949a00702fad23c6f9bb8c2a4526e51b5"
+  url "https://github.com/SpecterOps/AzureHound/archive/refs/tags/v3.1.6.tar.gz"
+  sha256 "a0636f2d29d972c8c0558dfcbea3f0175d28cf58909a6c49c42e1be7ca8ee035"
   license "GPL-3.0-or-later"
   head "https://github.com/SpecterOps/AzureHound.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Azurehound < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "571c45ff8437589cb1f6f1ecde960c217c06ee786a69ee9998d3121ff68add1d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd837c513a13089acaec2d82518169b1baa5b5cae762f4dc14d5de56babf9219"
   end
 
   depends_on "go" => :build
