@@ -1,14 +1,14 @@
 class RubyBuild < Formula
   desc "Install various Ruby versions and implementations"
   homepage "https://rbenv.org/man/ruby-build.1"
-  url "https://github.com/rbenv/ruby-build/archive/refs/tags/v20261204.1.tar.gz"
-  sha256 "12eb0249579f5b8d999fac10042f7fc9a392fbee819a7d668d205bf36d2b7867"
+  url "https://github.com/rbenv/ruby-build/archive/refs/tags/v20261209.tar.gz"
+  sha256 "4a1d6ff9b1d8ae234c2b18c32e12b133071be1d62017c1038dbed2a448114977"
   license "MIT"
   compatibility_version 1
   head "https://github.com/rbenv/ruby-build.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea2200d17038aa942cc788b5c2bd9447e7023a79b5968aa466cdfe5785d574c7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf00b21347e2ecce339c1d69e2041b1f490c0778c3f6c18d2354049095f13f45"
   end
 
   depends_on "autoconf"
