@@ -9,7 +9,7 @@ class Hf < Formula
   head "https://github.com/huggingface/huggingface_hub.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f7a2a223ec7882c225c6fb5ce5e35abfeb8a50dcdecaa142f2c7760a762f40f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "17909b6be2a62dba5ca0595eb615e03daf2d0e425fbeae4589e4ac2b4b6bf149"
   end
 
   depends_on "pkgconf" => :build
