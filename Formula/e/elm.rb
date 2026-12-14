@@ -15,7 +15,8 @@ class Elm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3caee4eb8f0f237fb3c3ef95104aa1c2626b689e71a62621d3fcbe1735cc7586"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aad873d697dd56885fe57529948e8a8da34890a2f79fd7b95650d00905e873f2"
   end
 
   depends_on "cabal-install" => :build
