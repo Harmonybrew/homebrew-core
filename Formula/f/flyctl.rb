@@ -18,7 +18,7 @@ class Flyctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b414b40e231fc60efa20b052e28241101b0a9813d5a03c0ecc7f9d1615792642"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5b6cac2d0c29439ae2f9186a1cf84db31dc5d9044d8558296e9415c499273bd"
   end
 
   depends_on "go" => :build
