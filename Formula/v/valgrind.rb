@@ -1,8 +1,8 @@
 class Valgrind < Formula
   desc "Dynamic analysis tools (memory, debug, profiling)"
   homepage "https://www.valgrind.org/"
-  url "https://sourceware.org/pub/valgrind/valgrind-3.28.0.tar.bz2"
-  sha256 "9f7a18d128f05d3a80fea53e6953f34aad7200a425ceaee46099a8a798a7dd9c"
+  url "https://sourceware.org/pub/valgrind/valgrind-3.28.1.tar.bz2"
+  sha256 "7e3b7a78a2a98bb66152568307c6ada34fa792f5a284d4b684b8dabae508edcb"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,7 +11,7 @@ class Valgrind < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c143e2e3d4d5c786c4e7a4c557f5344ab75b3597d812810d6a76c56c1d0b506"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7987105cf6cbf30417adb4327375de2779a7962499e80c58475cb599165232db"
   end
 
   head do
