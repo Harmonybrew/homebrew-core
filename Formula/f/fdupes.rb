@@ -1,13 +1,13 @@
 class Fdupes < Formula
   desc "Identify or delete duplicate files"
   homepage "https://github.com/adrianlopezroche/fdupes"
-  url "https://github.com/adrianlopezroche/fdupes/releases/download/v2.4.0/fdupes-2.4.0.tar.gz"
-  sha256 "527b27a39d031dcbe1d29a220b3423228c28366c2412887eb72c25473d7b1736"
+  url "https://github.com/adrianlopezroche/fdupes/releases/download/v2.5.2/fdupes-2.5.2.tar.gz"
+  sha256 "6348b11315381125360a8b9d212926de696142066bd1ddd3fd88cd080d13a18f"
   license "MIT"
   version_scheme 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d593830233e82981ca39892da2c60f643fa9ce04bd0a541a0fcb5a427f660c4f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4db0a7264f708d7eaff97c34d2a7cb50b4ffb1ab2d8d6d001d721a50f76b067"
   end
 
   depends_on "pcre2"
