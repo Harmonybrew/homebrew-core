@@ -9,7 +9,7 @@ class Virtualenv < Formula
   head "https://github.com/pypa/virtualenv.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c450589ee5e852526699763b908e0c8aa19a971d3181ccd58ef87fcfa2d011e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb5bd7fcbf4c31148e934a1bdb7001f39e92a30f473213bbd9faaa397fac8c85"
   end
 
   depends_on "python@3.15"
