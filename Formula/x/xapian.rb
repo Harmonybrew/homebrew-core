@@ -13,7 +13,7 @@ class Xapian < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c84d1bbf70244d0d726e372b9d96f163c68ecbbfecd414b90e9ad59d4494da01"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6956e3cb51ca15a066c57472cfd12c9e3df87ae519b3f41d16859748d5f93a8"
   end
 
   depends_on "python@3.15" => [:build, :test]
