@@ -6,7 +6,7 @@ class Whistle < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "535608d4ad02317f3b44e08933ef64c5eb5124f3eadb059fe092e6bc5c42b191"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aea80767975d6955571453af3fb5e1a3c609a00850a29905fd97630a57863727"
   end
 
   depends_on "node"
