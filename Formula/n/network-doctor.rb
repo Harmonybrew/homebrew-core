@@ -6,7 +6,7 @@ class NetworkDoctor < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "778a988d750513f9ef35e4e64ceb3b9d4cc7ec24c59d81eab1045a3fca5e30fa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d9435d13f3b98f3f1cedd545e78e0190ed9f578f968237df9006db311319b43"
   end
 
   depends_on "go" => :build
