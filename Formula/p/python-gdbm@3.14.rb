@@ -10,7 +10,7 @@ class PythonGdbmAT314 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3eae51c479b5a4c21eccdb45ece80f243e6c64cc7cd8a280876c1941638f0922"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "217792ddd15f4b4ebff693474c65e065894c5b27f98f98043697ad77bca27783"
   end
 
   # https://devguide.python.org/versions/#versions
