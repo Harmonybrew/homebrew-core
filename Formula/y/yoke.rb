@@ -3,13 +3,13 @@ class Yoke < Formula
   homepage "https://yokecd.github.io/docs/"
   # We use a git checkout since the build relies on tags for the version
   url "https://github.com/yokecd/yoke.git",
-      tag:      "v0.23.2",
-      revision: "68779d1975244570b98d0c682ddb4b8dfdc32e82"
+      tag:      "v0.23.3",
+      revision: "60892cc6fb5dbea908e5ee51a32291a696444100"
   license "MIT"
   head "https://github.com/yokecd/yoke.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "57d5ec9df46b2c9bd16477b8ad2ed7167b9383d71e15f0045362617b81035e42"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4a0fec517ee7806544dda04a84dd0e157045f15336a8c93f88e037ae7d18821"
   end
 
   depends_on "go" => :build
