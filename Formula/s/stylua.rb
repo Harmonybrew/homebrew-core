@@ -1,12 +1,12 @@
 class Stylua < Formula
   desc "Opinionated Lua code formatter"
   homepage "https://github.com/JohnnyMorganz/StyLua"
-  url "https://github.com/JohnnyMorganz/StyLua/archive/refs/tags/v2.6.0.tar.gz"
-  sha256 "d58083b5d453df38b5c78c6839e80b256b434eb7d4aca3f529a1972b6c9115ac"
+  url "https://github.com/JohnnyMorganz/StyLua/archive/refs/tags/v2.7.0.tar.gz"
+  sha256 "27018cb66367994629a1c223af3ecaec43ca284e0c82bf27f8b8b4c92075e2f0"
   license "MPL-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "37993ee0f9f054e19713dfc25a490fdfff79d785eeb2869f62c86651efccc3f1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7021106e283a6b1b9193cf753c4c4275304de0e783c9cc18ab58173a1fe94009"
   end
 
   depends_on "rust" => :build
