@@ -1,8 +1,8 @@
 class Unbound < Formula
   desc "Validating, recursive, caching DNS resolver"
   homepage "https://www.unbound.net"
-  url "https://nlnetlabs.nl/downloads/unbound/unbound-1.26.2.tar.gz"
-  sha256 "d8ee7aa6bbb3ff1be7d9e57637d0d0ec2f18273a8efff1a0afe2c665858b96f7"
+  url "https://nlnetlabs.nl/downloads/unbound/unbound-1.26.3.tar.gz"
+  sha256 "9a5d920d9bfbfda561a9e14fad286f3d76906d037c5a152c75c895539da5df04"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/NLnetLabs/unbound.git", branch: "master"
@@ -16,7 +16,7 @@ class Unbound < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d61038b131bd24132ec8785061532e73d0ad3c07ee8aa1544a7e31cb9e9475e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d3926a9da9d4f0bdfc3d703adc02992700fa4c517b726a9dcf9c5647d4a4343"
   end
 
   depends_on "libevent"
