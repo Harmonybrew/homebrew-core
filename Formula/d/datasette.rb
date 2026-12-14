@@ -9,7 +9,7 @@ class Datasette < Formula
   head "https://github.com/simonw/datasette.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "124fbd111e32cc36218938485973ae4f0a063f752d69cf56ed8085c6e9a8a95b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "129fbf32b45b64c2249bf290459f1f0690eff9d0e8dc86b0dceaf3780c2cf725"
   end
 
   depends_on "rust" => :build # for janus > uv_build > maturin
