@@ -9,7 +9,7 @@ class TranslateToolkit < Formula
   head "https://github.com/translate/translate.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1155d73337a47bd4035456d049708a162ed4b7f658891d04f6e8fbf69020ad2c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e89b1ecc815a8432a8f9c1b5e5c8d5ea4638da799313abb18c23b8ae70e7fe4a"
   end
 
   depends_on "rust" => :build # for `unicode_segmentation_py`
