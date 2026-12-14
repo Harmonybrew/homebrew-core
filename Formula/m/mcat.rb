@@ -1,13 +1,13 @@
 class Mcat < Formula
   desc "Terminal image, video, directory, and Markdown viewer"
   homepage "https://github.com/Skardyy/mcat"
-  url "https://github.com/Skardyy/mcat/archive/refs/tags/v0.6.9.tar.gz"
-  sha256 "e36278e7b23ad443726867f0f5061ba2795dea3d630ccd99e7eef50bacb545f6"
+  url "https://github.com/Skardyy/mcat/archive/refs/tags/v0.7.0.tar.gz"
+  sha256 "8a891bf49cbbfb5b1476d633841bbe2821936d8165591bd7d2d612b5122e90ae"
   license "MIT"
   head "https://github.com/Skardyy/mcat.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd1d73c177d91931fc0d811457c99e78136f9bdd526ea640b793b3e7e1df55e1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "96d6954893c859983a891a5923959ce950107d1d45e8545e8eecb41c5d118253"
   end
 
   depends_on "cmake" => :build if OS.ohos?
