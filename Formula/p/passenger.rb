@@ -7,7 +7,7 @@ class Passenger < Formula
   head "https://github.com/phusion/passenger.git", branch: "stable-6.2"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8aa49af2495d683c30021b4597e13b3e2fb0d15b0acb46791ab347bd701d9535"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ded3c9acf7f7691bb68492776b14bab955c9ae95951fe4045301d6428ff79a0"
   end
 
   depends_on "httpd" => :build # to build the apache2 module
