@@ -7,8 +7,7 @@ class PgSchemaDiff < Formula
   head "https://github.com/stripe/pg-schema-diff.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca71700a74fc673f0977c3c61ffbdad071053fa1984aebcbc1282524ceffc518"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7bc036b3fda37ea1163a2e09bd022e36b542bd571a1062c5ef2b30b6e6d5e686"
   end
 
   depends_on "go" => :build
