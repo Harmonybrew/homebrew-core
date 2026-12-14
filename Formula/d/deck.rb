@@ -7,7 +7,7 @@ class Deck < Formula
   head "https://github.com/k1LoW/deck.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "db3586f1b83adac1d73af647508432e715790e583d26ba2398b42105081a8f45"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "49300cc01401f89190b4d2be953b7cf528fadbc42f870c947da5beafa23c566f"
   end
 
   depends_on "go" => :build
