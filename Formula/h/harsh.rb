@@ -1,14 +1,13 @@
 class Harsh < Formula
   desc "Habit tracking for geeks"
   homepage "https://github.com/wakatara/harsh"
-  url "https://github.com/wakatara/harsh/archive/refs/tags/v0.14.5.tar.gz"
-  sha256 "37516772901d1cd31e7a9655dd3c3f522099f9c0467f3ef886d64301dd8b84a0"
+  url "https://github.com/wakatara/harsh/archive/refs/tags/v0.14.7.tar.gz"
+  sha256 "fe2b6c1f086fa838e5a8c0f546fc070500a010d59ed58d40c50d1b23420ac158"
   license "MIT"
   head "https://github.com/wakatara/harsh.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8820ed996e14e2e2d1f53ee7dc32b5409a9424cbd7b4bb00a96425f22816c846"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "673162e5346c87798fe7dbe6167c490b3cf4026fc2a27accd16db07803dfc0cf"
   end
 
   depends_on "go" => :build
