@@ -12,7 +12,7 @@ class Memcached < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "827befff39d7be942ae802954037c62be6df070bde8c5e8fc57ca3ac1e75f621"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "691cfd99829b050e63a21293ff54138e427f479a7332b9ee95a6c5809e768df7"
   end
 
   head do
