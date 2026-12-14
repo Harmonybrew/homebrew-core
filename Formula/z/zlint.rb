@@ -7,7 +7,7 @@ class Zlint < Formula
   head "https://github.com/zmap/zlint.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "06c4ffb7ae07511406d0bcb5a2b28725d5a7e8025a501f179ed105e84034f248"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6cae2d6d0bdef13d4d37c4187842807d39f9f1f35ca3f0ddde6b146471a0b385"
   end
 
   depends_on "go" => :build
