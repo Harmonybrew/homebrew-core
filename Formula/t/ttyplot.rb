@@ -1,8 +1,8 @@
 class Ttyplot < Formula
   desc "Realtime plotting utility for terminal with data input from stdin"
   homepage "https://github.com/tenox7/ttyplot"
-  url "https://github.com/tenox7/ttyplot/archive/refs/tags/1.7.6.tar.gz"
-  sha256 "37347a11899c5bfdb5f15fd69766fc5bdfdcb434aa82ae3e9dd10095c3266675"
+  url "https://github.com/tenox7/ttyplot/archive/refs/tags/1.9.1.tar.gz"
+  sha256 "314f3473a7a41b6eb4210079d453221fdcd04a502509f404cb02888802b9252f"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class Ttyplot < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f72385946f7da44c737d1608b0dd088187240635b823c0f4048e7ff858c4ffb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "649783c3c27d1ab52ca5d7f50543a1ba0c1b72ef03c4a01d8ed3639a370dbab9"
   end
 
   depends_on "pkgconf" => :build
