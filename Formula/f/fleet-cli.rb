@@ -1,8 +1,8 @@
 class FleetCli < Formula
   desc "Manage large fleets of Kubernetes clusters"
   homepage "https://fleet.rancher.io/"
-  url "https://github.com/rancher/fleet/archive/refs/tags/v0.17.0.tar.gz"
-  sha256 "584631ac15d92f89f4791bbd47306a16812e89ae6901b069a6a0a1151812931a"
+  url "https://github.com/rancher/fleet/archive/refs/tags/v0.17.1.tar.gz"
+  sha256 "e748cef4fb71628978923e538ee5ab93095521c3fb1c5ada80bbb1850a94cbab"
   license "Apache-2.0"
   head "https://github.com/rancher/fleet.git", branch: "main"
 
@@ -12,7 +12,7 @@ class FleetCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f528258a535a8f8b36aac596ec47f2787ff1cebb531e9a53f580bb4478ab1e8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b2cbd4870462f5e1c93ee706282418e99af4efc94cd3ebe6ef903708b3388da"
   end
 
   depends_on "go" => :build
