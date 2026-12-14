@@ -6,7 +6,7 @@ class GitlabCiLocal < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b86338303812480fdd755cd0bdbf56d50c312ef4ad9f40ee86c83b717c63d1c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "75b51079403f46b0f4f4debab639c16e3ea9f4cf3e42370e49c3e4789c6ec6b7"
   end
 
   depends_on "node"
