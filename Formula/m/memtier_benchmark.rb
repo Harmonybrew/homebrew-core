@@ -10,7 +10,7 @@ class MemtierBenchmark < Formula
   ]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "82b301b22ba89231ead390847644854523748fa40f8d7022522f8bf0fbb908dc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf392ac6fd7b38288ac3c0136ec0381c4f45f06bb8ce152d15d91e4489243490"
   end
 
   depends_on "autoconf" => :build
