@@ -7,7 +7,7 @@ class Subnetcalc < Formula
   head "https://github.com/dreibh/subnetcalc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "08c935bcc54802d76dbbd0e02441726f13ea28fcf6f29065d660af136f62dee3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0dae3b4af0e0e9bc72a9570047cdd73732263eb91c91d248613d8b06cbea1df"
   end
 
   depends_on "cmake" => :build
