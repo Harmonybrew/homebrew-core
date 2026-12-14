@@ -6,7 +6,7 @@ class Classifier < Formula
   license "LGPL-2.1-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b4ad2e858cd14403ca6b0ebf494dee572146a3e4eda8eb4ee1c61a2e825e6e93"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "edd65173d7ebb2249903e0293a55e0116dc691ea08e9c0e88cdce0a222f9c4fe"
   end
 
   depends_on "ruby"
