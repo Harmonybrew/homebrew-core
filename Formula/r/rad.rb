@@ -7,8 +7,7 @@ class Rad < Formula
   head "https://github.com/amterp/rad.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "447050cf97740868c9acf2db1bf68f652c2453b72aa9e9bc85b51e9c44cfaaef"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f30e8f7eb61a27d9981facaea145a2100df6b94a094efb3677d2c7cbde8bd898"
   end
 
   depends_on "go" => :build
