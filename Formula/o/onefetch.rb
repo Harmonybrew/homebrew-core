@@ -7,7 +7,7 @@ class Onefetch < Formula
   head "https://github.com/o2sh/onefetch.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f7d10d7314fa12e9796cbb64b7c5c9767de06ed6dc2e6e71aa6dff8084a8177b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b500b375c631cf7e4bcbd21d8c246926c93561987b34cda27146f5e0e5ad8e53"
   end
 
   # `cmake` is used to build `zlib`.
