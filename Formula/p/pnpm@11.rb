@@ -1,8 +1,8 @@
 class PnpmAT11 < Formula
   desc "Fast, disk space efficient package manager"
   homepage "https://pnpm.io/"
-  url "https://registry.npmjs.org/pnpm/-/pnpm-11.29.0.tgz"
-  sha256 "2910b640d6504f682a11b4b3bca9668ff812d41dd7a23cd1596944c44214db71"
+  url "https://registry.npmjs.org/pnpm/-/pnpm-11.29.1.tgz"
+  sha256 "80db3c56a93e915268e9e0f44cf98df41be811a0014bc01bbb9c1a732fc211cf"
   license "MIT"
   compatibility_version 1
 
@@ -14,7 +14,7 @@ class PnpmAT11 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a20ea6a1080da82091c95c8328dcd63c02661fe97545301467f5164e4a92fc96"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9eea5ddc6e2191b53ecd4f048bea79868d4bd537780089e3500342bba222d4c1"
   end
 
   keg_only :versioned_formula
