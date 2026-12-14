@@ -9,7 +9,7 @@ class Uvicorn < Formula
   head "https://github.com/Kludex/uvicorn.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca7b61e957dbb070afb8e317802176f4c3e88db5ab6ca2777de9e257e7d05da6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c926954981ae1ada2476070521f76bc97ba4240f2a20aef771521806bbe34c25"
   end
 
   depends_on "rust" => :build
