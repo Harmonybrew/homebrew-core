@@ -7,7 +7,7 @@ class Neo4jMcp < Formula
   head "https://github.com/neo4j/mcp.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "418f5eec1356236b9f9ae5d3ceecaab1728798416e94403be0e9d60c48ff2852"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7442c0640dd28aa5081bf5ccf54ca248779cf70a298050a9f1a9a4c65678bd2b"
   end
 
   depends_on "go" => :build
