@@ -7,7 +7,7 @@ class Pygobject3 < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "934a24b3da0ff0ae7d5160bd8f0eb8d3ba79d3e0b711571f81c4d2ce7672042c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "803158cf6ae7d4465b4c022edfcf1fb726744c8ea8efcec31f6b36d6b9c23b4d"
   end
 
   depends_on "meson" => :build
