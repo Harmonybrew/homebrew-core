@@ -1,9 +1,9 @@
 class DockerMachine < Formula
   desc "Create Docker hosts locally and on cloud providers"
   homepage "https://docs.gitlab.com/runner/executors/docker_machine.html"
-  url "https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/archive/v0.16.2-gitlab.69/docker-machine-v0.16.2-gitlab.69.tar.bz2"
-  version "0.16.2-gitlab.69"
-  sha256 "eb623f6b2264e61f781614a84c4463b1e5915407a7f49deadd61007f8f7c0da3"
+  url "https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/archive/v0.16.2-gitlab.70/docker-machine-v0.16.2-gitlab.70.tar.bz2"
+  version "0.16.2-gitlab.70"
+  sha256 "4729c5574c62d2b9023324dcd8483847e8ffe9f22407ea64e4cefa0250c9d479"
   license "Apache-2.0"
   compatibility_version 1
   head "https://gitlab.com/gitlab-org/ci-cd/docker-machine.git", branch: "main"
@@ -14,7 +14,7 @@ class DockerMachine < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "19919e289b6c640bbb87457716c8f21ccfbe219952f89228d56294292f328d0a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "605ad623b0ac25e16159b937493e53dd1a9849af04ca06e95feab2b78dda63a9"
   end
 
   # After Docker ended support for original docker-machine[^1], we have used
