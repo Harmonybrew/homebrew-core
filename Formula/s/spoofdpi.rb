@@ -15,7 +15,7 @@ class Spoofdpi < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "41db183d0376d85388caadc424a85608b7783c0400517e9c6df08bb0cecfd301"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "04fe61b946d1fc715688785707f6bfdf9d356040ed6e9f3d44224b592c8e6415"
   end
 
   depends_on "go" => :build
