@@ -7,7 +7,7 @@ class Libspiro < Formula
   version_scheme 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c9f11f24879b9f183c99d90e73c7397131ef58920fa5d7d5975b33082bb36828"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c88a5e97305b0e8099f6825c6d400216c7d1aac7f2fbb6c53258b1b66ba871c"
   end
 
   head do
