@@ -11,7 +11,7 @@ class Sftpgo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca39658e9fc3fceba5c38a0bc0b87534094e4465f790357dd3f3b411d24f64bc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f38cbec0099aff4464ae74a16cc42401217ade25b996e1aa1ac31a6be642c8df"
   end
 
   depends_on "go" => :build
