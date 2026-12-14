@@ -1,12 +1,12 @@
 class Arf < Formula
   desc "Modern R console with syntax highlighting and fuzzy search"
   homepage "https://github.com/eitsupi/arf"
-  url "https://github.com/eitsupi/arf/archive/refs/tags/v0.7.2.tar.gz"
-  sha256 "7a145e05c6bec72c47f07718945b8f8b47b247f034c118a81fa0033de4160c0e"
+  url "https://github.com/eitsupi/arf/archive/refs/tags/v0.7.3.tar.gz"
+  sha256 "773d70c69bcd066e453b65a385ae1a709cdd00114c630e420c3708e4320e2fc2"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "11505cd6bf96fbe2f3021b9cefc343cc196d4ee7a1cb77f12db38a1315b9a0f9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b62b06f0dd33a47aea7121a0210cc8700e18fb5b0c44f026d5a1a6ae3460e342"
   end
 
   depends_on "rust" => :build
