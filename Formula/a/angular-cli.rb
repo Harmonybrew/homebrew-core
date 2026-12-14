@@ -6,7 +6,7 @@ class AngularCli < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8975cf66650d058a399220039cc892e6ac29cfe0f52c4d593a0c6327cf6df5fc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4123668d73471154ab7acdf3e93aee0cddcc4cde3468e3694bfe64267ebbcc12"
   end
 
   depends_on "node"
