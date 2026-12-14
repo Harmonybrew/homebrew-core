@@ -18,7 +18,7 @@ class Rpm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d36b8be268574c66541d977810bac78de4ae89297960ca2bb2f3914471cd57b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4817d596f06127d6d19154982eda32207a6fbfa20ce879f64ac1ebf64dafc99f"
   end
 
   depends_on "cmake" => :build
