@@ -6,7 +6,7 @@ class Lfk < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "187a8d801269d2636e1c3b3d98321888afe6eb1b47a3d4514ef8b06cfce9417a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "08ddee78437548ec00ef0f1518b3b6b558d7fd247844eab0246c7ba0bd34b941"
   end
 
   depends_on "go" => :build
