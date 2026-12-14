@@ -6,7 +6,7 @@ class Vite < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2cd8ca16ef91bef5a87200d3095619d8073347d55fb76544198dc6074513afe3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6cfb2c39eb0a000b8eb3cea8708ee2157d7316feb886897a3d232aad0c7871eb"
   end
 
   depends_on "node"
