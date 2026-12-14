@@ -8,7 +8,7 @@ class Jello < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "660860209907946d230a1a2bc3c9aa8eb5c25eda6955954327a8aa15dc888693"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c64b3ecc70319ec3d554e625591348d495d04f7667f9b30ca0dfafca2df448b0"
   end
 
   depends_on "python@3.15"
