@@ -13,7 +13,7 @@ class Capnp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "25a36213317d1fe512910b390900d24a3037253df6b6263d63d8706ff7c1b6a0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ddc79a9294217704ee344e049245c7f0c9ffa135a60cb31d4164edc6e6928186"
   end
 
   depends_on "cmake" => :build
