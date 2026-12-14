@@ -12,8 +12,7 @@ class Flatbuffers < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "91b6eccc2520d2b9bd5d7719f2eae30516903a0afb7cc1bb42ae3bbc385ec9b2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1bb75b774fef9d6fe6e5382553bf69ca42541fdd3351aec7e3b9ca61b5667e8c"
   end
 
   depends_on "cmake" => :build
