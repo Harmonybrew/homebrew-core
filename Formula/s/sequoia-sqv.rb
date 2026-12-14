@@ -7,7 +7,7 @@ class SequoiaSqv < Formula
   head "https://gitlab.com/sequoia-pgp/sequoia-sqv.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a68cd451693609895cc42df98c38a9c2c15659ee663b3acb1cf0ffa006450b5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fab7da0b1a82cfae5a941af033b94aedbf74b281f4efa640031fddb743ce261e"
   end
 
   depends_on "pkgconf" => :build
