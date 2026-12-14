@@ -6,7 +6,7 @@ class Mp4ff < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "718f1801b359fbc72f0acc9745052c6d971b3183427b3ff685acb4a5480ac525"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a07bc776e6e6db936c9be1e77495ea9559c9f7539b44a94684c6e4ac7fd47158"
   end
 
   depends_on "go" => :build
