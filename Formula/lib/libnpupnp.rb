@@ -1,8 +1,8 @@
 class Libnpupnp < Formula
   desc "C++ base UPnP library, derived from Portable UPnP, a.k.a libupnp"
   homepage "https://www.lesbonscomptes.com/upmpdcli/npupnp-doc/libnpupnp.html"
-  url "https://www.lesbonscomptes.com/upmpdcli/downloads/libnpupnp-6.3.2.tar.gz"
-  sha256 "eedf9d9d05d048f88200d5226db065c16f7dcc2e3baefb0fed823185fa3fc024"
+  url "https://www.lesbonscomptes.com/upmpdcli/downloads/libnpupnp-6.3.3.tar.gz"
+  sha256 "4cbe4fcb1c4e44c3d1124ed75ec0c201adb4c332fd79a969f2eef94c109bfa8e"
   license "BSD-3-Clause"
   head "https://framagit.org/medoc92/npupnp.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Libnpupnp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c8c0bbde23adebb1cd2cf373113911d2474c21002d49373dc858433441871ab"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1832bd74ce2cfa16a38be02189a2c6b2cde6f4fee967b461bd692c3bd95673b"
   end
 
   depends_on "meson" => :build
