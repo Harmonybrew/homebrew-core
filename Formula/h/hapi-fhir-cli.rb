@@ -1,8 +1,8 @@
 class HapiFhirCli < Formula
   desc "Command-line interface for the HAPI FHIR library"
   homepage "https://hapifhir.io/"
-  url "https://github.com/hapifhir/hapi-fhir/releases/download/v9.0.0/hapi-fhir-9.0.0-cli.zip"
-  sha256 "6b01d731840b53e374894c19c122f832e8c47a964c334708ffd417afca37ba6e"
+  url "https://github.com/hapifhir/hapi-fhir/releases/download/v9.0.1/hapi-fhir-9.0.1-cli.zip"
+  sha256 "34a6fe219a6d2cb02b3fa201e3b1712eda9ea817c7dccecca21954c0c1e64b2e"
   license "Apache-2.0"
 
   # The "latest" release on GitHub is sometimes for an older major/minor, so we
@@ -16,7 +16,7 @@ class HapiFhirCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e87f505586d6e976aa3b8571e80251cd7be81f938fa09aa8a0cdfacf049b20b2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "514fc375f502d70e6febecbc5dc1c3d2dc2339bd6426eccc7513be512d23e66b"
   end
 
   depends_on "openjdk"
