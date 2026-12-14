@@ -3,13 +3,13 @@ class AivenClient < Formula
 
   desc "Official command-line client for Aiven"
   homepage "https://aiven.io/docs/tools/cli"
-  url "https://files.pythonhosted.org/packages/0b/61/1873a94a797087b5b62066897a3365ebecd72b8980b1926321193f677ded/aiven_client-4.19.0.tar.gz"
-  sha256 "51117cb5e3cdc0d96ddb9b0729775d82f7971c98b0ab7ea74e900c46dfd1400d"
+  url "https://files.pythonhosted.org/packages/ee/4e/a7922f33ea40268b13e5beaed40457d2d808254f5acfece99e5529041d72/aiven_client-4.20.0.tar.gz"
+  sha256 "6fda4f73c8742a18e1f8eafd5175b7d435695b203dcdce8d7627eaf3164a2564"
   license "Apache-2.0"
   head "https://github.com/aiven/aiven-client.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "61b500c0e888a9742113a13492c01651270e88eaddc2b639eb0d38116542a5f1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e3898581067b302a85e81930ef9a7310e4ed5fab13269219d0351c0639cce2f0"
   end
 
   depends_on "certifi"
@@ -18,13 +18,13 @@ class AivenClient < Formula
   pypi_packages exclude_packages: "certifi"
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "requests" do
