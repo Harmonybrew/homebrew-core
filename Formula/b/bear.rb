@@ -7,7 +7,7 @@ class Bear < Formula
   head "https://github.com/rizsotto/Bear.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "55a180757bfae1e7563825d52015f06231cdc7cfaddcd1935bc987b17661e112"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ceeb706509d69cc4dea31a6bade823af749e4ddeb005917493d615ea9f6e276d"
   end
 
   depends_on "pkgconf" => :build
