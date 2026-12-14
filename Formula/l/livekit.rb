@@ -15,7 +15,7 @@ class Livekit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff208e3647e709319c3bd60a437d4e30ae030fef38a3d7f85f855fec99487cb2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "43665b02373d7c21925aae70f3d95d9df2d669bb8acceaa382e82fb44c639836"
   end
 
   depends_on "go" => :build
