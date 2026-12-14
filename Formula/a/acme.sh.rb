@@ -6,7 +6,7 @@ class AcmeSh < Formula
   license "GPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "29413ec8a4c6bd340a5916576e96385497f59d805114f10d5e0413c060a266ae"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e5326767a0db3fc83c0f729e955c332c552ceba0dc17578f94760171f53ce78"
   end
 
   deny_network_access!
