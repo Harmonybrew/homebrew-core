@@ -1,13 +1,13 @@
 class Ghostunnel < Formula
   desc "Simple SSL/TLS proxy with mutual authentication"
   homepage "https://ghostunnel.dev/"
-  url "https://github.com/ghostunnel/ghostunnel/archive/refs/tags/v1.11.5.tar.gz"
-  sha256 "4e422caf02e8fc2082f749f56b37dd64133da0e288cebdfdde52be8537ead69a"
+  url "https://github.com/ghostunnel/ghostunnel/archive/refs/tags/v1.12.0.tar.gz"
+  sha256 "10689c101dcbfc2acafac87754aa3fabfdc10ae68db97689826690ce4396b391"
   license "Apache-2.0"
   head "https://github.com/ghostunnel/ghostunnel.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "da3873b6cae14e39fda83a5eeed18f25b4b663324f4f7aa934161075d3053df1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "63dad3e5452e08e609e2fc9da12540cba92720f911df231f068b3023a1f50e02"
   end
 
   depends_on "go" => :build
