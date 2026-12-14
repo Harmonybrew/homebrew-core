@@ -7,7 +7,7 @@ class Bacon < Formula
   head "https://github.com/Canop/bacon.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "585142d53eec3215a9ed509507dd751e0ba07562338730e0d9715a360e1da6e6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d8398702b508aaf54ac975efa78723cd90aa366133af2e4421dcfc19bb3c799"
   end
 
   depends_on "pkgconf" => :build
