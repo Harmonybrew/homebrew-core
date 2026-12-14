@@ -7,7 +7,7 @@ class Fastly < Formula
   head "https://github.com/fastly/cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b525a927c7081a398ad4f7dff9092b061d15c514a0b183fa03d0ef36467b7a09"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa8a32628edbf6120abb6898e0ca7999f8f4d8ea5fa26183e2fbfb58982343cb"
   end
 
   depends_on "go" => :build
