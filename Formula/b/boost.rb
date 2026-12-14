@@ -1,10 +1,9 @@
 class Boost < Formula
   desc "Collection of portable C++ source libraries"
   homepage "https://www.boost.org/"
-  url "https://github.com/boostorg/boost/releases/download/boost-1.92.0/boost-1.92.0-b2-nodocs.tar.xz"
-  sha256 "ea7b982002cc9dfbe59b0b217b206f470dc75f3de0bb2973d844118934d82411"
+  url "https://github.com/boostorg/boost/releases/download/boost-1.93.0/boost-1.93.0-b2-nodocs.tar.xz"
+  sha256 "1baff5ff15cf3a36b09711761b2487bab4ad8a32b752419e60ea0c99ee04320f"
   license "BSL-1.0"
-  revision 1
   compatibility_version 2
   head "https://github.com/boostorg/boost.git", branch: "master"
 
@@ -17,11 +16,10 @@ class Boost < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "18452ab3a56942c1c456b0d395c3c63f2823714e1ba9f05e0a598bb4811d882f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "89e4f823324e6b3dbc4a99db78da76268dd288abfde2fcd68cee197e7052d914"
   end
 
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "xz"
   depends_on "zstd"
 
@@ -30,6 +28,8 @@ class Boost < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   if OS.ohos?
     patch do
