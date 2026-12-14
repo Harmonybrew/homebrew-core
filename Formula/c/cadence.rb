@@ -15,7 +15,7 @@ class Cadence < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f9eb53dc81eb8ab28d72dd300a97fa9d5041bd903e0a1fbbf07f2392fe73359"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "19d5a54422bfa7cd8c63092764dbdc6041095388f511b6e544e5d3a0caca76c9"
   end
 
   depends_on "go" => :build
