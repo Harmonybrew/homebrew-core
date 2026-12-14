@@ -1,8 +1,8 @@
 class Idnits < Formula
   desc "Looks for problems in internet draft formatting"
   homepage "https://author-tools.ietf.org/idnits3/"
-  url "https://registry.npmjs.org/@ietf-tools/idnits/-/idnits-3.3.0.tgz"
-  sha256 "6103dd8d4e721fd59946e51a462e1fc679e747d4ad805cd55ac3a76c5a2678be"
+  url "https://registry.npmjs.org/@ietf-tools/idnits/-/idnits-3.4.0.tgz"
+  sha256 "5af29c0cef971e99ff036b96b5bdf101abe9ad6409c128f0e88d8767dd8ecc33"
   license "BSD-3-Clause"
 
   livecheck do
@@ -13,7 +13,7 @@ class Idnits < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "36d4769424525ad13d6d5ed89461e480650ceb0a9150ef892e2e99a46381d41d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "08adb7a7c03915920790c9af51a2010f64025b00d5f00b12f02599bcd13750b1"
   end
 
   depends_on "node"
