@@ -2,13 +2,13 @@ class KubectlCnpg < Formula
   desc "CloudNativePG plugin for kubectl"
   homepage "https://cloudnative-pg.io/"
   url "https://github.com/cloudnative-pg/cloudnative-pg.git",
-      tag:      "v1.30.2",
-      revision: "30cca36d32328a78dc96c51db966ce629d5b72db"
+      tag:      "v1.31.0",
+      revision: "54fbfc4b2140883a972342df6242966cdf62049e"
   license "Apache-2.0"
   head "https://github.com/cloudnative-pg/cloudnative-pg.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a3f7aee70bdeb17be92024858c9dc57a8dff439007aa402cb10a172d758a5788"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3ecc6b46ffa39104787d1d1599662d259fe500dfa150262ce5ece7effa6855d"
   end
 
   depends_on "go" => :build
