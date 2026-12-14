@@ -1,8 +1,8 @@
 class Spoofdpi < Formula
   desc "Simple and fast anti-censorship tool written in Go"
   homepage "https://spoofdpi.dev"
-  url "https://github.com/xvzc/SpoofDPI/releases/download/v1.8.1/spoofdpi-1.8.1.tar.gz"
-  sha256 "99986c7284c53867cd19912eb4b8c0cf657fcd80070e183337b0b9d60b27319f"
+  url "https://github.com/xvzc/SpoofDPI/releases/download/v1.8.2/spoofdpi-1.8.2.tar.gz"
+  sha256 "a548fcd6c803f1ad42fd6573502e68c8d66519612aa7a860f7d162ccb85f605f"
   license "Apache-2.0"
   head "https://github.com/xvzc/SpoofDPI.git", branch: "main"
 
@@ -15,7 +15,7 @@ class Spoofdpi < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "41db183d0376d85388caadc424a85608b7783c0400517e9c6df08bb0cecfd301"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "04fe61b946d1fc715688785707f6bfdf9d356040ed6e9f3d44224b592c8e6415"
   end
 
   depends_on "go" => :build
