@@ -1,12 +1,12 @@
 class Docmd < Formula
   desc "Minimal Markdown documentation generator"
   homepage "https://docmd.io"
-  url "https://registry.npmjs.org/@docmd/core/-/core-0.10.2.tgz"
-  sha256 "e9b2e1216b6d1805698595c92a40c828f3a54a4ce71dcbbda5aa8fa6e02b4eef"
+  url "https://registry.npmjs.org/@docmd/core/-/core-0.10.3.tgz"
+  sha256 "a0666b5e1b9a0d87afdbda4027e968688bd61481b24de0dd366db44a4e9296ac"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "00709879c84c97d1ce3721af7be729aea36632ed78ee9798086d19b74ffd864d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "177ebdaff2e0620a355c5d391c060cb94781feeacc8e20f46fa27081224aa26f"
   end
 
   depends_on "esbuild" # for prebuilt binaries
