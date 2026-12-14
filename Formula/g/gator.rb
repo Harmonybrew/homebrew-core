@@ -7,8 +7,7 @@ class Gator < Formula
   head "https://github.com/open-policy-agent/gatekeeper.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6eba14989dbffa36692cee1345ebba1a2cec2a6db10f95506e493e8d366b84d5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c41d1544f1c3d98336a3458f63b18fa16ecaf19808d67c3b5200726d158bca00"
   end
 
   depends_on "go" => :build
