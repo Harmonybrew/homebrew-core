@@ -14,8 +14,7 @@ class Re2 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "073391186d05bc35e0b0824de50b6dd1fa3220d2545c2eaba523cad010857a7d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8cfba006399cae81971b691ee10b1abcd2ae5194fe7a5f7c05af6069cff2454f"
   end
 
   depends_on "cmake" => :build
