@@ -2,13 +2,13 @@ class GolangciLint < Formula
   desc "Fast linters runner for Go"
   homepage "https://golangci-lint.run/"
   url "https://github.com/golangci/golangci-lint.git",
-      tag:      "v2.15.0",
-      revision: "25c5369a93aacb8cccea0d46e1569ca4a194564d"
+      tag:      "v2.16.0",
+      revision: "4142a21e995c290ebc506d2009f7d12be660f01d"
   license "GPL-3.0-only"
   head "https://github.com/golangci/golangci-lint.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "99d7ec6a795e6bbdb1a4eb8b4d1290ec2f7196f294f44dbb0b3c88c76cf9d31d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26e1aaf5acef1b698b184990cc46435b0c1354e54698034bcdd36cc5d03b609c"
   end
 
   depends_on "go"
