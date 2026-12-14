@@ -17,7 +17,7 @@ class PortableCurl < PortableFormula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c5d3f4630aa8ec7a0b611efeefe646b779f84012e57290b214d7212b7c0259c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "50e7a3e85163ef9470ba70d565939e9afd70a19ce18f7af0308d0be3f2506974"
   end
 
   head do
