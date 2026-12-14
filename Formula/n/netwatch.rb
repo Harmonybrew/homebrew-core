@@ -1,12 +1,12 @@
 class Netwatch < Formula
   desc "Cross-platform realtime network diagnostics TUI"
   homepage "https://www.netwatchlabs.com/labs/netwatch"
-  url "https://github.com/matthart1983/netwatch/archive/refs/tags/v1.0.1.tar.gz"
-  sha256 "205abf4b4ad62b046a535dfbfe03a8601ef03fc1230ccfd81651bd3b3d9e5464"
+  url "https://github.com/matthart1983/netwatch/archive/refs/tags/v1.0.2.tar.gz"
+  sha256 "aafff3b8e81433510421ab19d15df308df7c5979d01120d64d3c17eee7cefa25"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a637b606c9304a934df22cece5caeacc2cc2406429033ae5f15998d4a42e101f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "af2ec437e1d3ccb31bbcdf7019ee87ba1d00d2a675a916e23612e621ceb18e26"
   end
 
   depends_on "rust" => :build
