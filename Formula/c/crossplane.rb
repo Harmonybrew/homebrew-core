@@ -12,8 +12,7 @@ class Crossplane < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d433ed6bfbd39b65ef4e012088e892b921720e5efd016c8b064c7789ed2c310a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "79f85b37ea66f2e96e4fdea0377047c5333b4b4e16530d555b4b997ecbec096b"
   end
 
   depends_on "go" => :build
