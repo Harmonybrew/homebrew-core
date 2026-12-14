@@ -9,7 +9,7 @@ class Shub < Formula
   head "https://github.com/scrapinghub/shub.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "09ce9c912e6ab1487139099a4f9cbba4e63eb4c457a6843a1166d8a0aff40fee"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8718707da63fdbcc7b1ed7ddf21e2875becd1b10a21f49b9e0dbc1e84fa3b3e"
   end
 
   depends_on "certifi" => :no_linkage
