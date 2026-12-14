@@ -1,8 +1,8 @@
 class BoostBuild < Formula
   desc "C++ build system"
   homepage "https://www.boost.org/build/"
-  url "https://github.com/boostorg/build/archive/refs/tags/boost-1.92.0.tar.gz"
-  sha256 "bf2d9efb60cded0eca0c0be37e5c8a9fda7a3977a5c675b353aefced66ff3444"
+  url "https://github.com/boostorg/build/archive/refs/tags/boost-1.93.0.tar.gz"
+  sha256 "3eb731395625bcfb9df38ab4f4ec6051f2dab57a8a187999ea2fc62b37a82420"
   license "BSL-1.0"
   version_scheme 1
   head "https://github.com/boostorg/build.git", branch: "develop"
@@ -13,8 +13,7 @@ class BoostBuild < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0bb08fdb4359ddfd5c82be815f23c4dc90ced08f08453081046f82c36fa3dfe"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a1c8bf6e53a56682eba2dfbb56d7a3193d4135b1dd6d4ca84b2cf6c9bd4a114e"
   end
 
   conflicts_with "b2-tools", because: "both install `b2` binaries"
