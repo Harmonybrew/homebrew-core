@@ -1,8 +1,8 @@
 class Prestd < Formula
   desc "Simplify and accelerate development on any Postgres application, existing or new"
   homepage "https://github.com/prest/prest"
-  url "https://github.com/prest/prest/archive/refs/tags/v2.6.0.tar.gz"
-  sha256 "d12e3c151b90cde9b3d8d940f1909026d69e1f3ada55b5df8265403fae774e1e"
+  url "https://github.com/prest/prest/archive/refs/tags/v2.7.0.tar.gz"
+  sha256 "1e29a58880fb2c89389f9e9ec13f8c324249e7c3051cb22ac14fb0095b4a7959"
   license "MIT"
   head "https://github.com/prest/prest.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Prestd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e5e5bac11fa0cb1d11ea14348bab15203f2e807cc367065db5ecc5d326f75d81"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b61cb84b78ff27bf48b73e0a7547a78882e61c1d19a7c04672acbaf6b5188567"
   end
 
   depends_on "go" => :build
