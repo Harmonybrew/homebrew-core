@@ -1,13 +1,12 @@
 class Jqp < Formula
   desc "TUI playground to experiment and play with jq"
   homepage "https://github.com/noahgorstein/jqp"
-  url "https://github.com/noahgorstein/jqp/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "c70e83975edb1c1dacb0fb067a0685e9632e21360805ade3dda03e54751e4855"
+  url "https://github.com/noahgorstein/jqp/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "9867603fa20773b6bc701b15cfd1b1ea984c741151825eb83e8d6778fde6d18a"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ecd97080be9208c69d9fdb707487468e9cd66d6d1f81df2c2d2a3934caa7b1c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b560472fbde789518ba7675f58e336cc9087d09f170c741652011d07d8956acd"
   end
 
   depends_on "go" => :build
