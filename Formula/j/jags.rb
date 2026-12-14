@@ -1,8 +1,8 @@
 class Jags < Formula
   desc "Just Another Gibbs Sampler for Bayesian MCMC simulation"
   homepage "https://mcmc-jags.sourceforge.io"
-  url "https://downloads.sourceforge.net/project/mcmc-jags/JAGS/5.x/Source/JAGS-5.0.2.tar.gz"
-  sha256 "80143e23fc6feca01d4cce440fd8f6aa865a03333ed36baf9e0ce30a8f9e3aea"
+  url "https://downloads.sourceforge.net/project/mcmc-jags/JAGS/5.x/Source/JAGS-5.0.3.tar.gz"
+  sha256 "008af6ef47bc0e4407fc038f25f77dcb8c2fc561f93cd566f0a7411eab5f00a2"
   license "GPL-2.0-only"
 
   livecheck do
@@ -11,7 +11,7 @@ class Jags < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a321a421112a06fff3aa37c8724ba89d6ce7d176eadfc6679e302dae33df345"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a27f042dd7976bde3b2da1d5848fb75fa2a9f18b14bb62d005e3fa8fdd06935"
   end
 
   if OS.ohos?
