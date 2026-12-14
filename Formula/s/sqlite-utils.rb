@@ -9,7 +9,7 @@ class SqliteUtils < Formula
   head "https://github.com/simonw/sqlite-utils.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "97513e9172d1880ce8290ca6e8d2a4ed10abb2c28ef3ce9ceb26bf406835755c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e3f7ee2d1badfe6b721484b36ea6c1788d5d07e1427a75d696196c37ec241c3"
   end
 
   depends_on "python@3.14"
