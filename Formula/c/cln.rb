@@ -11,8 +11,7 @@ class Cln < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "371a3e7445c332db9c534b362eca88d74019f93b5e025cb1a492af205d53e39d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "843ce519b04f543ff41115c1e3433f6fc0692774b9df0b58330c85e895af1d23"
   end
 
   head do
