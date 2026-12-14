@@ -12,7 +12,7 @@ class Biome < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "20d8597620055d43a206a986915972822d5869047f049b1a5de7187ce4f2d246"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "609df50ae217d0eb413019f099e2621fee8f5b1f3ef5c0cb4c0ae0aa61eaa1ad"
   end
 
   depends_on "rust" => :build
