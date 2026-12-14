@@ -1,10 +1,9 @@
 class Libmpdclient < Formula
   desc "Library for MPD in the C, C++, and Objective-C languages"
   homepage "https://www.musicpd.org/libs/libmpdclient/"
-  url "https://www.musicpd.org/download/libmpdclient/2/libmpdclient-2.27.tar.xz"
-  sha256 "88945b5abc11d8f4cea2bb7028e545024a6e060650bd65527a29bc9400daead8"
+  url "https://www.musicpd.org/download/libmpdclient/2/libmpdclient-2.28.tar.xz"
+  sha256 "3b744c991c2ae9ba80e09a8b73cdbbfe50ef01fa396303757aefe07ccf600d9a"
   license "BSD-3-Clause"
-  revision 1
   compatibility_version 1
   head "https://github.com/MusicPlayerDaemon/libmpdclient.git", branch: "master"
 
@@ -14,7 +13,7 @@ class Libmpdclient < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7365d04e1669419737dd8e017c54d8dea1ef8a8754c9d89150af21f629240788"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f14736dae3dd691e3caef516a18a6b1d889d0babfe87b9514f70549e0ea33d3e"
   end
 
   depends_on "meson" => :build
