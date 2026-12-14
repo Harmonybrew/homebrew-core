@@ -12,7 +12,7 @@ class Redress < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a348fa4739a464ea158def5516cc5a505843caf084375e53769e8f3801334b7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d370f15a57da713f5983277b882ee72cd8e68d358745e645ed5d989fd0c968d"
   end
 
   depends_on "go" => :build
