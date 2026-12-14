@@ -1,13 +1,13 @@
 class Sendme < Formula
   desc "Tool to send files and directories, based on iroh"
   homepage "https://iroh.computer/sendme"
-  url "https://github.com/n0-computer/sendme/archive/refs/tags/v0.37.2.tar.gz"
-  sha256 "f1ec240bf1849a148a379c1830daa5e9e2792b424516d001803fab7268821e63"
+  url "https://github.com/n0-computer/sendme/archive/refs/tags/v0.37.3.tar.gz"
+  sha256 "9721cc62d12c52828087b9dd2bf982380d4cc1cd95938535eb0be7416789e879"
   license "MIT"
   head "https://github.com/n0-computer/sendme.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2cebca4e45a43fc961da30bf671a42fbe9268637e122cbc610d141403ac3ac6e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a814fb3cfbc955dbb0caf63933ed0ffc77bdfa973fdd6a36e647c26988469427"
   end
 
   depends_on "rust" => :build
