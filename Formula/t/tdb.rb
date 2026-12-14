@@ -14,7 +14,7 @@ class Tdb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f8734c9b988678bbd71f5e06b7e0fda140085e2d0bed221d2118aba6da6a453"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "84b716651de7b996713e0e2b205927412350385117a82100606c50264f3b77cd"
   end
 
   uses_from_macos "python" => :build
