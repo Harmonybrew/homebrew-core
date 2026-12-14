@@ -7,7 +7,7 @@ class Fdupes < Formula
   version_scheme 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d593830233e82981ca39892da2c60f643fa9ce04bd0a541a0fcb5a427f660c4f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e4db0a7264f708d7eaff97c34d2a7cb50b4ffb1ab2d8d6d001d721a50f76b067"
   end
 
   depends_on "pcre2"
