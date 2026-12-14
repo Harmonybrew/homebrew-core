@@ -1,12 +1,12 @@
 class Baresip < Formula
   desc "Modular SIP useragent"
   homepage "https://github.com/baresip/baresip"
-  url "https://github.com/baresip/baresip/archive/refs/tags/v4.13.0.tar.gz"
-  sha256 "688dbb92844340c2dd8dab7d93aaebccb3aa433af9215bb099ca598fafc0e0a2"
+  url "https://github.com/baresip/baresip/archive/refs/tags/v4.14.0.tar.gz"
+  sha256 "1aa4d65fdd86eb9e58a710b919884d26a89e5bc6e765a6115f547ab9379451de"
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a418598f9086b555d0bd2323a9f8e5d7824548f600109bd23f7c8fdec7ace1c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c228ea75dbfb4e3a7132472f4dbf2e5abad51567eaab760398299b51461ffc96"
   end
 
   depends_on "cmake" => :build
