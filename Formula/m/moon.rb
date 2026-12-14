@@ -28,7 +28,7 @@ class Moon < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "56f81be157094cc616e086a5adbca0ad53ce885f5bf3045658a13d1f4f69f94f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ecefa949597af052302d1e559bb61cc8614dbdb5226d1ae760e99bfd9a6a711"
   end
 
   depends_on "cmake" => :build if OS.ohos?
