@@ -7,8 +7,7 @@ class Harsh < Formula
   head "https://github.com/wakatara/harsh.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8820ed996e14e2e2d1f53ee7dc32b5409a9424cbd7b4bb00a96425f22816c846"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "673162e5346c87798fe7dbe6167c490b3cf4026fc2a27accd16db07803dfc0cf"
   end
 
   depends_on "go" => :build
