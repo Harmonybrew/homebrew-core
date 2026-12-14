@@ -1,8 +1,8 @@
 class Tmux < Formula
   desc "Terminal multiplexer"
   homepage "https://tmux.github.io/"
-  url "https://github.com/tmux/tmux/releases/download/3.8/tmux-3.8.tar.gz"
-  sha256 "e79c699c7e949dccd0a4a125e17b8d1261e311b16979dbc8eb34542f3966d82e"
+  url "https://github.com/tmux/tmux/releases/download/3.8a/tmux-3.8a.tar.gz"
+  sha256 "fabf29af2d69e2760f3d07aed912f281907290a25ec4459e31e4b8cff154d0c9"
   license "ISC"
   compatibility_version 1
 
@@ -13,7 +13,7 @@ class Tmux < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "496335fe9a1a9e39688243d0b80fc7d88c12fdffc2175b864b6d0f73e43356c4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "871f30cae0e9b00a63c3c393e61e6694d1430b26b032b107afb57eb6c06ad035"
   end
 
   head do
