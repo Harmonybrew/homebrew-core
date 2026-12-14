@@ -1,14 +1,14 @@
 class Ttl < Formula
   desc "Modern traceroute/mtr-style TUI with hop stats and ASN/geo enrichment"
   homepage "https://github.com/lance0/ttl"
-  url "https://github.com/lance0/ttl/archive/refs/tags/v0.27.0.tar.gz"
-  sha256 "444ff755d8bb7040ced24fe0831fb3a4535d6fd9e60053ad7f56ff4de5cf4eb7"
+  url "https://github.com/lance0/ttl/archive/refs/tags/v0.27.2.tar.gz"
+  sha256 "8e14952e2e1de73a2fd58a717aed6549a952ae10aa270f4aee1e8d12a252d581"
   license "MIT"
 
   head "https://github.com/lance0/ttl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c8b8b8ed88175d2ff820d8cd7e9f00d336524bdef57b594f0e2ce120dc0422a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "65e0679f364d14b790d7d967ea50ca6ac548ca31f73245666cb9e819a9161a2e"
   end
 
   depends_on "cmake" => :build if OS.ohos?
