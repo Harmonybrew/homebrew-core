@@ -7,7 +7,7 @@ class Mcat < Formula
   head "https://github.com/Skardyy/mcat.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd1d73c177d91931fc0d811457c99e78136f9bdd526ea640b793b3e7e1df55e1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "96d6954893c859983a891a5923959ce950107d1d45e8545e8eecb41c5d118253"
   end
 
   depends_on "cmake" => :build if OS.ohos?
