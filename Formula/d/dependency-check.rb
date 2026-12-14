@@ -7,7 +7,7 @@ class DependencyCheck < Formula
   head "https://github.com/dependency-check/DependencyCheck.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b6078bdb5615da2b8723b1f8271de373c34ace077818cf4bb32c46249717860"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d37affc06ea52f8250a87e1783b6933adb55f08503aa418d93c04cd72e90dc4c"
   end
 
   depends_on "openjdk"
