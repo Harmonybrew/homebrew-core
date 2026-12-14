@@ -1,14 +1,14 @@
 class Rclone < Formula
   desc "Rsync for cloud storage"
   homepage "https://rclone.org/"
-  url "https://github.com/rclone/rclone/archive/refs/tags/v1.76.0.tar.gz"
-  sha256 "8cb7e5d576fe9a3aef8b1a0785e2ffc6c1953f8ed109f42000b0b86718f6628b"
+  url "https://github.com/rclone/rclone/archive/refs/tags/v1.76.1.tar.gz"
+  sha256 "5fc4291ed3323bf39ea073b030b02afecf0b016d9e465b66d59f03781877cdaf"
   license "MIT"
   compatibility_version 1
   head "https://github.com/rclone/rclone.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b027c2a1e36164718a60020ad8b5fd7889171e3bfea546a80d557a38dc334d37"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1530a8c3bc7105db4658507ed49ce29288e62413a9c98e88b35135fae5c38a35"
   end
 
   depends_on "go" => :build
