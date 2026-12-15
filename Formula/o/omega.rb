@@ -1,8 +1,8 @@
 class Omega < Formula
   desc "Packaged search engine for websites, built on top of Xapian"
   homepage "https://xapian.org/"
-  url "https://oligarchy.co.uk/xapian/2.2.0/xapian-omega-2.2.0.tar.xz"
-  sha256 "11f47b5a210d596eae60544db57ab79d68313b7bda584afad2a6e7d261ea35bf"
+  url "https://oligarchy.co.uk/xapian/2.2.1/xapian-omega-2.2.1.tar.xz"
+  sha256 "a6206d8953183a451a337e4dcd46337a4e27e94d5b30e619b5da02df73265139"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,7 +11,7 @@ class Omega < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8c9e27579a49585680ae024f607a1a886e1aa1ad17af59728e8ee53b70b348da"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0dc33bc7e62f8c04812fb571cd43276686b92c09d5ed3c9450fd3542f5b01c7"
   end
 
   depends_on "pkgconf" => :build
