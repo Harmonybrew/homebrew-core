@@ -8,8 +8,7 @@ class Dolphie < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "73c6d12afc18f068d4fb1bc3b93fd5e0d72c98a4b001e04fdbc579a7ab73e75b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6095fc93a3bc88c5e0b5a1799fa58271ee433b01a594429c8023ab1bc6c39865"
   end
 
   depends_on "rust" => :build # for orjson
