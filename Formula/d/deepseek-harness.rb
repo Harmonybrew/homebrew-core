@@ -1,8 +1,8 @@
 class DeepseekHarness < Formula
   desc "Open-source agent harness developed by DeepSeek AI"
   homepage "https://github.com/deepseek-ai/deepseek-harness"
-  url "https://github.com/deepseek-ai/deepseek-harness/archive/refs/tags/dsh-v0.2.2-rc.5.tar.gz"
-  sha256 "4e24e132a9fc267d5cdc5724525873db2575680e073fd2db4519b92553614215"
+  url "https://github.com/deepseek-ai/deepseek-harness/archive/refs/tags/dsh-v0.3.0-rc.1.tar.gz"
+  sha256 "e2063db02072bce3ccd73f5f60d467f6cdddbe34b5b6a7a671a80184aa0b0deb"
   license "MIT"
 
   # npm `next` carries the rc line while `latest` may lag behind it, so read the
@@ -17,7 +17,7 @@ class DeepseekHarness < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf2011768ae200fd8b23b3d83f008948f1b486a724b485d27887cd19e3f36022"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9cd37c6c46f495999689d0e4d3b7458eb3df180e67d0539344640c8ac830a416"
   end
 
   resource "lightningcss-wasm" do
@@ -107,9 +107,12 @@ class DeepseekHarness < Formula
     raise "sharp package not found" unless sharp_manifest_path
     sharp_manifest = JSON.parse(File.read(sharp_manifest_path))
 
-    libreoffice_wasm_path = Dir["node_modules/.pnpm/@deepseek-ai+libreoffice-kit-wasm@*/node_modules/@deepseek-ai/libreoffice-kit-wasm/package.json"].max
-    raise "libreoffice-kit-wasm package not found" unless libreoffice_wasm_path
-    libreoffice_wasm_version = JSON.parse(File.read(libreoffice_wasm_path)).fetch("version")
+    # Upstream no longer lists the WASM engine as an optional dependency; read
+    # the exact compatible engine version from the installed Node API package.
+    libreoffice_kit_path = Dir["node_modules/.pnpm/@deepseek-ai+libreoffice-kit@*/node_modules/@deepseek-ai/libreoffice-kit"].max
+    raise "libreoffice-kit package not found" unless libreoffice_kit_path
+    libreoffice_wasm_version = File.read(Pathname(libreoffice_kit_path)/"lib/index.js")[/\bwasm:\s*"([^"]+)"/, 1]
+    raise "libreoffice-kit-wasm version not found" unless libreoffice_wasm_version
     manifests = selected.to_h do |tarball|
       manifest = JSON.parse(Utils.safe_popen_read("tar", "-xOf", tarball, "package/package.json"))
       [manifest.fetch("name"), manifest.merge("tarball" => File.expand_path(tarball))]
