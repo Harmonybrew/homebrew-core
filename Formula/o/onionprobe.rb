@@ -9,7 +9,7 @@ class Onionprobe < Formula
   head "https://gitlab.torproject.org/tpo/onion-services/onionprobe.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "942b08c7cea8b46d7dc335ce650da1952b9f2f4cb7994bbac24e77c91c71981e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d1684769ad5b66070d28f915383213f77505248d0ae3cfc0b53962e94546b02"
   end
 
   depends_on "certifi" => :no_linkage
