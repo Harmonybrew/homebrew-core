@@ -1,8 +1,8 @@
 class Neo4j < Formula
   desc "Robust (fully ACID) transactional property graph database"
   homepage "https://neo4j.com/"
-  url "https://neo4j.com/artifact.php?name=neo4j-community-2026.10.2-unix.tar.gz"
-  sha256 "fcbccee832175fd8b873ca7d8228dbde4cb5cce43f9053833cc7517dc4dd6f31"
+  url "https://neo4j.com/artifact.php?name=neo4j-community-2026.11.0-unix.tar.gz"
+  sha256 "ad9ba8daaa74258e7d7d41e0dc82e388e90f802829ee1c7121bff370914188fb"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -12,7 +12,7 @@ class Neo4j < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "291bb82ad376c9316f85a0e81516c5e0ad6e7c144e587117c646fd7959bec37a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0f0794951ec44a1d70fdb4033f2c119b2b8f262c25095d8a7f7bb0b864511b4"
   end
 
   depends_on "cypher-shell"
