@@ -7,7 +7,7 @@ class Imgproxy < Formula
   head "https://github.com/imgproxy/imgproxy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8914707ec65a45b7ac376f907cd48f72057611c3f1bb0fe8adad89a2d58ffa8b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "db20b404d6449328e5ec81ec8daf2ad5045ea59682ae39e5ccc724a65681b97b"
   end
 
   depends_on "go" => :build
