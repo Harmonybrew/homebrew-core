@@ -1,8 +1,8 @@
 class Mpc < Formula
   desc "Command-line music player client for mpd"
   homepage "https://www.musicpd.org/clients/mpc/"
-  url "https://www.musicpd.org/download/mpc/0/mpc-0.35.tar.xz"
-  sha256 "382959c3bfa2765b5346232438650491b822a16607ff5699178aa1386e3878d4"
+  url "https://www.musicpd.org/download/mpc/0/mpc-0.36.tar.xz"
+  sha256 "5994b855611f1dcd40f91791a2c3e29214d77e5726bc57625eea4e68aa774c88"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,7 +11,7 @@ class Mpc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fed9888eb7a163052f8592761398d504e55cddd3d5d1ca101860691d1aded0b6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f92cb47611efdf778720407ead1e4152858459449ee7ca51db4d39fb04da9789"
   end
 
   depends_on "meson" => :build
