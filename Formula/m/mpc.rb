@@ -11,7 +11,7 @@ class Mpc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fed9888eb7a163052f8592761398d504e55cddd3d5d1ca101860691d1aded0b6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f92cb47611efdf778720407ead1e4152858459449ee7ca51db4d39fb04da9789"
   end
 
   depends_on "meson" => :build
