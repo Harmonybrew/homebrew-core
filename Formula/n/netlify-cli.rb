@@ -6,7 +6,7 @@ class NetlifyCli < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4624e83c8275fd0aa12915d9f81897b50d8ed40ea55d1e8210aff7e181db842c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e093f1a652e818068fa80a57ba50556518428bd2daade11b11107540d8d85a7f"
   end
 
   depends_on "pkgconf" => :build
