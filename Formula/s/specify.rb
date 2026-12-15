@@ -8,7 +8,7 @@ class Specify < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e0b3910fab50c10f9e84502dcd0b52dc81285d98b5f3fb9c73bfd90133f23e8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "825e6ab351de62acc6b8219def24375bc3f2041350dcf582ba8ce568be99f687"
   end
 
   depends_on "certifi" => :no_linkage
