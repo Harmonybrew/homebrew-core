@@ -1,8 +1,8 @@
 class BoostPython3 < Formula
   desc "C++ library for C++/Python3 interoperability"
   homepage "https://www.boost.org/"
-  url "https://github.com/boostorg/boost/releases/download/boost-1.92.0/boost-1.92.0-b2-nodocs.tar.xz"
-  sha256 "ea7b982002cc9dfbe59b0b217b206f470dc75f3de0bb2973d844118934d82411"
+  url "https://github.com/boostorg/boost/releases/download/boost-1.93.0/boost-1.93.0-b2-nodocs.tar.xz"
+  sha256 "1baff5ff15cf3a36b09711761b2487bab4ad8a32b752419e60ea0c99ee04320f"
   license "BSL-1.0"
   compatibility_version 2
   head "https://github.com/boostorg/boost.git", branch: "master"
@@ -12,7 +12,7 @@ class BoostPython3 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa64345f5bb7de8d2d6cbf3758a646e899de4b4e555daa4770ce16d1550ca523"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "53d65b4f155afc3e2f69c2a9e3611d6acbffc2c5413b20293e3cf2c463f14487"
   end
 
   depends_on "numpy" => :build
