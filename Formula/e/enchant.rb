@@ -7,7 +7,7 @@ class Enchant < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff861f199e9868396e0b3b1d5b544cba698fb2a2d12b9cfee298015b8972ac27"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "88a35d06947b79ed0dc666d0c1f3d4460f0a989c6f9209118482bd5ab78d7830"
   end
 
   depends_on "pkgconf" => :build
