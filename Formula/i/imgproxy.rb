@@ -1,13 +1,13 @@
 class Imgproxy < Formula
   desc "Fast and secure server for resizing and converting remote images"
   homepage "https://imgproxy.net"
-  url "https://github.com/imgproxy/imgproxy/archive/refs/tags/v4.0.26.tar.gz"
-  sha256 "3775fdd5ecf41bd69b2acea6ce9eeecfca41ccb85318f091ee475a71be8310cd"
+  url "https://github.com/imgproxy/imgproxy/archive/refs/tags/v4.0.27.tar.gz"
+  sha256 "005f89f1dabec112c9ab4e9789fc51dc8f2d3e77525b695f6462cdc16ae64c72"
   license "Apache-2.0"
   head "https://github.com/imgproxy/imgproxy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8914707ec65a45b7ac376f907cd48f72057611c3f1bb0fe8adad89a2d58ffa8b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "db20b404d6449328e5ec81ec8daf2ad5045ea59682ae39e5ccc724a65681b97b"
   end
 
   depends_on "go" => :build
