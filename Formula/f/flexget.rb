@@ -8,7 +8,7 @@ class Flexget < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "299e5ebc7efff991912df4ff6895806c29627fe9dca8a9e05bf5894797b78fed"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a826707418d46e5b92b266afa556d367e126d167e8e5aac7645b7b28bcdd2588"
   end
 
 
