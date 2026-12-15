@@ -12,7 +12,7 @@ class BoostPython3 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa64345f5bb7de8d2d6cbf3758a646e899de4b4e555daa4770ce16d1550ca523"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "53d65b4f155afc3e2f69c2a9e3611d6acbffc2c5413b20293e3cf2c463f14487"
   end
 
   depends_on "numpy" => :build
