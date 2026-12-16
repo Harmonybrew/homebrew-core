@@ -1,38 +1,28 @@
 class Kcov < Formula
   desc "Code coverage tester for compiled programs, Python, and shell scripts"
   homepage "https://simonkagstrom.github.io/kcov/"
+  url "https://github.com/SimonKagstrom/kcov/archive/refs/tags/v44.tar.gz"
+  sha256 "b3842b5d918699e2ce428be4c8e8232dc4083e2b28a16bf3ecb1d226e25fdb85"
   license "GPL-2.0-or-later"
   head "https://github.com/SimonKagstrom/kcov.git", branch: "master"
-
-  stable do
-    url "https://github.com/SimonKagstrom/kcov/archive/refs/tags/v43.tar.gz"
-    sha256 "4cbba86af11f72de0c7514e09d59c7927ed25df7cebdad087f6d3623213b95bf"
-
-    patch do
-      url "https://github.com/SimonKagstrom/kcov/commit/698f612b01e776dfbc4bab11d320097425918423.patch?full_index=1"
-      sha256 "9465fa31cde08a449e03b8b9ac6149d2ad6eb337189c348000def5eabd58d519"
-      type :backport
-      resolves "https://github.com/SimonKagstrom/kcov/issues/475"
-    end
-  end
-
-  bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "694d43f2a830b55683e3a0b2a8fd402a9fcca2b2eaa6fc7e1c6e6185627a627c"
-  end
-
-  if OS.ohos?
-    # OHOS uses musl libc: there is no separate libdl and pthread_cancel is
-    # not available, so adjust the CMake lookup and the solib thread shutdown.
-    patch do
-      file "Patches/kcov/0001-ohos-musl-support.patch"
-    end
-  end
 
   # We check the Git tags because, as of writing, the "latest" release on GitHub
   # is a prerelease version (`pre-v40`), so we can't rely on it being correct.
   livecheck do
     url :stable
     regex(/^v?(\d+(?:\.\d+)*)$/i)
+  end
+
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ea1a91b25199ec495aee092eeac2012ba8eeb001a75039ae008a0d10980a401"
+  end
+
+  if OS.ohos?
+    # OHOS uses musl libc, where libdl and libm are part of libc itself,
+    # so adjust the CMake lookup.
+    patch do
+      file "Patches/kcov/0001-ohos-musl-support.patch"
+    end
   end
 
   depends_on "cmake" => :build
