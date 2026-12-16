@@ -5,10 +5,11 @@ class Ncmpcpp < Formula
   url "https://github.com/ncmpcpp/ncmpcpp/archive/refs/tags/0.10.1.tar.gz"
   sha256 "ddc89da86595d272282ae8726cc7913867b9517eec6e765e66e6da860b58e2f9"
   license "GPL-2.0-or-later"
+  revision 1
   head "https://github.com/ncmpcpp/ncmpcpp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6b80c5de9616b77b54835c7aa00e60a33f5164a79c60f1b265a1617ff58f583"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "733a2c4e2ea8d5d2c50e627113e4ce19a412d37909b339fbdc897f44fbceeea9"
   end
 
   depends_on "autoconf" => :build
