@@ -1,8 +1,8 @@
 class RRig < Formula
   desc "R Installation Manager"
   homepage "https://github.com/r-lib/rig"
-  url "https://github.com/r-lib/rig/archive/refs/tags/v0.11.1.tar.gz"
-  sha256 "e6186c4fd550f1c31323d5732c95da78e8a2f0cafcd3e505264b2ec7f5a09da2"
+  url "https://github.com/r-lib/rig/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "4b9b035e118b7dacda29553278a75e42184e0646570f9798505d66cfbf07f7c2"
   license "MIT"
 
   livecheck do
@@ -11,7 +11,7 @@ class RRig < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d746a350312f868f6dc09f74b3eead3426548d2fe5ab51547ce281501902ca0e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "037c8ebd5ebfaf11f00cfc41cbfbf98e3940a3e4375ca020eced72b2949ba513"
   end
 
   depends_on "rust" => :build
@@ -35,13 +35,16 @@ class RRig < Formula
 
   conflicts_with "rig", because: "both install `rig` binary"
 
-  deny_network_access!
+  # `build.rs` script for `rig` crate has a complicated logic for downloading resources at build-time
+  # See https://github.com/r-lib/rig/blob/main/src/repos/allpackages_embed/generate.rs for more details
+  # Allowing network access during `:build` phase to reduce maintenance burden for `:fetch` phase
+  allow_network_access! :build
 
-  def fetch
+  def install
     if OS.ohos?
-      # Mount the patched crate as a path source via [patch.crates-io], then
-      # re-resolve nix here while network access is still allowed, so the
-      # offline build picks it up.
+      # Mount the patched crate as a path source via [patch.crates-io] and
+      # re-resolve nix before building. This cannot live in `fetch`, as a
+      # custom `fetch` makes Homebrew force the build phase offline.
       resource("nix").stage { (buildpath/"vendor/nix").install Dir["*"] }
       File.write(buildpath/"Cargo.toml", <<~EOS, mode: "a")
         [patch.crates-io]
@@ -50,10 +53,6 @@ class RRig < Formula
       system "cargo", "update", "--package", "nix@0.29.0", "--precise", "0.29.0"
     end
 
-    system "cargo", "fetch", *std_cargo_fetch_args
-  end
-
-  def install
     # aws-lc-sys jitter entropy is not available on OHOS.
     ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
 
