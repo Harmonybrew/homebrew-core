@@ -1,13 +1,13 @@
 class Webdav < Formula
   desc "Simple and standalone WebDAV server"
   homepage "https://github.com/hacdias/webdav"
-  url "https://github.com/hacdias/webdav/archive/refs/tags/v5.18.0.tar.gz"
-  sha256 "c8f8867e4e35c28624234d53d879b0aa0f1dddca0b70a43aecfdab1f8c9b25d8"
+  url "https://github.com/hacdias/webdav/archive/refs/tags/v6.0.0.tar.gz"
+  sha256 "7a6024c94ab788af63b690cb896270e4e89dea396e3d771dd25f38b4fde6c7c4"
   license "MIT"
   head "https://github.com/hacdias/webdav.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "05d33b70c043d076ede029544523b0abda5b426eea15cd727f89853587464ffa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c75a402d00d268775fbfdd353e0865f5f41566d7697b5f434b2ad291352b4197"
   end
 
   depends_on "go" => :build
@@ -19,7 +19,7 @@ class Webdav < Formula
   end
 
   def install
-    ldflags = "-X github.com/hacdias/webdav/v5/cmd.version=#{version}"
+    ldflags = "-X github.com/hacdias/webdav/v#{version.major}/cmd.version=#{version}"
     system "go", "build", *std_go_args(ldflags:)
 
     generate_completions_from_executable(bin/"webdav", shell_parameter_format: :cobra)
@@ -39,7 +39,7 @@ class Webdav < Formula
       pid = spawn bin/"webdav", "--config", testpath/"config.yaml"
       sleep 2
 
-      assert_match "World!", shell_output("curl -s http://127.0.0.1:#{port}/hello")
+      assert_match "World!", shell_output("curl -s --retry 5 --retry-connrefused http://127.0.0.1:#{port}/hello")
       assert_match version.to_s, shell_output("#{bin}/webdav version")
     ensure
       Process.kill("SIGINT", pid)
