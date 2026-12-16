@@ -4,6 +4,7 @@ class Scip < Formula
   url "https://scipopt.org/download/release/scip-10.1.0.tgz"
   sha256 "fe8cfd15a03970ef45156ed56c6a4382485bd095e0e99cf7d7db87cdf8d47304"
   license "Apache-2.0"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -12,7 +13,7 @@ class Scip < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "55f1cb8fe83730feeb1c39975e306df10a61628c4a735f03edcceb8d2764a584"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b472fba0f36d1f7c2e1d72cbda2b400a96efdf766061d32d04a5df081fbbcae0"
   end
 
   depends_on "cmake" => :build
