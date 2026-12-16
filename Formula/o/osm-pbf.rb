@@ -4,10 +4,10 @@ class OsmPbf < Formula
   url "https://github.com/openstreetmap/OSM-binary/archive/refs/tags/v1.8.0.tar.gz"
   sha256 "18ec63e28a42073db62e8fb59134b8bd410c29e8eb1d8ec1759efc9501fbf41a"
   license "LGPL-3.0-or-later"
+  revision 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb6f01cc8ca87dbece587e773ed9162e32b23c608b5f4108f1046502f9a46f39"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "24fa4f78b97fe78506d4daf8c6108a08e147c92df09cd1097e1cc51dd54380b7"
   end
 
   depends_on "cmake" => :build
