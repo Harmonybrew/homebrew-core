@@ -4,10 +4,10 @@ class Et < Formula
   url "https://github.com/MisterTea/EternalTerminal/archive/refs/tags/et-v7.1.1.tar.gz"
   sha256 "7f5ab26f5cc18e66184d806648a2437c447b549ca106a7e6107f793435e39270"
   license "Apache-2.0"
+  revision 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d7d8b0ac808a9dc3bf71549517134ae825e9cf9f88d804de0cd366c83e77f0a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "acfc924a4e127f7b40fa5584a62ac90de4dc15296b665daec134d10327e04eb4"
   end
 
   depends_on "cmake" => :build
