@@ -4,6 +4,7 @@ class Pdns < Formula
   url "https://downloads.powerdns.com/releases/pdns-5.1.7.tar.bz2"
   sha256 "70cb249cebf982285d44c41704ad1524d3739d59de0534832c576f95a75953a6"
   license "GPL-2.0-or-later"
+  revision 1
 
   # The first-party download page (https://www.powerdns.com/downloads) isn't
   # always updated for newer versions, so for now we have to check the
@@ -16,7 +17,7 @@ class Pdns < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e934f21128f64b32c2822c752c585dac9e6b5567fc6dd55108669061a8c9e3f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "16272be86bc7c4c5e96eaedf4bc78c65115241fad8c2febbbcad860469b7c636"
   end
 
   head do
