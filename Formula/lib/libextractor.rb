@@ -8,7 +8,7 @@ class Libextractor < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b95f5a4247c6233b5d5a2af0fc15121f23c4ecf9fe25721b10751b9896fe6d11"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d182538a7127519309236e7e9ba5e18f236f73816b28d405edb7a1c1449453e7"
   end
 
   depends_on "pkgconf" => :build
