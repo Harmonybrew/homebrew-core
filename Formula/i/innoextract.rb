@@ -2,6 +2,7 @@ class Innoextract < Formula
   desc "Tool to unpack installers created by Inno Setup"
   homepage "https://constexpr.org/innoextract/"
   license "Zlib"
+  revision 1
   head "https://github.com/dscharrer/innoextract.git", branch: "master"
 
   stable do
