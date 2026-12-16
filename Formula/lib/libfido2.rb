@@ -4,10 +4,11 @@ class Libfido2 < Formula
   url "https://github.com/Yubico/libfido2/archive/refs/tags/1.17.0.tar.gz"
   sha256 "ace062d14a482ff9325410ff63d06c8b5fe87e79ebc18dda07add2bc0188c77f"
   license "BSD-2-Clause"
+  revision 1
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd11d8b1fdec04489bda08f8733cd669f18fa9778639ffc13e963dd26eb1d40b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "49dc88cd97b85b883bdef4e973e6d859c427775fdcd7470a646fdcba64a7c862"
   end
 
   depends_on "cmake" => :build
