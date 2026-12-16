@@ -7,8 +7,7 @@ class OsmPbf < Formula
   revision 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb6f01cc8ca87dbece587e773ed9162e32b23c608b5f4108f1046502f9a46f39"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "24fa4f78b97fe78506d4daf8c6108a08e147c92df09cd1097e1cc51dd54380b7"
   end
 
   depends_on "cmake" => :build
