@@ -8,7 +8,7 @@ class Apngasm < Formula
   head "https://github.com/apngasm/apngasm.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f16c261c6049e7a7463a8924abe65dbbaebc24ed34600e407660b690fe3f58d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "181e9172d6600a7896bc89a9ebd3304be139b7284249bfa8446949ae43ac5c3a"
   end
 
   depends_on "cmake" => :build
