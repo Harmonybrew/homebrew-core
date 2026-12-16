@@ -31,7 +31,7 @@ class Povray < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "56563859256a16d6022fa87b73e0b6a7139d2ea7172a554e7ec6b4cf2b497b01"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "16a541823e3d279c218586a4f074f9c48fb208887033347cee0a0f2fbf855457"
   end
 
   head do
