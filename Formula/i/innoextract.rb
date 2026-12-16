@@ -2,6 +2,7 @@ class Innoextract < Formula
   desc "Tool to unpack installers created by Inno Setup"
   homepage "https://constexpr.org/innoextract/"
   license "Zlib"
+  revision 1
   head "https://github.com/dscharrer/innoextract.git", branch: "master"
 
   stable do
@@ -31,7 +32,7 @@ class Innoextract < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a26be02203f3f0ffb5bedc6b32d9b7425eb43215b3a3b04215aa42aaf1f6db7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b8a21869c8482699562ec52f264ecf260adb4c410eaf90c7ba9eb57b2d4412c"
   end
 
   depends_on "cmake" => :build
