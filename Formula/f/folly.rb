@@ -4,11 +4,12 @@ class Folly < Formula
   url "https://github.com/meta/folly/archive/refs/tags/v2026.12.07.00.tar.gz"
   sha256 "c34623572c60801282a6fd5ef46c5915e6680ed6ec3677fce356dcd71052126e"
   license "Apache-2.0"
+  revision 1
   compatibility_version 1
   head "https://github.com/meta/folly.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5261f92f7c42faa29613442e328db5a84a9e927e06ba3622fd883360c0d19bf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbee94c809d550e65576c4749ce3c11c7cd10588d6637e29e422dae77b9e9d56"
   end
 
   depends_on "cmake" => :build
