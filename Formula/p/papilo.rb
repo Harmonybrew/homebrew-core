@@ -4,10 +4,11 @@ class Papilo < Formula
   url "https://github.com/scipopt/papilo/archive/refs/tags/v3.0.2.tar.gz"
   sha256 "3ab6e4a41667aa1edc87697dfcc0dc7d517d047d4366abafd8858d22e02d4f2f"
   license "Apache-2.0"
+  revision 1
   version_scheme 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "af459d000b2d1ee78525e41fbf36a327b2dd016c6ecd91a8cbb26a0d1d86ff05"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b729b4c03a244787b99bc471402ff7d7c9731cca32b18e334e0af34f803d0f16"
   end
 
   depends_on "cmake" => :build
