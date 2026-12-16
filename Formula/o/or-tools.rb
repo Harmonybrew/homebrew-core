@@ -4,6 +4,7 @@ class OrTools < Formula
   url "https://github.com/google/or-tools/archive/refs/tags/v9.15.tar.gz"
   sha256 "6395a00a97ff30af878ee8d7fd5ad0ab1c7844f7219182c6d71acbee1b5f3026"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/google/or-tools.git", branch: "stable"
 
   livecheck do
@@ -12,7 +13,7 @@ class OrTools < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "526a0e1b3c841fadb7d342447cd78b9055b67a904653c4556a59a5ba465891a1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ff104db3f9b2fdff3bfde74f3f91e29d7342226e9bce76203547ffd12b39705"
   end
 
   depends_on "cmake" => [:build, :test]
