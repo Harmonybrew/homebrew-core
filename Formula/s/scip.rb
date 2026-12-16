@@ -4,6 +4,7 @@ class Scip < Formula
   url "https://scipopt.org/download/release/scip-10.1.0.tgz"
   sha256 "fe8cfd15a03970ef45156ed56c6a4382485bd095e0e99cf7d7db87cdf8d47304"
   license "Apache-2.0"
+  revision 1
   compatibility_version 1
 
   livecheck do
