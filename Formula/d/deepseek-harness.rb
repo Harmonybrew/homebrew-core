@@ -1,8 +1,8 @@
 class DeepseekHarness < Formula
   desc "Open-source agent harness developed by DeepSeek AI"
   homepage "https://github.com/deepseek-ai/deepseek-harness"
-  url "https://github.com/deepseek-ai/deepseek-harness/archive/refs/tags/dsh-v0.3.0-rc.1.tar.gz"
-  sha256 "e2063db02072bce3ccd73f5f60d467f6cdddbe34b5b6a7a671a80184aa0b0deb"
+  url "https://github.com/deepseek-ai/deepseek-harness/archive/refs/tags/dsh-v0.3.0-rc.2.tar.gz"
+  sha256 "651d5a8039813e4dbf66680adb25efb582ed885bb96d210e3be4940d46fe1220"
   license "MIT"
 
   # npm `next` carries the rc line while `latest` may lag behind it, so read the
@@ -17,7 +17,7 @@ class DeepseekHarness < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9cd37c6c46f495999689d0e4d3b7458eb3df180e67d0539344640c8ac830a416"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e5b9541d207c81e86fbc9071019311b360ff1ae606fcfe50956ca89bdc1f84b6"
   end
 
   resource "lightningcss-wasm" do
