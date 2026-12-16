@@ -4,6 +4,7 @@ class Sentencepiece < Formula
   url "https://github.com/google/sentencepiece/archive/refs/tags/v0.2.3.tar.gz"
   sha256 "aeabf9b2ae1a77cda6e721ab1fb9f6e44b8ba4ddb8d7343dc5b02aec70fab324"
   license "Apache-2.0"
+  revision 1
   compatibility_version 1
   head "https://github.com/google/sentencepiece.git", branch: "master"
 
@@ -13,7 +14,7 @@ class Sentencepiece < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0260e5f409e669005fad7c77a1e2a21a1085facad00e39551eff38a99f135f75"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e090ab843cf3ac1f38bd3b56c3e361a6b41fa451b5f75a93aef82bd560d7c743"
   end
 
   depends_on "cmake" => :build
