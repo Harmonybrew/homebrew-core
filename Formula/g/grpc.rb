@@ -5,6 +5,7 @@ class Grpc < Formula
       tag:      "v1.86.0",
       revision: "a7de7690dfd1a3d94cf77d36399b18f35cf94052"
   license "Apache-2.0"
+  revision 1
   compatibility_version 8
   head "https://github.com/grpc/grpc.git", branch: "master"
 
@@ -20,7 +21,7 @@ class Grpc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b9a8cf434bb23a7e2e053cdccb4eeac59daf5582b02480bcf4e6ef0bff712fd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f66efde1a1a30e09f14cff77bea0636ccb2d6743a1954847e30c757e735f521d"
   end
 
   depends_on "cmake" => :build
