@@ -4,10 +4,11 @@ class Maeparser < Formula
   url "https://github.com/schrodinger/maeparser/archive/refs/tags/v1.3.3.tar.gz"
   sha256 "78e7571a779ea4952e752ecef57c62fb26463947e29ef7f4b31b11988d88ca07"
   license "MIT"
+  revision 1
   head "https://github.com/schrodinger/maeparser.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "910dc8d10e6ecc678dba91b0358db14824e54811fe32fd47a439000e2d6f6e6a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fae59a2ada0813119d4b49d20b561bb15b98a2055cc94e54d999f22d98ccc22"
   end
 
   depends_on "cmake" => :build
