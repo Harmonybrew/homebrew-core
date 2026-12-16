@@ -3,8 +3,8 @@ class SyslogNg < Formula
 
   desc "Log daemon with advanced processing pipeline and a wide range of I/O methods"
   homepage "https://www.syslog-ng.com"
-  url "https://github.com/syslog-ng/syslog-ng/releases/download/syslog-ng-4.13.0/syslog-ng-4.13.0.tar.gz"
-  sha256 "e82daa3139d1cd790f2d8f2699c70b56a521d8e5218f7e52633dfad1b1f63297"
+  url "https://github.com/syslog-ng/syslog-ng/releases/download/syslog-ng-4.13.1/syslog-ng-4.13.1.tar.gz"
+  sha256 "aba5e2d59185974c6fcfa3ea0b9841d51e11d5ed5563809aa2049cb3993db13b"
   license all_of: ["LGPL-2.1-or-later", "GPL-2.0-or-later"]
   head "https://github.com/syslog-ng/syslog-ng.git", branch: "develop"
 
@@ -14,7 +14,7 @@ class SyslogNg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "61a478073c3bfe0e8ad2b4e81d57cf6740989cb7fcc4f675a3f37d0db7d86b9b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ca46c58a9e8d650556163b167d31e90b2d0d1325c839e7253d09ee7d2fa1bf9"
   end
 
   depends_on "pkgconf" => :build
@@ -51,6 +51,7 @@ class SyslogNg < Formula
   end
 
   on_linux do
+    depends_on "libcap"
     depends_on "zlib-ng-compat"
   end
 
