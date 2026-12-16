@@ -1,0 +1,11 @@
+--- a/spot/twaalgos/synthesis.cc
++++ b/spot/twaalgos/synthesis.cc
+@@ -2715,7 +2715,7 @@
+       {
+         dict->unregister_all_my_variables(this);
+       }
+-    } tmp(dict);
++    } tmp{dict};
+ 
+     if (vs)
+       *vs << "trying to create strategy directly for " << f << '\n';
