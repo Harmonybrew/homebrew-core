@@ -4,12 +4,11 @@ class ProtobufC < Formula
   url "https://github.com/protobuf-c/protobuf-c/releases/download/v1.5.2/protobuf-c-1.5.2.tar.gz"
   sha256 "e2c86271873a79c92b58fef7ebf8de1aa0df4738347a8bd5d4e65a80a16d0d24"
   license "BSD-2-Clause"
-  revision 15
+  revision 16
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8b83c2da2b04710322233ff2df32a93f6149ea76114c24a0489b70bbf363918"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d8b1221a4c5b35d59eb35cde2ad62731bc93d7690fc70de6199bab821f195c2"
   end
 
   head do
