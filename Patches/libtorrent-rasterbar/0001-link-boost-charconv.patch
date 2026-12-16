@@ -1,0 +1,13 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -894,6 +894,10 @@
+ # Boost
+ find_public_dependency(Boost REQUIRED)
+ target_link_libraries(torrent-rasterbar PUBLIC Boost::headers)
++if (Boost_VERSION VERSION_GREATER_EQUAL 1.93)
++	find_public_dependency(Boost REQUIRED COMPONENTS charconv)
++	target_link_libraries(torrent-rasterbar PUBLIC Boost::charconv)
++endif()
+ if (Boost_MAJOR_VERSION LESS_EQUAL 1 AND Boost_MINOR_VERSION LESS 69)
+ 	find_public_dependency(Boost REQUIRED COMPONENTS system)
+ 	target_link_libraries(torrent-rasterbar PUBLIC Boost::system)
