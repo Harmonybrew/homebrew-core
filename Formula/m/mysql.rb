@@ -14,7 +14,7 @@ class Mysql < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cae5cdc1a60d98631e5c62788471232a1c76c25a1b19330756666ecbe5103e56"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce970fdb919a55517571a3fab6cfc1b0c3fcecb6b220174d43372af82d760105"
   end
 
   depends_on "bison" => :build
