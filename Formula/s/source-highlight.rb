@@ -5,7 +5,7 @@ class SourceHighlight < Formula
   mirror "https://ftp.gnu.org/gnu/src-highlite/source-highlight-3.1.9.tar.gz"
   sha256 "3a7fd28378cb5416f8de2c9e77196ec915145d44e30ff4e0ee8beb3fe6211c91"
   license "GPL-3.0-or-later"
-  revision 6
+  revision 7
   compatibility_version 1
 
   livecheck do
@@ -14,8 +14,7 @@ class SourceHighlight < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4fc7dacd1d370eac036195ff5ff9749d044358bd482ea1991d566d298e559307"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "210347cf03a508820d96d50ffaf7904a9faab8d976e69ad4e38ed8e68a596f6e"
   end
 
   depends_on "boost"
