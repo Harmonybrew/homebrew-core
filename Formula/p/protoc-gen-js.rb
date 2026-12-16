@@ -8,8 +8,7 @@ class ProtocGenJs < Formula
   head "https://github.com/protocolbuffers/protobuf-javascript.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d701e98261f276d45e531d331f38a65705e4a65b9877e3abadec43a3469ef2c8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b013040eaf45402462a22f4cc536adb8ee4a9221a7758cdd4ef89b89f0d7fc51"
   end
 
   depends_on "pkgconf" => :build
