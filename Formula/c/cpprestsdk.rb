@@ -5,10 +5,11 @@ class Cpprestsdk < Formula
   url "https://github.com/microsoft/cpprestsdk/archive/refs/tags/v2.10.19.tar.gz"
   sha256 "4b0d14e5bfe77ce419affd253366e861968ae6ef2c35ae293727c1415bd145c8"
   license "MIT"
+  revision 1
   head "https://github.com/microsoft/cpprestsdk.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cada51924175e94a908ca216e6ce872d75d2564f506c7c2e144d9e0a8dc8c866"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2949df2d24eb3b2cc78226647fba8d013aebe8a48a626ee3e26839252bc09639"
   end
 
   # https://github.com/microsoft/cpprestsdk/commit/7c3f8782e36303c896d1b75a9d23160d4e76b4c7
