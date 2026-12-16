@@ -7,7 +7,7 @@ class Mosh < Formula
   revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9bd34da233f3f73a59403effa852669b8a6a4bbae8b627aa8987f17307fdb384"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b21de207c95efc9164175c44a7e291f783c4cf4f1b5fc278f1130167346c9b0"
   end
 
   head do
