@@ -7,7 +7,7 @@ class Jsongrep < Formula
   head "https://github.com/micahkepe/jsongrep.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d01d4f46ccdb52b26cefab08ab3f25ce4a3ac2f2ea36ced4e8730e89dc57930"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "88bf20e7296e4eec43c46c5528fc30844edade6c4ea4231e71726256f5ed02b2"
   end
 
   depends_on "rust" => :build
