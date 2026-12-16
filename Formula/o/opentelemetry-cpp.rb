@@ -8,7 +8,7 @@ class OpentelemetryCpp < Formula
   head "https://github.com/open-telemetry/opentelemetry-cpp.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "16db09b5b9308970dfaab9fc17ce8ecece5d7477813f5b70a9d8bae28dddeea1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7ac28d047b0c8cda22ff4ee6973a6d3a596d436e954e9ca7246f029a785c8450"
   end
 
   depends_on "cmake" => :build
