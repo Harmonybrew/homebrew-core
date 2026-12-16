@@ -4,9 +4,10 @@ class EtcdCppApiv3 < Formula
   url "https://github.com/etcd-cpp-apiv3/etcd-cpp-apiv3/archive/refs/tags/v0.15.4.tar.gz"
   sha256 "4516ecfa420826088c187efd42dad249367ca94ea6cdfc24e3030c3cf47af7b4"
   license "BSD-3-Clause"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ba290c20afcd4dcd5c220091f11d51a4ef5f3bcd1b4249cb0b0c6b40fb36213"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "06dfb8e73c9c5e3786951f50a6ec14440558ede43f9a556433ed94e8097209f0"
   end
 
   deprecate! date: "2026-06-12", because: "needs deprecated cpprestsdk"
