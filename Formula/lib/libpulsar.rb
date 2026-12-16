@@ -8,7 +8,7 @@ class Libpulsar < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a0baafda657712936232fc1fc025567c468256d71db8589bd6a6b2809b5c259"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "06456dcac3e3eb7aeb00e8218439c7c3cf6b848ceabc0d57efb025ce5dfe01b3"
   end
 
   depends_on "boost" => :build
