@@ -9,7 +9,7 @@ class Skaffold < Formula
   head "https://github.com/GoogleContainerTools/skaffold.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1bb7ae7b0a8727fdd0109511eb7c6cf7cb9fcacad48171749316120af5bb3018"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c98a7d41244cdb932086ee2fcbbb4be1d6ccd7ae762c7e32eba4a022902c33e"
   end
 
   depends_on "go" => :build
