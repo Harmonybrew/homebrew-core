@@ -7,7 +7,7 @@ class Ubi < Formula
   head "https://github.com/houseabsolute/ubi.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b2c2aba5f4016226bdf11d51c3ce9a8555661da40d0e5fc1d08760fac6b41b1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "46cedf94aac4b2045c3423157448303da434efeb031a1553159186fe16039f4f"
   end
 
   # OpenHarmony does not ship cmake, which aws-lc-sys needs for its build path.
