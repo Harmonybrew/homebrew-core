@@ -7,7 +7,7 @@ class Audiowaveform < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "608697df3965d8413500660baa530241dcba7b0e098ddd6fe96810da507abcb9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5456022f26d6d93d8dacbf17b542a24665609056fe27cb122a3eb3c8140d0dd"
   end
 
   depends_on "cmake" => :build
