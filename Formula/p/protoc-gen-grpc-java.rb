@@ -4,9 +4,10 @@ class ProtocGenGrpcJava < Formula
   url "https://github.com/grpc/grpc-java/archive/refs/tags/v1.86.0.tar.gz"
   sha256 "6bf087bf5bb0dd616d66e8af34b400478d7e770688e0476fee2210d8fda4dc23"
   license "Apache-2.0"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e060dd18d2b7d071bf797bf858a5587c2e4133377f02e93bccb45ec82b25c681"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa9cb918a475f34c38e0f1268ba2101da5cb86535a07575c00f57afff1e87d6c"
   end
 
   depends_on "gradle@8" => :build
