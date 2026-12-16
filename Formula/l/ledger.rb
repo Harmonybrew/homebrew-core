@@ -13,7 +13,7 @@ class Ledger < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "70ece203d46fbce5a3a2bfe02d44776848ee1ea173063b3e002a98e97b0297b9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bfa6be6f8d135f0feec43f1d3869a72a805722f6a7415adee093bd3ff40630f4"
   end
 
   depends_on "cmake" => :build
