@@ -14,7 +14,7 @@ class Kcov < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "694d43f2a830b55683e3a0b2a8fd402a9fcca2b2eaa6fc7e1c6e6185627a627c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ea1a91b25199ec495aee092eeac2012ba8eeb001a75039ae008a0d10980a401"
   end
 
   if OS.ohos?
