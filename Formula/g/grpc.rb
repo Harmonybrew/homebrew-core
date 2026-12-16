@@ -5,6 +5,7 @@ class Grpc < Formula
       tag:      "v1.86.0",
       revision: "a7de7690dfd1a3d94cf77d36399b18f35cf94052"
   license "Apache-2.0"
+  revision 1
   compatibility_version 8
   head "https://github.com/grpc/grpc.git", branch: "master"
 
