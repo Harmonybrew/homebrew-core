@@ -13,7 +13,7 @@ class OrTools < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "526a0e1b3c841fadb7d342447cd78b9055b67a904653c4556a59a5ba465891a1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ff104db3f9b2fdff3bfde74f3f91e29d7342226e9bce76203547ffd12b39705"
   end
 
   depends_on "cmake" => [:build, :test]
