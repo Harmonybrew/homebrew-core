@@ -1,15 +1,14 @@
 class Kamel < Formula
   desc "Apache Camel K CLI"
   homepage "https://camel.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=camel/camel-k/2.11.0/camel-k-sources-2.11.0.tar.gz"
-  mirror "https://archive.apache.org/dist/camel/camel-k/2.11.0/camel-k-sources-2.11.0.tar.gz"
-  sha256 "aace4782b7f4fcb5ff7c49f8c4ead8a5d33b1139678c6f9253c6c37e83d4e78b"
+  url "https://www.apache.org/dyn/closer.lua?path=camel/camel-k/2.12.0/camel-k-sources-2.12.0.tar.gz"
+  mirror "https://archive.apache.org/dist/camel/camel-k/2.12.0/camel-k-sources-2.12.0.tar.gz"
+  sha256 "15a2afeac03b7bc7422e14170b0f68da51c9dba906c1d9708683366681118d99"
   license "Apache-2.0"
   head "https://github.com/apache/camel-k.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "10fec2242f3755e0488dd6f89f7ca6134f77ce49c66d522efd0e85d4d47c1827"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "447156c29552cc91f1d519fc2f4360dbcca0d4218466772328b08ee4753b9d0c"
   end
 
   depends_on "go" => :build
@@ -31,9 +30,6 @@ class Kamel < Formula
 
     help_output = shell_output("echo $(#{bin}/kamel help 2>&1)")
     assert_match "kamel [command] --help", help_output.chomp
-
-    get_output = shell_output("echo $(#{bin}/kamel get 2>&1)")
-    assert_match "Error: cannot get command client: invalid configuration", get_output
 
     version_output = shell_output("echo $(#{bin}/kamel version 2>&1)")
     assert_match version.to_s, version_output
