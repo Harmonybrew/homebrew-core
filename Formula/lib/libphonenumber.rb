@@ -4,6 +4,7 @@ class Libphonenumber < Formula
   url "https://github.com/google/libphonenumber/archive/refs/tags/v9.0.45.tar.gz"
   sha256 "8d852f586cf0288cc3fefae45301c9b97e50d6d4158882a021217ec9c344ab52"
   license "Apache-2.0"
+  revision 1
 
   livecheck do
     url :stable
@@ -11,7 +12,7 @@ class Libphonenumber < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6812270f257f268574280c1c012569a0c9366f2ae321e857213308096ba86e57"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5db4e5de11677f7f549d9dbd657c6943990a684b47e682cba5768b9f8cafa778"
   end
 
   depends_on "cmake" => [:build, :test]
