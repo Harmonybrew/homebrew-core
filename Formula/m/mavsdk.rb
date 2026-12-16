@@ -2,8 +2,8 @@ class Mavsdk < Formula
   desc "API and library for MAVLink compatible systems written in C++17"
   homepage "https://mavsdk.mavlink.io/main/en/index.html"
   url "https://github.com/mavlink/MAVSDK.git",
-      tag:      "v4.3.0",
-      revision: "76eda3559e20e879ff47d1123bfc716803b1a5dd"
+      tag:      "v4.5.0",
+      revision: "2136c108dc50b84f6cd63c723366c28513136af1"
   license "BSD-3-Clause"
 
   livecheck do
@@ -12,21 +12,18 @@ class Mavsdk < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e89fb8e0e33ce5966749021ee72892c5e6ec6ba03735e83b44fd7a672d2657b6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5059585bd59dd2423a73d8ce9c303a547d3a4810d40fe7226210036a848fcb1d"
   end
 
   depends_on "asio" => :build
   depends_on "cmake" => :build
   depends_on "rust" => :build
   depends_on "abseil"
-  depends_on "c-ares"
   depends_on "curl"
   depends_on "fmt"
   depends_on "grpc"
   depends_on "nlohmann-json"
-  depends_on "openssl@4"
   depends_on "protobuf"
-  depends_on "re2"
   depends_on "tinyxml2"
   depends_on "xz"
 
@@ -35,10 +32,6 @@ class Mavsdk < Formula
   on_macos do
     # `cpp/tools/generate_from_protos.sh` uses `mapfile`, which needs Bash 4
     depends_on "bash" => :build
-  end
-
-  on_linux do
-    depends_on "zlib-ng-compat"
   end
 
   if OS.ohos?
@@ -52,6 +45,12 @@ class Mavsdk < Formula
     # structured bindings in lambdas used by the new modes plugin.
     patch do
       file "Patches/mavsdk/0002-ohos-clang15-capture-structured-binding.patch"
+    end
+
+    # The OHOS SDK's Clang 15 also rejects the unqualified dependent
+    # `value_type` in core_service_impl.hpp without `typename`.
+    patch do
+      file "Patches/mavsdk/0003-ohos-clang15-typename-dependent-type.patch"
     end
   end
 
@@ -121,6 +120,7 @@ class Mavsdk < Formula
       -DCMAKE_INSTALL_RPATH=#{rpath}
       -DDEPS_INSTALL_PATH=#{libexec}
     ]
+    args << "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac?
 
     if OS.ohos?
       # Let the patched CMake files know that the GCC runtime libraries are

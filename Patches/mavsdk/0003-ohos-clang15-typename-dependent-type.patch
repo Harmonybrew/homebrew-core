@@ -1,0 +1,13 @@
+diff --git a/cpp/src/mavsdk_server/src/core/core_service_impl.hpp b/cpp/src/mavsdk_server/src/core/core_service_impl.hpp
+index 2fcffa2ff..3729a0dcd 100644
+--- a/cpp/src/mavsdk_server/src/core/core_service_impl.hpp
++++ b/cpp/src/mavsdk_server/src/core/core_service_impl.hpp
+@@ -116,7 +116,7 @@ private:
+     }
+ 
+     // Kept once found, so that a disconnect is still reported for it.
+-    decltype(std::declval<Mavsdk>().systems())::value_type _served_system{};
++    typename decltype(std::declval<Mavsdk>().systems())::value_type _served_system{};
+ };
+ 
+ } // namespace mavsdk_server
