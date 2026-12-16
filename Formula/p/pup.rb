@@ -7,7 +7,7 @@ class Pup < Formula
   head "https://github.com/DataDog/pup.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e03bfb9e6fc4dfecfce86e787f6ef2c40d215601fa45494f866d80eb337a34d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7cf80f30dcf4d7ec75b02f6b08f4efc869bd810c61dd18708a7b473bfc037222"
   end
 
   depends_on "cmake" => :build if OS.ohos?
