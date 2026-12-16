@@ -7,7 +7,7 @@ class EtcdCppApiv3 < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ba290c20afcd4dcd5c220091f11d51a4ef5f3bcd1b4249cb0b0c6b40fb36213"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "06dfb8e73c9c5e3786951f50a6ec14440558ede43f9a556433ed94e8097209f0"
   end
 
   deprecate! date: "2026-06-12", because: "needs deprecated cpprestsdk"
