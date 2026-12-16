@@ -4,11 +4,11 @@ class ProtocGenGo < Formula
   url "https://github.com/protocolbuffers/protobuf-go/archive/refs/tags/v1.36.12.tar.gz"
   sha256 "23a247d69c52872ecbfd6bcbee3216793b2672fa5a7b99497777bf9c3563756f"
   license "BSD-3-Clause"
+  revision 1
   head "https://github.com/protocolbuffers/protobuf-go.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c62b5e95c7f54c222bad700972bf57ed91e990658f2100aa31937e633b2eb2a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f282e8ff2862e1775270f4c80866e9fba6560c62bc47d0a731ffe6cbb98f153"
   end
 
   depends_on "go" => :build
