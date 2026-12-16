@@ -4,9 +4,10 @@ class Fastnetmon < Formula
   url "https://github.com/pavel-odintsov/fastnetmon/archive/refs/tags/v1.2.9.tar.gz"
   sha256 "5ecc10791af04fc1fd720a9a113060668426aa798d5b6c3921364213a31a5e9b"
   license "GPL-2.0-only"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c273e4e8f44b258e3d9c5bcb0f3d1736528c0e8bc4cdb9e6a9c30526fc12cde"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "09d4724fe3748f5503ebace390b446c31142c2de1d54c95ad9464f7b6d201ced"
   end
 
   depends_on "cmake" => :build
