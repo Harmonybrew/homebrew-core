@@ -4,9 +4,10 @@ class I2pd < Formula
   url "https://github.com/PurpleI2P/i2pd/archive/refs/tags/3.0.0.1.tar.gz"
   sha256 "e82d4cdcce71180a42f89a753012db9aa303a792afc3e442802761f099ee39e4"
   license "BSD-3-Clause"
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a0a37577f578987f2ead60238e17e7ea2d9f902c4ebbb0c14ad1fd0e793a323"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "acab5959269acc5fb30b34376a4433a0d4cb9cc06d70dc8e0401202abd3224ee"
   end
 
   depends_on "boost"
