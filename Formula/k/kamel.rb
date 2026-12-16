@@ -8,8 +8,7 @@ class Kamel < Formula
   head "https://github.com/apache/camel-k.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "10fec2242f3755e0488dd6f89f7ca6134f77ce49c66d522efd0e85d4d47c1827"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "447156c29552cc91f1d519fc2f4360dbcca0d4218466772328b08ee4753b9d0c"
   end
 
   depends_on "go" => :build
