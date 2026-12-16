@@ -8,8 +8,7 @@ class ProtocGenGo < Formula
   head "https://github.com/protocolbuffers/protobuf-go.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c62b5e95c7f54c222bad700972bf57ed91e990658f2100aa31937e633b2eb2a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f282e8ff2862e1775270f4c80866e9fba6560c62bc47d0a731ffe6cbb98f153"
   end
 
   depends_on "go" => :build
