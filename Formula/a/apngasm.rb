@@ -4,10 +4,11 @@ class Apngasm < Formula
   url "https://github.com/apngasm/apngasm/archive/refs/tags/3.1.10.tar.gz"
   sha256 "8171e2c1d37ab231a2061320cb1e5d15cee37642e3ce78e8ab0b8dfc45b80f6c"
   license "Zlib"
+  revision 1
   head "https://github.com/apngasm/apngasm.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7f16c261c6049e7a7463a8924abe65dbbaebc24ed34600e407660b690fe3f58d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "181e9172d6600a7896bc89a9ebd3304be139b7284249bfa8446949ae43ac5c3a"
   end
 
   depends_on "cmake" => :build
