@@ -12,8 +12,7 @@ class Knot < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9accf1bddd7ffe8775b47b8518070f7989c66885e2b2d2ed3f9cebeff6c0d0aa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf11fdadeef6b658411556d9511042050559e6b9cc378269bde473c2f53e09da"
   end
 
   head do
