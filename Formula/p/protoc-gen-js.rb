@@ -4,11 +4,11 @@ class ProtocGenJs < Formula
   url "https://github.com/protocolbuffers/protobuf-javascript/archive/refs/tags/v4.0.3.tar.gz"
   sha256 "43ea40481e7b5efdeccf4a0926226b0bd4f61386cdb819a55ce55f5828e32025"
   license "BSD-3-Clause"
+  revision 1
   head "https://github.com/protocolbuffers/protobuf-javascript.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d701e98261f276d45e531d331f38a65705e4a65b9877e3abadec43a3469ef2c8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b013040eaf45402462a22f4cc536adb8ee4a9221a7758cdd4ef89b89f0d7fc51"
   end
 
   depends_on "pkgconf" => :build
