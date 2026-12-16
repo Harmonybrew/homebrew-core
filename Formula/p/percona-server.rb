@@ -4,6 +4,7 @@ class PerconaServer < Formula
   url "https://downloads.percona.com/downloads/Percona-Server-9.7/Percona-Server-9.7.4-4/source/tarball/percona-server-9.7.4-4.tar.gz"
   sha256 "ff701158fdc707697f5af43865bcbfb9679dd5e5802c84d086e9adf0f2d13741"
   license "BSD-3-Clause"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -22,7 +23,7 @@ class PerconaServer < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ee28bc6fe213bf512918668666d8d0d3fe3555a28a66b38f0cd7e62700f7756"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "28632d32fb43a716c6f34f1f3041e377a2cc7c64caa58e0b3628a69cb86f9ebb"
   end
 
   depends_on "bison" => :build
