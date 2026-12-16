@@ -4,6 +4,7 @@ class ProtocGenGoGrpc < Formula
   url "https://github.com/grpc/grpc-go/archive/refs/tags/cmd/protoc-gen-go-grpc/v1.6.2.tar.gz"
   sha256 "a5f284c76292c8f4460aa57d0dfe81ee44f4670082a575f43324523ec6ef15e7"
   license "Apache-2.0"
+  revision 1
 
   livecheck do
     url :stable
@@ -11,8 +12,7 @@ class ProtocGenGoGrpc < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8709edcd8c0e1a97e302d8c00ff3d2c87298e4d2e360d49db9973b5abec3f5a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "65b94caed078a5120fcbaa6bfb47108045ebd1433e721a3b3a5790b9ae39ab8c"
   end
 
   depends_on "go" => :build
