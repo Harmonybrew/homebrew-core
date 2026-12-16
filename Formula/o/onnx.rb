@@ -4,10 +4,11 @@ class Onnx < Formula
   url "https://github.com/onnx/onnx/archive/refs/tags/v1.23.2.tar.gz"
   sha256 "2f23784e27d210a23b059a847c305e305034fb4a842fface3ff37283f85a2b40"
   license "Apache-2.0"
+  revision 1
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "26a53f2b783411ad591ac2f9efc61a494181e154f4c1831d09d0cff81e8ddeff"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "88e3194b1c9eab4e82016c916bad69d9229aeb7d6780d323ce3222c5b949b47f"
   end
 
   depends_on "cmake" => [:build, :test]
