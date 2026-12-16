@@ -36,7 +36,7 @@ class Manticoresearch < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4bbdd5c997bec7f070c191e5c9b7663a832affdd8ac66bb3965e3ca577c98b87"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b0c3371d58c968de264a4d31c8468bf246584464651373b5b404dc2cc072797"
   end
 
   depends_on "cmake" => :build
