@@ -1,20 +1,20 @@
 class Ccusage < Formula
   desc "CLI tool for analyzing Claude Code usage from local JSONL files"
   homepage "https://github.com/ccusage/ccusage"
-  url "https://github.com/ccusage/ccusage/archive/refs/tags/v20.1.2.tar.gz"
-  sha256 "9d69db8b290e04526e2cdaa090a9569ce75b1ba020d6ef5e2e07c657ec1db4b1"
+  url "https://github.com/ccusage/ccusage/archive/refs/tags/v20.1.3.tar.gz"
+  sha256 "50efa9e4f2d1cd49bf1124b26f262b79882aa17c7b9e7710b7d3853fac77b41d"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed86eaf61575061e328b246005ed4d8d32823f552f8429cad636260d15e928bf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b18e153f943171e023fe663e11b2b92f166fd4984f30055f09e5dcde1e2b0e2b"
   end
 
   depends_on "rust" => :build
 
   resource "litellm-pricing-json" do
-    url "https://raw.githubusercontent.com/BerriAI/litellm/294cdc73fdc1b8fd8db5aa872400a5a7b2deb40f/model_prices_and_context_window.json"
-    version "294cdc73fdc1b8fd8db5aa872400a5a7b2deb40f"
-    sha256 "18e272e7fb74ca04a3eb640bff0d9afd7f649e791523fa896161ccaf6a752157"
+    url "https://raw.githubusercontent.com/BerriAI/litellm/5ef2d361f991a1786ed1dcc02923b03b36f9923a/model_prices_and_context_window.json"
+    version "5ef2d361f991a1786ed1dcc02923b03b36f9923a"
+    sha256 "4d0def7e3cc34da66e35eef94cf38582adbcba1d3a43071e5287c7e232b0df6b"
 
     # Fetch the latest available resource
     livecheck do
@@ -28,6 +28,7 @@ class Ccusage < Formula
   deny_network_access!
 
   def fetch
+    ENV["RUSTC_BOOTSTRAP"] = "1"
     cd "rust" do
       system "cargo", "fetch", *std_cargo_fetch_args
     end
@@ -36,6 +37,7 @@ class Ccusage < Formula
   def install
     resource("litellm-pricing-json").stage buildpath
     ENV["CCUSAGE_PRICING_JSON_PATH"] = buildpath/"model_prices_and_context_window.json"
+    ENV["RUSTC_BOOTSTRAP"] = "1"
     system "cargo", "install", *std_cargo_args(path: "rust/crates/ccusage")
   end
 
