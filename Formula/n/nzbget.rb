@@ -2,6 +2,7 @@ class Nzbget < Formula
   desc "Binary newsgrabber for nzb files"
   homepage "https://nzbget.com"
   license "GPL-2.0-or-later"
+  revision 1
   head "https://github.com/nzbgetcom/nzbget.git", branch: "develop"
 
   stable do
@@ -14,7 +15,7 @@ class Nzbget < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "690798cf39868ac37bac5ef622b573fa66a3bcdf9b0fa730e89cb36dc28b4b8a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1762d3e6cbcf887be4eab6ae1ff974e1bb40fa535bd91aa313ba6ca92af060db"
   end
 
   depends_on "cmake" => :build
