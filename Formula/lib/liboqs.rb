@@ -1,10 +1,9 @@
 class Liboqs < Formula
   desc "Library for quantum-safe cryptography"
   homepage "https://openquantumsafe.org/"
-  url "https://github.com/open-quantum-safe/liboqs/archive/refs/tags/0.16.0.tar.gz"
-  sha256 "162d5b510518ee5f285f82fa1f16402a885176e818bf1b1a4c3c91c9a2f01eae"
+  url "https://github.com/open-quantum-safe/liboqs/archive/refs/tags/0.17.0.tar.gz"
+  sha256 "1f80061524a1db057e18197492cb5dc7aeea6210d24050fb314e2c94c22e11e7"
   license "MIT"
-  revision 1
 
   livecheck do
     url :stable
@@ -12,7 +11,7 @@ class Liboqs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b8b604c15874ac85205a779047a70cb89c19a18e34b4e459ff7720e5a2d5e85"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b8eca9bdd7a56e7267eab77a4fc0b85b670863a39b31a9e44cc417a2277fc724"
   end
 
   depends_on "cmake" => :build
@@ -25,6 +24,9 @@ class Liboqs < Formula
   def openssl = "openssl@4"
 
   def install
+    # Preserve per-target `-march` flags for code selected by runtime CPU detection (`OQS_DIST_BUILD`)
+    ENV.runtime_cpu_detection
+
     args = %W[
       -DBUILD_SHARED_LIBS=ON
       -DOQS_USE_OPENSSL=ON
