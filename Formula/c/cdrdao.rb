@@ -14,7 +14,7 @@ class Cdrdao < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "01e244f9b243d9ecc4fa585f39a0053d36e61b82a8eb70de5a0c7295edb8b277"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4f3a6981e0d5afcfa5b11517493fc43fe9e6b4ef8e92cc1ded71d68997d16368"
   end
 
   depends_on "autoconf" => :build
