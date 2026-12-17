@@ -5,6 +5,7 @@ class OpensslAT4 < Formula
   mirror "http://fresh-center.net/linux/misc/openssl-4.1.1.tar.gz"
   sha256 "cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62"
   license "Apache-2.0"
+  revision 1
 
   livecheck do
     url "https://openssl-library.org/source/"
@@ -12,7 +13,7 @@ class OpensslAT4 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a8b711c12bd54098f6556cf8e32934e98f07b542d315e322fc9afa0e554e621"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0b006b93401e2d9d27e3a0892b18ef699f37cb259d25dacac369aea562dcfa2"
   end
 
   depends_on "ca-certificates" => :no_linkage
@@ -27,12 +28,12 @@ class OpensslAT4 < Formula
   # Tests require an internet connection
   allow_network_access! :build
 
-  # OpenHarmony: some devices have heterogeneous CPU cores where only part of
-  # the cores support SVE2. OpenSSL can probe SVE2 on a capable core and then
-  # execute the SVE2 assembly on a core without SVE2, raising SIGILL. Disable SVE2.
+  # OpenHarmony: use getauxval() to read the system-wide HWCAP/HWCAP2 feature
+  # set instead of probing the current CPU core. On heterogeneous devices,
+  # per-core probing can enable SVE2 and then SIGILL after thread migration.
   if OS.ohos?
     patch do
-      file "Patches/openssl@4/0001-armcap-disable-sve2.patch"
+      file "Patches/openssl@4/0001-armcap-use-getauxval-on-ohos.patch"
     end
   end
 
