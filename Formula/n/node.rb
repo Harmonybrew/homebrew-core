@@ -4,6 +4,7 @@ class Node < Formula
   url "https://nodejs.org/dist/v26.15.0/node-v26.15.0.tar.xz"
   sha256 "b41e7fba2d7ecb25d3a6155bb6a4308023ac1df783e05ae078d3e24340235f4b"
   license "MIT"
+  revision 1
   head "https://github.com/nodejs/node.git", branch: "main"
 
   livecheck do
@@ -20,8 +21,13 @@ class Node < Formula
   depends_on "llvm@22" => :build
   depends_on "python@3.14" => :build
 
-  patch do
-    file "Patches/node/0001-openssl-armcap-disable-sve2.patch"
+  # OpenHarmony: use getauxval() to read the system-wide HWCAP/HWCAP2 feature
+  # set instead of probing the current CPU core. On heterogeneous devices,
+  # per-core probing can enable SVE2 and then SIGILL after thread migration.
+  if OS.ohos?
+    patch do
+      file "Patches/node/0001-openssl-armcap-use-getauxval-on-ohos.patch"
+    end
   end
 
   def install
