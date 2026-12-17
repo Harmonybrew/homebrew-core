@@ -5,6 +5,7 @@ class NodeAT24 < Formula
   sha256 "8ee4652b61182ed3770d20d2d2e3ac9cdab571328ebd3f0289359ae2392fbbdd"
   license "MIT"
   compatibility_version 1
+  revision 1
 
   livecheck do
     url "https://nodejs.org/dist/"
@@ -12,11 +13,16 @@ class NodeAT24 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "576c7aaca11685b46ba97965fc01f068bf3db7c5d53ff159a881d08563bc2233"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e674a5e1d8509b79ea03333c4930294dac9dfaf2ef8a36a44b94775745b3e3f6"
   end
 
-  patch do
-    file "Patches/node@24/0001-openssl-armcap-disable-sve2.patch"
+  # OpenHarmony: use getauxval() to read the system-wide HWCAP/HWCAP2 feature
+  # set instead of probing the current CPU core. On heterogeneous devices,
+  # per-core probing can enable SVE2 and then SIGILL after thread migration.
+  if OS.ohos?
+    patch do
+      file "Patches/node@24/0001-openssl-armcap-use-getauxval-on-ohos.patch"
+    end
   end
 
   keg_only :versioned_formula
