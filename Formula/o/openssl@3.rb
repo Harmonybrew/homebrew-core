@@ -14,7 +14,7 @@ class OpensslAT3 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7736acb4cb22ef8ad807829c2160635ff5592fbf8d1415f5fb787088694bd4ea"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f2e44aadae98ae2f5871672aa5caf1240ff6e0e8a02eb37c2feaca63cf5ece34"
   end
 
   # OpenHarmony: use getauxval() to read the system-wide HWCAP/HWCAP2 feature
