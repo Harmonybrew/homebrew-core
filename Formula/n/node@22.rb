@@ -13,7 +13,7 @@ class NodeAT22 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "33cde84e05c440bc68eedfaacc2a47324d3316d941523346745df4cb543efd57"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7bfce99ff77eb6672f26a00d685ed5af348f88ce68aaf9627d58f7cdc8f802fc"
   end
 
   # OpenHarmony: use getauxval() to read the system-wide HWCAP/HWCAP2 feature
