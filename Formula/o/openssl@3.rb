@@ -6,6 +6,7 @@ class OpensslAT3 < Formula
   license "Apache-2.0"
   version_scheme 1
   compatibility_version 1
+  revision 1
 
   livecheck do
     url "https://openssl-library.org/source/"
@@ -13,15 +14,15 @@ class OpensslAT3 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7736acb4cb22ef8ad807829c2160635ff5592fbf8d1415f5fb787088694bd4ea"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f2e44aadae98ae2f5871672aa5caf1240ff6e0e8a02eb37c2feaca63cf5ece34"
   end
 
-  # OpenHarmony: some devices have heterogeneous CPU cores where only part of
-  # the cores support SVE2. OpenSSL can probe SVE2 on a capable core and then
-  # run the SVE2 assembly on a core without SVE2, raising SIGILL. Disable SVE2.
+  # OpenHarmony: use getauxval() to read the system-wide HWCAP/HWCAP2 feature
+  # set instead of probing the current CPU core. On heterogeneous devices,
+  # per-core probing can enable SVE2 and then SIGILL after thread migration.
   if OS.ohos?
     patch do
-      file "Patches/openssl@3/0001-armcap-disable-sve2.patch"
+      file "Patches/openssl@3/0001-armcap-use-getauxval-on-ohos.patch"
     end
   end
 
