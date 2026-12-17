@@ -6,7 +6,7 @@ class Darcs < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4d3e450ceaeaead75e77ac3d04161aad1269904a0fed3188396bc3c703df9d3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2de0d7f2c92a4a006f9b42b716ed37287d15776cb7127afbd818f54e3a4f46dc"
   end
 
   depends_on "cabal-install" => :build
