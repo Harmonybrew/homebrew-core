@@ -6,6 +6,7 @@ class PortableRuby < PortableFormula
   url "https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.gz"
   sha256 "b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1"
   license "Ruby"
+  revision 1
 
   # This regex restricts matching to versions other than X.Y.0.
   livecheck do
@@ -126,10 +127,6 @@ class PortableRuby < PortableFormula
       --disable-install-rdoc
       --disable-dependency-tracking
     ]
-
-    # OHOS: platform must be `aarch64-linux-ohos`; the host triplet's OS field
-    # otherwise carries the libc (`aarch64-linux-musl-ohos`).
-    args << "--host=aarch64-linux" if OS.ohos?
 
     # The Intel bottle is cross-built on a GitHub macos-15 runner whose Xcode
     # ships <stdckdint.h>, so configure bakes HAVE_STDCKDINT_H into the shipped
