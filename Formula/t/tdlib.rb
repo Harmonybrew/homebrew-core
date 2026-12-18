@@ -7,7 +7,7 @@ class Tdlib < Formula
   head "https://github.com/tdlib/td.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "badaa5b3ad36e916e1d4637f5717240931015e520efd75ca801098a978a481ee"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "468910ceb5df3c561a3e0bd4e75d000e9fbd214c23756f3ff6a49504027f9547"
   end
 
   depends_on "cmake" => :build
