@@ -5,7 +5,7 @@ class LlvmAT22 < Formula
   sha256 "922f1817a0df7b1489272d18134ee0087a8b068828f87ac63b9861b1a9965888"
   # The LLVM Project is under the Apache License v2.0 with LLVM Exceptions
   license "Apache-2.0" => { with: "LLVM-exception" }
-  revision 7
+  revision 8
 
   livecheck do
     url :stable
@@ -521,7 +521,12 @@ class LlvmAT22 < Formula
       # script and silently turn the default libc++ into the shared runtime.
       target_libdir.glob("libc++.so*").each(&:unlink)
       modules_json = stage/"libcxx/lib/libc++.modules.json"
-      mv(modules_json, target_libdir/"libc++.modules.json") if modules_json.exist?
+      if modules_json.exist?
+        target_modules_json = target_libdir/"libc++.modules.json"
+        mv(modules_json, target_modules_json)
+        # Moving from lib/ into lib/<triple>/ adds one directory level.
+        inreplace target_modules_json, '"../share/libc++/v1', '"../../share/libc++/v1'
+      end
       mv("#{stage}/libunwind/lib/libunwind.a", target_libdir/"libunwind.a")
       rm_r(target_incdir) if target_incdir.exist?
       mv("#{stage}/libcxx/include/c++/v1", target_incdir)
@@ -787,6 +792,11 @@ class LlvmAT22 < Formula
       assert_includes shared_readelf, "SONAME"
       assert_includes shared_readelf, "[libc++_shared.so]"
       assert_path_exists include/TARGET_TRIPLE/"c++/v1/iostream"
+      modules_json = lib/TARGET_TRIPLE/"libc++.modules.json"
+      assert_path_exists modules_json
+      JSON.parse(modules_json.read).fetch("modules").each do |mod|
+        assert_path_exists (lib/TARGET_TRIPLE/mod.fetch("source-path")).cleanpath
+      end
       assert_match "X86", shell_output("#{bin}/llvm-config --targets-built")
       assert_match "4__n1", shell_output("#{bin}/llvm-nm #{lib/TARGET_TRIPLE}/libc++_static.a")
 
