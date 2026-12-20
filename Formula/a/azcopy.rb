@@ -1,8 +1,8 @@
 class Azcopy < Formula
   desc "Azure Storage data transfer utility"
   homepage "https://github.com/Azure/azure-storage-azcopy"
-  url "https://github.com/Azure/azure-storage-azcopy/archive/refs/tags/v10.34.2.tar.gz"
-  sha256 "6ebe5d4d8a4776313d0440230a8a8d94a227d09e072d745d592b359b205e719f"
+  url "https://github.com/Azure/azure-storage-azcopy/archive/refs/tags/v10.34.4.tar.gz"
+  sha256 "cc221974d3ab378dd1a62e690928e581dff61d630bd9a5fd4c80f8a91b378de4"
   license "MIT"
   head "https://github.com/Azure/azure-storage-azcopy.git", branch: "main"
 
