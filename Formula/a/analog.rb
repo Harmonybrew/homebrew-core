@@ -1,8 +1,8 @@
 class Analog < Formula
   desc "Logfile analyzer"
   homepage "https://www.c-amie.co.uk/software/analog/"
-  url "https://github.com/c-amie/analog-ce/archive/refs/tags/6.0.18.tar.gz"
-  sha256 "6c5d3f05643196b64eadeccb7b5063e2508c0155ac34c1fe848f6d055c371933"
+  url "https://github.com/c-amie/analog-ce/archive/refs/tags/6.0.20.tar.gz"
+  sha256 "77d9ca5c5a372fa32002a755b1b7caf58105e99ccaa4d19b447076758d284d5e"
   license "GPL-2.0-only"
   head "https://github.com/c-amie/analog-ce.git", branch: "master"
 
