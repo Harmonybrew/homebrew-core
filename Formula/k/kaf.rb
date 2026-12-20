@@ -1,22 +1,50 @@
 class Kaf < Formula
   desc "Modern CLI for Apache Kafka"
   homepage "https://github.com/birdayz/kaf"
-  url "https://github.com/birdayz/kaf/archive/refs/tags/v0.2.14.tar.gz"
-  sha256 "83e78c19e5bce2d1922910809c19bacf489f6d16bbabefa6dcdd3e4b5c292b13"
+  url "https://github.com/birdayz/kaf/archive/refs/tags/v1.0.0.tar.gz"
+  sha256 "5e060aa5843aacd513733b4feb384de45711abf838c298eb646c6aab5c9ac1ab"
   license "Apache-2.0"
   head "https://github.com/birdayz/kaf.git", branch: "master"
 
-  bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "677045f3d085ccbf5afc2dd514f2674e145b39eb0a77cabf10cdfebed0b4d422"
+  depends_on "rust" => :build
+
+  deny_network_access!
+
+  if OS.ohos?
+    # nix 0.29.0 does not recognize target_env = "ohos" and selects the wrong
+    # cmsg_len type; mount the patched crate via [patch.crates-io] so the
+    # offline build uses it.
+    resource "nix" do
+      url "https://static.crates.io/crates/nix/nix-0.29.0.crate"
+      sha256 "71e2746dc3a24dd78b3cfcb7be93368c6de9963d30f43a6a73998a9cf4b17b46"
+
+      patch do
+        file "Patches/kaf/0001-ohos-nix-0.29.patch"
+      end
+    end
   end
 
-  depends_on "go" => :build
+  def fetch
+    if OS.ohos?
+      # Stage nix as a path source in buildpath, then re-resolve it while
+      # network access is still allowed, so the offline build picks up the
+      # patched crate instead of the copy in the cargo cache.
+      resource("nix").stage { (buildpath/"vendor/nix").install Dir["*"] }
+      File.write(buildpath/"Cargo.toml", <<~EOS, mode: "a")
+        [patch.crates-io.nix]
+        path = "vendor/nix"
+      EOS
+      system "cargo", "update", "--package", "nix@0.29.0", "--precise", "0.29.0"
+    end
+
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
 
   def install
-    system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/kaf"
+    system "cargo", "install", *std_cargo_args(path: "crates/kaf-cli")
 
-    generate_completions_from_executable(bin/"kaf", shell_parameter_format: :cobra)
+    system bin/"kaf", "generate", "man", man1
+    generate_completions_from_executable(bin/"kaf", "completion")
   end
 
   test do
