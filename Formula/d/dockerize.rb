@@ -1,8 +1,8 @@
 class Dockerize < Formula
   desc "Utility to simplify running applications in docker containers"
   homepage "https://github.com/jwilder/dockerize"
-  url "https://github.com/jwilder/dockerize/archive/refs/tags/v0.16.0.tar.gz"
-  sha256 "f24dd9242c203f96c199c66c05c43a12acead1b11ab4266c1e1ab6bdf3292669"
+  url "https://github.com/jwilder/dockerize/archive/refs/tags/v0.17.1.tar.gz"
+  sha256 "ac6f9a4d6e9d181a8931a6e0edbfc1cad592c85e094adc0e5228b269a9702c62"
   license "MIT"
   head "https://github.com/jwilder/dockerize.git", branch: "master"
 
