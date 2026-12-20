@@ -3,8 +3,8 @@ class Pipx < Formula
 
   desc "Execute binaries from Python packages in isolated environments"
   homepage "https://pipx.pypa.io"
-  url "https://files.pythonhosted.org/packages/86/0b/698bed571c5eb1529eaaeea420cb8c3d5b66d56bc7737c695b5b9db8dd47/pipx-1.21.2.tar.gz"
-  sha256 "c68c8729bbebbac0a29b576e289106504a53b81b30df404ecda582725664acbc"
+  url "https://files.pythonhosted.org/packages/1d/62/93c6a51694d7d498fd22c2bc238fc90a061cb4ecdeeb36fe4c04ff24ec9f/pipx-1.22.0.tar.gz"
+  sha256 "d0243932515d2424182cf5c679c6f814858bf3ebe77613c22c3ef8381e0f09f7"
   license "MIT"
   head "https://github.com/pypa/pipx.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Pipx < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "dcf8fe1034148ebc67d5190ae117cbac482c0a8f1be0d611a352608f1d7147a5"
   end
 
+  depends_on "rust" => :build # for filelock > python-sbom-backend > uv_build > maturin
   depends_on "python@3.15"
 
   resource "argcomplete" do
-    url "https://files.pythonhosted.org/packages/5b/cb/cfe53c9a30fdd57bc0bf69b8b25cf3f7b136e871ea381282cf8a77c3da3d/argcomplete-3.9.1.tar.gz"
-    sha256 "d69812b827ca8e5fb8fdac2c2732660f23bc5aa79ff2311379ae4d0c547abbe0"
+    url "https://files.pythonhosted.org/packages/81/49/ed5eda857def796df933e7f09e44af15f585408f5baa80fe0415197ff751/argcomplete-3.9.3.tar.gz"
+    sha256 "4a5c5e3fa695b75c0d8691c9240d9720c076f22590009f34f3ee5695f8bef138"
   end
 
   resource "click" do
@@ -25,8 +26,8 @@ class Pipx < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/4a/7e/52bf857e95fbad84c28d58fb33bcaa884dc64873c75a0e7604b301ad4bd7/filelock-4.5.2.tar.gz"
-    sha256 "746171db62cdb82528ce0e20ba18bbc50b221cd46b65b124c78acca04fdae391"
+    url "https://files.pythonhosted.org/packages/fd/31/6a97257d2f6c287adae314ac5cdaf20fd89d700497daacbb16b9fa415b73/filelock-4.7.0.tar.gz"
+    sha256 "e8bd243a446fc6d5b72beaf66ea9c8fe861b9c9282cd22866c41e9899182c076"
   end
 
   resource "packaging" do
@@ -35,8 +36,8 @@ class Pipx < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/d5/be/01f40680d6981259c43e296bcd52145da40fdeca1899878df8c744165430/platformdirs-4.14.10.tar.gz"
-    sha256 "4c3da89ceb5c706064290a7c1e38bda618f8efeeecb10b738312a35ed6d9e2f0"
+    url "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz"
+    sha256 "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
   end
 
   resource "userpath" do
