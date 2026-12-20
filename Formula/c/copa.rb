@@ -1,8 +1,8 @@
 class Copa < Formula
   desc "Tool to directly patch container images given the vulnerability scanning results"
   homepage "https://project-copacetic.github.io/copacetic/"
-  url "https://github.com/project-copacetic/copacetic/archive/refs/tags/v0.15.0.tar.gz"
-  sha256 "603d0882485fc41d27173a52b5d9c50c92223066bc40592cec2423f6da35d142"
+  url "https://github.com/project-copacetic/copacetic/archive/refs/tags/v0.16.0.tar.gz"
+  sha256 "0ab91f17cdd3f92ab8edb843cadd4b5375032ce7657d8c740656d2fc24748fe1"
   license "Apache-2.0"
   head "https://github.com/project-copacetic/copacetic.git", branch: "main"
 
