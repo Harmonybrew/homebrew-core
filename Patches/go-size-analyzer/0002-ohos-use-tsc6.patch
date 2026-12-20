@@ -1,0 +1,13 @@
+--- a/ui/package.json
++++ b/ui/package.json
+@@ -5,8 +5,8 @@
+   "private": true,
+   "packageManager": "pnpm@10.24.0",
+   "scripts": {
+-    "build:ui": "tsc && vite -c vite.config.ts build",
+-    "build:explorer": "tsc && vite -c vite.config-explorer.ts build",
++    "build:ui": "tsc6 && vite -c vite.config.ts build",
++    "build:explorer": "tsc6 && vite -c vite.config-explorer.ts build",
+     "dev:ui": "vite -c vite.config.ts",
+     "dev:explorer": "vite -c vite.config-explorer.ts",
+     "lint": "eslint .",

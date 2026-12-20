@@ -1,8 +1,8 @@
 class GoSizeAnalyzer < Formula
   desc "Analyzing the dependencies in compiled Golang binaries"
   homepage "https://gsa.zxilly.dev/"
-  url "https://github.com/Zxilly/go-size-analyzer/archive/refs/tags/v1.14.1.tar.gz"
-  sha256 "c33d0ff8c5c5fd37cb30d8d6a963fe07a20f13cfe4bf2cf3832af93f421eee11"
+  url "https://github.com/Zxilly/go-size-analyzer/archive/refs/tags/v1.15.0.tar.gz"
+  sha256 "6a1f942df8d6f320cd0ed39467a5a2b1975e18eb55b882ce55f0edeb28b88fa1"
   license "AGPL-3.0-only"
   head "https://github.com/Zxilly/go-size-analyzer.git", branch: "master"
 
@@ -28,6 +28,12 @@ class GoSizeAnalyzer < Formula
     # OpenHarmony native module; use esbuild's OpenHarmony WASM fallback.
     patch do
       file "Patches/go-size-analyzer/0001-ohos-use-esbuild-css-minify.patch"
+    end
+
+    # TypeScript 7 only ships native platform binaries for macOS, Linux and
+    # Windows; the bundled TypeScript 6 JS compiler is available as `tsc6`.
+    patch do
+      file "Patches/go-size-analyzer/0002-ohos-use-tsc6.patch"
     end
   end
 
