@@ -1,8 +1,8 @@
 class Librime < Formula
   desc "Rime Input Method Engine"
   homepage "https://rime.im"
-  url "https://github.com/rime/librime/archive/refs/tags/1.18.0.tar.gz"
-  sha256 "5768b3ac14b9b033891771d48d78fdb399860672cb864a937c5a1050068ab72c"
+  url "https://github.com/rime/librime/archive/refs/tags/1.19.0.tar.gz"
+  sha256 "33c4c23139bcd3abe67bdd1c1ca42e82762ab63e0c8a40a4b1338ed03ab1810d"
   license "BSD-3-Clause"
 
   bottle do
