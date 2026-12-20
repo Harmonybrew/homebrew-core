@@ -1,8 +1,8 @@
 class Viu < Formula
   desc "Simple terminal image viewer written in Rust"
   homepage "https://github.com/atanunq/viu"
-  url "https://github.com/atanunq/viu/archive/refs/tags/v1.6.1.tar.gz"
-  sha256 "639c1fe14aee5e34b635de041ac77177e2959cf26072d8ef69c444b15c8273bd"
+  url "https://github.com/atanunq/viu/archive/refs/tags/v1.8.0.tar.gz"
+  sha256 "4edb8a699533eee0bb2f17ee96d276c43d144ec5b5a3a16c726acaa31d828886"
   license "MIT"
   head "https://github.com/atanunq/viu.git", branch: "master"
 
@@ -12,13 +12,25 @@ class Viu < Formula
 
   depends_on "rust" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     system "cargo", "install", *std_cargo_args
   end
 
   test do
-    expected_output = "\e_Gi=31,s=1,v=1,a=q,t=d,f=24;AAAA\e\\\e[c\e[0m\e[38;5;202m▀\e[0m"
-    output = shell_output("#{bin}/viu #{test_fixtures("test.jpg")}").chomp
+    expected_output = "\e[0m\e[38;5;202m▀\e[0m"
+    if OS.ohos?
+      # The test sandbox exposes a zero-sized /dev/tty, so pass an explicit width
+      # to avoid viu sizing the image from terminal dimensions.
+      output = shell_output("#{bin}/viu --blocks --width 1 #{test_fixtures("test.jpg")}").chomp
+    else
+      output = shell_output("#{bin}/viu --blocks #{test_fixtures("test.jpg")}").chomp
+    end
     assert_equal expected_output, output
   end
 end
