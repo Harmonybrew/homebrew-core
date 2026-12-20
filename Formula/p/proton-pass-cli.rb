@@ -1,8 +1,8 @@
 class ProtonPassCli < Formula
   desc "Command-line interface for Proton Pass"
   homepage "https://protonpass.github.io/pass-cli/"
-  url "https://github.com/protonpass/pass-cli/archive/refs/tags/2.8.1.tar.gz"
-  sha256 "9bceade49998684a89a8464f65272d764a81845923631dc5b63e5056b8d1d50d"
+  url "https://github.com/protonpass/pass-cli/archive/refs/tags/2.8.2.tar.gz"
+  sha256 "7712b670c36090381fd67175cf87cb4eec8cfe39fc07a8ecd87bb026bc26bb0a"
   license "GPL-3.0-or-later"
 
   bottle do
@@ -22,9 +22,6 @@ class ProtonPassCli < Formula
   def fetch
     # Regenerate `Cargo.lock` after removing `pass-uniffi-bindgen` member
     system "cargo", "generate-lockfile"
-    # `ssh-agent-client-rs` 1.1.5 depends on `ssh-key` 0.7 while `pass-cli`
-    # still uses 0.6, so the regenerated lockfile no longer type-checks.
-    system "cargo", "update", "--package", "ssh-agent-client-rs", "--precise", "1.1.4"
     system "cargo", "fetch", *std_cargo_fetch_args
   end
 
