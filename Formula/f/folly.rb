@@ -1,10 +1,9 @@
 class Folly < Formula
   desc "Collection of reusable C++ library artifacts developed at Facebook"
   homepage "https://github.com/meta/folly"
-  url "https://github.com/meta/folly/archive/refs/tags/v2026.12.07.00.tar.gz"
-  sha256 "c34623572c60801282a6fd5ef46c5915e6680ed6ec3677fce356dcd71052126e"
+  url "https://github.com/meta/folly/archive/refs/tags/v2026.12.14.00.tar.gz"
+  sha256 "87cf12bf04802351507e9da47633d14dc9bbca6c0bd293c7742d2d730543f6ee"
   license "Apache-2.0"
-  revision 1
   compatibility_version 1
   head "https://github.com/meta/folly.git", branch: "main"
 
@@ -53,6 +52,13 @@ class Folly < Formula
     # deleting the already-implicitly-deleted copy assignment avoids that.
     patch do
       file "Patches/folly/0003-ohos-clang15-recursive-function.patch"
+    end
+
+    # OHOS's libc++ 15 lacks std::lexicographical_compare_three_way, which
+    # folly's container three-way comparisons rely on. Provide a local
+    # implementation and use it in the affected headers.
+    patch do
+      file "Patches/folly/0004-ohos-lexicographical-compare-three-way.patch"
     end
   end
 
