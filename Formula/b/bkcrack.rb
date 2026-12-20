@@ -1,8 +1,8 @@
 class Bkcrack < Formula
   desc "Crack legacy zip encryption with Biham and Kocher's known plaintext attack"
   homepage "https://github.com/kimci86/bkcrack"
-  url "https://github.com/kimci86/bkcrack/archive/refs/tags/v1.8.1.tar.gz"
-  sha256 "bb6a6d0bb1ccbb3c39cf8b3113581b5514b127023bbe0e864992c57e79346053"
+  url "https://github.com/kimci86/bkcrack/archive/refs/tags/v1.8.2.tar.gz"
+  sha256 "1fc10f3795c5728172d2a9e5b1a77d6b109e7160ec57210951325d0433a6878f"
   license "Zlib"
   head "https://github.com/kimci86/bkcrack.git", branch: "master"
 
@@ -16,9 +16,12 @@ class Bkcrack < Formula
   deny_network_access!
 
   def install
+    # OHOS libc++ 15 hides the C++20 ranges algorithms behind this switch.
+    ENV.append "CXXFLAGS", "-D_LIBCPP_ENABLE_EXPERIMENTAL" if OS.ohos?
+
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"
-    bin.install "build/src/bkcrack"
+    bin.install "build/src/cli/bkcrack"
     pkgshare.install "example"
   end
 
