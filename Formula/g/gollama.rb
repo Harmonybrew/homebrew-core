@@ -1,8 +1,8 @@
 class Gollama < Formula
   desc "Go manage your Ollama models"
   homepage "https://smcleod.net"
-  url "https://github.com/sammcj/gollama/archive/refs/tags/v2.0.7.tar.gz"
-  sha256 "7644ac3145809bc06a51e48cbf9c3512c92349e16161473e8953ff641d532bf8"
+  url "https://github.com/sammcj/gollama/archive/refs/tags/v2.0.8.tar.gz"
+  sha256 "6230b029e60960c66463b2c8afdfaf4a8ec06d94d71cfb782f9230d2dff27d1f"
   license "MIT"
   head "https://github.com/sammcj/gollama.git", branch: "main"
 
