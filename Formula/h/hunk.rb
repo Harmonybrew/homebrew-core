@@ -1,8 +1,8 @@
 class Hunk < Formula
   desc "Review-first terminal diff viewer for agent-authored changesets"
   homepage "https://hunk.dev/"
-  url "https://github.com/modem-dev/hunk/archive/refs/tags/v0.25.0.tar.gz"
-  sha256 "aca55758bc63aacbbb201aaeec618718aea70c10d65d97f5ec540bf3cb2c90a1"
+  url "https://github.com/modem-dev/hunk/archive/refs/tags/v0.26.0.tar.gz"
+  sha256 "d8348c4ccbf4f71d520decfd7e8e9c4432bb5702c73ea8f8f7e869e654520a99"
   license "MIT"
   head "https://github.com/modem-dev/hunk.git", branch: "main"
 
