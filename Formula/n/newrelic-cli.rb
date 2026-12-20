@@ -1,8 +1,8 @@
 class NewrelicCli < Formula
   desc "Command-line interface for New Relic"
   homepage "https://github.com/newrelic/newrelic-cli"
-  url "https://github.com/newrelic/newrelic-cli/archive/refs/tags/v0.117.8.tar.gz"
-  sha256 "97ab7a3c72800b09eec9ea17cc0de80c76ad19599752c900443db6c00414d27e"
+  url "https://github.com/newrelic/newrelic-cli/archive/refs/tags/v0.118.0.tar.gz"
+  sha256 "c6edf2f87cb900dd9aa977808d90c5ae47a00256edc618374f8d86e4051bedf3"
   license "Apache-2.0"
   head "https://github.com/newrelic/newrelic-cli.git", branch: "main"
 
