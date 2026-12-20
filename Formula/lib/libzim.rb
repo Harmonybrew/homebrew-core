@@ -1,9 +1,10 @@
 class Libzim < Formula
   desc "Reference implementation of the ZIM specification"
   homepage "https://download.openzim.org/release/libzim/"
-  url "https://github.com/openzim/libzim/archive/refs/tags/9.8.2.tar.gz"
-  sha256 "38f8e2139a089f00196f288f52f2d0677a6becc218f380b54ca70b6f162398bd"
+  url "https://github.com/openzim/libzim/archive/refs/tags/9.9.1.tar.gz"
+  sha256 "e93e04278e0816bfc0e3c88575a1ec226d8e85f14b338fb12d3558f2b07a2f2d"
   license "GPL-2.0-or-later"
+  compatibility_version 1
 
   bottle do
     rebuild 2
@@ -14,12 +15,14 @@ class Libzim < Formula
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
 
-  depends_on "icu4c@78"
+  depends_on "icu4c@79"
   depends_on "xapian"
   depends_on "xz"
   depends_on "zstd"
 
   uses_from_macos "python" => :build
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", *std_meson_args
