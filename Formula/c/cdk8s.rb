@@ -1,8 +1,8 @@
 class Cdk8s < Formula
   desc "Define k8s native apps and abstractions using object-oriented programming"
   homepage "https://cdk8s.io/"
-  url "https://registry.npmjs.org/cdk8s-cli/-/cdk8s-cli-2.207.93.tgz"
-  sha256 "191e31137201668e3de1a475f11810c4564e67712ff593165db5fba3ffeff12f"
+  url "https://registry.npmjs.org/cdk8s-cli/-/cdk8s-cli-2.207.97.tgz"
+  sha256 "ebc6f90144c83bbe09b3a01031dae5118e41291e469a5ebbda410d97c7905134"
   license "Apache-2.0"
 
   bottle do
