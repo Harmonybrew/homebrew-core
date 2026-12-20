@@ -1,8 +1,8 @@
 class NodeBuild < Formula
   desc "Install NodeJS versions"
   homepage "https://github.com/nodenv/node-build"
-  url "https://github.com/nodenv/node-build/archive/refs/tags/v6.0.1.tar.gz"
-  sha256 "124cad62178f79f2cba3dc84df57d3dae6836d715e1c68212c0cf6d9c57f0a6c"
+  url "https://github.com/nodenv/node-build/archive/refs/tags/v6.0.3.tar.gz"
+  sha256 "90726ab94cb96388764d5c72fecb7cb42069656c4237b5886eef4faa6b4cc2b3"
   license "MIT"
   compatibility_version 1
   head "https://github.com/nodenv/node-build.git", branch: "main"
