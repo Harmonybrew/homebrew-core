@@ -7,7 +7,7 @@ class Zinit < Formula
   head "https://github.com/zdharma-continuum/zinit.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "174a64e8b788636a472f1f27ca25bb7c1493ec8ed7aa52172abd96c94acde0e6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "670cf8f29cc99b9612325f80ab191621340f115aac1945ee4f2b4c57b63e7234"
   end
 
   uses_from_macos "zsh"
