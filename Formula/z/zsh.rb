@@ -29,8 +29,7 @@ class Zsh < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec02e09e4d8d4a1907645bb597111b41d1e6157ced217c9843bdf91684b1486b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "efffac8d91ec422ee96dc95beba6cbe8c0d1fe4687c6d68fcfb731e377d3e85f"
   end
 
   head do
