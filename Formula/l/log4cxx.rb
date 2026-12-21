@@ -1,14 +1,13 @@
 class Log4cxx < Formula
   desc "Library of C++ classes for flexible logging"
   homepage "https://logging.apache.org/log4cxx/index.html"
-  url "https://www.apache.org/dyn/closer.lua?path=logging/log4cxx/1.8.0/apache-log4cxx-1.8.0.tar.gz"
-  mirror "https://archive.apache.org/dist/logging/log4cxx/1.8.0/apache-log4cxx-1.8.0.tar.gz"
-  sha256 "6a2e40dfa6b81a9a814ef2083d181b254f88324efff678368e5e61188a58fd3d"
+  url "https://www.apache.org/dyn/closer.lua?path=logging/log4cxx/2.0.0/apache-log4cxx-2.0.0.tar.gz"
+  mirror "https://archive.apache.org/dist/logging/log4cxx/2.0.0/apache-log4cxx-2.0.0.tar.gz"
+  sha256 "52bdc3cd7039b0e3ca0fe6ce6aaab1c693b47d53d2aabb2e11e83dc1e0a355e0"
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "790929a31724ffe678c5863fbb296fa0368d8d5a6d7ba93a7fcd9362f1f17dcd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "01c4b5f993d2745f5b3c1240b234f5ecc13a813ddec771f06435c05f2d2f9c76"
   end
 
   depends_on "cmake" => :build
