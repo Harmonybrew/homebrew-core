@@ -1,8 +1,8 @@
 class Nano < Formula
   desc "Free (GNU) replacement for the Pico text editor"
   homepage "https://www.nano-editor.org/"
-  url "https://www.nano-editor.org/dist/v9/nano-9.3.tar.xz"
-  sha256 "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d"
+  url "https://www.nano-editor.org/dist/v9/nano-9.4.tar.xz"
+  sha256 "f3b688f50d7458cd6cfcea1200a8dad7405fe92da7036200eb7ecf42480c99be"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -11,7 +11,7 @@ class Nano < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bfc1759b30babc3d79aec204b5448ea15de14406a5cac4254155d4e81f25ca66"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cef65a1d242ad9c8c538f6b19939e0780a48127c3a179301d4e63639ff554041"
   end
 
   head do
