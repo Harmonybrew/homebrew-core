@@ -12,7 +12,7 @@ class TclTkAT8 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "11c7a1a8394932fb167fc11a8eb44c7c42bbde2f4e1272dbbe54745d403d1381"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8fcf60692ebdd3c497fcbc6479055fe3b41a4955e6f2fd22ab39d0cdc9cb104a"
   end
 
   keg_only :versioned_formula
