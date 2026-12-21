@@ -7,7 +7,7 @@ class Mmark < Formula
   head "https://github.com/mmarkdown/mmark.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a0141bc73565072175038af8059fe11082ad4210e5893137e75521f8f7d261d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4e155e10996b75d99ce5dee464a8bc67f0ac5839eb1019e3bc7f76e9ec36b1f"
   end
 
   depends_on "go" => :build
