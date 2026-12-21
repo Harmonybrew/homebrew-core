@@ -12,7 +12,7 @@ class Highlight < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b9a27cd86d15e6250f48ddc4e810f81c1e74dbb78a5ceb49fcfe1b47c125b00"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f687cba73603776e3fe0919718c2b1987f951a2ae7c746d538c2be522152604"
   end
 
   depends_on "boost" => :build
