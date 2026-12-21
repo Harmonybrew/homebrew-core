@@ -7,7 +7,7 @@ class Yeet < Formula
   head "https://github.com/TecharoHQ/yeet.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3b5945dba8437fed80ae4184e11a6c1967f52adbcce9b996e7e5078c4c88195"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "594224f0a2be168aa3b70fa74abaff8333cbd7172fdd52eff165de6081d7322a"
   end
 
   depends_on "go" => :build
