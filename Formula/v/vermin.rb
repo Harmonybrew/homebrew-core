@@ -3,13 +3,13 @@ class Vermin < Formula
 
   desc "Concurrently detect the minimum Python versions needed to run code"
   homepage "https://github.com/netromdk/vermin"
-  url "https://files.pythonhosted.org/packages/3f/e2/ec751ab6385d29be7a8d7a54379fa7d3267440c55dde0f265a0730417027/vermin-1.9.2.tar.gz"
-  sha256 "ba4e01ab817c6baadf5f057bd6ea691e1147bcaf00c1ac8db54df0e25c6d2c6d"
+  url "https://files.pythonhosted.org/packages/28/5c/bf551b0f7fa891764451443aa69eec3d41b3db8d2db8d80973ac19a33b3e/vermin-1.9.3.tar.gz"
+  sha256 "ea3e7aab97a77544d416d64bf3827950ef88d74c288736fdf366a87190874b43"
   license "MIT"
   head "https://github.com/netromdk/vermin.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d00d4a72e9991e464d6d09080b53a8b1468a85944145530a7aad5f94293e4276"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bbca88311b663de1fa3ba2147e6d59a4918583055d8f147f157142a01f425285"
   end
 
   depends_on "python@3.14"
