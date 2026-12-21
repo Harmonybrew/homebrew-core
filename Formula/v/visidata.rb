@@ -8,7 +8,7 @@ class Visidata < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4544e575ba116e3ca3480ecc9c59669583701ccbfe97a8f077a9e56bfab5b761"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7a88f84421788608e43825011cc6919b07cd3c97b97f156bf27590346283cc11"
   end
 
   depends_on "python@3.15"
