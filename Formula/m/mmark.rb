@@ -1,13 +1,13 @@
 class Mmark < Formula
   desc "Powerful markdown processor in Go geared towards the IETF"
   homepage "https://mmark.miek.nl/"
-  url "https://github.com/mmarkdown/mmark/archive/refs/tags/v2.2.51.tar.gz"
-  sha256 "2ced884730b498e1aec4636d65bffaf36113e28a32a8b41f07b4f08b0ab8fa8b"
+  url "https://github.com/mmarkdown/mmark/archive/refs/tags/v2.2.52.tar.gz"
+  sha256 "1426ebd52fb93af3837db9ed699c550366b69d60642b13e03d9edb96db21856f"
   license "BSD-2-Clause"
   head "https://github.com/mmarkdown/mmark.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a0141bc73565072175038af8059fe11082ad4210e5893137e75521f8f7d261d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4e155e10996b75d99ce5dee464a8bc67f0ac5839eb1019e3bc7f76e9ec36b1f"
   end
 
   depends_on "go" => :build
