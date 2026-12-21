@@ -3,13 +3,13 @@ class SigmaCli < Formula
 
   desc "CLI based on pySigma"
   homepage "https://github.com/SigmaHQ/sigma-cli"
-  url "https://files.pythonhosted.org/packages/cc/c6/2b99fa4d978fa955e082e5549e4c4f76bafe7e137e981dda8c79b3595892/sigma_cli-4.1.2.tar.gz"
-  sha256 "141d79a0814b5744e1794c350e2bb06111ff95b5e5109ab4b18e8c40a2b85bf9"
+  url "https://files.pythonhosted.org/packages/a3/c5/7ee657a77f7e32405730034ab03ff014c5818c1fef6be8ff5b7c43f62c94/sigma_cli-4.2.0.tar.gz"
+  sha256 "da9113177c9cced45c7bc02de5d2175c9550372d249ff2e363848c1219d451f4"
   license "LGPL-2.1-or-later"
   head "https://github.com/SigmaHQ/sigma-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ac65b02e4e672c67ddfb01c3223b08370a6782c705c4a7d60dbffb10d9c30e3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c4c85e5813562f21193c783c5d9a9671d621e838d5f123c3b64fcc1129d110b"
   end
 
   depends_on "pybind11" => :build # for `google-re2`
@@ -44,13 +44,13 @@ class SigmaCli < Formula
   end
 
   resource "google-re2" do
-    url "https://files.pythonhosted.org/packages/6b/60/805c654ba53d685513df955ee745f71920fe8e6a284faf0f9b9dc19b659c/google_re2-1.1.20251105.tar.gz"
-    sha256 "1db14a292ee8303b91e91e7c37e05ac17d3c467f29416c79ac70a78be3e65bda"
+    url "https://files.pythonhosted.org/packages/60/17/6f4b92aa26860a5e9594addcd3511e9f58edde60a6c541c8064c8bbd420f/google_re2-1.1.20261208.tar.gz"
+    sha256 "5698d1fd7936d13267d16234db874856c8b8ee85764b9537cfc7d4c09ef82951"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jinja2" do
@@ -79,13 +79,13 @@ class SigmaCli < Formula
   end
 
   resource "pyparsing" do
-    url "https://files.pythonhosted.org/packages/e4/11/b213bebff182584360cb8d17c72c1677fec5c5c228de439e63bcf8ab1c8f/pyparsing-3.3.3.tar.gz"
-    sha256 "928ae7e20211f3b6f3915a72f06a0cfd29ab9d24279dd6346b6b1a7146397d36"
+    url "https://files.pythonhosted.org/packages/c7/e0/19c8f1e51bdf2c0d288cf7a626aaec489fe1f523510b9a2844bbbc36b74e/pyparsing-3.3.4.tar.gz"
+    sha256 "dc235457bb2f8ec8dd7c902195634c4287a65c7a8cd616570a530538299fc260"
   end
 
   resource "pysigma" do
-    url "https://files.pythonhosted.org/packages/ef/36/239e84acfbcdc9dba73ace9e6bc4e99d57e885af440430b49ff9bb5e3833/pysigma-2.4.0.tar.gz"
-    sha256 "70ba4976d8664090a2b1787edab4a41a9213d8d2d09ffa7bdc2a9212a40b636f"
+    url "https://files.pythonhosted.org/packages/61/ac/9993a94d792a1138c05ffd110e1cdb6edca91f92684a7ac891c5128e8db2/pysigma-2.5.0.tar.gz"
+    sha256 "80254eb56de8b5a61c494df9b10c2551f948085e9b2777ec6a2b230822d10111"
   end
 
   resource "pysigma-backend-sqlite" do
@@ -94,8 +94,8 @@ class SigmaCli < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "requests" do
@@ -104,13 +104,13 @@ class SigmaCli < Formula
   end
 
   resource "types-pyyaml" do
-    url "https://files.pythonhosted.org/packages/3d/fe/e4d32b089d06f3b5d2f3f1909b1cb450ce2e18ea6e2c1863d2b29ad0090e/types_pyyaml-6.0.12.20261122.tar.gz"
-    sha256 "7fa577c893a1db255cbb02320884ffcb97b7a219fe515bec6c5f15d5d3af41ed"
+    url "https://files.pythonhosted.org/packages/9a/37/1e224390143c8abdfba444586e5f393b237aea10ae2811316d02ee108b7d/types_pyyaml-6.0.12.20261217.tar.gz"
+    sha256 "34474947c7dde601b2afef65857add97b9abd5a3f22b84b57202aa5449db892f"
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   resource "wcwidth" do
