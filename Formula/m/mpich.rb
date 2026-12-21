@@ -12,7 +12,7 @@ class Mpich < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e34bc51ead17854029c28f4712dd9d93edcfdb3f51f22ce85e5feb43f2045008"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e72412fabc8cc81b62f77ebd9201bde2fa218d2bc549229665f981bf87954eb5"
   end
 
   head do
