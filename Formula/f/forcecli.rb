@@ -7,7 +7,7 @@ class Forcecli < Formula
   head "https://github.com/ForceCLI/force.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac93d7fd0cc906ecd0826278b4a6fd0633f4919a72df95ba2c5b99538c269725"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fbbe407e2e2c344766486ca193a51817586c3a5cb42d8cd1863bf4dfbe0a865f"
   end
 
   depends_on "go" => :build
