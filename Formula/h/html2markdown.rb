@@ -7,8 +7,7 @@ class Html2markdown < Formula
   head "https://github.com/JohannesKaufmann/html-to-markdown.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6a0ce3fb37bce3dae3c0d93d1c0e661ae0ba86bca2d7074078e4fe4a3a5e2e2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "31b3f3b40ef6a506d7bf9c18eee26595ce10523f2adbeacdae056e654525e039"
   end
 
   depends_on "go" => :build
