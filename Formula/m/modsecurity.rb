@@ -1,13 +1,12 @@
 class Modsecurity < Formula
   desc "Libmodsecurity is one component of the ModSecurity v3 project"
   homepage "https://github.com/owasp-modsecurity/ModSecurity"
-  url "https://github.com/owasp-modsecurity/ModSecurity/releases/download/v3.0.17/modsecurity-v3.0.17.tar.gz"
-  sha256 "f283b33d5c21130fd3a15c84a93a1abe12bd1949edaf44288b12af571b671a50"
+  url "https://github.com/owasp-modsecurity/ModSecurity/releases/download/v3.0.18/modsecurity-v3.0.18.tar.gz"
+  sha256 "971e764a456c5b8da431026cfc7bd879d972e25d446e199920722433bdf3f920"
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8dfa8d2cd0e6e237e0480cd98b2754d5c012893aa1315bc6d17df76613efffa9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c4646ee6e28966841e2f3dfe87723f229f42791bffd4649c820424038944bb4"
   end
 
   depends_on "autoconf" => :build
