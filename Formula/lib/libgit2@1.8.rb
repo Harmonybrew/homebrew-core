@@ -1,10 +1,9 @@
 class Libgit2AT18 < Formula
   desc "C library of Git core methods that is re-entrant and linkable"
   homepage "https://libgit2.org/"
-  url "https://github.com/libgit2/libgit2/archive/refs/tags/v1.8.7.tar.gz"
-  sha256 "a548a2209c3e99d6bb685d843396fff3a7d3ffd8340adb5d8851637cfe8cd134"
+  url "https://github.com/libgit2/libgit2/archive/refs/tags/v1.8.8.tar.gz"
+  sha256 "7d7fda403c2ede8adc351332725e4ae0fa0aff55b41e30638cd9d03338f7e36f"
   license "GPL-2.0-only" => { with: "GCC-exception-2.0" }
-  revision 1
 
   livecheck do
     url :stable
@@ -12,7 +11,7 @@ class Libgit2AT18 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "63cf3066453b994c1fb46881ef4956c23cdf38cd3680200338eb4329ddd25073"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8de6ff562079c273824bca2f12217bc803bdbfe6b7286683b03d87eb4ea1cb65"
   end
 
   keg_only :versioned_formula
