@@ -15,7 +15,8 @@ class Gitsign < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9cde281afa24649a25f178652ceb754fb3b2d60b1e4216b3b19482b709cf044b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9af3647311fb58851c12774dd20583c494dd3fd703b22f9d7201bf8e20db3552"
   end
 
   depends_on "go" => :build
