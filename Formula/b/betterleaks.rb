@@ -1,13 +1,13 @@
 class Betterleaks < Formula
   desc "Secrets scanner built for configurability and speed"
   homepage "https://betterleaks.com"
-  url "https://github.com/betterleaks/betterleaks/archive/refs/tags/v1.10.1.tar.gz"
-  sha256 "a2ef12e63d0218b99bab1aa1a5767fc8395d6e3d33c537a30d1f13c7bae0f5c9"
+  url "https://github.com/betterleaks/betterleaks/archive/refs/tags/v2.0.3.tar.gz"
+  sha256 "ed864ac46d9a660fdc2e5d1c71887aff337cf69fce283bd60ad8321ce46963e5"
   license "MIT"
   head "https://github.com/betterleaks/betterleaks.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "32877b8bc807152776052b7c36b31f5f2715fa9d635a354456328aa39bb64c97"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a1fa035c8da73aeda79bfae5ef941d81a939265e51bf4712063d663ded59529"
   end
 
   depends_on "go" => :build
@@ -19,10 +19,8 @@ class Betterleaks < Formula
   end
 
   def install
-    ldflags = "-X github.com/betterleaks/betterleaks/version.Version=#{version}"
+    ldflags = "-X github.com/betterleaks/betterleaks/v2/version.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:)
-
-    generate_completions_from_executable(bin/"betterleaks", shell_parameter_format: :cobra)
   end
 
   test do
@@ -40,15 +38,15 @@ class Betterleaks < Formula
 
     report = testpath/"report.json"
     output = shell_output(
-      "#{bin}/betterleaks dir --no-banner --log-level error " \
+      "#{bin}/betterleaks fs --silent --log-level error " \
       "--config #{testpath}/betterleaks.toml " \
-      "--report-format json --report-path #{report} #{testpath}/secrets.txt 2>&1",
+      "--output #{report} #{testpath}/secrets.txt 2>&1",
       1,
     )
     assert_empty output
 
-    findings = JSON.parse(report.read)
+    findings = JSON.parse(report.read)["findings"]
     assert_equal 1, findings.length
-    assert_equal "custom-secret", findings.first["RuleID"]
+    assert_equal "custom-secret", findings.first["rule_id"]
   end
 end
