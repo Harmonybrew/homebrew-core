@@ -6,11 +6,26 @@ class Gitsign < Formula
   license "Apache-2.0"
   head "https://github.com/sigstore/gitsign.git", branch: "main"
 
+  # There can be a notable gap between when a version is tagged and a
+  # corresponding release is created, so we check the "latest" release instead
+  # of the Git tags.
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9cde281afa24649a25f178652ceb754fb3b2d60b1e4216b3b19482b709cf044b"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9af3647311fb58851c12774dd20583c494dd3fd703b22f9d7201bf8e20db3552"
   end
 
   depends_on "go" => :build
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
 
   def install
     ldflags = %W[-X github.com/sigstore/gitsign/pkg/version.gitVersion=#{version}]
@@ -22,7 +37,7 @@ class Gitsign < Formula
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/gitsign --version")
+    assert_match version.to_s, shell_output("#{bin}/gitsign version")
 
     system "git", "clone", "https://github.com/sigstore/gitsign.git"
     cd testpath/"gitsign" do
