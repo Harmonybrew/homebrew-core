@@ -12,7 +12,7 @@ class Tfswitch < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "234423e26a38b86de5e9d1ed274f936643e7424654d210d2205f896a61fbef7f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "58ad26254c8c14051d88729d6b4041a0f2caf9d524b23ab487cf6a015ebeee3d"
   end
 
   depends_on "go" => :build
