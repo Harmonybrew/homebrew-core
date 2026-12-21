@@ -1,12 +1,12 @@
 class Marked < Formula
   desc "Markdown parser and compiler built for speed"
   homepage "https://marked.js.org/"
-  url "https://registry.npmjs.org/marked/-/marked-18.4.1.tgz"
-  sha256 "1fff39e398ee8031cdb36acf7e9573885641553c69ffc60e40fc100924aeaad0"
+  url "https://registry.npmjs.org/marked/-/marked-18.4.2.tgz"
+  sha256 "87595069257039c0e0930d33d33db2a85dc94fe90035d3ee177832425b99d9df"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ddc908c48f20564a4911c57227bfdddb432764ff2a827c90b617af9d7a9f016f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e3bd9f601d91f4e1d6e623d3ab912caf611d35c4ce6166195637a7fc5163ccd"
   end
 
   depends_on "node"
