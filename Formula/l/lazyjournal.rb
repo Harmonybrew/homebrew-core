@@ -1,13 +1,13 @@
 class Lazyjournal < Formula
   desc "TUI for logs from journalctl, file system, Docker, Podman and Kubernetes pods"
   homepage "https://github.com/Lifailon/lazyjournal"
-  url "https://github.com/Lifailon/lazyjournal/archive/refs/tags/0.8.8.tar.gz"
-  sha256 "1c6a9b66fa53dec4a379ae0d9a8d4de706f31a79e0b7a05a1c8116d1ec0b45bb"
+  url "https://github.com/Lifailon/lazyjournal/archive/refs/tags/0.8.9.tar.gz"
+  sha256 "3390fdee6cd5739c926d70e2348c54bff909c7dd7b963142173d5150935b1874"
   license "MIT"
   head "https://github.com/Lifailon/lazyjournal.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f7c77387e8ea02bf3600ee93d35d3d50aaf2e210b1ee3a00b6aaec5a66208c74"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ccbb38df6ee9e9560754ac054c52e5e5453631f95ba00db773517c1535e69611"
   end
 
   depends_on "go" => :build
