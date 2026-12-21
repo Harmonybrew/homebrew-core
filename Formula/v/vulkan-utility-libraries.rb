@@ -1,8 +1,8 @@
 class VulkanUtilityLibraries < Formula
   desc "Utility Libraries for Vulkan"
   homepage "https://github.com/KhronosGroup/Vulkan-Utility-Libraries"
-  url "https://github.com/KhronosGroup/Vulkan-Utility-Libraries/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz"
-  sha256 "a5308b62e3bac84cf45c4d7dd5b830aabace4847fdb71f4fd7db3be034c2bebf"
+  url "https://github.com/KhronosGroup/Vulkan-Utility-Libraries/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz"
+  sha256 "41af4da957498ec60097b0a06c3cb24472dad1caa2f04e0a3c3ab3b9713e02b6"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/KhronosGroup/Vulkan-Utility-Libraries.git", branch: "main"
@@ -13,8 +13,7 @@ class VulkanUtilityLibraries < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f9860e5ad76a2758d4602b2190abdf1f43bacec64019cb503a8424852b14814"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e9ecf618092d362df3490b8250bd68c470d8605bedae9ef6eac54d502b94bc94"
   end
 
   depends_on "cmake" => :build
