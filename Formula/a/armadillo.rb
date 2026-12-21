@@ -1,8 +1,8 @@
 class Armadillo < Formula
   desc "C++ linear algebra library"
   homepage "https://arma.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/arma/armadillo-15.8.0.tar.xz"
-  sha256 "84cba6695fa523a7bf9d46bd20d000c4d4f108fbdc15ba45c294d507f5def880"
+  url "https://downloads.sourceforge.net/project/arma/armadillo-15.8.1.tar.xz"
+  sha256 "16f3248cb9c6479ee99e0e7e8e50a1b2f9597b1a0a7190861a7552b8516263a2"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class Armadillo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c133f05f69cb56f26d2589f7a3ce74d1721ccc84c84a1744cffa8d091d2bb08f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "49f558d4af530b5148ee58660557b089d735ad3a8bcae5ffa67b63872717cf07"
   end
 
   depends_on "cmake" => :build
