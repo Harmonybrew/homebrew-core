@@ -6,7 +6,7 @@ class SupabaseMcpServer < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee47451c93b32c51bd9c5e391b18ca1cdec8898c27c1e2a0784f74acf8afae01"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c5cd8432419c5526f61fc7f22a979890c879bd62c4f7f7936454ee362882cbf9"
   end
 
   depends_on "node"
