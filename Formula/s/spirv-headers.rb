@@ -12,8 +12,7 @@ class SpirvHeaders < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "333219ca44160632cd55d4c1fa412f78c1c46c6efa7e017ad39188f9bc453cc5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "97732163ab7f14c761ba9dae21c86580dda139d71142515bde7b4f7cc0821bde"
   end
 
   depends_on "cmake" => [:build, :test]
