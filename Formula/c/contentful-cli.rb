@@ -1,12 +1,12 @@
 class ContentfulCli < Formula
   desc "Contentful command-line tools"
   homepage "https://www.contentful.com/developers/docs/tutorials/cli/"
-  url "https://registry.npmjs.org/contentful-cli/-/contentful-cli-4.0.18.tgz"
-  sha256 "8fb06e228a53b5370bd325cb31ab91e08e7cbacdc938cc607d539c530d1999e7"
+  url "https://registry.npmjs.org/contentful-cli/-/contentful-cli-4.0.20.tgz"
+  sha256 "a98641e789a91950817ddadeb506c907250cf1cc307055140f67af37099bf977"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a50339888415047487c57e1d97ffd633593981c601d0f0c0d8bb2dfa1082843"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c447adef43b9d0202e48174b5a16707762b3499e37f34785f86f937d549fa4d"
   end
 
   depends_on "node"
