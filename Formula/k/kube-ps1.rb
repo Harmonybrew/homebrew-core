@@ -7,7 +7,7 @@ class KubePs1 < Formula
   head "https://github.com/jonmosco/kube-ps1.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3dea58f06b1e813b2051a20e0fcac66348f9d8b77622a0ad1921eb8f84f16486"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c4c8f138149201cb07d4f2ce3f3e135ee6eaf295d246b3faa729b565c26b064"
   end
 
   depends_on "kubernetes-cli"
