@@ -1,13 +1,13 @@
 class DockerAgent < Formula
   desc "Agent Builder and Runtime by Docker Engineering"
   homepage "https://docker.github.io/docker-agent/"
-  url "https://github.com/docker/docker-agent/archive/refs/tags/v1.171.0.tar.gz"
-  sha256 "dbeb0eb33005db26671b825b6eb623066d02316b448c234ed29cd2e02f1c80d7"
+  url "https://github.com/docker/docker-agent/archive/refs/tags/v1.172.0.tar.gz"
+  sha256 "098372a44fb5401127900fd386424d3e078e4ea3fd71d7f0741e614d76b8fc4b"
   license "Apache-2.0"
   head "https://github.com/docker/docker-agent.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "10d62a78b850c95f3b2fff345bd4272eab5326a7b0557a6634ce90adc320f360"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "783a78d8ddacdf0cbe10d64864adc7c273629005f9a24d6d1fd21ebe1d1fcf20"
   end
 
   depends_on "go" => :build
