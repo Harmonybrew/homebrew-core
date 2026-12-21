@@ -1,13 +1,13 @@
 class ChiselTunnel < Formula
   desc "Fast TCP/UDP tunnel over HTTP"
   homepage "https://github.com/jpillora/chisel"
-  url "https://github.com/jpillora/chisel/archive/refs/tags/v1.13.0.tar.gz"
-  sha256 "beae93bb474c814f4f076324b3d1a0a5a20e449025004072cdbd66aa5f42c461"
+  url "https://github.com/jpillora/chisel/archive/refs/tags/v1.13.1.tar.gz"
+  sha256 "a408c1fa3d55bd9aa05616f38e14dfb41682538038d423e19813586e429220f9"
   license "MIT"
   head "https://github.com/jpillora/chisel.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c6f29e21d0da3773a2af8ffd7164e6d365bdb96c2b73a5edaf8a96ed69db09c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f4c803c226955dce569a7fe8762f2365efef558d849e8ff82d7a5782da60438"
   end
 
   depends_on "go" => :build
