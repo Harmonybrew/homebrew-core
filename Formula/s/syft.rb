@@ -1,13 +1,13 @@
 class Syft < Formula
   desc "CLI for generating a Software Bill of Materials from container images"
   homepage "https://github.com/anchore/syft"
-  url "https://github.com/anchore/syft/archive/refs/tags/v1.57.2.tar.gz"
-  sha256 "1cf84a0b5481cc9b6bfa158e2cf1f51a69f4b3d2da1bb79be25511891f2dc473"
+  url "https://github.com/anchore/syft/archive/refs/tags/v1.58.0.tar.gz"
+  sha256 "6c1029eee0ec6cc1f038b0114ede1d849a379b2127e41fd459577e643f1986b0"
   license "Apache-2.0"
   head "https://github.com/anchore/syft.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e1adf510493c90c8b9684ddb5ecd0616dea8da4ef816b2b5827e6dbb67260e0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "61e2d1c4468c4f2cb175a94edcc5cba122fbaeeefc0f7af1f010b17d1daaac36"
   end
 
   depends_on "go" => :build
