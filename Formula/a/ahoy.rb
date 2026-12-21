@@ -7,8 +7,7 @@ class Ahoy < Formula
   head "https://github.com/ahoy-cli/ahoy.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "46272ef6bff94ee5aa7032e7030568bb515a8586534b254382a8adf438b729ab"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "092ec345b3868f3944d30c29d0d3b1ba2feebd7d5a710bf2c782c0ba77ee377c"
   end
 
   depends_on "go" => :build
