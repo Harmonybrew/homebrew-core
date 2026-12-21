@@ -1,13 +1,13 @@
 class Analog < Formula
   desc "Logfile analyzer"
   homepage "https://www.c-amie.co.uk/software/analog/"
-  url "https://github.com/c-amie/analog-ce/archive/refs/tags/6.0.18.tar.gz"
-  sha256 "6c5d3f05643196b64eadeccb7b5063e2508c0155ac34c1fe848f6d055c371933"
+  url "https://github.com/c-amie/analog-ce/archive/refs/tags/6.0.20.tar.gz"
+  sha256 "77d9ca5c5a372fa32002a755b1b7caf58105e99ccaa4d19b447076758d284d5e"
   license "GPL-2.0-only"
   head "https://github.com/c-amie/analog-ce.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5bd58e0e1ead70218465e4d7d7a9398a424313584e73b02392584ae40ee653b1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea1062820c27452098627a3bb7388c6c777dfddc7f84789cc5ea6a1fcc541cde"
   end
 
   depends_on "gd"
