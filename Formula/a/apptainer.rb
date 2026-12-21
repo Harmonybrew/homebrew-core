@@ -1,13 +1,13 @@
 class Apptainer < Formula
   desc "Application container and unprivileged sandbox platform for Linux"
   homepage "https://apptainer.org/"
-  url "https://github.com/apptainer/apptainer/releases/download/v1.6.0/apptainer-1.6.0.tar.gz"
-  sha256 "1d3d1206179fbb2b84b9c0a473a51ffd6fd7826fcfaa76a11a97ef2a209fee98"
+  url "https://github.com/apptainer/apptainer/releases/download/v1.6.1/apptainer-1.6.1.tar.gz"
+  sha256 "93f6ac63d59ab68ec618b857c38be8faf7e12d857c1129c40e01661fa39ba8b9"
   license "BSD-3-Clause"
   head "https://github.com/apptainer/apptainer.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "437dcf45140184bd2c698e444dd7a0da81ac6f1839e96105bbebaa9798607d1e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9246db0bac5228dc42985e9a4ab14044cf1d6d8b0827542e8b9f887f639b98b1"
   end
 
   # No relocation, the localstatedir to find configs etc is compiled into the program
