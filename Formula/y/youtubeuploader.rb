@@ -17,8 +17,7 @@ class Youtubeuploader < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9f14e277755fdf6cfab5f873d718f3fe9e5550118c68b43b976a82041595e11a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bed72bbb71000d34bc466ea113b4dd50a3a712d9629a118287fc592c276d8685"
   end
 
   depends_on "go" => :build
