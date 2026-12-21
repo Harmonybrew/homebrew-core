@@ -9,7 +9,7 @@ class Libnghttp3 < Formula
   head "https://github.com/ngtcp2/nghttp3.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "60a0647957f895579faefd91cf736e629bc9fd4c76790feba3018f2d6e38a20d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "05a8b6fea60a7338ecce5ce27b581f13b125ddd3836aaad24fd91718f447def5"
   end
 
   depends_on "cmake" => :build
