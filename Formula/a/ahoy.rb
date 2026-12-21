@@ -1,14 +1,13 @@
 class Ahoy < Formula
   desc "Creates self documenting CLI programs from commands in YAML files"
   homepage "https://ahoy-cli.github.io/"
-  url "https://github.com/ahoy-cli/ahoy/archive/refs/tags/v3.0.2.tar.gz"
-  sha256 "28a4a005126c797411b269fd873cb9c8c3a15eb47cdc63608be0d904fb9c4f23"
+  url "https://github.com/ahoy-cli/ahoy/archive/refs/tags/v3.1.0.tar.gz"
+  sha256 "d61d685c5a45d5a832f59e83888aa8976128ddd65ca32e9edff6c35b53fbf9d2"
   license "MIT"
   head "https://github.com/ahoy-cli/ahoy.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "46272ef6bff94ee5aa7032e7030568bb515a8586534b254382a8adf438b729ab"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "092ec345b3868f3944d30c29d0d3b1ba2feebd7d5a710bf2c782c0ba77ee377c"
   end
 
   depends_on "go" => :build
