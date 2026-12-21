@@ -1,13 +1,13 @@
 class BwmNg < Formula
   desc "Console-based live network and disk I/O bandwidth monitor"
   homepage "https://www.gropp.org/?id=projects&sub=bwm-ng"
-  url "https://github.com/vgropp/bwm-ng/archive/refs/tags/v0.6.3.tar.gz"
-  sha256 "c1a552b6ff48ea3e4e10110a7c188861abc4750befc67c6caaba8eb3ecf67f46"
+  url "https://github.com/vgropp/bwm-ng/archive/refs/tags/v0.7.tar.gz"
+  sha256 "f87a16e6f2dbafd806b7b83cf426199653b82bc36581b36d199f83065e060d97"
   license "GPL-2.0-or-later"
   head "https://github.com/vgropp/bwm-ng.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "34b29f7f49524c2185729d49b1175c724bd9a676a1cc17823a985f9b85c44fe4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3675f443127206f727de3627a2464bfd003527cd33a8ab7eed8bed9cf8de5fa"
   end
 
   depends_on "autoconf" => :build
