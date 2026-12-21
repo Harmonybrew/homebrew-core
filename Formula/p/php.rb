@@ -37,7 +37,7 @@ class Php < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3be6ccf0b04dc944d9e347a2570e7458d7f76609a2814be35f93b9072e41a66b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "95c1fc1f0470f40943a5d79f2b317b0040e334336586410c4a98488164b5475b"
   end
 
   head do
