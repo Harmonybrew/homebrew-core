@@ -1,8 +1,8 @@
 class Livekit < Formula
   desc "Scalable, high-performance WebRTC server"
   homepage "https://livekit.io"
-  url "https://github.com/livekit/livekit/archive/refs/tags/v1.14.0.tar.gz"
-  sha256 "be703c4c2c70b644039ffe4eec44e88fdb72eb6556c8dc5dc48120987873532d"
+  url "https://github.com/livekit/livekit/archive/refs/tags/v1.14.1.tar.gz"
+  sha256 "89382b8770c6da8e1ee1f5b61144582b152fe42ecc12ccb35b7bba9508767f73"
   license "Apache-2.0"
   head "https://github.com/livekit/livekit.git", branch: "master"
 
@@ -15,7 +15,7 @@ class Livekit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "43665b02373d7c21925aae70f3d95d9df2d669bb8acceaa382e82fb44c639836"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "34ac691453f93d6cced818d17de38e50176cd6e2e4f778e8e73900b48c413264"
   end
 
   depends_on "go" => :build
