@@ -1,8 +1,8 @@
 class DnscryptProxy < Formula
   desc "Secure communications between a client and a DNS resolver"
   homepage "https://dnscrypt.info"
-  url "https://github.com/DNSCrypt/dnscrypt-proxy/archive/refs/tags/2.1.21.tar.gz"
-  sha256 "8427c2d3c16a0509db89abaebe7a4390014c7e5919290d5dabef8130c5ff7019"
+  url "https://github.com/DNSCrypt/dnscrypt-proxy/archive/refs/tags/2.1.22.tar.gz"
+  sha256 "3ac00a25fa45aeebd67bc9f748c33d650f66e2e1d4ab1b568c0e1e18dac7a75c"
   license "ISC"
   head "https://github.com/DNSCrypt/dnscrypt-proxy.git", branch: "master"
 
@@ -12,7 +12,7 @@ class DnscryptProxy < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a14a30ec530e1fd7f365d3f1e4279f574a29f7ff010719d6a9bcf2ac95afc9ae"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "173bceaaa34bcf830be98d89b718c503d2dfddc7e80823080f25b819c46e9287"
   end
 
   depends_on "go" => :build
