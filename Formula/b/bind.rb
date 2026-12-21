@@ -10,8 +10,8 @@ class Bind < Formula
   version_scheme 1
 
   stable do
-    url "https://downloads.isc.org/isc/bind9/9.20.31/bind-9.20.31.tar.xz"
-    sha256 "9bfecd503ec79209d321053689c794da9f8dba993a24e9cd6bd7aa87cdf4122f"
+    url "https://downloads.isc.org/isc/bind9/9.20.32/bind-9.20.32.tar.xz"
+    sha256 "309b1acdd82cf7da0d43c2d4b6d995a41f8764dec9df7f214acdd741199bbf3c"
 
     depends_on "readline" # TODO: Remove in 9.22
   end
@@ -24,7 +24,7 @@ class Bind < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "204a1f9dd97203ae8231ad27707126c4fe6fc8b5489018ef4ce9b649765dcef0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "83d5fbc3990556f6f88248ad0e6472cff6d31bfa8de527bd11a5a013bde7112d"
   end
 
   head do
