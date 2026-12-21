@@ -7,7 +7,7 @@ class Libuvc < Formula
   head "https://github.com/libuvc/libuvc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1857187c837340f50146f32072ba672eed5609f2bc9f79c22ae40835be0f2ca0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8393f3749af63552c70bfa3ee4b5419aad28cf05e223525c5203caa3b6f91a34"
   end
 
   depends_on "cmake" => :build
