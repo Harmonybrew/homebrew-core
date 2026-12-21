@@ -7,7 +7,7 @@ class Bbrew < Formula
   head "https://github.com/Valkyrie00/bold-brew.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "599ef1d2f1ce9e51d48620c7d475aeeac3b0f760951d4314edeaa9014ebdbcb4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac91601b0a8d28a723187ac174f1e7826003c41f270d699adadf1fcdf5bc443c"
   end
 
   depends_on "go" => :build
