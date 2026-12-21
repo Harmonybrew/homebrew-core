@@ -7,7 +7,7 @@ class Rhash < Formula
   head "https://github.com/rhash/RHash.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c68881dcc980affb8694bba6aa3cba9e8213460190b544a40499d8e954670763"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a831c9b098ccd4c214a20e44c09278618e6a03ef6a67b3a319ae270d4986f843"
   end
 
   def install
