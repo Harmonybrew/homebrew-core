@@ -7,7 +7,7 @@ class Spicedb < Formula
   head "https://github.com/authzed/spicedb.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "de357427f7f43781c7b85d9a116f948691ec228f1cf9684deee1dd2c1aca580e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "39f536687f28c35df884403b975690d8ec88b5a85e2215c964efc77fe3d73737"
   end
 
   depends_on "go" => :build
