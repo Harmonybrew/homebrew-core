@@ -4,8 +4,8 @@ class Wolfssl < Formula
   # Git checkout automatically enables extra hardening flags
   # Ref: https://github.com/wolfSSL/wolfssl/blob/master/m4/ax_harden_compiler_flags.m4#L71
   url "https://github.com/wolfSSL/wolfssl.git",
-      tag:      "v5.9.4-stable",
-      revision: "3c5eead44904df64e6a5a1f4ebdce377d35a849a"
+      tag:      "v5.9.6-stable",
+      revision: "e45c9bb894c69176b7c1b8c45aa04fbe258a3370"
   license "GPL-3.0-or-later"
   compatibility_version 2
   head "https://github.com/wolfSSL/wolfssl.git", branch: "master"
@@ -17,8 +17,7 @@ class Wolfssl < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1da0291b47f7809eca03f87ce0fc46764c9169d1771cfbfa412888cc0e3a63f1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "67929fd5b40e04b451ef5fd3dae22254f54b260029b627b848a8ff45126f1996"
   end
 
   depends_on "autoconf" => :build
