@@ -2,8 +2,8 @@ class Codec2 < Formula
   desc "Open source speech codec"
   homepage "https://www.rowetel.com/?page_id=452"
   # Linked from https://freedv.org/
-  url "https://github.com/drowe67/codec2/archive/refs/tags/1.2.0.tar.gz"
-  sha256 "cbccae52b2c2ecc5d2757e407da567eb681241ff8dadce39d779a7219dbcf449"
+  url "https://github.com/drowe67/codec2/archive/refs/tags/1.3.0.tar.gz"
+  sha256 "dce41072b0ae047c2037bdbeb5237e9ca7a7ac2738723a20f8f872f052123ff5"
   license "LGPL-2.1-only"
 
   livecheck do
@@ -20,8 +20,7 @@ class Codec2 < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "75c5bd6ebfb1853060e9a9aa799a141c49dafcc2da4619e490ce185e44793d0e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "de1289f54c5a9f572f054a03ec2c9ac90a216ccbfd0114e3c134fc2e04e4e5ad"
   end
 
   depends_on "cmake" => :build
