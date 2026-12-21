@@ -7,7 +7,7 @@ class Ipatool < Formula
   head "https://github.com/majd/ipatool.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b09bebecbfe6fd8df0875ac854d1e9cd78a9a9186796a824c3cf022fde48e4d0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "62b33e70c827acebd43796e85b6f20a5773d42d10a10fa2d68be8ae210cf9255"
   end
 
   depends_on "go" => :build
