@@ -8,7 +8,7 @@ class Gsasl < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a44ca0baa69d7c0f6fdcf06dd04f4b6b8e402ee40a9b780d8aa617a2a1851109"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "62243f79bf590fa71a0dfc3f4b68e8e9dad1d70dc1e35257998739f3046d5d82"
   end
 
   depends_on "libgcrypt"
