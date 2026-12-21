@@ -6,7 +6,7 @@ class ContentfulCli < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a50339888415047487c57e1d97ffd633593981c601d0f0c0d8bb2dfa1082843"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c447adef43b9d0202e48174b5a16707762b3499e37f34785f86f937d549fa4d"
   end
 
   depends_on "node"
