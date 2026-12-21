@@ -9,7 +9,7 @@ class Vermin < Formula
   head "https://github.com/netromdk/vermin.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d00d4a72e9991e464d6d09080b53a8b1468a85944145530a7aad5f94293e4276"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bbca88311b663de1fa3ba2147e6d59a4918583055d8f147f157142a01f425285"
   end
 
   depends_on "python@3.14"
