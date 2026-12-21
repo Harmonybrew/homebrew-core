@@ -7,8 +7,7 @@ class Gickup < Formula
   head "https://github.com/cooperspencer/gickup.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe715c300b775c7c66efd982cd5b3e0fa13566c87ffc4a223d59b6909a416579"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "64d5c05e5614ab8bc1c9a8c19f5cee7d39c1922a7210405144bb6151ea10d1f9"
   end
 
   depends_on "go" => :build
