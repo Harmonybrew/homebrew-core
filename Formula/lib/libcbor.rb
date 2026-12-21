@@ -1,13 +1,13 @@
 class Libcbor < Formula
   desc "CBOR protocol implementation for C and others"
   homepage "https://github.com/PJK/libcbor"
-  url "https://github.com/PJK/libcbor/archive/refs/tags/v0.15.1.tar.gz"
-  sha256 "c91d9ecbb5c85a019a0529350e5fc6c9b93375f39ae16b337059ca4fa520bc53"
+  url "https://github.com/PJK/libcbor/archive/refs/tags/v0.15.2.tar.gz"
+  sha256 "e11834e757f856d28a4a576611cf6fc3c8cdbcc8be0398900bebe700dbf17008"
   license "MIT"
   compatibility_version 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d07f8c0f202f64f4e99df2238c76016377329a1b84ddddef353420c5517e5b2c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9cf0c3ac43b8201ba2915755247cb02794ef6ee9a7597d0e8998002f0665cb7d"
   end
 
   depends_on "cmake" => :build
