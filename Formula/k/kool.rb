@@ -1,13 +1,13 @@
 class Kool < Formula
   desc "Web apps development with containers made easy"
   homepage "https://kool.dev"
-  url "https://github.com/kool-dev/kool/archive/refs/tags/3.10.0.tar.gz"
-  sha256 "d4c17008a6738f330b5c1c6573f73a83e8eeb931aac3351d58ce7de0b13d1c3e"
+  url "https://github.com/kool-dev/kool/archive/refs/tags/3.12.0.tar.gz"
+  sha256 "8947120f6efb84becf8463713ddaf24f17faa6f1def11c40a8f463e830d0c13a"
   license "MIT"
   head "https://github.com/kool-dev/kool.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "14f20b61ab10559d6e6c4e1ca889a6b3a1576b049a40b7475eb4bd594838f732"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "933936262a99fa43a1770aba09760be08c1936e1b30c76684f45c8cf879e51e9"
   end
 
   depends_on "go" => :build
