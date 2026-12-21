@@ -2,13 +2,13 @@ class Gojq < Formula
   desc "Pure Go implementation of jq"
   homepage "https://github.com/itchyny/gojq"
   url "https://github.com/itchyny/gojq.git",
-      tag:      "v0.12.20",
-      revision: "e7c14eca0339b4a122f9b293a114e267f8699f49"
+      tag:      "v0.12.21",
+      revision: "d12562d5df5ce08fad7b6389861dd3fd9d50d5db"
   license "MIT"
   head "https://github.com/itchyny/gojq.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff92bbea92f81a51e437e468b8aca6300e90e12117541aa63a82321969bb89ed"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "97248cd0b289dbd4b705cc94c54453027e458c0f125088a0ad6a5b65f54da048"
   end
 
   depends_on "go" => :build
