@@ -2,12 +2,12 @@ class Fcgi < Formula
   desc "Protocol for interfacing interactive programs with a web server"
   # Last known good original homepage: https://web.archive.org/web/20080906064558/www.fastcgi.com/
   homepage "https://fastcgi-archives.github.io/"
-  url "https://github.com/FastCGI-Archives/fcgi2/archive/refs/tags/2.4.7.tar.gz"
-  sha256 "e41ddc3a473b555bdc0cbd80703dcb1f4610c1a7700d3b9d3d0c14a416e1074b"
+  url "https://github.com/FastCGI-Archives/fcgi2/archive/refs/tags/2.4.11.tar.gz"
+  sha256 "2dadc907f5e47ee250d4c62900bd2c42a1e568a99b6afaa7f8a971cd17480a25"
   license "OML"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "97a5628e590dbd751f2a9ccadc422e724c9a324008822156b04ee85e1ffb8016"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "823db79e48641c62633c127d17e96694b9c80c4abe3675fb4eac7ccc77961a9b"
   end
 
   depends_on "autoconf" => :build
