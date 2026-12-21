@@ -11,7 +11,7 @@ class RekorCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "72d1c5a5a3eb494b26d171463c7fef80931b63720aef40175e67d013ec8b211e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1382cd0eb982e6f3a8afb15891319d53dcea63d90ff66e2858d13c20096ab7a0"
   end
 
   depends_on "go" => :build
