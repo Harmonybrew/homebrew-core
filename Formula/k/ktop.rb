@@ -1,13 +1,13 @@
 class Ktop < Formula
   desc "Top-like tool for your Kubernetes clusters"
   homepage "https://ktop.app/"
-  url "https://github.com/vladimirvivien/ktop/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "c53b1c75a7436c328206cbad4328c883751bb69a7fa3ba497e359776a9770f68"
+  url "https://github.com/vladimirvivien/ktop/archive/refs/tags/v0.8.1.tar.gz"
+  sha256 "be88427e8e568391bb3b57e908d15b28f73d2be1b50d5918d0fb73249feec944"
   license "Apache-2.0"
   head "https://github.com/vladimirvivien/ktop.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "38e300d85b052972aa5fab690cf66d615b075134bfd180965c98e70b149260d3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "42565d2ca6b7707ea5b2462cf141b7d6a66eb868b5532ad05657f39aeb7954c4"
   end
 
   depends_on "go" => :build
