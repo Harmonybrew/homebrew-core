@@ -8,7 +8,7 @@ class SstpClient < Formula
   head "https://gitlab.com/sstp-project/sstp-client.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9822ede763566584900820699136cab2eacd911334ceb0855197f83f6ae3b901"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d55244096959f0f20a89b6f29e58184c27adc78f1cad8dce526cf27baaa6c87"
   end
 
   depends_on "pkgconf" => :build
