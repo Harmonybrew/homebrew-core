@@ -7,7 +7,7 @@ class Analog < Formula
   head "https://github.com/c-amie/analog-ce.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5bd58e0e1ead70218465e4d7d7a9398a424313584e73b02392584ae40ee653b1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea1062820c27452098627a3bb7388c6c777dfddc7f84789cc5ea6a1fcc541cde"
   end
 
   depends_on "gd"
