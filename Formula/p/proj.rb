@@ -14,7 +14,7 @@ class Proj < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d1e21c29709f3aee288481d6e49b13234d103f9004149b081e173c3a069bc39"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9bfe72b3f58fbd6a788143c38c79cab232fb19b9b106e071509257c8ceb225eb"
   end
 
   depends_on "cmake" => :build
