@@ -1,12 +1,12 @@
 class Tldx < Formula
   desc "Domain Availability Research Tool"
   homepage "https://brandonyoung.dev/blog/introducing-tldx/"
-  url "https://github.com/brandonyoungdev/tldx/archive/refs/tags/v1.6.1.tar.gz"
-  sha256 "b0e90ffe2ccc6d7175fdac8ad7fa9c289cd22c3655219b873b4ad7f1010af248"
+  url "https://github.com/brandonyoungdev/tldx/archive/refs/tags/v1.7.0.tar.gz"
+  sha256 "e9094b82beb0c9c7580f937886c8433fcf43f63287156b1fa9a445f9249b849d"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c55e2e95d9bb064676d69fc653ff8605482586ea53421dc5a9fa98db1c763fe4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f89d693b4764b46e5c500c7dac1e1161e209e44b9fae6c535f9a0ce17f2ab1a5"
   end
 
   depends_on "go" => :build
