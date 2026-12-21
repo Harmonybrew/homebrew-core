@@ -36,6 +36,10 @@ class PhpAT85 < Formula
     regex(/href=.*?php[._-]v?(#{Regexp.escape(version.major_minor)}(?:\.\d+)*)\.t/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bfae3237163b99c8b4b9784c64b43ca22510189d88da3323bfa31d9fef69242d"
+  end
+
   keg_only :versioned_formula
 
   # Security Support Until 31 Dec 2029
