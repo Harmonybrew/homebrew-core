@@ -1,14 +1,13 @@
 class Jd < Formula
   desc "JSON diff and patch"
   homepage "https://github.com/josephburnett/jd"
-  url "https://github.com/josephburnett/jd/archive/refs/tags/v2.5.0.tar.gz"
-  sha256 "f4d141122ad91d1e7628e9cfee95ca183113e144872cce61f6d3d56449efa19b"
+  url "https://github.com/josephburnett/jd/archive/refs/tags/v2.5.1.tar.gz"
+  sha256 "8b9a8309e126eecc4d24ae16d10fc0a5a0c01cde00505d15c009a4a54bfdcd68"
   license "MIT"
   head "https://github.com/josephburnett/jd.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0dde095eb79b2b14441bca39c6da4da71e0e848d2aaf97fb05600c76d22df619"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4245b312817183338a7bc64f14fbee1253c1ee9c66e2dfd35440297ae67298cc"
   end
 
   depends_on "go" => :build
