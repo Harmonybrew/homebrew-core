@@ -1,8 +1,8 @@
 class Wasmedge < Formula
   desc "Lightweight, high-performance, and extensible WebAssembly runtime"
   homepage "https://WasmEdge.org/"
-  url "https://github.com/WasmEdge/WasmEdge/releases/download/0.18.1/WasmEdge-0.18.1-src.tar.gz"
-  sha256 "589031c828628fbae8576e9d6ef497ac9888bca964dacacaa79ad9c82f9538bc"
+  url "https://github.com/WasmEdge/WasmEdge/releases/download/0.19.0/WasmEdge-0.19.0-src.tar.gz"
+  sha256 "df6ba6556abe7bd7290ea9e4e9c581bfd3908a125b74ce19a9a561eb1e1e5e2c"
   license "Apache-2.0"
   head "https://github.com/WasmEdge/WasmEdge.git", branch: "master"
 
@@ -11,12 +11,12 @@ class Wasmedge < Formula
   end
 
   depends_on "cmake" => :build
+  depends_on "pkgconf" => :build
   depends_on "fmt"
   depends_on "lld"
   depends_on "llvm"
   depends_on "spdlog"
-
-  # fmt 12.2 dropped operator~ on uint128_fallback; upstream fix not in 0.17.1.
+  depends_on "tree-sitter"
 
   if OS.ohos?
     # OHOS musl does not provide glibc's __GLIBC_PREREQ or macOS' O_SYMLINK,
@@ -53,6 +53,6 @@ class Wasmedge < Formula
     wasm = ["0061736d0100000001070160027f7f017f030201000707010373756d00000a09010700200020016a0b"].pack("H*")
     (testpath/"sum.wasm").write(wasm)
     assert_equal "3\n",
-      shell_output("#{bin}/wasmedge --reactor #{testpath/"sum.wasm"} sum 1 2")
+      shell_output("#{bin}/wasmedge --reactor #{testpath}/sum.wasm sum 1 2")
   end
 end
