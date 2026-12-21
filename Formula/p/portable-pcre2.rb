@@ -3,8 +3,8 @@ require File.expand_path("../../Abstract/portable-formula", __dir__)
 class PortablePcre2 < PortableFormula
   desc "Perl compatible regular expressions library with a new API"
   homepage "https://www.pcre.org/"
-  url "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.49/pcre2-10.49.tar.bz2"
-  sha256 "53c156e1ba416a20da8e65395daa132da0d80e76910424caca3fcdae7831d384"
+  url "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.50/pcre2-10.50.tar.bz2"
+  sha256 "7fab184d17d8f24f52deb4eb3782af7484541913cbc75295c5d292b1cf9e1a1d"
   license "BSD-3-Clause"
 
   livecheck do
@@ -13,7 +13,7 @@ class PortablePcre2 < PortableFormula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "75d0b53c112a2545a7922a13fe545b06f1713e3d55a08a573ce23c17613f2264"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e69a191e79c1b0ff955ec41673b590a43553335bc3dd42bf78650573342a378d"
   end
 
   head do
@@ -43,6 +43,6 @@ class PortablePcre2 < PortableFormula
   end
 
   test do
-    system bin/"pcre2grep", "regular expression", prefix/"README"
+    system bin/"pcre2grep", "regular expression", prefix/"README.md"
   end
 end
