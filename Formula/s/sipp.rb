@@ -7,7 +7,7 @@ class Sipp < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "51ddd6ef4dc24f47a3b0cfd1954bc17572afd39daf755bc598fdbb39169f808c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cdbe04d86fa2003daa96da9353de3240ed9d4fcab7ef064dc7aba4f0b00205df"
   end
 
   depends_on "cmake" => :build
