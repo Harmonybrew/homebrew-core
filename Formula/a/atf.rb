@@ -1,8 +1,8 @@
 class Atf < Formula
   desc "Automated testing framework"
   homepage "https://github.com/freebsd/atf"
-  url "https://github.com/freebsd/atf/archive/refs/tags/atf-0.27.0.tar.gz"
-  sha256 "0aba628d822f5d87e7cad174a1c7b5cb719eaa65b9b31e6d0ce113028de67908"
+  url "https://github.com/freebsd/atf/archive/refs/tags/atf-0.27.1.tar.gz"
+  sha256 "385e474956125add011b108f0b57bf09213ac7525c5726888a6badbbc386ab14"
   license "BSD-2-Clause"
   compatibility_version 1
   head "https://github.com/freebsd/atf.git", branch: "master"
@@ -13,7 +13,7 @@ class Atf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "557b039967dadd97c95ed309bdfa0c5079100ad4614ff3161b1fe46e54ef7723"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "63c87de75557fbc5725176dab4f3d662b13e3e0d4bf85d71fb9db38de3773592"
   end
 
   depends_on "autoconf" => :build
