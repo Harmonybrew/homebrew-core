@@ -5,8 +5,8 @@ class Rocq < Formula
   compatibility_version 3
 
   stable do
-    url "https://github.com/rocq-prover/rocq/releases/download/V9.3.0/rocq-9.3.0.tar.gz"
-    sha256 "3f0fc283e8644394aa9c7a6e3995b6d9ebbe1e6dda712bf431f9c372dcef95ad"
+    url "https://github.com/rocq-prover/rocq/releases/download/V9.3.1/rocq-9.3.1.tar.gz"
+    sha256 "2faee603cb93d283558ece301961d06ded0cb60cdb27d312b18e03d7002f53c3"
 
     resource "stdlib" do
       url "https://github.com/rocq-prover/stdlib/releases/download/V9.2.0/stdlib-9.2.0.tar.gz"
@@ -20,7 +20,7 @@ class Rocq < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c05258a86e5801ef9b77472565690889617b567ce143db9343f320fca692bd44"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5d98caa5549d974ff180aab82d0f325bffdccb1611f1a44e57d8352b777eb10"
   end
 
   head do
