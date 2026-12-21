@@ -6,7 +6,7 @@ class Sq < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "17805c453ed2d818626fb73154f81eb72a630a71fe0eb1f5b25f72b7f33a52a9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "323cb165774f742fc06f373c7d833799d214eea213db7fa5f10b6b8e07a75d5d"
   end
 
   depends_on "go" => :build
