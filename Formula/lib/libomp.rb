@@ -12,7 +12,7 @@ class Libomp < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9aa74af59b8b4ef8771bf82cd94d7556cf2ed81bdd3bc6e6a8ce9ed8ae286a0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "55708d52fa3b27da1bac2163b84aeb538d609e51604748363be0ab15ed26a8b8"
   end
 
   # Ref: https://github.com/Homebrew/homebrew-core/issues/112107
