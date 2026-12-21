@@ -7,7 +7,7 @@ class HarborCli < Formula
   head "https://github.com/goharbor/harbor-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "521de6b5456ea2dcb200b55b9f7a159b4738cb2ba256cec6eaf7563d34026b98"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "695f77bc844b78bf7775bf3a47e1f34be9fae1cc4d1a2b568a06448306045bb6"
   end
 
   depends_on "go" => :build
