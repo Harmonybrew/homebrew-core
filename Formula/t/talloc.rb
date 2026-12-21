@@ -12,7 +12,7 @@ class Talloc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f77fae9e24731f5ce05a487534cac148f8e12531f4ae3cf54509e737b67ec783"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "37891885626f00af618b0439ec3d6c543d3e15874fc98ad0c827a87b56f34f69"
   end
 
   uses_from_macos "python" => :build
