@@ -1,10 +1,10 @@
 class Zerolang < Formula
-  desc "Programming language for agents with explicit effects and predictable memory"
+  desc "AI-native machine-code development system"
   homepage "https://zerolang.ai/"
-  url "https://github.com/vercel-labs/zero/archive/refs/tags/v0.3.4.tar.gz"
-  sha256 "222c6ca439103441c7c2169351b0aeb841c6f5eca985c07dc53f131173e5c2a7"
+  url "https://github.com/vercel-labs/zerolang/archive/refs/tags/v0.14.0.tar.gz"
+  sha256 "b5773dda96f484c353760416e05df59579e05ebb0f4b9c0a5c586e63b7fb1439"
   license "Apache-2.0"
-  head "https://github.com/vercel-labs/zero.git", branch: "main"
+  head "https://github.com/vercel-labs/zerolang.git", branch: "main"
 
   livecheck do
     url :stable
@@ -12,27 +12,33 @@ class Zerolang < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9ecd78ce8840b7963b23ee1cd9e768fc5ad9eac5657b049e57b23e1d6959eb9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "22993f19224e7bc3782b47a28fe869fba2172563a908e7aceb2e1c442c3a66d4"
   end
+
+  depends_on "node"
 
   deny_network_access!
 
   def install
-    system "make", "-C", "native/zero-c", "OUT=#{bin}/zero"
-    rm bin/"zero.build"
+    libexec.install "catalog", "package.json", "src"
+    (bin/"zero").write_env_script formula_opt_bin("node")/"node", libexec/"src/cli.ts", {}
+
+    # The isolated guest helper that runs leaves only supports x86-64 Linux
+    if OS.linux? && Hardware::CPU.intel?
+      system ENV.cc, "-std=c11", "-O2", "-o", "guest-exec", "native/guest-exec.c"
+      (libexec/"dist").install "guest-exec"
+    end
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/zero --version")
 
-    (testpath/"src/main.0").write <<~ZERO
-      pub fn main(world: World) -> Void raises {
-        check world.out.write("hello")
-      }
-    ZERO
-    system bin/"zero", "init"
-    system bin/"zero", "import"
-    system bin/"zero", "check"
-    assert_match "hello", shell_output("#{bin}/zero run")
+    leaf = "31 c0 48 85 f6 74 11 31 d2 0f b6 0c 17 48 01 c8 48 ff c2 48 39 f2 72 f1 c3"
+    system bin/"zero", "create", "demo", "--range", "leaf_sum:4096:64", "--leaf", leaf
+    system bin/"zero", "edit", "--project", "demo", "--range", "leaf_sum", "--offset", "13",
+                       "--expected", "48 01 c8", "--new", "48 01 d0"
+    output = JSON.parse(shell_output("#{bin}/zero observe --project demo"))
+    assert_equal leaf.sub("48 01 c8", "48 01 d0"), output["bytes_hex"]
+    assert_equal "verified", JSON.parse(shell_output("#{bin}/zero receipt --project demo"))["code"]
   end
 end
