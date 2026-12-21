@@ -7,8 +7,7 @@ class Delve < Formula
   head "https://github.com/go-delve/delve.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc6551f15e655aed0012d0b19314be0adaf106429764263ca7cecf5ea37247a1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "05d2c7c0815508fcb21fb43535a2f6fbc79a721b6d4a02491deff83d642cb1ad"
   end
 
   depends_on "go" => :build
