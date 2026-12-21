@@ -1,9 +1,9 @@
 class MariadbConnectorOdbc < Formula
   desc "Database driver using the industry standard ODBC API"
   homepage "https://mariadb.org/download/?tab=connector&prod=connector-odbc"
-  url "https://archive.mariadb.org/connector-odbc-3.2.10/mariadb-connector-odbc-3.2.10-src.tar.gz"
-  mirror "https://fossies.org/linux/misc/mariadb-connector-odbc-3.2.10-src.tar.gz/"
-  sha256 "ee8b3472f9d7c19b50458893a958556a38f3d7900f91f97012a59bc2ab6f8869"
+  url "https://archive.mariadb.org/connector-odbc-3.2.11/mariadb-connector-odbc-3.2.11-src.tar.gz"
+  mirror "https://fossies.org/linux/misc/mariadb-connector-odbc-3.2.11-src.tar.gz/"
+  sha256 "73a0510996fe8709b553c13baf3f70a658ffa9135ca076c275b67d0f1a19f213"
   license "LGPL-2.1-or-later"
 
   livecheck do
@@ -18,7 +18,7 @@ class MariadbConnectorOdbc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c0c907323e8ebea830295ade28e705b8aa30a1c33df2bb070d78aba9bd2a97f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dcb5bc83438481a282cde05054f4d1750e742867e31a4d65d8fc5ca6eef6a6b9"
   end
 
   depends_on "cmake" => :build
