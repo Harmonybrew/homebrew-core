@@ -7,8 +7,7 @@ class Skm < Formula
   head "https://github.com/TimothyYe/skm.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "638de1dd396b01b88e82273ba66caac21e695c9e8be56fc60d92d2bfb04595ad"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "98404488ba68f321422bc396ca8d73dcbc6e56ed38372450ef0c04129a0d6a34"
   end
 
   depends_on "go" => :build
