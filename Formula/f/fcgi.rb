@@ -7,7 +7,7 @@ class Fcgi < Formula
   license "OML"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "97a5628e590dbd751f2a9ccadc422e724c9a324008822156b04ee85e1ffb8016"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "823db79e48641c62633c127d17e96694b9c80c4abe3675fb4eac7ccc77961a9b"
   end
 
   depends_on "autoconf" => :build
