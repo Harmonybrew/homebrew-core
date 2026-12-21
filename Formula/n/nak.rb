@@ -12,7 +12,7 @@ class Nak < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1dc3900fe8cdc18d017ecb3d5abeabe249a94fb0d1aae0d88819b1b0f352930f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e80f93d8fb391ab566a7dbe89f74bed845593f3b85526f7e0bbe6e27d85b0ace"
   end
 
   depends_on "go" => :build
