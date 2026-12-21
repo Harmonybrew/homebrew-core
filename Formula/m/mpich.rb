@@ -1,9 +1,9 @@
 class Mpich < Formula
   desc "Implementation of the MPI Message Passing Interface standard"
   homepage "https://www.mpich.org/"
-  url "https://www.mpich.org/static/downloads/5.0.2/mpich-5.0.2.tar.gz"
-  mirror "https://github.com/pmodels/mpich/releases/download/v5.0.2/mpich-5.0.2.tar.gz"
-  sha256 "928c2f18d350a91443fe8024ad01ce2c6009e9c551e0a73e797fc567f119137d"
+  url "https://www.mpich.org/static/downloads/5.0.3/mpich-5.0.3.tar.gz"
+  mirror "https://github.com/pmodels/mpich/releases/download/v5.0.3/mpich-5.0.3.tar.gz"
+  sha256 "918238f0f68360f4b101138fe83f458a2b10851403de45f330b384acdfc6630d"
   license "mpich2"
 
   livecheck do
@@ -12,7 +12,7 @@ class Mpich < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e34bc51ead17854029c28f4712dd9d93edcfdb3f51f22ce85e5feb43f2045008"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e72412fabc8cc81b62f77ebd9201bde2fa218d2bc549229665f981bf87954eb5"
   end
 
   head do
