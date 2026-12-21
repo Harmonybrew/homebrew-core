@@ -12,8 +12,7 @@ class Asio < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e183de92e7aa307da6c755370439ea69f931c8ac7c8a097550bcbff732caf2ba"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "76f39521bce3b6f5b12b00bf867277f4e33493e64ad9643ca2a74354dc1e9a51"
   end
 
   head do
