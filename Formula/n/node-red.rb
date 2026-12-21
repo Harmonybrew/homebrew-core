@@ -6,7 +6,7 @@ class NodeRed < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f104010321239382701343e6ecc2ecaae9d0703ec978de6603743d43db64ac9a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f3365fb266338f77e037ce31bc2119b557464c2e2218bfb932989556407e2908"
   end
 
   depends_on "node"
