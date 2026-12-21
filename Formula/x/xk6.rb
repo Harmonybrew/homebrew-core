@@ -1,8 +1,8 @@
 class Xk6 < Formula
   desc "Build k6 with extensions"
   homepage "https://k6.io"
-  url "https://github.com/grafana/xk6/releases/download/v1.5.1/xk6_1.5.1_source.tar.gz"
-  sha256 "e36fe66e7c74da3143086d443373ae0199105a10cf54e7e9d05fab70f45a904e"
+  url "https://github.com/grafana/xk6/releases/download/v1.5.3/xk6_1.5.3_source.tar.gz"
+  sha256 "9bed0f3ea070b25c24888d0174a42ec2a25b0d0e5d54b627c0e2347df63355d9"
   license "Apache-2.0"
   head "https://github.com/grafana/xk6.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Xk6 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "21ce873868d3c179eb40ac89b74ac9ad3e4c1ef0e74897a1881c53e1afbffbc0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "65ef4f5729fbc11cf3246be1614c5a16d49da74a2839c55c155088199d6b18a1"
   end
 
   depends_on "go"
