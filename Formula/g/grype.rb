@@ -7,7 +7,7 @@ class Grype < Formula
   head "https://github.com/anchore/grype.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e901b212a13b1bfb287ccd68d1908a85b2c565ecd08f2f89b826d9ce854a6d60"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e31a4e12cf135012869179164911729d8ae461edf7b14171ad9310a86c59f8d"
   end
 
   depends_on "go" => :build
