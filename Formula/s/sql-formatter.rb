@@ -6,7 +6,7 @@ class SqlFormatter < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "18fbd2ba702862b1323cca3dfd54b201c86b95dad8e609f9832c62290b81f79c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c6ca694634bda84a7ccae93026360a9674ba6fc4ec4571b2348f380d9b79741"
   end
 
   depends_on "node"
