@@ -6,7 +6,7 @@ class NodeSass < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b58101fb4cfee72b3d6e2940d6a2da242da559a7747f42554cd884790752dcb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eaba72463774d16a88efd1c45df26d3cff300d07afe33d8a07a72f1b55bdcd38"
   end
 
   depends_on "node"
