@@ -11,7 +11,7 @@ class Kissat < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bbf50aa8a14226bf0695cac206e030ed6b4c138eb36d8c399b4f185f59a0fd43"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1d4feea378b890094ec897315f9a2e56783e015d6095aa5d7565eb43f8485ef"
   end
 
   def install
