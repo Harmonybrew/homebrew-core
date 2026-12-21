@@ -6,7 +6,7 @@ class NotionMcpServer < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "79736068858d5faf045cd8e99b35dfbc1eff80d20f6b2f1ff630eb309e5e99f8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "efb4be1401b483a5e1e7a9a99b7180b18fbf5e3fb7ac9444eb603eada9aeea08"
   end
 
   depends_on "node"
