@@ -7,8 +7,7 @@ class Copa < Formula
   head "https://github.com/project-copacetic/copacetic.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "894f00568e4edc1469b3a984341569ac71a21a073b75247e2ebda8ee2fbb9457"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "33517fe34f1f066bdeeb19cb2ca0c39ff92974dc1287840dc220c0988ceb4ab5"
   end
 
   depends_on "go" => :build
