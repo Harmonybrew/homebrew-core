@@ -1,13 +1,13 @@
 class Hebcal < Formula
   desc "Perpetual Jewish calendar for the command-line"
   homepage "https://hebcal.github.io/"
-  url "https://github.com/hebcal/hebcal/archive/refs/tags/v5.19.0.tar.gz"
-  sha256 "9e87a0a81c3a55a3153d83da7a72b9c9fadd11654aef7bab0f3b608cd07e096d"
+  url "https://github.com/hebcal/hebcal/archive/refs/tags/v5.20.0.tar.gz"
+  sha256 "332e1a4891c5be9297fe385a38969837b004cad0eefc4d8b01f2139aaa64e2ec"
   license "GPL-2.0-or-later"
   head "https://github.com/hebcal/hebcal.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "97da12296f69f40c8f89b8e5e59be0b102ad529f3b6349f743daf848d9ac2281"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "75421388bd0c9cac34bcd46b737578f3b8da297e80bfa71d857284c9b9b3e77f"
   end
 
   depends_on "go" => :build
