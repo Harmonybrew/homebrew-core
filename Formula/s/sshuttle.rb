@@ -9,7 +9,7 @@ class Sshuttle < Formula
   head "https://github.com/sshuttle/sshuttle.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "826a3b20b41a275aef2b33bb3a39ae6697df7697d4da48beaee939dd966ec622"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f56e13a0d292df787f2299a5b9e34e6b2da9a51bdedb783cfea0fbaf77aa1db"
   end
 
   depends_on "python@3.15"
