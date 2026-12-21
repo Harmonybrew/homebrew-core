@@ -7,8 +7,7 @@ class Sslh < Formula
   head "https://github.com/yrutschle/sslh.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "23ea9259fa005cc6e976ec1c84a5848cfe0acf479382aad5f00f255e1c9f0adf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd541596e104dfd4887d10a2061518ae6c6eb3d68e6e337485ec7797ac464638"
   end
 
   depends_on "libconfig"
