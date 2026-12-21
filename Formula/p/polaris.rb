@@ -1,13 +1,13 @@
 class Polaris < Formula
   desc "Validation of best practices in your Kubernetes clusters"
   homepage "https://www.fairwinds.com/polaris"
-  url "https://github.com/FairwindsOps/polaris/archive/refs/tags/v10.2.8.tar.gz"
-  sha256 "e347e6d85602439c9468ba23abb4d11269abed33449e4001037935ad97b943da"
+  url "https://github.com/FairwindsOps/polaris/archive/refs/tags/v10.2.9.tar.gz"
+  sha256 "63568e58cc5aff9dd8fc731f0b1f856454f3be03079dceaafa3a55d617db2f3e"
   license "Apache-2.0"
   head "https://github.com/FairwindsOps/polaris.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "120b67f79b37aee876cca141b2e2bf179b1135a43ebee6cf7f372a0fbe16bc07"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb3c6b4b337ce7cf44dd9e5bc6ccb3de7f0ae386ade8d0a028136e64b170b5c6"
   end
 
   depends_on "go" => :build
