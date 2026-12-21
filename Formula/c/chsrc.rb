@@ -1,15 +1,13 @@
 class Chsrc < Formula
   desc "Change Source for every software on every platform from the command-line"
   homepage "https://chsrc.run/"
-  url "https://github.com/RubyMetric/chsrc/archive/refs/tags/v0.2.7.tar.gz"
-  sha256 "0c1ff6ec9e8860d6c0455bc2f0e228647e578fbbe1874141850ec253a9693f10"
+  url "https://github.com/RubyMetric/chsrc/archive/refs/tags/v0.2.8.tar.gz"
+  sha256 "cfb5b0d8bbe1699b72f46780b412eed138884309bfbc21811234f6bce7225d62"
   license "GPL-3.0-or-later"
-  revision 1
   head "https://github.com/RubyMetric/chsrc.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cbd325a98ab5e9e9bd9585b8671292f20fcb69252efaf1d7fcc85ea670d08222"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "36bfae8fcf3dc8c9090a0246b061608429aca2eaf4cc9aadbcd9c588b434fb9e"
   end
 
   if OS.ohos?
