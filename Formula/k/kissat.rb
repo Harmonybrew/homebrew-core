@@ -1,8 +1,8 @@
 class Kissat < Formula
   desc "Bare metal SAT solver"
   homepage "https://github.com/arminbiere/kissat"
-  url "https://github.com/arminbiere/kissat/archive/refs/tags/rel-4.0.4.tar.gz"
-  sha256 "bfe93eaa6323b48011e4b1fcf74b3f2e20f9de544767e728009e5b2018296193"
+  url "https://github.com/arminbiere/kissat/archive/refs/tags/rel-4.0.5.tar.gz"
+  sha256 "85c90b2d66572a24b3e2a9e88b65de321c5aa2104f9af2e5b5ec028f458bb057"
   license "MIT"
 
   livecheck do
@@ -11,7 +11,7 @@ class Kissat < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bbf50aa8a14226bf0695cac206e030ed6b4c138eb36d8c399b4f185f59a0fd43"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1d4feea378b890094ec897315f9a2e56783e015d6095aa5d7565eb43f8485ef"
   end
 
   def install
