@@ -1,8 +1,8 @@
 class Regal < Formula
   desc "Linter and language server for Rego"
   homepage "https://www.openpolicyagent.org/projects/regal"
-  url "https://github.com/open-policy-agent/regal/archive/refs/tags/v0.43.0.tar.gz"
-  sha256 "0b1d03ef26a0d4282facaba811362d2784c7bc0aed0a5b4df270b413cc0dc6be"
+  url "https://github.com/open-policy-agent/regal/archive/refs/tags/v0.45.0.tar.gz"
+  sha256 "0035f12ba8e9fa7377bcfcdd2af42d0dd3632e9074cde5a7e152581def50e608"
   license "Apache-2.0"
   head "https://github.com/open-policy-agent/regal.git", branch: "main"
 
@@ -12,8 +12,7 @@ class Regal < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5adc8cbce857f169e663a7006bcadf1ace1bd39866206c5afa5693016c43bd3d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "91bd58d4c00f7ab5aab353cfad634d6d36b7356ecf50669b45ee8a23a1e5dfa2"
   end
 
   depends_on "go" => :build
