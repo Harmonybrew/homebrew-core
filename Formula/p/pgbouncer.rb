@@ -11,7 +11,7 @@ class Pgbouncer < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0cdadae1ae7a3cc899abb9918df09dcb2902fb17f9bc8252b967a85fecbbd4e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7dc0912b5b052ac98202e415186770cc5314cb9df6809bf703c19e75b04b828f"
   end
 
   head do
