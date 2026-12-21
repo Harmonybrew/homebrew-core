@@ -1,8 +1,8 @@
 class Aqua < Formula
   desc "Declarative CLI Version manager"
   homepage "https://aquaproj.github.io/"
-  url "https://github.com/aquaproj/aqua/archive/refs/tags/v2.66.1.tar.gz"
-  sha256 "a906dcf62c7054e4c8694178a0ef890c95ab30a54e34f4476a3e74cd283d8cb9"
+  url "https://github.com/aquaproj/aqua/archive/refs/tags/v2.66.6.tar.gz"
+  sha256 "a28c26fbcf08369e87b5c75aa4ea2f9835f71b03fda60ccfb953799ee001e111"
   license "MIT"
   head "https://github.com/aquaproj/aqua.git", branch: "main"
 
@@ -15,7 +15,7 @@ class Aqua < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "60e8280ccdeee8ce575dd36b1930d248ccaa7124afd4fc2514f7501c4d8a7686"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "57c6f1b796856dd2e791bad1c9d1228117d55defd35887f86aad341e76ce76b5"
   end
 
   depends_on "go" => :build
