@@ -1,13 +1,13 @@
 class KamalProxy < Formula
   desc "Lightweight proxy server for Kamal"
   homepage "https://kamal-deploy.org/"
-  url "https://github.com/basecamp/kamal-proxy/archive/refs/tags/v0.10.4.tar.gz"
-  sha256 "8cef2b9ecb09b5bebc924225efd71ce547e07d172009c7c7d111cca1f64d1654"
+  url "https://github.com/basecamp/kamal-proxy/archive/refs/tags/v0.10.5.tar.gz"
+  sha256 "630a82c112601ca78cf03f009f815221874cbbfa7698caa37dd8ba689dddcacf"
   license "MIT"
   head "https://github.com/basecamp/kamal-proxy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7da9f7708b8f803c5e1c5bce251be033446ad29e04e2583a81f037f9bb73cda1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "856620459bb3bcae8a4638c4e930e5af47e8810f08067aa3a6e4255c71d6b4cd"
   end
 
   depends_on "go" => :build
