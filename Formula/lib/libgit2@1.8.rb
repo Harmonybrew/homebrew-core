@@ -11,7 +11,7 @@ class Libgit2AT18 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "63cf3066453b994c1fb46881ef4956c23cdf38cd3680200338eb4329ddd25073"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8de6ff562079c273824bca2f12217bc803bdbfe6b7286683b03d87eb4ea1cb65"
   end
 
   keg_only :versioned_formula
