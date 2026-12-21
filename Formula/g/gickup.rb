@@ -1,14 +1,13 @@
 class Gickup < Formula
   desc "Backup all your repositories with Ease"
   homepage "https://cooperspencer.github.io/gickup-documentation/"
-  url "https://github.com/cooperspencer/gickup/archive/refs/tags/v0.10.47.tar.gz"
-  sha256 "ad7ef9de7c55e6f3822326120cb7a823a69bb966489c105bfc4e2ece673a412c"
+  url "https://github.com/cooperspencer/gickup/archive/refs/tags/v0.10.48.tar.gz"
+  sha256 "234348171f531ea750c6e40d6c86734cec32f7bdc7612905e1aa8a3de8ce928a"
   license "Apache-2.0"
   head "https://github.com/cooperspencer/gickup.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe715c300b775c7c66efd982cd5b3e0fa13566c87ffc4a223d59b6909a416579"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "64d5c05e5614ab8bc1c9a8c19f5cee7d39c1922a7210405144bb6151ea10d1f9"
   end
 
   depends_on "go" => :build
