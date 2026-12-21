@@ -7,7 +7,7 @@ class Zls < Formula
   head "https://github.com/zigtools/zls.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "afeee74eedc7e7a799d356f831b39b5e13ea699a93494dd2de374f5ec44cd251"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cccfddc53ba11f487e59e31bd7bff71f840a9e1b8a87870102afca83a3e58f38"
   end
 
   depends_on "zig"
