@@ -14,7 +14,7 @@ class Ntfs3g < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d26a3ca2d62b2a439858ca726529abcdcea9026a79a5400b1d0745fa4e1d8ecf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ee1fc1a8b39a81f73eb6d3018dca387cbb6d2396380846ace28cb36db953115"
   end
 
   depends_on "autoconf" => :build
