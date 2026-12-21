@@ -1,8 +1,8 @@
 class Nim < Formula
   desc "Statically typed compiled systems programming language"
   homepage "https://nim-lang.org/"
-  url "https://nim-lang.org/download/nim-2.4.2.tar.xz"
-  sha256 "b28bf4da1fce46dba9d16685c981b3d5e98de8db1b60d66f279b0bd2af2d8211"
+  url "https://nim-lang.org/download/nim-2.4.4.tar.xz"
+  sha256 "cbca6a1e440c2b76bd79ba0de4930c7095431609f916c99835a96eb9d67418f0"
   license "MIT"
   compatibility_version 2
   head "https://github.com/nim-lang/Nim.git", branch: "devel"
@@ -13,7 +13,7 @@ class Nim < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d227dac5d1ed796ebe2d41c5b90dd96f7bf0792cfd1e2dd89f976c447f3299f0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff3bdebb04d8cc6cd19505b06e8ab07c7bd4b0e5f228a08be1aea8f8ed60e9ba"
   end
 
   depends_on "help2man" => :build
