@@ -15,7 +15,7 @@ class Geoserver < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5eb71deaba86e50a6c1431737d387dcac7654dc4fe09a32f867d8448bc71fd8f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "18d659683d1497a8b278dbdf6a3edc96415cfb834a24e5826b137c8df490b028"
   end
 
   def install
