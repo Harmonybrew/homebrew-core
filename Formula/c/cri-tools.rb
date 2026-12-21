@@ -7,8 +7,7 @@ class CriTools < Formula
   head "https://github.com/kubernetes-sigs/cri-tools.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3127273502e4bdbc05e121837b8c16ccd0c95ddc87bd354bb34880dc4699a978"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3542181ab81c5800d967265caaf06924780a101973198cb6a3156beeeb8fdedb"
   end
 
   depends_on "go" => :build
