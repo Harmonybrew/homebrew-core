@@ -15,7 +15,7 @@ class NewrelicInfraAgent < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e79bb4f8100818784dc65d6c3eb5d3a00b3adcdb82b9818c641c065dbccbd723"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "02aae1f4f396d4d289ca83d82004bd0f610f1abb9dedd9e39b741dbf2dfd1468"
   end
 
   depends_on "go" => :build
