@@ -16,7 +16,7 @@ class HelmDocs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "12edc7a4443f31c5abf409347f51c5228bf6eb5b85222089354c1f727d475c0e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "19bf360a539ae77b886eb7e201c95574c35e80af09b0960a7aafde02620dda1a"
   end
 
   depends_on "go" => :build
