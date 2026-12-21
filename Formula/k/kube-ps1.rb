@@ -1,13 +1,13 @@
 class KubePs1 < Formula
   desc "Kubernetes prompt info for bash and zsh"
   homepage "https://github.com/jonmosco/kube-ps1"
-  url "https://github.com/jonmosco/kube-ps1/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "af44982ad27e492d3ade2d03223c944523070b0462839a9260df7483692c1bb0"
+  url "https://github.com/jonmosco/kube-ps1/archive/refs/tags/v1.0.1.tar.gz"
+  sha256 "7162147ffd552ba494459073765d8bc9930d5286dec752112fbb6c2a7fb7af1b"
   license "Apache-2.0"
   head "https://github.com/jonmosco/kube-ps1.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3dea58f06b1e813b2051a20e0fcac66348f9d8b77622a0ad1921eb8f84f16486"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c4c8f138149201cb07d4f2ce3f3e135ee6eaf295d246b3faa729b565c26b064"
   end
 
   depends_on "kubernetes-cli"
