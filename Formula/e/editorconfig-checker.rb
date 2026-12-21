@@ -1,8 +1,8 @@
 class EditorconfigChecker < Formula
   desc "Tool to verify that your files are in harmony with your .editorconfig"
   homepage "https://editorconfig-checker.github.io/"
-  url "https://github.com/editorconfig-checker/editorconfig-checker/archive/refs/tags/v4.0.2.tar.gz"
-  sha256 "0b84c5090d3f48db1bdfab454b7cde79adb26015d1a2731bba59bc1a636276bb"
+  url "https://github.com/editorconfig-checker/editorconfig-checker/archive/refs/tags/v4.1.0.tar.gz"
+  sha256 "098c80ffeeed046fc93e1cbffee1dd6a0129a0bd849dfedffbf9b6cdbddb3182"
   license "MIT"
   head "https://github.com/editorconfig-checker/editorconfig-checker.git", branch: "main"
 
@@ -12,8 +12,7 @@ class EditorconfigChecker < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8c928bb38e2f2705fffe79609b2866efa6726a856f3f96f283c372541e5806a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fcc2d4c7e8a48f58c43518cc182e47ee1bb05c4de78220904e659441bb5e7dd"
   end
 
   depends_on "go" => :build
