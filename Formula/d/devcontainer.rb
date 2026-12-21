@@ -6,7 +6,7 @@ class Devcontainer < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "40b276bda8d11e32019aabbad4f800c1a30dbe1550e3998fd77d76bbf91e30fa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b4269d15d35fb6b69603114352e6ef1073583dcf5220783c46969c57c008f79"
   end
 
   depends_on "node"
