@@ -7,7 +7,7 @@ class BwmNg < Formula
   head "https://github.com/vgropp/bwm-ng.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "34b29f7f49524c2185729d49b1175c724bd9a676a1cc17823a985f9b85c44fe4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c3675f443127206f727de3627a2464bfd003527cd33a8ab7eed8bed9cf8de5fa"
   end
 
   depends_on "autoconf" => :build
