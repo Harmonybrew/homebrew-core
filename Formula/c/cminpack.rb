@@ -7,7 +7,7 @@ class Cminpack < Formula
   head "https://github.com/devernay/cminpack.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "faf15ad99bbb253cdcbacb22fe2bcd6d692a22638ea6804c3bba3680a9cd24c0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "11add596a3ea831665de8c7591de4c2c5ab651fe4668c77ccfc897460411e834"
   end
 
   depends_on "cmake" => :build
