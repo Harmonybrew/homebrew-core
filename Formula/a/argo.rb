@@ -2,13 +2,13 @@ class Argo < Formula
   desc "Get stuff done with container-native workflows for Kubernetes"
   homepage "https://argoproj.io"
   url "https://github.com/argoproj/argo-workflows.git",
-      tag:      "v4.1.7",
-      revision: "21748f1a8b8df09c8f8b1d8d3c8d701d93991f29"
+      tag:      "v4.1.8",
+      revision: "f35309420c4c81033e1c3eb8c28aa9a18d42d973"
   license "Apache-2.0"
   head "https://github.com/argoproj/argo-workflows.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "abe37d8e896c8c7bcc166c233d69ffdb3dc94d33ef0ace3c5fa3b5f84877f77b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ee4dfb7d3afe214001cac1f1539e2377c020d234476f67179cfccb4b417b21c"
   end
 
   depends_on "go" => :build
