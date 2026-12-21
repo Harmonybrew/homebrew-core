@@ -7,7 +7,7 @@ class Vhs < Formula
   head "https://github.com/charmbracelet/vhs.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d0d9d378afce2be8667db2fffd11b58e528fbe9024e58363cb58306db70ed82"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c211b18b34406cfae39d5d0b303cfc2cc097c457001d016816ea6e21b6d2e750"
   end
 
   depends_on "go" => :build
