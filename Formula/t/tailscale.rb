@@ -13,7 +13,7 @@ class Tailscale < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5767a1e40a6cbfcf916b4f8715a190f1a83cb2faffa544746d03c3f6c6b30831"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "950d7e624f6ccb154562e68e3f6c74b2d1e6a179f728a6a596fe5ac9704fae2a"
   end
 
   depends_on "go" => :build
