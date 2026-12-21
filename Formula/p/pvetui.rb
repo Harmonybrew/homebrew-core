@@ -1,13 +1,13 @@
 class Pvetui < Formula
   desc "Terminal UI for Proxmox VE"
   homepage "https://pvetui.org"
-  url "https://github.com/devnullvoid/pvetui/archive/refs/tags/v1.4.6.tar.gz"
-  sha256 "8edd62e2f929b1262c2e6c49a7f2dc2266a444e67d9308f2e85c13d76867ee30"
+  url "https://github.com/devnullvoid/pvetui/archive/refs/tags/v1.4.7.tar.gz"
+  sha256 "89e43d4710ae2db2860a084ccf93e36a897859152f02122d8aa9ae4b2b260001"
   license "MIT"
   head "https://github.com/devnullvoid/pvetui.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca067f5f80b725aee4cbe88279264f95c8a42d4f8f933a77a65e0af1c7a36bb1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "67124eeda9240e99ac1e8e6f8fd39d1ef533bb28ddf67c4f8ffd2b6f0d590896"
   end
 
   depends_on "go" => :build
