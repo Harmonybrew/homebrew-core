@@ -7,7 +7,7 @@ class Ldcli < Formula
   head "https://github.com/launchdarkly/ldcli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca89c139d3d6b1653c8050d1d9acec716158a2d0807afb94065e964816f2ac8c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e09f0aaa8da533d288397177450825f597adb6c2a084f0b56cb19826aaa355c4"
   end
 
   depends_on "go" => :build
