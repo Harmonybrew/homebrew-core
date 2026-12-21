@@ -8,7 +8,7 @@ class Pandoc < Formula
   head "https://github.com/jgm/pandoc.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c77e09476549d9b1c0d346322b39826c2e81b58af233214248dc4af6f89438b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "431b2b4db06be986e24c78a99927afce14935180c5df0c255a1a3832b369a117"
   end
 
   depends_on "cabal-install" => :build
