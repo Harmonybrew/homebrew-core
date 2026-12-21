@@ -18,7 +18,7 @@ class StorjUplink < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "46187b8afa5ae8b440e81be3052bdaaa80c07d37fc206608fa25d60d7e89b348"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2deacae7024dbf900d85f4ef35ab1387f0ed31ae886af7f3a536a3a2b7e75a7"
   end
 
   depends_on "go" => :build
