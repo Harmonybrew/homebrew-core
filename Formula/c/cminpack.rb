@@ -1,13 +1,13 @@
 class Cminpack < Formula
   desc "Solves nonlinear equations and nonlinear least squares problems"
   homepage "http://devernay.free.fr/hacks/cminpack/cminpack.html"
-  url "https://github.com/devernay/cminpack/archive/refs/tags/v1.3.16.tar.gz"
-  sha256 "90f717a8e7fb212430d7fe5265ecc7ea24f669e4613e2a920fb9b1d3be9209d1"
+  url "https://github.com/devernay/cminpack/archive/refs/tags/v1.4.0.tar.gz"
+  sha256 "7cbe2c2e7b0be439e497a27ed73e06d99f6a7782c1ef097f941e80d76daf7471"
   license "Minpack"
   head "https://github.com/devernay/cminpack.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "faf15ad99bbb253cdcbacb22fe2bcd6d692a22638ea6804c3bba3680a9cd24c0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "11add596a3ea831665de8c7591de4c2c5ab651fe4668c77ccfc897460411e834"
   end
 
   depends_on "cmake" => :build
