@@ -8,7 +8,7 @@ class Diffoscope < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f170e5fe429b8f6f944335b858c20e14f5f416aa7770edec06687912d0e7fd71"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6228b7a127ce961431548499341ba486cef8057fc9a61f68a9663c5c53ebca4"
   end
 
   depends_on "libarchive"
