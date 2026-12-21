@@ -3,8 +3,8 @@ class Glib < Formula
 
   desc "Core application library for C"
   homepage "https://docs.gtk.org/glib/"
-  url "https://download.gnome.org/sources/glib/2.90/glib-2.90.2.tar.xz"
-  sha256 "edf473b4f5ee70a31d2410622ee605dc4a2c8c46dbc0ec53c9abbaf3960232fd"
+  url "https://download.gnome.org/sources/glib/2.90/glib-2.90.3.tar.xz"
+  sha256 "03210c169b2e5f122fd7e12070c7423f4fbf9139cecdeb9c6a11ef4d46773574"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
@@ -17,7 +17,7 @@ class Glib < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f7b505d09e365a51f72170273f6e67f9815ee8292767ca086845aeb58518e038"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d60bfa3f703f9c60551349148f07aa302bda544b9a3381f087bc66c7e17fc0d"
   end
 
   depends_on "bison" => :build # for gobject-introspection
