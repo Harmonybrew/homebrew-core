@@ -1,10 +1,9 @@
 class Node < Formula
   desc "Open-source, cross-platform JavaScript runtime environment"
   homepage "https://nodejs.org/"
-  url "https://nodejs.org/dist/v26.15.0/node-v26.15.0.tar.xz"
-  sha256 "b41e7fba2d7ecb25d3a6155bb6a4308023ac1df783e05ae078d3e24340235f4b"
+  url "https://nodejs.org/dist/v26.15.1/node-v26.15.1.tar.xz"
+  sha256 "d8c56403ffefb6540335541eb03261a3bb107ada6f4f5798b39890f35556e1f7"
   license "MIT"
-  revision 1
   head "https://github.com/nodejs/node.git", branch: "main"
 
   livecheck do
@@ -13,7 +12,7 @@ class Node < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "27572f351e631fb313e761179a831dbf0c2da133f15e4cf5258327e128f33fd5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5b2e58d4553e55d963732d115b6b2a283acac8af70181febe63960dcc8d0b37"
   end
 
   # The unversioned `llvm` (LLVM 23) is too new for node, which is not yet
