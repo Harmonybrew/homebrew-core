@@ -1,13 +1,13 @@
 class Mani < Formula
   desc "CLI tool to help you manage repositories"
   homepage "https://manicli.com"
-  url "https://github.com/alajmo/mani/archive/refs/tags/v0.35.1.tar.gz"
-  sha256 "0530a2a00cd2aa67e6e7c248dee3d029c2a7669a1fc2bd6a935d32b62f914094"
+  url "https://github.com/alajmo/mani/archive/refs/tags/v0.36.0.tar.gz"
+  sha256 "932914d80945976fe6e33f00391ecd0da95ecc4618feb44a1c5166d68e107fe9"
   license "MIT"
   head "https://github.com/alajmo/mani.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aec4f753cb24c2a19b9c1a49948aac3bb1cd68f5c9677ed339a48a82e34e6d2f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cd550163bcc6abec3e3d319e92f25d89802d637bcd2caeb27ad7b5c92f417934"
   end
 
   depends_on "go" => :build
