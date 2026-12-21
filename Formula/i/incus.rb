@@ -1,8 +1,8 @@
 class Incus < Formula
   desc "CLI client for interacting with Incus"
   homepage "https://linuxcontainers.org/incus"
-  url "https://linuxcontainers.org/downloads/incus/incus-7.7.tar.xz"
-  sha256 "e15430899f970472f7abfdf8151edf86d30558df2b39cf1e65aa53b9eb5a7a48"
+  url "https://linuxcontainers.org/downloads/incus/incus-7.8.tar.xz"
+  sha256 "522c22e0e8372d0a1c52cc7cdb81af552747582661f5a0cbb4375b97a35c527c"
   license "Apache-2.0"
   head "https://github.com/lxc/incus.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Incus < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ea45671324642da7026f4d72440e615dd558a677525a9fbf3e177edd700b7e90"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b34e40348b591988e7ca39457d5257cf98469e5b3db65aac204b6ae9f04ad17a"
   end
 
   depends_on "go" => :build
