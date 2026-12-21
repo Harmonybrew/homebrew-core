@@ -1,13 +1,13 @@
 class GoAir < Formula
   desc "Live reload for Go apps"
   homepage "https://github.com/air-verse/air"
-  url "https://github.com/air-verse/air/archive/refs/tags/v1.67.6.tar.gz"
-  sha256 "db1be7e3ba972bd64d95f98a89ae48a2137b19a3b92f4b332e361d88f508791a"
+  url "https://github.com/air-verse/air/archive/refs/tags/v1.68.0.tar.gz"
+  sha256 "aa1d7d3b83e88efa9150adb3f60a5c9b11fed6d5d7932dc4dc488f970642858d"
   license "GPL-3.0-or-later"
   head "https://github.com/air-verse/air.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0b759196d02535557653a7187de0a9151a27dde0be65369b6e3a298612a59430"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "87f31d8fd84059dfde5432b0777e6c30e0c4248401697e6fcfe9ff7d4d641093"
   end
 
   depends_on "go"
