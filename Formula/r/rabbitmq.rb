@@ -12,7 +12,7 @@ class Rabbitmq < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed1a92c1cabb9122e5ee78d94019cf257888987de4e825c59dfea7723952dd65"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "88f13ba8677cac86777ed44f2b6302a3616d0ecfce08f5d05b7508fecf6393b3"
   end
 
   depends_on "erlang"
