@@ -1,8 +1,8 @@
 class Libuninameslist < Formula
   desc "Library of Unicode names and annotation data"
   homepage "https://github.com/fontforge/libuninameslist"
-  url "https://github.com/fontforge/libuninameslist/releases/download/20260918/libuninameslist-dist-20260918.tar.gz"
-  sha256 "deb2ec02640c232a4bc333c2cd301ee6b286914eeeb0ccc31ccafe326aed0029"
+  url "https://github.com/fontforge/libuninameslist/releases/download/20261216/libuninameslist-dist-20261216.tar.gz"
+  sha256 "a6a4120c1884b87564aba99b5d4b34dceefd5f11a00738020b3bc917be34274a"
   license "BSD-3-Clause"
 
   livecheck do
@@ -12,7 +12,7 @@ class Libuninameslist < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5321594efef6be37bf5257d637cb82ba3b70562742b9f9e0c163380dad80e950"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d5d61e719ba1d4072da973b944cb11fcb511a60bd34678b6d0c2d4f528196e0"
   end
 
   head do
