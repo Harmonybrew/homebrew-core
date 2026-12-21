@@ -6,7 +6,7 @@ class LaunchctlCompletion < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c953d4a330b6c044ed993735695da68cfc221ee5edf0fab0963383aa0604d389"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9aa9cec2cc142f8dd4a03f93680ee1b508a895e7906ea31d1fe271f2a5dc55bf"
   end
 
   def install
