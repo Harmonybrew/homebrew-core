@@ -1,12 +1,12 @@
 class Sngrep < Formula
   desc "Command-line tool for displaying SIP calls message flows"
   homepage "https://github.com/irontec/sngrep"
-  url "https://github.com/irontec/sngrep/releases/download/v1.10.0/sngrep-1.10.0.tar.gz"
-  sha256 "2a66d9b8b2a58f1a0486fe77760d23b30e3a98c7f2288a1fc8623826b6ebd5a2"
+  url "https://github.com/irontec/sngrep/releases/download/v1.10.1/sngrep-1.10.1.tar.gz"
+  sha256 "ea7c0d19a9a9bc43f475483680142cd63696cc387130a3edbe47e725c112487f"
   license "GPL-3.0-or-later" => { with: "cryptsetup-OpenSSL-exception" }
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed138de21fdc80ece565a96d7ee36267492207d7e03bad3ca292e17c8df9ffd1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1ee9d171169bfa5781722e75905c23e2792d696cc3223e6a9c4d567d37edbb8"
   end
 
   depends_on "autoconf" => :build
