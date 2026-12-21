@@ -1,8 +1,8 @@
 class Highlight < Formula
   desc "Convert source code to formatted text with syntax highlighting"
   homepage "http://andre-simon.de/doku/highlight/en/highlight.php"
-  url "https://gitlab.com/saalen/highlight/-/archive/v4.22/highlight-v4.22.tar.gz"
-  sha256 "a44b3a8a02ff58d8e3a42aaa2a477d094094a7d962f2e5cd7ac115d3d7d0c779"
+  url "https://gitlab.com/saalen/highlight/-/archive/v4.23/highlight-v4.23.tar.gz"
+  sha256 "478c2c8768940731f2a9c7bb84d2358db15350e93c47ce8c2c2855fcc4f3b8a1"
   license "GPL-3.0-or-later"
   head "https://gitlab.com/saalen/highlight.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Highlight < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b9a27cd86d15e6250f48ddc4e810f81c1e74dbb78a5ceb49fcfe1b47c125b00"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f687cba73603776e3fe0919718c2b1987f951a2ae7c746d538c2be522152604"
   end
 
   depends_on "boost" => :build
