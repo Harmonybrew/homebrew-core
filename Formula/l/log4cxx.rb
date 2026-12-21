@@ -7,8 +7,7 @@ class Log4cxx < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "790929a31724ffe678c5863fbb296fa0368d8d5a6d7ba93a7fcd9362f1f17dcd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "01c4b5f993d2745f5b3c1240b234f5ecc13a813ddec771f06435c05f2d2f9c76"
   end
 
   depends_on "cmake" => :build
