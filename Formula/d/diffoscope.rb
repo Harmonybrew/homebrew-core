@@ -3,12 +3,12 @@ class Diffoscope < Formula
 
   desc "In-depth comparison of files, archives, and directories"
   homepage "https://diffoscope.org"
-  url "https://files.pythonhosted.org/packages/3b/65/433c68fed941af4c40a60bf01ff60c6ffd827241dd077de27824409f565c/diffoscope-342.tar.gz"
-  sha256 "46eff3ae757d6eaae79c88d64db67796cdbb094dca0b516dc93972f0a0d924c1"
+  url "https://files.pythonhosted.org/packages/de/ee/6e475340059cbe5fb20608935ecac421999c316ef940b57f4bfb777ebac3/diffoscope-343.tar.gz"
+  sha256 "0def06f8082d945c3247dff9bffda592e1c754dbda4ed4e40090aa6be6afcddd"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f170e5fe429b8f6f944335b858c20e14f5f416aa7770edec06687912d0e7fd71"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6228b7a127ce961431548499341ba486cef8057fc9a61f68a9663c5c53ebca4"
   end
 
   depends_on "libarchive"
@@ -18,8 +18,8 @@ class Diffoscope < Formula
   pypi_packages package_name: "diffoscope[cmdline]"
 
   resource "argcomplete" do
-    url "https://files.pythonhosted.org/packages/5b/cb/cfe53c9a30fdd57bc0bf69b8b25cf3f7b136e871ea381282cf8a77c3da3d/argcomplete-3.9.1.tar.gz"
-    sha256 "d69812b827ca8e5fb8fdac2c2732660f23bc5aa79ff2311379ae4d0c547abbe0"
+    url "https://files.pythonhosted.org/packages/81/49/ed5eda857def796df933e7f09e44af15f585408f5baa80fe0415197ff751/argcomplete-3.9.3.tar.gz"
+    sha256 "4a5c5e3fa695b75c0d8691c9240d9720c076f22590009f34f3ee5695f8bef138"
   end
 
   resource "libarchive-c" do
