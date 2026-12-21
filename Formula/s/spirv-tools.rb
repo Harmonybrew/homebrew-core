@@ -14,8 +14,7 @@ class SpirvTools < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "122a93c6ec73afaf59f5c76f577cf630e7796eca46cdbb1f7f0811f428249af3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "709154ea44e751f403f359d71059fd17c4e5ac1556c0c1065059d03416eb5c17"
   end
 
   depends_on "cmake" => :build
