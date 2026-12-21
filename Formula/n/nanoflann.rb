@@ -12,7 +12,7 @@ class Nanoflann < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6de518d17973a590aeb81ac49e30d4fdf43601b226f5a43ba020c1880c3356e6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e787eb124fbcf11042f1e421c859c64344242f4e2f3e3956eec225c6406d28ca"
   end
 
   depends_on "cmake" => :build
