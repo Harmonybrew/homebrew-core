@@ -7,7 +7,7 @@ class Libtatsu < Formula
   head "https://github.com/libimobiledevice/libtatsu.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c4d7358117d3cd0000f8bf5585c8fef7bcc728aeb00c9a4d8c40a65024aebaa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "248c8787135017f9dd3b3102e4930a5f211cb78ed672b449d88b2cfca6088d46"
   end
 
   depends_on "autoconf" => :build
