@@ -2,8 +2,8 @@ class CadenceWorkflow < Formula
   desc "Distributed, scalable, durable, and highly available orchestration engine"
   homepage "https://cadenceworkflow.io/"
   url "https://github.com/uber/cadence.git",
-      tag:      "v1.4.5",
-      revision: "ecd2b70caf1fe9921aca19b00eb0b2905a3cc602"
+      tag:      "v1.4.6",
+      revision: "38f144ab0fbea13b9e26d4267a67e6adef66e350"
   license "Apache-2.0"
   head "https://github.com/uber/cadence.git", branch: "master"
 
@@ -16,7 +16,7 @@ class CadenceWorkflow < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a72d9e063a1f2e975b9b9f867d2a75ae9c51a2ed3e8b4027d344ec638d4d47b3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a1fe3590b481a8fe9177ffecb7068b7017a9299b67155c9bd6c1d5d44bb831d9"
   end
 
   depends_on "go" => :build
