@@ -11,7 +11,7 @@ class Conserver < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "09801ed2ab9295a4e6f03cf91683ff77275f001300839973e929f49ba85fbe51"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "df0f833f8db8f4dc849cdf3c626bfd5edf27914ab03672773e4e08932afa2b3d"
   end
 
   depends_on "openssl@4"
