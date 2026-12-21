@@ -12,7 +12,7 @@ class DnscryptProxy < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a14a30ec530e1fd7f365d3f1e4279f574a29f7ff010719d6a9bcf2ac95afc9ae"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "173bceaaa34bcf830be98d89b718c503d2dfddc7e80823080f25b819c46e9287"
   end
 
   depends_on "go" => :build
