@@ -17,7 +17,7 @@ class JpegTurbo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "82ac7c282f4c7933eeff3240c659e3c98d900562b1d8113befe635d68fd91e7d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "162f410b93a203ec250e064b48bb0408925238fbd310b42b5553c9aa6fb40a42"
   end
 
   depends_on "cmake" => :build
