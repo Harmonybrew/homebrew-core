@@ -1,15 +1,13 @@
 class Libpciaccess < Formula
   desc "Generic PCI access library"
   homepage "https://www.x.org/"
-  url "https://www.x.org/pub/individual/lib/libpciaccess-0.19.tar.xz"
-  sha256 "3c55aa86c82e54a4e3109786f0463530d53b36b6d1cfd14616454f985dd2aa43"
+  url "https://www.x.org/pub/individual/lib/libpciaccess-0.19.1.tar.xz"
+  sha256 "4fe577ca49bc019a6a7d2250ce17c1b9be50d8e3035959dd51f8c2cf900ebe49"
   license "MIT"
-  revision 1
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b368e43d763baea225b19954c25809bcb43889049c25f2b5d9d41a41c7a516aa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec64a6d2ac8f0bfa711fd02a3e9d3d024dc8d40cad335062b2955fe53adfa8c7"
   end
 
   depends_on "meson" => :build
