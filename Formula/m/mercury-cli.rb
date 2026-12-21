@@ -1,12 +1,12 @@
 class MercuryCli < Formula
   desc "CLI interface for Mercury banking"
   homepage "https://github.com/MercuryTechnologies/mercury-cli"
-  url "https://github.com/MercuryTechnologies/mercury-cli/archive/refs/tags/v0.15.2.tar.gz"
-  sha256 "5d078906e18c9eb57252396636a8689d7ecd16bd10bf541d8aa4972ad695f10e"
+  url "https://github.com/MercuryTechnologies/mercury-cli/archive/refs/tags/v0.18.0.tar.gz"
+  sha256 "785497f62727e552921eba4fe7346f87b244b990312888aa0b03c2308cde1b06"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4b04b55b812d81ac0804655d9b3b37ad7eb9c6d3e678b1449aeb28db990e64c2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f7580bd7af59c88e5de3b6d8c8f593c1bff3f72fc99615e2c7d4d33287427dc1"
   end
 
   depends_on "go" => :build
