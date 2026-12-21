@@ -6,7 +6,7 @@ class Sngrep < Formula
   license "GPL-3.0-or-later" => { with: "cryptsetup-OpenSSL-exception" }
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed138de21fdc80ece565a96d7ee36267492207d7e03bad3ca292e17c8df9ffd1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e1ee9d171169bfa5781722e75905c23e2792d696cc3223e6a9c4d567d37edbb8"
   end
 
   depends_on "autoconf" => :build
