@@ -1,10 +1,9 @@
 class Asio < Formula
   desc "Cross-platform C++ Library for asynchronous programming"
   homepage "https://think-async.com/Asio/"
-  url "https://downloads.sourceforge.net/project/asio/asio/1.38.2%20%28Stable%29/asio-1.38.2.tar.bz2"
-  sha256 "c04e0e66ac29741faad763a56f3c50196421d4b968009fc237c53314769bf8ad"
+  url "https://downloads.sourceforge.net/project/asio/asio/1.40.0%20%28Stable%29/asio-1.40.0.tar.bz2"
+  sha256 "e5a837381f48370cff194b926589da81582091f22676bf6f5f7c27ffd66abdfe"
   license "BSL-1.0"
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -13,8 +12,7 @@ class Asio < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e183de92e7aa307da6c755370439ea69f931c8ac7c8a097550bcbff732caf2ba"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "76f39521bce3b6f5b12b00bf867277f4e33493e64ad9643ca2a74354dc1e9a51"
   end
 
   head do
