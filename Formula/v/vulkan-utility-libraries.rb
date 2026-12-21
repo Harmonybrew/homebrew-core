@@ -13,8 +13,7 @@ class VulkanUtilityLibraries < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8f9860e5ad76a2758d4602b2190abdf1f43bacec64019cb503a8424852b14814"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e9ecf618092d362df3490b8250bd68c470d8605bedae9ef6eac54d502b94bc94"
   end
 
   depends_on "cmake" => :build
