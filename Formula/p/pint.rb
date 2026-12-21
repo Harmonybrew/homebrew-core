@@ -6,7 +6,7 @@ class Pint < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "990a98fe81dd2313cf0bc09b8026fc35da7e2149216beaeb32da540270030c60"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "63a21dae667f7c8add7ed489c4e61ec71aa9d065f43b1ce978456c45e9dc7372"
   end
 
   depends_on "go" => :build
