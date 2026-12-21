@@ -1,12 +1,12 @@
 class Hadolint < Formula
   desc "Smarter Dockerfile linter to validate best practices"
   homepage "https://github.com/hadolint/hadolint"
-  url "https://github.com/hadolint/hadolint/archive/refs/tags/v2.16.1.tar.gz"
-  sha256 "108a295a4fc9f73f3422abb6c53084503e22a97932538f6c35302c0a9b6e121b"
+  url "https://github.com/hadolint/hadolint/archive/refs/tags/v2.17.0.tar.gz"
+  sha256 "1ffecf2c5998df2d0650c4df0a283b409efe0794dd83d2b75614e15183863c99"
   license "GPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a72396b2541c56f7addbd5703f1829459fd285c43c5191b486caf605bcd8767"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2cdaabff0dffc8591a92751b8a32b1663e142b7fb7256da7f26df714ff597908"
   end
 
   depends_on "cabal-install" => :build
