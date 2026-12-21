@@ -9,7 +9,7 @@ class Libngtcp2 < Formula
   head "https://github.com/ngtcp2/ngtcp2.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ec5a97f4de734146293ef7cf062a2500393fd1457d69e86e8b812e268350a78d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "611f5aeee559a278665126e27009c25e75438474dd3c24bfcc8c582e9fdbf98c"
   end
 
   depends_on "pkgconf" => :build
