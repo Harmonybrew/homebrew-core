@@ -1,13 +1,13 @@
 class Tfsort < Formula
   desc "CLI to sort Terraform variables and outputs"
   homepage "https://github.com/AlexNabokikh/tfsort"
-  url "https://github.com/AlexNabokikh/tfsort/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "12c906578e0d8ab7f59ca923378df7393062a885152b5628fe4690520c0befb1"
+  url "https://github.com/AlexNabokikh/tfsort/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "d6d1177f1f688bf6947afde83094002712ebd9dfbb0910257147e25623710d52"
   license "Apache-2.0"
   head "https://github.com/AlexNabokikh/tfsort.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba342b15de15655ca4c2db173135ffc67cb51fd994bc499e5d5a9339c3c7f631"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6e0fb3e9b966fbb1d8d0b9d296501b07467c3bdb39e7ee3a45e128588664746"
   end
 
   depends_on "go" => :build
