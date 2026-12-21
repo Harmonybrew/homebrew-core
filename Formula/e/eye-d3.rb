@@ -9,7 +9,7 @@ class EyeD3 < Formula
   head "https://github.com/nicfit/eyeD3.git", branch: "0.9.x"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e6d5e67a6e02c563d8501714964bd01beaaadff28154745bc74bc60550e9f9bd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fd49cde891773295dd182d9600d0c974e4c1d0f51bf44f2a7603ad8adb804e06"
   end
 
   depends_on "python@3.14"
