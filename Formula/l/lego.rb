@@ -1,8 +1,8 @@
 class Lego < Formula
   desc "Let's Encrypt client and ACME library"
   homepage "https://go-acme.github.io/lego/"
-  url "https://github.com/go-acme/lego/archive/refs/tags/v5.10.2.tar.gz"
-  sha256 "04805cde4c0f15c4da48786f0e508e4e1460d0f0f4d49f2ed4376e77b8febc8c"
+  url "https://github.com/go-acme/lego/archive/refs/tags/v5.10.3.tar.gz"
+  sha256 "03843879c15b7cf37085da7848889d6d27131a62d71f8fdaa0d026da1236833a"
   license "MIT"
   head "https://github.com/go-acme/lego.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Lego < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dca06806a515c0b6b27949a241c31760648b31410654b89283258ff05da41b7d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e099bf6a5f8d6e08a98627a52c2694b0c98021a2390e95a20cab5290422388b3"
   end
 
   depends_on "go" => :build
