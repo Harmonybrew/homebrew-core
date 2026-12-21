@@ -7,7 +7,7 @@ class Pvetui < Formula
   head "https://github.com/devnullvoid/pvetui.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca067f5f80b725aee4cbe88279264f95c8a42d4f8f933a77a65e0af1c7a36bb1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "67124eeda9240e99ac1e8e6f8fd39d1ef533bb28ddf67c4f8ffd2b6f0d590896"
   end
 
   depends_on "go" => :build
