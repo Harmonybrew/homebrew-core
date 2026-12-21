@@ -1,8 +1,8 @@
 class Melange < Formula
   desc "Build APKs from source code"
   homepage "https://github.com/chainguard-dev/melange"
-  url "https://github.com/chainguard-dev/melange/archive/refs/tags/v0.66.2.tar.gz"
-  sha256 "33d5720665bda13a5afd753e4a18ba78d1021924d15c6138a8c9a89326215170"
+  url "https://github.com/chainguard-dev/melange/archive/refs/tags/v0.66.4.tar.gz"
+  sha256 "590109fb8a1011e090fb1ad8845ea84da4a8b27683543457b9c709fb796f52bb"
   license "Apache-2.0"
   head "https://github.com/chainguard-dev/melange.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Melange < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "53936d62ffa731eae51c0f6079567f6fe32d9ec0cc734a496cca68e468aec218"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5ff3537270cd1538c49c6843f1f11f41b6e004b3be43d438188d6cab04dc4bf5"
   end
 
   depends_on "go" => :build
