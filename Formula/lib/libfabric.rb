@@ -1,8 +1,8 @@
 class Libfabric < Formula
   desc "OpenFabrics libfabric"
   homepage "https://ofiwg.github.io/libfabric/"
-  url "https://github.com/ofiwg/libfabric/releases/download/v2.7.0/libfabric-2.7.0.tar.bz2"
-  sha256 "366000427e194d4ce22e272519b608afbebb1fc9915bcf5da924157a8a47fe10"
+  url "https://github.com/ofiwg/libfabric/releases/download/v2.8.0/libfabric-2.8.0.tar.bz2"
+  sha256 "5de7687d2d097bcb79b7520d34cf5ebc111aa4b36e37c4266cbbd73750f39951"
   license any_of: ["BSD-2-Clause", "GPL-2.0-only"]
   head "https://github.com/ofiwg/libfabric.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Libfabric < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7b55d4d257bec10c53044d981eb32bbca341786b33a75a8ede5dd03037ffc996"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1716fea7ca3ea0de2771d65a800001ba4d5ec4904150e222794a32fafa0019d0"
   end
 
   depends_on "autoconf" => :build
