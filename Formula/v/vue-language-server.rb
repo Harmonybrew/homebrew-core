@@ -6,7 +6,7 @@ class VueLanguageServer < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae6a055d856eaf1c0dd5669d7fcb220e6435f8272ed8ed21d3cd45ce5f3a7100"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b10f21e1ff658eb84c426b9ceb3d35fa03a20467d33d0043b02bd877ac386000"
   end
 
   depends_on "node"
