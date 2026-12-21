@@ -1,8 +1,8 @@
 class ArduinoCli < Formula
   desc "Arduino command-line interface"
   homepage "https://arduino.github.io/arduino-cli/latest/"
-  url "https://github.com/arduino/arduino-cli/archive/refs/tags/v1.6.0.tar.gz"
-  sha256 "d513a9fbac5a30e63dde600d3e44e3376d68a7e2c11e9c692c1afa9b479479b4"
+  url "https://github.com/arduino/arduino-cli/archive/refs/tags/v1.6.1.tar.gz"
+  sha256 "4f4ed5e6a8f9fbdb4e87f9c437bb73a728e8382fff6d077106ca30c6363079e5"
   license "GPL-3.0-only"
   head "https://github.com/arduino/arduino-cli.git", branch: "master"
 
@@ -12,7 +12,7 @@ class ArduinoCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "54a7b118836e82172e05f70443fb162258eadf66e1888c4c50402572fcd52c0b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0bbed480393cf66133d389aeb53595642b392ce28178df64623ce2a728de200"
   end
 
   depends_on "go" => :build
