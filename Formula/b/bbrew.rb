@@ -1,13 +1,13 @@
 class Bbrew < Formula
   desc "TUI for managing Homebrew, Flatpak, and Mac App Store packages"
   homepage "https://bold-brew.com"
-  url "https://github.com/Valkyrie00/bold-brew/archive/refs/tags/v2.3.2.tar.gz"
-  sha256 "2e22f351e9726128746a3f2f8591e9d1a2f525cbe1aca6b0af6a20f6f909faec"
+  url "https://github.com/Valkyrie00/bold-brew/archive/refs/tags/v2.4.0.tar.gz"
+  sha256 "17f131bdd89dd3e9c0d9b2477a1af005492086ca9d1e2eabfe17a7d354092249"
   license "MIT"
   head "https://github.com/Valkyrie00/bold-brew.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "599ef1d2f1ce9e51d48620c7d475aeeac3b0f760951d4314edeaa9014ebdbcb4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac91601b0a8d28a723187ac174f1e7826003c41f270d699adadf1fcdf5bc443c"
   end
 
   depends_on "go" => :build
