@@ -1,8 +1,8 @@
 class Pgbouncer < Formula
   desc "Lightweight connection pooler for PostgreSQL"
   homepage "https://www.pgbouncer.org/"
-  url "https://www.pgbouncer.org/downloads/files/1.26.1/pgbouncer-1.26.1.tar.gz"
-  sha256 "00886a2994b4844cd37110970df777772cfc42a74c400522c82fba509a3f42d9"
+  url "https://www.pgbouncer.org/downloads/files/1.26.2/pgbouncer-1.26.2.tar.gz"
+  sha256 "bc3c7241160cda1648d34a89bea317b2a0be5db0a276b4232b4a880d603956d7"
   license "ISC"
 
   livecheck do
@@ -11,7 +11,7 @@ class Pgbouncer < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0cdadae1ae7a3cc899abb9918df09dcb2902fb17f9bc8252b967a85fecbbd4e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7dc0912b5b052ac98202e415186770cc5314cb9df6809bf703c19e75b04b828f"
   end
 
   head do
