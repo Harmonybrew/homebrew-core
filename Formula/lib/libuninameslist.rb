@@ -12,7 +12,7 @@ class Libuninameslist < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5321594efef6be37bf5257d637cb82ba3b70562742b9f9e0c163380dad80e950"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d5d61e719ba1d4072da973b944cb11fcb511a60bd34678b6d0c2d4f528196e0"
   end
 
   head do
