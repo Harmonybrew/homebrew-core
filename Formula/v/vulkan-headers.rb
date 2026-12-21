@@ -13,8 +13,7 @@ class VulkanHeaders < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "45efacbbac1d48415d79d0192d6c5644937e5e2b177a4b93f5d3549f8e4c0420"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b413b7c0d5e4a2e2eb11194f2d61488a3bdaf974e93afd260f51aa21932d064b"
   end
 
   depends_on "cmake" => :build
