@@ -8,7 +8,7 @@ class Simdjson < Formula
   head "https://github.com/simdjson/simdjson.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "da17fa6c674abccc498f7eba1ffda1a47163c348ba99cefa05a1e7ef63c74e62"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3caa5e56b3c9fbb12bb56284f76017ad38327d65952eb2001ecd7605272a040a"
   end
 
   depends_on "cmake" => :build
