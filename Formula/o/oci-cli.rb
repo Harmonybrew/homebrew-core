@@ -9,7 +9,7 @@ class OciCli < Formula
   head "https://github.com/oracle/oci-cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "44804d69ab35a9adbcb82cb7334c38294d94ad029d3292e1a3119bae3146bd88"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a0a464bee773645561746f9c4f63283309af564476074be07e97d9cc8d06c69b"
   end
 
   depends_on "certifi" => :no_linkage
