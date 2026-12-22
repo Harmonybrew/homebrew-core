@@ -12,7 +12,7 @@ class Fernflower < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1e74f57ab38c8c23b631a237b531a2eaf977a735f561357180975d3f861d381"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1eeb0149204a52d8399207ed70fd3b49a8172d5a6f5b7b7ff4e48e9eef59d1b"
   end
 
   depends_on "openjdk"
