@@ -7,8 +7,7 @@ class Cyphernetes < Formula
   head "https://github.com/AvitalTamir/cyphernetes.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "79b6a9123cf264327558828b4fc753eb98690951cf4f2fc0844b6ac6511e106a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b1077f69c83eccddad8a5085bb620dc117a435190721a0eb7446981db8fc05ce"
   end
 
   depends_on "go" => :build
