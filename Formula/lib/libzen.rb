@@ -13,7 +13,7 @@ class Libzen < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "027929eb0c1e594fc19ef6601abb6ffa3a0e9d1c2c665a1df9b46570fc40a091"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4efccd4ccd380bc333877ee288a1e19da9ba168af7c9649b26c851da92f5d1f9"
   end
 
   depends_on "cmake" => :build
