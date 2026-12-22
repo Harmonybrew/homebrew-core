@@ -7,8 +7,7 @@ class Gonzo < Formula
   head "https://github.com/control-theory/gonzo.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ce7dce2fc619b4266ea2c52e1e0594551904911e9b83640ac448e1103618d7f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "739d82dbed4870c5f1112d64182db3fe74668404dc264a9154b6427dd6ad154b"
   end
 
   depends_on "go" => :build
