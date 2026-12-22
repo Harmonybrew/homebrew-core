@@ -8,7 +8,7 @@ class Gersemi < Formula
   license "MPL-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fbd8e6679da49ca404960f8d5512619d6a9ba30150e45f6693aeaa1d364158f1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee662cfe451eaf5f626637807ffaec09d49b1327a1a191be0b5df338af663e54"
   end
 
   depends_on "rust" => :build
