@@ -8,7 +8,7 @@ class Wangle < Formula
   head "https://github.com/meta/wangle.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "87a3ce127fcc21f561c09ca8bf43c064ec2bea29bc3a747bcfed827b53e7fba4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0dce5f3a3e83769372938c900cfb355e42ba6f79047257fc08a33353f9a3ee5d"
   end
 
   depends_on "cmake" => [:build, :test]
