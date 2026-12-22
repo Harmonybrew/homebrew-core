@@ -7,8 +7,7 @@ class Bkcrack < Formula
   head "https://github.com/kimci86/bkcrack.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f064a27db1c1fb2ca0df04a9c8b54697f6e07210edb1ecde2ec898941f55e56"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f0c56ed12f4d49c10b1cb6d44bcf6e4a6bfaf056888f5cfb6fcf5536e90cfa18"
   end
 
   depends_on "cmake" => :build
