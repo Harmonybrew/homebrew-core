@@ -1,8 +1,8 @@
 class Limine < Formula
   desc "Modern, secure, portable, multiprotocol bootloader and boot manager"
   homepage "https://github.com/Limine-Bootloader/Limine"
-  url "https://github.com/Limine-Bootloader/Limine/releases/download/v12.11.3/limine-12.11.3.tar.gz"
-  sha256 "cd64a0987cb6ee91a9f66bc0d3ebd207d08e53e5cf1c6bf9e72bcfbb0033ab97"
+  url "https://github.com/Limine-Bootloader/Limine/releases/download/v12.12.0/limine-12.12.0.tar.gz"
+  sha256 "8c231fc8de9b7e89fce9ba0b9876af0d0000b82b4183662676e4c6189ea6aa23"
   license "BSD-2-Clause"
 
   livecheck do
@@ -11,7 +11,7 @@ class Limine < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "47da8a69d2db254086c192dc32dcc16a0a3ac6e36b5995ac71dd4180c3682927"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b4531c53c4078ab71ee5e498bb5fc209e8bac87a9266464a3bda020e8193b92"
   end
 
   # The reason to have LLVM and LLD as dependencies here is because building the
