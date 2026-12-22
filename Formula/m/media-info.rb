@@ -13,7 +13,7 @@ class MediaInfo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2a3a389b85af83bf34611689a4d0a5901789e5c4fd85566114aab4c6c2276ca"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae383791f6492ea7d95993e9eead97fe8ce4b369662327e99f4e784f9dcfb9e9"
   end
 
   depends_on "autoconf" => :build
