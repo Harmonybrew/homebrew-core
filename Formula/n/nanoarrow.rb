@@ -7,7 +7,7 @@ class Nanoarrow < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "59c5f94b6a95f7221d6b70e3828b77b6d4ab1cfbf90a4b743816ffa05d25450b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a248687edd58685d95982c4c842a986a45f51358c24212c0d648bcffe84fa2d9"
   end
 
   depends_on "cmake" => :build
