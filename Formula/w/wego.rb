@@ -7,8 +7,7 @@ class Wego < Formula
   head "https://github.com/schachmat/wego.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b1dc7a39f00607bc6102db32ce2abcbd6a67885894e658b3576f3de1777f810"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "71241def6f0466b274dc6013d997018466152568f4ea8d59f60b4abc36281ea3"
   end
 
   depends_on "go" => :build
