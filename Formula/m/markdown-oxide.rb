@@ -6,7 +6,7 @@ class MarkdownOxide < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0132bbdc1d5cde69de38cfe522cd74474269c22cc76256b63437dc26067dccb0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e25c978faf9b017a5631a6eef58c3539f7e94316a861a8943b6b9b47d0f7d8a6"
   end
 
   depends_on "rust" => :build
