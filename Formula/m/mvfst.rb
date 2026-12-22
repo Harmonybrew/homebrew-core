@@ -8,7 +8,7 @@ class Mvfst < Formula
   head "https://github.com/facebook/mvfst.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d592a02596a7d00227d5376bdab195c609ffa961f11d58062c2465663bb2faf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee3fa0c19856fc4ee46c225e2e91ba03f04f0a26081cb598c0f44b269fad07eb"
   end
 
   depends_on "cmake" => [:build, :test]
