@@ -1,8 +1,8 @@
 class ClosureCompiler < Formula
   desc "JavaScript optimizing compiler"
   homepage "https://developers.google.com/closure/compiler"
-  url "https://search.maven.org/remotecontent?filepath=com/google/javascript/closure-compiler/v20261209/closure-compiler-v20261209.jar"
-  sha256 "4f62f014f5f8959d57292bd5782987dc03a7926d140aae0c08ff770edbf9b51f"
+  url "https://search.maven.org/remotecontent?filepath=com/google/javascript/closure-compiler/v20261216/closure-compiler-v20261216.jar"
+  sha256 "78a3a450a97f57eed932c0f0228380378222a85e50743414ba90153e8c2572f2"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class ClosureCompiler < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ee4db141c8761dd05f7fbc41ba0f7b29afd1a6a819265ee2d584cda2512714f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "972894f29f1478e831e710ededa11579318ce4b8eadf955f40828102aab6bde9"
   end
 
   depends_on "openjdk"
