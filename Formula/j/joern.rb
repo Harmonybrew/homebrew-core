@@ -1,8 +1,8 @@
 class Joern < Formula
   desc "Open-source code analysis platform based on code property graphs"
   homepage "https://joern.io/"
-  url "https://github.com/joernio/joern/archive/refs/tags/v4.0.700.tar.gz"
-  sha256 "d09c3754e0d5eb3be4df6765a59a20e67e5aa7f2c294e8526e6bca70c6e93bea"
+  url "https://github.com/joernio/joern/archive/refs/tags/v4.0.710.tar.gz"
+  sha256 "80d84f87b33dc142fc6acb7dd0b4a458192b43b0da80e6390dba3d1601a77f0b"
   license "Apache-2.0"
 
   livecheck do
@@ -12,7 +12,7 @@ class Joern < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "41c9b63929d972571ae72eb5f75b6c1e0a7483dfabf8f199b49dfea2b1203e77"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3dd16cf3195abef5fa54a36f231f909ff2f1c982e80c15d137bced7fe2791e7"
   end
 
   depends_on "sbt" => :build
