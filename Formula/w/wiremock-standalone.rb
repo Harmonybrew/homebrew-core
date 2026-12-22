@@ -11,8 +11,7 @@ class WiremockStandalone < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "93b19d4c2fc654c29db71a8c16f94b97566c3b34fcc13fb8c854789ccb77cad3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "72df34390a563ae8da8f85414ff2a636e0978a2534301498877e60c54d85dcef"
   end
 
   depends_on "openjdk"
