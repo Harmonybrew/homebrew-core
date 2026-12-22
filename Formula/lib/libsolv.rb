@@ -1,8 +1,8 @@
 class Libsolv < Formula
   desc "Library for solving packages and reading repositories"
   homepage "https://github.com/openSUSE/libsolv"
-  url "https://github.com/openSUSE/libsolv/archive/refs/tags/0.7.41.tar.gz"
-  sha256 "38b4ee1924f8bd1ec0f6b2ec147e4c54c6deac132db5f90b4214b43ccd32fdd6"
+  url "https://github.com/openSUSE/libsolv/archive/refs/tags/0.7.42.tar.gz"
+  sha256 "01d30c5c60c2f07f6f9427d325ab34d6414e5c6a812b1008cb469fb05e4c310d"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -12,7 +12,7 @@ class Libsolv < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7490b5fd9bb48732081221272c9dc73c2773ae1eef779b1ff66ee970b602304b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a78f9ab1f79827a860406907b5a1628abb996d041e1327e7dbdba03ce36a9dc2"
   end
 
   depends_on "cmake" => :build
