@@ -5,7 +5,7 @@ class LlvmAT21 < Formula
   sha256 "4633a23617fa31a3ea51242586ea7fb1da7140e426bd62fc164261fe036aa142"
   # The LLVM Project is under the Apache License v2.0 with LLVM Exceptions
   license "Apache-2.0" => { with: "LLVM-exception" }
-  revision 7
+  revision 8
   compatibility_version 1
 
   livecheck do
@@ -14,7 +14,7 @@ class LlvmAT21 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f6b79d732b105eb99daf9ec1efbd712dd8daacd3b220a3f34ba2b5bd2bce1db"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "36a675e53fb3dfe74edff509042dfc3aac40d5f46b8b59704278cc75367109b6"
   end
 
   keg_only :versioned_formula
@@ -532,7 +532,12 @@ class LlvmAT21 < Formula
       # script and silently turn the default libc++ into the shared runtime.
       target_libdir.glob("libc++.so*").each(&:unlink)
       modules_json = stage/"libcxx/lib/libc++.modules.json"
-      mv(modules_json, target_libdir/"libc++.modules.json") if modules_json.exist?
+      if modules_json.exist?
+        target_modules_json = target_libdir/"libc++.modules.json"
+        mv(modules_json, target_modules_json)
+        # Moving from lib/ into lib/<triple>/ adds one directory level.
+        inreplace target_modules_json, '"../share/libc++/v1', '"../../share/libc++/v1'
+      end
       mv("#{stage}/libunwind/lib/libunwind.a", target_libdir/"libunwind.a")
       rm_r(target_incdir) if target_incdir.exist?
       mv("#{stage}/libcxx/include/c++/v1", target_incdir)
@@ -800,6 +805,11 @@ class LlvmAT21 < Formula
       assert_includes shared_readelf, "SONAME"
       assert_includes shared_readelf, "[libc++_shared.so]"
       assert_path_exists include/TARGET_TRIPLE/"c++/v1/iostream"
+      modules_json = lib/TARGET_TRIPLE/"libc++.modules.json"
+      assert_path_exists modules_json
+      JSON.parse(modules_json.read).fetch("modules").each do |mod|
+        assert_path_exists (lib/TARGET_TRIPLE/mod.fetch("source-path")).cleanpath
+      end
       assert_match "X86", shell_output("#{bin}/llvm-config --targets-built")
       assert_match "4__n1", shell_output("#{bin}/llvm-nm #{lib/TARGET_TRIPLE}/libc++_static.a")
 
