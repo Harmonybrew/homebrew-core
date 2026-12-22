@@ -7,7 +7,7 @@ class Fuseki < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6cf5bd613a8f8c3b83c4ecc9d4a1bffd1e3f61cabd687727c801a61a83a4c41b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b25854379a3abe528fbe720989e8e02c1fae36e0dae5f0d61b7a18a23c7125ab"
   end
 
   depends_on "openjdk"
