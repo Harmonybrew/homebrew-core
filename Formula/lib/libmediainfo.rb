@@ -13,7 +13,7 @@ class Libmediainfo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "799eba719441fcad0b0eefde39f0198fa60bbb60617697a1af85b55e28f6d9f4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9925bb80a2cd08b763a10b54e734f8a45fcf7c8f8bf29d1e8e5238f55fb17c1"
   end
 
   depends_on "cmake" => :build
