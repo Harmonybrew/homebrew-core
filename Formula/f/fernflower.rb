@@ -2,7 +2,7 @@ class Fernflower < Formula
   desc "Advanced decompiler for Java bytecode"
   homepage "https://github.com/JetBrains/fernflower"
   # This project employs synchronized versioning so the sha256 may not change on version bumps
-  url "https://www.jetbrains.com/intellij-repository/releases/com/jetbrains/intellij/java/java-decompiler-engine/263.8311.190/java-decompiler-engine-263.8311.190.jar"
+  url "https://www.jetbrains.com/intellij-repository/releases/com/jetbrains/intellij/java/java-decompiler-engine/263.9005.84/java-decompiler-engine-263.9005.84.jar"
   sha256 "e7e9182257e976ce54f820e08b075f6a65b17128334e14f6c3eb70d3ce8b742b"
   license "Apache-2.0"
 
@@ -12,7 +12,7 @@ class Fernflower < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1e74f57ab38c8c23b631a237b531a2eaf977a735f561357180975d3f861d381"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1eeb0149204a52d8399207ed70fd3b49a8172d5a6f5b7b7ff4e48e9eef59d1b"
   end
 
   depends_on "openjdk"
