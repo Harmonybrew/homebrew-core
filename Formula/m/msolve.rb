@@ -1,13 +1,13 @@
 class Msolve < Formula
   desc "Library for Polynomial System Solving through Algebraic Methods"
   homepage "https://msolve.lip6.fr"
-  url "https://github.com/algebraic-solving/msolve/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "0f4e8276cacc26eb6abef47982dcb39a6d98d17c5a20b34488d6fd8676d4822d"
+  url "https://github.com/algebraic-solving/msolve/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "59d2b3d6e9cc44e37c0fd2d9c545a2a56b0938fa0e59efade70c0584d3c6b7ba"
   license "GPL-2.0-or-later"
   head "https://github.com/algebraic-solving/msolve.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d0c018943787c00b49a6b2b69a63266e859cbd2ec05ea08995bff514823d521"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e8662ff25326ab9982e821f6e7a4538ae68e5106467c1b22195fd242862a1a6"
   end
 
   depends_on "autoconf" => :build
@@ -22,6 +22,8 @@ class Msolve < Formula
     depends_on "libomp"
   end
 
+  deny_network_access!
+
   def install
     if OS.ohos?
       # OHOS's lld defaults to --no-allow-shlib-undefined, while the SDK sysroot
@@ -33,14 +35,11 @@ class Msolve < Formula
 
     # avoid unsupported openmp
     if OS.mac?
-      libomp = Formula["libomp"]
-      ENV.append "CPPFLAGS", "-I#{libomp.opt_include}"
+      ENV.append "CPPFLAGS", "-I#{formula_opt_include("libomp")}"
       ENV.append_to_cflags "-Xpreprocessor -fopenmp"
-      ENV.append "LDFLAGS", "-L#{libomp.opt_lib} -lomp"
+      ENV.append "LDFLAGS", "-L#{formula_opt_lib("libomp")} -lomp"
     end
 
-    # only compile with cpu baseline features for the pre-built binaries
-    inreplace "configure.ac", /AX_EXT/, " " if build.bottle?
     system "autoreconf", "--force", "--install", "--verbose"
     system "./configure", "--disable-silent-rules", "--enable-openmp=yes", *std_configure_args
     system "make", "install"
