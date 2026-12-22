@@ -1,13 +1,13 @@
 class RustlsFfi < Formula
   desc "FFI bindings for the rustls TLS library"
   homepage "https://github.com/rustls/rustls-ffi"
-  url "https://github.com/rustls/rustls-ffi/archive/refs/tags/v0.15.7.tar.gz"
-  sha256 "7dc4335663bc904a5eae4d2a1099dff476873152b1859da16570e766a701a3bb"
+  url "https://github.com/rustls/rustls-ffi/archive/refs/tags/v0.15.8.tar.gz"
+  sha256 "1fb592d129feb66b0559291ec2d34efeda7d317b19eb4c20c8c3b31f1d9e53bd"
   license any_of: ["Apache-2.0", "MIT", "ISC"]
   head "https://github.com/rustls/rustls-ffi.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a501ee587cab371516de7f54e4747d403cf29a57a489560ce651fee26bf6e062"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d51cb7440b3e5e7d0e0bc1d1e2025784ecdf0df7c1b98c7204a7afdd9f00824"
   end
 
   depends_on "cargo-c" => :build
