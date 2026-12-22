@@ -8,7 +8,7 @@ class Tox < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6963c043978fc8e303a2b4231ed850f49700a38826ede2d716b25e1ad057c0f2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "41e73055a1cba9dee25b77b8f9dce44406547f7d31dabe49b7ef5403a00c133f"
   end
 
   depends_on "rust" => :build # for filelock > python-sbom-backend > uv_build > maturin
