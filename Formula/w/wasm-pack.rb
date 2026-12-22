@@ -1,13 +1,13 @@
 class WasmPack < Formula
   desc "Your favorite rust -> wasm workflow tool!"
   homepage "https://wasm-bindgen.github.io/wasm-pack/"
-  url "https://github.com/wasm-bindgen/wasm-pack/archive/refs/tags/v0.15.1.tar.gz"
-  sha256 "5e72eb8eb73091ef6376d1a9d2b33a45e727970f29c75664b4a969cb437fccb2"
+  url "https://github.com/wasm-bindgen/wasm-pack/archive/refs/tags/v0.15.2.tar.gz"
+  sha256 "2ed51291287a3a437855cc0932b2139e3680ff5838ff0b01e0bc7a793600223b"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/wasm-bindgen/wasm-pack.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "607fe0adedd4d144fa62944063a0bdfe63d1eb3b9b032ca140f64bfa43221516"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "955ba69b07f2e4e73dfdac0d0e4204f02bb2eebc5473dc68e2fe249d44d7cbe1"
   end
 
   depends_on "cmake" => :build
