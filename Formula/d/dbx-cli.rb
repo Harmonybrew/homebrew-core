@@ -1,8 +1,8 @@
 class DbxCli < Formula
   desc "Command-line interface for DBX database connections, schema, and safe queries"
   homepage "https://dbxio.com"
-  url "https://github.com/t8y2/dbx/archive/refs/tags/packages-v0.4.151.tar.gz"
-  sha256 "9c8e25f215abc7759867b03eb96ae7a456106e34265f29213ddfe5d8521cb59f"
+  url "https://github.com/t8y2/dbx/archive/refs/tags/packages-v0.4.154.tar.gz"
+  sha256 "eefb5297ae9076de97cbc0d5f752a0175eee9b81aeb8ed683ff5d25bcc03c50d"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class DbxCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8af9f5f39757e267e6730d87dfd7e8449c1fbe90ec4c0d86f99b5321e1d6a67d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "23e00f29145542956fdb2ebc34015125c47300cbc2f17bd40beeca150604a11b"
   end
 
   # OHOS has no system cmake, and aws-lc-sys can only build through CMake there.
