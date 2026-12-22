@@ -3,13 +3,13 @@ class TranslateToolkit < Formula
 
   desc "Toolkit for localization engineers"
   homepage "https://toolkit.translatehouse.org/"
-  url "https://files.pythonhosted.org/packages/53/52/c17af86784835c4380d2a9e18c868896618f8a6a3adfe55b09e4cbbd2e4e/translate_toolkit-3.21.3.tar.gz"
-  sha256 "648196be5106da49fcf9fedae87476c11cb206cc3c55862f4d0485756843195e"
+  url "https://files.pythonhosted.org/packages/ef/34/f48bfcb89567add4e0edc7b3e4c1b58ef2b333d9944adc03936521263d2e/translate_toolkit-3.21.4.tar.gz"
+  sha256 "3f97897348063fccc9cad9491f0bfcec54e4b7dd1f78a5e90ee69ffdc22cadc9"
   license "GPL-3.0-or-later"
   head "https://github.com/translate/translate.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e89b1ecc815a8432a8f9c1b5e5c8d5ea4638da799313abb18c23b8ae70e7fe4a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dbd3a20220d84d5f4fd19c412f82f57b8025a126e76926d564079a5411ef12ce"
   end
 
   depends_on "rust" => :build # for `unicode_segmentation_py`
