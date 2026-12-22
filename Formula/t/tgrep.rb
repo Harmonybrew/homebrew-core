@@ -7,7 +7,7 @@ class Tgrep < Formula
   head "https://github.com/microsoft/tgrep.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5c34ee3823b133cbefffc71f08c93370cbc1898adb70587ddd03814dddbeb98"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2153b9d110d8c9a852d4b05e83c5945ace0c5d93fefbaa58d38a43342e5efc01"
   end
 
   depends_on "rust" => :build
