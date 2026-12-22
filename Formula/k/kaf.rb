@@ -6,6 +6,10 @@ class Kaf < Formula
   license "Apache-2.0"
   head "https://github.com/birdayz/kaf.git", branch: "master"
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "986b84c4f66f368bf5bc3fa9662139ff5d67cd9a13bcec91e158959fb60f5080"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
