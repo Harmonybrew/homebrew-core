@@ -8,7 +8,7 @@ class MkdocsMaterial < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ddc7f9d48e4391871320d004ed581be3688f2cf88ed22d187d2b7a1e26690c0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8db31b8b9c8156e8bb75c67204e87752e8a90ad21dff0f543462b7abc385c1c5"
   end
 
   depends_on "rust" => :build # for platformdirs
