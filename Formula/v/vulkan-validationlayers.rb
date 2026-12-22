@@ -1,8 +1,8 @@
 class VulkanValidationlayers < Formula
   desc "Vulkan layers that enable developers to verify correct use of the Vulkan API"
   homepage "https://github.com/KhronosGroup/Vulkan-ValidationLayers"
-  url "https://github.com/KhronosGroup/Vulkan-ValidationLayers/archive/refs/tags/vulkan-sdk-1.4.363.1.tar.gz"
-  sha256 "e79809a172639518c4a3a0703ec16dfc41f95a3c15e3f390745c51c326819790"
+  url "https://github.com/KhronosGroup/Vulkan-ValidationLayers/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz"
+  sha256 "76ee203b7db24865076ad173d1a20246efa8b3373f9a8c33e3cdc7e601bcb072"
   license "Apache-2.0"
   head "https://github.com/KhronosGroup/Vulkan-ValidationLayers.git", branch: "main"
 
@@ -12,7 +12,7 @@ class VulkanValidationlayers < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6e3625f4f69b80b72485fc0219fa07cd0cff623290564aa925c97b7644f446cf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "de036635424b3cc5eefdd7e0817232fb7eea37239844e82b80396e14dd955a1b"
   end
 
   depends_on "cmake" => :build
