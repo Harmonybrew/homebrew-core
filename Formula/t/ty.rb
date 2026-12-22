@@ -1,13 +1,13 @@
 class Ty < Formula
   desc "Extremely fast Python type checker, written in Rust"
   homepage "https://docs.astral.sh/ty/"
-  url "https://files.pythonhosted.org/packages/3a/3f/e5348491139b71df5383b220ab11980edecd9c833cd81c65bc964f46f5b7/ty-1.4.0.tar.gz"
-  sha256 "7e738ecdbb2de185d18b42d3ee615d8d9d3b2df321d2339d6f701516cc593731"
+  url "https://files.pythonhosted.org/packages/e4/bc/913b087367ee6c4018dbbbee0e34fe9ca26897ee954491e030684e753cb6/ty-1.5.0.tar.gz"
+  sha256 "6644192004f8871890e63e7e1e8784830f710439d1e1ed9d7988a36183fe0b0e"
   license "MIT"
   head "https://github.com/astral-sh/ty.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "86a45ae82e83780f285211f5f535c7727322ea2402ae5fe9f52739caba270e81"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ee74600928c4c27233ebf1bd1a7f946080d77678cff36152f904a455dc72194"
   end
 
   depends_on "rust" => :build
