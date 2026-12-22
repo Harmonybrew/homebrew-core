@@ -1,12 +1,12 @@
 class AgentBrowser < Formula
   desc "Browser automation CLI for AI agents"
   homepage "https://agent-browser.dev/"
-  url "https://github.com/vercel-labs/agent-browser/archive/refs/tags/v0.45.0.tar.gz"
-  sha256 "5e2a2e2edd9ae87a9f92da34ecee02ef4299ee1c0a8cbebae1b7d63c561d6ba9"
+  url "https://github.com/vercel-labs/agent-browser/archive/refs/tags/v0.45.1.tar.gz"
+  sha256 "3933d62c5cd4795e50100ece43b8bfd996e97a1f5e00911b2ba2ff7bb6ae872f"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "adc99a871d05f6497ca1bf3eebf77ef96e739f6defb603a7265022100d328643"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b87e72417b1a45034900d08824daf7f4833f54224281e4a112ecadfe249ff4f"
   end
 
   depends_on "pnpm@11" => :build
