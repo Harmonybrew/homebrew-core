@@ -7,7 +7,7 @@ class Jena < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d2153d35a2fb734d3dc674b30a2140f9252c8cc376649dffedff0ffe87e2c403"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "760b8f5c31821fd7ca5346506e7067fa472f4d0105b86301129513b795caf7d1"
   end
 
   depends_on "openjdk"
