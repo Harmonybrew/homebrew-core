@@ -8,7 +8,7 @@ class Urlwatch < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5484d860ed3bdb18981a2b47913c52b37ae5d2886b0e2d67f36da66544589901"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c578511dbd5109fb054ea6dfb8ef9040f49199b8feded1ea5acb917290e54649"
   end
 
   depends_on "rust" => :build # for platformdirs
