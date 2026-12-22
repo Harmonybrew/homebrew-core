@@ -1,14 +1,14 @@
 class Ggml < Formula
   desc "Tensor library for machine learning"
   homepage "https://github.com/ggml-org/ggml"
-  url "https://github.com/ggml-org/ggml/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "ed0e3f032e719572b14b420f4c01b16ac3cc38e8164c2ed4e0f7ea126102db42"
+  url "https://github.com/ggml-org/ggml/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "23607509b44d9a6ced6f0ebfbc19505c014a47395e8edd1082b1a9fc61322832"
   license "MIT"
-  compatibility_version 1
+  compatibility_version 2
   head "https://github.com/ggml-org/ggml.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "80039df77047ee7ab684d04a93536ba72f0795807730e375d8066ff5dda4cb72"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9950d559df8a8bcbef4c3020e2354cfd7599a93ce5e9047a1e694a835695d0eb"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -19,8 +19,8 @@ class Ggml < Formula
 
   on_linux do
     depends_on "pkgconf" => :build
-    depends_on "shaderc" => :build
     depends_on "openblas"
+    depends_on "shaderc"
     depends_on "spirv-headers"
     depends_on "vulkan-loader"
   end
@@ -37,8 +37,8 @@ class Ggml < Formula
 
   # Lengthy test so not worth installing. Shorter examples/tests haven't been ported to new DL backend
   resource "test-backend-ops.cpp", :test do
-    url "https://raw.githubusercontent.com/ggml-org/ggml/refs/tags/v1.2.0/tests/test-backend-ops.cpp"
-    sha256 "70372c64cc630f60c0edde15b2ebae11aed61a75128977456ce5d9a135f04149"
+    url "https://raw.githubusercontent.com/ggml-org/ggml/refs/tags/v1.3.0/tests/test-backend-ops.cpp"
+    sha256 "61e794ae876de16354fe78d3de66c7edf6ff93fd5f8768d427411a0166754dac"
 
     livecheck do
       formula :parent
@@ -71,7 +71,16 @@ class Ggml < Formula
     args << "-DGGML_CPU_ALL_VARIANTS=ON" if build.bottle?
 
     # Enabling OpenBLAS for BLAS support and Vulkan for GPU support on Linux
-    args += %w[-DGGML_BLAS_VENDOR=OpenBLAS -DGGML_VULKAN=ON] if OS.linux?
+    if OS.linux?
+      args += %w[-DGGML_BLAS_VENDOR=OpenBLAS -DGGML_VULKAN=ON]
+
+      # Link Homebrew's shaderc instead of downloading and building a static copy
+      inreplace "src/ggml-vulkan/CMakeLists.txt", "include(cmake/shaderc.cmake)\nggml_vk_add_shaderc()", <<~CMAKE
+        find_package(PkgConfig REQUIRED)
+        pkg_check_modules(SHADERC REQUIRED IMPORTED_TARGET GLOBAL shaderc)
+        add_library(ggml-vulkan::shaderc ALIAS PkgConfig::SHADERC)
+      CMAKE
+    end
 
     # Not building Metal backend and Sapphire Rapids on Intel macOS
     if OS.mac? && Hardware::CPU.intel?
