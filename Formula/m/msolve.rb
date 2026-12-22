@@ -7,7 +7,7 @@ class Msolve < Formula
   head "https://github.com/algebraic-solving/msolve.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0d0c018943787c00b49a6b2b69a63266e859cbd2ec05ea08995bff514823d521"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e8662ff25326ab9982e821f6e7a4538ae68e5106467c1b22195fd242862a1a6"
   end
 
   depends_on "autoconf" => :build
