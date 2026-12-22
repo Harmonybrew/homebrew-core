@@ -3,21 +3,23 @@ require "json"
 class Webpack < Formula
   desc "Bundler for JavaScript and friends"
   homepage "https://webpack.js.org/"
-  url "https://registry.npmjs.org/webpack/-/webpack-5.113.0.tgz"
-  sha256 "095755cb8e271b3f38615ae794264f314b1e4dd3158c5677e8700aee9ea20bb7"
+  url "https://registry.npmjs.org/webpack/-/webpack-5.114.1.tgz"
+  sha256 "b56e6ef5b9658b56984fd9a02fcb35fbc226edb38155165cab8e8cdfbc752a4c"
   license "MIT"
   head "https://github.com/webpack/webpack.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9457276551a90f11080a82a085d63db59d18362d1bc42623b56edf0e4c6d41d3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac94b5413210b06c8e216daf9b13017b0004617d88f9dbd98475349f0104dc78"
   end
 
   depends_on "node"
 
   resource "webpack-cli" do
-    url "https://registry.npmjs.org/webpack-cli/-/webpack-cli-7.0.2.tgz"
-    sha256 "aff76cea56dd87feb531c2fa0681c1672abd2bf0955d368986c1ad21741cbe82"
+    url "https://registry.npmjs.org/webpack-cli/-/webpack-cli-7.3.3.tgz"
+    sha256 "2816776f9c9103da44b40a6d2d37f133242e6194e37ec5dc929b22aa1450375a"
   end
+
+  allow_network_access! :build
 
   def install
     (buildpath/"node_modules/webpack").install Dir["*"]
@@ -51,6 +53,6 @@ class Webpack < Formula
     JS
 
     system bin/"webpack", "bundle", "--mode=production", testpath/"index.js"
-    assert_match 'const e=document.createElement("div");', (testpath/"dist/main.js").read
+    assert_match "document.createElement(`div`)", (testpath/"dist/main.js").read
   end
 end
