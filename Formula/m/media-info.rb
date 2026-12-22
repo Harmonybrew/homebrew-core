@@ -1,8 +1,8 @@
 class MediaInfo < Formula
   desc "Unified display of technical and tag data for audio/video"
   homepage "https://mediaarea.net/"
-  url "https://mediaarea.net/download/source/mediainfo/26.10/mediainfo_26.10.tar.xz"
-  sha256 "82f6bce8e58818509022f0bbcc87fce0c6da21822fb2a2a9573b5e3950d8e5f6"
+  url "https://mediaarea.net/download/source/mediainfo/26.12/mediainfo_26.12.tar.xz"
+  sha256 "d6861f5d30b3d55a57a08b1e194438c4a5e3f057320deaf88667ab78d2f481e2"
   license "BSD-2-Clause"
   compatibility_version 1
   head "https://github.com/MediaArea/MediaInfo.git", branch: "master"
@@ -13,7 +13,7 @@ class MediaInfo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2a3a389b85af83bf34611689a4d0a5901789e5c4fd85566114aab4c6c2276ca"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae383791f6492ea7d95993e9eead97fe8ce4b369662327e99f4e784f9dcfb9e9"
   end
 
   depends_on "autoconf" => :build
