@@ -6,7 +6,7 @@ class RustParallel < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "57241d7382229ed23749fd2c16f7413fc9a2c2d3f7c23c57d3e3350eace8f7ce"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "27d83551fac1ed315c12663097e9574290cc501db1bfc8f9aeea3934f211a96a"
   end
 
   depends_on "rust" => :build
