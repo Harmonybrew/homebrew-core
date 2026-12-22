@@ -18,7 +18,7 @@ class GnustepBase < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "275bae3f00269c0c387dec076c0b69677a462970f61327fa0fdac29c3183a214"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a86105cdce623187000dad870a31776650b8f2a196e548c3e704ada3be7d746"
   end
 
   depends_on "gnustep-make" => :build
