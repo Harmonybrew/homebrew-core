@@ -1,13 +1,13 @@
 class LeafMd < Formula
   desc "Terminal Markdown previewer with a GUI-like experience"
   homepage "https://leaf.rivolink.mg/"
-  url "https://github.com/RivoLink/leaf/archive/refs/tags/1.29.3.tar.gz"
-  sha256 "6d7343042c072f0065d4357666aa3530a3fce03d79cea7378fe20e816e2b5240"
+  url "https://github.com/RivoLink/leaf/archive/refs/tags/1.29.4.tar.gz"
+  sha256 "b212851d2c1e7528bf7d4ea03ddf8e16dea1530e485e35512dcf66ab35bf8c8f"
   license "MIT"
   head "https://github.com/RivoLink/leaf.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e1307076d3433f47ba7bd029005b812635215b28c7c0ef2c1977cff074c5bac"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "76f935f2a4bff0bd9d37e104bad98a07d87c40fed5859c161a5348f4bc29888e"
   end
 
   depends_on "rust" => :build
