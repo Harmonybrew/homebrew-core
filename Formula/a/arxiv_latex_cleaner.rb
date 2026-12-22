@@ -9,7 +9,7 @@ class ArxivLatexCleaner < Formula
   head "https://github.com/google-research/arxiv-latex-cleaner.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "867b4ee179fa873612654acf4a9b66ffb954f98dffdff898ae2fb15b1aec8511"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "eb8a045e77cf538467f778a73b56acfc4f35989fbaff32bad316073197a03156"
   end
 
   depends_on "libyaml"
