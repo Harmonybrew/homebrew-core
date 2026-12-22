@@ -1,8 +1,8 @@
 class Just < Formula
   desc "Handy way to save and run project-specific commands"
   homepage "https://just.systems"
-  url "https://github.com/casey/just/archive/refs/tags/1.59.0.tar.gz"
-  sha256 "20f876880851f1cc67fc7eb7589c7f7ccaa7612d827feac75797cf4a6ed729aa"
+  url "https://github.com/casey/just/archive/refs/tags/1.60.0.tar.gz"
+  sha256 "cafc7ad44e53829ff49b1c678a7c203490e209b54ba2285a76a76ae28531ef59"
   license "CC0-1.0"
   head "https://github.com/casey/just.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Just < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "41f696cf4d130263dcccff2def7ea94cff087f5da73790eb24181b5fb1491f5a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a149f8fd436aa8e49499051a0f6fb2d73d46cb0d98ca50aa1f9c66e885ff2778"
   end
 
   depends_on "rust" => :build
