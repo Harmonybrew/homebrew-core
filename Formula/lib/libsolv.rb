@@ -12,7 +12,7 @@ class Libsolv < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7490b5fd9bb48732081221272c9dc73c2773ae1eef779b1ff66ee970b602304b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a78f9ab1f79827a860406907b5a1628abb996d041e1327e7dbdba03ce36a9dc2"
   end
 
   depends_on "cmake" => :build
