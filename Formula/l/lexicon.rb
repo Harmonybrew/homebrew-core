@@ -9,7 +9,7 @@ class Lexicon < Formula
   head "https://github.com/dns-lexicon/dns-lexicon.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b74f7e41ea3670cc859563494dca3cbb50e3c34db48a17a1b5b406e04130689"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "825a22ba0e8fc25164b7ceffb989206d25e1992b8df6f8022c9a27fefa2db5bc"
   end
 
   depends_on "rust" => :build
