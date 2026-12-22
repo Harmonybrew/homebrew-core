@@ -1,8 +1,8 @@
 class Libmediainfo < Formula
   desc "Shared library for mediainfo"
   homepage "https://mediaarea.net/en/MediaInfo"
-  url "https://mediaarea.net/download/source/libmediainfo/26.10/libmediainfo_26.10.tar.xz"
-  sha256 "a806fd36592549a03e810486f415a6858d4d8f14066bfbe97b32a447cd5eb590"
+  url "https://mediaarea.net/download/source/libmediainfo/26.12/libmediainfo_26.12.tar.xz"
+  sha256 "9d240c8b55fa5581eab8ef7422dfa60d380c55f2503c793fb453bb6b2a88413a"
   license "BSD-2-Clause"
   compatibility_version 1
   head "https://github.com/MediaArea/MediaInfoLib.git", branch: "master"
@@ -13,7 +13,7 @@ class Libmediainfo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "799eba719441fcad0b0eefde39f0198fa60bbb60617697a1af85b55e28f6d9f4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d9925bb80a2cd08b763a10b54e734f8a45fcf7c8f8bf29d1e8e5238f55fb17c1"
   end
 
   depends_on "cmake" => :build
