@@ -2,6 +2,7 @@ class Llvm < Formula
   desc "Next-gen compiler infrastructure"
   homepage "https://llvm.org/"
   license "Apache-2.0" => { with: "LLVM-exception" }
+  revision 1
   compatibility_version 2
   head "https://github.com/llvm/llvm-project.git", branch: "main"
 
@@ -25,7 +26,7 @@ class Llvm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "040b3e0efbab89911f6079d9cec8a21733a87ff0fe6e1017472fa654270c7f7e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf3bef676e35e4a1b1d7479b882bc874364d0fd2375d0694830cf41ec3c4f2ca"
   end
 
   keg_only :provided_by_macos
@@ -712,7 +713,12 @@ class Llvm < Formula
       # script and silently turn the default libc++ into the shared runtime.
       target_libdir.glob("libc++.so*").each(&:unlink)
       modules_json = stage/"libcxx/lib/libc++.modules.json"
-      mv(modules_json, target_libdir/"libc++.modules.json") if modules_json.exist?
+      if modules_json.exist?
+        target_modules_json = target_libdir/"libc++.modules.json"
+        mv(modules_json, target_modules_json)
+        # Moving from lib/ into lib/<triple>/ adds one directory level.
+        inreplace target_modules_json, '"../share/libc++/v1', '"../../share/libc++/v1'
+      end
       mv("#{stage}/libunwind/lib/libunwind.a", target_libdir/"libunwind.a")
       rm_r(target_incdir) if target_incdir.exist?
       mv("#{stage}/libcxx/include/c++/v1", target_incdir)
@@ -1009,6 +1015,11 @@ class Llvm < Formula
       assert_includes shared_readelf, "SONAME"
       assert_includes shared_readelf, "[libc++_shared.so]"
       assert_path_exists include/TARGET_TRIPLE/"c++/v1/iostream"
+      modules_json = lib/TARGET_TRIPLE/"libc++.modules.json"
+      assert_path_exists modules_json
+      JSON.parse(modules_json.read).fetch("modules").each do |mod|
+        assert_path_exists (lib/TARGET_TRIPLE/mod.fetch("source-path")).cleanpath
+      end
       assert_match "4__n1", shell_output("#{bin}/llvm-nm #{lib/TARGET_TRIPLE}/libc++_static.a")
       assert_match "X86", shell_output("#{bin}/llvm-config --targets-built")
 
