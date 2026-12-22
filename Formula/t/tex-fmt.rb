@@ -7,7 +7,7 @@ class TexFmt < Formula
   head "https://github.com/WGUNDERWOOD/tex-fmt.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5fdf02416c596f19229aa80daa66ca3a785b1e963c388d8e2b599b8c1ce60bad"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d936cc15064f8c8a07c72b0c9bf3d693793b75cc62b0464560c9708307fa41b0"
   end
 
   depends_on "rust" => :build
