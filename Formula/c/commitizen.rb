@@ -9,7 +9,7 @@ class Commitizen < Formula
   head "https://github.com/commitizen-tools/commitizen.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d2658edec4776f46d5c375b8eabb513ab1ecf3b12050ed090b5fe24594b1deb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e3b1839c39c08aeb005f6c6745e366bd8a28f81c32d7049dc0a2902efd14804c"
   end
 
   depends_on "rust" => :build
