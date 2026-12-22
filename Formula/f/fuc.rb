@@ -7,7 +7,7 @@ class Fuc < Formula
   head "https://github.com/supercilex/fuc.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf0fa3319db25120585bdb4664a4c5400c3fcb2769c1d9f69684f502f2ddc4ed"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "db27e4d072d44faf51601af4951529178c9f5062ff565027242099d4acbb60da"
   end
 
   depends_on "rust" => :build
