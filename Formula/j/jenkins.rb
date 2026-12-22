@@ -1,8 +1,8 @@
 class Jenkins < Formula
   desc "Extendable open source continuous integration server"
   homepage "https://www.jenkins.io/"
-  url "https://get.jenkins.io/war/2.594/jenkins.war"
-  sha256 "05b027b590ac0b5a982bf9e14d9544bb29850c3ab3cf027c1993d068d412fc2b"
+  url "https://get.jenkins.io/war/2.595/jenkins.war"
+  sha256 "862d27dd90d59998c86019c33db36be197de4d9979623859406de5557fa886e4"
   license "MIT"
 
   livecheck do
@@ -11,7 +11,7 @@ class Jenkins < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c9cc9b75b4b6f77530659e16856519fb35ce02a277c2f9ca4b522bb3c1f21cbb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "72a6fde170a964eac22d31c9ba04f8eb66ce950ae3e7ebd1549eba7088773063"
   end
 
   head do
