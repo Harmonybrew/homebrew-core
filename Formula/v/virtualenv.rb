@@ -9,7 +9,7 @@ class Virtualenv < Formula
   head "https://github.com/pypa/virtualenv.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fb5bd7fcbf4c31148e934a1bdb7001f39e92a30f473213bbd9faaa397fac8c85"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "901272d955ac8196c3a4b96fc7a2537329916d6b375615b7fce02671f17a219d"
   end
 
   depends_on "rust" => :build # for filelock > python-sbom-backend > uv_build > maturin
