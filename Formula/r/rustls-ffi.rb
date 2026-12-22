@@ -7,7 +7,7 @@ class RustlsFfi < Formula
   head "https://github.com/rustls/rustls-ffi.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a501ee587cab371516de7f54e4747d403cf29a57a489560ce651fee26bf6e062"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d51cb7440b3e5e7d0e0bc1d1e2025784ecdf0df7c1b98c7204a7afdd9f00824"
   end
 
   depends_on "cargo-c" => :build
