@@ -8,7 +8,7 @@ class SvtplayDl < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa4a71c5a2b17e27ab16474883a8b8385d892cafe7d5ae1f7cdf4f6e91db8ee6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4862912fe0b48a0d071088751108d96c0505be22ad6cdd800c9b840cbc941aa8"
   end
 
   depends_on "certifi"
