@@ -1,8 +1,8 @@
 class VulkanVolk < Formula
   desc "Meta loader for Vulkan API"
   homepage "https://github.com/zeux/volk"
-  url "https://github.com/zeux/volk/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz"
-  sha256 "1547d8d74395d4048fb3f4a6313da56db626e89b55db238d0d7e8944c8a645f3"
+  url "https://github.com/zeux/volk/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz"
+  sha256 "95a1baa6c87a59da748f16a8aa96e44e6b2a5ae37d5e4969d6a00f39a0024292"
   license "MIT"
   head "https://github.com/zeux/volk.git", branch: "master"
 
@@ -12,8 +12,7 @@ class VulkanVolk < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f85ee2e2bbe83419257a4a11f84e90c7c0b18651f6b821cd3df1b6a1d5d3474b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fe443784c43499923e711d5639cbfac387ea14560c10f3b5ce73a72d0f93fb1"
   end
 
   depends_on "cmake" => :build
