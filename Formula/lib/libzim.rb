@@ -7,8 +7,7 @@ class Libzim < Formula
   compatibility_version 1
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2f8da420744f4f51d5f7f1349d5d982656d8ec36fe8638b654869294658e69b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b6cd3904857770b1bc44871a8df51cb2002e5dd0b6248d613dfcf54551cdca5"
   end
 
   depends_on "meson" => :build
