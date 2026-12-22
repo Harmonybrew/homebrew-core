@@ -12,7 +12,7 @@ class Sccache < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "292ac896660e4c350897be21b979f7f7105807efff2dd4515fd06d3a5d085acb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "709e63f1483b8a5776554f0ac93baba481741ce9bdfe54323a50d1f469163a24"
   end
 
   # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
