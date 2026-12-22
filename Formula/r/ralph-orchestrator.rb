@@ -7,7 +7,7 @@ class RalphOrchestrator < Formula
   head "https://github.com/mikeyobrien/ralph-orchestrator.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "11a919b9bde9bdfe24b11bb36e8419cd76f2225439064af3643fe56dfc4339ab"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1c246cf253b25450f70f8320636f1e093fe27b484160920858e8015e743beb6"
   end
 
   depends_on "rust" => :build
