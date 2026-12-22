@@ -1,8 +1,8 @@
 class Hl < Formula
   desc "Fast and powerful log viewer and processor"
   homepage "https://github.com/pamburus/hl"
-  url "https://github.com/pamburus/hl/archive/refs/tags/v0.36.7.tar.gz"
-  sha256 "5c31470cfcb8975223c9d406b2dcce36105414a6eb563686f84fe99141305e1a"
+  url "https://github.com/pamburus/hl/archive/refs/tags/v0.36.8.tar.gz"
+  sha256 "059cb6493c6542772e027182325e8f4c3e52af2d0d8dc50f5c91f1c217c28f3d"
   license "MIT"
   head "https://github.com/pamburus/hl.git", branch: "master"
 
@@ -12,7 +12,7 @@ class Hl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d1e7c560eb2014416a1a9069c35b79752aa845264a306a77f1501a071d037436"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8dd762bcee983772049ca482c7bd9d86d1f6f17e7beeeeb22dd8215d3351759a"
   end
 
   depends_on "rust" => :build
