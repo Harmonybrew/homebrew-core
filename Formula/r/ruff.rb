@@ -7,7 +7,7 @@ class Ruff < Formula
   head "https://github.com/astral-sh/ruff.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "54a6bcd203437e70ba885f974cc0589cb514e7029916a2b13a7ac69106772ade"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dcea088559ce425bd2e9df77d58f9615870e75c7f629646e8af02d7e19f12e13"
   end
 
   depends_on "rust" => :build
