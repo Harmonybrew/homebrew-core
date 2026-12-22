@@ -14,7 +14,7 @@ class LlvmAT21 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1f6b79d732b105eb99daf9ec1efbd712dd8daacd3b220a3f34ba2b5bd2bce1db"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "36a675e53fb3dfe74edff509042dfc3aac40d5f46b8b59704278cc75367109b6"
   end
 
   keg_only :versioned_formula
