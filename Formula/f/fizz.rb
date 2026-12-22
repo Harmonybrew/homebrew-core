@@ -8,7 +8,7 @@ class Fizz < Formula
   head "https://github.com/facebookincubator/fizz.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0bc11d41484d4597dbff84930915ba27418eabf07b0b03428129bcb0ef859f5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c9bfcddcde99ebada552ef7c7c1065439c49cdb97f29ba0edf686becd10beeb1"
   end
 
   depends_on "cmake" => [:build, :test]
