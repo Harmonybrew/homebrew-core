@@ -1,13 +1,13 @@
 class Treemd < Formula
   desc "TUI and CLI dual pane markdown viewer"
   homepage "https://github.com/epistates/treemd"
-  url "https://github.com/Epistates/treemd/archive/refs/tags/v0.13.0.tar.gz"
-  sha256 "8b32c3b25ff1317e4a72f4f5cf5e036c7864db365f51e8e6481ef5d3533329a5"
+  url "https://github.com/Epistates/treemd/archive/refs/tags/v0.14.0.tar.gz"
+  sha256 "bdb8c05a72c80227ab6ffb9c0e10959ad9d8c3b0109bab734c9856068d31e695"
   license "MIT"
   head "https://github.com/epistates/treemd.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8ff4475f8e2c110b2f0ab8b165402f0fc4e88d0c039a0d260f2134de559b3f30"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "09343acfe722885e08a4d5d2f5bc1ac047a453152786528232eca2a23364633d"
   end
 
   # aws-lc-sys, pulled in by ureq's rustls TLS stack, requires CMake at build time.
