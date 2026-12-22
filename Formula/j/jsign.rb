@@ -1,13 +1,13 @@
 class Jsign < Formula
   desc "Tool for signing Windows executable files, installers and scripts"
   homepage "https://ebourg.github.io/jsign/"
-  url "https://github.com/ebourg/jsign/archive/refs/tags/7.6.tar.gz"
-  sha256 "18ee1bbfc8a45b8991467055ea71ba8266c4229ddba9cfb4f3372d7a26a1c625"
+  url "https://github.com/ebourg/jsign/archive/refs/tags/7.7.tar.gz"
+  sha256 "dcab1bde37d95490a3fa46bdc5f237c072edf15c5b10550fbd7077a22830ed3a"
   license "Apache-2.0"
   head "https://github.com/ebourg/jsign.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0bd62bc2f5c7c7de9126b2ed9aa8c0c66a64e500555e44400a56ac17e25d3646"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d89936238292281bdbc0935c7d930d06ace808c530345bed10344eca5856a5d8"
   end
 
   depends_on "maven" => :build
