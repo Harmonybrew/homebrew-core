@@ -1,14 +1,14 @@
 class Uv < Formula
   desc "Extremely fast Python package installer and resolver, written in Rust"
   homepage "https://docs.astral.sh/uv/"
-  url "https://github.com/astral-sh/uv/archive/refs/tags/0.13.15.tar.gz"
-  sha256 "e1ea147eebb12721387d42b5c12f6179b9369c23bf7975ccd7dc53273abd7b61"
+  url "https://github.com/astral-sh/uv/archive/refs/tags/0.14.0.tar.gz"
+  sha256 "7104c5c72c4d820f0f17827185eeae6e49130c734ee216d57f9dac8366ec0d45"
   license any_of: ["Apache-2.0", "MIT"]
   compatibility_version 1
   head "https://github.com/astral-sh/uv.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f22ae879738a40d636111cb5bb0263e37297e12950d9cabedf1da5a3a7e0f49"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff0392963ce33207dcce73f7adc88248e5ff68954c4e6ca77b1372a820f0508b"
   end
 
   # aws-lc-sys needs an explicit CMake toolchain on OHOS.
