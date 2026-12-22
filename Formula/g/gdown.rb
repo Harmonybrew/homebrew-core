@@ -9,7 +9,7 @@ class Gdown < Formula
   head "https://github.com/wkentaro/gdown.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "39a56085ca9274300165ae2431d842b8eae2ef0f38cd7bfe37d1495d5a141fc3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef3e943f90c708efb09fb01224facd6243ff8d7f249d785c747552f0699ff762"
   end
 
   depends_on "rust" => :build # for filelock > python-sbom-backend > uv_build > maturin
