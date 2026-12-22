@@ -9,7 +9,7 @@ class Mypy < Formula
   head "https://github.com/python/mypy.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5291c34baf69a212fb3145c91dba6c58707137f4bf906bcf53c88bbb62603472"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a9c1e02d8745bf77ebf3ca5ae2eae16ec8d715262f07cc169e10dee1f17521f5"
   end
 
   depends_on "rust" => :build # `ast-serialize`
