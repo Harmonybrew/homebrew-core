@@ -12,7 +12,7 @@ class Mtr < Formula
   head "https://github.com/traviscross/mtr.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "acec977f6b7247c8c248d7cfa18bfcc98c7e6f7e7adcb4e87f199a087dc7112b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "694e37676b36e59a03896cf3f9a0b05020019bbf3c157e02df3d45f1391a1fc2"
   end
 
   depends_on "autoconf" => :build
