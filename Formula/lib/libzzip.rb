@@ -6,8 +6,7 @@ class Libzzip < Formula
   license any_of: ["LGPL-2.0-or-later", "MPL-1.1"]
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "04c867469d1c66dc7143db416778aa144cca75c60f7cab0a0b10e388c837451d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "621caac008d1797787df91c5517082434a32fb1301303d1cafdb55484b30f1e9"
   end
 
   depends_on "cmake" => :build
