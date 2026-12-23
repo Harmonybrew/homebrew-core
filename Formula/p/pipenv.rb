@@ -9,7 +9,7 @@ class Pipenv < Formula
   head "https://github.com/pypa/pipenv.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "15ac211247c300a32c56114e96d1b4c450ed0b9f12f3a893ddbe79ea4a62e971"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "266183de67006f6b6afc15a08085345e33aa0527016221560d4f1cc72ddd7213"
   end
 
   depends_on "rust" => :build # for filelock
