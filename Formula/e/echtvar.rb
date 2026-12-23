@@ -6,7 +6,7 @@ class Echtvar < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cba1839253885024fb92245f070e1a53c54384babf8899a8f070bd55832183d9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0fd2ca4fecbafcd1201883dc716f7afeb9ec5330facdf75655e3e63e572b59d8"
   end
 
   depends_on "openssl@4" => :build
