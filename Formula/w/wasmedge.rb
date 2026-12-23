@@ -7,7 +7,7 @@ class Wasmedge < Formula
   head "https://github.com/WasmEdge/WasmEdge.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1aac542ba36e81be3725c2e712e43a7ae6c3f01b1f71252af2214cf167b6e5e9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0dcfb38a71cf6f8b16aaf4f43192863151c52a63f04818fca325a4bf54eac6a2"
   end
 
   depends_on "cmake" => :build
