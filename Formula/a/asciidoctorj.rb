@@ -11,7 +11,7 @@ class Asciidoctorj < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c1623c6a51ef9a6efbd9e66e8f9fe5167e745a63c753444454c4a444bfa541e5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0770a01b16a0d73e771798b1c79d03afcab0a97eab7368dcd6739d4629806497"
   end
 
   depends_on "openjdk"
