@@ -1,16 +1,16 @@
 diff --git a/lib/spack/spack/detection/common.py b/lib/spack/spack/detection/common.py
-index ecf1db9..8ae8154 100644
 --- a/lib/spack/spack/detection/common.py
 +++ b/lib/spack/spack/detection/common.py
-@@ -170,7 +170,11 @@ def executable_prefix(executable_dir: str) -> str:
-     if "bin" not in lowered_components:
-         return executable_dir
-     idx = lowered_components.index("bin")
--    return os.sep.join(components[:idx])
+@@ -174,7 +174,12 @@ def executable_prefix(executable_dir: str) -> str:
+     assert os.path.isdir(executable_dir)
+ 
+     prefix = prefix_before_last(pathlib.PurePath(executable_dir), ("bin",))
+-    return executable_dir if prefix is None else prefix
++    if prefix is None:
++        return executable_dir
 +    # OpenHarmony ships a real top-level /bin (with /usr/bin pointing to it),
 +    # so stripping the "bin" component yields an empty prefix. Return the
 +    # filesystem root instead, which keeps system compilers discoverable.
-+    prefix = os.sep.join(components[:idx])
 +    return prefix or os.sep
  
  
