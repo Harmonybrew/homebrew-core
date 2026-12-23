@@ -1,13 +1,13 @@
 class Kew < Formula
   desc "Command-line music player"
   homepage "https://github.com/ravachol/kew"
-  url "https://github.com/ravachol/kew/archive/refs/tags/v4.4.3.tar.gz"
-  sha256 "e2d3f508c56a03acadbb35a1659ab7c64f4fa4ef11fa0c9b5bcf880ef8bdc75e"
+  url "https://github.com/ravachol/kew/archive/refs/tags/v4.4.5.tar.gz"
+  sha256 "c7f4e0a7b0936ba950b6859e7825cd8cd6b204f1a1650ace4d4aeba93ce842c0"
   license "GPL-2.0-or-later"
   head "https://github.com/ravachol/kew.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d72163bad617cfd454a4fea17d8e13ca9ca610e7be4609c9aa7707b1bd1a0b0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a8ce41f091b4152be084562dd9c13b56bf963fdbec871ffdc03ee8c2eee7364"
   end
 
   depends_on "pkgconf" => :build
