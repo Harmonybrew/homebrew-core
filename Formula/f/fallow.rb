@@ -7,7 +7,7 @@ class Fallow < Formula
   head "https://github.com/fallow-rs/fallow.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc05f17de7005e93b3f6475d5f27ae2ec8f94ae117a656dcd67dfed3cd4f86ea"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c1ab773f10352c0b944e36559a2180cff8f9fa22d973f254bded3c241c2a6e1"
   end
 
   # OpenHarmony: aws-lc-sys builds through CMake, which the OHOS build
