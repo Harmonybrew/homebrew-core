@@ -6,7 +6,7 @@ class Fastnetmon < Formula
   license "GPL-2.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "09d4724fe3748f5503ebace390b446c31142c2de1d54c95ad9464f7b6d201ced"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d0551e144d951f0aef2920c5db84649f9d82451d259415dae8bf42bd0458b83"
   end
 
   depends_on "cmake" => :build
