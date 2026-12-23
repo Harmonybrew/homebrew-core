@@ -16,7 +16,7 @@ class Katago < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6a931ebae6f8bd2d77e329d2c1bda40eeb7a6d6b4635c8d5fffb9e4e8756cbb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "22c452967423186f878cab3dd6fabbdc3e798a050e619957fcf209a0e198d2b1"
   end
 
   depends_on "cmake" => :build
