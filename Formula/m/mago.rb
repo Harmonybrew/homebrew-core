@@ -6,7 +6,7 @@ class Mago < Formula
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "21172ac19c59520eb408e90356615c9402a61939ca0249ad10f5540ca58ddc0a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4297311a7ec0670f94de39a6742c97bb3a210e1f322847e7810445e6c1631aa"
   end
 
   # aws-lc-sys requires CMake when building for OpenHarmony.
