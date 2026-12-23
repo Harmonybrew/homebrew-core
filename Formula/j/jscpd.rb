@@ -6,7 +6,7 @@ class Jscpd < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "26b72b81797aad27ffc42bb6a7918661c197d151f7caddbe0e375f8312c75776"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f53590fcfb2840ef42410e3b9a18f9bf65a4467d8558b7b94508730cb13583e"
   end
 
   # aws-lc-sys, pulled in by ureq's TLS stack, requires CMake at build time.
