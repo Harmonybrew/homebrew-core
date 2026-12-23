@@ -9,7 +9,7 @@ class Charmcraft < Formula
   head "https://github.com/canonical/charmcraft.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "34b5db6c8871a3278b09ae231fc5f81278c076d118be8c69ccfaccd36565768c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "33f6feeaee3c5fee59545f44106654cd3d0fb07a51f974229b76fbe28e224175"
   end
 
   depends_on "rust" => :build # for platformdirs
