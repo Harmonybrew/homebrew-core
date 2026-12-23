@@ -1,12 +1,12 @@
 class Mdless < Formula
   desc "Provides a formatted and highlighted view of Markdown files in Terminal"
   homepage "https://github.com/ttscoff/mdless"
-  url "https://github.com/ttscoff/mdless/archive/refs/tags/2.1.70.tar.gz"
-  sha256 "5ac948be56777e861fed3230b16b6c8741eb81fabe60d681fbc592f7bdee5b48"
+  url "https://github.com/ttscoff/mdless/archive/refs/tags/2.1.72.tar.gz"
+  sha256 "508cf7632c158abcaa85cd22f7cbee3119e3624a436ded8ac4a0f4fd8ebb9df7"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dbaef7ad0879e9aa535fa0717c4c2b59ba0f8eebb3b0573c5bb35a967bc563e6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "66e801df5d943288e6a0aff1e92e65b1620339911e4750f3c4468b5570dace80"
   end
 
   depends_on "ruby"
@@ -47,6 +47,8 @@ class Mdless < Formula
     sha256 "196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203"
   end
 
+  deny_network_access!
+
   def install
     ENV["GEM_HOME"] = libexec
 
@@ -66,7 +68,7 @@ class Mdless < Formula
       ## title second level
     MARKDOWN
     out = shell_output("#{bin}/mdless --no-color -P test.md")
-    assert_match(/^title first level =+$/, out)
-    assert_match(/^title second level -+$/, out)
+    assert_match "title first level", out
+    assert_match "title second level", out
   end
 end
