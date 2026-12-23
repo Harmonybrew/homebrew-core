@@ -7,7 +7,7 @@ class Cmus < Formula
   head "https://github.com/cmus/cmus.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "633d82d30e435308d28d02b89982a5bdb262b25009b6ff816fa52ed620501f6a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd6d9ef5d9693da68f64bcc10f29554d65de5f84eacc451fa39f88ebcdd13365"
   end
 
   depends_on "pkgconf" => :build
