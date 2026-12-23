@@ -12,7 +12,7 @@ class Jupyterlab < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "262599af38c2ce3b0a26db70bc7ba67cf705ae96d5903c20c49d0e49c5d75677"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d5c0dc0001fe45a8f97805b4f7a6336ac1c067f9577a822c43f7a77f92d2581d"
   end
 
   depends_on "autoconf" => :build # for turbohtml
