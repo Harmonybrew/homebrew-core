@@ -3,13 +3,12 @@ class Katago < Formula
   homepage "https://katagotraining.org/"
   # Occasionally check upstream docs in case recommended model/network is changed.
   # Ref: https://github.com/lightvector/KataGo?tab=readme-ov-file#other-questions
-  url "https://github.com/lightvector/KataGo/archive/refs/tags/v1.18.2.tar.gz"
-  sha256 "fefd554bfaf0daa00d97ac3a767c7aef8d303545b135b0fbf8bd6837772f8bf9"
+  url "https://github.com/lightvector/KataGo/archive/refs/tags/v1.19.0.tar.gz"
+  sha256 "f3f4529fa70a962805bb4e4de544bc447619ea753dfd142b88dc705387c1090b"
   license all_of: [
     "MIT",
     "CC0-1.0", # g170 resources
   ]
-  revision 2
 
   livecheck do
     url :stable
@@ -17,7 +16,7 @@ class Katago < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6a931ebae6f8bd2d77e329d2c1bda40eeb7a6d6b4635c8d5fffb9e4e8756cbb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "22c452967423186f878cab3dd6fabbdc3e798a050e619957fcf209a0e198d2b1"
   end
 
   depends_on "cmake" => :build
