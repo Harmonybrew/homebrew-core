@@ -1,8 +1,8 @@
 class Qemu < Formula
   desc "Generic machine emulator and virtualizer"
   homepage "https://www.qemu.org/"
-  url "https://download.qemu.org/qemu-11.1.4.tar.xz"
-  sha256 "2ec793f6eb71425797906837e05f7539df2ba580810d5bcfcbb06f2dc9b07458"
+  url "https://download.qemu.org/qemu-11.2.0.tar.xz"
+  sha256 "baae6eac4a6dbeffaff194e23f0fe7f72514480071bb2d0f0e9b70c3b4aaded5"
   license "GPL-2.0-only"
   compatibility_version 1
   head "https://gitlab.com/qemu-project/qemu.git", branch: "master"
@@ -13,7 +13,7 @@ class Qemu < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "80b05ec99f28c536bdb05b239dbafa78148b07f62feee10134cb82d63ebfcb9a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b856a909baffbc7c3f28937ac705cd9d8315fc14aa663686a681bdaf0d2ab909"
   end
 
   depends_on "bison" => :build # >= 3.0
@@ -84,6 +84,10 @@ class Qemu < Formula
 
     patch do
       file "Patches/qemu/0006-use-syscalls-for-posix-message-queues.patch"
+    end
+
+    patch do
+      file "Patches/qemu/0007-inline-hexagon-l2vic-type-info.patch"
     end
   end
 
