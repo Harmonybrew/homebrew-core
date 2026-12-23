@@ -9,7 +9,7 @@ class Rojo < Formula
   head "https://github.com/rojo-rbx/rojo.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5da54ff73179064f3b1e0506d660dc21dc5be1c5c27cca5bcf9fa01b4a8134ae"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ac0ccd64ba1c0952412d917a6e47ec58d81bd51935accb12b60a77edd3928d5"
   end
 
   # the OHOS build environment doesn't provide cmake, which the
