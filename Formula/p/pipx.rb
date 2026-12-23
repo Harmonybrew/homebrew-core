@@ -9,7 +9,7 @@ class Pipx < Formula
   head "https://github.com/pypa/pipx.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dcf8fe1034148ebc67d5190ae117cbac482c0a8f1be0d611a352608f1d7147a5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "65318f45e280114219a8cbdf3833507ea2e8764e66d052cc6fd08f915b7c0762"
   end
 
   depends_on "rust" => :build # for filelock > python-sbom-backend > uv_build > maturin
