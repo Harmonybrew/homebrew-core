@@ -1,13 +1,13 @@
 class Cmus < Formula
   desc "Music player with an ncurses based interface"
   homepage "https://cmus.github.io/"
-  url "https://github.com/cmus/cmus/archive/refs/tags/v2.13.0.tar.gz"
-  sha256 "7be478c476f0a9915cdefbf6aade825a40cd202a8ca6b5149399025d3c7fc09b"
+  url "https://github.com/cmus/cmus/archive/refs/tags/v2.13.1.tar.gz"
+  sha256 "b328827cfbb683e645d236d58d633127a2ed3eb703377151b18ad8a66b1f6837"
   license "GPL-2.0-or-later"
   head "https://github.com/cmus/cmus.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "633d82d30e435308d28d02b89982a5bdb262b25009b6ff816fa52ed620501f6a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd6d9ef5d9693da68f64bcc10f29554d65de5f84eacc451fa39f88ebcdd13365"
   end
 
   depends_on "pkgconf" => :build
@@ -28,6 +28,10 @@ class Cmus < Formula
   deny_network_access!
 
   def install
+    # OpenHarmony's linker uses namespaced symbol resolution: dlopen'ed plugins
+    # need DF_1_GLOBAL to resolve symbols from the main executable.
+    ENV.append "LDFLAGS", "-Wl,-z,global" if OS.ohos?
+
     # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=765634#10
     # https://www.gnu.org/licenses/license-list.html#MPL
     # https://www.mozilla.org/en-US/MPL/1.1/FAQ/
