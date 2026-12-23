@@ -7,7 +7,7 @@ class Termframe < Formula
   head "https://github.com/pamburus/termframe.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2276d5a5611a140eb229a7e9d3669dd8b25c3b3143e137ea5fa9d02c1c9f881"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "369967c9f7c101e6a6fabc6f380adca530373bf0a1d071a3ebf724b6386fd3a6"
   end
 
   # aws-lc-sys, pulled in by reqwest's TLS stack, requires CMake at build time.
