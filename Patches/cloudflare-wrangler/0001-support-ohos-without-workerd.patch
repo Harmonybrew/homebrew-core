@@ -25,6 +25,6 @@
 +  };
 +}
 +
- //#region \0rolldown/runtime.js
+ // \0rolldown/runtime.js
  var __create$1 = Object.create;
  var __defProp$2 = Object.defineProperty;

@@ -1,15 +1,17 @@
 class CloudflareWrangler < Formula
   desc "CLI tool for Cloudflare Workers"
   homepage "https://developers.cloudflare.com/workers/"
-  url "https://registry.npmjs.org/wrangler/-/wrangler-4.171.0.tgz"
-  sha256 "46a4bb495bde814b0fdd6ee0c3d725311c00a147b38ba7948f8098cedb71311c"
+  url "https://registry.npmjs.org/wrangler/-/wrangler-4.173.1.tgz"
+  sha256 "08cf83eeaaec70b06f878bfbd5e810c2dbff71bd126c7e012ba084f440749327"
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8aec70f2c0fde4d48d41a99be72cd72e8e8f574513c6dce593708b7d446394fd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae995619f6c6edc07358b2e64ad18d2abf79932acaf9dd6d508cc5d52ab9f3ba"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   if OS.ohos?
     # workerd is only published as prebuilt binaries for glibc Linux, macOS and
