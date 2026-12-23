@@ -7,7 +7,7 @@ class Viu < Formula
   head "https://github.com/atanunq/viu.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae560ce33042e1e9f3cbad0bb869d03ef675d8a20b71ce85b67631a609fd9392"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "25ecb7d5a6b2184a69b4d6db84e10a72ca470a15f614d2c00fe0a0b56355ece1"
   end
 
   depends_on "rust" => :build
