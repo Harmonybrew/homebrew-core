@@ -1,14 +1,13 @@
 class Handbrake < Formula
   desc "Open-source video transcoder available for Linux, Mac, and Windows"
   homepage "https://handbrake.fr/"
-  url "https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-source.tar.bz2"
-  sha256 "12b046350f2422dc28783ff94229aff4ba5fe5e683431e057355d36163b2593a"
+  url "https://github.com/HandBrake/HandBrake/releases/download/1.12.0/HandBrake-1.12.0-source.tar.bz2"
+  sha256 "333af0e30046b5e1e1d5cdd81973f1fdb2a76a2265a85590d5cc74126369bd21"
   license "GPL-2.0-only"
-  revision 1
   head "https://github.com/HandBrake/HandBrake.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3bf9b1a0ed99d02c37de9f18a2f006cbe36cfc820b67ddb6dfb5388d425576d6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fb166675a200de07ad2f0df786dd9974d9982160559f928e3b36f413be75d92"
   end
 
   depends_on "autoconf" => :build
@@ -101,9 +100,11 @@ class Handbrake < Formula
 
     ENV.append "CFLAGS", "-I#{formula_opt_include("libxml2")}/libxml2" if OS.linux?
 
+    # NVDEC is enabled by default on Linux since 1.12.0 but needs CUDA-capable clang
     system "./configure", "--prefix=#{prefix}",
                           "--disable-xcode",
-                          "--disable-gtk"
+                          "--disable-gtk",
+                          "--disable-nvdec"
     system "make", "-C", "build"
     system "make", "-C", "build", "install"
   end
