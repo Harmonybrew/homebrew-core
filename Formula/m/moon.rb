@@ -5,8 +5,8 @@ class Moon < Formula
   head "https://github.com/moonrepo/moon.git", branch: "master"
 
   stable do
-    url "https://github.com/moonrepo/moon/archive/refs/tags/v2.6.9.tar.gz"
-    sha256 "28ec9a9b49495719e2a1fab3558d25e4f7c462608917835448e4850898ca19a1"
+    url "https://github.com/moonrepo/moon/archive/refs/tags/v2.6.10.tar.gz"
+    sha256 "4fcc69744800ba9ac2d0e7cf5a3f1323f386326bf8ec3e33e231215831cc3ba8"
 
     resource "git-url-parse" do
       url "https://static.crates.io/crates/git-url-parse/git-url-parse-0.6.0.crate"
@@ -28,7 +28,7 @@ class Moon < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ecefa949597af052302d1e559bb61cc8614dbdb5226d1ae760e99bfd9a6a711"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "26a3f64d16f35f45d08b0c225fd2c4627fdf2e199fdb80bf2066259b905e4bd9"
   end
 
   depends_on "cmake" => :build if OS.ohos?
