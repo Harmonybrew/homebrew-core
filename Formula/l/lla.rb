@@ -1,12 +1,12 @@
 class Lla < Formula
   desc "High-performance, extensible alternative to ls"
   homepage "https://github.com/chaqchase/lla"
-  url "https://github.com/chaqchase/lla/archive/refs/tags/v0.9.2.tar.gz"
-  sha256 "866e8d177b4c6e15dc988c49f6b074ce9b4c68fb75e5d3a56486c12626363b1a"
+  url "https://github.com/chaqchase/lla/archive/refs/tags/v0.9.3.tar.gz"
+  sha256 "2347660783f1d64068e7f1be7257173f5cd80e8a507d9db26fe9e907b9d39751"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c565e8fd59fe3ec4f845a182ea6f0bda6f29104f4771633981e15b0bd9fafb1d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "072de86ce4d43ce52564e76a2c1334a0eba105f69aa0782e7e1ad240de91afa9"
   end
 
   depends_on "protobuf" => :build
