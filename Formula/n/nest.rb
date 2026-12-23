@@ -11,7 +11,7 @@ class Nest < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1271921fb1bab9a5b8f35799b7d38ce2a6fd80bbbf6ddd39b695a021568cc200"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e45bb3350551d9cfd324baf19f4175c52cbf32d1c730324a05662a670699db3"
   end
 
   depends_on "cmake" => :build
