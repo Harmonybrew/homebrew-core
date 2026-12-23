@@ -12,7 +12,7 @@ class Spack < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2690fc6b2f9ccfde92ede64e317d7dfb5b0d99e83c9746f142e739240e1110d4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "020b2ef793c5d90b60aba51accc9516249622cd1fe45fee3d7650d64f79beafa"
   end
 
   if OS.ohos?
