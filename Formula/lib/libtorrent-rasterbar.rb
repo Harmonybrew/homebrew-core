@@ -4,6 +4,7 @@ class LibtorrentRasterbar < Formula
   url "https://github.com/arvidn/libtorrent/releases/download/v2.1.3/libtorrent-rasterbar-2.1.3.tar.gz"
   sha256 "de05681acc564651211b4351af7d633a7a225587f0604611d657729dec299ae6"
   license "BSD-3-Clause"
+  revision 1
   compatibility_version 1
   head "https://github.com/arvidn/libtorrent.git", branch: "RC_2_1"
 
@@ -13,7 +14,7 @@ class LibtorrentRasterbar < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "708aeea75c2182c0973681cdc54c9105e719b5eb5ae3ff1b2d709c45cd768b64"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b396b0327218efea635bc9613040e73fb286c02f91d9460e47930f529cf4ed22"
   end
 
   depends_on "cmake" => :build
@@ -26,6 +27,13 @@ class LibtorrentRasterbar < Formula
   conflicts_with "libtorrent-rakshasa", because: "both use the same libname"
 
   deny_network_access!
+
+  # Boost 1.93's header-only Boost.JSON requires Boost.Charconv, but
+  # libtorrent only links Boost::headers.
+  # https://github.com/arvidn/libtorrent/issues/9340
+  patch do
+    file "Patches/libtorrent-rasterbar/0001-link-boost-charconv.patch"
+  end
 
   def install
     # Work around Homebrew's prefix scheme, which makes Python's reported
