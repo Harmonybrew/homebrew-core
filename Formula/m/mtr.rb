@@ -1,8 +1,8 @@
 class Mtr < Formula
   desc "'traceroute' and 'ping' in a single tool"
   homepage "https://www.bitwizard.nl/mtr/"
-  url "https://github.com/traviscross/mtr/archive/refs/tags/v0.96.tar.gz"
-  sha256 "73e6aef3fb6c8b482acb5b5e2b8fa7794045c4f2420276f035ce76c5beae632d"
+  url "https://github.com/traviscross/mtr/archive/refs/tags/v0.97.tar.gz"
+  sha256 "ac613e53c982300f3c6c1111be0e07e27271a7fec8a15d37f1c32a7a8c365d75"
   # Main license is GPL-2.0-only but some compatibility code is under other licenses:
   # 1. portability/queue.h is BSD-3-Clause
   # 2. portability/error.* is LGPL-2.0-only (only used on macOS)
@@ -12,13 +12,18 @@ class Mtr < Formula
   head "https://github.com/traviscross/mtr.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "acec977f6b7247c8c248d7cfa18bfcc98c7e6f7e7adcb4e87f199a087dc7112b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "694e37676b36e59a03896cf3f9a0b05020019bbf3c157e02df3d45f1391a1fc2"
   end
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "pkgconf" => :build
   depends_on "jansson"
+  # OHOS has no system ncurses/terminfo; link Homebrew ncurses to keep the
+  # interactive curses interface enabled.
+  depends_on "ncurses" if OS.ohos?
+
+  allow_network_access! :test
 
   def install
     # Fix UNKNOWN version reported by `mtr --version`.
@@ -51,6 +56,13 @@ class Mtr < Formula
       # mtr will not run without root privileges
       assert_match "Failure to open", shell_output("#{sbin}/mtr google.com 2>&1", 1)
       assert_match "Failure to open", shell_output("#{sbin}/mtr --json google.com 2>&1", 1)
+    elsif OS.ohos?
+      # ncurses is linked on OHOS, so the default mode is the interactive
+      # curses UI; force report mode because the test runs without a TTY.
+      report = shell_output("#{sbin}/mtr -r -c 1 google.com 2>&1")
+      assert_match(/Loss% +Snt/, report)
+      assert_match(/^\s*1\.\|-- /, report)
+      assert_match '"dst": "google.com"', shell_output("#{sbin}/mtr --json google.com 2>&1")
     else
       # mtr runs but won't produce useful output without extra privileges
       assert_match "2.|-- ???", shell_output("#{sbin}/mtr google.com 2>&1")
