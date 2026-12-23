@@ -14,7 +14,7 @@ class LibtorrentRasterbar < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "708aeea75c2182c0973681cdc54c9105e719b5eb5ae3ff1b2d709c45cd768b64"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b396b0327218efea635bc9613040e73fb286c02f91d9460e47930f529cf4ed22"
   end
 
   depends_on "cmake" => :build
