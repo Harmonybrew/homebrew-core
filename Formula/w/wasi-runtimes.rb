@@ -12,7 +12,7 @@ class WasiRuntimes < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "05ab19cab18a8f9d1e2331efce0e39507b7f8d06628ddd79b391890e187dbf2e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "330d5b3d7c95e9b53bb4e06d956a266089f9df905fe2b8063c2c880356ca19ff"
   end
 
   depends_on "cmake" => :build
