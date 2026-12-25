@@ -11,6 +11,10 @@ class Codex < Formula
     regex(/^rust[._-]v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac8ef7269cd96ac86d116fd33c02ef9b8999f1376eda963440628713d0958b46"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
