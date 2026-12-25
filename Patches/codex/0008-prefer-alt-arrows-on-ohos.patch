@@ -1,0 +1,42 @@
+--- a/codex-rs/tui/src/keymap.rs
++++ b/codex-rs/tui/src/keymap.rs
+@@ -2128,8 +2128,9 @@
+                 ],
+                 previous_permission_mode: default_bindings![],
+                 next_permission_mode: default_bindings![],
+-                edit_queued_message: default_bindings![shift(KeyCode::Left), alt(KeyCode::Up)],
+-                prompt_stack_back: default_bindings![shift(KeyCode::Right), alt(KeyCode::Down)],
++                // HarmonyOS Terminal sends Alt+Up/Down but may consume Shift+Left/Right.
++                edit_queued_message: default_bindings![alt(KeyCode::Up), shift(KeyCode::Left)],
++                prompt_stack_back: default_bindings![alt(KeyCode::Down), shift(KeyCode::Right)],
+                 skip_question: default_bindings![ctrl(KeyCode::Char(']'))],
+             },
+             composer: ComposerKeymap {
+--- a/codex-rs/tui/src/bottom_pane/pending_input_preview.rs
++++ b/codex-rs/tui/src/bottom_pane/pending_input_preview.rs
+@@ -9,4 +9,6 @@
+ use crate::key_hint;
++use crate::keymap::KeymapContext;
++use crate::keymap::RuntimeKeymap;
+ use crate::render::renderable::Renderable;
+ use crate::wrapping::RtOptions;
+ use crate::wrapping::adaptive_wrap_lines;
+@@ -25,7 +27,7 @@
+     pub pending_steers: Vec<String>,
+     pub rejected_steers: Vec<String>,
+     pub queued_messages: Vec<String>,
+-    /// Key combination rendered in the hint line. Defaults to Shift+Left.
++    /// Primary shortcut for navigating questions and editing the last queued message.
+     pub(super) edit_binding: Option<key_hint::ShortcutHint>,
+     /// Key combination rendered for immediately interrupting and sending steers.
+     interrupt_binding: Option<key_hint::ShortcutHint>,
+@@ -45,7 +47,8 @@
+             pending_steers: Vec::new(),
+             rejected_steers: Vec::new(),
+             queued_messages: Vec::new(),
+-            edit_binding: Some(key_hint::shift(KeyCode::Left).into()),
++            edit_binding: RuntimeKeymap::defaults()
++                .primary_hint(KeymapContext::Chat, "edit_queued_message"),
+             interrupt_binding: Some(key_hint::plain(KeyCode::Esc).into()),
+         }
+     }

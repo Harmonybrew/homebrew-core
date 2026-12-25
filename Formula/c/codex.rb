@@ -4,6 +4,7 @@ class Codex < Formula
   url "https://github.com/openai/codex/archive/refs/tags/rust-v0.179.0.tar.gz"
   sha256 "98ef2037f59f44e1f2063ec21db3db1ea317a92c73aba212ee05a7d3227f6f57"
   license "Apache-2.0"
+  revision 1
 
   livecheck do
     url :stable
@@ -11,7 +12,7 @@ class Codex < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aafbd5f6640002da5a9be023484b96722714217a9a7705aaa73ddf5d8ccc0537"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac8ef7269cd96ac86d116fd33c02ef9b8999f1376eda963440628713d0958b46"
   end
 
   depends_on "cmake" => :build
@@ -37,7 +38,7 @@ class Codex < Formula
     sha256 "3e4d5fecdbe0f98a6017e69d7ca82519a77fb032c5eb5e4cdbecdd3e2ec519d5"
   end
 
-  # The five patches below only make sense on OpenHarmony; they are applied
+  # The patches below only make sense on OpenHarmony; they are applied
   # from the tap's Patches/ directory and are guarded so non-OHOS platforms
   # keep upstream's unpatched source.
   if OS.ohos?
@@ -69,6 +70,8 @@ class Codex < Formula
     #         falls back to a /proc/self/fd sweep, so the fallback never runs
     #         and every spawned command dies with exit 159 before executing.
     #         Go straight to the /proc/self/fd sweep on OHOS.
+    #   0008: HarmonyOS Terminal may consume Shift+Left/Right. Prefer the
+    #         existing Alt+Up/Down bindings in question and queue hints.
     # ═══════════════════════════════════════════════════════════════════
 
     patch do
@@ -89,6 +92,10 @@ class Codex < Formula
 
     patch do
       file "Patches/codex/0005-skip-close-range-on-ohos.patch"
+    end
+
+    patch do
+      file "Patches/codex/0008-prefer-alt-arrows-on-ohos.patch"
     end
 
     # These two crates are patched through resources instead of the shared
