@@ -4,7 +4,7 @@ class Codex < Formula
   url "https://github.com/openai/codex/archive/refs/tags/rust-v0.179.0.tar.gz"
   sha256 "98ef2037f59f44e1f2063ec21db3db1ea317a92c73aba212ee05a7d3227f6f57"
   license "Apache-2.0"
-  revision 1
+  revision 2
 
   livecheck do
     url :stable
@@ -12,7 +12,7 @@ class Codex < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac8ef7269cd96ac86d116fd33c02ef9b8999f1376eda963440628713d0958b46"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "59f2e9c9ec9f4856da112e5908f31c2db25641a4451dc0a280240042e7987e83"
   end
 
   depends_on "cmake" => :build
@@ -153,6 +153,12 @@ class Codex < Formula
       ENV["OPENSSL_NO_VENDOR"] = "1"
       ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
       ENV["ZSTD_SYS_USE_PKG_CONFIG"] = "1" if OS.ohos?
+
+      # Upstream keeps line-tables-only debug info in the release profile and
+      # relies on its packaging step to strip it. cargo install would otherwise
+      # install ~1.5GB of debug sections, so drop them and strip at link time.
+      ENV["CARGO_PROFILE_RELEASE_DEBUG"] = "false"
+      ENV["CARGO_PROFILE_RELEASE_STRIP"] = "symbols"
 
       # Deep async nesting + tracing::instrument (exec, cli, app-server, ...)
       # exceeds rustc's default recursion limit (128) on brew's newer rustc
