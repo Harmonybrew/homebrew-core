@@ -1,8 +1,8 @@
 class Sq < Formula
   desc "Data wrangler with jq-like query language"
   homepage "https://sq.io"
-  url "https://github.com/neilotoole/sq/archive/refs/tags/v0.57.0.tar.gz"
-  sha256 "365c492999c71fe60f4bc80ff66994853221d1c96bc49034a890ccdbcb026977"
+  url "https://github.com/neilotoole/sq/archive/refs/tags/v0.59.0.tar.gz"
+  sha256 "a8b924ac065b7fcc929947321b51e37ddde7f45d2a937417d8ccc4c43341265c"
   license "MIT"
 
   bottle do
@@ -39,7 +39,7 @@ class Sq < Formula
       -X #{pkg}.Timestamp=#{time.iso8601}
     ]
     tags = %w[
-      netgo sqlite_vtable sqlite_stat4 sqlite_fts5 sqlite_introspect
+      sqlite_vtable sqlite_stat4 sqlite_fts5 sqlite_introspect
       sqlite_json sqlite_math_functions
     ]
     system "go", "build", *std_go_args(ldflags:, tags:)
