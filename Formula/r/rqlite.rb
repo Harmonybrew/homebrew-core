@@ -1,8 +1,8 @@
 class Rqlite < Formula
   desc "Lightweight, distributed relational database built on SQLite"
   homepage "https://www.rqlite.io/"
-  url "https://github.com/rqlite/rqlite/archive/refs/tags/v10.10.2.tar.gz"
-  sha256 "16eaa5154b483fab7a62f96fa130a004e6ebdda3a1365d0393919bcbff8b0051"
+  url "https://github.com/rqlite/rqlite/archive/refs/tags/v10.11.1.tar.gz"
+  sha256 "04f013eb993c98412956e7fb29394f4046c2f2c7ec5b1494941d9963e75ecdff"
   license "MIT"
   head "https://github.com/rqlite/rqlite.git", branch: "master"
 
