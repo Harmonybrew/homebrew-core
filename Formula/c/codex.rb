@@ -1,10 +1,9 @@
 class Codex < Formula
   desc "OpenAI's coding agent that runs in your terminal"
   homepage "https://github.com/openai/codex"
-  url "https://github.com/openai/codex/archive/refs/tags/rust-v0.179.0.tar.gz"
-  sha256 "98ef2037f59f44e1f2063ec21db3db1ea317a92c73aba212ee05a7d3227f6f57"
+  url "https://github.com/openai/codex/archive/refs/tags/rust-v0.180.0.tar.gz"
+  sha256 "fe7c2c5b7f594c902a23098c88529020372ad0f48227b2a01c16a15c7a6d115d"
   license "Apache-2.0"
-  revision 2
 
   livecheck do
     url :stable
