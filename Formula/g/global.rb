@@ -4,11 +4,10 @@ class Global < Formula
 
   desc "Source code tag system"
   homepage "https://www.gnu.org/software/global/"
-  url "https://ftpmirror.gnu.org/global/global-6.7.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/global/global-6.7.tar.gz"
-  sha256 "fdab590c9bda2d68d55e99c51c7e60c2c8595ae4dcebab9bbbb0795f2a5c8bf7"
+  url "https://ftpmirror.gnu.org/global/global-7.0.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/global/global-7.0.tar.gz"
+  sha256 "9c7726c985f6da1f4d17825d371ee6156d4aa5cb1c9b8a715ad1298c83b828db"
   license "GPL-3.0-or-later"
-  revision 1
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "ba7a6ddf215e471ece22d007416719691b972835d4faac897e9d3adc1a8b528b"
@@ -27,15 +26,25 @@ class Global < Formula
 
   depends_on "libtool"
   depends_on "ncurses"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "sqlite"
   depends_on "universal-ctags"
 
   skip_clean "lib/gtags"
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/c3/b2/bc9c9196916376152d655522fdcebac55e66de6603a76a02bca1b6414f6c/pygments-2.20.0.tar.gz"
-    sha256 "6757cd03768053ff99f3039c1a36d6c0aa0b263438fcab17520b30a303a82b5f"
+    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
+    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+  end
+
+  allow_network_access! :build
+
+  if OS.ohos?
+    # OpenHarmony's musl libc does not provide the glibc-specific error_t type
+    # used by the bundled libltdl argz fallback.
+    patch do
+      file "Patches/global/0001-ohos-define-error-t.patch"
+    end
   end
 
   def install
