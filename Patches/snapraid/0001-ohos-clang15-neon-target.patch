@@ -1,0 +1,28 @@
+--- a/raid/internal.h
++++ b/raid/internal.h
+@@ -64,7 +64,12 @@
+ #if defined(CONFIG_X86)
+ #define RAID_SIMD_TARGET "general-regs-only"
+ #elif defined(CONFIG_NEON)
++#if __clang_major__ < 16
++/* Clang 15 does not recognize "nofp" on AArch64; use general-regs-only instead. */
++#define RAID_SIMD_TARGET "general-regs-only"
++#else
+ #define RAID_SIMD_TARGET "nofp"
++#endif
+ #elif defined(CONFIG_NEON32)
+ #define RAID_SIMD_TARGET "no-neon,soft-float"
+ #endif
+--- a/raid/simd.h
++++ b/raid/simd.h
+@@ -32,8 +32,8 @@
+  */
+ #if defined(CONFIG_X86) && __clang_major__ < 14
+ #error x86 SIMD kernels require Clang 14 or later
+-#elif defined(CONFIG_NEON) && __clang_major__ < 16
+-#error AArch64 SIMD kernels require Clang 16 or later
++#elif defined(CONFIG_NEON) && __clang_major__ < 15
++#error AArch64 SIMD kernels require Clang 15 or later
+ #elif defined(CONFIG_NEON32) && __clang_major__ < 11
+ #error ARM32 NEON kernels require Clang 11 or later
+ #endif
