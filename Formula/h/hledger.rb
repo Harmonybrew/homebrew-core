@@ -1,8 +1,8 @@
 class Hledger < Formula
   desc "Easy plain text accounting with command-line, terminal and web UIs"
   homepage "https://hledger.org/"
-  url "https://github.com/simonmichael/hledger/archive/refs/tags/2.0.tar.gz"
-  sha256 "577fd10ed72edc9bef94b4f4beb4ea636fd7c8a8f002b2d655d542b7ce662d78"
+  url "https://github.com/simonmichael/hledger/archive/refs/tags/2.0.2.tar.gz"
+  sha256 "1ac57e2fc3c9600d74362ad5d9ebbdc9f8123a83414f32124869a0b9f74c2f01"
   license "GPL-3.0-or-later"
   head "https://github.com/simonmichael/hledger.git", branch: "main"
 
@@ -11,7 +11,7 @@ class Hledger < Formula
   # page instead.
   livecheck do
     url "https://hledger.org/install.html"
-    regex(%r{href=.*?/tag/(?:hledger[._-])?v?(\d+(?:\.\d+)+)(?:#[^"' >]+?)?["' >]}i)
+    regex(%r{href=.*?/tag/(?:hledger[._-])?v?(\d+\.(?:\d|[1-8]\d+)(?:\.\d+)*)(?:#[^"' >]+?)?["' >]}i)
   end
 
   bottle do
@@ -31,13 +31,9 @@ class Hledger < Formula
     depends_on "zlib-ng-compat"
   end
 
-  if OS.ohos?
-    # GHC 9.14 ships containers 0.8.1, which conflicts with the unqualified
-    # `toList` import in encoding 0.10.3. encoding 0.10.4 contains the fix.
-    patch do
-      file "Patches/hledger/0001-encoding-0.10.4.patch"
-    end
-  end
+  # Trying to fetch packages with `stack build --dry-run --prefetch` fails
+  # Issue ref: https://github.com/commercialhaskell/stack/issues/5435
+  allow_network_access! :build
 
   def install
     args = %W[
