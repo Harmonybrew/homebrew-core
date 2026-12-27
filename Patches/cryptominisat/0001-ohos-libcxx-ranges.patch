@@ -67,3 +67,21 @@ diff --git a/src/main_exe.cpp b/src/main_exe.cpp
      feenableexcept(FE_INVALID | FE_DIVBYZERO | FE_OVERFLOW);
      #endif
  
+diff --git a/src/frat.h b/src/frat.h
+--- a/src/frat.h
++++ b/src/frat.h
+@@ -227,8 +227,14 @@
+     Step& cur() { return filling_delayed ? delayed : current; }
+     static bool replaces(const Step& a, const Step& b)
+     {
++#if defined(__OHOS__)
++        // OHOS libc++ 15 lacks the std::ranges algorithms.
++        return a.id != 0 && a.id != b.id && std::all_of(a.lits.begin(), a.lits.end(), [&](const Lit l) {
++            return std::find(b.lits.begin(), b.lits.end(), l) != b.lits.end(); });
++#else
+         return a.id != 0 && a.id != b.id && std::ranges::all_of(a.lits, [&](const Lit l) {
+             return std::ranges::find(b.lits, l) != b.lits.end(); });
++#endif
+     }
+     int32_t satisfied_by(const Step& st) const
+     {
