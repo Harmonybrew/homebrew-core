@@ -1,8 +1,8 @@
 class Xray < Formula
   desc "Platform for building proxies to bypass network restrictions"
   homepage "https://xtls.github.io/"
-  url "https://github.com/XTLS/Xray-core/archive/refs/tags/v26.11.9.tar.gz"
-  sha256 "d5a47bed1b85e1cdfe3cb2f88a02e2db7144f0f8bee541d20b84fafa8fdf6c8d"
+  url "https://github.com/XTLS/Xray-core/archive/refs/tags/v26.12.22.tar.gz"
+  sha256 "afc60fed6a42fe60e9206ebf29a3137a84367ab7df68c9e99dee5acbd8e9152f"
   license all_of: ["MPL-2.0", "CC-BY-SA-4.0"]
   head "https://github.com/XTLS/Xray-core.git", branch: "main"
 
@@ -29,8 +29,8 @@ class Xray < Formula
 
   resource "example_config" do
     # borrow v2ray example config
-    url "https://raw.githubusercontent.com/v2fly/v2ray-core/v5.56.0/release/config/config.json"
-    sha256 "15a66415d72df4cd77fcd037121f36604db244dcfa7d45d82a0c33de065c6a87"
+    url "https://raw.githubusercontent.com/v2fly/v2ray-core/v5.57.2/release/config/config.json"
+    sha256 "53b8028f525e728e1a5ee5a58854081701779e5b6c174a345458a9ffbf8524fe"
 
     livecheck do
       url "https://github.com/v2fly/v2ray-core.git"
