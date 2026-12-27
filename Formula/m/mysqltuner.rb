@@ -1,8 +1,8 @@
 class Mysqltuner < Formula
   desc "Increase performance and stability of a MySQL installation"
   homepage "https://mysqltuner.com/"
-  url "https://github.com/jmrenouard/MySQLTuner-perl/archive/refs/tags/v2.9.4.tar.gz"
-  sha256 "8732ea93f2e382463f368fcd8e0445659856371d828262e85e9690e3f43b8f40"
+  url "https://github.com/jmrenouard/MySQLTuner-perl/archive/refs/tags/v2.9.5.tar.gz"
+  sha256 "08604eb84408211eb4423b0e6c004d3e42c1c8e8d1b87ce826b296bc2bc8f08b"
   license "GPL-3.0-or-later"
   head "https://github.com/jmrenouard/MySQLTuner-perl.git", branch: "master"
 
