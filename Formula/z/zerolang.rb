@@ -1,8 +1,8 @@
 class Zerolang < Formula
   desc "AI-native machine-code development system"
   homepage "https://zerolang.ai/"
-  url "https://github.com/vercel-labs/zerolang/archive/refs/tags/v0.14.0.tar.gz"
-  sha256 "b5773dda96f484c353760416e05df59579e05ebb0f4b9c0a5c586e63b7fb1439"
+  url "https://github.com/vercel-labs/zerolang/archive/refs/tags/v0.19.0.tar.gz"
+  sha256 "e49418ed373235c92e1defd01fe4b42ca5f74005c19114ae00eb1166ad47446d"
   license "Apache-2.0"
   head "https://github.com/vercel-labs/zerolang.git", branch: "main"
 
@@ -21,10 +21,15 @@ class Zerolang < Formula
 
   def install
     libexec.install "catalog", "package.json", "src"
-    (bin/"zero").write_env_script formula_opt_bin("node")/"node", libexec/"src/cli.ts", {}
+    # The source archive ships group-writable catalog entries, which zerolang rejects
+    chmod_R "go-w", libexec/"catalog" if OS.ohos?
+    # The bundled catalog is rejected as untrusted when the Cellar is group-writable unless set explicitly
+    (bin/"zero").write_env_script formula_opt_bin("node")/"node", libexec/"src/cli.ts",
+                                  ZERO_CATALOG_DIR: "${ZERO_CATALOG_DIR:-#{libexec}/catalog}"
 
-    # The isolated guest helper that runs leaves only supports x86-64 Linux
-    if OS.linux? && Hardware::CPU.intel?
+    # The isolated guest helper requires Linux landlock headers, which the OpenHarmony sysroot lacks
+    # The isolated guest helper that runs leaves only supports Linux
+    if OS.linux? && !OS.ohos?
       system ENV.cc, "-std=c11", "-O2", "-o", "guest-exec", "native/guest-exec.c"
       (libexec/"dist").install "guest-exec"
     end
