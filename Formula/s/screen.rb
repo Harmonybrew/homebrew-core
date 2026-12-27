@@ -1,9 +1,9 @@
 class Screen < Formula
   desc "Terminal multiplexer with VT100/ANSI terminal emulation"
   homepage "https://www.gnu.org/software/screen/"
-  url "https://ftpmirror.gnu.org/gnu/screen/screen-5.0.3.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/screen/screen-5.0.3.tar.gz"
-  sha256 "941c98ffecdca4bff4bbd1cd6f08fbd18967353affc46521040a999dafbd39a2"
+  url "https://ftpmirror.gnu.org/screen/screen-5.0.4.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/screen/screen-5.0.4.tar.gz"
+  sha256 "8abd465f20e7f5e0eb506557bfdb8f9dea411667a34403aad20b6391c718aa21"
   license "GPL-3.0-or-later"
   head "https://git.savannah.gnu.org/git/screen.git", branch: "master"
 
@@ -21,8 +21,11 @@ class Screen < Formula
     depends_on "linux-pam"
   end
 
-  # HarmonyOS: TIOCPKT is unsupported and poll/getpwuid behave differently on OHOS,
-  # so screen needs this harmony-specific patch. Not applied on other platforms.
+  deny_network_access!
+
+  # OHOS lacks working TIOCPKT/poll/getpwuid and differs in socket and
+  # directory-permission semantics, so screen needs this OHOS-specific patch.
+  # Not applied on other platforms.
   if OS.ohos?
     patch do
       file "Patches/screen/0001-fix-harmonyos.patch"

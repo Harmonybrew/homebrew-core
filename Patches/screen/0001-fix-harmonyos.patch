@@ -1,5 +1,5 @@
---- a/ansi.c	2026-07-11 20:23:46.000000000 +0800
-+++ b/ansi.c	2026-09-01 16:19:27.096318437 +0800
+--- a/ansi.c
++++ b/ansi.c
 @@ -40,6 +40,9 @@
  #include "fileio.h"
  #include "help.h"
@@ -10,9 +10,9 @@
  #include "mark.h"
  #include "misc.h"
  #include "process.h"
---- a/misc.c	2026-07-11 20:23:46.000000000 +0800
-+++ b/misc.c	2026-09-01 16:19:27.092312969 +0800
-@@ -152,30 +152,14 @@
+--- a/misc.c
++++ b/misc.c
+@@ -155,30 +155,14 @@
  
  void closeallfiles(int except)
  {
@@ -48,9 +48,30 @@
  }
  
  /*
---- a/screen.c	2026-07-11 20:23:46.000000000 +0800
-+++ b/screen.c	2026-09-01 16:19:27.092312969 +0800
-@@ -721,10 +721,24 @@
+--- a/process.c
++++ b/process.c
+@@ -6818,7 +6818,17 @@
+ 		if ((p = DoSu(i->up, i->name, i->pw2, i->pw1)))
+ 			Msg(0, "%s", p);
+ 
+-#if !defined(__NetBSD__) && !defined(__APPLE__)
++#if defined(__OHOS__)
++		/* The OHOS libc link stub does not provide explicit_bzero(), so
++		 * clear the password struct through a volatile pointer to keep
++		 * the wipe from being optimized away before free(). */
++		{
++			volatile unsigned char *p = (volatile unsigned char *)i;
++			size_t n = sizeof(*i);
++			while (n--)
++				*p++ = 0;
++		}
++#elif !defined(__NetBSD__) && !defined(__APPLE__)
+ 		explicit_bzero(i, sizeof(*i));
+ #endif
+ 		free((char *)i);
+--- a/screen.c
++++ b/screen.c
+@@ -723,10 +723,24 @@
  	}
  	if (ppp == NULL) {
  		if ((ppp = getpwuid(real_uid)) == NULL) {
@@ -78,7 +99,7 @@
  	}
  	LoginName = SaveStr(LoginName);
  
-@@ -895,12 +909,13 @@
+@@ -907,12 +921,13 @@
  		}
  #endif
  	}
@@ -98,10 +119,10 @@
  	}
  	if (SocketMatch && strchr(SocketMatch, '/'))
  		Panic(0, "Bad session name '%s'", SocketMatch);
---- a/socket.c	2026-07-11 20:23:46.000000000 +0800
-+++ b/socket.c	2026-09-01 16:19:27.096318437 +0800
-@@ -56,6 +56,18 @@
-   #endif /* PWD_H */
+--- a/socket.c
++++ b/socket.c
+@@ -70,6 +70,18 @@
+   #endif
  #endif
  
 +
@@ -119,7 +140,7 @@
  #include "screen.h"
  
  #ifdef HAVE_DIRENT_H
-@@ -155,11 +167,10 @@
+@@ -175,11 +187,10 @@
  	xsetegid(real_gid);
  
  	if ((dirp = opendir(SocketPath)) == NULL) {
@@ -135,7 +156,7 @@
  	}
  
  	slist = NULL;
-@@ -208,7 +219,10 @@
+@@ -228,7 +239,10 @@
  		if (st.st_uid != real_uid)
  			continue;
  #endif
@@ -147,7 +168,7 @@
  		if (multi && ((mode & 0677) != 0601)) {
  			if (strcmp(multi, LoginName)) {
  				mode = -4;
-@@ -370,11 +384,11 @@
+@@ -390,11 +404,11 @@
  	if ((s = socket(AF_UNIX, SOCK_STREAM, 0)) == -1)
  		Panic(errno, "socket");
  	a.sun_family = AF_UNIX;
@@ -162,7 +183,7 @@
  		if (quietflag) {
  			Kill(D_userpid, SIG_BYE);
  			/*
-@@ -397,9 +411,15 @@
+@@ -417,9 +431,15 @@
  			Panic(0, "It is not detached.");
  		/* NOTREACHED */
  	}
@@ -180,7 +201,7 @@
  	chmod(SocketPath, SOCKMODE);
  	if (chown(SocketPath, real_uid, real_gid))
  		Panic(errno, "chown");
-@@ -421,11 +441,11 @@
+@@ -441,11 +461,11 @@
  	if ((s = socket(AF_UNIX, SOCK_STREAM, 0)) == -1)
  		Panic(errno, "socket");
  	a.sun_family = AF_UNIX;
@@ -195,8 +216,8 @@
  		if (err)
  			Msg(errno, "%s: connect", SocketPath);
  		close(s);
---- a/window.c	2026-07-11 20:23:46.000000000 +0800
-+++ b/window.c	2026-09-01 16:19:27.096318437 +0800
+--- a/window.c
++++ b/window.c
 @@ -42,6 +42,11 @@
  #include <sys/ioctl.h>
  #include <sys/wait.h>
