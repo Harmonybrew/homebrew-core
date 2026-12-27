@@ -1,8 +1,8 @@
 class Quien < Formula
   desc "Better WHOIS and domain intelligence toolkit"
   homepage "https://benword.com/quien-a-better-whois-and-domain-intelligence-toolkit"
-  url "https://github.com/retlehs/quien/archive/refs/tags/v0.12.0.tar.gz"
-  sha256 "49eef2d196a1b9c1e46c037c8fa300f6ced71c952828761fb4810ad8151e14c2"
+  url "https://github.com/retlehs/quien/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "ca10f41cbd739e1b49ada0f5a7f913e245a311496e046d7061e8de28cab46f64"
   license "MIT"
 
   bottle do
@@ -19,22 +19,13 @@ class Quien < Formula
   end
 
   def install
-    system "go", "build", *std_go_args
+    system "go", "build", *std_go_args(ldflags: :goreleaser)
+    generate_completions_from_executable(bin/"quien", shell_parameter_format: :cobra)
   end
 
   test do
-    require "expect"
-    require "pty"
-
-    PTY.spawn(bin/"quien", "google.com") do |r, w, pid|
-      r.expect "Org *Google LLC"
-      w.write "s"
-      r.expect "Issuer *Google Trust Services"
-    rescue Errno::EIO
-      # GNU/Linux raises EIO when read is done on closed pty
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
-    end
+    assert_match version.to_s, shell_output("#{bin}/quien --version")
+    assert_match "MarkMonitor", shell_output("#{bin}/quien whois google.com")
+    assert_match "Google Trust Services", shell_output("#{bin}/quien tls google.com")
   end
 end
