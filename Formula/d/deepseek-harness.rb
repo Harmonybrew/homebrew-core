@@ -1,8 +1,8 @@
 class DeepseekHarness < Formula
   desc "Open-source agent harness developed by DeepSeek AI"
   homepage "https://github.com/deepseek-ai/deepseek-harness"
-  url "https://github.com/deepseek-ai/deepseek-harness/archive/refs/tags/dsh-v0.3.0-rc.4.tar.gz"
-  sha256 "b572e809f36f597a37d9a4fb6071e75f808b499607458b6e5708f4e910fdb35e"
+  url "https://github.com/deepseek-ai/deepseek-harness/archive/refs/tags/dsh-v0.4.0-rc.1.tar.gz"
+  sha256 "062899cf60aaff507f2ad96eabfe7366598d35a40a3f689560c45a2d03ac70ae"
   license "MIT"
 
   # npm `next` carries the rc line while `latest` may lag behind it, so read the
@@ -69,7 +69,8 @@ class DeepseekHarness < Formula
     client_commit = refs["#{tag_ref}^{}"] || refs[tag_ref]
     raise "cannot resolve #{tag_ref} in #{homepage}" unless client_commit&.match?(/\A[0-9a-f]{40}\z/)
 
-    with_env "DSH_CLIENT_COMMIT_HASH" => client_commit do
+    # tsrs has no OpenHarmony binary; select the repository's pure-JS TypeScript 6 compiler.
+    with_env "DSH_CLIENT_COMMIT_HASH" => client_commit, "DSH_TYPESCRIPT_COMPILER" => "typescript6" do
       system "pnpm", "run", "build:official"
       system "pnpm", "run", "release:pack", "--family", "vendor", "--out", "dist/npm/vendor", "--concurrency", "8"
       system "pnpm", "run", "release:pack", "--family", "dsh", "--out", "dist/npm/dsh", "--concurrency", "8"
