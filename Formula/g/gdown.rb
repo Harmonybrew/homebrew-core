@@ -3,8 +3,8 @@ class Gdown < Formula
 
   desc "Google Drive Public File Downloader when Curl/Wget Fails"
   homepage "https://github.com/wkentaro/gdown"
-  url "https://files.pythonhosted.org/packages/d1/87/46ced65dc7867d4ee00f7be46eb6b2b9f96174f5e4301694d4ddb6d2fd9f/gdown-7.0.0.tar.gz"
-  sha256 "6e6d45ae0258049735a3d18c25cb1de4add9bf672e0c4bb11c53cd0cc9a270c4"
+  url "https://files.pythonhosted.org/packages/cd/0e/c79690fe50dcd123d30e135ad1c7239706d7b90eebeb3c32bf3bac15bf57/gdown-7.0.1.tar.gz"
+  sha256 "c47e37cb7dbeec4f98af17591eded9526b3b725941f726bf90df69d481e15125"
   license "MIT"
   head "https://github.com/wkentaro/gdown.git", branch: "main"
 
