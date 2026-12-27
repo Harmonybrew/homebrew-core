@@ -1,8 +1,8 @@
 class Miller < Formula
   desc "Like sed, awk, cut, join & sort for name-indexed data such as CSV"
   homepage "https://github.com/johnkerl/miller"
-  url "https://github.com/johnkerl/miller/archive/refs/tags/v6.24.0.tar.gz"
-  sha256 "e9ace8bc040a8e560899867b2b7d18023e3281c9d442de6583a75130adbfd776"
+  url "https://github.com/johnkerl/miller/archive/refs/tags/v6.25.0.tar.gz"
+  sha256 "e506c39a8c89cb3225893ece9b9e249fda1177299d06b9e09d2faa3ad60fc65c"
   license "BSD-2-Clause"
   head "https://github.com/johnkerl/miller.git", branch: "main"
 
