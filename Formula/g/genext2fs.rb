@@ -1,8 +1,8 @@
 class Genext2fs < Formula
   desc "Generates an ext2 filesystem as a normal (non-root) user"
   homepage "https://genext2fs.sourceforge.net/"
-  url "https://github.com/bestouff/genext2fs/archive/refs/tags/v1.6.3.tar.gz"
-  sha256 "e3503a5bae3fd4b5b2c2d4f49b5b7f8d08e7accb20ab28c0f9647389b2c8a079"
+  url "https://github.com/bestouff/genext2fs/archive/refs/tags/v1.7.6.tar.gz"
+  sha256 "61ecc41df86c37ad6fdc5062f6ac347f0d0521c86b13689c039c3a59b3f5c84a"
   license "GPL-2.0-or-later"
 
   bottle do
