@@ -1,8 +1,8 @@
 class Readsb < Formula
   desc "ADS-B decoder swiss knife"
   homepage "https://github.com/wiedehopf/readsb"
-  url "https://github.com/wiedehopf/readsb/archive/refs/tags/v3.16.22.tar.gz"
-  sha256 "52b29556674c69cdf54893c7c8445b82cbd423bcc1d08144c39117af2ab92810"
+  url "https://github.com/wiedehopf/readsb/archive/refs/tags/v3.16.23.tar.gz"
+  sha256 "e7d0194dc5103ac6eaeeda35859acf59d44861cdb63ae162ab100d8b88fc3fd6"
   license "GPL-3.0-or-later"
 
   bottle do
@@ -22,6 +22,8 @@ class Readsb < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   if OS.ohos?
     # OpenHarmony's musl libc does not provide pthread_tryjoin_np(), which
@@ -61,6 +63,6 @@ class Readsb < Formula
     EOS
 
     (testpath/"input.bin").write enc.unpack1("m")
-    assert_match "ICAO Address:", shell_output("#{bin}/readsb --device-type ifile --ifile input.bin 2>/dev/null", 1)
+    assert_match "ICAO Address:", shell_output("#{bin}/readsb --device-type ifile --ifile input.bin 2>/dev/null")
   end
 end
