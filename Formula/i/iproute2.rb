@@ -1,8 +1,8 @@
 class Iproute2 < Formula
   desc "Linux routing utilities"
   homepage "https://wiki.linuxfoundation.org/networking/iproute2"
-  url "https://mirrors.edge.kernel.org/pub/linux/utils/net/iproute2/iproute2-7.3.0.tar.xz"
-  sha256 "5c1789d290bba048a6135ed1ab81b0402dd0fb528d1f1421765c42b1fc3d6289"
+  url "https://mirrors.edge.kernel.org/pub/linux/utils/net/iproute2/iproute2-7.4.0.tar.xz"
+  sha256 "4aeec92e1997e8a01ed67dd3677f243dd8c4342f972e82e7cd57dfdad92ec250"
   license "GPL-2.0-only"
   head "https://git.kernel.org/pub/scm/network/iproute2/iproute2.git", branch: "main"
 
@@ -27,6 +27,8 @@ class Iproute2 < Formula
   depends_on "libtirpc"
   depends_on :linux
   depends_on "muslext" if OS.ohos?
+
+  deny_network_access!
 
   if OS.ohos?
     # OpenHarmony is musl-based and its libc/UAPI headers differ from glibc.
