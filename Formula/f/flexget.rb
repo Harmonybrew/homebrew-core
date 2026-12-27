@@ -3,8 +3,8 @@ class Flexget < Formula
 
   desc "Multipurpose automation tool for content"
   homepage "https://www.flexget.com"
-  url "https://files.pythonhosted.org/packages/aa/03/d1cd1d9ec240d6c6069232d297cb29b5773c323453c2c3cd5b34a5ae4f62/flexget-3.22.23.tar.gz"
-  sha256 "680573f3bd707a579e4e6f4a7b1f379f816389f0373f67e6dff5f51605a0d758"
+  url "https://files.pythonhosted.org/packages/d2/3f/dcc71814c6fddabe0c06ba759e31d5b685aff9586a6484fc0cac77c776dc/flexget-3.22.25.tar.gz"
+  sha256 "64563da0b9e8c5dc3c8dbde0d9dc2f02ea1270cd2ab256e303e3fd4ba92b19ab"
   license "MIT"
 
   bottle do
@@ -41,8 +41,8 @@ class Flexget < Formula
   end
 
   resource "apscheduler" do
-    url "https://files.pythonhosted.org/packages/8c/6b/eeff360196bb20b312c9e762a820fd1b2c6d809466c755ef57863478e454/apscheduler-3.11.3.tar.gz"
-    sha256 "cd2fcc9330039a81a5893472ad49facf23a6d5604cbe1d918c835c6de7834d5a"
+    url "https://files.pythonhosted.org/packages/9a/3d/963e2e1cbda552fe468cf4cf4012d2578b284329b97d1cd8689afdb13636/apscheduler-3.11.4.tar.gz"
+    sha256 "057fc1520780346156f980dfb74e67ac37a447f09ae0502d0acf814b2d157ed8"
   end
 
   resource "attrs" do
@@ -101,8 +101,8 @@ class Flexget < Formula
   end
 
   resource "feedparser-sgmllib" do
-    url "https://files.pythonhosted.org/packages/da/df/38596299216e5c22d60ed7f97902bb2bc72cfb95f732400f4fa976fd2e62/feedparser_sgmllib-2.1.0.tar.gz"
-    sha256 "61facf2918c4389b5b00714f76c5e03431ffcd94cd1f51d657edd6cd7c396579"
+    url "https://files.pythonhosted.org/packages/9a/5c/1f9673805e0bc05b9e2fb8efbf4e55a7b506bab571709e08d2f04db138a0/feedparser_sgmllib-2.2.0.tar.gz"
+    sha256 "531a9eb2ad4d91e4a7bfebd1bdfbba7d46b72ee54a787d55cc435cdc2c459545"
   end
 
   resource "flask" do
@@ -272,8 +272,8 @@ class Flexget < Formula
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "pynzb" do
@@ -302,8 +302,8 @@ class Flexget < Formula
   end
 
   resource "rebulk" do
-    url "https://files.pythonhosted.org/packages/8b/b3/481f58f8b5adbf053c0199dbebd2f4c27d9f452e0ebf41f3afd773cfc449/rebulk-6.0.4.tar.gz"
-    sha256 "9ea1ac67179c3950f15ce66f5958b024433b83909ca8a57f41635df38940c525"
+    url "https://files.pythonhosted.org/packages/d8/ef/0a2ba5c0d233fcdf6d451cfe3b84b65bdf239d987745c602f4b8df5a5a3a/rebulk-6.1.0.tar.gz"
+    sha256 "4247c6287e5e1a60c90f5914993e46177593d9ebb036ab9998ffbdfad4cb411e"
   end
 
   resource "referencing" do
@@ -362,8 +362,8 @@ class Flexget < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/a8/84/3551659d0d3d54c329b8ac35754c17e4e1270f59910c2c1e5a13f7366d29/typer-0.29.5.tar.gz"
-    sha256 "10a9806f2b03a5579ab2ebce39c5daba9c268b61b1a3e485db040ea0e1342e68"
+    url "https://files.pythonhosted.org/packages/18/51/023fa24a8cae06262fa95852a55cf91f243b32cc353af74fe23b2cfb770a/typer-0.30.1.tar.gz"
+    sha256 "bd3dc915be19531d07f0414cef6b93353168238b323a310b48175d1c11aaedb0"
   end
 
   resource "typer-slim" do
