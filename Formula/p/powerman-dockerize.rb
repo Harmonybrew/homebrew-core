@@ -2,8 +2,8 @@ class PowermanDockerize < Formula
   desc "Utility to simplify running applications in docker containers"
   homepage "https://github.com/powerman/dockerize"
   url "https://github.com/powerman/dockerize.git",
-      tag:      "v0.25.5",
-      revision: "85566411b5b02bc4d59582a883db01f08eb7860e"
+      tag:      "v0.25.6",
+      revision: "d1d669b1eb1d46d3af97b53b329fe3463aa9b9d2"
   license "MIT"
 
   bottle do
