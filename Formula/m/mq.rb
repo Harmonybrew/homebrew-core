@@ -1,15 +1,29 @@
 class Mq < Formula
   desc "Jq-like command-line tool for markdown processing"
   homepage "https://mqlang.org/"
-  url "https://github.com/harehare/mq/archive/refs/tags/v0.11.1.tar.gz"
-  sha256 "30771a06bf63b89673c7e4c7dc2f6a9e57957ec450698f80d21a08d8c6a3ab79"
   license "MIT"
   head "https://github.com/harehare/mq.git", branch: "main"
+
+  stable do
+    url "https://github.com/harehare/mq/archive/refs/tags/v0.12.0.tar.gz"
+    sha256 "35c0fcbc7115fabb9f04fb80eb04fd40027e7a6b16aa49c77e0d94caca65a55f"
+
+    # Update `Cargo.lock` file
+    patch do
+      url "https://github.com/harehare/mq/commit/0d7114b051c33e6126a685a188f465c3fb9d21c2.patch?full_index=1"
+      sha256 "70a51126b53378896716041f09c866204e2bd9dbdbd3e1070e5340a17cf4b866"
+      type :backport
+      resolves "https://github.com/harehare/mq/pull/3282"
+    end
+  end
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "51fa767287821a731ee1fe9630783e74aab653cd457db60868ce8640613500dd"
   end
 
+  # OpenHarmony's build environment does not provide cmake, which the
+  # aws-lc-sys build path requires.
+  depends_on "cmake" => :build if OS.ohos?
   depends_on "rust" => :build
 
   deny_network_access!
@@ -19,6 +33,9 @@ class Mq < Formula
   end
 
   def install
+    # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
+
     system "cargo", "install", *std_cargo_args(path: "crates/mq-run")
     system "cargo", "install", *std_cargo_args(path: "crates/mq-lsp")
   end
