@@ -1,8 +1,8 @@
 class Nfdump < Formula
   desc "Tools to collect and process netflow data on the command-line"
   homepage "https://github.com/phaag/nfdump"
-  url "https://github.com/phaag/nfdump/archive/refs/tags/v1.7.10.tar.gz"
-  sha256 "9a1bc84eb484c7383eea3b48ad2abe5b9ffe7e90aab3fda7055aa3f64be0cc29"
+  url "https://github.com/phaag/nfdump/archive/refs/tags/v1.8.1.tar.gz"
+  sha256 "99693a604015587c2dc38422f32338299b6fa3286d424b5d7610367d6f69180b"
   license "BSD-3-Clause"
   head "https://github.com/phaag/nfdump.git", branch: "master"
 
