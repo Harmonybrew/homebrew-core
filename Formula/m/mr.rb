@@ -2,10 +2,9 @@ class Mr < Formula
   desc "Multiple Repository management tool"
   homepage "https://myrepos.branchable.com/"
   url "git://myrepos.branchable.com/",
-      tag:      "1.20180726",
-      revision: "0ad7a17bb455de1fec3b2375c7aac72ab2a22ac4"
+      tag:      "1.20261224",
+      revision: "7ec683edf9fbaa02a24c35182cf07d1198a6f9fc"
   license "GPL-2.0-or-later"
-  revision 1
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "ee91b4e0f32576a29802dd06934a7e81f21d583f08643e00ae15645d0ed05c04"
