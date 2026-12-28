@@ -7,7 +7,7 @@ class Mbt < Formula
   head "https://github.com/SAP/cloud-mta-build-tool.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3a68cf878f02d87d236d7e05368a5aa3695258a7b2d79b30d23dbc62291fe75f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "69793e41d39eb8d9cbb8bee653db75b8c9e4462e5fc08c838b52d7b31079e45c"
   end
 
   depends_on "go" => :build
