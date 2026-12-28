@@ -11,7 +11,7 @@ class PureFtpd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "77b2b4e5e7320a7c0220b5f3288abc5b7beb391f2bff83ea708ba7346503faf9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c954f5c1df4c520f47b3938f13b569db74845d4762b57c2060d1eb001df5315"
   end
 
   depends_on "libsodium"
