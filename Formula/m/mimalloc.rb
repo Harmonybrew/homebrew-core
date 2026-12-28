@@ -1,8 +1,8 @@
 class Mimalloc < Formula
   desc "Compact general purpose allocator"
   homepage "https://github.com/microsoft/mimalloc"
-  url "https://github.com/microsoft/mimalloc/archive/refs/tags/v3.7.2.tar.gz"
-  sha256 "17dc88504eeb6afd06608fb3ee9ded73e1b482a8a606fbccf195a0fd3200b7eb"
+  url "https://github.com/microsoft/mimalloc/archive/refs/tags/v3.7.3.tar.gz"
+  sha256 "c588f4c202a6e009258125f163b4964a435aa2c9abc0f158de2a7c8d2682e684"
   license "MIT"
 
   livecheck do
@@ -11,7 +11,7 @@ class Mimalloc < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3bbd733e6db03fe2593a214a4bce945ca627f3bbb79e76cb239c855dfbb0ab50"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3355a4b526587a02f6773f1de8d4cc4d5b252454a58da5a71ad9ecb977213547"
   end
 
   depends_on "cmake" => :build
