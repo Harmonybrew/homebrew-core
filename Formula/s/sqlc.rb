@@ -1,14 +1,13 @@
 class Sqlc < Formula
   desc "Generate type safe Go from SQL"
   homepage "https://sqlc.dev/"
-  url "https://github.com/sqlc-dev/sqlc/archive/refs/tags/v1.31.1.tar.gz"
-  sha256 "de82593a200e4130dc2a0413a808f93fc30fdc7b5ecd402913ed08a8fea06c4a"
+  url "https://github.com/sqlc-dev/sqlc/archive/refs/tags/v1.32.0.tar.gz"
+  sha256 "a3957e66ea9e34dc7fe51cd1aa758d2cc2082e4cf97ef495f0d55d564b854f63"
   license "MIT"
   head "https://github.com/sqlc-dev/sqlc.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85fac2b792dded0039bd27a6b7dfc1a53dac0b3e609154a8b88fcae4362de681"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d776e77ad78b9dc425c30bc519f83df85d4bc3374fbf54f407855d334b94d952"
   end
 
   depends_on "go" => :build
