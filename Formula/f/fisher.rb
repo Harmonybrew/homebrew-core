@@ -6,8 +6,7 @@ class Fisher < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "58168b8bdaabbd0e16a3f87b5e30f2a205c6f580813c86acc3601598d86b3f49"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "462cfebef06d2d474a52cbc53e2f8af0e48cceeab063596e8dd40cbdc2cfc203"
   end
 
   depends_on "fish"
