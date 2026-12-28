@@ -1,13 +1,13 @@
 class Gittuf < Formula
   desc "Security layer for Git repositories"
   homepage "https://gittuf.dev/"
-  url "https://github.com/gittuf/gittuf/releases/download/v0.18.0/gittuf.src.tar.gz"
-  sha256 "feb0b809fd9deb6a846c1839e714a2739b7219241fbc2c03ba37b3fdfcef4cc7"
+  url "https://github.com/gittuf/gittuf/releases/download/v0.19.0/gittuf.src.tar.gz"
+  sha256 "2439f41af227ad9ecde04cc8c4dd9cb3eb1c910b5af83a226379b19792aceaa3"
   license "Apache-2.0"
   head "https://github.com/gittuf/gittuf.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c20a6610b8ad27d2b1aef3e67601c81aaf246931c9e5f38d17d9c7e3547f15c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "41a126dae87ded921775ab3cff91423695c6a059ec34ca0487f77645bcefb6c6"
   end
 
   depends_on "go" => :build
