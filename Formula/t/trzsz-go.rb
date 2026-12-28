@@ -1,12 +1,12 @@
 class TrzszGo < Formula
   desc "Simple file transfer tools, similar to lrzsz (rz/sz), and compatible with tmux"
   homepage "https://trzsz.github.io"
-  url "https://github.com/trzsz/trzsz-go/archive/refs/tags/v1.2.1.tar.gz"
-  sha256 "70c34280e942eb235267b0dbbf3782617896f8a496ef067e7b0da06bf7410629"
+  url "https://github.com/trzsz/trzsz-go/archive/refs/tags/v1.2.2.tar.gz"
+  sha256 "fdff38d10095adc69ec9915fc7544ced895af7260669765054d6527be33e787c"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c0c3e14b1d33b2022e7b63768a2b527031d0a5c5a5c6fdb0c3776142b228b2f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "18fdb295878322644cdaf8901c938bf13ea842f13c8425896f34551bbd0a148c"
   end
 
   depends_on "go" => :build
