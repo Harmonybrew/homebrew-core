@@ -7,7 +7,7 @@ class Treemd < Formula
   head "https://github.com/epistates/treemd.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "09343acfe722885e08a4d5d2f5bc1ac047a453152786528232eca2a23364633d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "090d146af21c067aa7a86b427f42a94d12be9f91d3d9e6d63be58a5ddefae7b8"
   end
 
   # aws-lc-sys, pulled in by ureq's rustls TLS stack, requires CMake at build time.
