@@ -12,7 +12,7 @@ class Lutok < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b611e0cfc61268f28b578024cb0c1ef670e900bd486ec3751c4a87d4f6a1c065"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2aa1b1de69b6e402dffff9f774ddea0241f753faee83c6c65facce1f79943d11"
   end
 
   depends_on "autoconf" => :build
