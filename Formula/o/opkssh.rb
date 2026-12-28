@@ -1,13 +1,13 @@
 class Opkssh < Formula
   desc "Enables SSH to be used with OpenID Connect"
   homepage "https://eprint.iacr.org/2023/296"
-  url "https://github.com/openpubkey/opkssh/archive/refs/tags/v0.20.0.tar.gz"
-  sha256 "3cd05f22e2ed2293b28c3223d1482502ce14b9e5e12ef5d54b68855566cfb33e"
+  url "https://github.com/openpubkey/opkssh/archive/refs/tags/v0.21.0.tar.gz"
+  sha256 "ae5e4a80624bd9bf92cef340d4d6e7dfdb19d8e9004b333948a3af77ab3e9707"
   license "Apache-2.0"
   head "https://github.com/openpubkey/opkssh.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "33fe83def3efcd8e84ab2e67f174266fc0796fbf82744ecc9576de506d775f37"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d8ee379122403d7519dc405651001bf7d92ec7248265f0e02eb897881683dec"
   end
 
   depends_on "go" => :build
