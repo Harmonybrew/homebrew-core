@@ -1,8 +1,8 @@
 class RattlerBuild < Formula
   desc "Universal conda package builder"
   homepage "https://rattler.build"
-  url "https://github.com/prefix-dev/rattler-build/archive/refs/tags/v0.81.0.tar.gz"
-  sha256 "e4796afaeabb93094dfb990c9718ddf420f96a8c468845afcbb3dd48bba1dbc8"
+  url "https://github.com/prefix-dev/rattler-build/archive/refs/tags/v0.82.0.tar.gz"
+  sha256 "9b06f15e8ec22bc892832531ae36db344938271e9f944872bd5c7ed10c5eddb4"
   license "BSD-3-Clause"
   head "https://github.com/prefix-dev/rattler-build.git", branch: "main"
 
@@ -15,7 +15,7 @@ class RattlerBuild < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a799a1e0a9d0c57a13939aa7b020ebf94891c8552cb734c52774abb0217f9c2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e64077cfcc832793aab6de2bcf257d380bc69bdd1500fea86f1e3d57d0c76de"
   end
 
   depends_on "cmake" => :build if OS.ohos?
