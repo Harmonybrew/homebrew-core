@@ -8,7 +8,7 @@ class AutoconfArchive < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc3b792720026c68d3f91b4040082f98ed351e72e92338e4b469ce335b9db517"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b59f64c6bf5de06ef141bb2fae7ce8b7fe3ea73620e16bcc27ce583af840e26"
   end
 
   # autoconf-archive is useless without autoconf
