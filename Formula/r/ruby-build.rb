@@ -8,7 +8,7 @@ class RubyBuild < Formula
   head "https://github.com/rbenv/ruby-build.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf00b21347e2ecce339c1d69e2041b1f490c0778c3f6c18d2354049095f13f45"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "908f934e248292e80921c720591d4718a4e40c8aca67e74a4705fd87759b7377"
   end
 
   depends_on "autoconf"
