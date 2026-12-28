@@ -1,8 +1,8 @@
 class Ansifilter < Formula
   desc "Strip or convert ANSI codes into HTML, (La)Tex, RTF, or BBCode"
   homepage "http://andre-simon.de/doku/ansifilter/en/ansifilter.php"
-  url "https://gitlab.com/saalen/ansifilter/-/archive/2.24/ansifilter-2.24.tar.bz2"
-  sha256 "e1f2ae665e49631c30f483e9048d4f6c7fc6f4854d945fbe3c68995c6bf5ec65"
+  url "https://gitlab.com/saalen/ansifilter/-/archive/2.25/ansifilter-2.25.tar.bz2"
+  sha256 "0983063e7897014105c6e6f9b86bfd465578facf9f8ddb63909d55bdb5285604"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -11,7 +11,7 @@ class Ansifilter < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf761a77a720442983a5497e813465e1bec68109ca706d25e73e07c74ec753e9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "251d276f5bfcda48ea5ad5120b1cb4ebe4c104ed51bb12b5ed3aa76deb7ed315"
   end
 
   def install
