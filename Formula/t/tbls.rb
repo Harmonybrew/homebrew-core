@@ -7,7 +7,7 @@ class Tbls < Formula
   head "https://github.com/k1LoW/tbls.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b0277068dfbc4a2e67dfd1694a5eb4537a7186baeb29c42b2d0c58b7b62c4c9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6bd435f320f35b1c79b944b420b3d34d9aec1766957bf723777186647d4bd5c1"
   end
 
   depends_on "go" => :build
