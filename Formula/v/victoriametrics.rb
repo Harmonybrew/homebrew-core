@@ -1,8 +1,8 @@
 class Victoriametrics < Formula
   desc "Cost-effective and scalable monitoring solution and time series database"
   homepage "https://victoriametrics.com/"
-  url "https://github.com/VictoriaMetrics/VictoriaMetrics/archive/refs/tags/v1.158.0.tar.gz"
-  sha256 "92be3f8f08b3ac98345cfe3af4bec9e884a6155260c3f239479f3cd1097de0fe"
+  url "https://github.com/VictoriaMetrics/VictoriaMetrics/archive/refs/tags/v1.159.0.tar.gz"
+  sha256 "c9fd60722afde068b9131f594439f143dbac5a40e622c9ed7db7b1ea038635e7"
   license "Apache-2.0"
 
   # There are tags like `pmm-6401-v1.89.1` in the upstream repo. They don't
@@ -14,7 +14,7 @@ class Victoriametrics < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "85b62e37b05c5acafd388924ccbd489867b8e0859e2d156e9e9162e868c3ee12"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7e4d3302a60bfb27ceec0323d96e48df39302f23e34cd61c338a505deb88b422"
   end
 
   depends_on "go" => :build
