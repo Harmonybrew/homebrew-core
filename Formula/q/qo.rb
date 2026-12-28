@@ -6,7 +6,7 @@ class Qo < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d46476912292cba32c1e8f4fafc3ba81e6b6b4360198614d1c6acc68375fd523"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cd56faca9424e22e6db6f09952779ffab15d14d26b92f4bb8b239bff319ebd22"
   end
 
   depends_on "go" => :build
