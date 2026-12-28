@@ -11,7 +11,7 @@ class Cweb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9863b5b3719c15ddc5de62082d05b485255ff0c0f7c11f1e9b5d7d4332ad39be"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "61a64d12d1006f286e08aeca6d8f59131fc87e6d77d6f24cb22ced204b997fe7"
   end
 
   conflicts_with "texlive", because: "both install `cweb` binaries"
