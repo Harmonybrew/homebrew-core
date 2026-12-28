@@ -7,8 +7,7 @@ class DepTree < Formula
   head "https://github.com/gabotechs/dep-tree.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c99410470b2638bdfaa3e4015c7da1322584a16d47f8034232e24cf57861ba07"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "32dcee19349a00c585ae78460f6d2ac6509c2626f772ae9f12188a3070c19b83"
   end
 
   depends_on "go" => :build
