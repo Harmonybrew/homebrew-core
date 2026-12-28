@@ -1,10 +1,9 @@
 class Libsodium < Formula
   desc "NaCl networking and cryptography library"
   homepage "https://libsodium.org/"
-  url "https://download.libsodium.org/libsodium/releases/libsodium-1.0.22.tar.gz"
-  sha256 "adbdd8f16149e81ac6078a03aca6fc03b592b89ef7b5ed83841c086191be3349"
+  url "https://download.libsodium.org/libsodium/releases/libsodium-1.0.23.tar.gz"
+  sha256 "7a43b97568d3a6b6dbfe1ccef8f13a7a0a04d8ec06499c0353014d5bfe47adf4"
   license "ISC"
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -13,7 +12,7 @@ class Libsodium < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "91578ccc2b8ed232ef7287d3f6a0dc5b529ff96f439553e7074370b58642c61f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2623e9eab0b5257ed038ec9e0d29e54b2d0a2ada52c1b9c8f4643c9705d60453"
   end
 
   head do
