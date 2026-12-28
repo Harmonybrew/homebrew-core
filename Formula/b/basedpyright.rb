@@ -6,7 +6,7 @@ class Basedpyright < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "baf84d023f5df606dd0e83c752a8c189902ccdd6171c0c6a9aaa15f8265a6dcc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "19898403b2a9c1a9c46e8003ae366a383b568d65f1f572b9907fd5048795fcdd"
   end
 
   depends_on "node"
