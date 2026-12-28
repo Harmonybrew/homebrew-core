@@ -8,8 +8,7 @@ class JsonnetBundler < Formula
   head "https://github.com/jsonnet-bundler/jsonnet-bundler.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "130a8a1fac85baeb878728a23d80c66a4899cf853b875670699aeeba011775a4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "993a1fdadef4ef2ee16bdb8558cd46be1f6b40af43d80dfa4ead11b5c7a2c5e9"
   end
 
   depends_on "go" => :build
