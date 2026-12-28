@@ -7,7 +7,7 @@ class Qpdf < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "48765e7c161708f1024d583b533a1d5bf77da4810ac8c0c0e4fccee8144d8df4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1bc60e1128f17ef5fab5d0737ba977045aad93d8c00441387cc1bde976a1761c"
   end
 
   depends_on "cmake" => :build
