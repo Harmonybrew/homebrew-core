@@ -11,7 +11,7 @@ class Ansifilter < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf761a77a720442983a5497e813465e1bec68109ca706d25e73e07c74ec753e9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "251d276f5bfcda48ea5ad5120b1cb4ebe4c104ed51bb12b5ed3aa76deb7ed315"
   end
 
   def install
