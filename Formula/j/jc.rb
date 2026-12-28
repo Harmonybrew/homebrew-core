@@ -8,7 +8,7 @@ class Jc < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d7a0e21dd1f69f8aa6f4e5ac02a4f3f49904f4a64e160e103692be706d3a52a2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8d4443664bb04f135be5422b94e13963e28f32a92e8e6552d465f67b7108169a"
   end
 
   depends_on "libyaml"
