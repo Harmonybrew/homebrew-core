@@ -6,7 +6,7 @@ class Dufs < Formula
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "02b41993c9eda22950c92daded549025f00b05fd2ef50557afb66dc38722f068"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "57b410c6db3b2da31fa9b89a23badce5dfadf38a8d74e8c576545508343e8ea9"
   end
 
   depends_on "rust" => :build
