@@ -6,7 +6,7 @@ class XmlrpcC < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7912a4992d8f6d9db74d6328bb2043b446ae41ee0c9d1035321162f5256aa39c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d63510f039b34780764be84ce4c6cd2955c50d54ceeabacd53f158ac8febe45"
   end
 
   depends_on "pkgconf" => :build
