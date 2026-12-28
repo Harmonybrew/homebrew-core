@@ -2,8 +2,8 @@ class Wasmtime < Formula
   desc "Standalone JIT-style runtime for WebAssembly, using Cranelift"
   homepage "https://wasmtime.dev/"
   url "https://github.com/bytecodealliance/wasmtime.git",
-      tag:      "v51.0.2",
-      revision: "64d947f7a7e9d4f7e57514242653738f63d19dce"
+      tag:      "v52.0.1",
+      revision: "f2806c6e85233af950703a0b7df4a804458563ed"
   license "Apache-2.0" => { with: "LLVM-exception" }
   head "https://github.com/bytecodealliance/wasmtime.git", branch: "main"
 
@@ -16,7 +16,7 @@ class Wasmtime < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9674377cd391321983f056c8c2e40c9aa38431d6883da1db0997926db4d110f7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "830d265d172a86cd8d784631d3ae0f33b1f7a1be4235a6644dfbf90c95b32ada"
   end
 
   depends_on "cmake" => :build
