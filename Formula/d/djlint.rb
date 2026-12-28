@@ -3,13 +3,13 @@ class Djlint < Formula
 
   desc "Lint & Format HTML Templates"
   homepage "https://djlint.com"
-  url "https://files.pythonhosted.org/packages/9c/c3/db198b89171cf3065068ccadc9c9180e2d41f7f38ec1e15497ae827d1f60/djlint-1.54.9.tar.gz"
-  sha256 "6bad4d137a654c4aa1b7cfc9badb9dc040b7b1446475a550627b0905e4d3eed2"
+  url "https://files.pythonhosted.org/packages/e2/96/90e919be4f32f7a6654c1558ae575c649b859766a17d97d7755e8eaf6268/djlint-1.54.17.tar.gz"
+  sha256 "17151f86f30120e5257dc66eda0a477d53711adaeb056d2f4faeaece80a22b2c"
   license "GPL-3.0-or-later"
   head "https://github.com/djlint/djLint.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fc47cd5f1690b0dc66b46e1b44f3624e4e8b00037357624a4f6d1f9575c1866"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7aeea761a406321d4cf734de389d3fff4341d63b47392dd143c8befc15c6ca80"
   end
 
   depends_on "libyaml"
@@ -51,8 +51,8 @@ class Djlint < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/d9/ba/c90ca0c8ab62bd547a9d200c2402c19147c2247f5deb4e21701474398be0/regex-2026.12.19.tar.gz"
-    sha256 "a37cc60c211acc3964e62acea22188636f90c6d4a017e0b1adf171219f7ae724"
+    url "https://files.pythonhosted.org/packages/ea/c3/93184f4accc22cb9d081fc298483da4d2d8be22c546933b423d806fef0e5/regex-2026.12.25.tar.gz"
+    sha256 "2a8f5a70259819ff8c10f2065eb28219e9ae30b2faffd85282203d331636bc4f"
   end
 
   def install
