@@ -1,13 +1,13 @@
 class LeetcodeCli < Formula
   desc "May the code be with you"
   homepage "https://github.com/clearloop/leetcode-cli"
-  url "https://github.com/clearloop/leetcode-cli/archive/refs/tags/v0.5.6.tar.gz"
-  sha256 "1b60013476f00e8a9ebc9ffc15837880d7a1bf582a2430922d9b70bcecc9977f"
+  url "https://github.com/clearloop/leetcode-cli/archive/refs/tags/v0.5.7.tar.gz"
+  sha256 "2e59d1579d5ed7305569b67d3716bfc34400d3dbbcabe789fe8db6f649bfde38"
   license "MIT"
   head "https://github.com/clearloop/leetcode-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "09959b77275bdb3f773b841dd400c36fed699cb733d2d41a8ff0e63205ae881b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "494e97a03bdd22c8ab7f4426ac203de922c32eb7b2e791bcf236f8e8bffad334"
   end
 
   depends_on "pkgconf" => :build
