@@ -1,8 +1,8 @@
 class MinimalRacket < Formula
   desc "Modern programming language in the Lisp/Scheme family"
   homepage "https://racket-lang.org/"
-  url "https://mirror.racket-lang.org/installers/9.3/racket-minimal-9.3-src.tgz"
-  sha256 "19bdc4f9507737e7f4a11b6411d184683c336b5942d0700ddaf2f4c54d639146"
+  url "https://mirror.racket-lang.org/installers/9.4/racket-minimal-9.4-src.tgz"
+  sha256 "2e6d2297a300c960a63001999dfb6a88300d8fc6f75e4a31e469c35a706a3cf3"
   license any_of: ["MIT", "Apache-2.0"]
 
   # File links on the download page are created using JavaScript, so we parse
@@ -15,7 +15,7 @@ class MinimalRacket < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4a0c97e67b936dd9b6c2a0258f025bc09130d8b6ecfa4fa04062ca081a0a2f5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e226a018f7501aaa23ae849cb88f5e80b6134a16db1303451812715cf58b40f"
   end
 
   depends_on "openssl@4"
