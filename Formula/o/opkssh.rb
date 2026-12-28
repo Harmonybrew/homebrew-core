@@ -7,7 +7,7 @@ class Opkssh < Formula
   head "https://github.com/openpubkey/opkssh.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "33fe83def3efcd8e84ab2e67f174266fc0796fbf82744ecc9576de506d775f37"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d8ee379122403d7519dc405651001bf7d92ec7248265f0e02eb897881683dec"
   end
 
   depends_on "go" => :build
