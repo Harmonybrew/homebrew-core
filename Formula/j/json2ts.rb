@@ -6,7 +6,7 @@ class Json2ts < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "758aa7e37d0c8b926555fb46e965905adbaa8e08e8195a328279a96a2ef34652"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "52a7018d5babef9a49209631cd18e29f62bc3bea0e9f9fad8ec12fa303c07e09"
   end
 
   depends_on "node"
