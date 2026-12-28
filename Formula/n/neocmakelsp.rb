@@ -1,13 +1,13 @@
 class Neocmakelsp < Formula
   desc "Another cmake lsp"
   homepage "https://neocmakelsp.github.io/"
-  url "https://github.com/neocmakelsp/neocmakelsp/archive/refs/tags/v0.12.0.tar.gz"
-  sha256 "4852cb598c984e920c9e3a36dd23804c2515b778c14ebdfc9b8a85407402e569"
+  url "https://github.com/neocmakelsp/neocmakelsp/archive/refs/tags/v0.12.1.tar.gz"
+  sha256 "165b1891e330ef17d6e31d1c03c445ff087ad781da49f97d2e669b220e51d760"
   license "MIT"
   head "https://github.com/neocmakelsp/neocmakelsp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b39548aeba6c83e8b993dd656e3a1004f148b237b5439bc9583f1e7a9dbf8d17"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "362f2f05872b0337340511662851feb0bc9d473eba48dfc4d3e7fa16db9bdb60"
   end
 
   depends_on "rust" => :build
