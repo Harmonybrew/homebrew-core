@@ -8,7 +8,7 @@ class Chardet < Formula
   license "0BSD"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "737fbddfc10b9373c28fac15520c839523c94b976f771270c8c488828d7762ab"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fda1dd35c196085bb046395af2fdf88e31a75f4ae4710226c6c629689d9659d5"
   end
 
   depends_on "python@3.15"
