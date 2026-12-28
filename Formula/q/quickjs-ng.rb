@@ -1,13 +1,13 @@
 class QuickjsNg < Formula
   desc "QuickJS, the Next Generation: a mighty JavaScript engine"
   homepage "https://quickjs-ng.github.io/quickjs/"
-  url "https://github.com/quickjs-ng/quickjs/archive/refs/tags/v0.18.0.tar.gz"
-  sha256 "28bcd89aa3683fd2a946537e5ce3f11cc46b5cbf3383c7561aaef3df5ff9f1dd"
+  url "https://github.com/quickjs-ng/quickjs/archive/refs/tags/v0.19.0.tar.gz"
+  sha256 "99e20b45dc75293abad3a795957de1a5302e16bdbc707c93550aaf20c9891baf"
   license "MIT"
   head "https://github.com/quickjs-ng/quickjs.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0d37082e790928d0c8f45054ec46fd8d0aaff520a4175d7daab96a2e9e96624"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "777301b17bb94bc64c23a4e61f908ffdfa7b86f072ac477cb3dc3f75f33d652e"
   end
 
   depends_on "cmake" => :build
