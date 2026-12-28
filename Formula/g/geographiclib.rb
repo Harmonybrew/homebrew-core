@@ -12,8 +12,7 @@ class Geographiclib < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6780170ac7bd379aef5d4363190d33a11ae8c4703b8e40c6e54aca115d8d1491"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "077be332beb77812056a701ef3d52f420e1561d08361b8d135a769c897f04e54"
   end
 
   depends_on "cmake" => :build
