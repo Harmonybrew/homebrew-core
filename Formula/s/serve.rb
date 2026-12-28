@@ -7,8 +7,7 @@ class Serve < Formula
   head "https://github.com/syntaqx/serve.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "da8ad1e2c180bec693b9c62bcb5a6e8eba4ca6cb0c5858892df46f7bafe58f0b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b83eea449ed018c330919b8664cd04cef6d28079fe4ae04a815bfe36167b6efc"
   end
 
   depends_on "go" => :build
