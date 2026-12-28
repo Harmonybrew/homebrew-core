@@ -1,13 +1,13 @@
 class Evtx < Formula
   desc "Windows XML Event Log parser"
   homepage "https://github.com/omerbenamram/evtx"
-  url "https://github.com/omerbenamram/evtx/archive/refs/tags/v0.17.0.tar.gz"
-  sha256 "5773f6a1a06e4ac196c1ff08fa2d812d4e0c998519dc01fd557885b283949bec"
+  url "https://github.com/omerbenamram/evtx/archive/refs/tags/v0.18.0.tar.gz"
+  sha256 "3e1915cc13b36ef043d71b2764fe4ce15ceb809fd20e548e18b63f62e7584023"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/omerbenamram/evtx.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6fc1e1d9ee88d5b4ad960f2e616967fa0f00193205c857a550e85e893eb10f77"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9fd93d2f72a5f36377e1eb64913e27545b2b1c5e987f4fd9a5c6bdae00a9a53c"
   end
 
   depends_on "rust" => :build
