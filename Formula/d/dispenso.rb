@@ -1,12 +1,12 @@
 class Dispenso < Formula
   desc "High-performance C++ library for parallel programming"
   homepage "https://github.com/facebookincubator/dispenso"
-  url "https://github.com/facebookincubator/dispenso/archive/refs/tags/v1.7.0.tar.gz"
-  sha256 "b79da1abfb2fe3bf51043976bb62db516da9d1b22f0415d1f80e3cb601a26a37"
+  url "https://github.com/facebookincubator/dispenso/archive/refs/tags/v1.8.0.tar.gz"
+  sha256 "06314caad6db1ff7aebb64c6435c79f6968b71b3af80d4d843c88c8536cb0fdc"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ff3094fb8ef85eb84bf9093fa9a0916f17fbdda20cac767fe6964ac044f7dc7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c560499b617486c9909d2e5b9aefacd447b8e0ee2aa58728b8cf6048f22fb34"
   end
 
   depends_on "cmake" => [:build, :test]
