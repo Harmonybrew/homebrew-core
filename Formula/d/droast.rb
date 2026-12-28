@@ -6,7 +6,7 @@ class Droast < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "164308aef26228bce622c71b13a4e8f7a29dfacbbde060005a588aa6255f3cbc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e61761ea3c28e03b4ba479bb5cc6eae793e4188d5b2688a184c4984b3a16d979"
   end
 
   depends_on "rust" => :build
