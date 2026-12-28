@@ -7,7 +7,7 @@ class CargoExpand < Formula
   head "https://github.com/dtolnay/cargo-expand.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "45e9733b1df5ecbd1538b2ee2acc63c4360f0dd049cf0b8f538a2e2a753b00c7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1c936d2a8b0e88d805b0a6feebe32ceaf06eb4b814b5c83cf1854c96feeb6ea3"
   end
 
   depends_on "rust" => :build
