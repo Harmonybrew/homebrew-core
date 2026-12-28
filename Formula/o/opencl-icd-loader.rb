@@ -1,14 +1,13 @@
 class OpenclIcdLoader < Formula
   desc "OpenCL Installable Client Driver (ICD) Loader"
   homepage "https://www.khronos.org/registry/OpenCL/"
-  url "https://github.com/KhronosGroup/OpenCL-ICD-Loader/archive/refs/tags/v2026.05.29.tar.gz"
-  sha256 "48fd0c5181db7cd046f4f731d5955694892e10998d49d09ee0d997e7e04fd939"
+  url "https://github.com/KhronosGroup/OpenCL-ICD-Loader/archive/refs/tags/v2026.12.21.tar.gz"
+  sha256 "0fa722b38637df38b38bb7298bdc3b23c24c78adcf7d0db2112f77d1675c84c1"
   license "Apache-2.0"
   head "https://github.com/KhronosGroup/OpenCL-ICD-Loader.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d197bfc975e80694d6fd44d551a6db94ed360b34ffa99d991d67f6f1b03c1b06"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "16f332c6b4033b3595dc99747f5615046272b66032cf3c6236cc6d139d002401"
   end
 
   keg_only :shadowed_by_macos, "macOS provides OpenCL.framework"
