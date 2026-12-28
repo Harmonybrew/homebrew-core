@@ -7,7 +7,7 @@ class Forgejo < Formula
   head "https://codeberg.org/forgejo/forgejo.git", branch: "forgejo"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c45eb06c6eef690b7a172081b9b5842126a6fe11ba39dcdbb9056145e63a95c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "08015698ee15cac5f5763d7aade8200b232e4925db1227bc0a1e1007dddd657c"
   end
 
   depends_on "go" => :build
