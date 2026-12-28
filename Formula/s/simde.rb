@@ -7,8 +7,7 @@ class Simde < Formula
   head "https://github.com/simd-everywhere/simde.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "03d1375a206d3590b32e92809ceb7ac6c537a8b36d2ed21c49333e5c8ce7c27b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "31e59a6bcb8a851a8cf0c71c12f83e96c8eeac5e39cd146f7e87522ec71f3a1f"
   end
 
   depends_on "meson" => :build
