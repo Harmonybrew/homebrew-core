@@ -1,13 +1,13 @@
 class Eleventy < Formula
   desc "Simpler static site generator"
   homepage "https://www.11ty.dev"
-  url "https://registry.npmjs.org/@11ty/eleventy/-/eleventy-3.1.8.tgz"
-  sha256 "c818a912a1fa65ec2337ac5bbc43dc6dfb657e343f98a1d6f227fd5c6cf7a8ba"
+  url "https://registry.npmjs.org/@11ty/eleventy/-/eleventy-3.2.0.tgz"
+  sha256 "ef0b0236ae17b461a397f5c40a14a07bfa8c6c0c94f591589d8ed4fb4fe41fea"
   license "MIT"
   head "https://github.com/11ty/eleventy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6875b7ee90767045871061ba9a534f9506c043466ded4bb830009a25fe19fa56"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ede166464b6cbfdcc985506ec484de302cc128fbce9b19159b7ed154a283ea44"
   end
 
   depends_on "node"
