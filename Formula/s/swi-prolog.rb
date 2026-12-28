@@ -12,7 +12,7 @@ class SwiProlog < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2cd9a3d6456c3f5bdbad4ce7e455b142da84014a3291a75c1be82aa7f76fb459"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0ce19b4b6232595a2f2083ee5d80f88ea3f6d1c24ea0f34619dbff8f18d2310"
   end
 
   depends_on "cmake" => :build
