@@ -1,12 +1,12 @@
 class Droast < Formula
   desc "Opinionated Dockerfile linter"
   homepage "https://ewry.net/droast-dockerfile-linter/"
-  url "https://github.com/immanuwell/dockerfile-roast/archive/refs/tags/1.9.0.tar.gz"
-  sha256 "824bc37ee1792e40db5fc524a56440c5e65975fdc62870f2f0e59a5126fe18dc"
+  url "https://github.com/immanuwell/dockerfile-roast/archive/refs/tags/1.10.0.tar.gz"
+  sha256 "78e6128f029542e5609796d1539f1a451f9ccf39fb8a5023ccc0990f91407d79"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "164308aef26228bce622c71b13a4e8f7a29dfacbbde060005a588aa6255f3cbc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e61761ea3c28e03b4ba479bb5cc6eae793e4188d5b2688a184c4984b3a16d979"
   end
 
   depends_on "rust" => :build
