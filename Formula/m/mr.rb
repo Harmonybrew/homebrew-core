@@ -7,7 +7,7 @@ class Mr < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee91b4e0f32576a29802dd06934a7e81f21d583f08643e00ae15645d0ed05c04"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4d725e92d8c676848885e7c522d9ad8a2271972f386715bd67bf0d7f5202463e"
   end
 
   # Use brewed pod2man to ensure consistent output between platforms
