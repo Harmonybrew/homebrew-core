@@ -6,8 +6,7 @@ class Recur < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5323804e60bb3166b238303fddc50475b5e6f34628c69d3c4e567ca79d061749"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2ee7f192ebb5afc5d6f1ff909aa9d26b84a04f8e63548e52e974cdfb872c831"
   end
 
   depends_on "go" => :build
