@@ -1,13 +1,12 @@
 class Recur < Formula
   desc "Retry a command with exponential backoff and jitter"
   homepage "https://github.com/dbohdan/recur"
-  url "https://github.com/dbohdan/recur/archive/refs/tags/v3.3.0.tar.gz"
-  sha256 "394fd4013755b428708d62dafb39b1f767566b3197ae85686b2bac247763ef67"
+  url "https://github.com/dbohdan/recur/archive/refs/tags/v3.4.0.tar.gz"
+  sha256 "4203dc039d860ba8597d897da5988d1d3d553f99a0428a28704e485409819719"
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5323804e60bb3166b238303fddc50475b5e6f34628c69d3c4e567ca79d061749"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2ee7f192ebb5afc5d6f1ff909aa9d26b84a04f8e63548e52e974cdfb872c831"
   end
 
   depends_on "go" => :build
