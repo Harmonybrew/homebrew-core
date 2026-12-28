@@ -15,7 +15,7 @@ class Meilisearch < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "162f6603ed81e132ba84407c2814b18742c4fab86e7552cca48a67f14d3fa80d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f9b9b13f5017eea6dd475434ed3020ac150c2697db07ac8b9f6e9f8efc2bc5f"
   end
 
   depends_on "rust" => :build
