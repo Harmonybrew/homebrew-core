@@ -1,13 +1,13 @@
 class Chainsaw < Formula
   desc "Rapidly Search and Hunt through Windows Forensic Artefacts"
   homepage "https://github.com/WithSecureLabs/chainsaw"
-  url "https://github.com/WithSecureLabs/chainsaw/archive/refs/tags/v2.18.1.tar.gz"
-  sha256 "68b9abf1037ab0460554cfc3fa1d2d79505204fa2fea2b2b0547e39d5a99603e"
+  url "https://github.com/WithSecureLabs/chainsaw/archive/refs/tags/v2.18.3.tar.gz"
+  sha256 "cdf769825e6309f6af10a0b19175c8e723ead1118c43970c0bb0af3776c20044"
   license "GPL-3.0-only"
   head "https://github.com/WithSecureLabs/chainsaw.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0e816bcd39682877264c43b8f7dd4eb64bde9391102ccb5de4c764605184bed4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2be5fcebde817aed5e12f4b4817a889bdf0abb21f6e24614b5c3b61a9c18bd9"
   end
 
   depends_on "rust" => :build
