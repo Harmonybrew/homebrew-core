@@ -7,7 +7,7 @@ class OsctrlCli < Formula
   head "https://github.com/jmpsec/osctrl.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e33ddb03c75b9895033fc6fea10e8e701536dd61f2594d52ca013579120a847"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ee5800f340ffe70a4d0805bef9318b75f893675ef24922f06baf5a6bdbefc01"
   end
 
   depends_on "go" => :build
