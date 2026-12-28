@@ -7,7 +7,7 @@ class Sdns < Formula
   head "https://github.com/semihalev/sdns.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6f91be44e99df2fb16f690427d591c2026498b4850818ad27a598f9862f00aa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0641a3ff4b48ca62dccd4425d7b7c4445e984ced0b417771fe1f29afb3e5a81c"
   end
 
   depends_on "go" => :build
