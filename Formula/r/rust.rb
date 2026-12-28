@@ -99,7 +99,7 @@ class Rust < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0459bddad157f17e536cde13652cba1a40b7c31324a6972952408616e2fa31a3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa364d48c932d8df30e104fcf7889f349a2e192eb047f2d2790f997bca595808"
   end
 
   if OS.ohos?
