@@ -1,14 +1,14 @@
 class Libplist < Formula
   desc "Library for Apple Binary- and XML-Property Lists"
   homepage "https://libimobiledevice.org/"
-  url "https://github.com/libimobiledevice/libplist/releases/download/2.8.1/libplist-2.8.1.tar.bz2"
-  sha256 "2a1792e5820e1657c173735fde75baeebd6dd967d2ac47be1e3891ddc64ebefa"
+  url "https://github.com/libimobiledevice/libplist/releases/download/2.9.1/libplist-2.9.1.tar.bz2"
+  sha256 "6ce6f44bcf2127399c3613ecdb79691f3ec71692ce8e8938f1bee9420b8bd355"
   license "LGPL-2.1-or-later"
   compatibility_version 2
   head "https://github.com/libimobiledevice/libplist.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "50930945038f6ebc410c4bba9e89fd314c897aa5a15ce4e9ea9898e7b73f0cb5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9562c5033f650bc4a63397dfef71d560182bf119f153975a328eb978a7a3f717"
   end
 
   depends_on "autoconf" => :build
