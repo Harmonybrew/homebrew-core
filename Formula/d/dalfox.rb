@@ -1,13 +1,13 @@
 class Dalfox < Formula
   desc "XSS scanner and utility focused on automation"
   homepage "https://dalfox.hahwul.com"
-  url "https://github.com/hahwul/dalfox/archive/refs/tags/v3.3.0.tar.gz"
-  sha256 "9613d8266b7fa7348829590caed0af567ba7cd0137075add913d8037066dd9dd"
+  url "https://github.com/hahwul/dalfox/archive/refs/tags/v3.4.0.tar.gz"
+  sha256 "52403695812c933e4f266e18fe41a76ff587ad8d432a5d893abbd8d8242d8fcd"
   license "MIT"
   head "https://github.com/hahwul/dalfox.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "64e29d1f5e3252cc695538524d7be2ae8f9a2168892cfcd05ada55cd45b5137a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e7ea12fe018a1df44d229ad6cf1a98950eb3d4c2ece139c92f193ab36f193b9"
   end
 
   depends_on "rust" => :build
