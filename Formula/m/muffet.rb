@@ -7,7 +7,7 @@ class Muffet < Formula
   head "https://github.com/raviqqe/muffet.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c6ee806cfd56d60a6aa6dc36eb51216468215ff163544cdcef6da4d7a2776dd2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "12d1b22c8976bd457e9b3e2d062a84f1ba6528265463e26d90b131161e5a6f87"
   end
 
   depends_on "go" => :build
