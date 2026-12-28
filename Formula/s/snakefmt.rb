@@ -3,13 +3,13 @@ class Snakefmt < Formula
 
   desc "Snakemake code formatter"
   homepage "https://github.com/snakemake/snakefmt/"
-  url "https://files.pythonhosted.org/packages/de/31/f1dc8274909a0b83a348df09996a3661cb82f2e6d3a8167b515c00632ae0/snakefmt-2.1.1.tar.gz"
-  sha256 "f620cc535c4b2f95a133940f4b0c94247d3df38a29dac332367b53430d7e3181"
+  url "https://files.pythonhosted.org/packages/21/a1/2cc3d786de034da1070cfdb38e80ef0d408119796185c264a88fab8bd0ac/snakefmt-2.1.2.tar.gz"
+  sha256 "aecc7261f03ef765f212d70c16a3568efed251f72373dd693fd31528e5178f47"
   license "MIT"
   head "https://github.com/snakemake/snakefmt.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "423bb7dfa4a302a0de614639cadee95ccf3e76ad7416e59af66b5032985194bd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "31216c53eaadc3fa77da11ff5ba26958e4727224a9c9aab797ceb273fb761b7e"
   end
 
   depends_on "rust" => :build # pytokens -> mypy -> ast-serialize
