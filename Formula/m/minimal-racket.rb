@@ -15,7 +15,7 @@ class MinimalRacket < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a4a0c97e67b936dd9b6c2a0258f025bc09130d8b6ecfa4fa04062ca081a0a2f5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e226a018f7501aaa23ae849cb88f5e80b6134a16db1303451812715cf58b40f"
   end
 
   depends_on "openssl@4"
