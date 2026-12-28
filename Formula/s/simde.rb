@@ -1,14 +1,13 @@
 class Simde < Formula
   desc "Implementations of SIMD intrinsics for systems which don't natively support them"
   homepage "https://simd-everywhere.github.io/blog/"
-  url "https://github.com/simd-everywhere/simde/archive/refs/tags/v0.8.2.tar.gz"
-  sha256 "ed2a3268658f2f2a9b5367628a85ccd4cf9516460ed8604eed369653d49b25fb"
+  url "https://github.com/simd-everywhere/simde/archive/refs/tags/v0.8.4.tar.gz"
+  sha256 "922bd25ef695f5e518418170c9b91f14255eee9216447d63bc2bb61d92d39cd0"
   license "MIT"
   head "https://github.com/simd-everywhere/simde.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "03d1375a206d3590b32e92809ceb7ac6c537a8b36d2ed21c49333e5c8ce7c27b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "31e59a6bcb8a851a8cf0c71c12f83e96c8eeac5e39cd146f7e87522ec71f3a1f"
   end
 
   depends_on "meson" => :build
