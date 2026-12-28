@@ -1,12 +1,12 @@
 class Classifier < Formula
   desc "Text classification with Bayes, LSI, kNN, Logistic Regression, and TF-IDF"
   homepage "https://rubyclassifier.com"
-  url "https://github.com/cardmagic/classifier/archive/refs/tags/v3.2.1.tar.gz"
-  sha256 "dd4e579a5a1e74ae2f5e6d802b7ab907795e8de539a38974aac3f98f859bf2a1"
+  url "https://github.com/cardmagic/classifier/archive/refs/tags/v3.3.0.tar.gz"
+  sha256 "6ec68841e4c45a3d275c76c292e70ee5bd279b649a44642a0f1de547123e58ee"
   license "LGPL-2.1-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "edd65173d7ebb2249903e0293a55e0116dc691ea08e9c0e88cdce0a222f9c4fe"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "be08df1c9a9eb38bc4187001a0724b675f497c4df64ccb0fa5a8f673398428bc"
   end
 
   depends_on "ruby"
