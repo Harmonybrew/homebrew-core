@@ -1,12 +1,12 @@
 class CloudflareWrangler < Formula
   desc "CLI tool for Cloudflare Workers"
   homepage "https://developers.cloudflare.com/workers/"
-  url "https://registry.npmjs.org/wrangler/-/wrangler-4.173.1.tgz"
-  sha256 "08cf83eeaaec70b06f878bfbd5e810c2dbff71bd126c7e012ba084f440749327"
+  url "https://registry.npmjs.org/wrangler/-/wrangler-4.177.0.tgz"
+  sha256 "bca6e7097004930c85db9fff6fbbab12dd7422564423c060a58d69a65a8ca98e"
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae995619f6c6edc07358b2e64ad18d2abf79932acaf9dd6d508cc5d52ab9f3ba"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a959e9b653e69f8901f4c08793fccbfa3d3fbaf22497221adbcb760ba1838817"
   end
 
   depends_on "node"
