@@ -11,7 +11,7 @@ class Xgboost < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b296edc3ea4a7fe8461b5f426f106f61ef90187cf97fa5a0a213652aa1d6dc35"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5498ea2cb98af07ffc9e3cd026b8560612c4f92e36a92212f3d195d5ae307354"
   end
 
   depends_on "cmake" => :build
