@@ -1,13 +1,13 @@
 class GitCredentialOauth < Formula
   desc "Git credential helper that authenticates in browser using OAuth"
   homepage "https://github.com/hickford/git-credential-oauth"
-  url "https://github.com/hickford/git-credential-oauth/archive/refs/tags/v0.18.0.tar.gz"
-  sha256 "2acf2c1c9197e179e3068e318da67ec1af26feae63d8661c930963e3a7704ba2"
+  url "https://github.com/hickford/git-credential-oauth/archive/refs/tags/v0.18.2.tar.gz"
+  sha256 "84361ecd968fe27eb06c7072416eaac4ece51f423712d06586c6c330b4d3160c"
   license "Apache-2.0"
   head "https://github.com/hickford/git-credential-oauth.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8236bbb2a3d7971434fba7bc2426295f4daa2dc0596ece6a6a85ef5986d77992"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee4c8cfde2f7e72ba20e268f48147d70dc1e7fef38defce429350ed208f682cb"
   end
 
   depends_on "go" => :build
