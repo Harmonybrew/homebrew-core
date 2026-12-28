@@ -7,8 +7,7 @@ class Nfdump < Formula
   head "https://github.com/phaag/nfdump.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a68b7d8de6fb43ae5866765c2d8a19df1372bc178327347fce510a85bb4044d3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "948bca7816a17ac425f62b69b1ac34eb1f8103452dfdaf7729881c6004c7cd71"
   end
 
   depends_on "autoconf" => :build
