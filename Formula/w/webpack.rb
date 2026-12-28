@@ -9,7 +9,7 @@ class Webpack < Formula
   head "https://github.com/webpack/webpack.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac94b5413210b06c8e216daf9b13017b0004617d88f9dbd98475349f0104dc78"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cac847af26104b775c827a7bf72ca02a9b925290290c3d8716febdd0f872895e"
   end
 
   depends_on "node"
