@@ -1,13 +1,13 @@
 class Krakend < Formula
   desc "Ultra-High performance API Gateway built in Go"
   homepage "https://www.krakend.io/"
-  url "https://github.com/krakend/krakend-ce/archive/refs/tags/v3.0.7.tar.gz"
-  sha256 "6050d17af00c2c11207eeb7ab8bc430e9c82366144d055ee590b69327b11b3a4"
+  url "https://github.com/krakend/krakend-ce/archive/refs/tags/v3.0.8.tar.gz"
+  sha256 "705094755b0715039b8b459e771377cd9c2c05656d432dbf32b902d1cfc69e95"
   license "Apache-2.0"
   head "https://github.com/krakend/krakend-ce.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d40fea6aafe9e1682a12b8e07dc109fb935d7c3504d24542862803a59fe3d28"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b8cd301cdc49fa6886b3d328d151edd5181e38c90be01ff97f55e396f82d18e2"
   end
 
   depends_on "go" => :build
