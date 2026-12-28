@@ -11,7 +11,7 @@ class DbxCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "23e00f29145542956fdb2ebc34015125c47300cbc2f17bd40beeca150604a11b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b5db201d4a42779a248dabe553abb6c17d5afe88cb8e0b8ee082100fd354d06"
   end
 
   # OHOS has no system cmake, and aws-lc-sys can only build through CMake there.
