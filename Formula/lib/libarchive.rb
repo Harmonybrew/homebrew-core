@@ -12,7 +12,7 @@ class Libarchive < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a3131bae7786c090d48472c123e5dcc59541c8b77c1b8928727ad9e9e8761d5f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe3284926332fcd5912c89cbd734b4a4359f39ea3481af0101bd14c8e05a050b"
   end
 
   keg_only :provided_by_macos
