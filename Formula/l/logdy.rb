@@ -7,7 +7,7 @@ class Logdy < Formula
   head "https://github.com/logdyhq/logdy-core.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c00bac95fbba4f2039effe6d74d89d47a80eae6cc8700a6ac1d412c21766a481"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d8bf42126d5608e3424be38c032464992a575f178419a3fcfdceb8e62ac0b230"
   end
 
   depends_on "go" => :build
