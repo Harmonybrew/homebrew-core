@@ -9,7 +9,7 @@ class Pygments < Formula
   head "https://github.com/pygments/pygments.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "55f573b85f0dc961af3a92acd4be552cf257e0c769e34320328ccb488237849d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "49f4de6891b9cbbd5aa601747d5fb72e91d08a4fd79a59aef11528e081aa97d1"
   end
 
   depends_on "python@3.15"
