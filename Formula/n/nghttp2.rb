@@ -6,7 +6,7 @@ class Nghttp2 < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "04a3c969ba435d2fc56a93904bedec36d4d85ecd6664a850d410a7e5fbaa681b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "515aeb6e28365b5836fd8dff2bf511be5f0cc9f4e0d138f554ee22af6cb99a2e"
   end
 
   head do
