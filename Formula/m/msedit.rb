@@ -6,7 +6,7 @@ class Msedit < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "163576a336460383168b065a4b237b5dbb4c54aa61a4e743f6f4baf3e6e3e425"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "132cc8de9ff34da164ba078b3fbcf90221a90b4cf63cd1aabfbad02916a5c3b5"
   end
 
   depends_on "rust" => :build
