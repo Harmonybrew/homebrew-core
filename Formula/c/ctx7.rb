@@ -6,7 +6,7 @@ class Ctx7 < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd51ada8be458b05bde313630070a5de0dac37e8318692350467ea802b974a44"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "95b286fa20101a4165db41ec99ba0a755feb89ba55c6642a7eba9db0bfffe55c"
   end
 
   depends_on "node"
