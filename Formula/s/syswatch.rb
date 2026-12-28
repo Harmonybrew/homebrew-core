@@ -7,7 +7,7 @@ class Syswatch < Formula
   head "https://github.com/matthart1983/syswatch.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4e74d833517403106938abf6801bbc85dac8feb8e0bc48d9b70dc473ac9444e1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a13a9d3998911d72973d7ca62c93cc216a16d0670d972f093830973308a5d486"
   end
 
   depends_on "rust" => :build
