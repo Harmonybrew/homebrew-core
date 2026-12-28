@@ -15,7 +15,7 @@ class Pnpm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "747182b3c9e57cefd713e644fa39b5d099047cf795cf4158e40c3491e1d971cd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "02ddd8eefff3521b37c314fd710c669e4a03f7175c2f33e2259ac29fc126bde5"
   end
 
   # OpenHarmony: aws-lc-sys in pnpm's dependency tree builds via cmake and
