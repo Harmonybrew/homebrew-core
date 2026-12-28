@@ -1,14 +1,14 @@
 class AutoconfArchive < Formula
   desc "Collection of over 500 reusable autoconf macros"
   homepage "https://savannah.gnu.org/projects/autoconf-archive/"
-  url "https://ftpmirror.gnu.org/autoconf-archive/autoconf-archive-2026.11.11.tar.xz"
-  mirror "https://ftp.gnu.org/gnu/autoconf-archive/autoconf-archive-2026.11.11.tar.xz"
-  sha256 "2c18f15e2b3bb79e09622b27391df07d8608ce9f07fbfc7c1143fa683891ab26"
+  url "https://ftpmirror.gnu.org/autoconf-archive/autoconf-archive-2026.12.26.tar.xz"
+  mirror "https://ftp.gnu.org/gnu/autoconf-archive/autoconf-archive-2026.12.26.tar.xz"
+  sha256 "82195c897bde411400d15addbf7c6df8c39237e3ae324b336f1beaf3b47349a9"
   license "GPL-3.0-or-later"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cc3b792720026c68d3f91b4040082f98ed351e72e92338e4b469ce335b9db517"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5b59f64c6bf5de06ef141bb2fae7ce8b7fe3ea73620e16bcc27ce583af840e26"
   end
 
   # autoconf-archive is useless without autoconf
