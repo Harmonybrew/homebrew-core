@@ -3,13 +3,13 @@ class Gdown < Formula
 
   desc "Google Drive Public File Downloader when Curl/Wget Fails"
   homepage "https://github.com/wkentaro/gdown"
-  url "https://files.pythonhosted.org/packages/d1/87/46ced65dc7867d4ee00f7be46eb6b2b9f96174f5e4301694d4ddb6d2fd9f/gdown-7.0.0.tar.gz"
-  sha256 "6e6d45ae0258049735a3d18c25cb1de4add9bf672e0c4bb11c53cd0cc9a270c4"
+  url "https://files.pythonhosted.org/packages/cd/0e/c79690fe50dcd123d30e135ad1c7239706d7b90eebeb3c32bf3bac15bf57/gdown-7.0.1.tar.gz"
+  sha256 "c47e37cb7dbeec4f98af17591eded9526b3b725941f726bf90df69d481e15125"
   license "MIT"
   head "https://github.com/wkentaro/gdown.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ef3e943f90c708efb09fb01224facd6243ff8d7f249d785c747552f0699ff762"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6d8858dc271c5d924fa6dd303e10d1fa490a7ab4c6b683a39a9d4e34b555b848"
   end
 
   depends_on "rust" => :build # for filelock > python-sbom-backend > uv_build > maturin
