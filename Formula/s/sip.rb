@@ -3,13 +3,13 @@ class Sip < Formula
 
   desc "Tool to create Python bindings for C and C++ libraries"
   homepage "https://python-sip.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/21/e7/8ed4c1c47bd8ebe7802578192e98f513308e9023fdc65c7d36a07aa80da2/sip-6.17.4.tar.gz"
-  sha256 "a184c7d01adc6de0bccb50278b604e1ad45c22a6c0493f2b516d8e847e6732a9"
+  url "https://files.pythonhosted.org/packages/80/b4/98f8f2542655971b9d3eaadf782e5da5363c2c1223ec923973c2f4ed1ce9/sip-6.17.5.tar.gz"
+  sha256 "e42d39775fd05784131ddf25d90da4aa327088ee7a202320337926357baa3753"
   license "BSD-2-Clause"
   head "https://github.com/Python-SIP/sip.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac17292f469e6fb755596bf083ea9b2c1df924a8356264eec737ec7490c85dd3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c8e65aa9c9d52cdb50483e64a7f84767bf755d70cd595ed11341e86c64118a2"
   end
 
   depends_on "python@3.14"
