@@ -8,7 +8,7 @@ class Picoruby < Formula
   head "https://github.com/picoruby/picoruby.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a7add761aca606c40fe473e71c8c38b1539860da56d939d617800c00e81ca6c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5d0051f72b5b14a38ccd863d68daff0f16a38e95a05b95ae7a2e1f5903138041"
   end
 
   depends_on "ruby" => :build # for numbered block parameter `_1'
