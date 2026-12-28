@@ -11,7 +11,7 @@ class Debianutils < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "df581b8da1a42dc070008b79e42ee4262db85ee0ab8374ce6610701c0edaca99"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c40631e46f542019ee09b9daf868626d8d8c6456d74764471f23f477788ae4b1"
   end
 
   depends_on "autoconf" => :build
