@@ -7,7 +7,7 @@ class LeetcodeCli < Formula
   head "https://github.com/clearloop/leetcode-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "09959b77275bdb3f773b841dd400c36fed699cb733d2d41a8ff0e63205ae881b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "494e97a03bdd22c8ab7f4426ac203de922c32eb7b2e791bcf236f8e8bffad334"
   end
 
   depends_on "pkgconf" => :build
