@@ -14,8 +14,7 @@ class VirustotalCli < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "41efc043c27234e10c12db4aef74342b4b4420a1b1728395537686f498745b87"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4eda80433f73197bf7e0d9fa52be6a5610992fe45a9f6fab21da9f91cba081c3"
   end
 
   depends_on "go" => :build
