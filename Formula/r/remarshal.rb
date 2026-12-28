@@ -9,7 +9,7 @@ class Remarshal < Formula
   head "https://github.com/remarshal-project/remarshal.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "314c2654ce1253d827375dfb03c4528d8585e651df8d08e1a2bbada0d7fe9fa5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "96a371156e3378defd1f26b49eba662d6c84320c8f3385a8b3c7f816f357a0d2"
   end
 
   depends_on "python@3.15"
