@@ -2,8 +2,8 @@ class Mavsdk < Formula
   desc "API and library for MAVLink compatible systems written in C++17"
   homepage "https://mavsdk.mavlink.io/main/en/index.html"
   url "https://github.com/mavlink/MAVSDK.git",
-      tag:      "v4.6.0",
-      revision: "8c7704961265a4b6d53323ff1667d888fb18a5ac"
+      tag:      "v4.7.0",
+      revision: "f58565492ef8fe1e0080e1101d40f775919204d5"
   license "BSD-3-Clause"
 
   livecheck do
@@ -12,7 +12,7 @@ class Mavsdk < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae3390e58ffd140bce52c8c78b45e023b2ab51e8743e843ac81d40e33c7adb74"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cb48684070e0d5518bf04e01b7ee7afb985f6dc707c960937722ea02faaa705e"
   end
 
   depends_on "asio" => :build
