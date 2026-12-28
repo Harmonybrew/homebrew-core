@@ -1,9 +1,9 @@
 class OathToolkit < Formula
   desc "Tools for one-time password authentication systems"
   homepage "https://oath-toolkit.codeberg.page/"
-  url "https://download.savannah.nongnu.org/releases/oath-toolkit/oath-toolkit-2.6.15.tar.gz"
-  mirror "https://download-mirror.savannah.gnu.org/releases/oath-toolkit/oath-toolkit-2.6.15.tar.gz"
-  sha256 "8ad24aa9ff13c0edf3efc2573d90e85cf8b5ce7e82c08042574c1591f9d91eaa"
+  url "https://download.savannah.nongnu.org/releases/oath-toolkit/oath-toolkit-2.6.16.tar.gz"
+  mirror "https://download-mirror.savannah.gnu.org/releases/oath-toolkit/oath-toolkit-2.6.16.tar.gz"
+  sha256 "d43ec8f97e6eb1b43bc07e0a6ae62f355c52eb2d4433f3321d7631bfb457b8f7"
   license all_of: ["GPL-3.0-or-later", "LGPL-2.1-or-later"]
 
   livecheck do
@@ -12,7 +12,7 @@ class OathToolkit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "78f839618f43791cd31d9eb3aa04aacbc49d605a768f05d57883ebe24608c143"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dcfb2d4319f44138949f51b6ff1269e8005cd6761a80b1d6f55d31bf69c22dfa"
   end
 
   head do
