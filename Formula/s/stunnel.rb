@@ -1,10 +1,9 @@
 class Stunnel < Formula
   desc "SSL tunneling program"
   homepage "https://www.stunnel.org/"
-  url "https://www.stunnel.org/downloads/stunnel-5.82.tar.gz"
-  sha256 "8e7438ccd6b3a2ab05182d0846e112a56a7f557ecdee40de07bf67820008bef7"
+  url "https://www.stunnel.org/downloads/stunnel-5.83.tar.gz"
+  sha256 "986a39247ba6531a2c5c460cd2f74beb15160e8f3ce452c37ba3622444701ff2"
   license "GPL-2.0-or-later"
-  revision 1
 
   livecheck do
     url "https://www.stunnel.org/downloads.html"
@@ -12,7 +11,7 @@ class Stunnel < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8304a0487a5887ee20017402d0c2be4c0167b788a521bdfb12e5541bd3be9323"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2321c7944ccbe3dee194a307f4806d69edfd3a6c6aa7a90ac7ce27575223f78c"
   end
 
   depends_on "openssl@4"
