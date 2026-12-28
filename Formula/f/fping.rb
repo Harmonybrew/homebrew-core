@@ -11,8 +11,7 @@ class Fping < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "001ed1aee79d66a2df77a4ef136a0f1c70f3f073c822784fbd3074ffcaedec67"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f1223c445567a0289b3a048459d1d575687565b5a7fd728469ffb3b3bf538edc"
   end
 
   head do
