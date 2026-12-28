@@ -6,7 +6,7 @@ class Merve < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d3ff912cfcb40fea3a3c921557fc3d80b5046cd4672816f12791cf042c133d6c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "07fdb03f1f04b772f9d0ac91b8a1129baff37dc2c524d67e35d309a77f92baf6"
   end
 
   depends_on "cmake" => :build
