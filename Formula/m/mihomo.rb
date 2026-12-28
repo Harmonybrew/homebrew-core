@@ -1,13 +1,13 @@
 class Mihomo < Formula
   desc "Another rule-based tunnel in Go, formerly known as ClashMeta"
   homepage "https://wiki.metacubex.one"
-  url "https://github.com/MetaCubeX/mihomo/archive/refs/tags/v1.19.35.tar.gz"
-  sha256 "e12ba99db5c0d551c32d1701e86e06827942c2e87e675570cdcffacc08fa5647"
+  url "https://github.com/MetaCubeX/mihomo/archive/refs/tags/v1.19.36.tar.gz"
+  sha256 "5aa7833cb1aa17b39131f6423da2c87180d7a7e18a556634b3339b809b00122a"
   license "GPL-3.0-or-later"
   head "https://github.com/MetaCubeX/mihomo.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7af249b0b5b378bf0c8b7c5f8fb44820f95736fe6a2c52fb6f7812b9c534690c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "853142a0d774862440afe1472c3ef3ee6c90f08cc569cc0157207a87e5b16333"
   end
 
   depends_on "go" => :build
