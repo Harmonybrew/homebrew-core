@@ -1,13 +1,13 @@
 class Tmuxinator < Formula
   desc "Manage complex tmux sessions easily"
   homepage "https://github.com/tmuxinator/tmuxinator"
-  url "https://github.com/tmuxinator/tmuxinator/archive/refs/tags/v3.4.3.tar.gz"
-  sha256 "b96f1824ac05e9f7f21cdd01415257123cf47427d1ab6d3bbdd3a3ace6b0e804"
+  url "https://github.com/tmuxinator/tmuxinator/archive/refs/tags/v3.4.4.tar.gz"
+  sha256 "4271e36b297049db248e47dfdf2fa34bb9c33815cb1a479035fa5c7e969c1b35"
   license "MIT"
   head "https://github.com/tmuxinator/tmuxinator.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b010b040654ecf125bd420bc7978f63df00d3999444e21fc809649faf4384ed3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e391d85f2fc8eecaf6daf20fbfb3cfe8e6921e8cc9568b42b9e6411eaecd7ccb"
   end
 
   depends_on "ruby"
