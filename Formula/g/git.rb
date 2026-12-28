@@ -19,7 +19,7 @@ class Git < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "155cd2b59f5d8b4f8f055f7c5b764532cd7ec01d30684134f4683695f4aaa3f8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dbd48b4982866fa4a58e97c54ac2593cd6045ea3ee6b022dc8389450944c4ea3"
   end
 
   depends_on "gettext" => :build
