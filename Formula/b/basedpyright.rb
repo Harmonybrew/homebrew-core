@@ -1,12 +1,12 @@
 class Basedpyright < Formula
   desc "Pyright fork with various improvements and built-in pylance features"
   homepage "https://docs.basedpyright.com"
-  url "https://registry.npmjs.org/basedpyright/-/basedpyright-1.40.2.tgz"
-  sha256 "5d1073a0e61a1adc6b40b2bed4489017aa5c1336aa8e6fdcb7157b9bf26f3fab"
+  url "https://registry.npmjs.org/basedpyright/-/basedpyright-1.40.3.tgz"
+  sha256 "4909b980a0b0114876f3338afcc2597376a6bf48bd46576efa6d3b51d8fcba8b"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "baf84d023f5df606dd0e83c752a8c189902ccdd6171c0c6a9aaa15f8265a6dcc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "19898403b2a9c1a9c46e8003ae366a383b568d65f1f572b9907fd5048795fcdd"
   end
 
   depends_on "node"
