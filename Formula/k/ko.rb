@@ -1,14 +1,13 @@
 class Ko < Formula
   desc "Build and deploy Go applications on Kubernetes"
   homepage "https://ko.build"
-  url "https://github.com/ko-build/ko/archive/refs/tags/v0.19.1.tar.gz"
-  sha256 "7accc1f4ad074285086573b084387bef5871872ef16e3f292d5818a99e4feeae"
+  url "https://github.com/ko-build/ko/archive/refs/tags/v0.19.2.tar.gz"
+  sha256 "fd032016f8f121f39908302e9bb5bb5e2458c894ea8eb0aa9fc1a440c3ca4eb0"
   license "Apache-2.0"
   head "https://github.com/ko-build/ko.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8fe90f843b4c91ef59b690e713693002911328fd225624866c4d365af668145d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b51813c1972fc55aaec0c5a14a109e51ce7093e7b2ae4a15d0ee194a51fc5dee"
   end
 
   depends_on "go" => :build
