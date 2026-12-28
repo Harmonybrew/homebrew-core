@@ -6,7 +6,7 @@ class Ni < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "42a3907cb89ee5845b04d64c26fd47f06af28c3add7074d1ab3efd566fc8e573"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6b5c06edce5ee7d717376761c57387f5368b58fb714a9c3b764666b6697103b7"
   end
 
   depends_on "node"
