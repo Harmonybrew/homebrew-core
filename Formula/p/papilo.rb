@@ -7,7 +7,7 @@ class Papilo < Formula
   version_scheme 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b729b4c03a244787b99bc471402ff7d7c9731cca32b18e334e0af34f803d0f16"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "011b201e2876f7ff3addf4e50212c5625d0d9b428bbdeb7f878a92a564757821"
   end
 
   depends_on "cmake" => :build
