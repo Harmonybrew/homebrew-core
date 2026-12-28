@@ -6,7 +6,7 @@ class N8nMcp < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7af0fa58727924ccc2d9ceebd642daeb856e57b5a242859d285f849a6d88eabb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "31132c00e4eb55711afa7cc4fe677282ec9e3661c11e46fbdb3e7afe010a6505"
   end
 
   depends_on "node"
