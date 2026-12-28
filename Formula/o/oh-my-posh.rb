@@ -15,7 +15,7 @@ class OhMyPosh < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "87a91601bf3d48b12629ca7c620a9d3ef133bfac4560d4bc807ec656b1bce8dd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6bcac306f630b617c692b3c59767327ed69cc422e31d7de9e9984d9749cfcf4f"
   end
 
   depends_on "go" => :build
