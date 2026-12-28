@@ -9,7 +9,7 @@ class SshAudit < Formula
   head "https://github.com/jtesta/ssh-audit.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8bb6028bd95a287d70c0497b527b1ec8568ca76a307ca92c11b9bb1e3ec86e1b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c936bdd58f84e8a6a5a382b1558dee4454c36e9a32ec74cfd5f351555c7b71cb"
   end
 
   depends_on "python@3.14"
