@@ -1,8 +1,8 @@
 class Sccache < Formula
   desc "Used as a compiler wrapper and avoids compilation when possible"
   homepage "https://github.com/mozilla/sccache"
-  url "https://github.com/mozilla/sccache/archive/refs/tags/v0.22.0.tar.gz"
-  sha256 "0ae6beb0d06d5816b2057edbb16febc497c55109859a8642b8549e2422a26d6c"
+  url "https://github.com/mozilla/sccache/archive/refs/tags/v0.23.0.tar.gz"
+  sha256 "a4c1584c65c705f4b574f05a401a5a4321e95b5e40ad690f48ca489a41f85458"
   license "Apache-2.0"
   head "https://github.com/mozilla/sccache.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Sccache < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "709e63f1483b8a5776554f0ac93baba481741ce9bdfe54323a50d1f469163a24"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d29247113cf5946e8a9eed92aea87b320d76ed056b11e368435510e7c783c94"
   end
 
   # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
