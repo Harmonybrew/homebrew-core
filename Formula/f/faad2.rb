@@ -7,7 +7,7 @@ class Faad2 < Formula
   compatibility_version 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d927c1d22af5f92ffee9125a398b7db08a14cd13616898739dd3871a383be15"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d5788fd35c61da92c2b3eface855bbba794f376fb78acfb2ac3fa3496871ab8"
   end
 
   depends_on "cmake" => :build
