@@ -12,7 +12,7 @@ class Zerolang < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "22993f19224e7bc3782b47a28fe869fba2172563a908e7aceb2e1c442c3a66d4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bdd27ad07ee9d6def8e45fb5171deebb6797d1e32023f7af95b18f1d579b3c4f"
   end
 
   depends_on "node"
