@@ -1,13 +1,13 @@
 class Libxc < Formula
   desc "Library of exchange and correlation functionals for codes"
   homepage "https://libxc.gitlab.io/"
-  url "https://gitlab.com/libxc/libxc/-/archive/7.2.1/libxc-7.2.1.tar.bz2"
-  sha256 "fc85672f1bc617152075732e64590fc5120526d726a4aa9b6b8489a341783455"
+  url "https://gitlab.com/libxc/libxc/-/archive/7.2.2/libxc-7.2.2.tar.bz2"
+  sha256 "7d9fc75332ffa9684f1fcfcaf2315086d20300fc9de49a86dcc4766dea158d1c"
   license "MPL-2.0"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9d2f963427c02feb3239ea043afc3372f048bb8228cba67331c85705d10bf9c7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cce21815c7e1b5fb5ae40cc2a05d8f46f2366b4f5859a9e64e5e9e786a4ee5cc"
   end
 
   depends_on "cmake" => [:build, :test]
