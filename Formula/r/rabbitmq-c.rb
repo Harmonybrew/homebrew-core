@@ -1,13 +1,13 @@
 class RabbitmqC < Formula
   desc "C AMQP client library for RabbitMQ"
   homepage "https://github.com/alanxz/rabbitmq-c"
-  url "https://github.com/alanxz/rabbitmq-c/archive/refs/tags/v0.18.1.tar.gz"
-  sha256 "0779bd4f00175ff2f722f9dc43b542bea3bc606ed079e7099fa8a18627c2ddc9"
+  url "https://github.com/alanxz/rabbitmq-c/archive/refs/tags/v0.18.2.tar.gz"
+  sha256 "eacc03355e911d7b03fbc7ba34a33ea8c7d7f416511cb25d580d6a0a7dcd058b"
   license "MIT"
   head "https://github.com/alanxz/rabbitmq-c.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce3a86ac3c297b86ed3c18f51873d0bd53f4538123a510d1bf29373579e25706"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "779ae328e957d495db8fce4d576c976b20281abd7a81e86b015aa7a0f45b400b"
   end
 
   depends_on "cmake" => :build
