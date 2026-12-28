@@ -1,12 +1,12 @@
 class Mago < Formula
   desc "Toolchain for PHP to help developers write better code"
   homepage "https://github.com/carthage-software/mago"
-  url "https://github.com/carthage-software/mago/releases/download/1.68.0/source-code.tar.gz"
-  sha256 "d3a0d2a3d1ac953341798657259315f15b929446cc39b89383ba10b23819f05e"
+  url "https://github.com/carthage-software/mago/releases/download/1.72.1/source-code.tar.gz"
+  sha256 "0ba112d46194981d38212e2b5397cc641877f881618d520c7846e9204e8f28b2"
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4297311a7ec0670f94de39a6742c97bb3a210e1f322847e7810445e6c1631aa"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "89264747e841a820fffd74b1ef5bacc365f287b8775af02d0e4139593a5319ae"
   end
 
   # aws-lc-sys requires CMake when building for OpenHarmony.
