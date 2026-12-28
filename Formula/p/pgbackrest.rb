@@ -1,12 +1,12 @@
 class Pgbackrest < Formula
   desc "Reliable PostgreSQL Backup & Restore"
   homepage "https://pgbackrest.org"
-  url "https://github.com/pgbackrest/pgbackrest/releases/download/release/2.60.1/pgbackrest-2.60.1.tar.gz"
-  sha256 "c6d8190fee982f0febdd2ca5ca112f83b4b0905ef9949e9cf64a46a6cc138026"
+  url "https://github.com/pgbackrest/pgbackrest/releases/download/release/2.60.2/pgbackrest-2.60.2.tar.gz"
+  sha256 "eef41e7fdafb9259fcbc5ffe7353933b25fbf8ddcafff5ad6ad8d5d1281b3857"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b9dd4164961b4a546152b023d132cf9035010737bcb2c7c2712e19e6b8ae62e3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e8a4b618ab868caba26ce90fd2ff5725b029d1e48a81a543505d3411dc6a15e3"
   end
 
   depends_on "cmake" => :build
