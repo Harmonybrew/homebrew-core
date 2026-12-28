@@ -1,12 +1,12 @@
 class Skylighting < Formula
   desc "Flexible syntax highlighter using KDE XML syntax descriptions"
   homepage "https://github.com/jgm/skylighting"
-  url "https://hackage.haskell.org/package/skylighting-0.16.1.1/skylighting-0.16.1.1.tar.gz"
-  sha256 "1c9eef4fccc9323665daf42d088d55af7f87b8fe9252757b9fd553595764659c"
+  url "https://hackage.haskell.org/package/skylighting-0.16.2/skylighting-0.16.2.tar.gz"
+  sha256 "4ae75874cf85155698291bc9a1c7d58313b08b8fecdc17109aebcd981685dd54"
   license "GPL-2.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f2291d6d52f309dfe44495a61238045b149b3c3c32df8c0ddcb0cab79836e4e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4b36f82047e858e2925278c6d46912a8662bd5256b632f7d381b120da3e9d88"
   end
 
   depends_on "cabal-install" => :build
