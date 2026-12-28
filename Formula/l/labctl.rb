@@ -6,7 +6,7 @@ class Labctl < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a210b4a8cc3dd4f984a039b8766db0aff68c6ea1f8abc1e571276c6e682bd61"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3c9ecc7d016b528adc4b4d10c008b85115d5ed69a87d09934f81c12ac578df3"
   end
 
   depends_on "go" => :build
