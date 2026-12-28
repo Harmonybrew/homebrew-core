@@ -12,7 +12,7 @@ class GoSizeAnalyzer < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2d20c53021a134d48cd48904af6209429e2e06b942238bce29fd05c62a36e065"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd03fa3f4bf062eace0dd3ecd14abb3e16790e1eb1eae27da4911fdb2ce0b54b"
   end
 
   depends_on "go" => [:build, :test]
