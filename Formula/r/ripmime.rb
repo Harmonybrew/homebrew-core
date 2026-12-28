@@ -6,7 +6,7 @@ class Ripmime < Formula
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "93426fea14cab1545fc5398f40dc7ad2113bc2c59b2491000b298f4c196adf0c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "89943499dc3f993de3af75362506f77f663ca8d1b6677309ccdd6f20887d4051"
   end
 
   def install
