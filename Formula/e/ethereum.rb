@@ -12,7 +12,7 @@ class Ethereum < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "11ca249a214cb3c452c99b447be67cd7f6c65a7b1f7096795d0a5cc753adf2b0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "31ce699866e4841ea096973484e5a0de94d40efcccc450519dd3520d2363019a"
   end
 
   depends_on "go" => :build
