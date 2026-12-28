@@ -1,8 +1,8 @@
 class Victorialogs < Formula
   desc "Open source user-friendly database for logs from VictoriaMetrics"
   homepage "https://docs.victoriametrics.com/victorialogs/"
-  url "https://github.com/VictoriaMetrics/VictoriaLogs/archive/refs/tags/v1.56.0.tar.gz"
-  sha256 "df394b204555e5d805209f9db9695c999bdaaf69cd5a60e5f5c9a94a75d660d9"
+  url "https://github.com/VictoriaMetrics/VictoriaLogs/archive/refs/tags/v1.57.0.tar.gz"
+  sha256 "fed90a0eb0fb743c4e77c377f32e33f9e8aabaa62a1aa50bb77b4797c70d97bb"
   license "Apache-2.0"
 
   # The Git tags are interspersed with higher versions like 1.118.0, so we check
@@ -14,7 +14,7 @@ class Victorialogs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2c372367688f23acbcef8a57ed9703a2bd2771c0e39c51a6de490451fa450e9c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0bac85b5637e2ce53d9be8e394588a018b845931e6d2d1ec18acedecfb9db960"
   end
 
   depends_on "go" => :build
