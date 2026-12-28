@@ -12,7 +12,7 @@ class DoviTool < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a0ab3dc153dedcc0aad949439dc975890661dd24b8783739ffa9c13b28ff7f6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dba9a0be4d810f871f485901b201dbca9eb0e23fd5dfb17d863fa812f09f9ac2"
   end
 
   depends_on "cargo-c" => :build
