@@ -1,12 +1,12 @@
 class Msedit < Formula
   desc "Simple text editor with clickable interface"
   homepage "https://github.com/microsoft/edit"
-  url "https://github.com/microsoft/edit/archive/refs/tags/v2.0.0.tar.gz"
-  sha256 "f35da309c5f3d92b10e5c4b2267e4d5e29d809b2aa460e80326b11f7feba72a5"
+  url "https://github.com/microsoft/edit/archive/refs/tags/v2.1.0.tar.gz"
+  sha256 "fc67be6f84c0fbc864610195ed8c96f806cc47836edfd0e1205a743fc7ecbd3c"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "163576a336460383168b065a4b237b5dbb4c54aa61a4e743f6f4baf3e6e3e425"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "132cc8de9ff34da164ba078b3fbcf90221a90b4cf63cd1aabfbad02916a5c3b5"
   end
 
   depends_on "rust" => :build
