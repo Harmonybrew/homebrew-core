@@ -1,13 +1,13 @@
 class GoCamo < Formula
   desc "Secure image proxy server"
   homepage "https://github.com/cactus/go-camo"
-  url "https://github.com/cactus/go-camo/archive/refs/tags/v3.1.tar.gz"
-  sha256 "255081875bd70918a8f9a72ab6ea06a047cf5fb2eef8618c5c12a259787616bf"
+  url "https://github.com/cactus/go-camo/archive/refs/tags/v3.4.tar.gz"
+  sha256 "cb910c815644e6e2ecaba86543d16b74135ade9a9c65721931acfc7b03992bba"
   license "MIT"
   head "https://github.com/cactus/go-camo.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f3999c9782881a9b0e233b02d902fb1a289136e16deba36a654c53eb1178153"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a6aae698dd60387b50eecb86c9a76d05b161413c131ab982813060efc2290cd"
   end
 
   depends_on "go" => :build
