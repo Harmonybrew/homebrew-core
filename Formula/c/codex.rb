@@ -11,7 +11,7 @@ class Codex < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "59f2e9c9ec9f4856da112e5908f31c2db25641a4451dc0a280240042e7987e83"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7782a93d017c02e51e30da818d76fa7ae2e708b88703e700db8f8f128878e8f6"
   end
 
   depends_on "cmake" => :build
