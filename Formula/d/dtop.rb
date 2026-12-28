@@ -7,7 +7,7 @@ class Dtop < Formula
   head "https://github.com/amir20/dtop.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6c8d102ce3ea03d8c54785d81dc1c94fcfb0b7ae018fa3ef44e3366c7befbfc7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba12a84719a69c44970a8d83b4dce9ff85f1316e42d66c406cc77d09cc9a1597"
   end
 
   depends_on "rust" => :build
