@@ -12,7 +12,7 @@ class OathToolkit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "78f839618f43791cd31d9eb3aa04aacbc49d605a768f05d57883ebe24608c143"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dcfb2d4319f44138949f51b6ff1269e8005cd6761a80b1d6f55d31bf69c22dfa"
   end
 
   head do
