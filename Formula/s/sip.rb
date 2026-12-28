@@ -9,7 +9,7 @@ class Sip < Formula
   head "https://github.com/Python-SIP/sip.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ac17292f469e6fb755596bf083ea9b2c1df924a8356264eec737ec7490c85dd3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c8e65aa9c9d52cdb50483e64a7f84767bf755d70cd595ed11341e86c64118a2"
   end
 
   depends_on "python@3.14"
