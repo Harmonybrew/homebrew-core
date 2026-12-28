@@ -6,7 +6,7 @@ class InotifyTools < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ee0d6117627909593003b6e01d64c4d8aeb0cf6cef9a28c58fa1514decddf85"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "97970893edc10a5a92030629d7cd766ef7f7ce7ef52ea074f754f12ae15e931e"
   end
 
   depends_on "rust" => :build
