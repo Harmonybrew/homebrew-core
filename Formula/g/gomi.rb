@@ -1,13 +1,13 @@
 class Gomi < Formula
   desc "Functions like rm but with the ability to restore files"
   homepage "https://gomi.dev"
-  url "https://github.com/babarot/gomi/archive/refs/tags/v1.14.1.tar.gz"
-  sha256 "c93afd2aaf191d332a0c57da5503b37f36907c805716718071b3b1fcf15263ca"
+  url "https://github.com/babarot/gomi/archive/refs/tags/v1.14.2.tar.gz"
+  sha256 "3a87d46ee83b878dbeb3a2e0ab4be1fccdf795b27abb215ecce4b2eb67af1e23"
   license "MIT"
   head "https://github.com/babarot/gomi.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ed0b72fe754df81bb06b60f7a9a67436346d15fdf4ac067b3ab976ce4f755b36"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c62e29957a7ec69ea0cabe6aadeae92eb51a23680ecd6e01d6356292ae44d122"
   end
 
   depends_on "go" => :build
