@@ -7,7 +7,7 @@ class RabbitmqC < Formula
   head "https://github.com/alanxz/rabbitmq-c.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ce3a86ac3c297b86ed3c18f51873d0bd53f4538123a510d1bf29373579e25706"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "779ae328e957d495db8fce4d576c976b20281abd7a81e86b015aa7a0f45b400b"
   end
 
   depends_on "cmake" => :build
