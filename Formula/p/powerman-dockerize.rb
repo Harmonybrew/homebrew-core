@@ -7,7 +7,7 @@ class PowermanDockerize < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0f4b1d375adc62dd82305d96572042ac468818f8a32ccdfb16540aae96ebccb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b13377004dd9b78ea05f3bf9e62e6fb053edb770a8994cbffc8959b3434e0565"
   end
 
   depends_on "go" => :build
