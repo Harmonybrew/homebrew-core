@@ -7,8 +7,7 @@ class OpenclIcdLoader < Formula
   head "https://github.com/KhronosGroup/OpenCL-ICD-Loader.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d197bfc975e80694d6fd44d551a6db94ed360b34ffa99d991d67f6f1b03c1b06"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "16f332c6b4033b3595dc99747f5615046272b66032cf3c6236cc6d139d002401"
   end
 
   keg_only :shadowed_by_macos, "macOS provides OpenCL.framework"
