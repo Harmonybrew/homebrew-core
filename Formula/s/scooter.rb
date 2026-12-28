@@ -6,7 +6,7 @@ class Scooter < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b14a3162bd43913a2693be2e0b3aef4376de36d525b7f2ff33eb709342c72f7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7337be0fbb4e0d3884a7c3951bf7eaeb413b141253dd81d3e38c3414c9156584"
   end
 
   depends_on "rust" => :build
