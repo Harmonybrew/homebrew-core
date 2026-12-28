@@ -1,13 +1,13 @@
 class Tbb < Formula
   desc "Rich and complete approach to parallelism in C++"
   homepage "https://uxlfoundation.github.io/oneTBB/"
-  url "https://github.com/uxlfoundation/oneTBB/archive/refs/tags/v2023.2.0.tar.gz"
-  sha256 "80cb62e62defeee67ea1885a6f72d97ac81404f8fde9cded62fb51524808a30c"
+  url "https://github.com/uxlfoundation/oneTBB/archive/refs/tags/v2023.3.0.tar.gz"
+  sha256 "f2d7d19d8ae965723bf28d39325c29b1eee4c2f7529adbd8a5853017014e0c20"
   license "Apache-2.0"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e455c89d4c0648f05036bd1e106628c62ba362fa3af56b1302fdfbff3593932d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1cd56eaa2263caa4199185157ef512d0061a94c7c3373a7b1d7e3866da56644a"
   end
 
   depends_on "cmake" => :build
