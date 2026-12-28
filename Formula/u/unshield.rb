@@ -1,14 +1,13 @@
 class Unshield < Formula
   desc "Extract files from InstallShield cabinet files"
   homepage "https://github.com/twogood/unshield"
-  url "https://github.com/twogood/unshield/archive/refs/tags/1.6.2.tar.gz"
-  sha256 "a937ef596ad94d16e7ed2c8553ad7be305798dcdcfd65ae60210b1e54ab51a2f"
+  url "https://github.com/twogood/unshield/archive/refs/tags/1.7.0.tar.gz"
+  sha256 "50add1dd2a8889ff14fd56c2669e3ae3c7e51a10be64dfd086f375eae20600d2"
   license "MIT"
   head "https://github.com/twogood/unshield.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5e3a90394ff215bc542a3dff347dcd458e5a27837696170205878078a61f8f67"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "97d666bcc15913eef69870fd5dc31cf44294892035fbed077490cdb8301f46fe"
   end
 
   depends_on "cmake" => :build
