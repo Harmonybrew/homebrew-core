@@ -6,7 +6,7 @@ class Ucloud < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd8a6869e9f4b6c0e4be9abc52cc964c7bcabbecd990887f5d40de7ee0b51d30"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4a49f1b3b0db84dd9b8ef097c990e3c1da2b3a5ae00c757b694ee7c3939868b"
   end
 
   depends_on "go" => :build
