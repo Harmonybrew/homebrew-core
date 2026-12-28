@@ -11,7 +11,7 @@ class Soplex < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a3794de8baaaf9630deb6c4f7bb7b3ceb91d90714a3ff3a9cf2895444f01c30"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d57588bc6a53f1415b1aa5b2d1f8b43a9c7ef65ce510d9b0b44b2217011f4f95"
   end
 
   depends_on "cmake" => :build
