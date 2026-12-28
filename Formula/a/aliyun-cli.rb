@@ -12,7 +12,7 @@ class AliyunCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e18af96846f71ed3559deab6b91c5a9a331eed2878303c894de52040a34c8587"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa2042723396d9b0b7eb4c679b321c87fd8b2533b57f2deabb1080381f87a6ed"
   end
 
   depends_on "go" => :build
