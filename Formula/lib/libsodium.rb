@@ -12,7 +12,7 @@ class Libsodium < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "91578ccc2b8ed232ef7287d3f6a0dc5b529ff96f439553e7074370b58642c61f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2623e9eab0b5257ed038ec9e0d29e54b2d0a2ada52c1b9c8f4643c9705d60453"
   end
 
   head do
