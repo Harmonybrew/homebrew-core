@@ -7,7 +7,7 @@ class Mbpoll < Formula
   head "https://github.com/epsilonrt/mbpoll.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f471aedee04fe08a44b1b59134a268039aa1dea521e412e88235e610f044b8fd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "87475b971dfff58d4662abbf86cc4547870d106a24f2dab694fc61e8a5864ed8"
   end
 
   depends_on "cmake" => :build
