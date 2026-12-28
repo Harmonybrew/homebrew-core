@@ -6,7 +6,7 @@ class Youplot < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "13c64a3bd894ca42f7574f40a9bb86d8c6b7beb5faeff9f1f826fc1ef4752495"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "837edfa9baa090f740dd6bbf996598f080725a3dd5a400ce7e4dc9d5a765f730"
   end
 
   depends_on "ruby"
