@@ -1,13 +1,13 @@
 class Ghorg < Formula
   desc "Quickly clone an entire org's or user's repositories into one directory"
   homepage "https://github.com/gabrie30/ghorg"
-  url "https://github.com/gabrie30/ghorg/archive/refs/tags/v1.11.18.tar.gz"
-  sha256 "1828028e4a8b3234038a2de4e2eccecf57a27a02eb0112a90eb16bbca9954ecd"
+  url "https://github.com/gabrie30/ghorg/archive/refs/tags/v1.11.19.tar.gz"
+  sha256 "80b561caf21e29f780756fa8c79800740c9fe0a2f4e8345cc0538ca2a8dfc725"
   license "Apache-2.0"
   head "https://github.com/gabrie30/ghorg.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1bf0d3879be6cd38fd382239929c773ad80391c71cefad8f2b7886605b30dbd8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3d9405a443dd26e0082143a95030ab19424f1cce89b4283e2fdb4c8b1869eb1"
   end
 
   depends_on "go" => :build
