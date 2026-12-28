@@ -6,7 +6,7 @@ class Netwatch < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "af2ec437e1d3ccb31bbcdf7019ee87ba1d00d2a675a916e23612e621ceb18e26"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b346cb020ab30c55e5a64b05398604a7f67d73fbe1b4116aa5d3124b493eda00"
   end
 
   depends_on "rust" => :build
