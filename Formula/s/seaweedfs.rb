@@ -13,7 +13,7 @@ class Seaweedfs < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "920395ef784e344aa03ec1594247237c2cc0d7be1e48cd2392b46f94061b540b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dd37c6145c454e603fd62fcb7315f26fb90b11367e226a734bd6442f313fabef"
   end
 
   depends_on "go" => :build
