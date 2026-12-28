@@ -7,8 +7,7 @@ class Liblcf < Formula
   head "https://github.com/EasyRPG/liblcf.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c64c18114eba8fe8be2e2e4463feea55d7ddbc3a5c45f5264231b2e747787df4"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dca7c26e16f163c371303cd693c5066e194c0054ff17fae0364d9215b37e59b2"
   end
 
   depends_on "cmake" => :build
