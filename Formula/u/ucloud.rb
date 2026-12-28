@@ -1,12 +1,12 @@
 class Ucloud < Formula
   desc "Official tool for managing UCloud services"
   homepage "https://www.ucloud.cn"
-  url "https://github.com/ucloud/ucloud-cli/archive/refs/tags/v0.3.11.tar.gz"
-  sha256 "9dd905eeb073ae5724a97949ddf4efc3c4d77d8a5fc1df89812f6d5553582220"
+  url "https://github.com/ucloud/ucloud-cli/archive/refs/tags/v0.3.12.tar.gz"
+  sha256 "ea9c7f9d21a31e553b27e3846a1bff48a8ba93bf1c036ffecec7900977a5f2c4"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bd8a6869e9f4b6c0e4be9abc52cc964c7bcabbecd990887f5d40de7ee0b51d30"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4a49f1b3b0db84dd9b8ef097c990e3c1da2b3a5ae00c757b694ee7c3939868b"
   end
 
   depends_on "go" => :build
