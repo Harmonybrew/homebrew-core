@@ -6,7 +6,7 @@ class Genext2fs < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0106aa4c6423f53b8c9f641ff87361674352c0ef973ac1c03907e0927e8de8cf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "352cffc5e12443c54cb7ec0c5dba8b8337ec4676c2ba4d56a40e15542c198ed6"
   end
 
   depends_on "autoconf" => :build
