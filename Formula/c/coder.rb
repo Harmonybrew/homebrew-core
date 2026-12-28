@@ -1,8 +1,8 @@
 class Coder < Formula
   desc "Tool for provisioning self-hosted development environments with Terraform"
   homepage "https://coder.com"
-  url "https://github.com/coder/coder/archive/refs/tags/v2.39.7.tar.gz"
-  sha256 "102911881c5fbbc2cef101e6f00feb37df4daf69e97d6bc0491922a24ae5e120"
+  url "https://github.com/coder/coder/archive/refs/tags/v2.39.9.tar.gz"
+  sha256 "85b245048aaa3999726b6ce6675c78210c1ffd7d191eae01469fae1c803f517e"
   license "AGPL-3.0-only"
   head "https://github.com/coder/coder.git", branch: "main"
 
@@ -15,7 +15,7 @@ class Coder < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f45a410894afcf618c6e0740817b5a9cbe365a73a0af7f6f705e9fffc0d7f1e5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "490e28c933c9e8dc4556ce2e6f87d44487ce74b5dd10ea805c39f57e0174e81f"
   end
 
   # TODO: unpin go@1.26 when coder supports go 1.27
