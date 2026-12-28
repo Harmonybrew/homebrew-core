@@ -1,12 +1,12 @@
 class Valijson < Formula
   desc "Header-only C++ library for JSON Schema validation"
   homepage "https://github.com/tristanpenman/valijson"
-  url "https://github.com/tristanpenman/valijson/archive/refs/tags/v1.1.5.tar.gz"
-  sha256 "49019c677d7290d8ba9c3f3978a76a96f5325dbd4a637de8a5a825a8c92c7ecb"
+  url "https://github.com/tristanpenman/valijson/archive/refs/tags/v1.1.6.tar.gz"
+  sha256 "9e1c810dff99fb856a1355ba01e827e14598a2faf058335de6b528060ba93e2c"
   license "BSD-2-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6a00161084dcfb596308bffa6850c5605937bdd705ded005d0bd914583850532"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5c71caad096b29cf8d6b354ee5c998ce6e88da239c409d326414a011a4dac2ee"
   end
 
   depends_on "cmake" => :build
