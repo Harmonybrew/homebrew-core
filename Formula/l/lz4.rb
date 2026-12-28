@@ -14,7 +14,7 @@ class Lz4 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5bb7a9ff040cdfbff502a97e98143f45f05d6881642710c490b22afb2c1bf6a7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "639e97fc454106f810b8bf545001704435f1f046f64d9c34218edc2da3c3edf7"
   end
 
   depends_on "cmake" => :build
