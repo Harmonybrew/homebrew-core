@@ -11,7 +11,7 @@ class Rustscan < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa60732adc29e876113ff0ee9cf9f28076e046ca4f33aa1866d91cd3df61ad92"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b823a4c7fd137b07a558f477743873e984ac27cd9c2e677e2944532c3e68d2db"
   end
 
   depends_on "rust" => :build
