@@ -7,7 +7,7 @@ class ZshPatina < Formula
   head "https://github.com/michel-kraemer/zsh-patina.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c492eb1160b7f181371ddf46730199e20865d2751b2c883c8cb8723825c183ec"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3049c87e27fce25e7f7386a1ac0915b5128bed3a111078176fa8cee4441be2f5"
   end
 
   depends_on "rust" => :build
