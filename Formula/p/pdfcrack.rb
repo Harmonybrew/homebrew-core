@@ -6,7 +6,7 @@ class Pdfcrack < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aef0ec3affab32610c91eb419603fde355537cf73440db24c9436c395e07722b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "457c584a204028cb6b8d95102004aa66386a73ab7c5c8f8a346b635bc41a3838"
   end
 
   def install
