@@ -1,13 +1,13 @@
 class Forgejo < Formula
   desc "Self-hosted lightweight software forge"
   homepage "https://forgejo.org/"
-  url "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.4/forgejo-src-17.0.4.tar.gz"
-  sha256 "b9161e550ac0e361e318f76381d98c53cc42a051e88d64a5a3e11be805eee78c"
+  url "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.5/forgejo-src-17.0.5.tar.gz"
+  sha256 "aa6c032454423cd4d462b5e76ad019903ba0c8ef0beee242a1db1fa3df34c7aa"
   license "GPL-3.0-or-later"
   head "https://codeberg.org/forgejo/forgejo.git", branch: "forgejo"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3c45eb06c6eef690b7a172081b9b5842126a6fe11ba39dcdbb9056145e63a95c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "08015698ee15cac5f5763d7aade8200b232e4925db1227bc0a1e1007dddd657c"
   end
 
   depends_on "go" => :build
