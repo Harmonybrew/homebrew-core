@@ -15,7 +15,7 @@ class RattlerBuild < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a799a1e0a9d0c57a13939aa7b020ebf94891c8552cb734c52774abb0217f9c2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e64077cfcc832793aab6de2bcf257d380bc69bdd1500fea86f1e3d57d0c76de"
   end
 
   depends_on "cmake" => :build if OS.ohos?
