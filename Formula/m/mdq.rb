@@ -7,8 +7,7 @@ class Mdq < Formula
   head "https://github.com/yshavit/mdq.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "faab7885aee362d4882d7dbb8817d4948ddb7afd3d7c239709ed86535d8e46d9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "793bf30174ade6739aa7ba80793c13983d5b327e9d013fbb5239438181940e8f"
   end
 
   depends_on "rust" => :build
