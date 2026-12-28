@@ -2,12 +2,12 @@ class PowermanDockerize < Formula
   desc "Utility to simplify running applications in docker containers"
   homepage "https://github.com/powerman/dockerize"
   url "https://github.com/powerman/dockerize.git",
-      tag:      "v0.25.5",
-      revision: "85566411b5b02bc4d59582a883db01f08eb7860e"
+      tag:      "v0.25.6",
+      revision: "d1d669b1eb1d46d3af97b53b329fe3463aa9b9d2"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0f4b1d375adc62dd82305d96572042ac468818f8a32ccdfb16540aae96ebccb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b13377004dd9b78ea05f3bf9e62e6fb053edb770a8994cbffc8959b3434e0565"
   end
 
   depends_on "go" => :build
