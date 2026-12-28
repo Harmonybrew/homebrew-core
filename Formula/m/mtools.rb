@@ -7,7 +7,7 @@ class Mtools < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "077b573dbe769c0bab7663882f3ef82d6d7d750d71c652eaa1bd691f17659b79"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6bcc159095955cc5d55541a8305e4713f027ce8cc2b2c74baf1d15e5bfa4ce22"
   end
 
   conflicts_with "mcat", because: "both install `mcat` binaries"
