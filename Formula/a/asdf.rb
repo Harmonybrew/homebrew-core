@@ -12,8 +12,7 @@ class Asdf < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d78a75bcaba4ceb21bf4b83400382aa7b129dc8ed48633c9e8561bfe64a6aa94"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e0fbe9795f3b1a2baf57eb196aa83973b3b97425e9bc39a3e77be5023b00ede0"
   end
 
   depends_on "go" => :build
