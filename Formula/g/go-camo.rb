@@ -7,7 +7,7 @@ class GoCamo < Formula
   head "https://github.com/cactus/go-camo.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0f3999c9782881a9b0e233b02d902fb1a289136e16deba36a654c53eb1178153"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a6aae698dd60387b50eecb86c9a76d05b161413c131ab982813060efc2290cd"
   end
 
   depends_on "go" => :build
