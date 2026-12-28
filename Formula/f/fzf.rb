@@ -8,7 +8,7 @@ class Fzf < Formula
   head "https://github.com/junegunn/fzf.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8dc9ad913f632fd595e74a3b22a6a1869a90782762c597ed300315a0872d40da"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8fb34f32a2c1bb9bc9ddf8c17ff2630cf7062808da37c857db2356b8363b554f"
   end
 
   depends_on "go" => :build
