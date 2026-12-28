@@ -6,7 +6,7 @@ class Spark < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fcc00276710dbde68414fdb3bcd2d1f8ae229ab2077e6b0581c34bd3758516a6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c15a04f02779d561baafb487d448982d1b84da4891402e845f534079ecd7dc41"
   end
 
   def install
