@@ -12,7 +12,7 @@ class Rgbds < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0c32dd12bece767ab88ab7dbeaaa8f3a49de8c98a1f7cc9b650c6cbbf60ad84b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f44620f9c2289ebfb42acd27eb9afe70991ccd572aa93044e5d3f0c456757034"
   end
 
   depends_on "bison" => :build
