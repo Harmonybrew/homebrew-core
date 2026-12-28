@@ -1,13 +1,13 @@
 class Auth0 < Formula
   desc "Build, manage and test your Auth0 integrations from the command-line"
   homepage "https://auth0.github.io/auth0-cli"
-  url "https://github.com/auth0/auth0-cli/archive/refs/tags/v1.41.0.tar.gz"
-  sha256 "40cd6fdd7008bac1b2987cd126513f976b8a51edcf3a24d09be32dd263e81ead"
+  url "https://github.com/auth0/auth0-cli/archive/refs/tags/v1.42.0.tar.gz"
+  sha256 "5f09fc60182116b735ecf6428541ccb8d1f3bdf5840fb6dbe87438c1245dee98"
   license "MIT"
   head "https://github.com/auth0/auth0-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3ac7f5325c390337bb2e81b7ec04c7d947064ecca58376ac5a4e540b6640cd49"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "38c8bfca5b7afd7ee6e8c162b33c37bf03c4ec5e56f91fbc18423b9221198eb1"
   end
 
   depends_on "go" => :build
