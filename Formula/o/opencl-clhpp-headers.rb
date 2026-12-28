@@ -1,14 +1,13 @@
 class OpenclClhppHeaders < Formula
   desc "C++ language header files for the OpenCL API"
   homepage "https://www.khronos.org/registry/OpenCL/"
-  url "https://github.com/KhronosGroup/OpenCL-CLHPP/archive/refs/tags/v2026.05.29.tar.gz"
-  sha256 "fafb4fd202d113992c009d46e6358e70076167e62a5baeb377fe813033a2655e"
+  url "https://github.com/KhronosGroup/OpenCL-CLHPP/archive/refs/tags/v2026.12.21.tar.gz"
+  sha256 "188f7dce0c5d1392252a50eb49ab878852a367029c0d78af4129c99584b19a5c"
   license "Apache-2.0"
   head "https://github.com/KhronosGroup/OpenCL-CLHPP.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "26c3bf73d0fc9fd1c41a7b1a79149d0265caa3361277260b27c70182e156a4fd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c434c84dcdab0de4103ad3f724f61464811aed1458d74db2f618acbfc4f1b3c8"
   end
 
   keg_only :shadowed_by_macos, "macOS provides OpenCL.framework"
