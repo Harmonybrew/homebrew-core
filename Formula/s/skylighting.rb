@@ -6,7 +6,7 @@ class Skylighting < Formula
   license "GPL-2.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2f2291d6d52f309dfe44495a61238045b149b3c3c32df8c0ddcb0cab79836e4e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c4b36f82047e858e2925278c6d46912a8662bd5256b632f7d381b120da3e9d88"
   end
 
   depends_on "cabal-install" => :build
