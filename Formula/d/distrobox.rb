@@ -1,13 +1,13 @@
 class Distrobox < Formula
   desc "Use any Linux distribution inside your terminal"
   homepage "https://distrobox.privatedns.org/"
-  url "https://github.com/89luca89/distrobox/archive/refs/tags/1.8.2.6.tar.gz"
-  sha256 "693c85f44720f9c2be8691141eaa1dc2773ee37e63ae02fff8b838dcf54c413e"
+  url "https://github.com/89luca89/distrobox/archive/refs/tags/2.0.0.tar.gz"
+  sha256 "8961851ab75f760dd64486f474d192758922ba6087bc3abf57b6cc7e356fd75a"
   license "GPL-3.0-only"
   head "https://github.com/89luca89/distrobox.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f2589150a34f86a35a33f8c904841b15fca49e2aa7dd1f35177ce94497222b63"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "cfa103b1e4be9cea8328b44827d3ee785d7610a1ec877f54dcc6f0f5d7d02ef3"
   end
 
   depends_on :linux
