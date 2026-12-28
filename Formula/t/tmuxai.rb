@@ -1,12 +1,12 @@
 class Tmuxai < Formula
   desc "AI-powered, non-intrusive terminal assistant"
   homepage "https://tmuxai.dev/"
-  url "https://github.com/BoringDystopiaDevelopment/tmuxai/archive/refs/tags/v2.6.0.tar.gz"
-  sha256 "324dfd4e55fcddb50d38fab3237d69bc618527c6f67e05426adc3ac3eaeedc45"
+  url "https://github.com/BoringDystopiaDevelopment/tmuxai/archive/refs/tags/v2.7.1.tar.gz"
+  sha256 "46a3a47b13adfae8eb66832e4b278e533408536e779040a4b565c67beae8583b"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8340ff1de1512f86b283f449c890db702f6b61df627d5ca29e48d019e6658615"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b65ea93b45dfd644d39be4ad50de5f091e289142bcf0591a3e0ec191d122ac65"
   end
 
   depends_on "go" => :build
