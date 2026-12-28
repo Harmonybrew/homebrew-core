@@ -7,8 +7,8 @@ class Isl < Formula
   # package detection.
   desc "Integer Set Library for the polyhedral model"
   homepage "https://libisl.sourceforge.io/"
-  url "https://libisl.sourceforge.io/isl-0.28.tar.xz"
-  sha256 "3dc31b8e1b18329e42d5dfbf84dd55e15c59b61569a2ab246f61497d9592f727"
+  url "https://libisl.sourceforge.io/isl-0.28.1.tar.xz"
+  sha256 "e8cd19c1647f98eeb331542b057507e6ed7159288ae0012781d7a481992a16ff"
   license "MIT"
 
   livecheck do
@@ -17,7 +17,7 @@ class Isl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1290acba646a81c5ec65865c7da706117697347b28844de530ad3a3de67a0b81"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c2bac75446d482b5df8a64b40fe03a0b5f15f7ce544b8528d187bd2f8d55fda"
   end
 
   head do
