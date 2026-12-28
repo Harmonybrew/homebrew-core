@@ -1,8 +1,8 @@
 class Libarchive < Formula
   desc "Multi-format archive and compression library"
   homepage "https://www.libarchive.org"
-  url "https://www.libarchive.org/downloads/libarchive-3.8.11.tar.xz"
-  sha256 "a3dc0872b1b39da34dc18ef1b944f0f11ffd37425d70ae04be679279f1cf43d2"
+  url "https://www.libarchive.org/downloads/libarchive-3.8.12.tar.xz"
+  sha256 "eee4c0cd98fd69ca77fa1d8aaca8fc5ecbb93551f3f577ab4fa81cee86faa950"
   license "BSD-2-Clause"
   compatibility_version 1
 
@@ -12,7 +12,7 @@ class Libarchive < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a3131bae7786c090d48472c123e5dcc59541c8b77c1b8928727ad9e9e8761d5f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe3284926332fcd5912c89cbd734b4a4359f39ea3481af0101bd14c8e05a050b"
   end
 
   keg_only :provided_by_macos
