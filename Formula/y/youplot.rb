@@ -1,12 +1,12 @@
 class Youplot < Formula
   desc "Command-line tool that draw plots on the terminal"
   homepage "https://github.com/red-data-tools/YouPlot/"
-  url "https://github.com/red-data-tools/YouPlot/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "2d17a58a5faf684d5df1008d373caed796a88f880dab1d36023bacae97096180"
+  url "https://github.com/red-data-tools/YouPlot/archive/refs/tags/v0.5.1.tar.gz"
+  sha256 "fc03eb077f77405d4a9a834b1f5ab526a67ab3dc57e37684a10b3a971ca21397"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "13c64a3bd894ca42f7574f40a9bb86d8c6b7beb5faeff9f1f826fc1ef4752495"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "837edfa9baa090f740dd6bbf996598f080725a3dd5a400ce7e4dc9d5a765f730"
   end
 
   depends_on "ruby"
