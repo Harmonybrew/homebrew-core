@@ -1,8 +1,8 @@
 class Bmake < Formula
   desc "Portable version of NetBSD make(1)"
   homepage "https://www.crufty.net/help/sjg/bmake.html"
-  url "https://www.crufty.net/ftp/pub/sjg/bmake-20261212.tar.gz"
-  sha256 "a28f0b96120463a00cc6760a9d7b3bda312ba7ef7bf94d745d01ede6e7477bb9"
+  url "https://www.crufty.net/ftp/pub/sjg/bmake-20261221.tar.gz"
+  sha256 "3301026c2f53ae5546d2fb6eb1edc01237c6513d30aaa61e3ba263a65ca665da"
   license "BSD-3-Clause"
 
   livecheck do
@@ -11,7 +11,7 @@ class Bmake < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c48821f89f17c8769b38d2dd804f5101fdb3e1158f7d85a5753114270445fbe7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8eab8bfb8f3ff3b9c3b5e30bdd183c246dbd875c810953cca402a39f0f0af11"
   end
 
   uses_from_macos "bc-gh" => :build
