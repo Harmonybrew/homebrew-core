@@ -7,7 +7,7 @@ class ClickhouseSqlParser < Formula
   head "https://github.com/AfterShip/clickhouse-sql-parser.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "721465478963260117b1742e046361ee928c1864544cca1898d276faa944770f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3a77b7a5aa23d1f8b37f5c42778becbdca957e7d255192b3efcb4d72ad3922e"
   end
 
   depends_on "go" => :build
