@@ -12,7 +12,7 @@ class Mysqltuner < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "352fcb0055da11f2f9ee71a2bf4f89dc6a4df4079f4c6ee7bf788b5675b01fbd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "425ac036894e4a94294b777bb8746357a641e133732b71f9c1e6e3d20de9908f"
   end
 
   def install
