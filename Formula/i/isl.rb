@@ -17,7 +17,7 @@ class Isl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1290acba646a81c5ec65865c7da706117697347b28844de530ad3a3de67a0b81"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c2bac75446d482b5df8a64b40fe03a0b5f15f7ce544b8528d187bd2f8d55fda"
   end
 
   head do
