@@ -7,7 +7,7 @@ class Gup < Formula
   head "https://github.com/nao1215/gup.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "35e30a7f711743c3dadee701defe4283f6a6cfe70f9c8e9f6d4388d6512a750b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ee2ca86aa65fb0aa6af6f428546f30af150e98c3188f23db58021a891899fbe"
   end
 
   depends_on "go"
