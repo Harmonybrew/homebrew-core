@@ -11,7 +11,7 @@ class TmuxinatorCompletion < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a89613f756efe4b2b4ddffa823527e7308d0b0420012399d071ca0e80351d286"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "aca481417324effcfc2c6614fa40b229dfa49b248ab2fd32fd32752bcc096a53"
   end
 
   def install
