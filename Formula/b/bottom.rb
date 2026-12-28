@@ -1,8 +1,8 @@
 class Bottom < Formula
   desc "Yet another cross-platform graphical process/system monitor"
   homepage "https://clementtsang.github.io/bottom/"
-  url "https://github.com/ClementTsang/bottom/archive/refs/tags/0.15.0.tar.gz"
-  sha256 "9b38fd551ef9e67bb8dc09a658e7c9594913fc5c43154f264d5b776416ad1c4d"
+  url "https://github.com/ClementTsang/bottom/archive/refs/tags/0.16.1.tar.gz"
+  sha256 "01dc61db74b9ad9d202ec8d095c6a8cb8fcdc56bdd3eef79e271d67de9a9c72f"
   license "MIT"
   head "https://github.com/ClementTsang/bottom.git", branch: "main"
 
@@ -15,7 +15,7 @@ class Bottom < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c9f9d4293e10d7ac4dd62dacd0cd3116b7b9c9d7217c455b3c85440ca76583a7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f9e8ce59ba8a634b9f4bba716139af4df6b3ee3c0e3fc88e22e33ef651e81377"
   end
 
   depends_on "rust" => :build
