@@ -1,8 +1,8 @@
 class Debianutils < Formula
   desc "Miscellaneous utilities specific to Debian"
   homepage "https://tracker.debian.org/pkg/debianutils"
-  url "https://deb.debian.org/debian/pool/main/d/debianutils/debianutils_5.24.tar.xz"
-  sha256 "bf79c301ad48e82ddb09d8c0770f6d44294ee9529ae5e54164072f7bf5c57016"
+  url "https://deb.debian.org/debian/pool/main/d/debianutils/debianutils_5.25.tar.xz"
+  sha256 "2cbabbf898d22f118ddd4afdb9b394d70ee66f3a1b2591cd7f127e4f12b0c167"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,7 +11,7 @@ class Debianutils < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "df581b8da1a42dc070008b79e42ee4262db85ee0ab8374ce6610701c0edaca99"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c40631e46f542019ee09b9daf868626d8d8c6456d74764471f23f477788ae4b1"
   end
 
   depends_on "autoconf" => :build
