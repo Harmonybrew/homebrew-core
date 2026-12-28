@@ -6,7 +6,7 @@ class CloudflareWrangler < Formula
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ae995619f6c6edc07358b2e64ad18d2abf79932acaf9dd6d508cc5d52ab9f3ba"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a959e9b653e69f8901f4c08793fccbfa3d3fbaf22497221adbcb760ba1838817"
   end
 
   depends_on "node"
