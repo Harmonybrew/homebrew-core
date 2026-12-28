@@ -1,13 +1,12 @@
 class Papeer < Formula
   desc "Convert websites into eBooks and Markdown"
   homepage "https://papeer.tech"
-  url "https://github.com/lapwat/papeer/archive/refs/tags/v0.9.1.tar.gz"
-  sha256 "102c77d982228794028d83b637a2491de10fb34314a2a9f07a363a45fd73eaea"
+  url "https://github.com/lapwat/papeer/archive/refs/tags/v0.9.3.tar.gz"
+  sha256 "a883b3dd21c86ca8efd87f4cf703277c5241f1b95d7c29325dc2d92d947b6767"
   license "GPL-3.0-only"
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f24498247a65edd8471c9f86d07711bf241c6fea3375682056581ed7bd2b8e5c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2627efde6211cd37e65d0c1319fefa00499055536030c85b59805b7bbb69773e"
   end
 
   depends_on "go" => :build
