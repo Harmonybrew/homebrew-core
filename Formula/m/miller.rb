@@ -1,13 +1,13 @@
 class Miller < Formula
   desc "Like sed, awk, cut, join & sort for name-indexed data such as CSV"
   homepage "https://github.com/johnkerl/miller"
-  url "https://github.com/johnkerl/miller/archive/refs/tags/v6.24.0.tar.gz"
-  sha256 "e9ace8bc040a8e560899867b2b7d18023e3281c9d442de6583a75130adbfd776"
+  url "https://github.com/johnkerl/miller/archive/refs/tags/v6.25.0.tar.gz"
+  sha256 "e506c39a8c89cb3225893ece9b9e249fda1177299d06b9e09d2faa3ad60fc65c"
   license "BSD-2-Clause"
   head "https://github.com/johnkerl/miller.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5690d33d7cf9956ed7d0f6d1a1a16a627e5d581320e1ce5d4e70bb05fa92210"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ed0b661e3616fc34cff9fe222bcaa9f00a75cbc5fe7af618870ab30a3555bd5"
   end
 
   depends_on "go" => :build
