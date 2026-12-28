@@ -9,7 +9,7 @@ class Conan < Formula
   head "https://github.com/conan-io/conan.git", branch: "develop2"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9e9f8927cf223a805640bb574a036da8370d338c2756f68a68bb4444e248149b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "408271ccc425859d0676a0d0bfaba75939ebca9b16d57d0d3205f5b79ef182e8"
   end
 
   depends_on "pkgconf" => :build
