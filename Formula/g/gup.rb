@@ -1,13 +1,13 @@
 class Gup < Formula
   desc "Update binaries installed by go install"
   homepage "https://github.com/nao1215/gup"
-  url "https://github.com/nao1215/gup/archive/refs/tags/v1.12.2.tar.gz"
-  sha256 "55931754310b05f7437726d345c224aca6ab2f6fa2fe1630f6f3bcbaed19f300"
+  url "https://github.com/nao1215/gup/archive/refs/tags/v1.12.3.tar.gz"
+  sha256 "152ca3392e94b50f82fa79a945da50048f37c00996d7931a4b58b2bd5289f7f4"
   license "Apache-2.0"
   head "https://github.com/nao1215/gup.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "35e30a7f711743c3dadee701defe4283f6a6cfe70f9c8e9f6d4388d6512a750b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9ee2ca86aa65fb0aa6af6f428546f30af150e98c3188f23db58021a891899fbe"
   end
 
   depends_on "go"
