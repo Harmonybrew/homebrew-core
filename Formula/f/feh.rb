@@ -11,7 +11,7 @@ class Feh < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ee814bcd985bdba46fd7e79d2c20c6a34803c397ab12749d60d1d0ec44e677f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e421a9d18bb28b5268ed33b9cfc657c91066138a26d599b4113b1ba4a8e7004"
   end
 
   depends_on "imlib2"
