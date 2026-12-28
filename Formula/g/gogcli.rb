@@ -7,7 +7,7 @@ class Gogcli < Formula
   head "https://github.com/steipete/gogcli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b066930500390621e1fdce953c054e482a256b812debc1161d7ca9449b8bfbac"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "44078c3780eb00c22cf0873af0379267704bd8dae547a077e11ad55a29588386"
   end
 
   depends_on "go" => :build
