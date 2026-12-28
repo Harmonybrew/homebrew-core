@@ -6,7 +6,7 @@ class Libaegis < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f9e1e72d86f70abfb0b149574fbf351104d712cf9cbcbc266b8ebe8f86f9afc7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bce98289ded3ad606f1e3ca44abb55df6b3e256ad607f0a7df8ec63d91e0cb43"
   end
 
   depends_on "cmake" => :build
