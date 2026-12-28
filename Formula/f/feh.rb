@@ -1,8 +1,8 @@
 class Feh < Formula
   desc "X11 image viewer"
   homepage "https://feh.finalrewind.org/"
-  url "https://feh.finalrewind.org/feh-3.13.1.tar.bz2"
-  sha256 "785cd3bf51e05f6bb86ab0d649b7ed20e31892eb635bc5a25c963bf934088445"
+  url "https://feh.finalrewind.org/feh-3.14.tar.bz2"
+  sha256 "18d720b19b71f1c37fa730d73ae5fca00887266c75865fd4023c5a1226e42fa7"
   license "MIT-feh"
 
   livecheck do
@@ -11,7 +11,7 @@ class Feh < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ee814bcd985bdba46fd7e79d2c20c6a34803c397ab12749d60d1d0ec44e677f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e421a9d18bb28b5268ed33b9cfc657c91066138a26d599b4113b1ba4a8e7004"
   end
 
   depends_on "imlib2"
