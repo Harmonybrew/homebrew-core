@@ -9,7 +9,7 @@ class Mediamtx < Formula
   head "https://github.com/bluenviron/mediamtx.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f6ee8123276ecd0097563ede96e70f6a9736d1546ee020c8508535f09c9a1488"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ad4fd0e738756fec4686fee78dab451585f03da5c867f60470f2dcec21c8d2bc"
   end
 
   depends_on "go" => :build
