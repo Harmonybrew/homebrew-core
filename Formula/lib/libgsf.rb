@@ -7,7 +7,7 @@ class Libgsf < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8472cffe8a1807cedec9726043b4cb407db8b66264ed6b780667aad76ee62fcc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f4987a137f319cd4e4b48f6b75c13d6261e738e60c4d6a92a821b2e25797e2a9"
   end
 
   head do
