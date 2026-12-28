@@ -9,7 +9,7 @@ class Aerleon < Formula
   head "https://github.com/aerleon/aerleon.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "35ece9e1ccd973f7048fb4fd10dbf3a39763fea8bdfab02790f93cd7c12fd3ef"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "71d16e5f1b4bbe68fcc812261858a50306e5ef1b2d8a731da094d5f22e6cee79"
   end
 
   depends_on "libyaml"
