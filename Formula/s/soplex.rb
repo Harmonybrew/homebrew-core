@@ -1,8 +1,8 @@
 class Soplex < Formula
   desc "Optimization package for solving linear programming problems (LPs)"
   homepage "https://soplex.zib.de/", browsed: "2026-09-18"
-  url "https://soplex.zib.de/download/release/soplex-8.1.0.tgz"
-  sha256 "e7daa1725d9cf01ea1f0a548fa396e7dcc945c1e81af626c2c98503b0c4e5990"
+  url "https://soplex.zib.de/download/release/soplex-8.1.1.tgz"
+  sha256 "22312b76bb076cd4371fe1f788514e14590c8d2627fc218fb904263245091e58"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class Soplex < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8a3794de8baaaf9630deb6c4f7bb7b3ceb91d90714a3ff3a9cf2895444f01c30"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d57588bc6a53f1415b1aa5b2d1f8b43a9c7ef65ce510d9b0b44b2217011f4f95"
   end
 
   depends_on "cmake" => :build
