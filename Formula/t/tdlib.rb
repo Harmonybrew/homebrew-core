@@ -1,13 +1,13 @@
 class Tdlib < Formula
   desc "Cross-platform library for building Telegram clients"
   homepage "https://core.telegram.org/tdlib"
-  url "https://github.com/tdlib/td/archive/refs/tags/v1.8.71.tar.gz"
-  sha256 "ca92c4f7f984ca2105c7870d13cee5855a3f935a3d46c081ed9fd8a417d1c1ae"
+  url "https://github.com/tdlib/td/archive/refs/tags/v1.8.72.tar.gz"
+  sha256 "a985e5dff9303878abcac9262beedcdc3061e5c03bcdcc452f5545b97ab29eab"
   license "BSL-1.0"
   head "https://github.com/tdlib/td.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "468910ceb5df3c561a3e0bd4e75d000e9fbd214c23756f3ff6a49504027f9547"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "57ca44bfe5b5316c416f8a44b6f13c944b174ef8ad9957cc80499146d7c9c240"
   end
 
   depends_on "cmake" => :build
