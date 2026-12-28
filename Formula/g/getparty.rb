@@ -1,13 +1,13 @@
 class Getparty < Formula
   desc "Multi-part HTTP download manager"
   homepage "https://github.com/vbauerster/getparty"
-  url "https://github.com/vbauerster/getparty/archive/refs/tags/v1.29.3.tar.gz"
-  sha256 "7e210c639810d3fd983bbd7382374636940de37b8dd9473e239e2ae30b0e8001"
+  url "https://github.com/vbauerster/getparty/archive/refs/tags/v1.29.4.tar.gz"
+  sha256 "0ffd40c0fd425a1cac3b8988da1bbd18eba8e4961d93a1c4814922ec341108f3"
   license "BSD-3-Clause"
   head "https://github.com/vbauerster/getparty.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc2cb7197d9ddead9a29480a74c302c794d42f408ecbe6c73e85e593a3b4391e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "97d1f2ae30b81d73d23c6e277388182026ccdee86af5fb1d252f05244cecc15d"
   end
 
   depends_on "go" => :build
