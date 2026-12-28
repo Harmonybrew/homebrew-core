@@ -1,14 +1,13 @@
 class DepTree < Formula
   desc "Tool for visualizing dependencies between files and enforcing dependency rules"
   homepage "https://github.com/gabotechs/dep-tree"
-  url "https://github.com/gabotechs/dep-tree/archive/refs/tags/v0.23.4.tar.gz"
-  sha256 "84f303594bce854527fe85208867a5060314ff3b24990d7c0f2846d364d81d4a"
+  url "https://github.com/gabotechs/dep-tree/archive/refs/tags/v0.28.0.tar.gz"
+  sha256 "30aa40549dd5f036f008e1c260af59ce340d379c9d6d66e9fef980137017ccc4"
   license "MIT"
   head "https://github.com/gabotechs/dep-tree.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c99410470b2638bdfaa3e4015c7da1322584a16d47f8034232e24cf57861ba07"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "32dcee19349a00c585ae78460f6d2ac6509c2626f772ae9f12188a3070c19b83"
   end
 
   depends_on "go" => :build
