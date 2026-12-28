@@ -11,7 +11,7 @@ class Aube < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aed242a158966916054365ab835f93e9e43b6571be4866c4d8f7d05a522db041"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "64a1fe596354a0354840c48c4c58e4f3d9f7bcf29f7b22b177e3160d0af0228f"
   end
 
   depends_on "cmake" => :build
