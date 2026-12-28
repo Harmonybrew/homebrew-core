@@ -1,8 +1,8 @@
 class Rustscan < Formula
   desc "Modern Day Portscanner"
   homepage "https://github.com/bee-san/RustScan"
-  url "https://github.com/bee-san/RustScan/archive/refs/tags/2.4.1.tar.gz"
-  sha256 "fa99c18a12d4c0939ab69ddb84ef7b85a1ea01d8fc86df227449d89473531765"
+  url "https://github.com/bee-san/RustScan/archive/refs/tags/4.0.1.tar.gz"
+  sha256 "cee8128152cbed0c342c1f8da650e6059d13499329e66031769a30a6be1215f6"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -11,7 +11,7 @@ class Rustscan < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa60732adc29e876113ff0ee9cf9f28076e046ca4f33aa1866d91cd3df61ad92"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b823a4c7fd137b07a558f477743873e984ac27cd9c2e677e2944532c3e68d2db"
   end
 
   depends_on "rust" => :build
