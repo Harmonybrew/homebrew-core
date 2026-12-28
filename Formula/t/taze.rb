@@ -1,13 +1,13 @@
 class Taze < Formula
   desc "Modern cli tool that keeps your deps fresh"
   homepage "https://github.com/antfu-collective/taze"
-  url "https://registry.npmjs.org/taze/-/taze-21.3.0.tgz"
-  sha256 "a3cd18531b35d53417ddcf287363a650da3adf61129ca45ca6441d0e1edc1b30"
+  url "https://registry.npmjs.org/taze/-/taze-21.4.0.tgz"
+  sha256 "127d017051e1ad7722bdbb92cef53f143b86db505b5f64ae8a1e84392ce2b90a"
   license "MIT"
   head "https://github.com/antfu-collective/taze.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "76c1a306bc1e18c30c4e78c39d4c914f123e27b5255607c7017cb865aa66bcfb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "868c7d639ace7eefeeb9e4824443b02e364b2388b1d8f27227f2b1972c2c22d5"
   end
 
   depends_on "node"
