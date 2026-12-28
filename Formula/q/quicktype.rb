@@ -6,8 +6,7 @@ class Quicktype < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f5dfdcb92e5dd74d2d7db9696c94cb89a7d31cdeb242049d8275e8cb546b490c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "56e1221762749fdac11e7e2bcd75d934a8830b83bedc7f7e21f2605b7a47bd64"
   end
 
   depends_on "node"
