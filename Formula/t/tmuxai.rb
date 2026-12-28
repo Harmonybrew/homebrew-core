@@ -6,7 +6,7 @@ class Tmuxai < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8340ff1de1512f86b283f449c890db702f6b61df627d5ca29e48d019e6658615"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b65ea93b45dfd644d39be4ad50de5f091e289142bcf0591a3e0ec191d122ac65"
   end
 
   depends_on "go" => :build
