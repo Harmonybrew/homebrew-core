@@ -11,7 +11,7 @@ class GitSvn < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9dc25b920354d84ce650ca332f26d7d7b4989b49e0e6fc4f2ddaa435a51ad791"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb53966bf6b928a969f9e5f4d6816580cfbcdaf44e0b53d144cffc00f4fb3dcf"
   end
 
   depends_on "git"
