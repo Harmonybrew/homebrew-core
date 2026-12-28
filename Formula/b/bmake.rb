@@ -11,7 +11,7 @@ class Bmake < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c48821f89f17c8769b38d2dd804f5101fdb3e1158f7d85a5753114270445fbe7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c8eab8bfb8f3ff3b9c3b5e30bdd183c246dbd875c810953cca402a39f0f0af11"
   end
 
   uses_from_macos "bc-gh" => :build
