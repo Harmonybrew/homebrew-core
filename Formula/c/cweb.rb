@@ -1,8 +1,8 @@
 class Cweb < Formula
   desc "Literate documentation system for C, C++, and Java"
   homepage "https://cs.stanford.edu/~knuth/cweb.html"
-  url "https://github.com/ascherer/cweb/archive/refs/tags/cweb-4.12.2.tar.gz"
-  sha256 "519ac1c03610eea18956ed62d2996dc5a629f0c3af91f38cf4621d5deab749fd"
+  url "https://github.com/ascherer/cweb/archive/refs/tags/cweb-4.12.3.tar.gz"
+  sha256 "572541388e8c2d0647873bc4c6bb1019fa6382309e7234d7d4b8164c29ffea0c"
   license "Knuth-CTAN" # https://ctan.org/pkg/cweb
 
   livecheck do
@@ -11,7 +11,7 @@ class Cweb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9863b5b3719c15ddc5de62082d05b485255ff0c0f7c11f1e9b5d7d4332ad39be"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "61a64d12d1006f286e08aeca6d8f59131fc87e6d77d6f24cb22ced204b997fe7"
   end
 
   conflicts_with "texlive", because: "both install `cweb` binaries"
