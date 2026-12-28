@@ -6,7 +6,7 @@ class Tomlplusplus < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "40d09241910440516844d361109c1387b4d17d54f287c30f621f6a3e9df6054a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d4a6b5a01ca863183ad59cb15980c740f6d29b10001ce9b2df1ff011929b1fd6"
   end
 
   depends_on "cmake" => :build
