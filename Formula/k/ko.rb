@@ -7,8 +7,7 @@ class Ko < Formula
   head "https://github.com/ko-build/ko.git", branch: "main"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8fe90f843b4c91ef59b690e713693002911328fd225624866c4d365af668145d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b51813c1972fc55aaec0c5a14a109e51ce7093e7b2ae4a15d0ee194a51fc5dee"
   end
 
   depends_on "go" => :build
