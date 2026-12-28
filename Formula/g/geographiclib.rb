@@ -1,8 +1,8 @@
 class Geographiclib < Formula
   desc "C++ geography library"
   homepage "https://geographiclib.sourceforge.io/"
-  url "https://github.com/geographiclib/geographiclib/archive/refs/tags/r2.7.tar.gz"
-  sha256 "5aaca14cd75f13aa2690273d76e88e8ddf4aeb267d6be2c3e0ba948deb9ceea5"
+  url "https://github.com/geographiclib/geographiclib/archive/refs/tags/r2.8.tar.gz"
+  sha256 "e80ecbc81e5f1b131501c85083ecad60e0bf214069846bb0922d29036a2a405a"
   license "MIT"
   head "https://github.com/geographiclib/geographiclib.git", branch: "main"
 
@@ -12,8 +12,7 @@ class Geographiclib < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6780170ac7bd379aef5d4363190d33a11ae8c4703b8e40c6e54aca115d8d1491"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "077be332beb77812056a701ef3d52f420e1561d08361b8d135a769c897f04e54"
   end
 
   depends_on "cmake" => :build
