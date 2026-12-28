@@ -1,13 +1,13 @@
 class Flex < Formula
   desc "Fast Lexical Analyzer, generates Scanners (tokenizers)"
   homepage "https://github.com/westes/flex"
-  url "https://github.com/westes/flex/releases/download/v2.7.24/flex-2.7.24.tar.gz"
-  sha256 "d680ebfea5d955693cc0a61076962cac547403d79c041208677c4a98ffee749b"
+  url "https://github.com/westes/flex/releases/download/v2.7.26/flex-2.7.26.tar.gz"
+  sha256 "418b74589bac73cfedf49730422a8ec6bc20f68ff564e9e65aa9a8873f18f0bc"
   license "BSD-2-Clause"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2982ba0468deac5141ef4c5918fcb82bd9a613b1f9e840985e7b41a7931a7276"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "403b5a0307bac93b32115b94bd44277e883c7989ceafadb387f3e33efda635d0"
   end
 
   head do
