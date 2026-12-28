@@ -8,7 +8,7 @@ class Revive < Formula
   head "https://github.com/mgechev/revive.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "35ec8c1035b4f005d2a663507f63210f44dc6efd8ce0f79c6dde6c24bda79989"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a5808a701fe24ab76e83556117a059410bf098afe04205a958662ccbcd8cfa4b"
   end
 
   depends_on "go" => [:build, :test]
