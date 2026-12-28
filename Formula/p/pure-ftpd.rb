@@ -1,10 +1,9 @@
 class PureFtpd < Formula
   desc "Secure and efficient FTP server"
   homepage "https://www.pureftpd.org/"
-  url "https://download.pureftpd.org/pub/pure-ftpd/releases/pure-ftpd-1.0.54.tar.gz"
-  sha256 "dc9140420ec44f7829579591ff378aa6396b4604b9c6aeae847368e0f35bd7b2"
+  url "https://download.pureftpd.org/pub/pure-ftpd/releases/pure-ftpd-1.0.55.tar.gz"
+  sha256 "a732d80ffd43826b39e6fee347ce3effc03f4add59a574a7eebd12dc520aaa27"
   license all_of: ["BSD-2-Clause", "BSD-3-Clause", "BSD-4-Clause", "ISC"]
-  revision 1
 
   livecheck do
     url "https://download.pureftpd.org/pub/pure-ftpd/releases/"
@@ -12,7 +11,7 @@ class PureFtpd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "77b2b4e5e7320a7c0220b5f3288abc5b7beb391f2bff83ea708ba7346503faf9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c954f5c1df4c520f47b3938f13b569db74845d4762b57c2060d1eb001df5315"
   end
 
   depends_on "libsodium"
