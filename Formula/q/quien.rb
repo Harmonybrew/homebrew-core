@@ -6,8 +6,7 @@ class Quien < Formula
   license "MIT"
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "002071874ab475ff6d2ecfa08b8b0634b4e2194bc7a9aa9c272b4848edc655b7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3afd1cf866642c178d9c60ffc9e49f959e2dad695914a0adb17612b378d129a5"
   end
 
   depends_on "go" => :build
