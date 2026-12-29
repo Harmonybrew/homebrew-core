@@ -8,7 +8,7 @@ class Maturin < Formula
   head "https://github.com/PyO3/maturin.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa553fb2526f9f86ac370894fa2d2b31855f44195974b4da8c855c27b21a99bf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2f0976fc39c654c1a8988eeca8bf65d4142e7a9a17193954bcc78662d49ac3a"
   end
 
   # OpenHarmony: aws-lc-sys (pulled in through rustls) only builds through
