@@ -1,8 +1,8 @@
 class Cfitsio < Formula
   desc "C access to FITS data files with optional Fortran wrappers"
   homepage "https://heasarc.gsfc.nasa.gov/docs/software/fitsio/fitsio.html"
-  url "https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/cfitsio-4.7.0.tar.gz"
-  sha256 "ce573bbea8e75b429f8c3d3e86498741ba3dc9628a1530d2f65268397ad059e8"
+  url "https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/cfitsio-4.8.0.tar.gz"
+  sha256 "eaf067d2df06a8d46da0041d2e57328b259c6de67d97dc4764081b013760cd73"
   license "CFITSIO"
   compatibility_version 1
 
@@ -12,7 +12,7 @@ class Cfitsio < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8feaea51797e91aee6ab54a1244a18c758a151059c1906ff307f6fc49986b17"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ebe3ebe0fac143ffb3a373c8cd924f156e3b8102667ac22b44048531c0ee0b26"
   end
 
   depends_on "cmake" => :build
