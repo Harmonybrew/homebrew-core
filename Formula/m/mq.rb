@@ -18,7 +18,7 @@ class Mq < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "51fa767287821a731ee1fe9630783e74aab653cd457db60868ce8640613500dd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ca0ac6fc557d365e9b6e2828dbb5c153e2cc29b4e27655e3e7ff389929f64d3b"
   end
 
   # OpenHarmony's build environment does not provide cmake, which the
