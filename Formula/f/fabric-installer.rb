@@ -19,7 +19,7 @@ class FabricInstaller < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b84af419328fb0954c0adec88fab4916177b95d9d0277bd7d4dfecd89ff3f5bd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "acc7ba8ef049e71a4e648dd8a3262ef9a7b30f5fed986c4a58e138260f65a406"
   end
 
   depends_on "openjdk"
