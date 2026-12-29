@@ -12,7 +12,7 @@ class Cfitsio < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f8feaea51797e91aee6ab54a1244a18c758a151059c1906ff307f6fc49986b17"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ebe3ebe0fac143ffb3a373c8cd924f156e3b8102667ac22b44048531c0ee0b26"
   end
 
   depends_on "cmake" => :build
