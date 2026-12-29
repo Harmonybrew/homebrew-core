@@ -6,7 +6,7 @@ class Readsb < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d714497e71e084aa50c094f76a350c9731a7ee357198fa839c808ec375c40805"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2ac2fa7c1935044c8106ec2d16ab453341e6e4e81bb24b5b51ac27f1773737e5"
   end
 
   depends_on "pkgconf" => :build
