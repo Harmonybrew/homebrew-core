@@ -8,7 +8,7 @@ class Copier < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "95b214467358167176e4fa5edcaf2b5917c844b91de848420f5b2875376d86d3"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "68034474059b0d650dba8d5bdc67ef95bb9a24a727a0e8f52a6606bf59828259"
   end
 
   depends_on "libyaml"
