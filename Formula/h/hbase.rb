@@ -1,13 +1,13 @@
 class Hbase < Formula
   desc "Hadoop database: a distributed, scalable, big data store"
   homepage "https://hbase.apache.org"
-  url "https://www.apache.org/dyn/closer.lua?path=hbase/3.0.0/hbase-3.0.0-bin.tar.gz"
-  mirror "https://archive.apache.org/dist/hbase/3.0.0/hbase-3.0.0-bin.tar.gz"
-  sha256 "09ec88a00f238f0ec608fa58b737ceefad60bb7339bd557ea32ea4a7a0a79655"
+  url "https://www.apache.org/dyn/closer.lua?path=hbase/3.0.1/hbase-3.0.1-bin.tar.gz"
+  mirror "https://archive.apache.org/dist/hbase/3.0.1/hbase-3.0.1-bin.tar.gz"
+  sha256 "93c983f0d2413a6ba443fb513c970c5d04808c1d5f4f422bf0a43d71382b728f"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a8acdc21f9117d929a0ce0d8aad559ea7323027b5cc39147e516f838b8037e85"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab83de0338b5731f3dde9ba9259e0722376def97e9e1064cf7efaab0e1f1d5f2"
   end
 
   depends_on "ant" => :build
