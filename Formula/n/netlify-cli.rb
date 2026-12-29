@@ -1,12 +1,12 @@
 class NetlifyCli < Formula
   desc "Netlify command-line tool"
   homepage "https://www.netlify.com/docs/cli"
-  url "https://registry.npmjs.org/netlify-cli/-/netlify-cli-27.31.0.tgz"
-  sha256 "3ce214daee50d4eecd3cb175901462c89c3dfe114eaa0d2bbd507640a85cffeb"
+  url "https://registry.npmjs.org/netlify-cli/-/netlify-cli-27.33.0.tgz"
+  sha256 "ce206d92c0d462320caa9d56108dae3cf2624832e3f87c37cfc41f10a7b5319a"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0cc16fbbf97665357c6ba028668312137989fbbcb266bcf8bdfa44bdda3733b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e87321518f421109234a4a3b1ebdb2f523c89882924724c5c74a12fb68ee793"
   end
 
   depends_on "pkgconf" => :build
