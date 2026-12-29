@@ -7,7 +7,7 @@ class Kew < Formula
   head "https://github.com/ravachol/kew.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a8ce41f091b4152be084562dd9c13b56bf963fdbec871ffdc03ee8c2eee7364"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1ad506af9e7de270d6d73608bd24b09e21270389cc49e953d5ca0bfb5d43b9a9"
   end
 
   depends_on "pkgconf" => :build
