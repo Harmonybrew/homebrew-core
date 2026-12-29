@@ -10,7 +10,7 @@ class MetaPackageManager < Formula
   head "https://github.com/kdeldycke/meta-package-manager.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "55a88e98f1f89b0d4fb04104b0810d2a9362fbd4e1bb7732809d98da6e8ae430"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ce7a9e3b7c202a7237959be54a6a369dad2a200d3324aaaa0ae1a625cfec579"
   end
 
   depends_on "rust" => :build
