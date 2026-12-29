@@ -3,13 +3,13 @@ class Apm < Formula
 
   desc "Dependency manager for AI agent configuration"
   homepage "https://microsoft.github.io/apm/"
-  url "https://files.pythonhosted.org/packages/e1/7c/b40bbeed32d926687fb0aa8d5aae27eaa0ff62d7f8c83c34a5e8f858f52b/apm_cli-1.0.0.tar.gz"
-  sha256 "1fe0945e4be004d002ba46e8c6b37be3ade7af785c5cb684a7ba3098ab57b0b5"
+  url "https://files.pythonhosted.org/packages/70/63/76a1be4de938a920ad70cc7069ec4ac13f31262a825ce6230840a21d9301/apm_cli-1.0.1.tar.gz"
+  sha256 "0cd0ff62c5f963ad4854fd0b100f7f9f37013cefede422579197e2d39d798d2e"
   license "MIT"
   head "https://github.com/microsoft/apm.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee2e2209857754918a14e0672834d0c7e73fc14394ad851841d4824d4866d3a6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b86469c85ed26de00d3487a655094f1df83a6ad26a511b80faef9809b5f7aa1b"
   end
 
   depends_on "rust" => :build # for jiter
@@ -106,13 +106,13 @@ class Apm < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/5b/0a/1876043c01e3b70e99f7191e7ee27d7814ce78c53bbd45192fe49b4b1f1d/httpcore2-2.18.1.tar.gz"
-    sha256 "102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e"
+    url "https://files.pythonhosted.org/packages/b0/7d/326e14a6cefea596280dabd176cdd5c3dc81eb26e5df68105b74c6015661/httpcore2-2.18.2.tar.gz"
+    sha256 "a794e9d7aecebfa87b67cb0d1b4db07eb307ffb7775c6c95c7f9de2e7b1c791d"
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/07/34/15ac43ec1628a2528169ae86189ebdfa59bf7987e75fe3060a858f3c0902/httpx2-2.18.1.tar.gz"
-    sha256 "f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6"
+    url "https://files.pythonhosted.org/packages/87/14/df83a1a4c537d28c33ad5aaa023e3bfb8d30ba362b11786c13e3424dcf82/httpx2-2.18.2.tar.gz"
+    sha256 "2efbda213d2f2d3dc92516b7269b18f038fde2abdaaec9a57f14fa169fee22db"
   end
 
   resource "idna" do
@@ -156,8 +156,8 @@ class Apm < Formula
   end
 
   resource "openai" do
-    url "https://files.pythonhosted.org/packages/a8/82/f4d18754e319b8624270c2203045458900114e8f5c552339c3bb86ed9b88/openai-3.74.1.tar.gz"
-    sha256 "d929e767ec9f855e329778ec1d2b10e6620808d7abe2665a70612ce3c33f63ba"
+    url "https://files.pythonhosted.org/packages/b5/6e/ef3676470109552dd10d01c767ac68cb1cdcf8cef4c0ec08509b9920d43c/openai-3.76.1.tar.gz"
+    sha256 "04d08c01d7ed55cee7adb92476b4832f17f153e361acd8c7beb7f719cde89201"
   end
 
   resource "pluggy" do
@@ -171,13 +171,13 @@ class Apm < Formula
   end
 
   resource "puremagic" do
-    url "https://files.pythonhosted.org/packages/a7/8d/4d60110e23f445e2dc106340f9bd5f422bb6c540f4fb21086d3ee44b52ab/puremagic-2.3.0.tar.gz"
-    sha256 "b54e4a69dd37c50bacc879380f132382ab4e9a935529628c8975abcc73e10640"
+    url "https://files.pythonhosted.org/packages/f6/0e/ad59e8e4416de8ecec1ed3a40efd9c5846fa1f0c7aceb71957b2e2214f21/puremagic-2.3.1.tar.gz"
+    sha256 "9952f4aaba65e90f6fda5c99badc0c4c20dce475591ba2c7eefea616cc950915"
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "python-dateutil" do
