@@ -1,25 +1,34 @@
 class WasmBindgen < Formula
   desc "Facilitating high-level interactions between Wasm modules and JavaScript"
   homepage "https://wasm-bindgen.github.io/wasm-bindgen/"
-  url "https://github.com/wasm-bindgen/wasm-bindgen/archive/refs/tags/0.2.130.tar.gz"
-  sha256 "d4adfbf05d68171bacfe07fef38e7de98e97aa51e06e53937e2786202d34c35b"
+  url "https://static.crates.io/crates/wasm-bindgen-cli/wasm-bindgen-cli-0.2.131.crate"
+  sha256 "cc6df67c66b7f5a9a0194f1568fae92b9f74c6e405e2da12c083616d4f13a6fc"
   license any_of: ["Apache-2.0", "MIT"]
-
-  livecheck do
-    url :stable
-    strategy :github_latest
-  end
+  head "https://github.com/wasm-bindgen/wasm-bindgen.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb4a360fc8177c130b5df757abd515fc8cb7f131799753459784bed991eef1a5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2e9e9462b86db6b03e24d550db69699f034df6cc1a9582ff24720f3edaabb92"
   end
 
+  # OHOS build environment doesn't provide cmake, which aws-lc-sys requires
+  depends_on "cmake" => :build if OS.ohos?
   depends_on "rust" => :build
   depends_on "node" => :test
   depends_on "rustup" => :test
 
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "generate-lockfile" if build.head?
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
-    system "cargo", "install", *std_cargo_args(path: "crates/cli")
+    # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
+
+    path = build.head? ? "crates/cli" : "."
+    system "cargo", "install", *std_cargo_args(path:)
   end
 
   test do
