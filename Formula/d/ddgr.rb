@@ -3,15 +3,17 @@ class Ddgr < Formula
 
   desc "DuckDuckGo from the terminal"
   homepage "https://github.com/jarun/ddgr"
-  url "https://github.com/jarun/ddgr/archive/refs/tags/v2.2.tar.gz"
-  sha256 "a858e0477ea339b64ae0427743ebe798a577c4d942737d8b3460bce52ac52524"
+  url "https://github.com/jarun/ddgr/archive/refs/tags/v2.3.tar.gz"
+  sha256 "d3c51d5e0e6a793b0c926647af2c3026dede57cf871a43dc03d495242f7edf69"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8308708ee384603cba8e95e88a26b94a1c57b03248d3f328853c788586e8f005"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "701a32ca6ab3ac2869ea16e1ebf2d44105bdf869c92cfaba61c79143c1fc120b"
   end
 
   uses_from_macos "python"
+
+  deny_network_access!
 
   def install
     rewrite_shebang detected_python_shebang(use_python_from_path: true), "ddgr"
@@ -23,6 +25,6 @@ class Ddgr < Formula
 
   test do
     ENV["PYTHONIOENCODING"] = "utf-8"
-    assert_match "q:Homebrew", shell_output("#{bin}/ddgr --debug --noprompt Homebrew 2>&1")
+    assert_match "q:Homebrew", shell_output("#{bin}/ddgr --debug --noprompt Homebrew 2>&1", 1)
   end
 end
