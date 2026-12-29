@@ -7,8 +7,7 @@ class Activemq < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2e3903767d182f7a94edc888a8aa9fd8339ad500b1fce58485d11a7da31d0f93"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a6723a54da793de564000632cfe0ba8229c07344cc916ca214ab74c94fbb1098"
   end
 
   depends_on "java-service-wrapper"
