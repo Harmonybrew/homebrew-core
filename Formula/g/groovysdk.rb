@@ -1,8 +1,8 @@
 class Groovysdk < Formula
   desc "SDK for Groovy: a Java-based scripting language"
   homepage "https://www.groovy-lang.org/"
-  url "https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-sdk-6.0.1.zip"
-  sha256 "5609c45096ca60f336f2ec75be9b7d6fec1a50c2bc01fe07f345c14b0a7e1113"
+  url "https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-sdk-6.0.2.zip"
+  sha256 "260154237141e2da0d7dab686121fa31d5cce60588e1a5454a0bbba581eb0568"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class Groovysdk < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bcee7d815e906aa2b4ef08482280650776cc13f6f4fcdc48e95bb98e7c6e9d3f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bc31114fd3136f917291c0ee7ca1d4b2f6c3d668f188876c241366f9064d2904"
   end
 
   depends_on "openjdk"
