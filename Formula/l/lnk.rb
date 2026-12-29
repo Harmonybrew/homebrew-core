@@ -6,8 +6,7 @@ class Lnk < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a34ec3fc8553be0f8aaf8f174366b35bf07691e55f2e9a997d0a199e8705f3ad"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "939439d3da87b10440f928b7c566c9805fd38d528550d0746e0e7bdf65964d86"
   end
 
   depends_on "rust" => :build
