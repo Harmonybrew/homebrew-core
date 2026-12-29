@@ -1,9 +1,9 @@
 class Clojure < Formula
   desc "Dynamic, general-purpose programming language"
   homepage "https://clojure.org"
-  url "https://github.com/clojure/brew-install/releases/download/1.12.8.1686/clojure-tools-1.12.8.1686.tar.gz"
-  mirror "https://download.clojure.org/install/clojure-tools-1.12.8.1686.tar.gz"
-  sha256 "0615476c9e4f36212169653b7023a9a9703133c32c98d386b187bfb0c8f8d059"
+  url "https://github.com/clojure/brew-install/releases/download/1.12.8.1691/clojure-tools-1.12.8.1691.tar.gz"
+  mirror "https://download.clojure.org/install/clojure-tools-1.12.8.1691.tar.gz"
+  sha256 "73ca623357c1c55f1859b6e57bda9470d54589e406a82cbea378f3b1605c6316"
   license "EPL-1.0"
   version_scheme 1
 
@@ -13,7 +13,7 @@ class Clojure < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f887deb7d535b79f32f18bad7d07b10c601dbe84a194d2349aca8878a6de5fbb"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "13131d191d9747c32a5097d5b09fb3fe51ce866952852a20aabf03e67af3c212"
   end
 
   depends_on "openjdk"
