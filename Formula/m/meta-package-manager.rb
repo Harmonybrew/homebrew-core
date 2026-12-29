@@ -4,13 +4,13 @@ class MetaPackageManager < Formula
 
   desc "Wrapper around all package managers with a unifying CLI"
   homepage "https://kdeldycke.github.io/meta-package-manager/"
-  url "https://files.pythonhosted.org/packages/ea/d2/abd332eb590b8d028f063ade8f4f1dabb8dc4834c38f0957a693ca1ee3f8/meta_package_manager-8.3.1.tar.gz"
-  sha256 "004b110788cc611666dd285c2a61b5bcdddb748222358adca3e8761df0f3be30"
+  url "https://files.pythonhosted.org/packages/d4/69/fefb9bb89dff71c3ee954d18ee684993a96118505ba1869ac2e48a17c989/meta_package_manager-8.4.0.tar.gz"
+  sha256 "c05b35c00f49cf11ecd6f31b197793f14fd52ae74fd88d719d24db67850fad6f"
   license "GPL-2.0-or-later"
   head "https://github.com/kdeldycke/meta-package-manager.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "55a88e98f1f89b0d4fb04104b0810d2a9362fbd4e1bb7732809d98da6e8ae430"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4ce7a9e3b7c202a7237959be54a6a369dad2a200d3324aaaa0ae1a625cfec579"
   end
 
   depends_on "rust" => :build
@@ -26,8 +26,8 @@ class MetaPackageManager < Formula
   pypi_packages exclude_packages: ["certifi", "rpds-py"]
 
   resource "bracex" do
-    url "https://files.pythonhosted.org/packages/66/6f/95a6fcb1c430007cda4122c77aace4541fba297f08e2be791ab235a4c548/bracex-3.2.4.tar.gz"
-    sha256 "c1e67eb59f81445dee15b2c588b7c81352b697cfbd6c4931a2943ea6b71eb5ea"
+    url "https://files.pythonhosted.org/packages/e5/26/46723beea0b22496e0f7aa45652d931ee6fcbe4b50b48b9ce5a5eeb30914/bracex-3.4.tar.gz"
+    sha256 "97b698bd66691da354db9b8886070376ca7d42b104de2b520c67d251eeffbff8"
   end
 
   resource "click" do
@@ -36,18 +36,18 @@ class MetaPackageManager < Formula
   end
 
   resource "click-extra" do
-    url "https://files.pythonhosted.org/packages/18/50/a7ecb15b045cbad2fb4ab5f23bce1f16d6305bd687ca62eef8abeedd1dd4/click_extra-10.3.1.tar.gz"
-    sha256 "1289c8e1eb7cf871a7eab64bb8cf91374e9ad99ffec5cd61619a890ce1f0adef"
+    url "https://files.pythonhosted.org/packages/72/54/8ef81b53b1a7d507a55fc8481da01c01570fb31203fac251f85e6d775097/click_extra-10.6.1.tar.gz"
+    sha256 "28588c964a29c9e03432f01556059f1321c8454b31ff9e919a6c643d016c8a5a"
   end
 
   resource "cloup" do
-    url "https://files.pythonhosted.org/packages/05/e2/d41446c6195eff0db3b671ddb202e39f42f9ea7c0dd15cd43fbf5cf0d7f7/cloup-4.0.0.tar.gz"
-    sha256 "83b0870ee863bcc85129e40e1b208bcfdebe4cd2142e9ce1d0daf7d276cab038"
+    url "https://files.pythonhosted.org/packages/2c/e0/6b2685c5db24d03c7960411fb503f0cba7d5ac66aaf479d4f386e7be8ac6/cloup-4.1.2.tar.gz"
+    sha256 "2b92b9d22e023e815a2ceac6bb54a035b704d4cabd5e23333127c30a4659fe1f"
   end
 
   resource "extra-platforms" do
-    url "https://files.pythonhosted.org/packages/99/37/5c2fde6d7c6036fd53144e63b37d8632314f791f3d681d3fcf0456d06292/extra_platforms-14.0.1.tar.gz"
-    sha256 "c58c5cb5dab87ee907b977be403ed2fa2e923bdc27bd39c76c6b60c99ea0700c"
+    url "https://files.pythonhosted.org/packages/f8/ef/1719c1b169761220a662ae1ec36711ae43f46283550385da6d9d8eeaa1ba/extra_platforms-15.2.0.tar.gz"
+    sha256 "7c2d2898406e8d6f9df5cf67cde990e0f24b64a0b89af2940614dc5312a0d12a"
   end
 
   resource "tabulate" do
@@ -60,14 +60,19 @@ class MetaPackageManager < Formula
     sha256 "2dd14fac5a47c27be9cd4c976af5a12d87fb1f0b4512f81d69cce3b35ae25021"
   end
 
+  resource "tomlrt" do
+    url "https://files.pythonhosted.org/packages/5b/33/aa89d173c359810e50e6c302a157485b1986b037ada40812fb21e329d604/tomlrt-2.4.0.tar.gz"
+    sha256 "da10c7c094a6a78aaaa2c9fd8d75879074b1850edb1b559f825dcdf70ea4de5c"
+  end
+
   resource "wcmatch" do
-    url "https://files.pythonhosted.org/packages/96/3a/fd5e95b2c1c04e3874682f9796d06f7389e2a95ab581177800ca17e785fa/wcmatch-12.0.4.tar.gz"
-    sha256 "23fe77fbfa3fff9e46f0f4a3d1891065270596774bd6131bd2f973fb822242a1"
+    url "https://files.pythonhosted.org/packages/73/4d/175fe4afa45e3dbdfdb7fb261f46b8061233e11f0251c09a3d08f14a0cf2/wcmatch-13.0.2.tar.gz"
+    sha256 "d11f6f1990fdd1e789228af4149ad7967ba9cd8a1c94a2aba9fa7d68afdb12c2"
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/8e/da/d59374b2c893ae70a41fdb064637ccef218f25df8c67e5431a96708235d9/wcwidth-0.9.5.tar.gz"
-    sha256 "713534e2ecb16e0fc39f19e0a5dda997da76d010953e9e8f803e7971f8accd80"
+    url "https://files.pythonhosted.org/packages/26/a7/47de4acf6d05145685a9c8ac9de666af935a1cf491197e8add76d4c4f21d/wcwidth-0.9.6.tar.gz"
+    sha256 "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c"
   end
 
   def install
