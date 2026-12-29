@@ -12,7 +12,7 @@ class Joern < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b3dd16cf3195abef5fa54a36f231f909ff2f1c982e80c15d137bced7fe2791e7"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "04b2ea31480651b801b3f7d2bbca03646ee0b79525f3637a3d754cc6ef151862"
   end
 
   depends_on "sbt" => :build
