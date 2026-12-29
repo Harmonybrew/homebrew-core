@@ -33,7 +33,7 @@ class Aerleon < Formula
   end
 
   if OS.ohos?
-    # HarmonyOS uses an abstract-namespace socket for the multiprocessing Manager,
+    # OHOS uses an abstract-namespace socket for the multiprocessing Manager,
     # which also needs the explicit fork context.
     patch do
       file "Patches/aerleon/0001-use-abstract-namespace-socket.patch"

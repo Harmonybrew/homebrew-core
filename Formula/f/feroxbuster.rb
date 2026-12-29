@@ -9,8 +9,8 @@ class Feroxbuster < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "e7e7b377a6538b00b392ce61a195c437f2553ff8905b484059581bde52d44e72"
   end
 
-  # HarmonyOS: the aws-lc-sys build path requires cmake, which the OHOS build
-  # environment doesn't provide (it is preinstalled in upstream CI images).
+  # The aws-lc-sys build path requires cmake, which the OHOS build environment
+  # doesn't provide.
   depends_on "cmake" => :build if OS.ohos?
   depends_on "openssl@4" => :build
   depends_on "pkgconf" => :build

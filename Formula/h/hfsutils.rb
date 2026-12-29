@@ -18,8 +18,8 @@ class Hfsutils < Formula
   end
 
   if OS.ohos?
-    # HarmonyOS/musl: setreuid/setregid are not implemented, so suid.c must skip
-    # them. Upstream has no such patch, so guard it to OHOS only.
+    # OHOS: setreuid/setregid trigger SIGSYS on the HarmonyOS PC, so suid.c
+    # should skip them. Guarded to OHOS only.
     patch do
       file "Patches/hfsutils/0001-skip-setreuid-setregid.patch"
     end

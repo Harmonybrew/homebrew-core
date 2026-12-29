@@ -16,7 +16,7 @@ class Csshx < Formula
 
   def install
     bin.install "csshX"
-    # HarmonyOS images lack /usr/bin/perl, so resolve perl through PATH instead.
+    # HarmonyOS PC lacks /usr/bin/perl, so resolve perl through PATH instead.
     inreplace bin/"csshX", "#!/usr/bin/perl", "#!/usr/bin/env perl" if OS.ohos?
   end
 

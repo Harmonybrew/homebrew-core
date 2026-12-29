@@ -9,8 +9,8 @@ class Findomain < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "1d527790bbafd9ee3affdb9eb910b04e87789bcddd4dbf346cb7a0d601f95f18"
   end
 
-  # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
-  # aws-lc-sys build path requires (upstream images have it preinstalled).
+  # The OHOS build environment doesn't provide cmake, which the aws-lc-sys
+  # build path requires.
   depends_on "cmake" => :build if OS.ohos?
   depends_on "openssl@4" => :build
   depends_on "pkgconf" => :build

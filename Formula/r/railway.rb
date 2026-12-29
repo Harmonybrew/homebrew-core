@@ -16,7 +16,7 @@ class Railway < Formula
 
   def fetch
     if OS.ohos?
-      # HarmonyOS: vendoring and the nix re-resolve below need the network, so they
+      # OHOS: vendoring and the nix re-resolve below need the network, so they
       # run here in `fetch` where network access is still allowed; the build then runs
       # offline against the vendored, patched tree.
       #

@@ -21,7 +21,7 @@ class Libupnp < Formula
   def install
     # https://github.com/llvm/llvm-project/issues/65557
     if OS.ohos?
-      # OHOS clang hits the same enum misuse as old Apple clang; keep this workaround on HarmonyOS.
+      # OHOS clang hits the same enum misuse as old Apple clang; keep this workaround on OHOS.
       inreplace "upnp/src/genlib/miniserver/miniserver.c", "switch (gMServState)",
                                                            "switch ((MiniServerState)gMServState)"
     elsif OS.mac? && DevelopmentTools.clang_build_version < 1700

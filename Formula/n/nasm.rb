@@ -16,8 +16,8 @@ class Nasm < Formula
   end
 
   on_linux do
-    # HarmonyOS: the OHOS build has always declared zlib-ng-compat to provide
-    # zlib (OHOS has no system zlib); upstream declares no such dependency.
+    # OHOS has no system zlib, so depend on zlib-ng-compat to provide it;
+    # upstream declares no such dependency.
     depends_on "zlib-ng-compat" if OS.ohos?
   end
 

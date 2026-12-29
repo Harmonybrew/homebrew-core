@@ -57,8 +57,8 @@ class Codex < Formula
     #   0003: codex-utils-pty (new in 0.158.0) binds
     #         posix_spawn_file_actions_addchdir_np directly on musl and looks
     #         it up with dlsym on glibc; the ohos env matches neither cfg, so
-    #         `addchdir` is undefined (E0425). OHOS libc does not export the
-    #         symbol at all, so use the dlsym lookup here too: dlsym returns
+    #         `addchdir` is undefined (E0425). OHOS headers and link stub do not
+    #         expose the symbol, so use the dlsym lookup here too: dlsym returns
     #         null and the crate falls back to its compatible spawn helper.
     #   0004: Disable upstream's thin LTO. Codex is a CLI tool, not a
     #         high-performance application; thin LTO adds 60+ minutes to
@@ -69,7 +69,7 @@ class Codex < Formula
     #         falls back to a /proc/self/fd sweep, so the fallback never runs
     #         and every spawned command dies with exit 159 before executing.
     #         Go straight to the /proc/self/fd sweep on OHOS.
-    #   0008: HarmonyOS Terminal may consume Shift+Left/Right. Prefer the
+    #   0008: The terminal on HarmonyOS PC may consume Shift+Left/Right. Prefer the
     #         existing Alt+Up/Down bindings in question and queue hints.
     # ═══════════════════════════════════════════════════════════════════
 

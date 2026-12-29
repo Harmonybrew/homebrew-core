@@ -25,7 +25,7 @@ class Libpq < Formula
   # See https://github.com/Homebrew/homebrew-core/issues/47494.
   depends_on "krb5"
   depends_on "openssl@4"
-  # HarmonyOS runs on musl libc, which does not provide libintl, so gettext is
+  # OpenHarmony runs on musl libc, which does not provide libintl, so gettext is
   # required there (upstream does not need it on macOS/glibc Linux).
   depends_on "gettext" if OS.ohos?
   depends_on "readline"

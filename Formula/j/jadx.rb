@@ -19,7 +19,7 @@ class Jadx < Formula
 
     system "gradle", "clean", "dist"
     libexec.install Dir["build/jadx/*"]
-    # HarmonyOS: dev.dirs library doesn't recognize HarmonyOS, set os.name=Linux
+    # OHOS: dev.dirs library doesn't recognize HarmonyOS; set os.name=Linux
     if OS.ohos?
       inreplace [libexec/"bin/jadx", libexec/"bin/jadx-gui"] do |s|
         s.gsub!(/^DEFAULT_JVM_OPTS='/, %q{DEFAULT_JVM_OPTS='"-Dos.name=Linux" })

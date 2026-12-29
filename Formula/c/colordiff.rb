@@ -16,7 +16,7 @@ class Colordiff < Formula
   end
 
   depends_on "coreutils" => :build # GNU install
-  # OpenHarmony has no /usr/bin/perl; use the brewed perl instead.
+  # HarmonyOS PC has no /usr/bin/perl; use the brewed perl instead.
   depends_on "perl" if OS.ohos?
 
   def install
@@ -32,7 +32,7 @@ class Colordiff < Formula
     inreplace bin/"colordiff", "/usr/local", HOMEBREW_PREFIX if OS.mac? && Hardware::CPU.intel?
 
     if OS.ohos?
-      # OpenHarmony has no /usr/bin/perl; rewrite shebang to the brewed perl.
+      # HarmonyOS PC has no /usr/bin/perl; rewrite shebang to the brewed perl.
       perl_bin = Formula["perl"].opt_bin/"perl"
       inreplace bin/"colordiff", /^#!\/usr\/bin\/perl/, "#!#{perl_bin}"
     end

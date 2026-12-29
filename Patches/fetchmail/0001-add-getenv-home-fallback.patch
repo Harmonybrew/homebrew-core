@@ -9,7 +9,7 @@ diff -ruN a/env.c b/env.c
 -		GT_("%s: You don't exist.  Go away.\n"),
 -		program_name);
 -	exit(PS_UNDEFINED);
-+	/* HarmonyOS: user not in /etc/passwd, fall back to environment */
++	/* OHOS: user not in /etc/passwd, fall back to environment */
 +	const char *env_user = getenv("USER");
 +	if (!env_user)
 +	    env_user = getenv("LOGNAME");

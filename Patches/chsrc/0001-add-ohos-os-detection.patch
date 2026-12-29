@@ -5,7 +5,7 @@
  _xy_detect_os ()
  {
 +#ifdef __OHOS__
-+  /* HarmonyOS: treat as Linux-compatible for mirror source switching */
++  /* OpenHarmony: treat as Linux-compatible for mirror source switching */
 +  xy.on_linux = true;
 +  xy.os_family = "unix";
 +  return;

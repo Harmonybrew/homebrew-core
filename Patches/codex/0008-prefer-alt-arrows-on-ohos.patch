@@ -6,7 +6,7 @@
                  next_permission_mode: default_bindings![],
 -                edit_queued_message: default_bindings![shift(KeyCode::Left), alt(KeyCode::Up)],
 -                prompt_stack_back: default_bindings![shift(KeyCode::Right), alt(KeyCode::Down)],
-+                // HarmonyOS Terminal sends Alt+Up/Down but may consume Shift+Left/Right.
++                // The terminal on HarmonyOS PC sends Alt+Up/Down but may consume Shift+Left/Right.
 +                edit_queued_message: default_bindings![alt(KeyCode::Up), shift(KeyCode::Left)],
 +                prompt_stack_back: default_bindings![alt(KeyCode::Down), shift(KeyCode::Right)],
                  skip_question: default_bindings![ctrl(KeyCode::Char(']'))],

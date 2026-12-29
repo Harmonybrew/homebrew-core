@@ -18,8 +18,8 @@ class Sleef < Formula
     # Allow building SVE support for PyTorch.
     # TODO: Check in SLEEF 4.0 if SVE is disabled by default:
     # Ref: https://github.com/shibatch/sleef/discussions/673#discussioncomment-12610711
-    # HarmonyOS is arm64 Linux too but keeps its previous build behaviour, so only
-    # enable the upstream runtime CPU detection off OHOS.
+    # OHOS is arm64 Linux too, but its bottles keep runtime CPU detection
+    # disabled, so only enable the upstream runtime CPU detection off OHOS.
     ENV.runtime_cpu_detection if OS.linux? && Hardware::CPU.arm? && !OS.ohos?
 
     system "cmake", "-S", ".", "-B", "build",

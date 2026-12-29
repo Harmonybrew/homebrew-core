@@ -103,7 +103,7 @@ class Rust < Formula
   end
 
   if OS.ohos?
-    # cargo's curl/git2 use openssl-probe, which doesn't look in HarmonyOS's
+    # cargo's curl/git2 use openssl-probe, which doesn't look in OpenHarmony's
     # trust store (/etc/ssl/certs/cacert.pem), so every HTTPS request fails
     # cert verification. The patch also re-records the changed file's
     # `.cargo-checksum.json` digest, which cargo verifies for vendored crates.

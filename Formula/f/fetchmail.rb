@@ -26,7 +26,7 @@ class Fetchmail < Formula
   deny_network_access!
 
   if OS.ohos?
-    # HarmonyOS: getpwuid() returns NULL because users are not listed in
+    # OHOS: getpwuid() returns NULL because users are not listed in
     # /etc/passwd, so fall back to the USER/LOGNAME and HOME environment.
     patch do
       file "Patches/fetchmail/0001-add-getenv-home-fallback.patch"

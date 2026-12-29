@@ -4,7 +4,7 @@
  use std::os::fd::RawFd;
  
  pub(crate) fn close_inherited_fds_except(preserved_fds: &[RawFd]) {
-+    // OpenHarmony/HarmonyOS (target_env = "ohos"): the kernel's seccomp policy
++    // HarmonyOS (target_env = "ohos"): the kernel's seccomp policy
 +    // terminates the process with SIGSYS when close_range is invoked, instead
 +    // of returning an error, so the best-effort fallback below never gets a
 +    // chance to run. Skip the close_range fast path entirely and go straight

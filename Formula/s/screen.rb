@@ -25,7 +25,6 @@ class Screen < Formula
 
   # OHOS lacks working TIOCPKT/poll/getpwuid and differs in socket and
   # directory-permission semantics, so screen needs this OHOS-specific patch.
-  # Not applied on other platforms.
   if OS.ohos?
     patch do
       file "Patches/screen/0001-fix-harmonyos.patch"
