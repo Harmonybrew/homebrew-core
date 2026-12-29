@@ -1,8 +1,8 @@
 class Supabase < Formula
   desc "Postgres development platform"
   homepage "https://supabase.com/docs/reference/cli/about"
-  url "https://github.com/supabase/cli/archive/refs/tags/v3.6.0.tar.gz"
-  sha256 "80a4bf7bea9c15e39a110cdc4842aa14549bc863cf43cc438db0eacbe176b980"
+  url "https://github.com/supabase/cli/archive/refs/tags/v3.7.0.tar.gz"
+  sha256 "55daaf7a77a0b325d102528996b5f41ea3aa32387eaad0caeda26662987b6061"
   license "MIT"
   head "https://github.com/supabase/cli.git", branch: "develop"
 
@@ -12,7 +12,7 @@ class Supabase < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "77579b8a43a02b20895b9b00c36c2fd15dcb5f132435ba4b316b4dd0c794d26e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dce0a13abae4bb284150b3b704498fa8b80b7dac13ea93c0a7b6ce018129294f"
   end
 
   depends_on "bun" => :build
@@ -30,14 +30,6 @@ class Supabase < Formula
   end
 
   def install
-    # plpgsql-deparser imports @libpg-query/parser without declaring it, which pnpm's
-    # global virtual store cannot resolve. Link it in rather than patching
-    # pnpm-workspace.yaml, which would invalidate the lockfile.
-    deparser = (buildpath/"node_modules/.pnpm/node_modules/plpgsql-deparser").realpath
-    parser = (buildpath/"node_modules/.pnpm/node_modules/@libpg-query/parser").realpath
-    (deparser/"node_modules/@libpg-query").mkpath
-    ln_sf parser, deparser/"node_modules/@libpg-query/parser"
-
     # The tag archive carries a placeholder version; upstream inject the real one at release.
     system "bun", "apps/cli/scripts/sync-versions.ts", "--version", version.to_s
 
