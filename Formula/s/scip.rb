@@ -12,7 +12,7 @@ class Scip < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b472fba0f36d1f7c2e1d72cbda2b400a96efdf766061d32d04a5df081fbbcae0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "438efa803b41f8ed118ef8c3e68a9fe92ef0b203846deb5ea4b16f2dd164e1a8"
   end
 
   depends_on "cmake" => :build
