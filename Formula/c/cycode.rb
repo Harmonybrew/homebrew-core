@@ -9,7 +9,7 @@ class Cycode < Formula
   head "https://github.com/cycodehq/cycode-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8bb8ff89b7b4b50f40e9d11a6de2feee01ace34101dd05c4cc2992921d3ddd88"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "79c920a40ddaea26117861bb9194bc90969d7b1a9b8a9be550d30dddcda8a0b1"
   end
 
   depends_on "certifi" => :no_linkage
