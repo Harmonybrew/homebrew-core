@@ -1,10 +1,9 @@
 class Scip < Formula
   desc "Solver for mixed integer programming and mixed integer nonlinear programming"
   homepage "https://scipopt.org", browsed: "2026-09-18"
-  url "https://scipopt.org/download/release/scip-10.1.0.tgz"
-  sha256 "fe8cfd15a03970ef45156ed56c6a4382485bd095e0e99cf7d7db87cdf8d47304"
+  url "https://scipopt.org/download/release/scip-10.1.1.tgz"
+  sha256 "2c60a7dda949daa2245cc94cbd3bc3cd670d47bf19246262371fe16dfb8d635e"
   license "Apache-2.0"
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -13,7 +12,7 @@ class Scip < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b472fba0f36d1f7c2e1d72cbda2b400a96efdf766061d32d04a5df081fbbcae0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "438efa803b41f8ed118ef8c3e68a9fe92ef0b203846deb5ea4b16f2dd164e1a8"
   end
 
   depends_on "cmake" => :build
