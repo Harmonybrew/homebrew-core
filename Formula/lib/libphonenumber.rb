@@ -11,7 +11,7 @@ class Libphonenumber < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5db4e5de11677f7f549d9dbd657c6943990a684b47e682cba5768b9f8cafa778"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1a6ff1649c73fb2986e51fa55c95f249f350a0aec9a2a76e8ce9ffc2dc59d0c7"
   end
 
   depends_on "cmake" => [:build, :test]
