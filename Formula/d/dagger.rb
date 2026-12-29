@@ -12,7 +12,7 @@ class Dagger < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "60deef04a0c4d1951dd73d317c7ae9e30f45cd883800fc48ae15e5a2ae174b07"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "58c59dd0d7d1f0d30c605beeb98b3d8ae9a55e397abfe8315380b063e2d18d90"
   end
 
   depends_on "go" => :build
