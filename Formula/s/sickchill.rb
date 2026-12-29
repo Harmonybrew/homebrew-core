@@ -3,13 +3,13 @@ class Sickchill < Formula
 
   desc "Automatic Video Library Manager for TV Shows"
   homepage "https://sickchill.github.io"
-  url "https://github.com/SickChill/sickchill/archive/refs/tags/2026.12.12.tar.gz"
-  sha256 "c6a18c23964661a399676e240b054ffb8f76a1512f3cdb3e3bdeabd689901627"
+  url "https://github.com/SickChill/sickchill/archive/refs/tags/2026.12.24.tar.gz"
+  sha256 "3e89e8aa813823ff3774443e2489ad8e4ae98c8ed75d049825d95a7d8657169b"
   license "GPL-3.0-or-later"
   head "https://github.com/SickChill/SickChill.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "29af1d12fbdce932287a86f524ca08f077851c03c53b8995468d1176067b9b2c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "572f3bb9827ee0e69eec4604f70b845e1a117bcf2dbeddbb601006ec11fb5e6c"
   end
 
   depends_on "rust" => :build # for cachecontrol
