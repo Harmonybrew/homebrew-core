@@ -9,7 +9,7 @@ class RpdsPy < Formula
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "251d0e0e2230b8a9103fd5805afb430fed1102fbad7f40e8fece68d1fbce5370"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4744537b120bc8f3071586188eb92b606e8425f3766388abc0c97410ede7a5fc"
   end
 
   depends_on "maturin" => :build
