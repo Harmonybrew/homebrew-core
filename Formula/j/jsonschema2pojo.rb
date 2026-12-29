@@ -12,7 +12,7 @@ class Jsonschema2pojo < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "df49c75162955d1c7bbdce99576f61a797fe0df40a82faf9c4ebb3e64d3bb01a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "17f3c1243a9782dadc2266a3b8a25789a1c7bee0b360a4ede2edea13d5337823"
   end
 
   depends_on "openjdk"
