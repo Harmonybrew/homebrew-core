@@ -1,15 +1,19 @@
 class Maturin < Formula
   desc "Build and publish Rust crates as Python packages"
   homepage "https://github.com/PyO3/maturin"
-  url "https://github.com/PyO3/maturin/archive/refs/tags/v1.16.0.tar.gz"
-  sha256 "b22d15b7dc4f27af50b831af0866bcd901bcce2433182c5b2f252dd420531c0d"
+  url "https://github.com/PyO3/maturin/archive/refs/tags/v1.17.1.tar.gz"
+  sha256 "f951f7477ef10544f31993c7993be2e1206909e341941870cb58f1967a2b475d"
   license any_of: ["Apache-2.0", "MIT"]
+  compatibility_version 1
   head "https://github.com/PyO3/maturin.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "aa553fb2526f9f86ac370894fa2d2b31855f44195974b4da8c855c27b21a99bf"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "a2f0976fc39c654c1a8988eeca8bf65d4142e7a9a17193954bcc78662d49ac3a"
   end
 
+  # OpenHarmony: aws-lc-sys (pulled in through rustls) only builds through
+  # CMake, which the OHOS build environment does not provide.
+  depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => [:build, :test]
   depends_on "python@3.15" => :test
@@ -22,6 +26,9 @@ class Maturin < Formula
   end
 
   def install
+    # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
+
     system "cargo", "install", *std_cargo_args
     generate_completions_from_executable(bin/"maturin", "completions")
 
