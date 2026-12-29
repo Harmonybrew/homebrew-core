@@ -12,7 +12,7 @@ class Iproute2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "478aad54901f974bdacdc8cf461df9b040a1ef836823305aced7351a3366fd08"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4904b583ed2b0cd0d53e29e5b0d965c2c8b1fb75b9bf639d881594c07020e1d6"
   end
 
   depends_on "bison" => :build
