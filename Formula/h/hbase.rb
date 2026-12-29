@@ -7,7 +7,7 @@ class Hbase < Formula
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a8acdc21f9117d929a0ce0d8aad559ea7323027b5cc39147e516f838b8037e85"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ab83de0338b5731f3dde9ba9259e0722376def97e9e1064cf7efaab0e1f1d5f2"
   end
 
   depends_on "ant" => :build
