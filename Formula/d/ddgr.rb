@@ -8,7 +8,7 @@ class Ddgr < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8308708ee384603cba8e95e88a26b94a1c57b03248d3f328853c788586e8f005"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "701a32ca6ab3ac2869ea16e1ebf2d44105bdf869c92cfaba61c79143c1fc120b"
   end
 
   uses_from_macos "python"
