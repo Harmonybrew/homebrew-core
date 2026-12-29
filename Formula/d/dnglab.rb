@@ -6,7 +6,7 @@ class Dnglab < Formula
   license "LGPL-2.1-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "caba6fdf34d647abb17116d60180e1602e7d779e7bd141559d3a6374c11129b5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ddf48683a9202efb316fbf3b5ab9c671d9daacea368abe7f4ddd89c6898f826b"
   end
 
   depends_on "rust" => :build
