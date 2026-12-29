@@ -11,7 +11,7 @@ class Jenkins < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "72a6fde170a964eac22d31c9ba04f8eb66ce950ae3e7ebd1549eba7088773063"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bdfe0701809ae87dce773dc236982498ad70c1c4c923d1b4d659af085c9f773c"
   end
 
   head do
