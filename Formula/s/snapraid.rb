@@ -1,12 +1,12 @@
 class Snapraid < Formula
   desc "Backup program for disk arrays"
   homepage "https://www.snapraid.it/"
-  url "https://github.com/amadvance/snapraid/releases/download/v15.2/snapraid-15.2.tar.gz"
-  sha256 "0740169f66c506c29846a5aef57d2b11ffe5c354c5bb0ba260f2b5f328f985c5"
+  url "https://github.com/amadvance/snapraid/releases/download/v15.3/snapraid-15.3.tar.gz"
+  sha256 "2844cbfa7838dc9546ce7349820b56b4b17581d38844e899e4799a0f3abb4431"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "11ce4e7aebdba999991c4c8f638b390d6baaa86417a925106a9d90ae8a046520"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b72e95dbcd8fb89c22e31901b79e7d57ccb59dbac8fb929cdb66f85ba4fa2961"
   end
 
   head do
@@ -15,6 +15,17 @@ class Snapraid < Formula
     depends_on "autoconf" => :build
     depends_on "automake" => :build
   end
+
+  # OHOS: the SDK's Clang 15 does not recognize the AArch64 "nofp" target
+  # attribute used by snapraid 15.3 for its NEON kernels. Clang 15 accepts
+  # "general-regs-only" on AArch64 with the same register-restriction effect.
+  if OS.ohos?
+    patch do
+      file "Patches/snapraid/0001-ohos-clang15-neon-target.patch"
+    end
+  end
+
+  deny_network_access!
 
   def install
     system "./autogen.sh" if build.head?
