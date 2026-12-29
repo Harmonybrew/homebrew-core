@@ -6,7 +6,7 @@ class Mp4v2 < Formula
   license "MPL-1.1"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "36d7cc9dbbe0819cce2172a11b9b403240a23e13a4e383c4dfec7ad107608871"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "11ae6f042f2b807dd811b11d39e8de2a8369855df821aeb42290f20dda49e7f0"
   end
 
   depends_on "pkgconf" => :build
