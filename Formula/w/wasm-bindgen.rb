@@ -7,7 +7,7 @@ class WasmBindgen < Formula
   head "https://github.com/wasm-bindgen/wasm-bindgen.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb4a360fc8177c130b5df757abd515fc8cb7f131799753459784bed991eef1a5"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e2e9e9462b86db6b03e24d550db69699f034df6cc1a9582ff24720f3edaabb92"
   end
 
   # OHOS build environment doesn't provide cmake, which aws-lc-sys requires
