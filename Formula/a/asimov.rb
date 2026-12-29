@@ -9,7 +9,7 @@ class Asimov < Formula
   deny_network_access!
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3b13cd479d632ab6e31976447871d205aaf09d0deedab7949c1e999e526addec"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "155ac8587449c9de8eaa9a02b2901fe353d0c65577230bd6778e98febb968f1e"
   end
 
   # OpenHarmony: toybox stat does not support BSD -f syntax used in doctor.sh.
