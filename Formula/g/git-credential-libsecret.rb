@@ -11,7 +11,7 @@ class GitCredentialLibsecret < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c2893a2ce6c22fb289f5f5cd28b9f689694e0a416b18571f3b3de1b6d40e9965"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "c7cdd1538b6985d525a662146645eba1e6e09122dd79cbe4673bbe6ee89846ea"
   end
 
   depends_on "pkgconf" => :build
