@@ -6,7 +6,7 @@ class Killport < Formula
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cade6817844c1cbc69f6eba776650f877d50677b17efc0ac46f3291fb80fd724"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9a1d9e1e4b8f013915bc25d9eea30b52a77e8b8195ae63bdef3c2f426d3008cf"
   end
 
   depends_on "rust" => :build
