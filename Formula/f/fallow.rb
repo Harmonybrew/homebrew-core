@@ -13,7 +13,7 @@ class Fallow < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4c1ab773f10352c0b944e36559a2180cff8f9fa22d973f254bded3c241c2a6e1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "172bcb83951dbe3af122d02e8acc82d41f41e03a1d29bde76612a74047f78bba"
   end
 
   # OpenHarmony: aws-lc-sys builds through CMake, which the OHOS build
