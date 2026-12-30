@@ -4,16 +4,16 @@ class Zola < Formula
   url "https://github.com/getzola/zola/archive/refs/tags/v0.23.6.tar.gz"
   sha256 "193db594222cd9c1097387ce17272cbbe672c3a894c263f6f4c436a7fedb379f"
   license "EUPL-1.2"
-  revision 1
+  revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "454c64a5e357a9d220e273f2cdbf19c98e55aed906b84a63d36f329f0d9721e8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5dc82cb256ecc0eed6eded12ddb8f7c1be8d226708c7331864cd5a305392007a"
   end
 
+  # OHOS builds need cmake to build the bundled aws-lc-sys; upstream does not depend on it.
+  depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  # Harmonybrew: OHOS builds need cmake to build the bundled aws-lc-sys; upstream does not depend on it.
-  depends_on "cmake" if OS.ohos?
   depends_on "oniguruma" # for onig_sys
 
   on_linux do
@@ -27,7 +27,6 @@ class Zola < Formula
   end
 
   def install
-    # Harmonybrew: OHOS keeps this aws-lc-sys workaround; upstream does not set it.
     # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
     ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
 
