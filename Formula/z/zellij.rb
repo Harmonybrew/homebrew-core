@@ -8,7 +8,7 @@ class Zellij < Formula
   head "https://github.com/zellij-org/zellij.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6b4de1df469c5b71d4960bbc24b05f704c2f02e2d4dd08cade2587916acc105"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b418c4de4718661b0a794eb29503ae0573c1ca136176be6f06c7efbd4f5f62b"
   end
 
   # aws-lc-sys builds through CMake on OHOS.
