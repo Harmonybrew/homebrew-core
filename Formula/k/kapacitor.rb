@@ -15,7 +15,7 @@ class Kapacitor < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c671e898e7d8e97ba5fb28d8000a20ac2b5b61aaff8b59cbdf79c8349c699a5a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba6a72ebc20d1c61899b88bd9b529ad3df585c5626aff913493c2ad463378b29"
   end
 
   depends_on "go" => :build
