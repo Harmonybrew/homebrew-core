@@ -7,13 +7,14 @@ class Dalfox < Formula
   head "https://github.com/hahwul/dalfox.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e7ea12fe018a1df44d229ad6cf1a98950eb3d4c2ece139c92f193ab36f193b9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4510b38fc9fe5f433c86771b33bb83b07a1ef0fe79a0fd5781116909e1524299"
   end
 
-  depends_on "rust" => :build
   # The OHOS build environment doesn't provide cmake, which the aws-lc-sys
   # build path requires.
   depends_on "cmake" => :build if OS.ohos?
+  depends_on "rust" => :build
 
   def install
     # OHOS: superenv overrides the `-O0` that aws-lc-sys' CPU Jitter RNG
@@ -23,11 +24,6 @@ class Dalfox < Formula
   end
 
   test do
-    if OS.ohos?
-      # Development container doesn't have /system/lib64/ndk,
-      # but the library exists in the OHOS SDK sysroot
-      ENV.prepend_path "LD_LIBRARY_PATH", "/opt/ohos-sdk/ohos/native/sysroot/usr/lib/aarch64-linux-ohos"
-    end
     assert_match version.to_s, shell_output("#{bin}/dalfox -V 2>&1")
 
     url = "https://pentest-ground.com:4280/vulnerabilities/xss_r/"
