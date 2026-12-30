@@ -4,6 +4,7 @@ class Codewhale < Formula
   url "https://github.com/Hmbown/CodeWhale/archive/refs/tags/v0.10.5.tar.gz"
   sha256 "0054bc1e0cd0380e1d84a2176010e81dc8442a789601efe9bda20303c23b6d83"
   license "MIT"
+  revision 1
   head "https://github.com/Hmbown/CodeWhale.git", branch: "main"
 
   livecheck do
@@ -31,10 +32,7 @@ class Codewhale < Formula
                 'rquickjs = { version = "0.14", features = ["futures"] }',
                 'rquickjs = { version = "0.14", features = ["futures", "bindgen"] }'
 
-      # aws-lc-sys locates the OHOS CMake toolchain through OHOS_SDK_NATIVE.
-      # Its vendored jitterentropy needs -O0, which the OHOS superenv shim
-      # overrides, so opt out instead of building it at -O0.
-      ENV["OHOS_SDK_NATIVE"] = "/opt/ohos-sdk/ohos/native"
+      # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
       ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
 
       # std_cargo_args hardcodes --locked, which would reject the Cargo.toml
