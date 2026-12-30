@@ -4,7 +4,7 @@ class Libnl < Formula
   url "https://github.com/thom311/libnl/releases/download/libnl3_12_0/libnl-3.12.0.tar.gz"
   sha256 "fc51ca7196f1a3f5fdf6ffd3864b50f4f9c02333be28be4eeca057e103c0dd18"
   license "LGPL-2.1-or-later"
-  revision 1
+  revision 2
 
   livecheck do
     url :stable
@@ -21,6 +21,7 @@ class Libnl < Formula
 
   depends_on "bison" => :build
   depends_on "flex" => :build
+  depends_on "ohos-sdk-native" => :build if OS.ohos?
   depends_on "pkgconf" => [:build, :test]
   depends_on :linux # Netlink sockets are only available in Linux.
 
@@ -28,7 +29,10 @@ class Libnl < Formula
     # Harmonybrew injects -D__MUSL__, which causes OHOS SDK's sys/socket.h to skip
     # the sockaddr_storage definition, but netinet/in.h and netinet/tcp.h need it.
     # Use absolute path to bypass libnl's private linux/socket.h shadow.
-    ENV.append_to_cflags "-include /opt/ohos-sdk/ohos/native/sysroot/usr/include/linux/socket.h" if OS.ohos?
+    if OS.ohos?
+      socket_header = formula_opt_prefix("ohos-sdk-native")/"sysroot/usr/include/linux/socket.h"
+      ENV.append_to_cflags "-include #{socket_header}"
+    end
     system "./configure", "--disable-silent-rules", "--sysconfdir=#{etc}", *std_configure_args
     system "make", "install"
   end
