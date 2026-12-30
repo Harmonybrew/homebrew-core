@@ -5,6 +5,7 @@ class Idutils < Formula
   mirror "https://ftp.gnu.org/gnu/idutils/idutils-4.6.tar.xz"
   sha256 "8181f43a4fb62f6f0ccf3b84dbe9bec71ecabd6dfdcf49c6b5584521c888aac2"
   license "GPL-3.0-or-later"
+  revision 1
 
   livecheck do
     url :stable
@@ -16,6 +17,7 @@ class Idutils < Formula
   end
 
   conflicts_with "coreutils", because: "both install `gid` and `gid.1`"
+  depends_on "ohos-sdk-native" => :test if OS.ohos?
 
   patch :p0 do
     on_macos do
@@ -61,7 +63,7 @@ class Idutils < Formula
     # The OHOS sandbox has no /usr/include, so build the ID database from the
     # headers the toolchain ships instead.
     if OS.ohos?
-      system bin/"mkid", "/opt/ohos-sdk/ohos/native/sysroot/usr/include"
+      system bin/"mkid", formula_opt_prefix("ohos-sdk-native")/"sysroot/usr/include"
     else
       system bin/"mkid", "#{MacOS.sdk_path if OS.mac?}/usr/include"
     end
