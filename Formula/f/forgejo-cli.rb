@@ -8,7 +8,7 @@ class ForgejoCli < Formula
   head "https://codeberg.org/forgejo-contrib/forgejo-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1d4c2134c2bdb765f8a6e0ff9bc315c440e2907d9e738c2e8235c7533f677474"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "6871f0936e4d28b301a5963b2900cad0f5e5ed1ae88c224859322866d58fbe49"
   end
 
   depends_on "cmake" => :build if OS.ohos?
