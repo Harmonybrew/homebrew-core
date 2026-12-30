@@ -4,6 +4,7 @@ class LibcapNg < Formula
   url "https://github.com/stevegrubb/libcap-ng/archive/refs/tags/v1.0.tar.gz"
   sha256 "c6d1d1bff16023846300bf73b6b06339a1c0753a9c0557500bc3d71e7764f865"
   license all_of: ["LGPL-2.1-or-later", "GPL-2.0-or-later"]
+  revision 1
   head "https://github.com/stevegrubb/libcap-ng.git", branch: "master"
 
   bottle do
@@ -14,6 +15,7 @@ class LibcapNg < Formula
   depends_on "automake" => :build
   depends_on "libtool" => :build
   depends_on "m4" => :build
+  depends_on "ohos-sdk-native" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "python-setuptools" => :build
   depends_on "python@3.14" => [:build, :test]
@@ -26,7 +28,10 @@ class LibcapNg < Formula
     # compiler's default include search path, so point configure at the SDK's
     # copy explicitly.
     configure_args = []
-    configure_args << "--with-capability-header=/opt/ohos-sdk/ohos/native/sysroot/usr/include/linux/capability.h" if OS.ohos?
+    if OS.ohos?
+      capability_header = formula_opt_prefix("ohos-sdk-native")/"sysroot/usr/include/linux/capability.h"
+      configure_args << "--with-capability-header=#{capability_header}"
+    end
     system "./configure", "--disable-silent-rules",
                           "--with-python3",
                           *configure_args,
