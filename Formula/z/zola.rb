@@ -7,7 +7,7 @@ class Zola < Formula
   revision 2
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "454c64a5e357a9d220e273f2cdbf19c98e55aed906b84a63d36f329f0d9721e8"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5dc82cb256ecc0eed6eded12ddb8f7c1be8d226708c7331864cd5a305392007a"
   end
 
   # OHOS builds need cmake to build the bundled aws-lc-sys; upstream does not depend on it.
