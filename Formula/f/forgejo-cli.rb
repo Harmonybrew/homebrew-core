@@ -4,20 +4,17 @@ class ForgejoCli < Formula
   url "https://static.crates.io/crates/forgejo-cli/forgejo-cli-0.7.0.crate"
   sha256 "a5c2eb931ed0c208ee432601850968158fbb1963a57313192db881e082060c46"
   license any_of: ["Apache-2.0", "MIT"]
+  revision 1
   head "https://codeberg.org/forgejo-contrib/forgejo-cli.git", branch: "main"
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "1d4c2134c2bdb765f8a6e0ff9bc315c440e2907d9e738c2e8235c7533f677474"
   end
 
+  depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "openssl@4"
-
-  # Harmonybrew: rustls pulls in aws-lc-sys, which can only build OHOS targets
-  # through a CMake-driven OHOS toolchain, so cmake is required on OHOS. Linux
-  # builds keep their preinstalled toolchain and are unaffected.
-  depends_on "cmake" => :build if OS.ohos?
 
   on_linux do
     depends_on "zlib-ng-compat"
@@ -30,9 +27,8 @@ class ForgejoCli < Formula
   end
 
   def install
-    # Harmonybrew: aws-lc-sys only builds OHOS targets through CMake and looks
-    # for the OHOS toolchain file under the SDK's native directory.
-    ENV["OHOS_SDK_NATIVE"] = "/opt/ohos-sdk/ohos/native" if OS.ohos?
+    # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
 
     system "cargo", "install", *std_cargo_args
 
