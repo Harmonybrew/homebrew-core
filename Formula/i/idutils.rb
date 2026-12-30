@@ -13,7 +13,7 @@ class Idutils < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d994b0d7abaff3c4ed8668ca6d6b05b094e4ffad8a2d1855aa53358c00aa375b"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b124fd1dbd4636745a60cef4d0af60958e14ca2eaed636c1f8df82ef7b5b375"
   end
 
   conflicts_with "coreutils", because: "both install `gid` and `gid.1`"
