@@ -7,7 +7,8 @@ class Dalfox < Formula
   head "https://github.com/hahwul/dalfox.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3e7ea12fe018a1df44d229ad6cf1a98950eb3d4c2ece139c92f193ab36f193b9"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4510b38fc9fe5f433c86771b33bb83b07a1ef0fe79a0fd5781116909e1524299"
   end
 
   # The OHOS build environment doesn't provide cmake, which the aws-lc-sys
