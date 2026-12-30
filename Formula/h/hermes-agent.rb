@@ -16,7 +16,7 @@ class HermesAgent < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4a2089dffd5aaff20e92a6031c0661620afa439d08c3f912d11ff83fc5b53a0c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "9c6e498bddeb8c1fd4fd5f7c68b88f580636619f5ba5e488cf5249b47811b7ad"
   end
 
   depends_on "cmake" => :build if OS.ohos?
