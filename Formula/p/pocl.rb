@@ -4,6 +4,7 @@ class Pocl < Formula
   url "https://github.com/pocl/pocl/archive/refs/tags/v7.2.tar.gz"
   sha256 "7ddc01a7afcd49d4ec7fa9bf94df20852db44fcda629a9763086a8c541e5da1e"
   license "MIT"
+  revision 1
   head "https://github.com/pocl/pocl.git", branch: "main"
 
   livecheck do
@@ -12,10 +13,11 @@ class Pocl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f30cfb108bc3f9fb791b4228181ac96e7b5a1cef6646e8979f1b082e4b0c0681"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff72d9a6d00cfed37a7e215609fa56fbf497643c7feb8d8ad43e5ed067a356be"
   end
 
   depends_on "cmake" => :build
+  depends_on "ohos-sdk-native" => :build if OS.ohos?
   depends_on "opencl-headers" => :build
   depends_on "pkgconf" => :build
   depends_on "hwloc"
@@ -56,7 +58,7 @@ class Pocl < Formula
     if OS.ohos?
       # CMake's find_file does not consult the compiler's implicit include
       # directories, so tell it where the OHOS SDK sysroot headers live.
-      args << "-DCMAKE_INCLUDE_PATH=#{HOMEBREW_PREFIX}/opt/ohos-sdk-native/sysroot/usr/include"
+      args << "-DCMAKE_INCLUDE_PATH=#{formula_opt_prefix("ohos-sdk-native")/"sysroot/usr/include"}"
     end
     if build.bottle?
       args << if Hardware::CPU.intel?
