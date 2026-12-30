@@ -8,7 +8,7 @@ class LibcapNg < Formula
   head "https://github.com/stevegrubb/libcap-ng.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fe9e25bc5ae249027d343b31235c5a043bbd089f8bcf4bdd8cc618bb67369471"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "4acf96bb94c4b9696ad4f9dd9b7708efe565bef21298b48e6f9024cd731d3903"
   end
 
   depends_on "autoconf" => :build
