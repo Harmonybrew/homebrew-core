@@ -6,8 +6,7 @@ class OpenapiDiff < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "44f94944c396c7461c08a5742906f184d8f602f02cc5c33868e8274d79d9ada2"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "76b53c6cdf86115a53758ed46e45fd7d80bcbe569dd61ede9c13418341178058"
   end
 
   depends_on "maven" => :build
