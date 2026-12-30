@@ -4,13 +4,15 @@ class RustlsFfi < Formula
   url "https://github.com/rustls/rustls-ffi/archive/refs/tags/v0.15.8.tar.gz"
   sha256 "1fb592d129feb66b0559291ec2d34efeda7d317b19eb4c20c8c3b31f1d9e53bd"
   license any_of: ["Apache-2.0", "MIT", "ISC"]
+  revision 1
   head "https://github.com/rustls/rustls-ffi.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "7d51cb7440b3e5e7d0e0bc1d1e2025784ecdf0df7c1b98c7204a7afdd9f00824"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "f55a29e33c3ef0048963fa5ef9127242858a4b93fa9be8596d33a4fab86072e4"
   end
 
   depends_on "cargo-c" => :build
+  depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
@@ -21,14 +23,10 @@ class RustlsFfi < Formula
   end
 
   def install
-    if OS.ohos?
-      # aws-lc-sys requires cmake, which is not part of the OHOS build
-      # environment. Use upstream's ring crypto backend instead.
-      system "cargo", "cinstall", "--jobs", ENV.make_jobs.to_s, "--release", "--prefix", prefix, "--libdir", lib,
-             "--no-default-features", "--features", "ring"
-    else
-      system "cargo", "cinstall", "--jobs", ENV.make_jobs.to_s, "--release", "--prefix", prefix, "--libdir", lib
-    end
+    # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
+
+    system "cargo", "cinstall", "--jobs", ENV.make_jobs.to_s, "--release", "--prefix", prefix, "--libdir", lib
   end
 
   test do
