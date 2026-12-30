@@ -5,6 +5,7 @@ class Kapacitor < Formula
       tag:      "v1.8.9",
       revision: "acdeb951399e424437df095eea22d71422df8dd0"
   license "MIT"
+  revision 1
   compatibility_version 1
   head "https://github.com/influxdata/kapacitor.git", branch: "master"
 
@@ -14,10 +15,11 @@ class Kapacitor < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "c671e898e7d8e97ba5fb28d8000a20ac2b5b61aaff8b59cbdf79c8349c699a5a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ba6a72ebc20d1c61899b88bd9b529ad3df585c5626aff913493c2ad463378b29"
   end
 
   depends_on "go" => :build
+  depends_on "ohos-sdk-native" => :build if OS.ohos?
   depends_on "pkgconf" => :build # for `pkg-config-wrapper`
   depends_on "rust" => :build
 
@@ -94,9 +96,8 @@ class Kapacitor < Formula
     prepare_ohos_flux if OS.ohos?
 
     if OS.ohos?
-      ENV.append "CGO_LDFLAGS",
-                 "-L/opt/ohos-sdk/ohos/native/sysroot/usr/lib/aarch64-linux-ohos " \
-                 "-ltime_service_ndk"
+      sdk_lib = formula_opt_prefix("ohos-sdk-native")/"sysroot/usr/lib/aarch64-linux-ohos"
+      ENV.append "CGO_LDFLAGS", "-L#{sdk_lib} -ltime_service_ndk"
     end
 
     resource("pkg-config-wrapper").stage do
