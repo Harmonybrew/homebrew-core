@@ -5,7 +5,7 @@
  #endif
  
 +#ifdef __OHOS__
-+/* /tmp is read-only on HarmonyOS (OpenHarmony); use the app cache dir
++/* /tmp is read-only on HarmonyOS; use the app cache dir
 + * (/data/storage/el2/base/cache), the standard tmpfs-backed temp location
 + * already used by the existing OHOS patches. */
 +#undef _PATH_TMP

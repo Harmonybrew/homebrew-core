@@ -6,7 +6,7 @@
  {
 -# ifdef HAVE_SETREUID
 +# ifdef __OHOS__
-+  /* HarmonyOS: setreuid/setregid not implemented, skip */
++  /* HarmonyOS: setreuid/setregid trigger SIGSYS; return early */
 +  return;
 +# elif defined(HAVE_SETREUID)
  
@@ -18,7 +18,7 @@
  {
 -# ifdef HAVE_SETREUID
 +# ifdef __OHOS__
-+  /* HarmonyOS: setreuid/setregid not implemented, skip */
++  /* HarmonyOS: setreuid/setregid trigger SIGSYS; return early */
 +  return;
 +# elif defined(HAVE_SETREUID)
  

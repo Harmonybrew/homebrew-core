@@ -21,7 +21,7 @@ class OhMyAgent < Formula
     node_modules.glob("{bare-fs,bare-os,bare-path,bare-url}/prebuilds/*")
                 .each { |dir| rm_r(dir) if dir.basename.to_s != "#{os}-#{arch}" }
 
-    # `better-sqlite3` prebuilds are keyed on the kernel name, and HarmonyOS
+    # `better-sqlite3` prebuilds are keyed on the kernel name, and OpenHarmony
     # reports `openharmony` instead of `linux`, so no prebuild is loadable.
     # Drop them and compile the native addon from source instead.
     rm_r(node_modules.glob("better-sqlite3/prebuilds/*"))

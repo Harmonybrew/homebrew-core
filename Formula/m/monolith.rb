@@ -9,8 +9,8 @@ class Monolith < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "d4807ad7184450d4de2c1182c0db1f055e44a43ba6dceb67211fb71545ae698b"
   end
 
-  # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
-  # aws-lc-sys build path requires (upstream images have it preinstalled).
+  # The OHOS build environment doesn't provide cmake, which the aws-lc-sys
+  # build path requires.
   depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => :build

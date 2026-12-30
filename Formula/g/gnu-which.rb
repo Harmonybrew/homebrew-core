@@ -16,7 +16,7 @@ class GnuWhich < Formula
 
     # which 2.25's configure uses bash-only syntax ([[ =~ ]]) that the
     # ci-runner's /bin/sh (mksh) rejects; force bash so configure re-execs.
-    # HarmonyOS-specific: the HarmonyOS ci-runner uses mksh as /bin/sh.
+    # OHOS-specific: the OHOS ci-runner uses mksh as /bin/sh.
     ENV["CONFIG_SHELL"] = "/bin/bash" if OS.ohos?
 
     args = %W[

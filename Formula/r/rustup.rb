@@ -19,13 +19,13 @@ class Rustup < Formula
 
   keg_only "it conflicts with rust"
 
-  # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
-  # aws-lc-sys build path requires (upstream images have it preinstalled).
+  # The OHOS build environment doesn't provide cmake, which the aws-lc-sys
+  # build path requires.
   depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
-  # HarmonyOS: the post-install hook (Patches/rustup/0003-ohos-post-install.patch)
+  # OHOS: the post-install hook (Patches/rustup/0003-ohos-post-install.patch)
   # uses patchelf to point the downloaded `cargo` at the Homebrew-provided
   # openssl@3/zlib-ng-compat libraries without affecting rustup itself.
   depends_on "patchelf" if OS.ohos?

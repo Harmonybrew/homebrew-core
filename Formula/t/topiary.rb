@@ -9,8 +9,8 @@ class Topiary < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "49e773a820873c3d48d14782502bc7342faa2b8ebdcfb7cb8f07ab5e13dfb55d"
   end
 
-  # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
-  # aws-lc-sys build path requires (upstream images have it preinstalled).
+  # The OHOS build environment doesn't provide cmake, which the aws-lc-sys
+  # build path requires.
   depends_on "cmake" => :build if OS.ohos?
   depends_on "rust" => :build
 

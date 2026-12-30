@@ -60,7 +60,7 @@
  }
 +#else /* NO_UDEV */
 +/*
-+ * HarmonyOS has no libudev. Enumerate the hidraw devices exposed under
++ * OpenHarmony has no libudev. Enumerate the hidraw devices exposed under
 + * /sys/class/hidraw directly and read the HID attributes from their uevent
 + * files, which carries the same information the udev path uses.
 + */

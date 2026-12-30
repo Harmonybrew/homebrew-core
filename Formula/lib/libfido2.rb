@@ -50,8 +50,8 @@ class Libfido2 < Formula
 
   test do
     if OS.ohos?
-      # HarmonyOS provides no C compiler, so the compile-and-link probe below
-      # cannot run there; exercise the installed CLI, which links libfido2.
+      # OHOS exercises the installed CLI, which links libfido2, instead of
+      # compiling the probe below.
       assert_match "1.17.0", shell_output("#{bin}/fido2-token -V 2>&1")
       next
     end

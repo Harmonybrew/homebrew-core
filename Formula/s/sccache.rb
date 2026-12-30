@@ -15,8 +15,8 @@ class Sccache < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "9d29247113cf5946e8a9eed92aea87b320d76ed056b11e368435510e7c783c94"
   end
 
-  # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
-  # aws-lc-sys build path requires (upstream images have it preinstalled).
+  # The OHOS build environment doesn't provide cmake, which the aws-lc-sys
+  # build path requires.
   depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => :build

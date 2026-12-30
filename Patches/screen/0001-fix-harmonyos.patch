@@ -5,7 +5,7 @@
  #include "help.h"
  #include "logfile.h"
 +
-+/* HarmonyOS: TIOCPKT not supported, use fallback */
++/* OpenHarmony: TIOCPKT not supported, use fallback */
 +#undef TIOCPKT
  #include "mark.h"
  #include "misc.h"
@@ -78,7 +78,7 @@
 -			Panic(0, "getpwuid() can't identify your account!");
 -			exit(1);
 +			/* Fallback: use environment variables when user is not
-+			 * in /etc/passwd (e.g. HarmonyOS) */
++			 * in /etc/passwd (e.g. OpenHarmony) */
 +			LoginName = getenv("USER");
 +			if (!LoginName)
 +				LoginName = getenv("LOGNAME");
@@ -109,7 +109,7 @@
 -		} else {
 -			Panic(0, "Error accessing %s", SocketPath);
 -		}
-+	/* HarmonyOS: directory owner is not the current user (Homebrew
++	/* OpenHarmony: directory owner is not the current user (Homebrew
 +	 * installs files as file_manager UID). The original mode 0700
 +	 * check verifies owner bits, but current user accesses through
 +	 * group permissions. Use access() to check actual permissions
@@ -161,7 +161,7 @@
  			continue;
  #endif
 -		mode = (int)st.st_mode & 0777;
-+		/* HarmonyOS: chmod has limited effect, files get group
++		/* OpenHarmony: chmod has limited effect, files get group
 +		 * permissions added by filesystem. Check only owner bits
 +		 * for session state (0600=detached, 0700=attached). */
 +		mode = (int)st.st_mode & 0700;
@@ -222,7 +222,7 @@
  #include <sys/ioctl.h>
  #include <sys/wait.h>
  
-+/* HarmonyOS: TIOCPKT is defined in system headers but the ioctl
++/* OpenHarmony: TIOCPKT is defined in system headers but the ioctl
 + * returns EPERM at runtime. Undefine to use screen built-in
 + * fallback (WNewAutoFlow) for flow control management. */
 +#undef TIOCPKT

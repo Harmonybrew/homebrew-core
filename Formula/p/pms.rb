@@ -14,7 +14,7 @@ class Pms < Formula
   depends_on "gettext" => :build unless OS.ohos?
   depends_on "pkgconf" => :build
 
-  # HarmonyOS uses musl libc, which does not provide libintl, so gettext is still
+  # OHOS uses musl libc, which does not provide libintl, so gettext is still
   # needed at runtime there; upstream only declares the runtime dependency on macOS.
   depends_on "gettext" if OS.ohos?
   depends_on "glib"

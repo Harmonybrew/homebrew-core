@@ -11,12 +11,12 @@ class Dalfox < Formula
   end
 
   depends_on "rust" => :build
-  # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
-  # aws-lc-sys build path requires (upstream images have it preinstalled).
+  # The OHOS build environment doesn't provide cmake, which the aws-lc-sys
+  # build path requires.
   depends_on "cmake" => :build if OS.ohos?
 
   def install
-    # HarmonyOS: superenv overrides the `-O0` that aws-lc-sys' CPU Jitter RNG
+    # OHOS: superenv overrides the `-O0` that aws-lc-sys' CPU Jitter RNG
     # needs, so opt out of building that entropy source.
     ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
     system "cargo", "install", *std_cargo_args

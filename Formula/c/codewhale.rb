@@ -15,9 +15,9 @@ class Codewhale < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "3f0bb46ff71957940c75567ade40b002393dcded6601832d38a56c273f9414b0"
   end
 
-  # HarmonyOS: aws-lc-sys (pulled in by jsonwebtoken's aws_lc_rs backend)
+  # OHOS: aws-lc-sys (pulled in by jsonwebtoken's aws_lc_rs backend)
   # only builds OHOS targets through its CMake builder, which the OHOS image
-  # doesn't provide (upstream images have cmake preinstalled).
+  # doesn't provide.
   depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build if OS.ohos?
   depends_on "rust" => :build

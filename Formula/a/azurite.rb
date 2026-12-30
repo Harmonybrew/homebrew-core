@@ -32,7 +32,7 @@ class Azurite < Formula
     if OS.ohos?
       # Azurite can take several seconds to start up and create its debug log,
       # so poll for the log file instead of relying on a fixed sleep.
-      # HarmonyOS startup is slower, hence the polling instead of upstream's sleep 2.
+      # Azurite startup is slower in the OHOS test environment, so poll instead of upstream's fixed sleep 2.
       deadline = Time.now + 30
       sleep 2 until Time.now > deadline || (testpath/"log.txt").exist?
     else

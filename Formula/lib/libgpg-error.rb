@@ -23,7 +23,7 @@ class LibgpgError < Formula
     # NOTE: gpg-error-config is deprecated upstream, so we should remove this at some point.
     # https://dev.gnupg.org/T5683
     # OHOS/musl: gnulib's weak-symbol detection is not reliable here, so force
-    # gl_cv_have_weak=no on HarmonyOS. Other platforms keep the upstream configure line.
+    # gl_cv_have_weak=no on OHOS. Other platforms keep the upstream configure line.
     configure_args = []
     configure_args << "gl_cv_have_weak=no" if OS.ohos?
     system "./configure", *std_configure_args,

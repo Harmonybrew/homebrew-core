@@ -12,7 +12,7 @@ class Prek < Formula
 
   depends_on "rust" => :build
 
-  # HarmonyOS: reqwest pulls in rustls, whose default crypto provider aws-lc-rs
+  # OHOS: reqwest pulls in rustls, whose default crypto provider aws-lc-rs
   # only builds through CMake, which the OHOS build environment does not ship.
   depends_on "cmake" => :build if OS.ohos?
 
@@ -25,7 +25,7 @@ class Prek < Formula
   def install
     ENV["PREK_COMMIT_HASH"] = ENV["PREK_COMMIT_SHORT_HASH"] = tap.user
     ENV["PREK_COMMIT_DATE"] = time.strftime("%F")
-    # HarmonyOS: aws-lc-sys' vendored jitterentropy must be compiled with -O0,
+    # OHOS: aws-lc-sys' vendored jitterentropy must be compiled with -O0,
     # but the OHOS superenv compiler shim forces its own optimization level.
     # Opt out of that optional entropy source instead of relaxing the shim.
     ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?

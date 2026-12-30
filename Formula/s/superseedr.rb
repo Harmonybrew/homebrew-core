@@ -10,8 +10,8 @@ class Superseedr < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "079946f3131583a10d0a8dac45bb5f3e497f4c9872c5425d890f665e9dfb6ccc"
   end
 
-  # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
-  # aws-lc-sys build path requires (upstream images have it preinstalled).
+  # The OHOS build environment doesn't provide cmake, which the aws-lc-sys
+  # build path requires.
   depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
@@ -51,7 +51,7 @@ class Superseedr < Formula
   end
 
   def install
-    # HarmonyOS: the compiler shim (superenv) overrides the -O0 that
+    # OHOS: the compiler shim (superenv) overrides the -O0 that
     # jitterentropy (vendored in aws-lc-sys) requires; opt out instead of
     # compiling AWS-LC at -O0.
     ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?

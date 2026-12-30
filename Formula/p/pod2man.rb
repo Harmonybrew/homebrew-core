@@ -17,7 +17,7 @@ class Pod2man < Formula
 
   keg_only "it conflicts with the pod2man that ships with Perl"
 
-  # OHOS has no system perl, so use the brewed perl formula.
+  # HarmonyOS PC has no system perl, so use the brewed perl formula.
   depends_on "perl" if OS.ohos?
 
   resource "Pod::Simple" do

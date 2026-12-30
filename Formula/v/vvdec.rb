@@ -16,8 +16,8 @@ class Vvdec < Formula
 
   def install
     if OS.ohos?
-      # HarmonyOS: per-source `-march` runtime CPU detection is not usable, so disable
-      # the ARM SIMD RDM path explicitly (unchanged tap behaviour on OHOS).
+      # OHOS: per-source `-march` runtime CPU detection is not usable, so disable
+      # the ARM SIMD RDM path explicitly.
       extra_cmake_args = ["-DVVDEC_ENABLE_ARM_SIMD_RDM=OFF"]
     else
       # SIMD implementations behind the per-source `-march` flags are chosen at runtime.

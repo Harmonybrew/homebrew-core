@@ -11,8 +11,8 @@ class Drill < Formula
     sha256 cellar: :any_skip_relocation, arm64_ohos: "773e727c2b8a4e9d0cf3eb1515763ed8798cde9934e6b6a6ef849e9968eef952"
   end
 
-  # HarmonyOS: the OHOS build environment doesn't provide cmake, which the
-  # aws-lc-sys build path requires (upstream images have it preinstalled).
+  # The OHOS build environment doesn't provide cmake, which the aws-lc-sys
+  # build path requires.
   depends_on "cmake" => :build if OS.ohos?
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
@@ -26,7 +26,7 @@ class Drill < Formula
   end
 
   def install
-    # HarmonyOS: superenv overrides the `-O0` that aws-lc-sys' CPU Jitter RNG
+    # OHOS: superenv overrides the `-O0` that aws-lc-sys' CPU Jitter RNG
     # needs, so opt out of building that entropy source.
     ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
     system "cargo", "install", *std_cargo_args

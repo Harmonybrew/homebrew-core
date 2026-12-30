@@ -34,7 +34,7 @@ class Gascity < Formula
     if OS.ohos?
       # grpc v1.82.1 uses http2.TrailerPrefix which is excluded in
       # golang.org/x/net v0.54.0 on Go ≥1.27 (build constraint). Pin to v0.53.0.
-      # HarmonyOS is built with that Go toolchain; the pin has to run here because
+      # OHOS is built with that Go toolchain; the pin has to run here because
       # defining `fetch` makes the install phase network-denied.
       inreplace "go.mod", /^go\s+\S+$/, "\\0\nreplace golang.org/x/net => golang.org/x/net v0.53.0"
       system "go", "mod", "tidy"

@@ -11,8 +11,8 @@ class Chsrc < Formula
   end
 
   if OS.ohos?
-    # Add HarmonyOS/OpenHarmony OS detection to XY library.
-    # XY library's _xy_detect_os doesn't recognize HarmonyOS, causing SIGABRT.
+    # Add OpenHarmony OS detection to the XY library.
+    # The XY library's _xy_detect_os doesn't recognize OpenHarmony, causing SIGABRT.
     patch do
       file "Patches/chsrc/0001-add-ohos-os-detection.patch"
     end

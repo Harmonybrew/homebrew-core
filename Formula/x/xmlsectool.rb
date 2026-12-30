@@ -17,14 +17,14 @@ class Xmlsectool < Formula
   end
 
   depends_on "openjdk"
-  # HarmonyOS doesn't ship /bin/bash, so we need a Homebrew bash for the wrapper shebang
+  # HarmonyOS PC doesn't ship /bin/bash, so we need a Homebrew bash for the wrapper shebang
   depends_on "bash" if OS.ohos?
 
   def install
     prefix.install "doc/LICENSE.txt"
     rm_r("doc")
     libexec.install Dir["*"]
-    # Fix shebang: HarmonyOS doesn't have /bin/bash
+    # Fix shebang: HarmonyOS PC doesn't have /bin/bash
     if OS.ohos?
       inreplace libexec/"xmlsectool.sh", "#! /bin/bash", "#!#{Formula["bash"].opt_bin}/bash"
     end
