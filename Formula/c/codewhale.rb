@@ -13,7 +13,7 @@ class Codewhale < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f0bb46ff71957940c75567ade40b002393dcded6601832d38a56c273f9414b0"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5bd36b76d1b1f579bb1bba61d776c5f4368e7d2b2db2b4919fb1d0da069e628f"
   end
 
   # OHOS: aws-lc-sys (pulled in by jsonwebtoken's aws_lc_rs backend)
