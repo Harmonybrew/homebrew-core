@@ -13,7 +13,7 @@ class Pocl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f30cfb108bc3f9fb791b4228181ac96e7b5a1cef6646e8979f1b082e4b0c0681"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "ff72d9a6d00cfed37a7e215609fa56fbf497643c7feb8d8ad43e5ed067a356be"
   end
 
   depends_on "cmake" => :build
