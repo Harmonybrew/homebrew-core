@@ -4,12 +4,15 @@ class Zellij < Formula
   url "https://github.com/zellij-org/zellij/archive/refs/tags/v0.46.2.tar.gz"
   sha256 "ddaa85dd6c8e773a1486ab27de85e3b9b87e7f2a068b8e9a9e06d38ee005cd85"
   license "MIT"
+  revision 1
   head "https://github.com/zellij-org/zellij.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "d6b4de1df469c5b71d4960bbc24b05f704c2f02e2d4dd08cade2587916acc105"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "2b418c4de4718661b0a794eb29503ae0573c1ca136176be6f06c7efbd4f5f62b"
   end
 
+  # aws-lc-sys builds through CMake on OHOS.
+  depends_on "cmake" => :build if OS.ohos?
   depends_on "rust" => :build
 
   uses_from_macos "curl"
@@ -18,12 +21,6 @@ class Zellij < Formula
     depends_on "openssl@4" => :build
     depends_on "pkgconf" => :build
   end
-
-  # OpenHarmony builds need a CMake-driven toolchain (aws-lc-sys builds through
-  # CMake on OHOS) plus the OHOS SDK to locate the SDK libraries.
-  depends_on "cmake" => :build if OS.ohos?
-  depends_on "make" => :build if OS.ohos?
-  depends_on "ohos-sdk" => :build if OS.ohos?
 
   if OS.ohos?
     # close_fds 0.3.2 optimistically calls SYS_CLOSE_RANGE (436) on Linux and
@@ -72,10 +69,8 @@ class Zellij < Formula
     ENV["OPENSSL_DIR"] = formula_opt_prefix(openssl) if OS.linux?
 
     if OS.ohos?
-      # OHOS_NDK_HOME must point to ohos-sdk keg root (not native/): aws-lc-sys's
-      # build.rs double-appends "native/" to find ohos.toolchain.cmake. aws-lc-sys
-      # only has OHOS support via CMake path; NO_ASM panics under --release.
-      ENV["OHOS_NDK_HOME"] = formula_opt_prefix("ohos-sdk")
+      # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
+      ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
 
       # The native terminal client needs glutin/winit, whose x11 and wayland
       # platforms are both compiled out when target_env is "ohos". Keep the
@@ -115,4 +110,3 @@ class Zellij < Formula
     assert_match("zellij #{version}", shell_output("#{bin}/zellij --version"))
   end
 end
-
