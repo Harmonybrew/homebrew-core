@@ -9,7 +9,7 @@ class Gptme < Formula
   head "https://github.com/ErikBjare/gptme.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "acf333d78bcdc8337ffa0d6c3fe135f42e93a973436eeca4f5c7a6383590dbfc"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "21bdbea738ff08105b0687c5ffc0de028811f68e56c3f9435dab848e568c978d"
   end
 
   depends_on "rust" => :build # for jitter
