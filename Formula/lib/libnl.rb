@@ -15,8 +15,7 @@ class Libnl < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "ee5c1b1b722e141cb8de144850e85af7f776e678244664163f3ef49d1f8ac38f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0ba7b489862bcaf19016d655fe4ed1084525c8b2de491bcdbf36c0f4c6de7eb3"
   end
 
   depends_on "bison" => :build
