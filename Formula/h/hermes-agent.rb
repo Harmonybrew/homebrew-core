@@ -6,7 +6,7 @@ class HermesAgent < Formula
   url "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.22.4.tar.gz"
   sha256 "808464c45097ebc4febaed2d08bb936095262c6997ba7c49ee1a0c4e7f7c593e"
   license "MIT"
-  revision 2
+  revision 3
   version_scheme 1
   head "https://github.com/NousResearch/hermes-agent.git", branch: "main"
 
@@ -535,11 +535,8 @@ class HermesAgent < Formula
       # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
       ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
     elsif OS.ohos?
-      # The OHOS aws-lc formula does not ship Rust bindings, so build AWS-LC from
-      # source; aws-lc-sys requires CMake for OpenHarmony targets.
+      # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
       ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
-      ENV["AWS_LC_SYS_USE_SYSTEM"] = "0"
-      ENV["AWS_LC_SYS_CMAKE_BUILDER"] = "1"
     else
       # Can use brew aws-lc on Linux. macOS has symbol conflicts with OpenSSL (used by cryptography)
       ENV["AWS_LC_SYS_USE_SYSTEM"] = "1"
