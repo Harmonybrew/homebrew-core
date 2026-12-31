@@ -8,7 +8,7 @@ class CargoUpdate < Formula
   head "https://github.com/nabijaczleweli/cargo-update.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "643d145160b44d161765b4f74a9a319d5b39716d2117c92cb81fa9f39f49cf38"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "7655d52457cc8ceb6e94d26b6570897acf6559fe57027ea580e7df2212efdd9d"
   end
 
   depends_on "pkgconf" => :build
