@@ -4,6 +4,7 @@ class Fselect < Formula
   url "https://github.com/jhspetersson/fselect/archive/refs/tags/0.10.5.tar.gz"
   sha256 "6bce95ce28acbba074c36911d176c0a38b6799010653afa1abc35084bad642b0"
   license any_of: ["Apache-2.0", "MIT"]
+  revision 1
 
   bottle do
     sha256 cellar: :any_skip_relocation, arm64_ohos: "e54f8b70bff6da5c88d607e2c446ebe94621f5101392ceac6e8d77f1a9e3e353"
@@ -16,6 +17,14 @@ class Fselect < Formula
   depends_on "libgit2"
 
   uses_from_macos "bzip2"
+
+  # Support libgit2 2.0
+  patch do
+    url "https://github.com/jhspetersson/fselect/commit/b3f7834deb61eec92a811a9ff73646097df467d9.patch?full_index=1"
+    sha256 "97a161275b44198f8c76640e41da67f3b884e6761770d8fdb89c1d7509086504"
+    type :unofficial
+    resolves "https://github.com/jhspetersson/fselect/pull/188"
+  end
 
   def install
     ENV["LIBGIT2_NO_VENDOR"] = "1"
