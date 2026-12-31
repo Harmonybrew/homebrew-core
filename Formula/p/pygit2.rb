@@ -4,17 +4,18 @@ class Pygit2 < Formula
   url "https://files.pythonhosted.org/packages/bc/98/7bdc6cb5417cd3a0781140d8284d10ac5d81a74733e0df0e1f4db8866eb1/pygit2-1.21.1.tar.gz"
   sha256 "b83b81c05b2aa9552ed0a8d5a5d1c23f6e5526c2cae1478846718bd1fa35433a"
   license "GPL-2.0-only" => { with: "GCC-exception-2.0" }
+  revision 1
   compatibility_version 1
   head "https://github.com/libgit2/pygit2.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "f66c6ff48e4e70cf3b63f654c13a19618deb314913e3815639a341ee6cbfa30e"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "bf34f1e8aa40efa82efe35b4f79860964155b3ce64dbcdc08c6ad45050acee22"
   end
 
   depends_on "python@3.14" => [:build, :test]
   depends_on "python@3.15" => [:build, :test]
   depends_on "cffi"
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/libgit2/pygit2/commit/2ab0f41207de
 
   pypi_packages exclude_packages: %w[cffi pycparser]
 
