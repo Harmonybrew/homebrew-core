@@ -12,7 +12,7 @@ class GitXet < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cad17a7ec15a3f4804a8fa941815091629a59073e6a96f7336ff8062caa8dcf1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8105b9ca54215c127253dbfd9880243358709847c27027a1124f0ae02d5e6130"
   end
 
   # OHOS: aws-lc-sys (pulled in through rustls) only builds through CMake, so
