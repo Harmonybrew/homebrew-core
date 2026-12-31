@@ -10,7 +10,7 @@ class GitWorkspace < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a6bf1f91c26b2163d04f34e46dd0e92d39f71009c9f4750f5c30324f3319a2f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "48640df63f2b530ffe48f2fa14cd12df4acc0bcbbaf4bfbdec6074ff91654af1"
   end
 
   depends_on "pkgconf" => :build
