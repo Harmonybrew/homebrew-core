@@ -1,10 +1,9 @@
 class Fw < Formula
   desc "Workspace productivity booster"
   homepage "https://github.com/brocode/fw"
-  url "https://github.com/brocode/fw/archive/refs/tags/v2.21.0.tar.gz"
-  sha256 "9a8b3b1f483118597e07de9561c0fac3412b896aa950243726ef553a705561ac"
+  url "https://github.com/brocode/fw/archive/refs/tags/v2.22.0.tar.gz"
+  sha256 "9ef42ab17fc18022b352c45d96b10471fa2f03b8cbc87c519e6d0b48fbca1641"
   license "WTFPL"
-  revision 2
 
   # This repository also contains version tags for other tools (e.g., `v4.4.0`
   # is an `fblog` tag), so we can't reliably determine which tags are for `fw`.
@@ -16,18 +15,20 @@ class Fw < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb663d4d1c90abb68c414f80fba132a93d9ba61c78990275aa1bd924697cf95c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a43a1fd57c5935847f53313b56812e016d0fda0feff516f4f8d08fbc657df69"
   end
 
+  # The aws-lc-sys build path requires cmake, which the OHOS build environment
+  # doesn't provide.
+  depends_on "cmake" => :build if OS.ohos?
+  depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
-
-  on_linux do
-    depends_on "zlib-ng-compat"
-  end
+  depends_on "libgit2"
+  depends_on "libssh2"
+  depends_on "openssl@4"
 
   resource "fw.1" do
-    url "https://github.com/brocode/fw/releases/download/v2.21.0/fw.1"
+    url "https://github.com/brocode/fw/releases/download/v2.22.0/fw.1"
     sha256 "2c27213d3c5dea906000ccb363ca70f167da0f67e74c243a890a935a102b3972"
 
     livecheck do
@@ -52,8 +53,12 @@ class Fw < Formula
   end
 
   def install
+    # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1" if OS.ohos?
+    ENV["LIBGIT2_NO_VENDOR"] = "1"
+    ENV["LIBSSH2_SYS_USE_PKG_CONFIG"] = "1"
     # Ensure that the `openssl` crate picks up the intended library.
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
 
     system "cargo", "install", *std_cargo_args
     man1.install resource("fw.1")
