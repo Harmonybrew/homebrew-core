@@ -9,7 +9,7 @@ class Libgit2Glib < Formula
   head "https://gitlab.gnome.org/GNOME/libgit2-glib.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "390912210ad6a6b7248d8d3dbad889068918302ff878331fc58575e5f9d15100"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "776171e794b6684bf77e8104b7a63dd4b7846b5faccabc13c4206e4946ede429"
   end
 
   depends_on "gobject-introspection" => :build
