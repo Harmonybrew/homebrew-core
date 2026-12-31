@@ -17,7 +17,7 @@ class DeepseekHarness < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "58a87def39ceff105395b319244fe4526c0f1d9129eff48750782a6ede7acb62"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0547c6111786cead6d8ad6f67ce9995765947dda22196001df90f9d2570455db"
   end
 
   resource "lightningcss-wasm" do
