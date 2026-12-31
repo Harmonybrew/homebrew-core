@@ -4,15 +4,16 @@ class CargoUdeps < Formula
   url "https://github.com/est31/cargo-udeps/archive/refs/tags/v0.1.61.tar.gz"
   sha256 "c50b60817cf112fb8cfd4272bbdd3c342947c72aeb60435c87d45d197da96e77"
   license any_of: ["Apache-2.0", "MIT"]
+  revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e13b401a4b5b57668c606de0d66707c6374ad04dc1e1ca8d12e38342e31d6fe"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0f82ce0541ad1c9ea2de6746e3d38ebc72674dd6d282aaf3ea845f9abc1cf03"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "rustup" => :test
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/rust-lang/rust/issues/167894
   depends_on "libssh2"
   depends_on "openssl@4"
 
@@ -63,7 +64,7 @@ class CargoUdeps < Formula
     end
 
     [
-      formula_opt_lib("libgit2")/shared_library("libgit2"),
+      formula_opt_lib("libgit2@1.9")/shared_library("libgit2"),
       formula_opt_lib("libssh2")/shared_library("libssh2"),
       formula_opt_lib("openssl@4")/shared_library("libssl"),
     ].each do |library|
