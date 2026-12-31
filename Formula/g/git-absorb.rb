@@ -4,6 +4,7 @@ class GitAbsorb < Formula
   url "https://github.com/tummychow/git-absorb/archive/refs/tags/0.9.0.tar.gz"
   sha256 "a0f74e6306d7fbd746d2b4a6856621d46a7f82e3e88b6bb8b6fc0480cf811f53"
   license "BSD-3-Clause"
+  revision 1
   head "https://github.com/tummychow/git-absorb.git", branch: "master"
 
   bottle do
@@ -14,7 +15,7 @@ class GitAbsorb < Formula
   depends_on "asciidoctor" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/tummychow/git-absorb/pull/221
 
   def install
     ENV["LIBGIT2_NO_VENDOR"] = "1"
@@ -48,7 +49,7 @@ class GitAbsorb < Formula
     system "git", "absorb"
 
     require "utils/linkage"
-    library = formula_opt_lib("libgit2")/shared_library("libgit2")
+    library = formula_opt_lib("libgit2@1.9")/shared_library("libgit2")
     assert Utils.binary_linked_to_library?(bin/"git-absorb", library),
            "No linkage with #{library.basename}! Cargo is likely using a vendored version."
   end
