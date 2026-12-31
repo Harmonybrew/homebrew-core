@@ -7,7 +7,7 @@ class Fselect < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "e54f8b70bff6da5c88d607e2c446ebe94621f5101392ceac6e8d77f1a9e3e353"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "03e6ed98f61a6b5403b316f508929e17a569fb909105c51188f6acb283c80e31"
   end
 
   depends_on "cmake" => :build # for libz-ng-sys
