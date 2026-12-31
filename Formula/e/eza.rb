@@ -8,7 +8,7 @@ class Eza < Formula
   head "https://github.com/eza-community/eza.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a8145fba51b43a016a072711358348d6610e35b9e1ce5e19ae08f26d03a7e8c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "92a9237ee1da4b05211dcef805759c13c2e6770193820496c194b4b0a2f45525"
   end
 
   depends_on "pandoc" => :build
