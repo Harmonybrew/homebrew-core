@@ -4,6 +4,7 @@ class GitXet < Formula
   url "https://github.com/huggingface/xet-core/archive/refs/tags/git-xet-v0.2.1.tar.gz"
   sha256 "df2a90a8266918bf2aba35e22276c745d11bd9c39850410f78ebbf2b50d0c87c"
   license "Apache-2.0"
+  revision 1
 
   livecheck do
     url :stable
@@ -11,7 +12,7 @@ class GitXet < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cad17a7ec15a3f4804a8fa941815091629a59073e6a96f7336ff8062caa8dcf1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8105b9ca54215c127253dbfd9880243358709847c27027a1124f0ae02d5e6130"
   end
 
   # OHOS: aws-lc-sys (pulled in through rustls) only builds through CMake, so
@@ -20,7 +21,7 @@ class GitXet < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "git-lfs"
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/huggingface/xet-core/pull/1146
   depends_on "libssh2"
   depends_on "openssl@4"
 
