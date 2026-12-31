@@ -2,6 +2,7 @@ class Rust < Formula
   desc "Safe, concurrent, practical language"
   homepage "https://www.rust-lang.org/"
   license any_of: ["Apache-2.0", "MIT"]
+  revision 1
   compatibility_version 1
   head "https://github.com/rust-lang/rust.git", branch: "main"
 
@@ -99,7 +100,7 @@ class Rust < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fa364d48c932d8df30e104fcf7889f349a2e192eb047f2d2790f997bca595808"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3d58d936a6148a04bc779d88440f4b9fde3cabadba4c4806394cda8c39b756ae"
   end
 
   if OS.ohos?
@@ -136,7 +137,7 @@ class Rust < Formula
   # tool can load without leaking its library path into the build environment.
   depends_on "openssl@3" => [:build, :no_linkage] if OS.ohos?
   depends_on "patchelf" => :build if OS.ohos?
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/rust-lang/rust/issues/167894
   depends_on "libssh2"
   depends_on "llvm" unless OS.ohos?
   depends_on "openssl@4"
@@ -342,7 +343,7 @@ class Rust < Formula
     # We only check the tools' linkage here. No need to check rustc.
     expected_linkage = {
       bin/"cargo" => [
-        formula_opt_lib("libgit2")/shared_library("libgit2"),
+        formula_opt_lib("libgit2@1.9")/shared_library("libgit2"),
         formula_opt_lib("libssh2")/shared_library("libssh2"),
         formula_opt_lib(openssl)/shared_library("libssl"),
       ],
