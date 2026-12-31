@@ -10,7 +10,7 @@ class Gitui < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "08951f899871101e8b5c89d99dfa4793a8349e07db634a275642f3cd24570978"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3f6fef213c9974df37480347c9c8e94fe278611ecdf1af84ff50ab9857b0f4a7"
   end
 
   depends_on "pkgconf" => :build
