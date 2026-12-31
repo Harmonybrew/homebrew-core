@@ -8,8 +8,7 @@ class GitAbsorb < Formula
   head "https://github.com/tummychow/git-absorb.git", branch: "master"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "b6e306732a18b57995f4bd2e6dafa40db08c738bebf15c82cffc4baa65dbe356"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e9af3828dce8960a2536956dc17280ddd029ad1690d04f80d811b49889a8038"
   end
 
   depends_on "asciidoctor" => :build
