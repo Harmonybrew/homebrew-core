@@ -9,7 +9,7 @@ class GitDelta < Formula
   head "https://github.com/dandavison/delta.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "fcdf8eae54e699dc8e10954ca1d292ab6ce290b0b56c59014f17d861d0b946ff"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "dbc55d392953799d09d03a4249b0213bcdef4f76de80ad31bc140ce5c2b259e2"
   end
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
