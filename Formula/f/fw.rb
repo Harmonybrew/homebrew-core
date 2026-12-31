@@ -15,7 +15,7 @@ class Fw < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "bb663d4d1c90abb68c414f80fba132a93d9ba61c78990275aa1bd924697cf95c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "0a43a1fd57c5935847f53313b56812e016d0fda0feff516f4f8d08fbc657df69"
   end
 
   # The aws-lc-sys build path requires cmake, which the OHOS build environment
