@@ -4,15 +4,15 @@ class Cocogitto < Formula
   url "https://github.com/cocogitto/cocogitto/archive/refs/tags/7.0.0.tar.gz"
   sha256 "cc00dacf1dd12b63976b0ca3c4ec383f902a95ed148968ccd35d9a174f66966f"
   license "MIT"
+  revision 1
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "8b82d6f76cf54c0b06dbf1261d27ac81051dd5b70776f74c26272555501fb2e1"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5278b880fd3b742c253c9ee9800510e950c74dc529aedab5aded5e2faa528109"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/cocogitto/cocogitto/pull/606
 
   conflicts_with "cogapp", "cog", because: "both install `cog` binaries"
 
@@ -43,7 +43,7 @@ class Cocogitto < Formula
     assert_equal "No errored commits", shell_output("#{bin}/cog check 2>&1").strip
 
     require "utils/linkage"
-    library = formula_opt_lib("libgit2")/shared_library("libgit2")
+    library = formula_opt_lib("libgit2@1.9")/shared_library("libgit2")
     assert Utils.binary_linked_to_library?(bin/"cog", library),
            "No linkage with #{library.basename}! Cargo is likely using a vendored version."
   end
