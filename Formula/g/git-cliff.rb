@@ -7,7 +7,7 @@ class GitCliff < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "cf805260ff4cc166a1e55ce3a0c884d467965fc13b1ef2793c1530fc92f11645"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "54a2073ee773b7fcfe014a768b510f463f2e6641bfc54d7181c15233f1dd6db1"
   end
 
   depends_on "pkgconf" => :build
