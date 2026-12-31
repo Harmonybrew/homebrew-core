@@ -5,6 +5,7 @@ class CargoC < Formula
   version "0.10.26"
   sha256 "5ff6e05531e58286d3c02ec0adb7f254e5d532a8d4b667f30b9942d802e1db25"
   license "MIT"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -13,12 +14,12 @@ class CargoC < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a175a05e9e2061406f1f5018a658dbd0afd9d1548f7d0ef5c994fd70df0ecdce"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e26a0357cbd9f9f19d1ae626c2117d7c0e292cad141b038d1bfd61daa8ed6ad4"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/rust-lang/rust/issues/167894
   depends_on "libssh2"
   depends_on "openssl@4"
 
@@ -54,7 +55,7 @@ class CargoC < Formula
     assert_match cargo_error, shell_output("#{bin}/cargo-cbuild cbuild 2>&1", 1)
 
     [
-      formula_opt_lib("libgit2")/shared_library("libgit2"),
+      formula_opt_lib("libgit2@1.9")/shared_library("libgit2"),
       formula_opt_lib("libssh2")/shared_library("libssh2"),
       formula_opt_lib("openssl@4")/shared_library("libssl"),
       formula_opt_lib("openssl@4")/shared_library("libcrypto"),
