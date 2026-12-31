@@ -4,16 +4,25 @@ class Eza < Formula
   url "https://github.com/eza-community/eza/archive/refs/tags/v0.23.5.tar.gz"
   sha256 "bbf179f2611c904014431740b559e8055276c12fcf978a7e31c271663548337f"
   license "EUPL-1.2"
+  revision 1
   head "https://github.com/eza-community/eza.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "2a8145fba51b43a016a072711358348d6610e35b9e1ce5e19ae08f26d03a7e8c"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "92a9237ee1da4b05211dcef805759c13c2e6770193820496c194b4b0a2f45525"
   end
 
   depends_on "pandoc" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "libgit2"
+
+  # Support libgit2 2.0
+  patch do
+    url "https://github.com/eza-community/eza/commit/7925e47bd46598ed71a5d516d8264d0086f3d830.patch?full_index=1"
+    sha256 "7e96fc610b4052edea1a63c962dc1f415c7730b3a943f7c3e17dedb1fe1b7f11"
+    type :unofficial
+    resolves "https://github.com/eza-community/eza/pull/2024"
+  end
 
   deny_network_access!
 
