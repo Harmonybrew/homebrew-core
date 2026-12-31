@@ -14,7 +14,7 @@ class CargoC < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "a175a05e9e2061406f1f5018a658dbd0afd9d1548f7d0ef5c994fd70df0ecdce"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "e26a0357cbd9f9f19d1ae626c2117d7c0e292cad141b038d1bfd61daa8ed6ad4"
   end
 
   depends_on "pkgconf" => :build
