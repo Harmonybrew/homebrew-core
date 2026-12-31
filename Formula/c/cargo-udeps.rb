@@ -7,7 +7,7 @@ class CargoUdeps < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "1e13b401a4b5b57668c606de0d66707c6374ad04dc1e1ca8d12e38342e31d6fe"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "b0f82ce0541ad1c9ea2de6746e3d38ebc72674dd6d282aaf3ea845f9abc1cf03"
   end
 
   depends_on "pkgconf" => :build
