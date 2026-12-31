@@ -4,7 +4,7 @@ class GitInteractiveRebaseTool < Formula
   url "https://github.com/MitMaro/git-interactive-rebase-tool/archive/refs/tags/2.4.1.tar.gz"
   sha256 "0b1ba68a1ba1548f44209ce1228d17d6d5768d72ffa991909771df8e9d42d70d"
   license "GPL-3.0-or-later"
-  revision 5
+  revision 6
 
   livecheck do
     url :stable
@@ -12,13 +12,12 @@ class GitInteractiveRebaseTool < Formula
   end
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "9b476ce11cd8d51ba8b808a7dede683e148c37d3be32c8d29761b31f1f9b39bd"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "63ac1c1e13fa1939cf5f036fbf3ac2b14165ae8378f8083d95ffde5fa1f034a3"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/MitMaro/git-interactive-rebase-tool/pull/991
 
   on_linux do
     depends_on "zlib-ng-compat"
@@ -66,7 +65,7 @@ class GitInteractiveRebaseTool < Formula
     assert_equal expected_git_rebase_todo, todo_file.read
 
     [
-      formula_opt_lib("libgit2")/shared_library("libgit2"),
+      formula_opt_lib("libgit2@1.9")/shared_library("libgit2"),
     ].each do |library|
       assert Utils.binary_linked_to_library?(bin/"interactive-rebase-tool", library),
              "No linkage with #{library.basename}! Cargo is likely using a vendored version."
