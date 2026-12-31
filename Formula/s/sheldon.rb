@@ -4,10 +4,11 @@ class Sheldon < Formula
   url "https://github.com/rossmacarthur/sheldon/archive/refs/tags/0.8.6.tar.gz"
   sha256 "125f84ee020b0801845b2a55b28049ca9b36fa54f0dc6b49abd3970c6f66498a"
   license any_of: ["Apache-2.0", "MIT"]
+  revision 1
   head "https://github.com/rossmacarthur/sheldon.git", branch: "trunk"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "64db06c5c5e1adc5054039818ed1793b7b70b5b4ca3f92758ed74a7f2dde991f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3cb3399a3e0e2ca844f8e928fd78e4e6e1f4704997ec1f4b695ef98c21367e05"
   end
 
   depends_on "pkgconf" => :build
@@ -20,6 +21,14 @@ class Sheldon < Formula
   # see discussions in https://github.com/Homebrew/homebrew-core/pull/197727
   # FIXME: We should be able to use macOS curl on Ventura, but `curl-config` is broken.
   uses_from_macos "curl", since: :sonoma
+
+  # Support libgit2 2.0
+  patch do
+    url "https://github.com/rossmacarthur/sheldon/commit/676887d5db3f3dc674105870d70a80b722f372f2.patch?full_index=1"
+    sha256 "e33479e99332e226a3c1548c3ec842a7fe9cb589b03252db9accd440ea26325c"
+    type :unofficial
+    resolves "https://github.com/rossmacarthur/sheldon/pull/206"
+  end
 
   deny_network_access!
 
