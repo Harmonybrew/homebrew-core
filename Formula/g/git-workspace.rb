@@ -4,17 +4,26 @@ class GitWorkspace < Formula
   url "https://github.com/orf/git-workspace/archive/refs/tags/v1.11.0.tar.gz"
   sha256 "e2cf64219d6235a587448bef093224ceccc144697e2e3ebad2380236f2373404"
   license "MIT"
+  revision 1
   head "https://github.com/orf/git-workspace.git", branch: "master"
 
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "5a6bf1f91c26b2163d04f34e46dd0e92d39f71009c9f4750f5c30324f3319a2f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "48640df63f2b530ffe48f2fa14cd12df4acc0bcbbaf4bfbdec6074ff91654af1"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "libgit2"
+
+  # Support libgit2 2.0
+  patch do
+    url "https://github.com/orf/git-workspace/commit/3db071f07acdb74eb48627d8e184e1e304c6bfe7.patch?full_index=1"
+    sha256 "966924dd686be1502c490844c6f08b794c6eaccf400eaa48e1504ffeee6d0e8f"
+    type :unofficial
+    resolves "https://github.com/orf/git-workspace/pull/464"
+  end
 
   def install
     ENV["LIBGIT2_NO_VENDOR"] = "1"
