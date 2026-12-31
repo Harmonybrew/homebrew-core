@@ -5,6 +5,7 @@ class Julia < Formula
   url "https://github.com/JuliaLang/julia/releases/download/v1.13.5/julia-1.13.5-full.tar.gz"
   sha256 "bb3b574b1641c2889600863ee0182c31d2888eec27901471725090f08b1fd98e"
   license all_of: ["MIT", "BSD-3-Clause", "Apache-2.0", "BSL-1.0"]
+  revision 1
   head "https://github.com/JuliaLang/julia.git", branch: "master"
 
   # Upstream creates GitHub releases for both stable and LTS versions, so the
@@ -17,7 +18,7 @@ class Julia < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "412118e11d69f642742789fb7e37fde216f920e38dc1b59ed073dc7b73ed959d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0f6cf6b1ca9a317e60ee508daa2fc5371f61ca0c9241cb1ff5f51e31dfe881c"
   end
 
   depends_on "cmake" => :build # Needed to build LLVM
@@ -31,7 +32,7 @@ class Julia < Formula
   depends_on "gcc" # for gfortran
   depends_on "gmp" => :no_linkage
   depends_on "libblastrampoline" => :no_linkage
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/JuliaLang/julia/issues/66210
   depends_on "libnghttp2" => :no_linkage
   depends_on "libomp" if OS.ohos?
   depends_on "libssh2" => :no_linkage
