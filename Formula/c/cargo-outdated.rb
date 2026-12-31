@@ -2,6 +2,7 @@ class CargoOutdated < Formula
   desc "Cargo subcommand for displaying when Rust dependencies are out of date"
   homepage "https://github.com/kbknapp/cargo-outdated"
   license "MIT"
+  revision 1
   head "https://github.com/kbknapp/cargo-outdated.git", branch: "master"
 
   stable do
@@ -10,13 +11,13 @@ class CargoOutdated < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "6ab7214b1858a487b8f0d67fd8fac360f0466bbeb11ed628794577cc17bde59a"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "14ee056bb7aaebee40272a9da9f9aa7a172af4d624cb32e69b21c641d0af1e88"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "rustup" => :test
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/rust-lang/rust/issues/167894
   depends_on "openssl@4"
 
   on_linux do
@@ -67,7 +68,7 @@ class CargoOutdated < Formula
     end
 
     [
-      formula_opt_lib("libgit2")/shared_library("libgit2"),
+      formula_opt_lib("libgit2@1.9")/shared_library("libgit2"),
       formula_opt_lib("openssl@4")/shared_library("libssl"),
       formula_opt_lib("openssl@4")/shared_library("libcrypto"),
     ].each do |library|
