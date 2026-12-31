@@ -8,7 +8,7 @@ class Sheldon < Formula
   head "https://github.com/rossmacarthur/sheldon.git", branch: "trunk"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "64db06c5c5e1adc5054039818ed1793b7b70b5b4ca3f92758ed74a7f2dde991f"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "3cb3399a3e0e2ca844f8e928fd78e4e6e1f4704997ec1f4b695ef98c21367e05"
   end
 
   depends_on "pkgconf" => :build
