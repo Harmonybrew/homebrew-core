@@ -4,15 +4,16 @@ class SemCli < Formula
   url "https://github.com/Ataraxy-Labs/sem/archive/refs/tags/v0.30.1.tar.gz"
   sha256 "6222e5f74b6694c16154f2585b8bd9964010befabf1ee916d55af8a459b31dfe"
   license any_of: ["MIT", "Apache-2.0"]
+  revision 1
   head "https://github.com/Ataraxy-Labs/sem.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "53da53eaed52e6fcf0cc1ab97cb0614ec364618e0a4927c1cca207d2b982cb07"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "8e82d3f2b0f6fb0013da9fefcc5b2f2bc56187f6e383b0daa5493f708ab63eb8"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/Ataraxy-Labs/sem/pull/559
   depends_on "openssl@4"
 
   on_linux do
