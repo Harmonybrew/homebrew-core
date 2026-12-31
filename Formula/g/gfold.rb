@@ -13,7 +13,7 @@ class Gfold < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "042bf6ea4499a44b8501d73b0d505e95861ae0dfefa250491fc8c803d44014b6"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "967caf61244ddf99c93dbbb9cbdae2c110925d504fa93b85221fe203d03c8c02"
   end
 
   depends_on "pkgconf" => :build
