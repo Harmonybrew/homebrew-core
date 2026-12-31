@@ -16,7 +16,7 @@ class GitBranchless < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "93fd669d92d4786598cca2ad030baf63c886710ff159016f979c1b2bdc0ce2d9"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "5de6ab99fb3b7c82eaa09a2c286bf28dc8802fcdd517921ba452a09e882f9146"
   end
 
   depends_on "pkgconf" => :build
