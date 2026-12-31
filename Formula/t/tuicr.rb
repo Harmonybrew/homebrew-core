@@ -8,7 +8,7 @@ class Tuicr < Formula
   head "https://github.com/agavra/tuicr.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "4dfa20e5c01b066346687f3ddc774a8372d6b5bea33de10dc811b5c125e14632"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "1b4abcaee58227f7038c622f36e880f0049d6722552988366da146a9195dc4cf"
   end
 
   # OpenHarmony: aws-lc-sys (pulled in through rustls) only builds through
