@@ -18,7 +18,7 @@ class Julia < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_ohos: "412118e11d69f642742789fb7e37fde216f920e38dc1b59ed073dc7b73ed959d"
+    sha256 cellar: :any_skip_relocation, arm64_ohos: "d0f6cf6b1ca9a317e60ee508daa2fc5371f61ca0c9241cb1ff5f51e31dfe881c"
   end
 
   depends_on "cmake" => :build # Needed to build LLVM
